@@ -2,7 +2,7 @@
 
 A local-first desktop companion for manually selected game sessions in **Overwatch 2**, **Deadlock**, and **Fortnite**, using the documented Lovense Remote LAN interface.
 
-> **Status: documentation scaffold.** This repository currently contains project scope, safety requirements, and contribution guidance. It does not yet contain a working application or a verified device integration.
+> **Status: early scaffold.** The repository contains requirements, architecture boundaries, and a Windows diagnostic proof of concept. It does not yet contain a working game companion or verified device integration.
 
 ## Project boundaries
 
@@ -12,6 +12,10 @@ A local-first desktop companion for manually selected game sessions in **Overwat
 - No device command on connection or startup. Every activation requires an explicit user action.
 - Fail closed when configuration, connection freshness, or command state is uncertain.
 - An HTTP acknowledgement is transport-level evidence, not proof of physical device behavior.
+
+## Modular development rule
+
+Build small, independently testable modules behind explicit interfaces. If a task is blocked by an unresolved dependency, missing evidence, or unsafe coupling, do not force the implementation or silently weaken constraints. Document the blocker and acceptance criteria, then add a separate module or adapter with a mock/test boundary so other work can continue. See [docs/MODULE_DEVELOPMENT.md](docs/MODULE_DEVELOPMENT.md).
 
 ## Initial safety baseline
 
@@ -24,11 +28,17 @@ A local-first desktop companion for manually selected game sessions in **Overwat
 
 These are requirements, not claims of implementation or validation. See [docs/SAFETY.md](docs/SAFETY.md).
 
+## Local diagnostic proof of concept
+
+Windows users can double-click [poc/Run-Diagnostics.cmd](poc/Run-Diagnostics.cmd). It asks for consent, collects a bounded hardware/OS/runtime summary, and writes a JSON report locally. It does not upload anything, inspect game processes, read personal files, collect credentials, or send device commands. Review the report before sharing it. See [poc/README.md](poc/README.md).
+
 ## Repository layout
 
-- `docs/ARCHITECTURE.md` — component boundaries and architecture.
-- `docs/SAFETY.md` — safety invariants and failure behavior.
+- `docs/ARCHITECTURE.md` — component boundaries.
+- `docs/MODULE_DEVELOPMENT.md` — modularization and blocker-handling rules.
+- `docs/SAFETY.md` — safety invariants.
 - `docs/LOVENSE_INTEGRATION.md` — evidence gates for LAN integration.
+- `poc/` — opt-in local diagnostics POC.
 - `CONTRIBUTING.md` — pull-request workflow.
 - `SECURITY.md` — vulnerability reporting.
 
@@ -36,7 +46,7 @@ These are requirements, not claims of implementation or validation. See [docs/SA
 
 The community contribution branch is `community-development`. Please target pull requests to that branch unless a maintainer specifies otherwise.
 
-No runtime, build system, or test command is defined yet. Do not infer that a feature is implemented merely because it appears in design documentation.
+No runtime, build system, or test command is defined yet for the companion application. The diagnostics POC is a separate utility and does not establish application or device-integration readiness.
 
 ## License and trademarks
 
