@@ -29,6 +29,10 @@ Fail closed for invalid configuration, untrusted TLS, stale or unavailable conne
 
 Emergency Stop must pre-empt queued and in-flight ordinary work as far as the protocol permits. Do not describe Stop as guaranteed until the device and transport behavior have been empirically validated.
 
+## Diagnostic collection
+
+The included Windows POC is a narrowly scoped, user-launched collector. It does not elevate privileges, upload data, enumerate game processes, inspect memory, read user files, collect credentials, or issue device commands. Reports are written locally for user review. Expanding collection scope requires a separate design, an explicit explanation of fields and risks, and user approval.
+
 ## Privacy and network
 
 - No broad LAN scans.
@@ -36,7 +40,7 @@ Emergency Stop must pre-empt queued and in-flight ordinary work as far as the pr
 - No cloud command routing.
 - No disabled TLS certificate verification.
 - No plaintext secrets, tokens, or private device identifiers in logs.
-- Collect the minimum local diagnostic data necessary.
+- Collect only data necessary for the current test objective.
 
 ## Validation evidence
 
