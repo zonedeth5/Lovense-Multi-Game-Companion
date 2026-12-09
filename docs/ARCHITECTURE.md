@@ -1,20 +1,41 @@
-# Architecture (initial design)
+# Architecture (modular design)
 
 ## Status
 
-This is a design boundary document, not an implementation description. No application code or runtime architecture has been verified in this repository yet.
+This is a design boundary document. The repository does not yet contain a working companion application or verified device integration. The diagnostic POC is a separate, opt-in local utility.
 
-## Intended component boundaries
+## Module map
 
-1. **Desktop shell** — local user interface and lifecycle; no web portal or cloud dependency.
-2. **Session selector** — user manually chooses Overwatch 2, Deadlock, or Fortnite. It does not inspect running processes.
-3. **Policy engine** — validates user intent against intensity, duration, cooldown, duplicate, queue, and Stop rules.
-4. **LAN transport adapter** — communicates only with the documented Lovense Remote LAN interface after protocol and TLS behavior have been verified.
-5. **Status and audit view** — reports local connection and command acknowledgements without representing them as proof of physical device response.
+1. **Desktop shell** — local UI, lifecycle, and explicit user consent.
+2. **Session selection** — manual selection of Overwatch 2, Deadlock, or Fortnite; no game process discovery.
+3. **Policy engine** — validates target, intensity, finite duration, cooldown, duplicates, queue capacity, and Stop priority.
+4. **Command model** — typed, validated intent independent of any transport.
+5. **Lovense LAN adapter** — isolated transport implementation, gated on official endpoint, TLS, pairing, command, and Stop evidence.
+6. **Connection configuration** — user-controlled configuration and validation; no broad LAN scan.
+7. **Status/audit module** — local diagnostics and evidence labels; transport acknowledgement is not physical-actuation proof.
+8. **Test harness** — deterministic unit tests, contract tests, mocks, and explicitly labeled hardware tests.
+
+## Dependency direction
+
+UI → application services → domain contracts/policy → adapter interfaces.
+
+Adapters implement interfaces; domain rules must not depend on HTTP, UI frameworks, or device-specific response formats. Test doubles implement the same contracts so work can proceed while a real integration remains blocked.
+
+## Blocker-to-module rule
+
+If a dependency is unavailable, undocumented, unsafe, or not yet validated, isolate it behind a narrow interface and create a separate module or adapter only when it enables independently testable progress. Record:
+
+- blocker and evidence needed to resolve it;
+- interface contract and failure semantics;
+- mock behavior versus real behavior;
+- acceptance tests and integration gate;
+- owner/next action.
+
+Do not weaken TLS, consent, game isolation, or command safety to get an end-to-end demo working. Do not build speculative abstractions without a concrete consumer and test.
 
 ## Data flow
 
-User action → policy validation → explicit command preview/authorization → LAN transport → acknowledgement/error → local status.
+Manual user action → command intent → policy validation → explicit confirmation → adapter → acknowledgement/error → status view.
 
 No device command is issued merely because the app starts, a device connects, or a game is selected.
 
@@ -27,8 +48,8 @@ No device command is issued merely because the app starts, a device connects, or
 
 ## Fail-closed behavior
 
-Invalid configuration, untrusted TLS, stale/unavailable connection, malformed response, or uncertain command state must prevent new ordinary commands. Emergency Stop is a separate highest-priority user action; its actual delivery semantics must be verified before claiming it always succeeds.
+Invalid configuration, untrusted TLS, stale/unavailable connection, malformed response, or uncertain command state must prevent new ordinary commands. Emergency Stop is a separate highest-priority user action; actual delivery semantics must be verified before claiming it always succeeds.
 
-## Future implementation gates
+## Implementation gates
 
-Before implementing the LAN adapter, resolve and record official evidence for endpoint acquisition, hostname/SNI behavior, certificate trust and renewal, pairing/authentication, supported command schema, finite duration, and Stop semantics. See [LOVENSE_INTEGRATION.md](LOVENSE_INTEGRATION.md).
+Resolve official evidence for endpoint acquisition, hostname/SNI behavior, certificate trust and renewal, pairing/authentication, supported command schema, finite duration, and Stop semantics before enabling the LAN adapter. See [LOVENSE_INTEGRATION.md](LOVENSE_INTEGRATION.md).
