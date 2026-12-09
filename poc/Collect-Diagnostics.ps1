@@ -57,13 +57,11 @@ $report = [ordered]@{
     elevated_privileges_requested = $false
     operating_system = $os
     computer = @($computer | ForEach-Object {
-        $x = [ordered]@{}
-        foreach ($k in $_.Keys) {
-            if ($k -eq "TotalPhysicalMemory") {
-                $x["memory_gib"] = [math]::Round(([double]$_.TotalPhysicalMemory / 1GB), 1)
-            } else { $x[$k] = $_.$k }
+        [pscustomobject]@{
+            manufacturer = $_.Manufacturer
+            model = $_.Model
+            memory_gib = if ($_.TotalPhysicalMemory) { [math]::Round(([double]$_.TotalPhysicalMemory / 1GB), 1) } else { $null }
         }
-        [pscustomobject]$x
     })
     processors = $processors
     graphics = @($gpus | ForEach-Object {
