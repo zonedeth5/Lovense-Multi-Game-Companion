@@ -69,3 +69,14 @@ A module is ready to merge when:
 ## Change control
 
 Prefer additive, focused pull requests. Changes to safety invariants or project boundaries require explicit maintainer review and a documented rationale. Do not silently relax requirements to unblock a feature.
+
+
+## Queue-driven module checklist and reusable foundations
+
+All manual and scheduled agents use the shared queue and generic loop defined in docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md and docs/governance/OUTSTANDING_TASKS.md. Do not assign permanent research, engineering, or verification roles to individual automations.
+
+Every module must maintain an implementation checklist separate from the verification register. Use docs/governance/MODULE_WORK_CHECKLIST.md and expand its three tiers/subsections as needed. Work may continue against the user's stated bridge-connectivity assumption while actual integration verification is deferred; do not label the assumption as verified evidence.
+
+Reserve approximately 10% of available compute for process improvement and record candidate methods, skills, domain knowledge, mathematical transforms, architecture, tools, testing, research methods, safety, documentation, and resource improvements in docs/governance/PROCESS_IMPROVEMENT_LEDGER.md. This ledger cannot modify protected foundations or make product design decisions.
+
+New modules clone the relevant structure from docs/governance/MODULE_WORKSPACE_TEMPLATE.md. Foundational documents remain outside autonomous improvement and may only be amended with explicit user authorization. Reviewed gains may be flattened into a successor foundation for a future module with a migration map and preserved source pointers.
