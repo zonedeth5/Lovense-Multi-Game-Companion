@@ -93,6 +93,14 @@ public final class AuthorizationGrantValidatorTest {
                 clock.get(), clock.get() + 1_000_000_000L);
         expect(AuthorizationGrantValidator.Rejection.GRANT_DIGEST_MISMATCH,
                 validator(clock).validateAndConsume(grant, expected));
+        String originalDigest = AuthorizationGrantValidator.computeIntentDigest(
+                expected, "grant-05b", "nonce-05b", "user-action-05b",
+                clock.get(), clock.get() + 1_000_000_000L);
+        var tamperedExpiry = new AuthorizationGrantValidator.AuthorizationGrant(
+                "grant-05b", "nonce-05b", "user-action-05b", expected, originalDigest,
+                clock.get(), clock.get() + 1_000_000_001L);
+        expect(AuthorizationGrantValidator.Rejection.GRANT_DIGEST_MISMATCH,
+                validator(clock).validateAndConsume(tamperedExpiry, expected));
     }
 
     private static void rejectsMalformedGrantIdentifiersAndUnsupportedBinding() {
@@ -230,8 +238,8 @@ public final class AuthorizationGrantValidatorTest {
                 "v1", "cmd-001", AuthorizationGrantValidator.CommandKind.FUNCTION_STOP,
                 new StopTargetValidator.TargetRef("toy-01", "snapshot-1", 7), "a".repeat(64));
         String actual = AuthorizationGrantValidator.computeIntentDigest(
-                known, "grant-01", "nonce-01", "user-action-01");
-        check("7801e0d105004286d269d8b03247f9aea2fc88e4196960fd57fcc29eb3368e4c".equals(actual),
+                known, "grant-01", "nonce-01", "user-action-01", 1_000_000_000L, 2_000_000_000L);
+        check("88f1299e1f2bb3537f25014a64aaceccb25c59a893616fbc72f177df010a6e72".equals(actual),
                 "canonical digest must match the independently calculated SHA-256 fixture");
     }
 
@@ -250,7 +258,7 @@ public final class AuthorizationGrantValidatorTest {
             long issuedAt, long expiresAt) {
         return new AuthorizationGrantValidator.AuthorizationGrant(
                 grantId, nonce, actionId, binding,
-                AuthorizationGrantValidator.computeIntentDigest(binding, grantId, nonce, actionId),
+                AuthorizationGrantValidator.computeIntentDigest(binding, grantId, nonce, actionId, issuedAt, expiresAt),
                 issuedAt, expiresAt);
     }
 
