@@ -126,3 +126,5 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | 2026-12-10 | Run 1 / Cycle 37 | G01–G11 | DONE_LOCALLY; complete bootstrap bundle fetched back; queue/footer and handoff validated | 17 workspace paths read back; queue and root footer read back | TASK-CORE-001-A |
 
 | 2026-12-10 | Run 1 / Cycle 38 | CORE-CON-001–006 | DONE_LOCALLY; typed command-intent and explicit-target Stop contract defined; implementation/tests NOT_RUN | architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0 fetched back | TASK-CORE-001-B |
+
+| 2026-12-10 | Run 1 / Cycle 39 | CORE-POL-001; CORE-TST-001; CORE-TST-006 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; 44 assertions across 10 deterministic target-validation scenarios; Java 21; no device/live testing | StopTargetValidator, test harness, runner, and raw result files committed; fetch-back pending | TASK-CORE-001-C |
