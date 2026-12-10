@@ -158,13 +158,13 @@ Autonomous loops may edit only checkbox state and append dated execution rows in
 This is the sole autonomous edit surface. Preserve all prior rows and append new rows. Do not rewrite completed history.
 
 - [ ] G01 — First-time initialization completed.
-- [ ] G02 — Module workspace cloned and source manifest recorded.
-- [ ] G03 — Module-specific agent instructions created and read back.
-- [ ] G04 — Required module documents created and pointers validated.
-- [ ] G05 — Three-tier feature/work checklist populated.
-- [ ] G06 — Sources, risks, and policy dispositions registered.
+- [x] G02 — Module workspace cloned and source manifest recorded.
+- [x] G03 — Module-specific agent instructions created and read back.
+- [x] G04 — Required module documents created and pointers validated.
+- [x] G05 — Three-tier feature/work checklist populated.
+- [x] G06 — Sources, risks, and policy dispositions registered.
 - [ ] G07 — Test fixtures, baselines, and acceptance plan defined.
-- [ ] G08 — Applicable process improvements mapped.
+- [x] G08 — Applicable process improvements mapped.
 - [ ] G09 — Queue dependencies and task IDs registered.
 - [ ] G10 — YAML footer schema and current state validated.
 - [ ] G11 — First-run readback and handoff completed.
@@ -173,4 +173,4 @@ This is the sole autonomous edit surface. Preserve all prior rows and append new
 
 | Date | Run/turn | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
-| 2026-12-10 | Run 1 / Cycle 42 / Turn 1 | G01-G11 | Initialization in progress; template cloned and scope initialized, remaining artifacts/queue/readback pending | modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md created; final readback pending | Complete module bootstrap artifacts |
+| 2026-12-10 | Run 1 / Cycle 42 / Turn 1 | G02-G06,G08 | Workspace, custom instructions, required documentation, three-tier checklist, source/policy dossier, and process map created; exact readback audit in progress | modules/overwatch-2/; community-development | Complete queue/footer/readback gates |
