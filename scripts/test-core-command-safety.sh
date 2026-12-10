@@ -10,3 +10,4 @@ if ((${#SOURCES[@]} == 0)); then
 fi
 javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
 java -ea -cp "$OUT" domain.command.StopTargetValidatorTest
+java -ea -cp "$OUT" domain.command.AuthorizationGrantValidatorTest
