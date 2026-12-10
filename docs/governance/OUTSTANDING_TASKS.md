@@ -100,3 +100,13 @@ Append records below. Do not replace previous records.
 - No code, contract implementation, tests, build, device command, or live test performed.
 - Additive housekeeping: created TASK-CORE-BOOT-001; made TASK-CORE-001-A depend on its completion. Existing task IDs and prior claim history retained.
 - Next action: initialize the core command-safety objective workspace under the approved module template, then return to TASK-CORE-001-A.
+
+
+### TASK-CORE-BOOT-001 claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS for one bounded slice: initialize the core command-safety objective workspace and task-specific governance bundle.
+- Agent/run: current ChatGPT continuation; Run 1 / Cycle 37.
+- Inputs: current constitution v1.1; foundational instructions v1.0; workspace template; primary governance template v1.0; custom agent instruction template; reusable checklist; core architecture, safety, Lovense integration, and Stop review artifacts.
+- Expected output: additive workspace at modules/core-command-safety/ with copied primary governance, custom instructions, brief, checklist, handoff, source register, architecture/contract, threat model/policy assessment, test plan, process-adoption map, and manifest/pointers.
+- Acceptance: each required file created and fetched back; template identity tokens replaced; primary governance prose frozen with only append-only execution checklist; first-run checklist accurately records any deferred items; queue and footer updated and fetched back.
+- Safety: offline documentation/bootstrap only; no code implementation, build, test, game/account interaction, or device actuation.
