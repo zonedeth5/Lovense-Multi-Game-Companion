@@ -172,3 +172,11 @@ Append records below. Do not replace previous records.
 - Policy: 5-second default target snapshot freshness, exclusive expiry; this is an application configuration choice, not an API guarantee or empirical safety finding.
 - Not completed by this child: authorization lifetime, queue/transport deadlines, Stop admission integration, adapter dispatch, physical/device behavior, or live-game/account validation.
 - Parent TASK-CORE-001 remains PARTIALLY_COMPLETE. New child TASK-CORE-001-C is the next bounded action; TASK-CORE-001-D follows it.
+
+
+### TASK-CORE-001-B final repository readback — 2026-12-10
+
+- Fetch-back VERIFIED for all 13 changed paths; code/test/runner blob hashes matched the exact local test inputs.
+- Final offline suite: Java 21; 44 assertions across 10 scenarios; exit 0; stderr empty.
+- TASK-CORE-001-B remains COMPLETE; parent TASK-CORE-001 remains PARTIALLY_COMPLETE.
+- Next bounded task: TASK-CORE-001-C — exact-action single-use authorization-grant validator and finite monotonic grant lifetime.
