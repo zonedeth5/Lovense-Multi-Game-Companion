@@ -30,7 +30,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
 | TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | COMPLETE | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
 | TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | COMPLETE | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract v1.0 defines typed intent, current explicit target, exact-action authorization, Stop sentinel, lifecycle/rejection states, and fail-closed uncertain outcomes; exact readback verified. |
-| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | READY | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
+| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | CLAIMED | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -151,3 +151,10 @@ Append records below. Do not replace previous records.
 - Checklist and handoff fetched back; Cycle 38 completion and next-task markers confirmed.
 - Module primary governance append-only execution record fetched back; root YAML footer fetched back with cycle 38 and next task TASK-CORE-001-B.
 - Repository persistence/readback VERIFIED. No implementation, tests, build, simulation, device command, or physical/live verification performed.
+
+
+### TASK-CORE-001-B claim — 2026-12-10
+- Claim: Run 1 / Cycle 39; agent = ChatGPT inline executor; claimed at 2026-12-10T21:16:26Z.
+- Bounded slice: inspect repository build layout, write deterministic target-validation tests first, implement only the target validator needed by contract v1.0, execute offline tests, retain raw outputs, and update handoff/checklist/footer.
+- Expected outputs: typed target validation boundary, tests for missing/blank/wildcard/unknown/duplicate/stale/current target, and reproducible raw test result.
+- Safety: offline synthetic fixtures only; no device actuation, live game/account operation, or alternate transport.
