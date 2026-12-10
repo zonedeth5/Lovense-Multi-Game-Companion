@@ -1,7 +1,7 @@
 # Project State Constitution
-Version: 1.0
-Status: Proposed durable project governance baseline
-Effective branch: `community-development`
+Version: 1.1
+Status: User-approved durable project governance baseline
+Effective branch: community-development
 Authority: User-approved project direction; amendments to core require explicit user approval.
 
 ## 1. Mission
@@ -61,7 +61,7 @@ Unattended research may search literature, evaluate one paper per run, construct
 All changes are additive by default. Existing evidence and history are preserved. Any proposed destructive change or core amendment requires explicit user approval. Branch creation does not configure branch protection; protection settings must be separately verified.
 
 ## 11. Current state
-- User-supplied successful Lovense LAN GetToys diagnostic is recorded in `docs/diagnostics/2026-12-10-lovense-gettoys-success.md`.
+- User-supplied successful Lovense LAN GetToys diagnostic is recorded in docs/diagnostics/2026-12-10-lovense-gettoys-success.md.
 - The diagnostic does not prove game integration, event streaming, or control functionality.
 - Game modules other than the LAN diagnostic remain unverified.
 - This constitution is a project governance document, not evidence that GitHub branch protections or local filesystem permissions have been configured.
@@ -71,7 +71,6 @@ All changes are additive by default. Existing evidence and history are preserved
 This section is an approved governance amendment dated 2026-12-10. It applies to every agent, scheduled task, contributor workflow, module, and research prototype. It supplements Sections 2, 5, 7, 8, 9, and 10; it does not weaken the Lovense bridge boundary, device-consent requirements, or game-platform compliance gate.
 
 ### 12.1 Offline-first, siloed development
-
 - All candidate technical approaches may be researched, prototyped, implemented, compared, and stress-tested only in an isolated offline development environment.
 - Keep each approach in its own sandbox, branch, package, or test fixture until it passes its own acceptance gates. Do not let a prototype acquire live-game, live-account, device, or production permissions.
 - Candidate vectors may include user-directed/manual input, documented APIs, external audio, offline video/screen analysis, OCR, computer vision, peripheral/sensor data, local application instrumentation, static game-file analysis, event logs, network-protocol research, multimodal fusion, statistical baselines, machine learning, local simulators, and synthetic event injection.
@@ -80,7 +79,6 @@ This section is an approved governance amendment dated 2026-12-10. It applies to
 - No prototype may silently transition from offline to live operation. Offline success is not evidence of permission, interoperability, or safety in a live game.
 
 ### 12.2 Game files and account boundary
-
 - Do not launch a game, attach to a live game process, interact with a live game session, sign in to or operate the user's game account, or run a test against a live game environment as an autonomous agent.
 - Do not directly inspect, modify, execute, patch, or instrument the user's original installed game files or account state.
 - When static examination of user-provided game files is useful, first create a separate, safely staged copy for offline, read-only examination. Preserve the originals unchanged; record source, copy method, timestamps, and hashes when feasible. Never execute copied game binaries or use the copy as a route to access a live service.
@@ -89,7 +87,6 @@ This section is an approved governance amendment dated 2026-12-10. It applies to
 - Until that joint confirmation gate is satisfied, mark live validation NOT_RUN or BLOCKED. Never infer approval from possession of files, prior account access, an earlier test, or a general request to build prototypes.
 
 ### 12.3 Per-game risk and release gate
-
 - Maintain a separate, dated policy assessment for every game and every materially different data source/output combination.
 - Technical feasibility, passive collection, external capture, user ownership of a file, or offline prototype success does not establish Terms of Service permission.
 - Keep the existing technical-method classification, ToS-risk classification, and implementation disposition as separate fields. ToS risk is a hard gate, not a score that can be offset by performance.
@@ -98,11 +95,9 @@ This section is an approved governance amendment dated 2026-12-10. It applies to
 ## 13. Agent loop continuity and research ingestion
 
 ### 13.1 Mandatory document-first orientation
-
-At the beginning of every agent turn, scheduled run, or resumed workflow, the agent must fetch and read the current branch version of `STATE_CONSTITUTION.md` before researching, coding, testing, or modifying any other project artifact. Then read the latest handoff and the exact relevant module, safety, integration, and evidence records. If the constitution cannot be retrieved, stop project mutations and report the blocker. Do not rely on a prior chat summary as a substitute for the current committed document.
+At the beginning of every agent turn, scheduled run, or resumed workflow, the agent must fetch and read the current branch version of STATE_CONSTITUTION.md before researching, coding, testing, or modifying any other project artifact. Then read the latest handoff and the exact relevant module, safety, integration, and evidence records. If the constitution cannot be retrieved, stop project mutations and report the blocker. Do not rely on a prior chat summary as a substitute for the current committed document.
 
 ### 13.2 Research source hierarchy
-
 For each bounded research cycle, use relevant sources in this order where available:
 1. Current official product, platform, API, and publisher documentation.
 2. Peer-reviewed papers, systematic reviews, and technically detailed white papers.
@@ -113,7 +108,6 @@ For each bounded research cycle, use relevant sources in this order where availa
 Record the source URL, title, author/organization, publication or revision date, retrieval date, exact claim used, scope, assumptions, evidence class, limitations, and counterevidence. Cross-check forum claims against primary sources or reproducible artifacts where possible.
 
 ### 13.3 White-paper ingestion and quantitative translation
-
 Each research run should identify and ingest at least one relevant paper, systematic review, or white paper when a suitable source exists. "Ingest" means create a concise, cited research note that captures the paper's taxonomy, methods, datasets, metrics, findings, limitations, and relevance; it does not mean copying a copyrighted paper into the repository.
 
 Translate useful methods into a project-specific evaluation plan. For event-detection and multimodal approaches, consider at minimum:
@@ -127,7 +121,37 @@ Translate useful methods into a project-specific evaluation plan. For event-dete
 Define ground truth, dataset splits, baseline methods, thresholds, and acceptance criteria before running comparisons. Report raw counts and uncertainty alongside aggregate metrics. Do not invent quantitative findings from a paper or claim that its reported results transfer to this product. Label project-specific weights and thresholds as proposed until evaluated on the project's own offline fixtures.
 
 ### 13.4 One-step execution and persistence
-
 Keep the established loop: orient, decompose, investigate, challenge, verify, synthesize, and compile state. Execute one bounded objective per turn/cycle; preserve competing implementations and rejected candidates; distinguish VERIFIED, USER-REPORTED, INFERRED, NOT_RUN, and BLOCKED; and distinguish definition, derivation, observation, simulation, empirical, and external evidence. Simulation and literature review are not live empirical verification.
 
-At the end of every user-visible project turn and every scheduled run, emit the complete YAML state-persistence footer using the current repository template `YAML_PERSISTENCE_STATE_FOOTER.yaml`. Preserve all required fields; use UNKNOWN or NOT_RUN rather than inventing counters, results, hashes, or telemetry. A missing footer is a workflow defect to be recorded and corrected in the next additive update.
+At the end of every user-visible project turn and every scheduled run, emit the complete YAML state-persistence footer using the current repository template YAML_PERSISTENCE_STATE_FOOTER.yaml. Preserve all required fields; use UNKNOWN or NOT_RUN rather than inventing counters, results, hashes, or telemetry. A missing footer is a workflow defect to be recorded and corrected in the next additive update.
+
+## 14. Queue-driven execution and process improvement
+
+This section is a user-authorized governance amendment dated 2026-12-10. It does not authorize changes to the protected core or safety invariants.
+
+### 14.1 Shared generic operating process
+All three scheduled automations and manual continuation loops use the same queue-driven process. No automation is permanently assigned to research, engineering, or verification. Each run reads the current constitution, foundational agent instructions, task queue, latest handoff, and relevant module records; claims one eligible bounded task; completes one useful checklist slice; updates the queue and handoff; and verifies exact repository readback. The queue and detailed process are defined in docs/governance/OUTSTANDING_TASKS.md and docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md.
+
+### 14.2 Non-verification implementation checklist
+Every module must maintain an implementation/progress checklist separate from the verification register. Decompose work into as many tiers and subsections as required to finish all aspects reasonably completable locally or synthetically. Required checklist domains include scope/features, architecture, source inventory, domain transforms, bridge contract, UI, safety/privacy, local/synthetic fixtures, packaging, documentation, maintenance, and handoff. Use docs/governance/MODULE_WORK_CHECKLIST.md as the baseline.
+
+### 14.3 Process-improvement allocation and ledger
+Approximately 10% of available compute per run/cycle is allocated to process improvement; the balance advances the product task. The process ledger ingests claims and lessons from implementation, forked repositories, official documentation, papers, standards, knowledge bases, and forums. Improvements are categorized, at minimum, as mathematical transforms, skills/agent methods, domain-specific knowledge, architecture/design patterns, tooling/automation, testing/evaluation, research/source discovery, safety/privacy/policy, documentation/reuse, and resource/performance. See docs/governance/PROCESS_IMPROVEMENT_LEDGER.md.
+
+Process improvement is an enablement function, not a product decision authority. It may recommend additive methods and capability-preserving optimizations; it may not change goals, remove features, or make product tradeoffs. An economic optimization that may sacrifice capability requires multi-turn, multi-scenario synthetic comparison against fixed baselines and explicit non-regression criteria before it can be labelled a synthetic process enhancement. It remains subject to later review and is not empirical proof.
+
+### 14.4 Protected foundations and module cloning
+Foundational documents are outside the autonomous improvement process. Any amendment requires explicit user authorization and versioned change control. Approved gains may be flattened into a successor foundation for a future module only after review, with a migration map and preserved source pointers. New modules clone the reusable workspace structure and relevant methods/contracts from docs/governance/MODULE_WORKSPACE_TEMPLATE.md; module-specific foundations remain protected.
+
+### 14.5 Operating assumption and later verification
+For productive planning and offline implementation, agents may proceed on the user's stated assumption that the Lovense bridge and required connections are functioning. This assumption is not evidence and must not be promoted to VERIFIED. Consolidated connection, device, game, and end-to-end confirmation is deferred to a later process conducted jointly with the user. Existing restrictions on autonomous live-game/account activity and device actuation remain unchanged.
+
+### 14.6 Current governance pointers
+- Protected project rules: STATE_CONSTITUTION.md.
+- Foundational agent instructions: docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md.
+- Outstanding task queue: docs/governance/OUTSTANDING_TASKS.md.
+- Per-module non-verification checklist: docs/governance/MODULE_WORK_CHECKLIST.md.
+- Process-improvement ledger: docs/governance/PROCESS_IMPROVEMENT_LEDGER.md.
+- Cloneable module workspace: docs/governance/MODULE_WORKSPACE_TEMPLATE.md.
+- State pointer: YAML_PERSISTENCE_STATE_FOOTER.yaml.
+- Later verification: docs/verification/.
