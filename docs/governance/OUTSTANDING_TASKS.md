@@ -27,7 +27,9 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 
 | ID | Priority | Task | Status | Dependencies | Acceptance outcome |
 |---|---:|---|---|---|---|
-| TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | READY | Confirm documented API contract before implementation | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
+| TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
+| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | READY | TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
+| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | BLOCKED | TASK-CORE-001-A | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -77,3 +79,14 @@ Append records below. Do not replace previous records.
 - Active automation count read back: 3.
 - No hourly schedule created because the scheduler supports only daily, weekly, and monthly recurring cadences.
 - Module-specific workspaces are not yet initialized; TASK-OW2-BOOT-001, TASK-DD-BOOT-001, and TASK-FN-BOOT-001 remain queued.
+
+
+### TASK-CORE-001 contract review — 2026-12-10
+
+- Claim: TASK-CORE-001, bounded slice = review official Lovense local Standard API Stop schema and inspect current repository command surface. Claim closed in this run; no implementation claim.
+- Foundation: STATE_CONSTITUTION.md v1.1; required offline-only and joint-verification boundaries retained.
+- Official source reviewed: https://developer.lovense.com/docs/standard-solutions/standard-api (retrieved 2026-12-10). Function Stop uses action "Stop", requires timeSec: 0 and apiVer: 1; toy is optional externally and omission targets all connected toys. PatternV2 Stop is a separate predefined-pattern operation.
+- Repository inspection: LovenseLanClient exposes generic postCommand(String) and delegates validation to the application layer; no typed command model, policy engine, or Stop-specific call site was found in the inspected scaffold. Scope is bounded to inspected paths, not a whole-repository proof.
+- Result: contract review recorded at docs/CORE-001-STOP-CONTRACT-REVIEW.md; commit c901a9885e20344fd1c3be854d0547fa60ae1daa. No runtime test, build, simulation, device command, or physical Stop test performed.
+- Parent TASK-CORE-001 marked PARTIALLY_COMPLETE. Child TASK-CORE-001-A added to define typed Stop intent and target contract; TASK-CORE-001-B added for implementation and offline tests, dependent on A.
+- Next action: complete TASK-CORE-001-A only. Keep live/physical validation NOT_RUN pending joint user approval.
