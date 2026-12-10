@@ -1,0 +1,102 @@
+package domain.command;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.function.LongSupplier;
+
+/** Validates one explicit Stop target against the current discovery snapshot. */
+public final class StopTargetValidator {
+    /** Conservative application policy default; not a Lovense/API guarantee. */
+    public static final Duration DEFAULT_TARGET_SNAPSHOT_MAX_AGE = Duration.ofSeconds(5);
+
+    public enum Rejection {
+        TARGET_MISSING, TARGET_EMPTY, TARGET_NON_CANONICAL, TARGET_WILDCARD_FORBIDDEN,
+        TARGET_SNAPSHOT_UNAVAILABLE, TARGET_SNAPSHOT_MISMATCH, TARGET_UNKNOWN,
+        TARGET_DUPLICATE_IN_SNAPSHOT, TARGET_SNAPSHOT_STALE
+    }
+
+    public record TargetRef(String toyId, String snapshotId, long generation) { }
+
+    /** Immutable snapshot; malformed input is retained so validation can fail closed. */
+    public record DiscoverySnapshot(String snapshotId, long generation,
+                                     long capturedAtMonotonicNanos, List<String> toyIds) {
+        public DiscoverySnapshot {
+            toyIds = toyIds == null ? null : Collections.unmodifiableList(new ArrayList<>(toyIds));
+        }
+    }
+
+    public record ValidationResult(boolean accepted, Rejection rejection) {
+        public ValidationResult {
+            if (accepted == (rejection != null)) {
+                throw new IllegalArgumentException("Accepted results have no rejection; rejected results require one");
+            }
+        }
+        public static ValidationResult accept() { return new ValidationResult(true, null); }
+        public static ValidationResult reject(Rejection reason) {
+            return new ValidationResult(false, Objects.requireNonNull(reason, "reason"));
+        }
+    }
+
+    private final long maxSnapshotAgeNanos;
+    private final LongSupplier monotonicClock;
+
+    public StopTargetValidator(Duration maxSnapshotAge, LongSupplier monotonicClock) {
+        Objects.requireNonNull(maxSnapshotAge, "maxSnapshotAge");
+        if (maxSnapshotAge.isZero() || maxSnapshotAge.isNegative()) {
+            throw new IllegalArgumentException("Snapshot max age must be finite and positive");
+        }
+        try {
+            this.maxSnapshotAgeNanos = maxSnapshotAge.toNanos();
+        } catch (ArithmeticException overflow) {
+            throw new IllegalArgumentException("Snapshot max age exceeds supported monotonic range", overflow);
+        }
+        if (this.maxSnapshotAgeNanos <= 0) {
+            throw new IllegalArgumentException("Snapshot max age must be finite and positive");
+        }
+        this.monotonicClock = Objects.requireNonNull(monotonicClock, "monotonicClock");
+    }
+
+    public ValidationResult validate(TargetRef target, DiscoverySnapshot currentSnapshot) {
+        if (target == null) return ValidationResult.reject(Rejection.TARGET_MISSING);
+        String toyId = target.toyId();
+        if (toyId == null || toyId.isEmpty()) return ValidationResult.reject(Rejection.TARGET_EMPTY);
+        if (toyId.isBlank() || !toyId.equals(toyId.strip()) || containsControlCharacter(toyId)) {
+            return ValidationResult.reject(Rejection.TARGET_NON_CANONICAL);
+        }
+        if (isWildcard(toyId)) return ValidationResult.reject(Rejection.TARGET_WILDCARD_FORBIDDEN);
+        if (currentSnapshot == null || currentSnapshot.snapshotId() == null
+                || currentSnapshot.snapshotId().isBlank() || currentSnapshot.toyIds() == null) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_UNAVAILABLE);
+        }
+        if (!currentSnapshot.snapshotId().equals(target.snapshotId())
+                || currentSnapshot.generation() != target.generation()) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_MISMATCH);
+        }
+        int matches = 0;
+        for (String discoveredToyId : currentSnapshot.toyIds()) {
+            if (toyId.equals(discoveredToyId)) matches++;
+        }
+        if (matches == 0) return ValidationResult.reject(Rejection.TARGET_UNKNOWN);
+        if (matches > 1) return ValidationResult.reject(Rejection.TARGET_DUPLICATE_IN_SNAPSHOT);
+        long ageNanos = monotonicClock.getAsLong() - currentSnapshot.capturedAtMonotonicNanos();
+        if (ageNanos < 0 || ageNanos >= maxSnapshotAgeNanos) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_STALE);
+        }
+        return ValidationResult.accept();
+    }
+
+    private static boolean containsControlCharacter(String value) {
+        return value.codePoints().anyMatch(Character::isISOControl);
+    }
+
+    private static boolean isWildcard(String value) {
+        String normalized = value.toLowerCase(Locale.ROOT);
+        return normalized.equals("*") || normalized.equals("all") || normalized.equals("all toys")
+                || normalized.equals("all-toys") || normalized.equals("all_toys")
+                || normalized.equals("alltoys");
+    }
+}
