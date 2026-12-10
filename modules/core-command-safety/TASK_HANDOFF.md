@@ -91,3 +91,6 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 - Provenance preference: Cycle 40 process ledger records a proposed batched Merkle checkpoint method. It is not yet implemented; root hashes are commitments to defined inputs, not truth proofs.
 - Final fetch-back and branch-head verification pending.
 
+
+- Research claim ledger entry: `research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md` ingests Macaroons NDSS '14 and IETF RFC 9449 with external/derivation/synthetic evidence separation, reported benchmark context, transfer limitations, and falsifiers.
+- Provenance candidate: `docs/governance/PROCESS_IMPROVEMENT_LEDGER.md` PI-2026-12-10-006 proposes deterministic batched Merkle checkpoints with manifests and inclusion receipts; no tree implementation or root generation was performed.
