@@ -1,0 +1,26 @@
+yaml_persistence_state_footer:
+  protocol: "Local Multi-Game Lovense Companion / one concrete step per cycle"
+  run: 1
+  cycle: 32
+  turn: 1
+  current_step: "Create quiet local Lovense LAN diagnostic POC"
+  status: "created_locally; GitHub persistence pending"
+  architecture:
+    profiles: ["Overwatch 2", "Deadlock", "Fortnite"]
+    game_selection: "manual"
+    lovense_path: "PC to exact Lovense Remote LAN endpoint; no custom phone proxy"
+    cloud_routing: false
+    remote_server: false
+  safety:
+    auto_activation: false
+    lan_scanning: false
+    tls_validation_bypass: false
+    background_polling: false
+    device_commands: "GetToys user-triggered; Stop requires confirmation"
+  evidence:
+    documented: ["Local HTTPS POST /command", "GetToys and Function Stop documented", "Game Mode uses user-entered LAN IP"]
+    synthetic: []
+    live_verified: []
+    pending: ["LV-001", "LV-002", "LV-003", "LV-004"]
+  next_turn: "Run GetToys against exact LAN endpoint and inspect sanitized response"
+  next_required_user_input: "LAN IP/hostname, HTTPS port, Lovense app version, and diagnostic result"
