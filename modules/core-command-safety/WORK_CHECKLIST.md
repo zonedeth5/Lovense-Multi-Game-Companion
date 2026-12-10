@@ -21,7 +21,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [x] CORE-CON-006 — Define result states and stable rejection/error codes.
 
 ### B. Policy and state machine
-- [ ] CORE-POL-001 — Validate target exists in current discovery snapshot and is not wildcard/all-toy.
+- [x] CORE-POL-001 — Validate target exists in current discovery snapshot and is not wildcard/all-toy. (DONE_LOCALLY; synthetic tests recorded Cycle 39)
 - [ ] CORE-POL-002 — Validate consent, command kind, intensity, finite duration, and parameter bounds.
 - [ ] CORE-POL-003 — Enforce cooldown, duplicate suppression, bounded queue, and deterministic priority.
 - [ ] CORE-POL-004 — Define uncertain delivery latch, block ordinary actuation, and manual recovery.
@@ -34,12 +34,12 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [ ] CORE-ADP-004 — Preserve TLS chain and hostname validation; reject HTTP fallback.
 
 ### D. Offline tests and evaluation
-- [ ] CORE-TST-001 — Test missing, blank, unknown, stale, wildcard, and valid target IDs.
+- [x] CORE-TST-001 — Test missing, blank, unknown, stale, wildcard, and valid target IDs. (SYNTHETICALLY_CHECKED; 44 assertions, Cycle 39)
 - [ ] CORE-TST-002 — Test missing authorization and authorization/target mismatch.
 - [ ] CORE-TST-003 — Test Stop sentinel accepted only for Stop; indefinite activation rejected.
 - [ ] CORE-TST-004 — Test priority, queue capacity, duplicate suppression, and cooldown.
 - [ ] CORE-TST-005 — Test timeout, disconnect, malformed response, and uncertain-state latch.
-- [ ] CORE-TST-006 — Retain exact commands, environment, raw output, and regression fixtures.
+- [x] CORE-TST-006 — Retain exact commands, environment, raw output, and regression fixtures. (DONE_LOCALLY; Cycle 39 results retained)
 
 ### E. Packaging, docs, and handoff
 - [ ] CORE-DOC-001 — Document contract, integration boundary, failure states, and examples.
@@ -51,7 +51,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 
 - [x] CORE-BOOT-001 — Create objective workspace, governance copy, instructions, brief, foundation, checklist, source register, architecture contract, threat/policy records, test plan, and process map. Evidence: files committed and readback verified in Run 1 / Cycle 37.
 - [x] CORE-CON-004 — Define typed Stop intent and explicit-target policy contract (shared queue TASK-CORE-001-A; completed Run 1 / Cycle 38).
-- [ ] CORE-POL-001 — Implement target validator and deterministic offline tests (shared queue TASK-CORE-001-B; dependent on contract and code implementation authorization).
+- [x] CORE-POL-001 — Implement target validator and deterministic offline tests (shared queue TASK-CORE-001-B; completed Run 1 / Cycle 39; exact readback pending).
 
 ## Execution record
 
@@ -78,3 +78,15 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - Module primary governance fetched back; append-only Cycle 38 record is present.
 - Root YAML footer fetched back; cycle 38 and next task TASK-CORE-001-B are present.
 - Evidence: repository persistence/readback VERIFIED. Implementation, build, tests, simulation, device commands, and physical/live verification NOT_RUN.
+
+
+### TASK-CORE-001-B execution — 2026-12-10
+
+- Status: DONE_LOCALLY / SYNTHETICALLY_CHECKED for explicit target validation only.
+- Implementation: `src/main/java/domain/command/StopTargetValidator.java`; exact single target, current snapshot ID/generation, unique membership, canonical/non-wildcard ID, and monotonic freshness checks.
+- Tests: `src/test/java/domain/command/StopTargetValidatorTest.java`; 44 assertions across 10 deterministic scenarios.
+- Runner: `scripts/test-core-command-safety.sh`; dependency-free JDK runner with compiler warnings treated as errors.
+- Raw results: `tests/results/target-validator-cycle39-red.stderr`, `target-validator-cycle39-wildcard-red.stderr`, and `target-validator-cycle39-green.txt`.
+- Freshness policy: default 5 seconds, exclusive expiry; implementation policy only, not an API guarantee or empirically validated safety threshold.
+- Not covered: authorization grant lifetime, queue/transport deadlines, admission-to-adapter integration, physical device behavior, and live-game/account behavior.
+- Evidence: local isolated Java 21 execution exit 0; GitHub persistence/readback to be recorded after final fetch-back.
