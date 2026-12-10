@@ -93,3 +93,61 @@ The shared repository is the cross-run memory. Do not assume a shared local file
 - docs/governance/MODULE_WORKSPACE_TEMPLATE.md — cloneable module workspace layout.
 - YAML_PERSISTENCE_STATE_FOOTER.yaml — current compact state pointer.
 - docs/verification/ — later verification records, kept separate from implementation progress.
+
+## 10. Per-module primary governance and custom instruction sets
+
+Each specific module or substantial programming objective MUST receive its own task-specific instruction set and primary governance copy. Do not run every module from a generic product prompt.
+
+- Clone `docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md` and `docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md` into the module workspace.
+- Replace template tokens only during first-time initialization. Record source commit/version and a copy manifest.
+- The module primary governance document is mostly immutable. Its only autonomous edit surface is the append-only `Execution Checklist — Mutable Region`: agents may change checklist checkboxes/status and append dated execution rows there. They may not rewrite its prose, rules, acceptance criteria, scope, or pointers.
+- A correction outside that region is a proposal. A user-approved change creates a successor version with a migration map; never silently edit the existing baseline.
+- The custom `AGENT_INSTRUCTIONS.md` is written for that module's objective, feature set, domain sources, architecture, acceptance tests, risk boundary, and applicable skills. It is not a generic copy with only the title changed.
+- First-time initialization is itself a sequence of queue tasks and checklist steps: workspace clone; primary governance copy; custom instructions; brief; checklist; handoff; source register; architecture/contracts; safety/policy assessment; test plan; process-adoption map; queue registration; pointer/readback validation.
+- No ordinary feature implementation task is eligible until first-run initialization has completed or every remaining initialization item has an explicit blocker/defer reason.
+
+Use `docs/governance/ATOMIC_READ_MAP.md` to retrieve the minimum complete instruction set on each turn. Every turn opens with its compact compliance receipt. A pointer must identify a stable file and heading. Re-read full sources when versions change, pointers fail, contradictions appear, safety/policy questions arise, or a full audit is requested. Token savings never override correctness.
+
+## 11. Skill invocation from scheduled tasks
+
+Scheduled agents may discover and invoke installed skills directly:
+- Discover relevant skills with `skills__list`.
+- Read the exact skill using `skills__read({"uri":"<exact skill URI>/skill.md"})`.
+- Load only the skill and supporting references required for the current task.
+- Use the module's skill-routing matrix to select domain/task skills. Skill pointers are not proof of invocation; record the skill actually read and its trigger in the handoff.
+- Do not copy full skill text into scheduled prompts. Keep prompts compact and point to module-specific instructions and skill URIs.
+- If a required skill is unavailable, record the limitation and do not claim it was invoked.
+
+## 12. Planning, process improvement, and housekeeping budgets
+
+Target budget per scheduled run:
+- Product task execution: 87.5%.
+- Planning/decomposition: 2.0%.
+- Process improvement: 9.5%.
+- Task-queue/checklist housekeeping: 0.5%.
+
+The 9.5% process-improvement allocation plus 0.5% housekeeping preserves the overall 10% process/governance allocation. The 0.5% housekeeping slice is mandatory and narrowly scoped to queue integrity, claims, dependencies, child-task creation, statuses, and handoff consistency. It is not a prose-expansion budget.
+
+These are allocation targets, not runtime telemetry. If actual token/compute use is unavailable, record `PLANNED_ALLOCATION` or `UNKNOWN`; do not claim precise measured percentages.
+
+If a task cannot be finished within its available budget:
+1. Preserve work completed and raw outputs.
+2. Add unchecked, stable-ID child tasks for every remaining atomic deliverable.
+3. Add dependencies and explicit acceptance criteria.
+4. Mark the parent PARTIALLY_COMPLETE or BLOCKED, not COMPLETE.
+5. Identify the highest-priority child as the one next bounded action.
+6. Keep housekeeping minimal but complete; never use a token limit as a reason to omit queue maintenance.
+
+## 13. YAML persistence contract
+
+The canonical format and full field requirements are defined in `docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md#6-yaml-state-persistence-footer-contract` and the current root `YAML_PERSISTENCE_STATE_FOOTER.yaml`. The template is normative; the root file supplies current project state.
+
+Mandatory rules:
+- Every completed project turn and scheduled run ends with a complete YAML footer in a fenced YAML block.
+- Exactly one top-level key: `yaml_persistence_state_footer`.
+- Valid YAML 1.2, two-space indentation, lowercase snake_case keys, quoted identifiers/status strings, native numeric and boolean values.
+- Preserve required fields and existing state; schema changes require a successor version and migration map.
+- Unknown counters/identities are `UNKNOWN`; unrun work is `NOT_RUN`; uncomputed metrics/hashes are `NOT_COMPUTED`.
+- Record run/cycle/turn/current step, status, branch/commit, foundation versions, task ID, checklist delta, planning/process/housekeeping allocation, assumptions, evidence status/class, test/live status, artifact paths/readback, blockers, safety status, and exactly one next bounded action.
+- The footer is state transport, not narrative decoration. Never invent a counter, commit, hash, test, or percentage.
+- Update the root YAML file after repository work and fetch it back before claiming persistence.
