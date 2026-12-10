@@ -1,10 +1,10 @@
 yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
-  schema_version: "1.1"
+  schema_version: "1.2"
   run: 1
   cycle: 34
   turn: "UNKNOWN"
-  current_step: "Governance transition committed; scheduled task prompts updated and read back"
+  current_step: "Module-specific governance, custom instructions, atomic read map, skills, and budget rules installed"
   status: "GOVERNANCE_AND_AUTOMATIONS_UPDATED; HANDOFF_COMMITTED; READBACK_VERIFIED"
   branch: "community-development"
   governance:
@@ -13,7 +13,7 @@ yaml_persistence_state_footer:
     outstanding_tasks: "docs/governance/OUTSTANDING_TASKS.md"
     module_checklist: "docs/governance/MODULE_WORK_CHECKLIST.md"
     process_improvement_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
-    module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"
+    module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"\n    module_primary_governance_template: "docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md"\n    custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"\n    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
@@ -22,9 +22,9 @@ yaml_persistence_state_footer:
   execution:
     scheduled_agents: "all three share generic queue-driven process"
     task_policy: "one eligible bounded checklist item per run"
-    process_improvement_allocation: "approximately 10 percent per run/cycle"
+    planning_allocation: "2 percent target"\n    process_improvement_allocation: "9.5 percent target"\n    housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
     task_product_allocation: "approximately 90 percent"
-    decomposition: "three tiers, expandable as needed"
+    decomposition: "three tiers, expandable as needed"\n    module_specific_instructions: "MANDATORY per module or large programming objective"\n    module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"\n    skill_invocation: "scheduled agents may load installed skills by task trigger"
     next_queue_task: "TASK-CORE-001"
   safety:
     auto_activation: false
