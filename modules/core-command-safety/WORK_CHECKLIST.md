@@ -26,6 +26,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [ ] CORE-POL-003 — Enforce cooldown, duplicate suppression, bounded queue, and deterministic priority.
 - [ ] CORE-POL-004 — Define uncertain delivery latch, block ordinary actuation, and manual recovery.
 - [ ] CORE-POL-005 — Define disconnect, timeout, malformed response, and reconnect behavior.
+- [x] CORE-POL-006 — Validate exact-action grant binding, finite monotonic expiry, and atomic single-use consumption via shared session replay registry. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 40; UI consent issuance not implemented.)
 
 ### C. Adapter and application boundary
 - [ ] CORE-ADP-001 — Define transport-independent adapter interface and mock implementation.
@@ -35,11 +36,11 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 
 ### D. Offline tests and evaluation
 - [x] CORE-TST-001 — Test missing, blank, unknown, stale, wildcard, and valid target IDs. (SYNTHETICALLY_CHECKED; 44 assertions, Cycle 39)
-- [ ] CORE-TST-002 — Test missing authorization and authorization/target mismatch.
+- [x] CORE-TST-002 — Test missing authorization and authorization/target mismatch. (SYNTHETICALLY_CHECKED; exact command/kind/target/snapshot/generation/parameter binding, expiry, replay, concurrent use, and shared-registry cases; Cycle 40)
 - [ ] CORE-TST-003 — Test Stop sentinel accepted only for Stop; indefinite activation rejected.
 - [ ] CORE-TST-004 — Test priority, queue capacity, duplicate suppression, and cooldown.
 - [ ] CORE-TST-005 — Test timeout, disconnect, malformed response, and uncertain-state latch.
-- [x] CORE-TST-006 — Retain exact commands, environment, raw output, and regression fixtures. (DONE_LOCALLY; Cycle 39 results retained)
+- [x] CORE-TST-006 — Retain exact commands, environment, raw output, and regression fixtures. (DONE_LOCALLY; Cycle 39 and Cycle 40 result records retained)
 
 ### E. Packaging, docs, and handoff
 - [ ] CORE-DOC-001 — Document contract, integration boundary, failure states, and examples.
@@ -98,3 +99,23 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - Code/test/runner blob hashes match the exact locally executed files.
 - Local Java 21 offline suite: exit 0; 44 assertions across 10 scenarios; stderr empty.
 - Status: TASK-CORE-001-B COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; next TASK-CORE-001-C.
+
+
+### TASK-CORE-001-C execution — 2026-12-10
+
+- Status: DONE_LOCALLY / SYNTHETICALLY_CHECKED for the transport-independent authorization grant validator and in-process replay registry.
+- Implementation: `src/main/java/domain/command/AuthorizationGrantValidator.java`.
+- Tests: `src/test/java/domain/command/AuthorizationGrantValidatorTest.java`; 1,088 assertions across 16 deterministic scenarios in the isolated Java 21 harness.
+- Exact binding: schema v1, command ID, command kind, target toy ID, discovery snapshot ID and generation, SHA-256 parameter digest, grant ID, action nonce, user-action ID, issue instant, and expiry instant.
+- Lifetime: 5-second default, exclusive expiry, monotonic clock; policy choice only, not an externally established safe value.
+- Replay: explicit shared session-scoped `ReplayRegistry`, synchronized single-use consumption across validator instances, 1,024-entry live-grant bound, expired-entry pruning, fail closed on capacity or clock regression.
+- Digest: domain-separated SHA-256 checksum for deterministic field binding; unkeyed and not proof of consent or grant authenticity.
+- TDD evidence: missing-class compile red; missing shared-registry compile red; cross-validator clock-regression behavior red; final isolated harness green.
+- Evidence limitation: local container had no repository checkout/network egress. Local Java harness was reconstructed from the reviewed branch source/test behavior; exact branch checkout build not run. No device/live testing.
+- Not covered: trusted UI grant issuance, durable/multi-process replay state, admission/scheduler integration, adapter dispatch, physical device behavior, or live-game/account behavior.
+
+### TASK-CORE-001-C final checklist state — 2026-12-10
+
+- CORE-POL-006 and CORE-TST-002 are marked checked for offline grant validation only.
+- CORE-POL-002 remains open because broader consent/parameter policy and safety bounds are not complete.
+- Parent TASK-CORE-001 remains PARTIALLY_COMPLETE; TASK-CORE-001-D is the next bounded task.
