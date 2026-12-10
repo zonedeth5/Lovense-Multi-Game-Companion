@@ -54,16 +54,16 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-HANDOFF-001 Final bootstrap handoff and later joint-verification register.
 
 ## Tier 3 — First-run governance/bootstrap
-- [ ] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
-- [ ] OW2-BOOT-002 Custom agent instructions created.
-- [ ] OW2-BOOT-003 Module brief and protected foundation created.
-- [ ] OW2-BOOT-004 Source register and policy dossier created.
-- [ ] OW2-BOOT-005 Architecture overview and event contract outline created.
-- [ ] OW2-BOOT-006 Threat model and synthetic test plan created.
-- [ ] OW2-BOOT-007 Process-adoption map and shared queue child tasks created.
+- [x] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
+- [x] OW2-BOOT-002 Custom agent instructions created.
+- [x] OW2-BOOT-003 Module brief and protected foundation created.
+- [x] OW2-BOOT-004 Source register and policy dossier created.
+- [x] OW2-BOOT-005 Architecture overview and event contract outline created.
+- [x] OW2-BOOT-006 Threat model and synthetic test plan created.
+- [x] OW2-BOOT-007 Process-adoption map and shared queue child tasks created.
 - [ ] OW2-BOOT-008 Handoff/footer updated; exact readback complete.
 
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
-| OW2-BOOT-001 | IN_PROGRESS | VERIFIED | DEFINITION | Module bootstrap claimed; first artifacts being created | Finish source/policy/architecture/test docs |
+| OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
