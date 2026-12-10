@@ -1,0 +1,49 @@
+# Outstanding Task Queue
+
+**Queue version:** 1.0  
+**Authority:** STATE_CONSTITUTION.md and docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md  
+**Queue policy:** additive history; stable IDs; one active bounded claim per task.
+
+## Queue rules
+
+- All scheduled agents use this queue. No fixed agent-to-stage assignment.
+- Select the highest-priority task with satisfied dependencies and no active claim.
+- Before starting, append a claim record with agent/run, timestamp, and bounded slice.
+- Claims expire after 24 hours unless refreshed by a handoff. Reclaims are appended; never erase claim history.
+- Complete one checklist slice per run. A large task remains open until all child items are done or explicitly deferred.
+- Update status and append a dated progress note after each run.
+- Do not mark a task complete merely because a plan or document exists; use its stated acceptance criteria.
+- Product work remains primary; the 10% process allocation is tracked separately.
+
+## Status vocabulary
+
+READY, CLAIMED, IN_PROGRESS, BLOCKED, PARTIALLY_COMPLETE, DONE_LOCALLY, SYNTHETICALLY_CHECKED, DEFERRED_TO_JOINT_VERIFICATION, COMPLETE, REJECTED.
+
+## Priority scale
+
+P0 safety-critical correction; P1 foundational module/core dependency; P2 active module capability; P3 quality, packaging, documentation, and maintenance; P4 optional experiment.
+
+## Active queue
+
+| ID | Priority | Task | Status | Dependencies | Acceptance outcome |
+|---|---:|---|---|---|---|
+| TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | READY | Confirm documented API contract before implementation | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
+| TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
+| TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
+| TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
+| TASK-FN-001 | P2 | Build the Fortnite module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
+| TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
+| TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
+| TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
+
+## Claim and progress history
+
+Append records below. Do not replace previous records.
+
+### Initial queue seeding — 2026-12-10
+
+- Queue created as an additive governance artifact.
+- Initial statuses are planning states, not evidence of implementation.
+- Prior Stage 3 finding F-VER-001 is represented by TASK-CORE-001; its underlying verification record remains unchanged.
+- Operational planning assumes the user's bridge and connections are available; end-to-end verification is deferred to a later joint process.
+- No task is claimed by this document's creation.
