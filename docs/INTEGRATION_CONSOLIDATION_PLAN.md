@@ -336,7 +336,7 @@ Exit gate: unit and simulator tests pass; endpoint test is separately reported; 
 Exit gate: one sample module can be installed, disabled, isolated, and tested without direct network/device privileges.
 
 ### Phase 4 — Core modules
-- Complete one module at a time, starting with the constitution's priority order: Overwatch 2 only for permitted sources; then Deadlock; then Fortnite; League of Legends remains lowest priority.
+- Complete one module at a time in the approved order: Overwatch 2 first, then Fortnite Battle Royale Zero Build. No other game profile is in active scope.
 - For each game, first complete a source and ToS dossier.
 - Implement only permitted, user-consented sources.
 - Keep game-specific scoring and event interpretation inside the module; keep all device decisions in core.
