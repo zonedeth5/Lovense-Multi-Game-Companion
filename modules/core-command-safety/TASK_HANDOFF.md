@@ -3,15 +3,15 @@
 ## Current state
 
 - Objective: CORE-CMD-SAFETY.
-- Run 1 / Cycle 38: completed TASK-CORE-001-A contract definition after the Cycle 37 workspace bootstrap.
-- Current task: TASK-CORE-001-A.
-- Status: COMPLETE for transport-independent contract definition; contract and checklist readback verified. Implementation and tests remain NOT_RUN.
+- Run 1 / Cycle 39: completed TASK-CORE-001-B explicit Stop target validator and deterministic offline tests after Cycle 38 contract definition.
+- Current task: TASK-CORE-001-B.
+- Status: COMPLETE for target-validator implementation and offline synthetic tests; repository readback pending this cycle's final verification. Authorization and adapter integration remain NOT_STARTED.
 - Branch: community-development.
 - Constitution: STATE_CONSTITUTION.md v1.1.
 - Module primary governance: v1.0 initialized from approved template.
 - Contract status: DEFINED in architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0; numerical freshness/authorization/deadline policy values remain implementation configuration gates.
-- Implementation status: NOT_STARTED.
-- Tests/build/simulation/device commands: NOT_RUN.
+- Implementation status: Stop target validator implemented and committed; authorization/admission/adapter integration NOT_STARTED.
+- Tests: 44 assertions / 10 target-validation scenarios PASS locally on Java 21; project-wide build descriptor absent; device commands/simulation NOT_RUN.
 - Live/device verification: DEFERRED_TO_JOINT_VERIFICATION.
 
 ## Verified source baseline
@@ -37,7 +37,7 @@ TASK-CORE-001-A defined the typed command-intent and explicit-target Stop contra
 
 ## Next action
 
-Next: TASK-CORE-001-B — implement the Stop target validator and deterministic offline tests against the v1 contract. Resolve and document finite numerical freshness/authorization/deadline values during implementation review; retain raw test output. No device commands or live-game/account actions.
+Next: TASK-CORE-001-C — implement exact-action, single-use authorization-grant validation and select a finite monotonic grant lifetime. The target freshness default is 5 seconds (policy choice only); queue/transport deadlines remain open for the scheduler/adapter task. No device commands or live-game/account actions.
 
 
 ## TASK-CORE-001-A decision and evidence record — 2026-12-10
@@ -48,3 +48,16 @@ Next: TASK-CORE-001-B — implement the Stop target validator and deterministic 
 - Open implementation parameters: numerical target snapshot freshness, authorization lifetime, and queue/transport deadlines; adapter cancellation capability and installed app behavior remain unverified.
 - Verification: no build, validator tests, simulation, device command, physical Stop, live game/account action, or empirical behavior verification.
 - Queue: TASK-CORE-001-A COMPLETE; TASK-CORE-001-B READY; parent TASK-CORE-001 remains PARTIALLY_COMPLETE.
+
+
+## TASK-CORE-001-B implementation and test record — 2026-12-10
+
+- Artifact: `src/main/java/domain/command/StopTargetValidator.java`.
+- Tests: `src/test/java/domain/command/StopTargetValidatorTest.java`.
+- Runner: `scripts/test-core-command-safety.sh`.
+- Results: `modules/core-command-safety/tests/results/target-validator-cycle39-green.txt`; initial red and wildcard regression red outputs retained beside it.
+- Verified local command: `./scripts/test-core-command-safety.sh`; exit 0; 44 assertions across 10 scenarios; `-Xlint:all -Werror`; stderr empty.
+- Target rules: exactly one non-empty canonical non-wildcard toy ID; exact snapshot ID and generation match; exactly one membership match; snapshot age strictly less than configured maximum, using monotonic time.
+- Default freshness parameter: 5 seconds; explicitly a configurable application policy, not a Lovense API guarantee or empirical safety value.
+- Scope limits: this task does not implement authorization grants, scheduler/deadline handling, adapter dispatch wiring, or prove physical Stop behavior. No device or live-game/account operation occurred.
+- TDD: tests were compiled before implementation and failed on the missing validator; a later wildcard alias test failed before its implementation; final suite passed.
