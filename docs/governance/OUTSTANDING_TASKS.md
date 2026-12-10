@@ -35,14 +35,12 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-D | P0 | Integrate target and authorization policy gates into typed Stop admission before adapter dispatch. | READY | TASK-CORE-001-C COMPLETE | No Stop intent can reach the adapter without one current explicit target and a valid single-use Stop authorization; rejection paths tested offline. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
-| TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
-| TASK-FN-001 | P2 | Build the Fortnite module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
+| TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
 | TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | READY | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
-| TASK-DD-BOOT-001 | P1 | First-time initialize Deadlock module workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |
-| TASK-FN-BOOT-001 | P1 | First-time initialize Fortnite module workspace and task-specific instruction set using approved templates. | READY | TASK-DD-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |
+| TASK-FN-ZB-BOOT-001 | P1 | First-time initialize Fortnite Battle Royale Zero Build workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, mode-specific policy assessment, test plan, checklist, and queue children created and read back. |
 | TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
 
@@ -65,7 +63,7 @@ Append records below. Do not replace previous records.
 - The prior Companion Task Loop — Evening automation was disabled and replaced by the new steward task in the current thread.
 - The older Overwatch–Lovense App Iteration automation remains paused; it is not running concurrently.
 - Hourly/every-four-hours recurrence is unavailable in the current automation scheduler; daily/weekly/monthly are supported.
-- First-time module bootstrap tasks are explicitly queued for Overwatch 2, Deadlock, and Fortnite. They remain READY and unclaimed.
+- First-time module bootstrap tasks are explicitly queued for Overwatch 2 and Fortnite Battle Royale Zero Build. Fortnite Zero Build bootstrap depends on completion of the Overwatch bootstrap.
 - Templates are committed; no module-specific workspace has yet been initialized by this change.
 
 ### TASK-GOV-001 completion — 2026-12-10
@@ -83,7 +81,7 @@ Append records below. Do not replace previous records.
 - The previous Evening loop is paused; the older Overwatch–Lovense App Iteration is also paused.
 - Active automation count read back: 3.
 - No hourly schedule created because the scheduler supports only daily, weekly, and monthly recurring cadences.
-- Module-specific workspaces are not yet initialized; TASK-OW2-BOOT-001, TASK-DD-BOOT-001, and TASK-FN-BOOT-001 remain queued.
+- Module-specific workspaces are not yet initialized; TASK-OW2-BOOT-001 and TASK-FN-ZB-BOOT-001 remain queued.
 
 ### TASK-CORE-001 contract review — 2026-12-10
 
@@ -211,3 +209,11 @@ Append records below. Do not replace previous records.
 - Local Java 21 isolated harness passed 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios with compiler lint warnings treated as errors.
 - Exact byte-identical branch checkout build remains NOT_RUN due unavailable network/checkout in the isolated container.
 - TASK-CORE-001-C COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; TASK-CORE-001-D READY.
+
+
+### User-authorized scope migration — 2026-12-10
+
+- Active game scope is now Overwatch 2 first, followed by Fortnite Battle Royale Zero Build.
+- Superseded game-profile tasks were removed from the active queue; completed core-safety work and its evidence remain unchanged.
+- Fortnite Zero Build receives a distinct mode-specific workspace and task IDs. It depends on the shared bridge contract and Overwatch-first baseline.
+- No standard Battle Royale or other Fortnite mode is implied. No live-game tests or device actuation are authorized by this scope change.
