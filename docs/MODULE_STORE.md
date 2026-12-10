@@ -80,4 +80,4 @@ See GitHub issues:
 - [Program: module-store workstreams](../issues/1)
 - [Shared Lovense LAN/device adapter](../issues/2)
 - [Overwatch 2 adapter](../issues/3)
-- [Fortnite Battle Royale Zero Build adapter](../issues/5)
+- [Fortnite Battle Royale Zero Build adapter](../issues/4)
