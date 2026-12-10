@@ -5,7 +5,7 @@
 - Objective: CORE-CMD-SAFETY.
 - Run 1 / Cycle 37: first-time workspace bootstrap.
 - Current task: TASK-CORE-BOOT-001.
-- Status: IN_PROGRESS pending exact readback of all created files.
+- Status: COMPLETE; all 17 workspace files fetched back with non-empty content and blob identities.
 - Branch: community-development.
 - Constitution: STATE_CONSTITUTION.md v1.1.
 - Module primary governance: v1.0 initialized from approved template.
@@ -23,7 +23,7 @@
 
 ## Completed this cycle
 
-Workspace skeleton and task-specific documents are being created. Do not claim bootstrap completion until all required paths are fetched back and content markers verified.
+Workspace initialized. Seventeen files (including MODULE_MANIFEST.md) were fetched back from community-development and returned non-empty content. Queue marks TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001-A is READY. Primary governance execution checklist records completed bootstrap sections.
 
 ## Known blockers and limitations
 
@@ -36,4 +36,4 @@ Workspace skeleton and task-specific documents are being created. Do not claim b
 
 ## Next action
 
-Finish exact readback of the complete bootstrap bundle, update the queue and module checklist, and write the root YAML footer. Then unblock TASK-CORE-001-A for the typed Stop intent contract.
+Next: complete TASK-CORE-001-A by resolving the typed Stop intent and explicit-target policy semantics. Do not implement the validator/tests in that task. Root YAML footer is updated separately at project root.
