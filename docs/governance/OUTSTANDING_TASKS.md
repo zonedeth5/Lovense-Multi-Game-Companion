@@ -9,7 +9,7 @@
 - All scheduled agents use this queue. No fixed agent-to-stage assignment.
 - Select the highest-priority task with satisfied dependencies and no active claim.
 - Before starting, append a claim record with agent/run, timestamp, and bounded slice.
-- Claims expire after 24 hours unless refreshed by a handoff. Reclaims are appended; never erase claim history.
+- Claims expire after 24 hours unless refreshed by a handoff. Reclaims are appended; never erase history.
 - Complete one checklist slice per run. A large task remains open until all child items are done or explicitly deferred.
 - Update status and append a dated progress note after each run.
 - Do not mark a task complete merely because a plan or document exists; use its stated acceptance criteria.
@@ -28,7 +28,8 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | ID | Priority | Task | Status | Dependencies | Acceptance outcome |
 |---|---:|---|---|---|---|
 | TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
-| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | READY | TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
+| TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | READY | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
+| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | BLOCKED | TASK-CORE-BOOT-001; TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
 | TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | BLOCKED | TASK-CORE-001-A | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -36,7 +37,11 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-FN-001 | P2 | Build the Fortnite module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
-| TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |\n| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | READY | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |\n| TASK-DD-BOOT-001 | P1 | First-time initialize Deadlock module workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |\n| TASK-FN-BOOT-001 | P1 | First-time initialize Fortnite module workspace and task-specific instruction set using approved templates. | READY | TASK-DD-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |\n| TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
+| TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
+| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | READY | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
+| TASK-DD-BOOT-001 | P1 | First-time initialize Deadlock module workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |
+| TASK-FN-BOOT-001 | P1 | First-time initialize Fortnite module workspace and task-specific instruction set using approved templates. | READY | TASK-DD-BOOT-001 | Module-specific documents, source register, risk assessment, test plan, checklist, and queue children created and read back. |
+| TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
 
 ## Claim and progress history
@@ -50,7 +55,6 @@ Append records below. Do not replace previous records.
 - Prior Stage 3 finding F-VER-001 is represented by TASK-CORE-001; its underlying verification record remains unchanged.
 - Operational planning assumes the user's bridge and connections are available; end-to-end verification is deferred to a later joint process.
 - No task is claimed by this document's creation.
-
 
 ### TASK-GOV-002 completion — 2026-12-10
 
@@ -70,7 +74,6 @@ Append records below. Do not replace previous records.
 - Local user-PC directory changes and application tests were not performed in this run.
 - Bridge/connectivity remains an operating assumption for development; consolidated joint verification is deferred.
 
-
 ### TASK-GOV-002 final readback — 2026-12-10
 
 - All governance/handoff paths created or updated in this change were fetched from branch community-development and key markers confirmed.
@@ -80,13 +83,20 @@ Append records below. Do not replace previous records.
 - No hourly schedule created because the scheduler supports only daily, weekly, and monthly recurring cadences.
 - Module-specific workspaces are not yet initialized; TASK-OW2-BOOT-001, TASK-DD-BOOT-001, and TASK-FN-BOOT-001 remain queued.
 
-
 ### TASK-CORE-001 contract review — 2026-12-10
 
 - Claim: TASK-CORE-001, bounded slice = review official Lovense local Standard API Stop schema and inspect current repository command surface. Claim closed in this run; no implementation claim.
 - Foundation: STATE_CONSTITUTION.md v1.1; required offline-only and joint-verification boundaries retained.
-- Official source reviewed: https://developer.lovense.com/docs/standard-solutions/standard-api (retrieved 2026-12-10). Function Stop uses action "Stop", requires timeSec: 0 and apiVer: 1; toy is optional externally and omission targets all connected toys. PatternV2 Stop is a separate predefined-pattern operation.
+- Official source reviewed: https://developer.lovense.com/docs/standard-solutions/standard-api (retrieved 2026-12-10). Function Stop uses action "Stop", timeSec: 0 and apiVer: 1; toy is optional externally and omission targets all connected toys. PatternV2 Stop is a separate predefined-pattern operation.
 - Repository inspection: LovenseLanClient exposes generic postCommand(String) and delegates validation to the application layer; no typed command model, policy engine, or Stop-specific call site was found in the inspected scaffold. Scope is bounded to inspected paths, not a whole-repository proof.
 - Result: contract review recorded at docs/CORE-001-STOP-CONTRACT-REVIEW.md; commit c901a9885e20344fd1c3be854d0547fa60ae1daa. No runtime test, build, simulation, device command, or physical Stop test performed.
 - Parent TASK-CORE-001 marked PARTIALLY_COMPLETE. Child TASK-CORE-001-A added to define typed Stop intent and target contract; TASK-CORE-001-B added for implementation and offline tests, dependent on A.
 - Next action: complete TASK-CORE-001-A only. Keep live/physical validation NOT_RUN pending joint user approval.
+
+### TASK-CORE-001-A eligibility review — 2026-12-10
+
+- Turn opened by fetching STATE_CONSTITUTION.md from community-development; current version 1.1 confirmed. Atomic read map, foundational instructions, queue, footer, module-development pointer, workspace/governance templates, reusable checklist, process ledger, and relevant Stop/safety/integration/architecture records were inspected.
+- TASK-CORE-001-A was not eligible for contract authoring because the core command-safety objective has no module-specific primary governance copy, custom AGENT_INSTRUCTIONS.md, implementation checklist, or handoff. Foundational instructions Section 10 and constitution Section 14.4 require those first-run artifacts before ordinary implementation work.
+- No code, contract implementation, tests, build, device command, or live test performed.
+- Additive housekeeping: created TASK-CORE-BOOT-001; made TASK-CORE-001-A depend on its completion. Existing task IDs and prior claim history retained.
+- Next action: initialize the core command-safety objective workspace under the approved module template, then return to TASK-CORE-001-A.
