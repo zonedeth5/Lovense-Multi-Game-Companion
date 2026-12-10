@@ -85,3 +85,24 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Track actual allocation when measurable, candidate adoption, repeated-work reduction, acceptance-test performance, and capability/safety non-regression across later runs.
 - **Status:** PROPOSED; no measured efficiency gain claimed.
 - **Adoption scope:** Current project, with future cross-module reuse only after review.
+
+
+### PI-2026-12-10-003 — Module-specific instruction bundles and atomic read map
+- **Category:** SKILLS_AND_AGENT_METHODS; DOCUMENTATION_AND_REUSE; TOOLING_AND_AUTOMATION
+- **Origin:** User-directed governance refinement, 2026-12-10.
+- **Proposal:** Give each module/large objective its own immutable primary governance copy, custom AGENT_INSTRUCTIONS.md, atomic read map, skill routing matrix, and explicit first-run bootstrap checklist.
+- **Expected benefit:** Reduce cross-module instruction contamination and repeated token ingestion while preserving all binding rules.
+- **Guardrail:** The module primary governance document has exactly one autonomous edit region: its append-only execution checklist. Other changes require user-approved successor versions.
+- **Evaluation:** First-run completeness, pointer-resolution rate, per-turn read volume, missed-invariant rate, and agent compliance receipts over repeated runs.
+- **Status:** PROPOSED; templates committed, adoption not yet demonstrated.
+- **Adoption scope:** Per-module, with project-wide template reuse.
+
+### PI-2026-12-10-004 — Bounded housekeeping and planning budget
+- **Category:** TOOLING_AND_AUTOMATION; RESOURCE_AND_PERFORMANCE; SKILLS_AND_AGENT_METHODS
+- **Origin:** User-directed governance refinement, 2026-12-10.
+- **Proposal:** Target 87.5% product execution, 2% planning, 9.5% process improvement, and 0.5% queue/checklist housekeeping.
+- **Expected benefit:** Preserve task momentum while ensuring unfinished work becomes explicit child tasks and governance state remains consistent.
+- **Guardrail:** These are planned allocation targets, not measurable runtime telemetry unless the environment exposes actual token/compute accounting.
+- **Evaluation:** Track incomplete parent tasks with correctly seeded child tasks, orphaned checklist items, stale claims, and queue consistency.
+- **Status:** PROPOSED.
+- **Adoption scope:** All project modules and scheduled loops.
