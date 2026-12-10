@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 38
   turn: "UNKNOWN"
-  current_step: "TASK-CORE-001-A completed: defined v1 typed command-intent and explicit-target Stop contract; contract/checklist/handoff/governance/queue readback pending final fetch-back"
-  status: "TASK_CORE_001_A_COMPLETE; TASK_CORE_001_B_READY; CONTRACT_DEFINITION_COMPLETE; FINAL_READBACK_PENDING"
+  current_step: "TASK-CORE-001-A completed: v1 typed command-intent and explicit-target Stop contract defined; contract, checklist, handoff, module governance, queue, and footer fetched back and acceptance markers verified"
+  status: "TASK_CORE_001_A_COMPLETE; TASK_CORE_001_B_READY; CONTRACT_DEFINITION_COMPLETE; REPOSITORY_READBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -58,7 +58,7 @@ yaml_persistence_state_footer:
     prompts: "two task-specific product loops plus dedicated governance steward; last readback verified in prior cycle"
   evidence:
     workspace_files: "17_OF_17_FETCH_BACK_VERIFIED_IN_CYCLE_37; CONTRACT_AND_CHECKLIST_UPDATED_CYCLE_38"
-    repository_governance_writes: "TASK_CORE_001_A_CONTRACT_CHECKLIST_HANDOFF_QUEUE_AND_MODULE_GOVERNANCE_WRITTEN; FINAL_READBACK_PENDING"
+    repository_governance_writes: "TASK_CORE_001_A_CONTRACT_CHECKLIST_HANDOFF_QUEUE_AND_MODULE_GOVERNANCE_READBACK_VERIFIED; pre-footer commit a5573be7a56d6fb555bd859324e7c2f0f8fd9d8a"
     local_user_machine_changes: "NOT_PERFORMED"
     tests: "NOT_RUN; no build, validator tests, or simulation executed"
     implementation: "NOT_STARTED; contract v1.0 defined; validator and offline tests pending"
