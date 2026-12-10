@@ -2,11 +2,11 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 40
-  turn: "UNKNOWN"
-  current_step: "TASK-CORE-001-C completed: exact-action single-use authorization grant validator, finite monotonic lifetime, explicit shared replay registry, Macaroons/RFC 9449 research ingestion, claim-ledger entry SCI-2026-12-10-005, and Merkle provenance candidate PI-2026-12-10-006 recorded; isolated Java 21 harness 1,088 grant assertions / 16 scenarios plus 44 target assertions / 10 scenarios; final fetch-back VERIFIED for all 17 changed paths"
-  status: "TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
-  branch: "community-development"
+  cycle: 41
+  turn: "3"
+  current_step: "Scope migration to Overwatch 2 and Fortnite Battle Royale Zero Build; previous core work preserved. TASK-CORE-001-C completed: exact-action single-use authorization grant validator, finite monotonic lifetime, explicit shared replay registry, Macaroons/RFC 9449 research ingestion, claim-ledger entry SCI-2026-12-10-005, and Merkle provenance candidate PI-2026-12-10-006 recorded; isolated Java 21 harness 1,088 grant assertions / 16 scenarios plus 44 target assertions / 10 scenarios; final fetch-back VERIFIED for all 17 changed paths"
+  status: "GAME_SCOPE_MIGRATION_IN_PROGRESS; OVERWATCH_FIRST_FORTNITE_ZERO_BUILD_SECOND; TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
+  branch: "scope-fortnite-zero-build"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md"
@@ -42,7 +42,7 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-C; exact-action authorization grant validator, monotonic expiry, and shared replay registry"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    next_queue_task: "TASK-CORE-001-D"
+    next_queue_task: "TASK-OW2-BOOT-001"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
@@ -68,5 +68,5 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md PI-2026-12-10-006; Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED"
   next_turn:
-    step: "TASK-CORE-001-D: integrate target and authorization policy gates into typed Stop admission before adapter dispatch"
-    scope: "one bounded offline implementation slice; wire StopTargetValidator and AuthorizationGrantValidator into typed Stop admission; prove rejection before adapter dispatch for missing/stale/mismatched targets, missing/mismatched/expired/consumed grants, and shared-registry replay; no device actuation or live-game/account operation"
+    step: "TASK-OW2-BOOT-001: initialize the Overwatch 2 module workspace and task-specific governance bundle"
+    scope: "Overwatch 2 first; Fortnite Battle Royale Zero Build second; standardize shared provider lifecycle, event contracts, normalization, compatibility, reliability, and bridge adapter boundaries; offline/synthetic work only; no autonomous live-game/account tests or device actuation"
