@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 37
   turn: "UNKNOWN"
   current_step: "TASK-CORE-BOOT-001 completed: initialized core command-safety objective workspace, task-specific governance, source register, architecture/contract, safety assessment, offline test plan, and handoff; all 17 workspace paths fetched back"
-  status: "CORE_BOOTSTRAP_COMPLETE; TASK_CORE_001_A_READY; QUEUE_AND_FOOTER_READBACK_PENDING"
+  status: "CORE_BOOTSTRAP_COMPLETE; TASK_CORE_001_A_READY; QUEUE_AND_FOOTER_READBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -58,7 +58,7 @@ yaml_persistence_state_footer:
     prompts: "two task-specific product loops plus dedicated governance steward; last readback verified in prior cycle"
   evidence:
     workspace_files: "17_OF_17_FETCH_BACK_VERIFIED"
-    repository_governance_writes: "QUEUE_AND_MODULE_GOVERNANCE_READBACK_VERIFIED; FOOTER_WRITE_PENDING"
+    repository_governance_writes: "QUEUE_MODULE_GOVERNANCE_AND_FOOTER_READBACK_VERIFIED"
     local_user_machine_changes: "NOT_PERFORMED"
     tests: "NOT_RUN; no build, validator tests, or simulation executed"
     implementation: "NOT_STARTED; typed command contract draft only"
