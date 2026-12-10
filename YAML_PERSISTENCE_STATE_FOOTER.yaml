@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 34
   turn: "UNKNOWN"
   current_step: "Governance transition committed; scheduled task prompts updated and read back"
-  status: "GOVERNANCE_AND_AUTOMATIONS_UPDATED; HANDOFF_COMMITTED; READBACK_PENDING"
+  status: "GOVERNANCE_AND_AUTOMATIONS_UPDATED; HANDOFF_COMMITTED; READBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
