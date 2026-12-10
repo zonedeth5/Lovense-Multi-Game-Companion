@@ -65,3 +65,69 @@ All changes are additive by default. Existing evidence and history are preserved
 - The diagnostic does not prove game integration, event streaming, or control functionality.
 - Game modules other than the LAN diagnostic remain unverified.
 - This constitution is a project governance document, not evidence that GitHub branch protections or local filesystem permissions have been configured.
+
+## 12. Agent development isolation and test authorization
+
+This section is an approved governance amendment dated 2026-12-10. It applies to every agent, scheduled task, contributor workflow, module, and research prototype. It supplements Sections 2, 5, 7, 8, 9, and 10; it does not weaken the Lovense bridge boundary, device-consent requirements, or game-platform compliance gate.
+
+### 12.1 Offline-first, siloed development
+
+- All candidate technical approaches may be researched, prototyped, implemented, compared, and stress-tested only in an isolated offline development environment.
+- Keep each approach in its own sandbox, branch, package, or test fixture until it passes its own acceptance gates. Do not let a prototype acquire live-game, live-account, device, or production permissions.
+- Candidate vectors may include user-directed/manual input, documented APIs, external audio, offline video/screen analysis, OCR, computer vision, peripheral/sensor data, local application instrumentation, static game-file analysis, event logs, network-protocol research, multimodal fusion, statistical baselines, machine learning, local simulators, and synthetic event injection.
+- A candidate may be retained for offline study even when its eventual live-use disposition is REVIEW_REQUIRED, LIVE_DISABLED, REJECTED_LIVE, or otherwise high-risk. Its risk classification must remain attached to the prototype and its outputs.
+- High-risk or prohibited live-game vectors may be represented with mock interfaces, synthetic targets, recorded fixtures, or non-operational demonstrations. Do not build or provide operational functionality for anti-cheat evasion, unauthorized process interference, protected-service spoofing, credential/session theft, traffic manipulation against a live game, or concealment of unauthorized behavior.
+- No prototype may silently transition from offline to live operation. Offline success is not evidence of permission, interoperability, or safety in a live game.
+
+### 12.2 Game files and account boundary
+
+- Do not launch a game, attach to a live game process, interact with a live game session, sign in to or operate the user's game account, or run a test against a live game environment as an autonomous agent.
+- Do not directly inspect, modify, execute, patch, or instrument the user's original installed game files or account state.
+- When static examination of user-provided game files is useful, first create a separate, safely staged copy for offline, read-only examination. Preserve the originals unchanged; record source, copy method, timestamps, and hashes when feasible. Never execute copied game binaries or use the copy as a route to access a live service.
+- Keep proprietary game files, account identifiers, tokens, and private captures out of public repositories and public issue trackers. Commit only non-sensitive descriptions, schemas, synthetic fixtures, and reproducible test harnesses.
+- A live confirmation test may be considered only when the user and agent are present together and the user explicitly approves that specific test after reviewing its purpose, data source, expected behavior, account/game-policy risk, safety controls, and rollback/stop procedure. Approval for one test does not authorize another.
+- Until that joint confirmation gate is satisfied, mark live validation NOT_RUN or BLOCKED. Never infer approval from possession of files, prior account access, an earlier test, or a general request to build prototypes.
+
+### 12.3 Per-game risk and release gate
+
+- Maintain a separate, dated policy assessment for every game and every materially different data source/output combination.
+- Technical feasibility, passive collection, external capture, user ownership of a file, or offline prototype success does not establish Terms of Service permission.
+- Keep the existing technical-method classification, ToS-risk classification, and implementation disposition as separate fields. ToS risk is a hard gate, not a score that can be offset by performance.
+- Only a separately reviewed, user-approved confirmation test can move a candidate from offline-only evaluation toward live consideration. If publisher policy is ambiguous, keep the live disposition disabled pending authoritative clarification.
+
+## 13. Agent loop continuity and research ingestion
+
+### 13.1 Mandatory document-first orientation
+
+At the beginning of every agent turn, scheduled run, or resumed workflow, the agent must fetch and read the current branch version of `STATE_CONSTITUTION.md` before researching, coding, testing, or modifying any other project artifact. Then read the latest handoff and the exact relevant module, safety, integration, and evidence records. If the constitution cannot be retrieved, stop project mutations and report the blocker. Do not rely on a prior chat summary as a substitute for the current committed document.
+
+### 13.2 Research source hierarchy
+
+For each bounded research cycle, use relevant sources in this order where available:
+1. Current official product, platform, API, and publisher documentation.
+2. Peer-reviewed papers, systematic reviews, and technically detailed white papers.
+3. Reproducible open-source projects and their tests, pinned to inspected revisions.
+4. Relevant knowledge bases, technical standards, issue trackers, and engineering documentation.
+5. Forums and practitioner discussions as discovery leads or evidence of reported experience, never as sole proof of policy or technical correctness.
+
+Record the source URL, title, author/organization, publication or revision date, retrieval date, exact claim used, scope, assumptions, evidence class, limitations, and counterevidence. Cross-check forum claims against primary sources or reproducible artifacts where possible.
+
+### 13.3 White-paper ingestion and quantitative translation
+
+Each research run should identify and ingest at least one relevant paper, systematic review, or white paper when a suitable source exists. "Ingest" means create a concise, cited research note that captures the paper's taxonomy, methods, datasets, metrics, findings, limitations, and relevance; it does not mean copying a copyrighted paper into the repository.
+
+Translate useful methods into a project-specific evaluation plan. For event-detection and multimodal approaches, consider at minimum:
+- Precision, recall, F1, false-positive rate, false-negative rate, and event-level detection delay.
+- Calibration (Brier score or expected calibration error), confidence intervals, and abstention/unknown behavior.
+- Temporal alignment error and modality synchronization quality.
+- Robustness under noise, occlusion, missing modalities, dropped frames, altered audio, and domain shift.
+- Latency (p50/p95), CPU/GPU/memory use, and power/resource cost where measurable.
+- Privacy, data minimization, reproducibility, licensing, maintainability, and per-game policy risk.
+
+Define ground truth, dataset splits, baseline methods, thresholds, and acceptance criteria before running comparisons. Report raw counts and uncertainty alongside aggregate metrics. Do not invent quantitative findings from a paper or claim that its reported results transfer to this product. Label project-specific weights and thresholds as proposed until evaluated on the project's own offline fixtures.
+
+### 13.4 One-step execution and persistence
+
+Keep the established loop: orient, decompose, investigate, challenge, verify, synthesize, and compile state. Execute one bounded objective per turn/cycle; preserve competing implementations and rejected candidates; distinguish VERIFIED, USER-REPORTED, INFERRED, NOT_RUN, and BLOCKED; and distinguish definition, derivation, observation, simulation, empirical, and external evidence. Simulation and literature review are not live empirical verification.
+
+At the end of every user-visible project turn and every scheduled run, emit the complete YAML state-persistence footer using the current repository template `YAML_PERSISTENCE_STATE_FOOTER.yaml`. Preserve all required fields; use UNKNOWN or NOT_RUN rather than inventing counters, results, hashes, or telemetry. A missing footer is a workflow defect to be recorded and corrected in the next additive update.
