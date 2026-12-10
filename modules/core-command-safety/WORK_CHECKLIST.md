@@ -13,12 +13,12 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 ## Tier 2 — Workstreams
 
 ### A. Contract and domain model
-- [ ] CORE-CON-001 — Define command kind, schema version, parameters, and immutable intent fields.
-- [ ] CORE-CON-002 — Define validated target identity, discovery generation, timestamp, expiry, and stale-target behavior.
-- [ ] CORE-CON-003 — Define authorization evidence and explicit user action binding.
-- [ ] CORE-CON-004 — Define Stop intent and Function Stop mapping; distinguish PatternV2 Stop.
-- [ ] CORE-CON-005 — Define Stop-only timeSec=0 sentinel; prohibit indefinite activation.
-- [ ] CORE-CON-006 — Define result states and stable rejection/error codes.
+- [x] CORE-CON-001 — Define command kind, schema version, parameters, and immutable intent fields.
+- [x] CORE-CON-002 — Define validated target identity, discovery generation, timestamp, expiry, and stale-target behavior.
+- [x] CORE-CON-003 — Define authorization evidence and explicit user action binding.
+- [x] CORE-CON-004 — Define Stop intent and Function Stop mapping; distinguish PatternV2 Stop.
+- [x] CORE-CON-005 — Define Stop-only timeSec=0 sentinel; prohibit indefinite activation.
+- [x] CORE-CON-006 — Define result states and stable rejection/error codes.
 
 ### B. Policy and state machine
 - [ ] CORE-POL-001 — Validate target exists in current discovery snapshot and is not wildcard/all-toy.
