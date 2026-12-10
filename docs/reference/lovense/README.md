@@ -23,9 +23,9 @@ The project constitution and `docs/LOVENSE_INTEGRATION.md` remain authoritative 
 
 The upstream Standard API page documents the local-application request as HTTPS to `https://{domain}:{httpsPort}/command`, with mobile `domain` and `httpsPort` described as callback-provided. Its Game Mode section separately instructs the user to enter the Remote app's local IP address and says the same command list applies.
 
-The project also contains a user-supplied diagnostic record reporting a successful **HTTP** `POST /command` `GetToys` request to `192.168.1.39:20010`. That is user-reported empirical transport evidence for that specific endpoint and request, but it does not establish that the endpoint is the same documented HTTPS service or that other commands work there.
+The project contains a user-supplied diagnostic record reporting a successful **HTTP** `POST /command` `GetToys` request to `192.168.1.39:20010`. Per the user's implementation instruction, the Java client now assumes the same configured phone LAN address and port are reachable over **HTTPS**. This HTTPS transport is an implementation assumption, not an empirical result; the historical HTTP observation remains unchanged in its diagnostic record.
 
-Do not silently reconcile these different transport observations. Preserve HTTPS certificate validation for any HTTPS endpoint; do not silently change the verified HTTP endpoint to HTTPS or disable TLS validation. Treat the observed HTTP endpoint as a separately identified, user-reported local Game Mode endpoint pending official confirmation of its exact contract.
+The Java client uses the `https://` scheme, normal JVM certificate-chain and hostname validation, and no HTTP fallback or trust-all TLS behavior. HTTPS handshake and `GetToys` success at this endpoint remain to be tested.
 
 ## Implementation constraints
 
