@@ -1,0 +1,77 @@
+# Process Improvement Ledger
+
+**Version:** 1.0  
+**Allocation:** Approximately 10% of available compute per run/cycle.  
+**Protected boundary:** This ledger may improve the work process; it cannot amend foundational documents or make product goal/design decisions.
+
+## Purpose
+
+Operate as an enablement/HR function for the project: discover, organize, evaluate, preserve, and make reusable the methods, skills, and knowledge that help agents execute the application work more effectively. Product goals, feature breadth, design priorities, and capability tradeoffs remain outside this ledger's authority.
+
+## 1. Ten-percent allocation
+
+- Reserve approximately 10% of each run/cycle's available reasoning and tool budget for process improvement.
+- The remaining approximately 90% advances the selected product task.
+- If the run is too constrained to allocate a full 10%, record the actual allocation; never fabricate compute accounting.
+- Process work must not block or replace the primary task. It may be deferred and carried to the next run.
+- Base candidate improvements on claims ingested, implementation experience, defects, measurable friction, and lessons from inspected forked repositories, open-source projects, forums, knowledge bases, standards, official docs, and papers.
+
+## 2. Improvement categories
+
+Use one or more categories; add new categories when needed.
+
+1. MATHEMATICAL_TRANSFORMS — transforms, mappings, coordinate changes, normalization, signal processing, optimization, complexity reduction, formal methods.
+2. SKILLS_AND_AGENT_METHODS — reusable skills, prompts, checklists, decomposition methods, tool-routing, research/verification procedures.
+3. DOMAIN_SPECIFIC_KNOWLEDGE — game/application semantics, supported APIs, event taxonomies, device/bridge behavior, platform constraints.
+4. ARCHITECTURE_AND_DESIGN_PATTERNS — module boundaries, adapters, state machines, interfaces, caching, fault isolation, extension patterns.
+5. TOOLING_AND_AUTOMATION — scripts, build/test harnesses, repository workflows, task queue automation, local developer experience.
+6. TESTING_AND_EVALUATION — synthetic fixtures, metrics, baselines, property tests, fuzzing, regression methods, benchmark design.
+7. RESEARCH_AND_SOURCE_DISCOVERY — search strategies, source ranking, literature ingestion, reproducibility, provenance capture.
+8. SAFETY_PRIVACY_AND_POLICY — fail-closed patterns, consent, minimization, policy gates, threat modeling, recovery.
+9. DOCUMENTATION_AND_REUSE — templates, module cloning, onboarding, changelogs, handoff and compatibility records.
+10. RESOURCE_AND_PERFORMANCE — latency, memory, CPU/GPU, build time, developer effort, cost and efficiency improvements.
+
+## 3. Required improvement record
+
+Every candidate receives a stable ID and records:
+- Candidate ID, date, category, originating task/run/cycle.
+- Source claims and provenance: exact URLs, pinned repository revisions, paper metadata, forum/KB links, or internal artifact paths.
+- Observed friction/problem and the exact process step affected.
+- Proposed change and mechanism of action.
+- Expected benefit and measurable metric.
+- Risks, capability regressions, assumptions, counterexamples, and falsifiers.
+- Baseline, test design, fixed scenarios, and acceptance thresholds.
+- Simulation runs/raw results if the change may involve tradeoffs.
+- Status: PROPOSED, IN_REVIEW, REJECTED, SYNTHETICALLY_VERIFIED_PROCESS_ENHANCEMENT, ACCEPTED_FOR_REUSE, or DEFERRED.
+- Adoption scope: turn-specific, task-specific, cycle-specific, module-specific, or cross-project.
+- Exact skill/document/artifact where the improvement is implemented and readback evidence.
+
+## 4. Evaluation and promotion
+
+- Prefer additive improvements that preserve or increase capability, safety, reliability, and auditability.
+- Never auto-promote from plausibility, agent consensus, citation count, or one favorable simulation.
+- For a change with no capability tradeoff, use a bounded A/B comparison or deterministic acceptance test where practical; retain rejected candidates.
+- For any economic/resource optimization that may sacrifice a capability, simulate over multiple turns and independent scenario families against a fixed baseline. Predefine non-regression constraints and measure the possibly sacrificed capabilities directly.
+- A candidate may be labelled SYNTHETICALLY_VERIFIED_PROCESS_ENHANCEMENT only after the multi-turn synthetic gate passes and raw outputs are retained. This is not empirical verification and does not authorize a foundational change or product tradeoff.
+- Accepted gains may be pointed to from task-, turn-, cycle-, or module-specific skill bundles for efficient adoption. Do not copy large skill text repeatedly when a stable pointer suffices.
+- Foundational documents are immutable to this process. A future module's successor foundation may incorporate reviewed gains only through an explicit user-approved flattening/migration step.
+
+## 5. Current ledger entries
+
+### PI-2026-12-10-001 — Generic queue-driven agent loop
+- **Category:** SKILLS_AND_AGENT_METHODS; TOOLING_AND_AUTOMATION; DOCUMENTATION_AND_REUSE
+- **Origin:** User-directed governance redesign, 2026-12-10.
+- **Proposal:** Replace fixed stage-specific automation prompts with one shared task-queue operating method.
+- **Expected benefit:** Agents can progress whichever implementation checklist item is ready; fewer artificial stage boundaries and more continuity.
+- **Evaluation:** Automation prompt readback and future queue completion records. No performance improvement claimed yet.
+- **Status:** PROPOSED pending observed scheduled-run outcomes.
+- **Adoption scope:** Cross-project process candidate; current project only until evaluated.
+
+### PI-2026-12-10-002 — Protected foundation and successor-module flattening
+- **Category:** DOCUMENTATION_AND_REUSE; SKILLS_AND_AGENT_METHODS
+- **Origin:** User-directed governance redesign, 2026-12-10.
+- **Proposal:** Keep foundational docs outside autonomous improvement; carry reviewed gains into the next module's successor foundation through an explicit mapping.
+- **Expected benefit:** Prevent governance drift while allowing useful process knowledge to accumulate.
+- **Evaluation:** Audit future module clones for source pointers, preserved invariants, and approved carry-forward map.
+- **Status:** PROPOSED.
+- **Adoption scope:** Module-specific and future cross-project reuse after review.
