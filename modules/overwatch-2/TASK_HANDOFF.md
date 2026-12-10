@@ -11,7 +11,7 @@
 - Claimed TASK-OW2-BOOT-001.
 - Reviewed official Overwolf GEP overview, API reference, and Overwatch supported-game page.
 - Reviewed Blizzard EULA search result, Overwatch third-party software statement, and Defense Matrix article.
-- Created initial module governance, custom instructions, brief, foundation, README, checklist, source register, architecture overview, threat model, policy assessment, test plan, and process-adoption map.
+- Created module governance, custom instructions, brief, foundation, README, compatibility/changelog, checklist, source register, architecture overview and event-envelope draft, threat model, policy assessment, test plan, process-adoption map, and queue child tasks.
 
 ## Evidence and limitations
 - Official Overwolf page is labelled "Overwatch"; exact Overwatch 2 game ID/product mapping and current event-status response remain NOT_RUN.
@@ -21,5 +21,13 @@
 - No application code, local tests, build, game launch, account access, provider connection, device command, or physical test was performed.
 - Process improvement: PI-2026-12-10-006 remains deferred; no Merkle implementation or benchmark.
 
+## Final bootstrap result
+
+- TASK-OW2-BOOT-001 acceptance satisfied: workspace, protected primary governance, custom instructions, brief, module foundation, checklist, source register, architecture/event-envelope draft, policy assessment, threat model, test plan, process-adoption map, compatibility/changelog, queue children, and root footer created and read back.
+- G07 is explicitly deferred: actual synthetic fixture files, measured baselines, and execution belong to TASK-OW2-TEST-001 after contract reconciliation. The test plan and fixture families are defined.
+- Overwolf exact game ID/current GEP health remains NOT_RUN; source/policy implementation gates remain open.
+- No code, build, local test, live provider, game/account action, or device command was performed.
+
 ## Next bounded action
-Complete bootstrap queue decomposition and verify every new path by fetching it from community-development; then update the root YAML footer.
+
+TASK-OW2-SRC-001 — verify exact Overwatch 2 identity/Game ID and query official Overwolf GEP health. No other work is authorized by this handoff.
