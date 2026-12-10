@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 34
   turn: "UNKNOWN"
   current_step: "Module-specific governance, custom instructions, atomic read map, skills, and budget rules installed"
-  status: "MODULE_GOVERNANCE_TEMPLATES_COMMITTED; AUTOMATIONS_UPDATED; READBACK_PENDING"
+  status: "MODULE_GOVERNANCE_TEMPLATES_COMMITTED; AUTOMATIONS_UPDATED; READBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -38,7 +38,7 @@ yaml_persistence_state_footer:
     evening: "Companion Task Loop — Evening; disabled; replaced by Governance Queue Steward"
     governance_steward: "Governance Queue Steward; enabled; daily; current thread"\n    old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"\n    cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"\n    prompts: "task-specific product instructions plus dedicated governance steward"
   evidence:
-    repository_governance_writes: "WRITE_SUCCEEDED; final readback pending"
+    repository_governance_writes: "READBACK_VERIFIED"
     automation_updates: "WRITE_SUCCEEDED; final prompt/state readback pending"
     local_user_machine_changes: "NOT_PERFORMED; no local desktop filesystem action available in this run"
     tests: "NOT_RUN"
