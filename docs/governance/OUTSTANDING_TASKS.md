@@ -31,7 +31,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | COMPLETE | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
 | TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | COMPLETE | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract v1.0 defines typed intent, current explicit target, exact-action authorization, Stop sentinel, lifecycle/rejection states, and fail-closed uncertain outcomes; exact readback verified. |
 | TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | COMPLETE | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale/wildcard/duplicate targets rejected; valid explicit target accepted; 44 offline assertions and raw results retained. |
-| TASK-CORE-001-C | P0 | Implement exact-action, single-use authorization-grant validation and finite monotonic grant lifetime. | READY | TASK-CORE-001-B COMPLETE | Only an unexpired, unconsumed grant bound to the exact command, target, and parameters can pass; expiry boundaries and replay rejection tested offline. |
+| TASK-CORE-001-C | P0 | Implement exact-action, single-use authorization-grant validation and finite monotonic grant lifetime. | CLAIMED | TASK-CORE-001-B COMPLETE | Only an unexpired, unconsumed grant bound to the exact command, target, and parameters can pass; expiry boundaries and replay rejection tested offline. |
 | TASK-CORE-001-D | P0 | Integrate target and authorization policy gates into typed Stop admission before adapter dispatch. | READY | TASK-CORE-001-C COMPLETE | No Stop intent can reach the adapter without one current explicit target and a valid single-use Stop authorization; rejection paths tested offline. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -180,3 +180,14 @@ Append records below. Do not replace previous records.
 - Final offline suite: Java 21; 44 assertions across 10 scenarios; exit 0; stderr empty.
 - TASK-CORE-001-B remains COMPLETE; parent TASK-CORE-001 remains PARTIALLY_COMPLETE.
 - Next bounded task: TASK-CORE-001-C — exact-action single-use authorization-grant validator and finite monotonic grant lifetime.
+
+
+### TASK-CORE-001-C claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS for one bounded slice: implement a transport-independent exact-action authorization grant value model and single-use validator, with deterministic offline tests.
+- Agent/run: ChatGPT inline executor; Run 1 / Cycle 40; exact wall-clock time unavailable.
+- Inputs: STATE_CONSTITUTION.md v1.1; module contract v1.0; current target validator and deterministic Java test harness; queue/handoff/checklist.
+- Expected outputs: immutable grant and intent-binding types; finite configurable monotonic grant lifetime; exact command ID, kind, target/snapshot, and canonical parameter binding; atomic single-use consumption; explicit expiry and replay rejection; raw red/green test results.
+- Non-goals: no UI consent capture, no command admission/adapter integration (TASK-CORE-001-D), no device actuation, no live game/account operation, and no physical verification.
+- Safety: offline synthetic fixtures only; authorization grant is a policy token model, not evidence of user consent unless created by a future trusted UI/service.
+- Provenance process note: user requested stronger provenance via Merkle trees/root hashing while recognizing consolidation overhead. Treat roots as integrity commitments, not truth proofs; preserve source lineage and raw manifests; evaluate batched checkpoints as a process candidate, not a core-governance amendment.
