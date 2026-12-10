@@ -29,8 +29,8 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 |---|---:|---|---|---|---|
 | TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
 | TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | COMPLETE | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
-| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | READY | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
-| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | BLOCKED | TASK-CORE-001-A | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
+| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | COMPLETE | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract v1.0 defines typed intent, current explicit target, exact-action authorization, Stop sentinel, lifecycle/rejection states, and fail-closed uncertain outcomes; exact readback verified. |
+| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | READY | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -132,3 +132,13 @@ Append records below. Do not replace previous records.
 - Inputs: current STATE_CONSTITUTION.md v1.1 (blob f3b94d29150b5e679bb214a4f80d69a09294906d); module primary governance v1.0; custom instructions; source register; draft contract; threat model; policy assessment; test plan; prior official Stop review.
 - Expected output: revised transport-independent command-intent contract with explicit types, target snapshot/freshness rules, exact-action authorization binding, idempotency/replay behavior, Stop mapping and scheduling semantics, result/rejection taxonomy, uncertain-delivery recovery, and unresolved evidence gaps.
 - Safety: offline contract definition only; no validator implementation, tests, build, device command, live-game/account action, or physical verification.
+
+
+### TASK-CORE-001-A completion — 2026-12-10
+
+- Claim closed: Run 1 / Cycle 38, documentation/contract-definition slice only.
+- Artifact: modules/core-command-safety/architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0. Contract defines typed v1 kinds, immutable intent envelope, explicit target/snapshot freshness, exact-action single-use authorization, monotonic expiry, duplicate/replay protection, bounded queue/Stop priority, Function Stop mapping, lifecycle and stable rejection reasons, uncertainty latch, and manual recovery.
+- Readback: contract, checklist, handoff, and module primary governance execution record fetched back from community-development. Queue update itself and root footer remain to be fetched back after final updates.
+- Evidence: DEFINITION; repository document persistence VERIFIED after readback. Implementation, tests, build, simulation, device commands, and physical/live verification NOT_RUN.
+- Open parameters retained rather than invented: numerical freshness/grant/deadline values and actual adapter cancellation capability.
+- Next: TASK-CORE-001-B is READY. Parent TASK-CORE-001 remains PARTIALLY_COMPLETE until validator and offline tests satisfy its acceptance criteria.
