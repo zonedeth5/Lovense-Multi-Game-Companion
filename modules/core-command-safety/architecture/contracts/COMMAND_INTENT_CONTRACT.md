@@ -143,7 +143,7 @@ Stable rejection reasons (minimum v1 set):
 - `ACTIVATION_DURATION_INVALID`
 - `COOLDOWN_ACTIVE`
 - `QUEUE_FULL`
-- `UNCERTAIN_STATE_LATCHED)
+- `UNCERTAIN_STATE_LATCHED
 - `TRANSPORT_UNAVAILABLE`
 
 Terminal cancellation reasons include `PREEMPTED_BY_STOP`, `TARGET_SNAPSHOT_EXPIRED`, `TARGET_GENERATION_CHANGED`, `AUTHORIZATION_EXPIRED_BEFORE_DISPATCH`, `USER_CANCELLED`, and `APPLICATION_SHUTDOWN`. Implementations may add reasons but must not collapse distinct causes into a generic success state.
