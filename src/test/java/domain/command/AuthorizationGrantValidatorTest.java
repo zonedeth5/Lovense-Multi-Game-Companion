@@ -22,10 +22,11 @@ public final class AuthorizationGrantValidatorTest {
         rejectsFutureIssuedGrant();
         rejectsOverlongAndInvalidGrantLifetimes();
         rejectsInvalidLifetimeConfiguration();
+        rejectsMonotonicClockRegression();
         concurrentConsumptionAllowsExactlyOneUse();
         rejectsWhenReplayCacheIsFullAndPrunesExpiredEntries();
         computesStableDomainSeparatedGrantDigest();
-        System.out.println("PASS: " + checks + " assertions across 14 authorization-grant scenarios");
+        System.out.println("PASS: " + checks + " assertions across 15 authorization-grant scenarios");
     }
 
     private static void rejectsMissingGrantAndBinding() {
@@ -74,8 +75,7 @@ public final class AuthorizationGrantValidatorTest {
                         new StopTargetValidator.TargetRef(target.toyId(), "snapshot-2", target.generation()), original.parametersSha256()),
                 new AuthorizationGrantValidator.CommandBinding("v1", original.commandId(), original.kind(),
                         new StopTargetValidator.TargetRef(target.toyId(), target.snapshotId(), 8), original.parametersSha256()),
-                new AuthorizationGrantValidator.CommandBinding("v1", original.commandId(), original.kind(), target, "b".repeat(64)),
-                new AuthorizationGrantValidator.CommandBinding("v2", original.commandId(), original.kind(), target, original.parametersSha256())
+                new AuthorizationGrantValidator.CommandBinding("v1", original.commandId(), original.kind(), target, "b".repeat(64))
         );
         for (var mismatch : mismatches) {
             expect(AuthorizationGrantValidator.Rejection.GRANT_BINDING_MISMATCH,
@@ -114,6 +114,13 @@ public final class AuthorizationGrantValidatorTest {
                 validator(clock).validateAndConsume(
                         grant(invalidParameters, "grant-09", "nonce-09", "user-action-09",
                                 clock.get(), clock.get() + 1_000_000_000L), invalidParameters));
+        var unsupportedVersion = new AuthorizationGrantValidator.CommandBinding(
+                "v2", "cmd-001", AuthorizationGrantValidator.CommandKind.FUNCTION_STOP,
+                expected.target(), expected.parametersSha256());
+        expect(AuthorizationGrantValidator.Rejection.COMMAND_BINDING_INVALID,
+                validator(clock).validateAndConsume(
+                        grant(unsupportedVersion, "grant-09b", "nonce-09b", "user-action-09b",
+                                clock.get(), clock.get() + 1_000_000_000L), unsupportedVersion));
     }
 
     private static void rejectsExpiredGrantAtExclusiveBoundary() {
@@ -162,6 +169,20 @@ public final class AuthorizationGrantValidatorTest {
         expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ZERO, () -> 1L));
         expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(-1), () -> 1L));
         expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(Long.MAX_VALUE), () -> 1L));
+    }
+
+    private static void rejectsMonotonicClockRegression() {
+        var clock = new AtomicLong(1_000_000_000L);
+        var validator = validator(clock);
+        var expected = binding();
+        var grant = grant(expected, "grant-clock", "nonce-clock", "user-action-clock",
+                900_000_000L, 2_000_000_000L);
+        check(validator.validateAndConsume(grant, expected).accepted(), "first monotonic observation should be valid");
+        clock.set(999_999_999L);
+        expect(AuthorizationGrantValidator.Rejection.CLOCK_REGRESSION,
+                validator.validateAndConsume(
+                        grant(binding(), "grant-clock-2", "nonce-clock-2", "user-action-clock-2",
+                                900_000_000L, 2_000_000_000L), expected));
     }
 
     private static void concurrentConsumptionAllowsExactlyOneUse() throws Exception {
