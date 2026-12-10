@@ -124,3 +124,5 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | Date | Run/cycle | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
 | 2026-12-10 | Run 1 / Cycle 37 | G01–G11 | DONE_LOCALLY; complete bootstrap bundle fetched back; queue/footer and handoff validated | 17 workspace paths read back; queue and root footer read back | TASK-CORE-001-A |
+
+| 2026-12-10 | Run 1 / Cycle 38 | CORE-CON-001–006 | DONE_LOCALLY; typed command-intent and explicit-target Stop contract defined; implementation/tests NOT_RUN | architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0 fetched back | TASK-CORE-001-B |
