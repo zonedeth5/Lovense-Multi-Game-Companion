@@ -4,11 +4,11 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 41
   turn: "3"
-  current_step: "Scope migration to Overwatch 2 and Fortnite Battle Royale Zero Build; previous core work preserved. TASK-CORE-001-C completed: exact-action single-use authorization grant validator, finite monotonic lifetime, explicit shared replay registry, Macaroons/RFC 9449 research ingestion, claim-ledger entry SCI-2026-12-10-005, and Merkle provenance candidate PI-2026-12-10-006 recorded; isolated Java 21 harness 1,088 grant assertions / 16 scenarios plus 44 target assertions / 10 scenarios; final fetch-back VERIFIED for all 17 changed paths"
-  status: "GAME_SCOPE_MIGRATION_IN_PROGRESS; OVERWATCH_FIRST_FORTNITE_ZERO_BUILD_SECOND; TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
+  current_step: "Scope migration complete on working branch: active game scope is Overwatch 2 first, Fortnite Battle Royale Zero Build second; repository docs, queue, module catalog, issue tracking, and constitution aligned; prior core-safety work preserved"
+  status: "SCOPE_MIGRATION_WRITTEN_AND_FETCH_BACK_VERIFIED; OVERWATCH_FIRST_FORTNITE_ZERO_BUILD_SECOND; TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
   branch: "scope-fortnite-zero-build"
   governance:
-    constitution: "STATE_CONSTITUTION.md v1.1"
+    constitution: "STATE_CONSTITUTION.md v1.2"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md"
     outstanding_tasks: "docs/governance/OUTSTANDING_TASKS.md"
     module_checklist: "docs/governance/MODULE_WORK_CHECKLIST.md"
