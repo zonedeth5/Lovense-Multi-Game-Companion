@@ -128,3 +128,5 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | 2026-12-10 | Run 1 / Cycle 38 | CORE-CON-001–006 | DONE_LOCALLY; typed command-intent and explicit-target Stop contract defined; implementation/tests NOT_RUN | architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0 fetched back | TASK-CORE-001-B |
 
 | 2026-12-10 | Run 1 / Cycle 39 | CORE-POL-001; CORE-TST-001; CORE-TST-006 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; 44 assertions across 10 deterministic target-validation scenarios; Java 21; no device/live testing | StopTargetValidator, test harness, runner, and raw result files committed; fetch-back pending | TASK-CORE-001-C |
+
+| 2026-12-10 | Run 1 / Cycle 39 | CORE-POL-001; CORE-TST-001; CORE-TST-006 | Final fetch-back VERIFIED for all 13 changed paths; source/test/runner hashes match executed files | Validator d7d481516269eafebd4b716d9882233f8c6b3e94; test 8c7c4720a53abdacc20612dad6ed92388a86937c; runner c230d6158045617074a5865a730d1c3324e368f2 | TASK-CORE-001-C |
