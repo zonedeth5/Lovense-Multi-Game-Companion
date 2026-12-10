@@ -209,6 +209,22 @@ public final class AuthorizationGrantValidatorTest {
                 validator.validateAndConsume(
                         grant(binding(), "grant-clock-2", "nonce-clock-2", "user-action-clock-2",
                                 900_000_000L, 2_000_000_000L), expected));
+
+        var sharedRegistry = new AuthorizationGrantValidator.ReplayRegistry();
+        var laterClock = new AtomicLong(1_000_000_100L);
+        var earlierClock = new AtomicLong(1_000_000_099L);
+        var laterValidator = new AuthorizationGrantValidator(
+                AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, laterClock::get, sharedRegistry);
+        var earlierValidator = new AuthorizationGrantValidator(
+                AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, earlierClock::get, sharedRegistry);
+        check(laterValidator.validateAndConsume(
+                grant(expected, "grant-later", "nonce-later", "user-action-later",
+                        1_000_000_000L, 1_000_000_200L), expected).accepted(),
+                "shared registry accepts first monotonic observation");
+        expect(AuthorizationGrantValidator.Rejection.CLOCK_REGRESSION,
+                earlierValidator.validateAndConsume(
+                        grant(expected, "grant-earlier", "nonce-earlier", "user-action-earlier",
+                                1_000_000_000L, 1_000_000_200L), expected));
     }
 
     private static void concurrentConsumptionAllowsExactlyOneUse() throws Exception {
