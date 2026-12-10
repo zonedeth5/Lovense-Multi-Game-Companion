@@ -28,8 +28,8 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | ID | Priority | Task | Status | Dependencies | Acceptance outcome |
 |---|---:|---|---|---|---|
 | TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
-| TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | READY | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
-| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | BLOCKED | TASK-CORE-BOOT-001; TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
+| TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | COMPLETE | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
+| TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | READY | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract requires current validated toy ID; specifies Stop sentinel semantics and fail-closed outcomes. |
 | TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | BLOCKED | TASK-CORE-001-A | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -110,3 +110,16 @@ Append records below. Do not replace previous records.
 - Expected output: additive workspace at modules/core-command-safety/ with copied primary governance, custom instructions, brief, checklist, handoff, source register, architecture/contract, threat model/policy assessment, test plan, process-adoption map, and manifest/pointers.
 - Acceptance: each required file created and fetched back; template identity tokens replaced; primary governance prose frozen with only append-only execution checklist; first-run checklist accurately records any deferred items; queue and footer updated and fetched back.
 - Safety: offline documentation/bootstrap only; no code implementation, build, test, game/account interaction, or device actuation.
+
+
+### TASK-CORE-BOOT-001 completion — 2026-12-10
+
+- Status: COMPLETE for first-run core command-safety workspace bootstrap.
+- Workspace: modules/core-command-safety/.
+- Created and fetched back: MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; MODULE_BRIEF.md; MODULE_FOUNDATION.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; sources/SOURCE_REGISTER.md; architecture/OVERVIEW.md; architecture/contracts/COMMAND_INTENT_CONTRACT.md; safety/THREAT_MODEL.md; safety/POLICY_ASSESSMENT.md; tests/TEST_PLAN.md; process/ADOPTED_IMPROVEMENTS.md; README.md; CHANGELOG.md; COMPATIBILITY.md.
+- Readback: all 16 paths returned non-empty content and blob SHAs from community-development. Primary governance was initialized from template; only its designated execution checklist is intended as autonomous mutable region.
+- Checklist coverage: objective, command-intent model, target freshness, authorization, Stop mapping, priority/queue, adapter boundary, failure states, offline tests, packaging/docs, and handoff represented. No test execution claimed.
+- Evidence: documentation/structure persistence VERIFIED by exact GitHub fetch-back. Contract content is PROPOSED; implementation and runtime behavior NOT_RUN.
+- No application code, build, offline test, simulation, device command, live game/account operation, or physical verification performed.
+- TASK-CORE-001-A unblocked and READY. TASK-CORE-001-B remains dependent on A.
+- Next action: complete TASK-CORE-001-A, resolve typed Stop intent and explicit-target policy semantics; no validator implementation in that task.
