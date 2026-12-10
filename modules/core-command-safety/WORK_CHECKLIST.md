@@ -119,3 +119,11 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - CORE-POL-006 and CORE-TST-002 are marked checked for offline grant validation only.
 - CORE-POL-002 remains open because broader consent/parameter policy and safety bounds are not complete.
 - Parent TASK-CORE-001 remains PARTIALLY_COMPLETE; TASK-CORE-001-D is the next bounded task.
+
+
+### TASK-CORE-001-C final repository verification — 2026-12-10
+
+- Fetch-back VERIFIED for all 17 Cycle 40 changed paths, including the new research claim ledger entry and all four test-result records.
+- Required content checks passed for exact grant binding, digest binding of issue/expiry, shared replay registry, global monotonic clock guard, test entry point, research sources, Merkle process candidate, queue state, and footer next-task pointer.
+- Local Java 21 isolated harness: 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios passed with `-Xlint:all -Werror`; exact byte-identical branch checkout build remains NOT_RUN.
+- TASK-CORE-001-C COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; TASK-CORE-001-D READY.
