@@ -1,0 +1,21 @@
+Environment:
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-Debian)
+javac 21.0.12.1
+Linux x86_64
+
+Final command:
+./scripts/test-core-command-safety.sh
+
+Compiler flags:
+javac -Xlint:all -Werror
+Runtime flags:
+java -ea
+
+Exit status: 0
+stdout:
+PASS: 44 assertions across 10 target-validation scenarios
+
+stderr: (empty)
+
+The test runner compiles every Java source under src/main/java and src/test/java in a temporary directory, then removes that directory on exit. No Maven/Gradle build descriptor or pre-existing test framework was present in the inspected repository tree. These results are offline synthetic tests, not device or live-game evidence.
