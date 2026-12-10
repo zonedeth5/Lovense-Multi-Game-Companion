@@ -75,3 +75,13 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Audit future module clones for source pointers, preserved invariants, and approved carry-forward map.
 - **Status:** PROPOSED.
 - **Adoption scope:** Module-specific and future cross-project reuse after review.
+
+
+### PI-2026-12-10-003 — 10% process-learning allocation and typed improvement taxonomy
+- **Category:** SKILLS_AND_AGENT_METHODS; RESEARCH_AND_SOURCE_DISCOVERY; DOCUMENTATION_AND_REUSE; RESOURCE_AND_PERFORMANCE
+- **Origin:** User-directed governance redesign, 2026-12-10.
+- **Proposal:** Reserve approximately 10% of each run/cycle for process learning based on ingested claims and implementation lessons; organize reusable gains into typed categories and point to turn/task/cycle/module-specific skill bundles.
+- **Expected benefit:** Reduce repeated discovery and improve reuse without transferring authority over product goals or foundations to the improvement loop.
+- **Evaluation:** Track actual allocation when measurable, candidate adoption, repeated-work reduction, acceptance-test performance, and capability/safety non-regression across later runs.
+- **Status:** PROPOSED; no measured efficiency gain claimed.
+- **Adoption scope:** Current project, with future cross-module reuse only after review.
