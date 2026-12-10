@@ -1,0 +1,15 @@
+TDD RED — initial implementation absent
+Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; Linux x86_64
+Command: javac -Xlint:all -Werror -d out <target validator type stub + committed AuthorizationGrantValidatorTest.java>
+Exit status: 1
+Observed: 50 compiler errors, all unresolved AuthorizationGrantValidator type/symbol references. This is the expected missing-production-type failure.
+Representative stderr:
+AuthorizationGrantValidatorTest.java:105: error: cannot find symbol
+    private static AuthorizationGrantValidator validator(AtomicLong clock) {
+                   ^
+  symbol:   class AuthorizationGrantValidator
+  location: class AuthorizationGrantValidatorTest
+...
+50 errors
+
+Retention note: this file preserves the exact command, environment, exit status, compiler failure category/count, and representative stderr excerpt; the full 17,877-byte compiler transcript remained in the isolated temporary session and was not copied into the repository.
