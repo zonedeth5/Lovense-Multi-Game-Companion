@@ -4,7 +4,7 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 39
   turn: "UNKNOWN"
-  current_step: "TASK-CORE-001-C completed: explicit Stop target validator and deterministic offline tests; 44 assertions across 10 scenarios; code, test runner, raw outputs, checklist, handoff, queue, process ledger, and module governance updated; final fetch-back pending"
+  current_step: "TASK-CORE-001-B completed: explicit Stop target validator and deterministic offline tests; 44 assertions across 10 scenarios; code, test runner, raw outputs, checklist, handoff, queue, process ledger, and module governance updated; final fetch-back pending"
   status: "TASK_CORE_001_B_COMPLETE; TARGET_VALIDATOR_SYNTHETICALLY_CHECKED; 44_ASSERTIONS_PASS; REPOSITORY_READBACK_PENDING"
   branch: "community-development"
   governance:
@@ -40,7 +40,7 @@ yaml_persistence_state_footer:
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
     skill_invocation: "superpowers using-superpowers, test-driven-development, systematic-debugging, and verification-before-completion read; TDD red-green executed"
     completed_task: "TASK-CORE-001-B; explicit target validator and deterministic offline tests"
-    next_queue_task: "TASK-CORE-001-B"
+    next_queue_task: "TASK-CORE-001-C"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
