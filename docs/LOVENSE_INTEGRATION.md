@@ -23,13 +23,13 @@ The current Lovense Standard API documentation states:
 ## Pairing, authentication, TLS: unresolved details
 
 - Lovense's Standard Solutions introduction says users pair toys using Lovense Remote. The local Standard API section does not specify a separate per-command token or pairing handshake. This is not sufficient evidence that no app-level authorization or confirmation can occur.
-- The official pages reviewed specify HTTPS and host/port but do not document certificate SANs, trust-chain details, SNI requirements, certificate rotation, or a supported certificate-validation procedure for this desktop client.
-- Do not disable certificate validation, pin an undocumented certificate, or silently fall back to HTTP/raw-IP HTTPS.
-- Mobile endpoint discovery remains blocked under the current no-callback/no-cloud constraint until a documented, user-controlled, local-only method is verified. PC Remote's documented loopback hostname is a clearer initial target, subject to TLS validation testing.
+- The implementation will use HTTPS at the configured phone LAN address and port (currently assumed to be 192.168.1.39:20010). This is an explicit implementation assumption based on the user's instruction; the prior HTTP GetToys observation remains historical evidence and does not verify HTTPS operation.
+- Use the configured host exactly as supplied and retain default JVM certificate-chain and hostname validation. Do not disable validation, install trust-all logic, or fall back to HTTP.
+- Mobile endpoint acquisition remains a separate configuration concern; no cloud/callback service or PC Remote fallback is introduced.
 
 ## Required implementation contract
 
-1. HTTPS only; normal certificate-chain and hostname validation enabled.
+1. HTTPS only at the configured phone LAN address and port; normal certificate-chain and hostname validation enabled.
 2. No cloud API, developer token, callback server, remote command routing, broad LAN scan, or remote command listener.
 3. Explicit user action is required before every actuation. Connecting or discovering toys must not actuate.
 4. Explicit target toy ID required for every actuation and Stop request; never use the API's implicit all-toys behavior.
@@ -50,8 +50,8 @@ For every integration claim, label its basis as one of:
 
 ## Current blockers
 
-- TLS certificate and hostname validation behavior for the actual supported Remote installation.
-- A mobile endpoint acquisition method compatible with the no-callback/no-cloud requirement.
+- Empirical HTTPS handshake and GetToys response at the configured phone LAN address and port (assumed, not yet tested).
+- A user-controlled mobile endpoint configuration method compatible with the no-callback/no-cloud requirement.
 - Exact app-level pairing/authorization behavior for the selected local endpoint.
 - Empirical Stop behavior, including disconnects and uncertain command state.
 - User-generated hardware diagnostic report and actual Windows execution of the diagnostic POC.
