@@ -1,0 +1,126 @@
+# Core Command Safety — Primary Governance
+
+**Template version:** 1.0  
+**Objective ID:** CORE-CMD-SAFETY  
+**Parent product:** Local Multi-Game Lovense Companion  
+**Source foundation:** STATE_CONSTITUTION.md v1.1; docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.0  
+**Template source:** docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md v1.0  
+**Workspace source:** docs/governance/MODULE_WORKSPACE_TEMPLATE.md  
+**Custom instructions:** AGENT_INSTRUCTIONS.md  
+**Work checklist:** WORK_CHECKLIST.md  
+**Queue:** docs/governance/OUTSTANDING_TASKS.md  
+**Handoff:** TASK_HANDOFF.md
+
+This objective defines the shared command-intent and policy boundary that all modules must use before any command reaches the Lovense LAN adapter. It is a documentation and offline-development workspace; it does not authorize device control or live integration.
+
+## 1. Identity and authority
+
+Objective: CORE-CMD-SAFETY — Core Command Safety and Explicit-Target Stop Contract.  
+Parent product: Local Multi-Game Lovense Companion.  
+Branch: community-development.  
+Protected sources: STATE_CONSTITUTION.md v1.1; docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.0; docs/SAFETY.md; docs/ARCHITECTURE.md; docs/LOVENSE_INTEGRATION.md.  
+Task-specific agent instructions: AGENT_INSTRUCTIONS.md.  
+Implementation checklist: WORK_CHECKLIST.md.  
+Task queue: docs/governance/OUTSTANDING_TASKS.md.  
+Process ledger: docs/governance/PROCESS_IMPROVEMENT_LEDGER.md.  
+State pointer: YAML_PERSISTENCE_STATE_FOOTER.yaml.
+
+Project foundations and this objective baseline are protected. Agents may edit only checkbox state and append dated records in the Execution Checklist — Mutable Region below. Any other change requires user approval and a successor version with migration notes.
+
+## 2. Scope and completion boundary
+
+In scope:
+- Typed command intents independent of transport and UI.
+- Explicit, current, validated single-toy target identity.
+- Policy validation for user authorization, command kind, parameters, freshness, cooldown, deduplication, bounded queue, and Stop priority.
+- Fail-closed state and result semantics, including uncertain delivery.
+- Mapping of approved intent to the one Lovense LAN adapter.
+- Deterministic offline tests and retained raw results.
+
+Out of scope:
+- Any alternate device transport, cloud routing, broad LAN scan, BLE-direct control, or module-owned device transport.
+- Autonomous device actuation, live-game/account testing, game-process access, anti-cheat interaction, or original installed game-file modification.
+- Claiming API acknowledgement proves physical behavior.
+- Claiming Stop interrupts all in-flight operations without joint empirical evidence.
+
+Acceptance boundary: DONE_LOCALLY requires all feasible local implementation checklist items complete or explicitly deferred with reasons. SYNTHETICALLY_CHECKED requires actual offline test execution and retained raw results. Physical-device and live integration acceptance remain separate and require the constitution's joint user-approved verification process.
+
+## 3. Atomic read map
+
+Every turn:
+1. Fetch current STATE_CONSTITUTION.md; inspect Sections 2–4, 12–14 and any implicated section.
+2. Read docs/governance/ATOMIC_READ_MAP.md#turn-open.
+3. Read this document Sections 1–8, AGENT_INSTRUCTIONS.md quick contract/task section, current queue task, relevant checklist item, TASK_HANDOFF.md, and matching process-ledger entries.
+4. Read exact architecture, safety, integration, and source records needed by the selected checklist item.
+5. If any required pointer is unresolved or a foundation changed, stop affected work and escalate.
+
+Technical pointers:
+- docs/ARCHITECTURE.md
+- docs/SAFETY.md
+- docs/LOVENSE_INTEGRATION.md
+- docs/CORE-001-STOP-CONTRACT-REVIEW.md
+- sources/SOURCE_REGISTER.md
+- architecture/OVERVIEW.md
+- architecture/contracts/COMMAND_INTENT_CONTRACT.md
+- tests/TEST_PLAN.md
+
+## 4. Agent skill routing
+
+Use installed skills only when the trigger applies. Skill pointers are not evidence of invocation.
+- Novel domain/contract design: superpowers brainstorming skill, if installed and available.
+- Multi-step implementation plan: superpowers writing-plans skill, after design approval.
+- Code implementation: superpowers test-driven-development skill.
+- Unexpected failure: superpowers systematic-debugging skill.
+- Completion claim: superpowers verification-before-completion skill.
+- If unavailable, record NOT_AVAILABLE; do not claim use.
+
+The current bootstrap slice is documentation/governance initialization and does not require a coding skill.
+
+## 5. Binding safety and technical rules
+
+- One bridge boundary only: Lovense Remote phone LAN interface through the shared adapter.
+- Modules never own device transport or bypass policy/consent.
+- Explicit user action and explicit validated target required for every actuation and Stop request.
+- Reject missing, blank, unknown, stale, wildcard, or implicit all-toy targets.
+- General Stop uses the documented Function Stop semantics; PatternV2 Stop is a distinct operation.
+- Stop protocol sentinel timeSec=0 is permitted only for Stop, never activation.
+- Activation defaults intensity 3, maximum 5, finite 2–3 seconds, cooldown >=2 seconds, duplicate suppression, queue <=32.
+- Emergency Stop has highest priority but does not bypass consent or target validation.
+- On uncertain delivery, fail closed and block new ordinary actuation pending user intervention.
+- Normal TLS chain and hostname validation; no trust-all and no HTTP fallback.
+- No autonomous live game/account operation or physical device actuation.
+- API acknowledgement is not physical-device evidence.
+
+## 6. Evidence and verification
+
+Use evidence statuses VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED and claim classes DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL. Preserve source, revision, scope, assumptions, uncertainty, counterevidence, alternatives, falsifiers, and raw outputs. Offline mocks are not live evidence. The joint verification process is the only route to physical/live confirmation.
+
+## 7. Change control
+
+This baseline is immutable after initialization except for the checklist region below. Do not change its prose, pointers, rules, scope, or acceptance criteria autonomously. Propose corrections separately. A user-approved correction creates a successor version; preserve this version and include a migration map.
+
+## 8. YAML state pointer
+
+The canonical footer schema and formatting contract are defined in docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md#6-yaml-state-persistence-footer-contract and the root YAML_PERSISTENCE_STATE_FOOTER.yaml. Every project turn must emit the complete root footer schema with exact state, UNKNOWN/NOT_RUN where appropriate, and exactly one next bounded action.
+
+## Execution Checklist — Mutable Region
+
+Only this section is autonomously mutable. Preserve all prior rows; update checkbox status and append dated execution rows only.
+
+- [ ] G01 — First-time objective workspace initialized.
+- [ ] G02 — Primary governance copy created from template; source revision recorded.
+- [ ] G03 — Custom AGENT_INSTRUCTIONS.md created and read back.
+- [ ] G04 — Brief, foundation, README, compatibility, changelog, handoff, source register, architecture, safety, test, and process documents created.
+- [ ] G05 — Three-tier command-safety implementation checklist populated with stable IDs.
+- [ ] G06 — Official Stop semantics and source provenance registered.
+- [ ] G07 — Explicit target, consent, queue, timeout, uncertain-state, and TLS constraints mapped.
+- [ ] G08 — Offline test plan and raw-result structure defined; no test claimed unless run.
+- [ ] G09 — Process improvement candidates mapped without promoting unverified claims.
+- [ ] G10 — Queue dependencies, footer pointers, and all paths read back.
+- [ ] G11 — First-run handoff completed; exactly one next task selected.
+
+### Append-only execution records
+
+| Date | Run/cycle | Checklist ID | Result/evidence | Artifact/readback | Next |
+|---|---|---|---|---|---|
+| 2026-12-10 | Run 1 / Cycle 37 | G01–G11 | IN_PROGRESS; bootstrap files created, final readback pending | community-development; see queue and footer | Verify workspace and complete bootstrap record |
