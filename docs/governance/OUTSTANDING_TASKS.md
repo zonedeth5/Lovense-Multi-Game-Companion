@@ -35,6 +35,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
+| TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
 
 ## Claim and progress history
 
@@ -47,3 +48,12 @@ Append records below. Do not replace previous records.
 - Prior Stage 3 finding F-VER-001 is represented by TASK-CORE-001; its underlying verification record remains unchanged.
 - Operational planning assumes the user's bridge and connections are available; end-to-end verification is deferred to a later joint process.
 - No task is claimed by this document's creation.
+
+
+### TASK-GOV-001 completion — 2026-12-10
+
+- Status: COMPLETE for repository governance artifacts and saved automation prompt updates.
+- Repository paths read back: STATE_CONSTITUTION.md; README.md; YAML_PERSISTENCE_STATE_FOOTER.yaml; docs/MODULE_DEVELOPMENT.md; docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md; docs/governance/OUTSTANDING_TASKS.md; docs/governance/MODULE_WORK_CHECKLIST.md; docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; docs/governance/MODULE_WORKSPACE_TEMPLATE.md.
+- Three scheduled automation prompts were updated and read back. Daily schedules and enabled state were retained.
+- Local user-PC directory changes and application tests were not performed in this run.
+- Bridge/connectivity remains an operating assumption for development; consolidated joint verification is deferred.
