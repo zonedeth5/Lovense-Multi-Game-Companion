@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 38
+  cycle: 39
   turn: "UNKNOWN"
-  current_step: "TASK-CORE-001-A completed: v1 typed command-intent and explicit-target Stop contract defined; checklist stale provisional note corrected; contract, checklist, handoff, module governance, queue, and footer readback verified"
-  status: "TASK_CORE_001_A_COMPLETE; TASK_CORE_001_B_READY; CONTRACT_DEFINITION_COMPLETE; REPOSITORY_READBACK_VERIFIED"
+  current_step: "TASK-CORE-001-C completed: explicit Stop target validator and deterministic offline tests; 44 assertions across 10 scenarios; code, test runner, raw outputs, checklist, handoff, queue, process ledger, and module governance updated; final fetch-back pending"
+  status: "TASK_CORE_001_B_COMPLETE; TARGET_VALIDATOR_SYNTHETICALLY_CHECKED; 44_ASSERTIONS_PASS; REPOSITORY_READBACK_PENDING"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -38,8 +38,8 @@ yaml_persistence_state_footer:
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "superpowers brainstorming and verification-before-completion read; no implementation skill invoked because this cycle was contract documentation only"
-    completed_task: "TASK-CORE-001-A; contract definition only"
+    skill_invocation: "superpowers using-superpowers, test-driven-development, systematic-debugging, and verification-before-completion read; TDD red-green executed"
+    completed_task: "TASK-CORE-001-B; explicit target validator and deterministic offline tests"
     next_queue_task: "TASK-CORE-001-B"
   safety:
     auto_activation: false
@@ -57,12 +57,12 @@ yaml_persistence_state_footer:
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
     prompts: "two task-specific product loops plus dedicated governance steward; last readback verified in prior cycle"
   evidence:
-    workspace_files: "17_OF_17_FETCH_BACK_VERIFIED_IN_CYCLE_37; CONTRACT_AND_CHECKLIST_UPDATED_CYCLE_38"
-    repository_governance_writes: "TASK_CORE_001_A_CONTRACT_CHECKLIST_HANDOFF_QUEUE_MODULE_GOVERNANCE_AND_FOOTER_READBACK_VERIFIED; checklist commit 596c3ab8048539f3aea7167eb2502c03f6c87539; queue commit 42f91d35473d6b9eea180bb04562eb8e58344112; final footer update follows"
+    workspace_files: "17_OF_17_FETCH_BACK_VERIFIED_IN_CYCLE_37; CONTRACT_AND_CHECKLIST_UPDATED_CYCLE_38; CYCLE39_CODE_TEST_RUNNER_RAW_RESULTS_AND_GOVERNANCE_WRITES_AWAIT_FINAL_FETCH_BACK"
+    repository_governance_writes: "TASK_CORE_001_B_VALIDATOR_TEST_RUNNER_RAW_RESULTS_TEST_PLAN_CHECKLIST_HANDOFF_QUEUE_PROCESS_LEDGER_MODULE_GOVERNANCE_WRITTEN; validator commit 0b731e154220520f80b80c8362b2e467092a2d4a; tests commit 8007b6555522e752a28c5ce33a6cca9b7ae03f9f; runner commit 0f04ee7f8bfd441c75d8092380e76ad3f1216e79; queue commit d57543871be33857ab8bfa954d01cac39500bd7e; final fetch-back pending"
     local_user_machine_changes: "NOT_PERFORMED"
-    tests: "NOT_RUN; no build, validator tests, or simulation executed"
-    implementation: "NOT_STARTED; contract v1.0 defined; validator and offline tests pending"
+    tests: "PASS_44_ASSERTIONS_ACROSS_10_TARGET_VALIDATION_SCENARIOS_JAVA21; javac_-Xlint:all_-Werror; TDD_RED_GREEN_OUTPUTS_RETAINED; no live/device tests"
+    implementation: "StopTargetValidator implemented and committed; 5-second default freshness policy; authorization, queue/deadline, and adapter integration remain NOT_STARTED"
     live_verification: "NOT_RUN; DEFERRED_TO_JOINT_PROCESS"
   next_turn:
-    step: "Complete TASK-CORE-001-B: implement Stop target validator and deterministic offline tests against contract v1.0"
-    scope: "one bounded offline implementation slice; write deterministic tests first, implement explicit target and Stop validation, retain raw results, and resolve finite freshness/authorization/deadline policy values; no device actuation or live-game/account operation"
+    step: "TASK-CORE-001-C: implement exact-action single-use authorization-grant validation and select a finite monotonic grant lifetime"
+    scope: "one bounded offline implementation slice; test exact command/target/parameter binding, single-use grant consumption, monotonic expiry boundaries, and replay rejection; select and justify a finite application grant lifetime; no device actuation or live-game/account operation"
