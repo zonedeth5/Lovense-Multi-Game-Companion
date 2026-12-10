@@ -90,3 +90,11 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - Freshness policy: default 5 seconds, exclusive expiry; implementation policy only, not an API guarantee or empirically validated safety threshold.
 - Not covered: authorization grant lifetime, queue/transport deadlines, admission-to-adapter integration, physical device behavior, and live-game/account behavior.
 - Evidence: local isolated Java 21 execution exit 0; GitHub persistence/readback to be recorded after final fetch-back.
+
+
+### TASK-CORE-001-B final repository verification — 2026-12-10
+
+- The Cycle 39 validator, test, runner, raw result files, test plan, checklist, handoff, module governance, process ledger, queue, and root footer were fetched back from `community-development`.
+- Code/test/runner blob hashes match the exact locally executed files.
+- Local Java 21 offline suite: exit 0; 44 assertions across 10 scenarios; stderr empty.
+- Status: TASK-CORE-001-B COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; next TASK-CORE-001-C.
