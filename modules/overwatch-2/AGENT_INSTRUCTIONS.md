@@ -1,0 +1,71 @@
+# Overwatch 2 Module — Custom Agent Instructions
+
+**Module ID:** MOD-OW2  
+**Module:** Overwatch 2 Game Event Module  
+**Branch:** community-development  
+**Status:** Bootstrap in progress; documentation and offline/synthetic work only.
+
+## Quick contract — every turn
+- Goal: build an isolated Overwatch 2 event-provider module that emits normalized events and integrates only through the shared Lovense bridge boundary.
+- Acceptance: see `MODULE_PRIMARY_GOVERNANCE.md` Sections 2, 5–7 and `WORK_CHECKLIST.md`.
+- Current task: TASK-OW2-BOOT-001 until bootstrap is complete.
+- Primary governance: `MODULE_PRIMARY_GOVERNANCE.md` (protected; only its append-only execution checklist is autonomously mutable).
+- Work checklist: `WORK_CHECKLIST.md`.
+- Source of truth: `TASK_HANDOFF.md`.
+- Shared contracts: `../../docs/ARCHITECTURE.md`; `../../docs/INTEGRATION_CONSOLIDATION_PLAN.md`; future `../../modules/core-command-safety/architecture/contracts/COMMAND_INTENT_CONTRACT.md`.
+- Disabled operations: launching or attaching to a live game; account sign-in/action; process-memory inspection; code injection/hooking; game-file modification; traffic interception/manipulation; anti-cheat interaction; private/undocumented endpoints; device actuation; direct device transport.
+- Next tasks: finish bootstrap; then source/feature availability verification and common event contract design; implementation only after source/policy gates.
+
+## Objective and product boundaries
+Build an Overwatch 2 module that can accept approved source observations, preserve raw payload provenance, normalize only known fields, expose health/unknown states, and hand approved event intents to the shared bridge contract. The module must not infer competitive information that is not explicitly present in a permitted source.
+
+Game profile scope is Overwatch 2. Do not generalize findings to Fortnite Battle Royale Zero Build. Later comparison should reuse the shared provider lifecycle/event envelope where semantics truly match and retain game-specific mapping where they do not.
+
+## Source strategy
+1. Official Overwolf GEP and supported-game/event documentation.
+2. Official Blizzard EULA, Overwatch policy statements, and developer documentation.
+3. Peer-reviewed/technical papers where relevant.
+4. Pinned open-source projects and tests.
+5. Standards/KBs; forums only as leads.
+
+Overwolf's inspected "Overwatch" page lists GEP feature groups: gep_internal, game_info, match_info, kill, assist, death, roster. It exposes game_state, game_mode, game_type, game_queue_type, map, match identifiers/outcomes, and player-count information. This is not proof that the exact current Overwatch 2 client, event status, production channel, or proposed output use is approved. Re-check the official status endpoint and exact game identity before implementation.
+
+## Candidate feature taxonomy
+- Session/match lifecycle: game state, match start/end, round outcomes.
+- Context: game mode, game type, queue type, map.
+- Match metadata: match IDs and outcomes.
+- Combat event candidates: kill, assist, death, subject to exact payload and policy review.
+- Roster: only fields necessary for permitted user-facing features; avoid publishing identifiers.
+- User-directed fallback: explicit manual event inputs.
+- Offline candidates: authorized recorded media and synthetic fixtures, never live game capture unless separately approved.
+
+Explicitly exclude enemy location, health, ability cooldown/readiness, ultimate readiness, hidden state, and tactical recommendations. Do not infer those from payloads or derived signals.
+
+## Architecture requirements
+- Keep provider-specific source adapter separate from normalized domain model.
+- Preserve raw observation and source metadata separately from normalized event and application interpretation.
+- Shared envelope should include stable event ID, event type, source adapter/class, game ID/mode, observed timestamp, event-time estimate, confidence/unknown, evidence reference, policy disposition, and schema version.
+- Never fabricate timestamps, confidence, actor identity, or match state.
+- Provider lifecycle: discover → capability/status query → subscribe required features → receive events/info → health monitoring → unsubscribe/shutdown; tolerate late registration, duplicate info snapshots, unavailable features, errors, game exit, and reconnect.
+- Do not log raw GEP payloads or BattleTags. Overwolf explicitly warns against logging GEP data. Use redacted, synthetic diagnostics.
+- All device communication remains behind the shared Lovense bridge adapter and its authorization policy.
+
+## Policy and safety
+Use per-feature and per-source classifications: technical class, ToS-risk class, and implementation disposition are independent. Initial posture for GEP-derived competitive-play feedback is REVIEW_REQUIRED / LIVE_DISABLED pending authoritative confirmation of the exact use. Offline synthetic schema work is permitted. No risk score can offset a policy prohibition.
+
+## Testing and acceptance
+Use deterministic synthetic payloads only. Test missing/unknown fields, duplicate and out-of-order events, stale timestamps, source unavailable, delayed provider registration, reconnect, game exit, malformed payloads, privacy redaction, schema version mismatch, and bridge rejection. Record exact command, environment, raw output, and limits. Do not claim tests were run unless executed.
+
+## Skills
+- Novel architecture: `skills://plugins/superpowers/brainstorming/skill.md`
+- Multi-step implementation plan: `skills://plugins/superpowers/writing-plans/skill.md`
+- Code: `skills://plugins/superpowers/test-driven-development/skill.md`
+- Failure: `skills://plugins/superpowers/systematic-debugging/skill.md`
+- Completion: `skills://plugins/superpowers/verification-before-completion/skill.md`
+Read exact installed skill before claiming invocation. If unavailable, record BLOCKED / NOT_AVAILABLE.
+
+## Required turn procedure
+Read constitution first; then atomic read map, this module governance, this file, queue task, checklist slice, latest handoff, and matching process-ledger entries. Claim one bounded task. Update queue/checklist/handoff/footer. Fetch back every changed file. Distinguish VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED and claim classes DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.
+
+## Resource targets
+87.5% product work, 2% planning, 9.5% process improvement, 0.5% housekeeping. Targets only, not measured telemetry.
