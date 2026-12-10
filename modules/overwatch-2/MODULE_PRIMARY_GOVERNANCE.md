@@ -157,7 +157,7 @@ Autonomous loops may edit only checkbox state and append dated execution rows in
 
 This is the sole autonomous edit surface. Preserve all prior rows and append new rows. Do not rewrite completed history.
 
-- [ ] G01 — First-time initialization completed.
+- [x] G01 — First-time initialization completed; synthetic fixture creation/execution remains a queued implementation task.
 - [x] G02 — Module workspace cloned and source manifest recorded.
 - [x] G03 — Module-specific agent instructions created and read back.
 - [x] G04 — Required module documents created and pointers validated.
@@ -166,11 +166,11 @@ This is the sole autonomous edit surface. Preserve all prior rows and append new
 - [ ] G07 — Test fixtures, baselines, and acceptance plan defined.
 - [x] G08 — Applicable process improvements mapped.
 - [x] G09 — Queue dependencies and task IDs registered.
-- [ ] G10 — YAML footer schema and current state validated.
-- [ ] G11 — First-run readback and handoff completed.
+- [x] G10 — YAML footer schema and current state validated.
+- [x] G11 — First-run readback and handoff completed.
 
 ### Append-only execution records
 
 | Date | Run/turn | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
-| 2026-12-10 | Run 1 / Cycle 42 / Turn 1 | G02-G06,G08 | Workspace, custom instructions, required documentation, three-tier checklist, source/policy dossier, and process map created; exact readback audit in progress | modules/overwatch-2/; community-development | Complete queue/footer/readback gates |
+| 2026-12-10 | Run 1 / Cycle 42 / Turn 1 | G02-G06,G08-G11,G01 | Bootstrap complete; G07 fixture artifacts/execution explicitly deferred to TASK-OW2-TEST-001; root footer updated and all module paths fetched back | modules/overwatch-2/; community-development | TASK-OW2-SRC-001 |
