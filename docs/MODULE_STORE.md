@@ -13,7 +13,6 @@ Treat this repository as a catalog/store of independently developed modules. Eac
 | Shared Lovense LAN/device layer | `work/shared-lovense-lan` | Read-only discovery, device-state parsing, freshness and error handling | One user-supplied successful GetToys diagnostic |
 | Overwatch 2 | `work/game-overwatch2` | Supported, local-first event-source investigation and adapter proposal | Not yet tested |
 | Fortnite Battle Royale — Zero Build | `work/game-fortnite-zero-build` | Mode-specific, local-first event-source investigation and adapter proposal | Not yet tested |
-| Fortnite | `work/game-fortnite` | Supported, local-first event-source investigation and adapter proposal | Not yet tested |
 
 The shared integration/tracking branch is `community-development`.
 
@@ -81,4 +80,4 @@ See GitHub issues:
 - [Program: module-store workstreams](../issues/1)
 - [Shared Lovense LAN/device adapter](../issues/2)
 - [Overwatch 2 adapter](../issues/3)
-- [Fortnite adapter](../issues/5)
+- [Fortnite Battle Royale Zero Build adapter](../issues/5)
