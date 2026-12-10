@@ -50,7 +50,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 ## Tier 3 — Bootstrap and execution records
 
 - [x] CORE-BOOT-001 — Create objective workspace, governance copy, instructions, brief, foundation, checklist, source register, architecture contract, threat/policy records, test plan, and process map. Evidence: files committed and readback verified in Run 1 / Cycle 37.
-- [ ] CORE-CON-004 — Define typed Stop intent and explicit-target policy contract (shared queue TASK-CORE-001-A; blocked until bootstrap completion).
+- [x] CORE-CON-004 — Define typed Stop intent and explicit-target policy contract (shared queue TASK-CORE-001-A; completed Run 1 / Cycle 38).
 - [ ] CORE-POL-001 — Implement target validator and deterministic offline tests (shared queue TASK-CORE-001-B; dependent on contract and code implementation authorization).
 
 ## Execution record
@@ -58,3 +58,12 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 | Date | Run/cycle | Item | Action/result | Evidence | Next |
 |---|---|---|---|---|---|
 | 2026-12-10 | Run 1 / Cycle 37 | CORE-BOOT-001 | Workspace docs initialized; final readback pending | NOT_RUN until fetch-back | Validate every path, then update statuses |
+
+
+### TASK-CORE-001-A execution — 2026-12-10
+
+- Status: DONE_LOCALLY for contract definition only.
+- Artifact: architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0; typed command kinds, immutable intent fields, explicit target/snapshot semantics, exact-action single-use authorization, monotonic expiry, bounded scheduling/pre-emption, Function Stop mapping, result/rejection taxonomy, uncertainty latch, and manual recovery defined.
+- Evidence: repository document write committed; exact readback still required before final persistence claim.
+- Deferred: numerical freshness/authorization/deadline policy values and adapter cancellation capability require implementation review/evidence; validator and deterministic offline tests belong to TASK-CORE-001-B.
+- No code, build, test, simulation, device command, live-game/account action, or physical verification performed.
