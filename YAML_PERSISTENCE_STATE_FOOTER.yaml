@@ -4,9 +4,9 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 41
   turn: "3"
-  current_step: "Scope migration complete on working branch: active game scope is Overwatch 2 first, Fortnite Battle Royale Zero Build second; repository docs, queue, module catalog, issue tracking, and constitution aligned; prior core-safety work preserved"
-  status: "SCOPE_MIGRATION_WRITTEN_AND_FETCH_BACK_VERIFIED; OVERWATCH_FIRST_FORTNITE_ZERO_BUILD_SECOND; TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
-  branch: "scope-fortnite-zero-build"
+  current_step: "Scope migration merged to community-development: active game scope is Overwatch 2 first, Fortnite Battle Royale Zero Build second; repository docs, queue, module catalog, issue tracking, and constitution aligned; prior core-safety work preserved"
+  status: "SCOPE_MIGRATION_MERGED_AND_FETCH_BACK_VERIFIED; OVERWATCH_FIRST_FORTNITE_ZERO_BUILD_SECOND; TASK_CORE_001_C_COMPLETE; AUTHORIZATION_GRANT_SYNTHETICALLY_CHECKED; SHARED_REPLAY_REGISTRY; 1088_GRANT_ASSERTIONS_PASS_IN_ISOLATED_HARNESS; REPOSITORY_READBACK_VERIFIED"
+  branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.2"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md"
