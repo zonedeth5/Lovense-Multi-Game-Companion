@@ -107,15 +107,15 @@ The canonical footer schema and formatting contract are defined in docs/governan
 
 Only this section is autonomously mutable. Preserve all prior rows; update checkbox status and append dated execution rows only.
 
-- [ ] G01 — First-time objective workspace initialized.
-- [ ] G02 — Primary governance copy created from template; source revision recorded.
-- [ ] G03 — Custom AGENT_INSTRUCTIONS.md created and read back.
-- [ ] G04 — Brief, foundation, README, compatibility, changelog, handoff, source register, architecture, safety, test, and process documents created.
-- [ ] G05 — Three-tier command-safety implementation checklist populated with stable IDs.
-- [ ] G06 — Official Stop semantics and source provenance registered.
-- [ ] G07 — Explicit target, consent, queue, timeout, uncertain-state, and TLS constraints mapped.
-- [ ] G08 — Offline test plan and raw-result structure defined; no test claimed unless run.
-- [ ] G09 — Process improvement candidates mapped without promoting unverified claims.
+- [x] G01 — First-time objective workspace initialized.
+- [x] G02 — Primary governance copy created from template; source revision recorded.
+- [x] G03 — Custom AGENT_INSTRUCTIONS.md created and read back.
+- [x] G04 — Brief, foundation, README, compatibility, changelog, handoff, source register, architecture, safety, test, and process documents created.
+- [x] G05 — Three-tier command-safety implementation checklist populated with stable IDs.
+- [x] G06 — Official Stop semantics and source provenance registered.
+- [x] G07 — Explicit target, consent, queue, timeout, uncertain-state, and TLS constraints mapped.
+- [x] G08 — Offline test plan and raw-result structure defined; no test claimed unless run.
+- [x] G09 — Process improvement candidates mapped without promoting unverified claims.
 - [ ] G10 — Queue dependencies, footer pointers, and all paths read back.
 - [ ] G11 — First-run handoff completed; exactly one next task selected.
 
@@ -123,4 +123,4 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 
 | Date | Run/cycle | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
-| 2026-12-10 | Run 1 / Cycle 37 | G01–G11 | IN_PROGRESS; bootstrap files created, final readback pending | community-development; see queue and footer | Verify workspace and complete bootstrap record |
+| 2026-12-10 | Run 1 / Cycle 37 | G01–G09 | DONE_LOCALLY; workspace, source/policy/test/process records created and fetched back | modules/core-command-safety/; 17 paths verified | Validate root footer and finish G10–G11 |
