@@ -203,6 +203,7 @@ public final class AuthorizationGrantValidator {
             case CONSUMED -> ValidationResult.accept();
             case ALREADY_CONSUMED -> ValidationResult.reject(Rejection.GRANT_ALREADY_CONSUMED);
             case FULL -> ValidationResult.reject(Rejection.REPLAY_CACHE_FULL);
+            case CLOCK_REGRESSION -> ValidationResult.reject(Rejection.CLOCK_REGRESSION);
         };
     }
 
@@ -214,10 +215,17 @@ public final class AuthorizationGrantValidator {
      */
     public static final class ReplayRegistry {
         private final Map<String, Long> consumedUntilByGrantId = new HashMap<>();
+        private boolean hasObservedClock;
+        private long lastObservedClockNanos;
 
-        private enum Consumption { CONSUMED, ALREADY_CONSUMED, FULL }
+        private enum Consumption { CONSUMED, ALREADY_CONSUMED, FULL, CLOCK_REGRESSION }
 
         private synchronized Consumption consume(String grantId, long expiresAtNanos, long nowNanos) {
+            if (hasObservedClock && nowNanos - lastObservedClockNanos < 0) {
+                return Consumption.CLOCK_REGRESSION;
+            }
+            hasObservedClock = true;
+            lastObservedClockNanos = nowNanos;
             Iterator<Map.Entry<String, Long>> iterator = consumedUntilByGrantId.entrySet().iterator();
             while (iterator.hasNext()) {
                 Map.Entry<String, Long> entry = iterator.next();
