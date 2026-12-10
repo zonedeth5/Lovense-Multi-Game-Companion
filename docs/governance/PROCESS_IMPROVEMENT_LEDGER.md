@@ -106,3 +106,15 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Track incomplete parent tasks with correctly seeded child tasks, orphaned checklist items, stale claims, and queue consistency.
 - **Status:** PROPOSED.
 - **Adoption scope:** All project modules and scheduled loops.
+
+
+### PI-2026-12-10-005 — Dependency-free deterministic Java test entry point
+- **Category:** TOOLING_AND_AUTOMATION; TESTING_AND_EVALUATION; RESOURCE_AND_PERFORMANCE
+- **Origin:** Run 1 / Cycle 39, TASK-CORE-001-B.
+- **Observed friction:** The inspected repository tree contains Java sources but no Maven/Gradle build descriptor or pre-existing test framework; the target-validation task still requires a repeatable offline test command.
+- **Proposal:** Add a small Bash runner that compiles all Java main/test sources with the installed JDK, enables all compiler lint warnings as errors, executes a deterministic assertion harness, and cleans its temporary output.
+- **Expected benefit:** Reproducible local validation without introducing a build-system dependency or network/package fetch.
+- **Metric/baseline:** Baseline = no repository test command or test framework found in inspected tree; measure future rerun success, setup steps, and whether new dependencies are needed.
+- **Risks/falsifiers:** Bash is not native Windows PowerShell; users on Windows need Git Bash/WSL or a later separately tested PowerShell runner. This does not replace a future canonical build system.
+- **Status:** PROPOSED; the runner itself passed locally on Linux/JDK 21; no cross-platform claim.
+- **Adoption scope:** Core command-safety module pending review.
