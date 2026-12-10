@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 34
   turn: "UNKNOWN"
-  current_step: "Install generic task queue, protected foundations, module checklist, and process-improvement ledger"
-  status: "governance_docs_written; automation_updates_pending"
+  current_step: "Governance transition committed; scheduled task prompts updated and read back"
+  status: "AUTOMATIONS_UPDATED_AND_READBACK_VERIFIED; final handoff pending"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -14,27 +14,35 @@ yaml_persistence_state_footer:
     module_checklist: "docs/governance/MODULE_WORK_CHECKLIST.md"
     process_improvement_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
     module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"
+    module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
     bridge_and_connections: "ASSUMED_AVAILABLE_FOR_DEVELOPMENT_PER_USER"
     evidence_status: "NOT_REVERIFIED; joint verification deferred"
   execution:
-    scheduled_agents: "all three use generic queue-driven process"
+    scheduled_agents: "all three share generic queue-driven process"
     task_policy: "one eligible bounded checklist item per run"
     process_improvement_allocation: "approximately 10 percent per run/cycle"
     task_product_allocation: "approximately 90 percent"
     decomposition: "three tiers, expandable as needed"
+    next_queue_task: "TASK-CORE-001"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
     device_actuation_without_explicit_per_command_authorization: false
     explicit_target_required: true
     tls_validation_bypass: false
+  automations:
+    morning: "Companion Task Loop — Morning; enabled; daily 08:00 America/New_York"
+    afternoon: "Companion Task Loop — Afternoon; enabled; daily 15:00 America/New_York"
+    evening: "Companion Task Loop — Evening; enabled; daily 19:00 America/New_York"
+    prompts: "SAME_GENERIC_QUEUE_DRIVEN_PROCESS; readback markers verified"
   evidence:
-    repository_writes: "governance files created; core document update requested"
-    local_user_machine_changes: "NOT_PERFORMED"
+    repository_governance_writes: "READBACK_VERIFIED"
+    automation_updates: "READBACK_VERIFIED"
+    local_user_machine_changes: "NOT_PERFORMED; no local desktop filesystem action available in this run"
     tests: "NOT_RUN"
     live_verification: "DEFERRED_TO_JOINT_PROCESS"
   next_turn:
-    step: "Update all three scheduled automations and verify saved prompts"
-    scope: "same generic queue-driven prompt across all three; preserve daily schedules"
+    step: "Claim TASK-CORE-001 and resolve the explicit-target Stop contract"
+    scope: "one bounded offline research/implementation/test slice; no device actuation"
