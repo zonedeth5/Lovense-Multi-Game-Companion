@@ -22,11 +22,12 @@ public final class AuthorizationGrantValidatorTest {
         rejectsFutureIssuedGrant();
         rejectsOverlongAndInvalidGrantLifetimes();
         rejectsInvalidLifetimeConfiguration();
+        sharedReplayRegistryRejectsCrossInstanceReuse();
         rejectsMonotonicClockRegression();
         concurrentConsumptionAllowsExactlyOneUse();
         rejectsWhenReplayCacheIsFullAndPrunesExpiredEntries();
         computesStableDomainSeparatedGrantDigest();
-        System.out.println("PASS: " + checks + " assertions across 15 authorization-grant scenarios");
+        System.out.println("PASS: " + checks + " assertions across 16 authorization-grant scenarios");
     }
 
     private static void rejectsMissingGrantAndBinding() {
@@ -174,9 +175,26 @@ public final class AuthorizationGrantValidatorTest {
     }
 
     private static void rejectsInvalidLifetimeConfiguration() {
-        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ZERO, () -> 1L));
-        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(-1), () -> 1L));
-        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(Long.MAX_VALUE), () -> 1L));
+        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ZERO, () -> 1L, new AuthorizationGrantValidator.ReplayRegistry()));
+        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(-1), () -> 1L, new AuthorizationGrantValidator.ReplayRegistry()));
+        expectIllegalArgument(() -> new AuthorizationGrantValidator(Duration.ofSeconds(Long.MAX_VALUE), () -> 1L, new AuthorizationGrantValidator.ReplayRegistry()));
+    }
+
+    private static void sharedReplayRegistryRejectsCrossInstanceReuse() {
+        long now = 1_000_000_000L;
+        var clock = new AtomicLong(now);
+        var sharedRegistry = new AuthorizationGrantValidator.ReplayRegistry();
+        var firstValidator = new AuthorizationGrantValidator(
+                AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, clock::get, sharedRegistry);
+        var secondValidator = new AuthorizationGrantValidator(
+                AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, clock::get, sharedRegistry);
+        var expected = binding();
+        var grant = grant(expected, "grant-shared", "nonce-shared", "user-action-shared",
+                now, now + 1_000_000_000L);
+        check(firstValidator.validateAndConsume(grant, expected).accepted(),
+                "first validator should consume the shared grant");
+        expect(AuthorizationGrantValidator.Rejection.GRANT_ALREADY_CONSUMED,
+                secondValidator.validateAndConsume(grant, expected));
     }
 
     private static void rejectsMonotonicClockRegression() {
@@ -244,7 +262,7 @@ public final class AuthorizationGrantValidatorTest {
     }
 
     private static AuthorizationGrantValidator validator(AtomicLong clock) {
-        return new AuthorizationGrantValidator(AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, clock::get);
+        return new AuthorizationGrantValidator(AuthorizationGrantValidator.DEFAULT_GRANT_LIFETIME, clock::get, new AuthorizationGrantValidator.ReplayRegistry());
     }
 
     private static AuthorizationGrantValidator.CommandBinding binding() {
