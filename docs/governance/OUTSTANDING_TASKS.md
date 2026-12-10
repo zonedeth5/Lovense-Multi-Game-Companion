@@ -123,3 +123,12 @@ Append records below. Do not replace previous records.
 - No application code, build, offline test, simulation, device command, live game/account operation, or physical verification performed.
 - TASK-CORE-001-A unblocked and READY. TASK-CORE-001-B remains dependent on A.
 - Next action: complete TASK-CORE-001-A, resolve typed Stop intent and explicit-target policy semantics; no validator implementation in that task.
+
+
+### TASK-CORE-001-A claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS for one bounded slice: resolve the typed command/Stop contract and explicit-target policy semantics; documentation only.
+- Agent/run: current ChatGPT continuation; Run 1 / Cycle 38; wall-clock time unavailable.
+- Inputs: current STATE_CONSTITUTION.md v1.1 (blob f3b94d29150b5e679bb214a4f80d69a09294906d); module primary governance v1.0; custom instructions; source register; draft contract; threat model; policy assessment; test plan; prior official Stop review.
+- Expected output: revised transport-independent command-intent contract with explicit types, target snapshot/freshness rules, exact-action authorization binding, idempotency/replay behavior, Stop mapping and scheduling semantics, result/rejection taxonomy, uncertain-delivery recovery, and unresolved evidence gaps.
+- Safety: offline contract definition only; no validator implementation, tests, build, device command, live-game/account action, or physical verification.
