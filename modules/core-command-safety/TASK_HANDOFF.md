@@ -94,3 +94,23 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 
 - Research claim ledger entry: `research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md` ingests Macaroons NDSS '14 and IETF RFC 9449 with external/derivation/synthetic evidence separation, reported benchmark context, transfer limitations, and falsifiers.
 - Provenance candidate: `docs/governance/PROCESS_IMPROVEMENT_LEDGER.md` PI-2026-12-10-006 proposes deterministic batched Merkle checkpoints with manifests and inclusion receipts; no tree implementation or root generation was performed.
+
+
+## TASK-CORE-001-C final repository readback — 2026-12-10
+
+- Fetch-back VERIFIED for all 17 changed paths on `community-development`; required content checks passed for the validator, test suite, runner, research note, source register, process ledger, test plan, four result records, checklist, handoff, module governance, queue, claim ledger, and root footer.
+- Validator blob: `699fb249ec88a418703e90a287973276590f8d31`.
+- Authorization test blob: `b0fa075ed1252be39e50c60a4364a2801d648f07`.
+- Runner blob: `bfdd1279a0e3d46524d0545445d21592c4f4d189`.
+- Module research note blob: `f1c139e6f4f953ae3f5af2944fae63aed9229049`.
+- Source register blob: `46d18c2fb1737d761b2d4ca5b1fd3c20007abe38`.
+- Process ledger blob: `83023bef61d63231e09447842111c85c80352b13`.
+- Test plan blob: `00310f8fdff3a12028893848325f5ca51465f628`.
+- Result blobs: red-missing `54c9c0031e81002ec72047655701a6f8d2320cf7`; red-shared `fffaa4445c87bcb8c26316d1d4377af9561647a9`; red-clock `e1323194f2d3299436a96aa416084fc51b4de34b`; green `5fe8bf5b83116555840473c993834f40662fb329`.
+- Checklist blob: `2b4ec69ff4297d4cfbada8a798175f60b07464f8`.
+- Module governance blob: `edac4cbbcfb025e3f5efa639c343339100ab6fab`.
+- Queue blob: `c1a056772651bfb3a03e7a93ce007a1ad1c1826e`.
+- Claim ledger blob: `4dec564cc306fe1b09ee819f39a791b90ac8b51c`.
+- Footer blob: `a7401701a1acf098caf3328145da7225698024f1`.
+- Local Java 21 harness result remains 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios. Exact byte-identical repository checkout build remains NOT_RUN due unavailable container network/checkout.
+- No device, bridge, game, or account operation occurred.
