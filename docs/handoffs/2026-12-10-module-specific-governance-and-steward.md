@@ -37,8 +37,8 @@ The 9.5% plus 0.5% maintains the prior 10% governance/process allocation. These 
 
 ## Evidence limits
 
-- Repository file writes returned success; final readback is pending at handoff creation.
-- Automation updates/creation returned success; final saved prompt/status readback is pending.
+- Repository paths were fetched back after the writes; key content markers and exact blob SHAs were recorded.
+- Three enabled automations were inspected through the automation dashboard; saved prompts, enabled states, schedules, and current-thread attachment of the new steward were confirmed.
 - No module workspaces have yet been cloned.
 - No app code, local tests, builds, live game tests, or device commands were run.
 - Allocation percentages are planned targets only.
