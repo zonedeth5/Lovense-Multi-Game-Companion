@@ -39,10 +39,15 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
-| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | CLAIMED | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
+| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | PARTIALLY_COMPLETE | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
 | TASK-FN-ZB-BOOT-001 | P1 | First-time initialize Fortnite Battle Royale Zero Build workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, mode-specific policy assessment, test plan, checklist, and queue children created and read back. |
 | TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
+
+| TASK-OW2-SRC-001 | P1 | Confirm Overwatch 2 identity/Game ID and query current official Overwolf GEP aggregate and per-game feature health. | READY | TASK-OW2-BOOT-001 | Official game ID mapping and timestamped status payload retained; each required feature classified supported/partial/unavailable/unsupported/unknown. |
+| TASK-OW2-POLICY-001 | P1 | Review exact Overwatch 2 source-to-output behaviors against current Blizzard policy and obtain authoritative clarification where ambiguous. | READY | TASK-OW2-SRC-001 | Per-feature source/output dossier with cited policy clauses, counterarguments, and explicit live disposition; no legal claim beyond evidence. |
+| TASK-OW2-ARCH-001 | P1 | Reconcile Overwatch 2 event envelope/provider lifecycle draft with the shared core adapter contract. | READY | TASK-CORE-002; TASK-OW2-SRC-001 | Versioned compatible contract, lifecycle/error/health model, compatibility tests and migration notes; preserve game-specific semantics. |
+| TASK-OW2-TEST-001 | P2 | Create deterministic synthetic Overwatch 2 provider fixtures and offline contract test harness. | READY | TASK-OW2-ARCH-001 | Reproducible fixture suite covering normal, missing, unknown, duplicate, stale, ordering, unavailable, reconnect, privacy and bridge rejection cases; raw outputs retained. |
 
 ## Claim and progress history
 
@@ -228,3 +233,12 @@ Append records below. Do not replace previous records.
 - Expected outputs: modules/overwatch-2/ initial workspace files with pinned template/foundation provenance and exact fetch-back verification.
 - Safety: offline/documentation-only; no game launch/process access, live account activity, device commands, or live-game tests. Overwolf/GEP availability and Blizzard policy require primary-source review before any source adapter implementation or live-use disposition.
 - Acceptance for this slice: new artifacts exist on community-development, template rules and module scope are customized without weakening foundations, and exact content is fetched back.
+
+
+### TASK-OW2-BOOT-001 bootstrap progress — 2026-12-10
+
+- Claim remains IN_PROGRESS pending final governance checklist, queue/footer update, and full fetch-back audit.
+- Created module workspace under modules/overwatch-2/: MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; MODULE_BRIEF.md; MODULE_FOUNDATION.md; README.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; COMPATIBILITY.md; CHANGELOG.md; sources/SOURCE_REGISTER.md; architecture/OVERVIEW.md; architecture/contracts/EVENT_ENVELOPE_DRAFT.md; safety/POLICY_ASSESSMENT.md; safety/THREAT_MODEL.md; tests/TEST_PLAN.md; process/ADOPTED_IMPROVEMENTS.md.
+- Added follow-on tasks OW2-SRC-001, OW2-POLICY-001, OW2-ARCH-001, OW2-TEST-001. No implementation or tests claimed.
+- Official source review shows Overwolf's supported page lists an "Overwatch" profile; exact Overwatch 2 ID mapping remains unresolved. GEP health endpoint defines 0 unsupported, 1 green, 2 partial, 3 unavailable; no game-specific endpoint queried.
+- Policy posture: live game-derived haptic feedback remains LIVE_DISABLED / REVIEW_REQUIRED pending exact-source and exact-output review.
