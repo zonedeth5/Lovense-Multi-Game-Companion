@@ -50,7 +50,7 @@ yaml_persistence_state_footer:
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
     prompts: "two task-specific product loops plus dedicated governance steward; readback verified"
   evidence:
-    repository_governance_writes: "CURRENT_CYCLE_WRITES_PENDING_FETCH_BACK"
+    repository_governance_writes: "READBACK_VERIFIED_FOR_CYCLE_35"
     automation_updates: "READBACK_VERIFIED; active_count=3"
     local_user_machine_changes: "NOT_PERFORMED"
     tests: "NOT_RUN; no build or offline validator tests executed"
