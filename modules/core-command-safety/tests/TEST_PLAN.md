@@ -50,3 +50,19 @@ Actual HTTPS handshake, phone endpoint, pairing/authorization, physical Stop beh
 - Policy parameter: default snapshot max age = 5 seconds, exclusive expiry. This is a conservative application policy default, not a Lovense guarantee or empirically established safe interval.
 - Raw outputs: `tests/results/target-validator-cycle39-red.stderr`, `target-validator-cycle39-wildcard-red.stderr`, and `target-validator-cycle39-green.txt`.
 - Limitations: no Maven/Gradle build descriptor or pre-existing test framework was present in the inspected tree; this run compiles all Java sources with a dependency-free harness. Authorization lifetime, queue/transport deadlines, adapter integration, and all live/device behavior remain NOT_RUN.
+
+
+## Execution record — Run 1 / Cycle 40 — TASK-CORE-001-C
+
+- Scope: transport-independent exact-action grant binding, monotonic expiry, atomic single-use consumption, bounded replay registry, and deterministic offline tests.
+- Research inputs: SRC-CORE-006 Macaroons NDSS '14 and SRC-CORE-007 IETF RFC 9449; summarized in `research/2026-12-10-authorization-grants-and-replay-protection.md`.
+- Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; isolated Linux container.
+- Compiler: `javac -Xlint:all -Werror`; runtime: `java -ea`.
+- Local verification command sequence: compile all local `src/main/java` and `src/test/java` sources; execute `domain.command.StopTargetValidatorTest` and `domain.command.AuthorizationGrantValidatorTest`.
+- Result: exit 0; target validator 44 assertions across 10 scenarios; authorization grant validator 1,088 assertions across 16 scenarios; stderr empty.
+- TDD evidence: initial compile failed because AuthorizationGrantValidator was absent (50 missing-symbol errors); shared-registry tests then failed to compile before ReplayRegistry existed (5 missing-symbol errors); a cross-validator clock-regression behavior test failed before shared clock tracking was added; final local harness passed.
+- Grant rules: exact v1 command ID/kind/target ID/snapshot ID/generation/parameter SHA-256 binding; domain-separated digest also binds grant ID, action nonce, user-action ID, and monotonic issue/expiry instants; lifetime is finite and at most the configured maximum; expiry is exclusive; invalid checks do not consume; synchronized shared replay registry permits one use and fails closed at 1,024 live entries.
+- Policy value: default grant lifetime = 5 seconds. This is a conservative application policy choice informed by short-lived credential patterns; neither RFC 9449 nor the Macaroons paper establishes 5 seconds as a safe/optimal value for this product.
+- Verification limitation: the isolated container had no network access and no repository checkout. The local Java harness was reconstructed from the reviewed branch implementation and test cases; the committed GitHub files were fetched and reviewed, but the exact branch runner was not executed from a byte-identical clone. This is recorded as a verification limitation, not hidden.
+- Not covered: trusted UI issuance/proof of human action, durable or multi-process replay state, admission/scheduler integration, adapter dispatch, live bridge/device behavior, or live game/account behavior.
+- Raw red/green outputs are retained under `tests/results/target-validator-cycle40-*.txt`.
