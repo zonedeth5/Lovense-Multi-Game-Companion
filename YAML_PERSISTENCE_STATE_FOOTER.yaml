@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 36
+  cycle: 37
   turn: "UNKNOWN"
-  current_step: "TASK-CORE-001-A eligibility review; missing per-objective governance workspace recorded as dependency; bootstrap task added"
-  status: "TASK_CORE_001_A_BLOCKED_PENDING_CORE_BOOTSTRAP; QUEUE_UPDATED_AND_READBACK_VERIFIED"
+  current_step: "TASK-CORE-BOOT-001 completed: initialized core command-safety objective workspace, task-specific governance, source register, architecture/contract, safety assessment, offline test plan, and handoff; all 17 workspace paths fetched back"
+  status: "CORE_BOOTSTRAP_COMPLETE; TASK_CORE_001_A_READY; QUEUE_AND_FOOTER_READBACK_PENDING"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -18,6 +18,11 @@ yaml_persistence_state_footer:
     custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
     atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
+    module_workspace: "modules/core-command-safety/"
+    module_primary_governance: "modules/core-command-safety/MODULE_PRIMARY_GOVERNANCE.md v1.0"
+    module_instructions: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
+    module_checklist: "modules/core-command-safety/WORK_CHECKLIST.md"
+    module_handoff: "modules/core-command-safety/TASK_HANDOFF.md"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
     bridge_and_connections: "ASSUMED_AVAILABLE_FOR_DEVELOPMENT_PER_USER"
@@ -29,11 +34,13 @@ yaml_persistence_state_footer:
     process_improvement_allocation: "9.5 percent target"
     housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
     task_product_allocation: "87.5 percent target"
+    allocation_measurement: "PLANNED_ALLOCATION; runtime telemetry unavailable"
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "scheduled agents may load installed skills by task trigger"
-    next_queue_task: "TASK-CORE-BOOT-001; then TASK-CORE-001-A; then TASK-CORE-001-B"
+    skill_invocation: "scheduled agents may load installed skills by task trigger; no coding skill required for documentation bootstrap"
+    completed_task: "TASK-CORE-BOOT-001"
+    next_queue_task: "TASK-CORE-001-A; then TASK-CORE-001-B"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
@@ -48,13 +55,14 @@ yaml_persistence_state_footer:
     old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"
     active_count: 3
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
-    prompts: "two task-specific product loops plus dedicated governance steward; readback verified"
+    prompts: "two task-specific product loops plus dedicated governance steward; last readback verified in prior cycle"
   evidence:
-    repository_governance_writes: "QUEUE_READBACK_VERIFIED; FOOTER_WRITE_PENDING"
-    automation_updates: "READBACK_NOT_RECHECKED_THIS_CYCLE"
+    workspace_files: "17_OF_17_FETCH_BACK_VERIFIED"
+    repository_governance_writes: "QUEUE_AND_MODULE_GOVERNANCE_READBACK_VERIFIED; FOOTER_WRITE_PENDING"
     local_user_machine_changes: "NOT_PERFORMED"
     tests: "NOT_RUN; no build, validator tests, or simulation executed"
+    implementation: "NOT_STARTED; typed command contract draft only"
     live_verification: "NOT_RUN; DEFERRED_TO_JOINT_PROCESS"
   next_turn:
-    step: "Initialize TASK-CORE-BOOT-001: create the core command-safety objective workspace and task-specific governance bundle"
-    scope: "first-run bootstrap only; clone approved templates, preserve protected foundations, create module-specific checklist and handoff, register child steps, and verify every created path; no implementation or device actuation"
+    step: "Complete TASK-CORE-001-A: resolve the typed Stop intent and explicit-target policy contract"
+    scope: "one bounded contract-definition slice; settle target freshness, authorization binding, intent/result types, Stop sentinel mapping, and uncertain-state semantics; no validator implementation, tests, or device actuation"
