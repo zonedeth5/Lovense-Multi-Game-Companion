@@ -3,15 +3,15 @@
 ## Current state
 
 - Objective: CORE-CMD-SAFETY.
-- Run 1 / Cycle 39: completed TASK-CORE-001-B explicit Stop target validator and deterministic offline tests after Cycle 38 contract definition.
-- Current task: TASK-CORE-001-B.
-- Status: COMPLETE for target-validator implementation and offline synthetic tests; repository readback VERIFIED for all 13 changed paths. Authorization and adapter integration remain NOT_STARTED.
+- Run 1 / Cycle 40: completed TASK-CORE-001-C transport-independent exact-action grant validation and shared single-use replay registry after Cycle 39 target validator.
+- Current task: TASK-CORE-001-C.
+- Status: TASK-CORE-001-C implementation and isolated offline harness DONE_LOCALLY / SYNTHETICALLY_CHECKED; repository readback pending this cycle's final verification. Adapter/admission integration remains NOT_STARTED.
 - Branch: community-development.
 - Constitution: STATE_CONSTITUTION.md v1.1.
 - Module primary governance: v1.0 initialized from approved template.
 - Contract status: DEFINED in architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0; numerical freshness/authorization/deadline policy values remain implementation configuration gates.
-- Implementation status: Stop target validator implemented and committed; authorization/admission/adapter integration NOT_STARTED.
-- Tests: 44 assertions / 10 target-validation scenarios PASS locally on Java 21; project-wide build descriptor absent; device commands/simulation NOT_RUN.
+- Implementation status: StopTargetValidator and AuthorizationGrantValidator implemented; explicit shared ReplayRegistry added; Stop admission/adapter integration NOT_STARTED.
+- Tests: isolated Java 21 harness 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios PASS; exact repository checkout build not run because container egress was unavailable; device commands/simulation NOT_RUN.
 - Live/device verification: DEFERRED_TO_JOINT_VERIFICATION.
 
 ## Verified source baseline
@@ -37,7 +37,7 @@ TASK-CORE-001-A defined the typed command-intent and explicit-target Stop contra
 
 ## Next action
 
-Next: TASK-CORE-001-C — implement exact-action, single-use authorization-grant validation and select a finite monotonic grant lifetime. The target freshness default is 5 seconds (policy choice only); queue/transport deadlines remain open for the scheduler/adapter task. No device commands or live-game/account actions.
+Next: TASK-CORE-001-D — integrate target and authorization policy gates into typed Stop admission before adapter dispatch. The target freshness and grant lifetime defaults are each 5 seconds (application policy choices only); queue/transport deadlines remain open for scheduler/adapter work. No device commands or live-game/account actions.
 
 
 ## TASK-CORE-001-A decision and evidence record — 2026-12-10
@@ -73,3 +73,21 @@ Next: TASK-CORE-001-C — implement exact-action, single-use authorization-grant
 - Governance/readback blobs: test plan `636479a0c04a6518588e4fb25d2b9891f4a0a516`; checklist `42e5994ab6367af8799291b29d4a286628ae398a`; handoff prior version `f70334b48537cef055b652ba754348dbec2bb2c9`; module governance `5a910021318f6ff1cd7b8590d8444b6dc907bfcf`; process ledger `2b781b6308116bb0517c53eb7aeb37cb2a5bf24f`; queue `c8bc0f9095da8d7b6e84cb01801c4fc43cade654`; footer `9b59835bb8373b74102d983d2e92cb0c1b71b8e3`.
 - Final local test run on byte-identical source/test/runner: exit 0; 44 assertions across 10 scenarios; stderr empty.
 - No application device commands, live game/account operations, or physical verification.
+
+
+## TASK-CORE-001-C implementation and research record — 2026-12-10
+
+- Artifact: `src/main/java/domain/command/AuthorizationGrantValidator.java`.
+- Test artifact: `src/test/java/domain/command/AuthorizationGrantValidatorTest.java`.
+- Test entry point: `scripts/test-core-command-safety.sh` now invokes both target and grant test mains.
+- Research ingestion: `research/2026-12-10-authorization-grants-and-replay-protection.md`; source register entries SRC-CORE-006 (Macaroons NDSS '14) and SRC-CORE-007 (IETF RFC 9449).
+- Grant binding includes schema v1, command ID, command kind, exact target ID, snapshot ID/generation, parameter SHA-256 digest, grant ID, action nonce, user-action ID, monotonic issue time, and monotonic expiry time.
+- Grant digest: domain-separated SHA-256 over the exact fields above. It is unkeyed; it binds fields deterministically but is not an authenticator and does not prove human consent.
+- Default lifetime: 5 seconds, exclusive expiry, monotonic time. This is a conservative application configuration choice, not a value established by the external sources or live safety evidence.
+- Replay protection: explicit shared session-scoped `ReplayRegistry`; synchronized consumption across validator instances; capacity 1,024; expired entries pruned; capacity exhaustion and clock regression fail closed. Validators in one app session must share the same registry and monotonic clock domain.
+- Test-first evidence: missing-class compile red (50 compiler errors); missing shared-registry compile red (5 errors); cross-validator clock-regression behavior red; final local Java 21 harness green with 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios.
+- Verification limitation: container had no network egress/repository checkout. The isolated harness was reconstructed from reviewed branch implementation and committed test behavior, not a byte-identical clone. Exact branch runner was updated but not executed from a full checkout.
+- Not implemented: trusted UI/service grant issuance, proof of actual user action, multi-process/durable replay registry, admission/scheduler/adapter wiring, device behavior, live game/account validation.
+- Provenance preference: Cycle 40 process ledger records a proposed batched Merkle checkpoint method. It is not yet implemented; root hashes are commitments to defined inputs, not truth proofs.
+- Final fetch-back and branch-head verification pending.
+
