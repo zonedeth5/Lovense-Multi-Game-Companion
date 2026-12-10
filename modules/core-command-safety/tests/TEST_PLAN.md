@@ -1,6 +1,6 @@
 # Core Command Safety — Offline Test Plan
 
-**Status:** PARTIALLY_EXECUTED; CORE-TST-001 target validation has deterministic offline results; remaining planned cases are NOT_RUN.  
+**Status:** PARTIALLY_EXECUTED; CORE-TST-001 target validation and CORE-TST-002 authorization binding have isolated deterministic offline harness results; all remaining planned cases are NOT_RUN.  
 **Execution environment:** isolated offline test environment with mocks and synthetic discovery/authorization fixtures only.
 
 ## Test strategy
