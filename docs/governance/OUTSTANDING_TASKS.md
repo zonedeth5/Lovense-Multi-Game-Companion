@@ -30,8 +30,10 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001 | P0 | Correct or disable any Stop path that can omit an explicit target; preserve fail-closed semantics. | PARTIALLY_COMPLETE | Contract review recorded; typed policy boundary and offline tests remain | No generated Stop intent can omit a validated target; offline tests cover missing/empty/unknown target. |
 | TASK-CORE-BOOT-001 | P1 | Initialize the core command-safety objective workspace and its task-specific governance bundle. | COMPLETE | Existing project foundations and templates | Core-safety workspace, immutable primary governance copy, custom agent instructions, brief, implementation checklist, handoff, source register, architecture contract pointer, safety scope, test plan, process-adoption map, queue registration, and exact readback are complete or explicitly deferred with reasons. |
 | TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | COMPLETE | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract v1.0 defines typed intent, current explicit target, exact-action authorization, Stop sentinel, lifecycle/rejection states, and fail-closed uncertain outcomes; exact readback verified. |
-| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | CLAIMED | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale targets rejected; valid explicit target accepted; raw test results retained. |
-| TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001 contract review | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
+| TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | COMPLETE | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale/wildcard/duplicate targets rejected; valid explicit target accepted; 44 offline assertions and raw results retained. |
+| TASK-CORE-001-C | P0 | Implement exact-action, single-use authorization-grant validation and finite monotonic grant lifetime. | READY | TASK-CORE-001-B COMPLETE | Only an unexpired, unconsumed grant bound to the exact command, target, and parameters can pass; expiry boundaries and replay rejection tested offline. |
+| TASK-CORE-001-D | P0 | Integrate target and authorization policy gates into typed Stop admission before adapter dispatch. | READY | TASK-CORE-001-C COMPLETE | No Stop intent can reach the adapter without one current explicit target and a valid single-use Stop authorization; rejection paths tested offline. |
+| TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-DD-001 | P2 | Build the Deadlock module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-001 | P2 | Build the Fortnite module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -158,3 +160,15 @@ Append records below. Do not replace previous records.
 - Bounded slice: inspect repository build layout, write deterministic target-validation tests first, implement only the target validator needed by contract v1.0, execute offline tests, retain raw outputs, and update handoff/checklist/footer.
 - Expected outputs: typed target validation boundary, tests for missing/blank/wildcard/unknown/duplicate/stale/current target, and reproducible raw test result.
 - Safety: offline synthetic fixtures only; no device actuation, live game/account operation, or alternate transport.
+
+
+### TASK-CORE-001-B completion — 2026-12-10
+
+- Claim closed: Run 1 / Cycle 39; bounded scope = explicit target validator and deterministic offline tests.
+- Implementation: `src/main/java/domain/command/StopTargetValidator.java`; explicit target ID, canonical/non-wildcard form, snapshot ID/generation match, unique snapshot membership, and monotonic freshness.
+- Test result: Java 21; `./scripts/test-core-command-safety.sh`; exit 0; 44 assertions across 10 scenarios; `javac -Xlint:all -Werror`; stderr empty.
+- TDD evidence: initial compile failed because validator was absent (28 expected compiler errors); wildcard alias test failed before alias handling was added; final run passed.
+- Raw results: `modules/core-command-safety/tests/results/target-validator-cycle39-red.stderr`, `target-validator-cycle39-wildcard-red.stderr`, `target-validator-cycle39-green.txt`.
+- Policy: 5-second default target snapshot freshness, exclusive expiry; this is an application configuration choice, not an API guarantee or empirical safety finding.
+- Not completed by this child: authorization lifetime, queue/transport deadlines, Stop admission integration, adapter dispatch, physical/device behavior, or live-game/account validation.
+- Parent TASK-CORE-001 remains PARTIALLY_COMPLETE. New child TASK-CORE-001-C is the next bounded action; TASK-CORE-001-D follows it.
