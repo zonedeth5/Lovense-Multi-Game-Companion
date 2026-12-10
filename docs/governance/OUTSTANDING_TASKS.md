@@ -39,7 +39,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
-| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | READY | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
+| TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | CLAIMED | None | All first-run checklist items complete or explicitly deferred; exact paths and pointers read back. |
 | TASK-FN-ZB-BOOT-001 | P1 | First-time initialize Fortnite Battle Royale Zero Build workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, mode-specific policy assessment, test plan, checklist, and queue children created and read back. |
 | TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
@@ -217,3 +217,14 @@ Append records below. Do not replace previous records.
 - Superseded game-profile tasks were removed from the active queue; completed core-safety work and its evidence remain unchanged.
 - Fortnite Zero Build receives a distinct mode-specific workspace and task IDs. It depends on the shared bridge contract and Overwatch-first baseline.
 - No standard Battle Royale or other Fortnite mode is implied. No live-game tests or device actuation are authorized by this scope change.
+
+
+### TASK-OW2-BOOT-001 claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS; Run 1 / Cycle 42 / Turn 1.
+- Agent: ChatGPT inline executor; claim timestamp: 2026-12-10T23:34:00Z (approximate from current local time).
+- Bounded slice: initialize the Overwatch 2 module identity, protected primary governance copy, custom agent instructions, and foundational module brief; preserve remaining bootstrap artifacts as explicit child checklist items if not completed in this turn.
+- Inputs: STATE_CONSTITUTION.md v1.2; foundational agent instructions v1.0; atomic read map; module primary governance/workspace/checklist templates; current task queue and handoff.
+- Expected outputs: modules/overwatch-2/ initial workspace files with pinned template/foundation provenance and exact fetch-back verification.
+- Safety: offline/documentation-only; no game launch/process access, live account activity, device commands, or live-game tests. Overwolf/GEP availability and Blizzard policy require primary-source review before any source adapter implementation or live-use disposition.
+- Acceptance for this slice: new artifacts exist on community-development, template rules and module scope are customized without weakening foundations, and exact content is fetched back.
