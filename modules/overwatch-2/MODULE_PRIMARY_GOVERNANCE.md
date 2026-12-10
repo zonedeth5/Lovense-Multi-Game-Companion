@@ -165,7 +165,7 @@ This is the sole autonomous edit surface. Preserve all prior rows and append new
 - [x] G06 — Sources, risks, and policy dispositions registered.
 - [ ] G07 — Test fixtures, baselines, and acceptance plan defined.
 - [x] G08 — Applicable process improvements mapped.
-- [ ] G09 — Queue dependencies and task IDs registered.
+- [x] G09 — Queue dependencies and task IDs registered.
 - [ ] G10 — YAML footer schema and current state validated.
 - [ ] G11 — First-run readback and handoff completed.
 
