@@ -1,6 +1,6 @@
 # Lovense Multi-Game Companion
 
-A local-first desktop companion for manually selected game sessions in **Overwatch 2**, **Deadlock**, and **Fortnite**, using the documented Lovense Remote LAN interface.
+A local-first desktop companion for manually selected game sessions in **Overwatch 2** and **Fortnite Battle Royale — Zero Build**, using the documented Lovense Remote LAN interface.
 
 > **Status: early scaffold.** The repository contains requirements, architecture boundaries, and a Windows diagnostic proof of concept. It does not yet contain a working game companion or verified device integration.
 
