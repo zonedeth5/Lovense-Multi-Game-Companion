@@ -11,7 +11,7 @@ Each module or substantial programming objective must have a custom instruction 
 - `docs/governance/ATOMIC_READ_MAP.md` — compact turn-open compliance receipt and stable file/heading pointers.
 - `docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md` — extended with per-module instruction bundles, scheduled skill invocation, budget, housekeeping, and YAML requirements.
 - `docs/governance/MODULE_WORKSPACE_TEMPLATE.md` — added module governance/instruction files and explicit first-run steps.
-- `docs/governance/OUTSTANDING_TASKS.md` — added Overwatch 2, Deadlock, Fortnite bootstrap tasks; recorded automation transition.
+- `docs/governance/OUTSTANDING_TASKS.md` — added Overwatch 2 and Fortnite Battle Royale Zero Build bootstrap tasks; recorded automation transition.
 - `docs/governance/PROCESS_IMPROVEMENT_LEDGER.md` — added PI-003 and PI-004 proposals.
 - `YAML_PERSISTENCE_STATE_FOOTER.yaml` — schema version 1.2 pointer, module instruction templates, budget targets, and automation roles.
 
