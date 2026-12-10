@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 35
+  cycle: 36
   turn: "UNKNOWN"
-  current_step: "TASK-CORE-001 official Stop contract reviewed; explicit-target semantics documented; implementation deferred to typed policy boundary"
-  status: "TASK_CORE_001_PARTIALLY_COMPLETE; CONTRACT_REVIEW_COMMITTED; QUEUE_AND_FOOTER_UPDATED"
+  current_step: "TASK-CORE-001-A eligibility review; missing per-objective governance workspace recorded as dependency; bootstrap task added"
+  status: "TASK_CORE_001_A_BLOCKED_PENDING_CORE_BOOTSTRAP; QUEUE_UPDATED_AND_READBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.1"
@@ -33,7 +33,7 @@ yaml_persistence_state_footer:
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
     skill_invocation: "scheduled agents may load installed skills by task trigger"
-    next_queue_task: "TASK-CORE-001-A; then TASK-CORE-001-B; module bootstrap tasks remain queued"
+    next_queue_task: "TASK-CORE-BOOT-001; then TASK-CORE-001-A; then TASK-CORE-001-B"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
@@ -50,11 +50,11 @@ yaml_persistence_state_footer:
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
     prompts: "two task-specific product loops plus dedicated governance steward; readback verified"
   evidence:
-    repository_governance_writes: "READBACK_VERIFIED_FOR_CYCLE_35"
-    automation_updates: "READBACK_VERIFIED; active_count=3"
+    repository_governance_writes: "QUEUE_READBACK_VERIFIED; FOOTER_WRITE_PENDING"
+    automation_updates: "READBACK_NOT_RECHECKED_THIS_CYCLE"
     local_user_machine_changes: "NOT_PERFORMED"
-    tests: "NOT_RUN; no build or offline validator tests executed"
+    tests: "NOT_RUN; no build, validator tests, or simulation executed"
     live_verification: "NOT_RUN; DEFERRED_TO_JOINT_PROCESS"
   next_turn:
-    step: "Complete TASK-CORE-001-A: define typed Stop intent and explicit-target policy contract"
-    scope: "one bounded offline contract-definition slice; no device actuation; then unblock TASK-CORE-001-B for validator and offline tests"
+    step: "Initialize TASK-CORE-BOOT-001: create the core command-safety objective workspace and task-specific governance bundle"
+    scope: "first-run bootstrap only; clone approved templates, preserve protected foundations, create module-specific checklist and handoff, register child steps, and verify every created path; no implementation or device actuation"
