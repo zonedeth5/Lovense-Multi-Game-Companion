@@ -13,18 +13,26 @@ yaml_persistence_state_footer:
     outstanding_tasks: "docs/governance/OUTSTANDING_TASKS.md"
     module_checklist: "docs/governance/MODULE_WORK_CHECKLIST.md"
     process_improvement_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
-    module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"\n    module_primary_governance_template: "docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md"\n    custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"\n    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md"
+    module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"
+    module_primary_governance_template: "docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md"
+    custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
+    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
     bridge_and_connections: "ASSUMED_AVAILABLE_FOR_DEVELOPMENT_PER_USER"
     evidence_status: "NOT_REVERIFIED; joint verification deferred"
   execution:
-    scheduled_agents: "all three share generic queue-driven process"
+    scheduled_agents: "two product loops plus one governance queue steward"
     task_policy: "one eligible bounded checklist item per run"
-    planning_allocation: "2 percent target"\n    process_improvement_allocation: "9.5 percent target"\n    housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
-    task_product_allocation: "approximately 90 percent"
-    decomposition: "three tiers, expandable as needed"\n    module_specific_instructions: "MANDATORY per module or large programming objective"\n    module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"\n    skill_invocation: "scheduled agents may load installed skills by task trigger"
+    planning_allocation: "2 percent target"
+    process_improvement_allocation: "9.5 percent target"
+    housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
+    task_product_allocation: "87.5 percent target"
+    decomposition: "three tiers, expandable as needed"
+    module_specific_instructions: "MANDATORY per module or large programming objective"
+    module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
+    skill_invocation: "scheduled agents may load installed skills by task trigger"
     next_queue_task: "TASK-CORE-001; module bootstrap tasks TASK-OW2-BOOT-001/TASK-DD-BOOT-001/TASK-FN-BOOT-001"
   safety:
     auto_activation: false
@@ -33,16 +41,20 @@ yaml_persistence_state_footer:
     explicit_target_required: true
     tls_validation_bypass: false
   automations:
-    morning: "Companion Task Loop — Morning; enabled; daily; product task loop"
-    afternoon: "Companion Task Loop — Afternoon; enabled; daily; product task loop"
+    morning: "Companion Task Loop — Morning; id=6b1a6a71ca8c8191a82b452a5f72f40e; enabled; daily"
+    afternoon: "Companion Task Loop — Afternoon; id=6b1a6a7276288191830b0758ff38c252; enabled; daily"
     evening: "Companion Task Loop — Evening; disabled; replaced by Governance Queue Steward"
-    governance_steward: "Governance Queue Steward; enabled; daily; current thread"\n    old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"\n    cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"\n    prompts: "task-specific product instructions plus dedicated governance steward"
+    governance_steward: "Governance Queue Steward; id=6b1adcc7ea908191856ead50297ab33e; enabled; daily; current thread"
+    old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"
+    active_count: 3
+    cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
+    prompts: "two task-specific product loops plus dedicated governance steward; readback verified"
   evidence:
     repository_governance_writes: "READBACK_VERIFIED"
-    automation_updates: "WRITE_SUCCEEDED; final prompt/state readback pending"
-    local_user_machine_changes: "NOT_PERFORMED; no local desktop filesystem action available in this run"
+    automation_updates: "READBACK_VERIFIED; active_count=3"
+    local_user_machine_changes: "NOT_PERFORMED"
     tests: "NOT_RUN"
     live_verification: "DEFERRED_TO_JOINT_PROCESS"
   next_turn:
     step: "Claim TASK-CORE-001 and resolve the explicit-target Stop contract"
-    scope: "one bounded offline research/implementation/test slice; no device actuation; handoff: docs/handoffs/2026-12-10-queue-driven-governance-transition.md"
+    scope: "one bounded offline research/implementation/test slice; no device actuation; module bootstrap tasks remain queued"
