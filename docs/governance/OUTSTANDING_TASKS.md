@@ -199,7 +199,7 @@ Append records below. Do not replace previous records.
 - Implementation: `src/main/java/domain/command/AuthorizationGrantValidator.java`; exact v1 command binding, domain-separated SHA-256 digest, 5-second default lifetime, exclusive monotonic expiry, synchronized single-use consumption, explicit shared session registry, 1,024-entry bound, expired-record pruning, and fail-closed clock/capacity handling.
 - Tests: isolated Java 21 harness passed 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios with `-Xlint:all -Werror`; exact repository checkout build not run because local container had no network egress.
 - TDD evidence: missing production type compile red; shared registry missing compile red; cross-validator monotonic-clock regression behavior red; final local harness green.
-- Research note: `modules/core-command-safety/research/2026-12-10-authorization-grants-and-replay-protection.md`; source register SRC-CORE-006 Macaroons NDSS '14 and SRC-CORE-007 IETF RFC 9449.
-- Process improvement: PI-2026-12-10-006 proposes batched Merkle provenance checkpoints; not implemented or benchmarked this cycle.
+- Research note: `modules/core-command-safety/research/2026-12-10-authorization-grants-and-replay-protection.md`; claim ledger `research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md`; source register SRC-CORE-006 Macaroons NDSS '14 and SRC-CORE-007 IETF RFC 9449.
+- Process improvement: PI-2026-12-10-006 proposes batched Merkle provenance checkpoints; root commitments are not truth proofs; not implemented or benchmarked this cycle.
 - Important limitation: local SHA-256 digest is unkeyed and not proof of consent/authenticity. No trusted UI grant issuer, multi-process replay store, admission/scheduler integration, adapter dispatch, device behavior, or live-game/account test was implemented.
 - Parent TASK-CORE-001 remains PARTIALLY_COMPLETE. TASK-CORE-001-D is READY and is the next bounded action.
