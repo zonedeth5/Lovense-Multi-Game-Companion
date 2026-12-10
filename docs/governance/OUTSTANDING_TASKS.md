@@ -203,3 +203,11 @@ Append records below. Do not replace previous records.
 - Process improvement: PI-2026-12-10-006 proposes batched Merkle provenance checkpoints; root commitments are not truth proofs; not implemented or benchmarked this cycle.
 - Important limitation: local SHA-256 digest is unkeyed and not proof of consent/authenticity. No trusted UI grant issuer, multi-process replay store, admission/scheduler integration, adapter dispatch, device behavior, or live-game/account test was implemented.
 - Parent TASK-CORE-001 remains PARTIALLY_COMPLETE. TASK-CORE-001-D is READY and is the next bounded action.
+
+
+### TASK-CORE-001-C final readback — 2026-12-10
+
+- All 17 Cycle 40 changed paths were fetched back from `community-development`; content checks passed.
+- Local Java 21 isolated harness passed 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios with compiler lint warnings treated as errors.
+- Exact byte-identical branch checkout build remains NOT_RUN due unavailable network/checkout in the isolated container.
+- TASK-CORE-001-C COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; TASK-CORE-001-D READY.
