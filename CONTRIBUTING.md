@@ -28,7 +28,7 @@ Do not create empty abstractions without a concrete contract or test purpose. Do
 
 1. Local PC application; no cloud backend, web portal, or application-server dependency.
 2. Lovense Remote LAN interface only; no cloud command routing or developer-token callbacks.
-3. Manual game selection only for Overwatch 2, Deadlock, and Fortnite.
+3. Manual game selection only for Overwatch 2 and Fortnite Battle Royale Zero Build.
 4. No process/memory inspection, injection, hooks, game API integration, traffic interception, anti-cheat interaction, or ban-evasion features.
 5. No command on startup or connection. Device activation always requires explicit user action.
 6. No indefinite commands, broad LAN scans, disabled TLS verification, remote command server, or plaintext secrets.

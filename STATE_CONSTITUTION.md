@@ -1,5 +1,5 @@
 # Project State Constitution
-Version: 1.1
+Version: 1.2
 Status: User-approved durable project governance baseline
 Effective branch: community-development
 Authority: User-approved project direction; amendments to core require explicit user approval.
@@ -36,9 +36,9 @@ Lovense bridge, device discovery/status, safety, permission enforcement, event c
 
 ### Game modules — implementation priority
 1. Overwatch 2
-2. Deadlock
-3. Fortnite
-4. League of Legends (explicitly lowest current game-module priority)
+2. Fortnite Battle Royale — Zero Build
+
+Only these two game profiles are in active game-module scope. Implement Overwatch 2 first; proceed to Fortnite Battle Royale Zero Build after the shared contracts and Overwatch baseline are established. Standard Battle Royale and other Fortnite modes are not implied by this scope.
 
 Each game module is isolated, independently tested, and based on supported, user-consented sources. No process-memory inspection, code injection, traffic interception, anti-cheat interference, or unsupported bypasses.
 
@@ -155,3 +155,8 @@ For productive planning and offline implementation, agents may proceed on the us
 - Cloneable module workspace: docs/governance/MODULE_WORKSPACE_TEMPLATE.md.
 - State pointer: YAML_PERSISTENCE_STATE_FOOTER.yaml.
 - Later verification: docs/verification/.
+
+
+## 15. User-authorized game-scope amendment — 2026-12-10
+
+The active game scope is limited to Overwatch 2 and Fortnite Battle Royale Zero Build. Overwatch 2 is the first implementation target; Fortnite Zero Build is second. All active priorities, module workspaces, task queues, examples, and integration plans must use this two-game scope. Fortnite Zero Build must be treated as a distinct mode where event semantics, provider availability, or policy differ from other Fortnite modes. No other game module is active. This amendment changes game scope and priority only; it does not change the Lovense bridge boundary, safety requirements, offline-first development restrictions, per-game policy gates, or joint live-verification requirements.

@@ -7,7 +7,7 @@ This is a design boundary document. The repository does not yet contain a workin
 ## Module map
 
 1. **Desktop shell** — local UI, lifecycle, and explicit user consent.
-2. **Session selection** — manual selection of Overwatch 2, Deadlock, or Fortnite; no game process discovery.
+2. **Session selection** — manual selection of Overwatch 2 or Fortnite Battle Royale Zero Build; no game process discovery.
 3. **Policy engine** — validates target, intensity, finite duration, cooldown, duplicates, queue capacity, and Stop priority.
 4. **Command model** — typed, validated intent independent of any transport.
 5. **Lovense LAN adapter** — isolated transport implementation, gated on official endpoint, TLS, pairing, command, and Stop evidence.
