@@ -418,3 +418,244 @@ Official/platform references:
 - Android companion remains an optional design track.
 - Candidate source/license audits remain pending.
 - Current Java HTTPS transport remains the existing implementation target; live HTTPS behavior remains unverified.
+
+
+---
+
+# Addendum A — Multi-Approach Feature Portfolio and ToS Risk Classification
+
+Version: 1.1
+Status: Proposed design-philosophy extension
+Authority: Adds feature classification and parallel-prototype policy. It does not amend STATE_CONSTITUTION.md, remove its prohibitions, authorize live-game process interference, or authorize device actuation.
+Date: 2026-12-10
+
+## A1. Design philosophy: breadth-first, evidence-gated selection
+
+The project will maintain multiple independent approaches to the same user-visible capability rather than selecting one implementation prematurely.
+
+For each capability (for example, detecting incoming damage), create a capability record and a set of candidate implementations. Candidate approaches may differ in data source, algorithm, runtime, platform, latency, reliability, privacy footprint, and ToS risk.
+
+Workflow:
+1. Define the user-visible capability independently of any one technical method.
+2. Enumerate materially different approaches.
+3. Assign each approach a technical-source classification and a separate per-game risk classification.
+4. Build safe offline prototypes and simulations in parallel where practical.
+5. Evaluate accuracy, false positives/negatives, latency, resource use, reliability, privacy, accessibility, and maintenance burden.
+6. Review the exact game policy and data-source permissions for each candidate.
+7. Select, restrict, or reject each candidate independently.
+8. Keep rejected and deferred candidates in the evidence register with reasons; do not erase their history.
+
+A prototype is not automatically a product feature. Technical success is not compliance. A passive data source is not automatically low risk.
+
+## A2. Two-axis classification
+
+Every feature and module must carry two independent labels:
+- technical_class: how it obtains or produces information.
+- tos_risk_class: its assessed risk for a named game, platform, policy version, and intended use.
+
+A third status records whether the feature may be built, tested, enabled, or distributed.
+
+### Technical classes
+
+| Class | Definition | Example |
+|---|---|---|
+| DIRECT_DOCUMENTED | Uses an officially documented, permitted interface | Published game API or supported plugin SDK |
+| USER_DIRECTED | Requires explicit user action or user-supplied event | Manual event button |
+| PASSIVE_EXTERNAL_AUDIO | Classifies externally available audio without interacting with the game process | Audio classifier for damage sounds |
+| PASSIVE_EXTERNAL_VISUAL | Classifies pixels from an explicitly authorized display capture path | Screen-based damage-event classifier |
+| PASSIVE_PERIPHERAL | Uses permitted external device or controller telemetry | Supported controller events |
+| LOCAL_APP_INSTRUMENTATION | Observes our own application's internal state or calls | Lovense bridge request/response tracing |
+| LOCAL_SIMULATION | Emulates a documented interface or device in an isolated test environment | Mock Lovense LAN endpoint |
+| OFFLINE_ARTIFACT_ANALYSIS | Analyzes authorized recordings, dumps, logs, or fixtures offline | Replay video analysis |
+| HYBRID | Combines two or more independently identified sources | Audio plus visual classifier |
+| RESTRICTED_INTERNAL_RESEARCH | Research involving internals of an owned or controlled test target | Memory-layout experiments against our own test process |
+| PROHIBITED_LIVE_INTERFERENCE | Unauthorized live-game process access, traffic interception, anti-cheat interaction, or service impersonation | Live game memory scraping or spoofing a protected game's local service |
+
+Technical classes describe method, not permission. PASSIVE_EXTERNAL_AUDIO can still create a competitive advantage or violate a game's rules depending on the information detected and how the output is used.
+
+### ToS risk classes
+
+Risk is assessed separately for every game and exact feature behavior. These are internal engineering categories, not legal determinations or guarantees against account action.
+
+| Class | Label | Meaning | Default disposition |
+|---|---|---|---|
+| R0 | Documented / expressly permitted | Exact source and use are clearly supported by official documentation or written permission | Eligible for implementation, subject to normal review |
+| R1 | Low apparent policy risk | External or user-directed method with no evident gameplay manipulation or privileged information; review still required | Prototype and review; enable only after game-specific approval |
+| R2 | Ambiguous / context-dependent | Policy language, competitive impact, source permission, or intended use is unclear | Offline prototype only; disabled in live use pending clarification |
+| R3 | High risk / likely restricted | Could provide unfair advantage, extract protected information, automate play, or conflict with third-party software rules | Isolated fixtures only; no live-game integration |
+| R4 | Prohibited / bypass-oriented | Explicitly disallowed by applicable rules or designed to evade, conceal, or interfere with platform protections | Reject for live product use; retain only a high-level risk record |
+
+Every risk label must record:
+- named game and platform;
+- policy/document version, URL, and retrieval date;
+- exact feature behavior and output;
+- data source and collection method;
+- whether it runs during live play, menus, replay, or offline analysis;
+- whether output is visible, audible, or haptic during play;
+- competitive-advantage assessment;
+- evidence and unresolved interpretation;
+- reviewer, review date, decision, and conditions.
+
+No global label such as "ToS compliant" may be applied to an entire module without examining individual features and configurations.
+
+### Implementation disposition
+
+Each candidate also receives one lifecycle state:
+- BUILD_ALLOWED
+- OFFLINE_ONLY
+- REVIEW_REQUIRED
+- LIVE_DISABLED
+- REJECTED_LIVE
+- APPROVED_LIMITED
+- APPROVED_LIVE
+
+A module can contain features with different risk classes and dispositions. Its effective live permission is the most restrictive applicable feature and configuration, not an average score.
+
+## A3. Parallel implementations for the same capability
+
+For each semantic capability, define a shared event contract and implement multiple source adapters that can be evaluated independently.
+
+Example capability: INCOMING_DAMAGE.
+
+Candidate approaches:
+1. USER_DIRECTED: user presses a configurable event button.
+2. DIRECT_DOCUMENTED: consume an official game-provided event or telemetry interface, if one exists and permits this use.
+3. PASSIVE_EXTERNAL_AUDIO: classify externally captured sound effects; begin with recorded clips and synthetic audio.
+4. PASSIVE_EXTERNAL_VISUAL: classify permitted screen captures; begin with offline footage and synthetic frames.
+5. PASSIVE_PERIPHERAL: use documented peripheral telemetry only if it actually provides relevant information.
+6. HYBRID: combine independent audio and visual classifiers and compare confidence and calibration.
+7. LOCAL_SIMULATION: inject generated events into the module contract without a game or physical device.
+
+Apply the same pattern to kills, assists, low health, objective events, cooldown availability, round transitions, and other capabilities. A source suitable for one event may be unsuitable for another.
+
+### Common event envelope
+
+All adapters should emit a normalized event independent of source:
+- event_id
+- event_type
+- source_adapter
+- source_class
+- game_id
+- game_mode
+- observed_at
+- event_time_estimate
+- confidence
+- evidence_reference
+- source_permissions
+- tos_risk_class
+- live_use_disposition
+- schema_version
+
+Keep raw observations separate from normalized events. Store only the minimum raw material needed for evaluation, with explicit consent, retention limits, and redaction. Do not present model confidence as a calibrated probability until calibration has been measured on representative data.
+
+## A4. Boundary for API emulation, instrumentation, interception, and memory research
+
+These concepts must not be collapsed into one bucket.
+
+### Allowed development/testing patterns
+- Mock or emulate the Lovense API for our own client in an isolated test process.
+- Record and inspect requests made by our own Lovense adapter.
+- Intercept calls inside our own application or test harness to validate schemas, ordering, timeouts, and error handling.
+- Use synthetic processes, deliberately vulnerable toy applications, or our own test binaries to learn memory-inspection concepts offline.
+- Analyze authorized logs, crash dumps, recordings, and fixtures.
+- Use simulator endpoints to test module behavior without a live game or physical device.
+
+### Not a live-game implementation path
+- Reading or scraping protected game memory to infer events.
+- Injecting into, hooking, or modifying a protected game process.
+- Intercepting or manipulating live game traffic or anti-cheat communications.
+- Impersonating a game's local service or spoofing protected API responses to influence the game or bypass its checks.
+- Concealing a tool, evading detection, or bypassing enforcement.
+- Using private, undocumented endpoints to obtain gameplay information where doing so violates platform rules.
+
+For high-risk concepts, preserve a conceptual record and build generic offline educational/test harnesses against owned targets. Do not turn them into operational live-game adapters. A fake Lovense endpoint used to test our own bridge is a local simulator; a fake game service used to deceive a protected live client is not equivalent.
+
+## A5. ToS evidence and review method
+
+For each target title:
+1. Retrieve current official EULA, ToS, code of conduct, third-party software rules, API documentation, and anti-cheat guidance.
+2. Record exact clauses relevant to data access, overlays, automation, screen capture, audio capture, external analysis, and competitive advantage.
+3. Classify the exact proposed feature and output, not just its input method.
+4. Distinguish policy text from our interpretation.
+5. Record counterarguments and unresolved ambiguity.
+6. When unclear, seek publisher clarification or keep live use disabled.
+7. Re-review when the game, policy, feature, or data source changes.
+
+Evidence labels:
+- OFFICIAL_POLICY: primary policy text or publisher statement.
+- OFFICIAL_API: documented supported interface.
+- OBSERVATION: measured behavior of an external tool or application.
+- INFERENCE: interpretation of policy or observed behavior.
+- SIMULATION: result from synthetic or mocked inputs.
+- EMPIRICAL: measured result in an authorized environment.
+- UNRESOLVED: missing evidence or ambiguous scope.
+
+A repository README saying "safe", "undetected", "passive", or "does not inject" is not official publisher permission.
+
+## A6. Comparative evaluation scorecard
+
+Compare safe candidate approaches on:
+- event precision and recall;
+- false-positive and false-negative rates;
+- calibration and confidence quality;
+- end-to-end latency and jitter;
+- robustness across maps, modes, audio mixes, display settings, and accessibility settings;
+- CPU, GPU, memory, and battery use;
+- data minimization and privacy;
+- failure containment and graceful disable;
+- reproducibility and test coverage;
+- portability and maintenance burden;
+- licensing and dependency risk;
+- ToS risk class and strength of supporting evidence.
+
+Do not combine ToS class into a weighted average that can be offset by high technical performance. ToS disposition is a gate, not a performance metric.
+
+## A7. Revised development sequence
+
+1. Define capability/event semantics before selecting an implementation.
+2. Create a candidate matrix containing multiple technical approaches.
+3. Build synthetic data generators and local simulators first.
+4. Implement user-directed and documented interfaces where available.
+5. Build audio and visual classifiers first against offline recordings and synthetic fixtures.
+6. Audit each game-specific live source and output against current official policy before enabling it.
+7. Keep restricted internal research isolated to owned test targets.
+8. Evaluate candidates with the common scorecard.
+9. Enable only the exact feature/configuration that passed its per-game review.
+10. Preserve disabled alternatives and their evidence for later reassessment.
+
+## A8. Relationship to the State Constitution
+
+This addendum changes feature development from early single-path selection to a breadth-first portfolio of independently classified candidates.
+
+It does not silently repeal or override STATE_CONSTITUTION.md. The current constitution's prohibitions on game process-memory inspection, code injection, traffic interception, anti-cheat interference, and unsupported bypasses remain in force for live-game integrations. This addendum permits isolated simulations, instrumentation of our own software, offline artifact analysis, and controlled research against owned test targets.
+
+Any proposed change to core governance must be separately documented with rationale, impact analysis, migration/compatibility plan, and safety/regression tests. It must not weaken the platform-compliance boundary described here.
+
+## A9. Current classification examples
+
+| Candidate | Technical class | Initial risk | Initial disposition |
+|---|---|---|---|
+| Manual incoming-damage button | USER_DIRECTED | R0 or R1, title/use dependent | BUILD_ALLOWED |
+| Official permitted game event API | DIRECT_DOCUMENTED | R0 when exact use is documented | BUILD_ALLOWED |
+| External audio classifier on recorded clips | PASSIVE_EXTERNAL_AUDIO | R1 to R2, title/use dependent | OFFLINE_ONLY pending review |
+| Screen classifier on offline footage | OFFLINE_ARTIFACT_ANALYSIS | R1 to R2, title/use dependent | OFFLINE_ONLY |
+| Live screen/audio haptic feedback in competitive Overwatch | HYBRID or passive class | R2 to R3 until publisher policy is clear | LIVE_DISABLED |
+| Mock Lovense LAN API for our client | LOCAL_SIMULATION | Not a game ToS issue; normal software security review applies | BUILD_ALLOWED |
+| Request tracing inside our own Lovense adapter | LOCAL_APP_INSTRUMENTATION | Not a game ToS issue; privacy review applies | BUILD_ALLOWED |
+| Offline memory experiment on an owned test process | RESTRICTED_INTERNAL_RESEARCH | Not a game ToS issue when isolated and authorized | OFFLINE_ONLY |
+| Live protected-game memory scraping or traffic interception | PROHIBITED_LIVE_INTERFERENCE | R4 | REJECTED_LIVE |
+| Spoofing a protected game's local service to influence live behavior | PROHIBITED_LIVE_INTERFERENCE | R4 | REJECTED_LIVE |
+
+These are starting classifications, not final determinations for every game or feature. Each real module requires its own evidence-backed dossier.
+
+## A10. Updated current status
+
+- Multi-approach portfolio design adopted as the proposed development philosophy.
+- Technical-source and per-game ToS-risk classifications defined.
+- Common event envelope and comparative evaluation scorecard specified.
+- Audio and visual event recognition promoted as parallel offline-first candidates.
+- Local API emulation and instrumentation distinguished from live-game spoofing/interception.
+- Internal memory research limited to owned test targets and offline artifacts.
+- ULT-4-ME remains shelved; its ideas may be evaluated as offline candidates after source/license review.
+- Existing State Constitution remains authoritative; no live-game process-interference permission is created by this addendum.
+- No runtime code, game adapter, or device-control behavior changed by this documentation update.
