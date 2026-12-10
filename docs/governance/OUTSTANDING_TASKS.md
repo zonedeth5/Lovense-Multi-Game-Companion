@@ -142,3 +142,12 @@ Append records below. Do not replace previous records.
 - Evidence: DEFINITION; repository document persistence VERIFIED after readback. Implementation, tests, build, simulation, device commands, and physical/live verification NOT_RUN.
 - Open parameters retained rather than invented: numerical freshness/grant/deadline values and actual adapter cancellation capability.
 - Next: TASK-CORE-001-B is READY. Parent TASK-CORE-001 remains PARTIALLY_COMPLETE until validator and offline tests satisfy its acceptance criteria.
+
+
+### TASK-CORE-001-A final repository readback — 2026-12-10
+
+- Queue table state: TASK-CORE-001-A COMPLETE; TASK-CORE-001-B READY; parent TASK-CORE-001 PARTIALLY_COMPLETE.
+- Contract fetched back: modules/core-command-safety/architecture/contracts/COMMAND_INTENT_CONTRACT.md v1.0, blob 83ac1aba98792917e055e102050ce4b3537ea147.
+- Checklist and handoff fetched back; Cycle 38 completion and next-task markers confirmed.
+- Module primary governance append-only execution record fetched back; root YAML footer fetched back with cycle 38 and next task TASK-CORE-001-B.
+- Repository persistence/readback VERIFIED. No implementation, tests, build, simulation, device command, or physical/live verification performed.
