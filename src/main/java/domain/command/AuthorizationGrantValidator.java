@@ -114,11 +114,11 @@ public final class AuthorizationGrantValidator {
 
     private final long maxGrantLifetimeNanos;
     private final LongSupplier monotonicClock;
-    private final Map<String, Long> consumedUntilByGrantId = new HashMap<>();
+    private final ReplayRegistry replayRegistry;
     private boolean hasObservedClock;
     private long lastObservedClockNanos;
 
-    public AuthorizationGrantValidator(Duration maxGrantLifetime, LongSupplier monotonicClock) {
+    public AuthorizationGrantValidator(Duration maxGrantLifetime, LongSupplier monotonicClock, ReplayRegistry replayRegistry) {
         Objects.requireNonNull(maxGrantLifetime, "maxGrantLifetime");
         if (maxGrantLifetime.isZero() || maxGrantLifetime.isNegative()) {
             throw new IllegalArgumentException("Grant lifetime must be finite and positive");
@@ -132,6 +132,7 @@ public final class AuthorizationGrantValidator {
             throw new IllegalArgumentException("Grant lifetime must be finite and positive");
         }
         this.monotonicClock = Objects.requireNonNull(monotonicClock, "monotonicClock");
+        this.replayRegistry = Objects.requireNonNull(replayRegistry, "replayRegistry");
     }
 
     /**
@@ -196,23 +197,36 @@ public final class AuthorizationGrantValidator {
             return ValidationResult.reject(Rejection.GRANT_EXPIRED);
         }
 
-        pruneExpiredConsumedEntries(now);
-        if (consumedUntilByGrantId.containsKey(grant.grantId())) {
-            return ValidationResult.reject(Rejection.GRANT_ALREADY_CONSUMED);
-        }
-        if (consumedUntilByGrantId.size() >= MAX_TRACKED_CONSUMED_GRANTS) {
-            return ValidationResult.reject(Rejection.REPLAY_CACHE_FULL);
-        }
-
-        consumedUntilByGrantId.put(grant.grantId(), grant.expiresAtMonotonicNanos());
-        return ValidationResult.accept();
+        ReplayRegistry.Consumption consumption = replayRegistry.consume(
+                grant.grantId(), grant.expiresAtMonotonicNanos(), now);
+        return switch (consumption) {
+            case CONSUMED -> ValidationResult.accept();
+            case ALREADY_CONSUMED -> ValidationResult.reject(Rejection.GRANT_ALREADY_CONSUMED);
+            case FULL -> ValidationResult.reject(Rejection.REPLAY_CACHE_FULL);
+        };
     }
 
-    private void pruneExpiredConsumedEntries(long now) {
-        Iterator<Map.Entry<String, Long>> iterator = consumedUntilByGrantId.entrySet().iterator();
-        while (iterator.hasNext()) {
-            Map.Entry<String, Long> entry = iterator.next();
-            if (entry.getValue() - now <= 0) iterator.remove();
+    /**
+     * Session-scoped replay state. Every validator that can admit commands in
+     * the same application session must share this registry instance.
+     * A new application session starts with a new registry and must not reload
+     * grants from a prior process/session.
+     */
+    public static final class ReplayRegistry {
+        private final Map<String, Long> consumedUntilByGrantId = new HashMap<>();
+
+        private enum Consumption { CONSUMED, ALREADY_CONSUMED, FULL }
+
+        private synchronized Consumption consume(String grantId, long expiresAtNanos, long nowNanos) {
+            Iterator<Map.Entry<String, Long>> iterator = consumedUntilByGrantId.entrySet().iterator();
+            while (iterator.hasNext()) {
+                Map.Entry<String, Long> entry = iterator.next();
+                if (entry.getValue() - nowNanos <= 0) iterator.remove();
+            }
+            if (consumedUntilByGrantId.containsKey(grantId)) return Consumption.ALREADY_CONSUMED;
+            if (consumedUntilByGrantId.size() >= MAX_TRACKED_CONSUMED_GRANTS) return Consumption.FULL;
+            consumedUntilByGrantId.put(grantId, expiresAtNanos);
+            return Consumption.CONSUMED;
         }
     }
 
