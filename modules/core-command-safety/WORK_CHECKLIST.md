@@ -67,3 +67,14 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - Evidence: repository document write committed; exact readback still required before final persistence claim.
 - Deferred: numerical freshness/authorization/deadline policy values and adapter cancellation capability require implementation review/evidence; validator and deterministic offline tests belong to TASK-CORE-001-B.
 - No code, build, test, simulation, device command, live-game/account action, or physical verification performed.
+
+
+### TASK-CORE-001-A final verification — 2026-12-10
+
+- Supersedes the earlier provisional note above that said exact readback was still required.
+- Contract v1.0 was fetched back from community-development; blob SHA 83ac1aba98792917e055e102050ce4b3537ea147. The contract contains the defined intent schema, target freshness, authorization, Stop mapping, queue/pre-emption, result/rejection, and uncertain-recovery sections.
+- Handoff fetched back; it records TASK-CORE-001-A COMPLETE and TASK-CORE-001-B READY.
+- Queue fetched back; active-task table records TASK-CORE-001-A COMPLETE and TASK-CORE-001-B READY.
+- Module primary governance fetched back; append-only Cycle 38 record is present.
+- Root YAML footer fetched back; cycle 38 and next task TASK-CORE-001-B are present.
+- Evidence: repository persistence/readback VERIFIED. Implementation, build, tests, simulation, device commands, and physical/live verification NOT_RUN.
