@@ -130,3 +130,5 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | 2026-12-10 | Run 1 / Cycle 39 | CORE-POL-001; CORE-TST-001; CORE-TST-006 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; 44 assertions across 10 deterministic target-validation scenarios; Java 21; no device/live testing | StopTargetValidator, test harness, runner, and raw result files committed; fetch-back pending | TASK-CORE-001-C |
 
 | 2026-12-10 | Run 1 / Cycle 39 | CORE-POL-001; CORE-TST-001; CORE-TST-006 | Final fetch-back VERIFIED for all 13 changed paths; source/test/runner hashes match executed files | Validator d7d481516269eafebd4b716d9882233f8c6b3e94; test 8c7c4720a53abdacc20612dad6ed92388a86937c; runner c230d6158045617074a5865a730d1c3324e368f2 | TASK-CORE-001-C |
+
+| 2026-12-10 | Run 1 / Cycle 40 | CORE-POL-006; CORE-TST-002; CORE-TST-006 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; 1,088 grant assertions across 16 scenarios; isolated Java 21 harness; no device/live testing; exact checkout build not run | AuthorizationGrantValidator, shared ReplayRegistry, research note, source register, and raw result records committed; final fetch-back pending | TASK-CORE-001-D |
