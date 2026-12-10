@@ -1,0 +1,10 @@
+Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; Linux x86_64
+Compiler: javac -Xlint:all -Werror
+Runtime: java -ea
+Compile: exit 0
+Test output:
+PASS: 44 assertions across 10 target-validation scenarios
+PASS: 1088 assertions across 16 authorization-grant scenarios
+stderr: empty
+
+Verification scope: isolated local Java harness reconstructed from the reviewed branch implementation and committed test cases. The container had no network access/repository checkout, so this was not a byte-identical clone build. No device, bridge, game, or account operations were performed.
