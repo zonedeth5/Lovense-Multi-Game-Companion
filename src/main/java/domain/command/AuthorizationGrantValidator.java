@@ -161,7 +161,8 @@ public final class AuthorizationGrantValidator {
         }
 
         String expectedDigest = computeIntentDigest(
-                grant.binding(), grant.grantId(), grant.actionNonce(), grant.userActionId());
+                grant.binding(), grant.grantId(), grant.actionNonce(), grant.userActionId(),
+                grant.issuedAtMonotonicNanos(), grant.expiresAtMonotonicNanos());
         if (!isSha256Hex(grant.intentDigest())
                 || !MessageDigest.isEqual(
                         expectedDigest.getBytes(StandardCharsets.US_ASCII),
@@ -243,7 +244,8 @@ public final class AuthorizationGrantValidator {
      * checksum for exact field binding, not an authenticator or consent proof.
      */
     static String computeIntentDigest(CommandBinding binding, String grantId,
-                                      String actionNonce, String userActionId) {
+                                      String actionNonce, String userActionId,
+                                      long issuedAtMonotonicNanos, long expiresAtMonotonicNanos) {
         Objects.requireNonNull(binding, "binding");
         Objects.requireNonNull(binding.target(), "binding.target");
         try {
@@ -259,6 +261,8 @@ public final class AuthorizationGrantValidator {
             updateString(digest, actionNonce);
             updateString(digest, userActionId);
             digest.update(ByteBuffer.allocate(Long.BYTES).putLong(binding.target().generation()).array());
+            digest.update(ByteBuffer.allocate(Long.BYTES).putLong(issuedAtMonotonicNanos).array());
+            digest.update(ByteBuffer.allocate(Long.BYTES).putLong(expiresAtMonotonicNanos).array());
             return toLowerHex(digest.digest());
         } catch (NoSuchAlgorithmException impossible) {
             throw new IllegalStateException("SHA-256 is required by the Java platform", impossible);
