@@ -5,7 +5,7 @@
 - Objective: CORE-CMD-SAFETY.
 - Run 1 / Cycle 39: completed TASK-CORE-001-B explicit Stop target validator and deterministic offline tests after Cycle 38 contract definition.
 - Current task: TASK-CORE-001-B.
-- Status: COMPLETE for target-validator implementation and offline synthetic tests; repository readback pending this cycle's final verification. Authorization and adapter integration remain NOT_STARTED.
+- Status: COMPLETE for target-validator implementation and offline synthetic tests; repository readback VERIFIED for all 13 changed paths. Authorization and adapter integration remain NOT_STARTED.
 - Branch: community-development.
 - Constitution: STATE_CONSTITUTION.md v1.1.
 - Module primary governance: v1.0 initialized from approved template.
@@ -61,3 +61,15 @@ Next: TASK-CORE-001-C — implement exact-action, single-use authorization-grant
 - Default freshness parameter: 5 seconds; explicitly a configurable application policy, not a Lovense API guarantee or empirical safety value.
 - Scope limits: this task does not implement authorization grants, scheduler/deadline handling, adapter dispatch wiring, or prove physical Stop behavior. No device or live-game/account operation occurred.
 - TDD: tests were compiled before implementation and failed on the missing validator; a later wildcard alias test failed before its implementation; final suite passed.
+
+
+## TASK-CORE-001-B final repository readback — 2026-12-10
+
+- Fetch-back VERIFIED for all 13 changed paths on `community-development`.
+- Validator blob: `d7d481516269eafebd4b716d9882233f8c6b3e94`.
+- Test blob: `8c7c4720a53abdacc20612dad6ed92388a86937c`.
+- Runner blob: `c230d6158045617074a5865a730d1c3324e368f2`.
+- Raw result blobs: red `65b2e0ab5a019965c44619e432b3de52ad37518d`; wildcard-red `c3bbd29f2ef0652ae023f364870107c9929d5942`; green `28ea920fa1a49d9a82667a22c8378abe348272b5`.
+- Governance/readback blobs: test plan `636479a0c04a6518588e4fb25d2b9891f4a0a516`; checklist `42e5994ab6367af8799291b29d4a286628ae398a`; handoff prior version `f70334b48537cef055b652ba754348dbec2bb2c9`; module governance `5a910021318f6ff1cd7b8590d8444b6dc907bfcf`; process ledger `2b781b6308116bb0517c53eb7aeb37cb2a5bf24f`; queue `c8bc0f9095da8d7b6e84cb01801c4fc43cade654`; footer `9b59835bb8373b74102d983d2e92cb0c1b71b8e3`.
+- Final local test run on byte-identical source/test/runner: exit 0; 44 assertions across 10 scenarios; stderr empty.
+- No application device commands, live game/account operations, or physical verification.
