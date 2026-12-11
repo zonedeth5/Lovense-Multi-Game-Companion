@@ -2,12 +2,12 @@ yaml_persistence_state_footer:
   protocol: "Offline signal-fusion research / multi-surface feature development"
   schema_version: "1.4"
   run: 1
-  cycle: 55
-  turn: "3"
-  current_step: "Centralize benchmark scenario contract; repair stale case-count test; verify exact revision with GitHub Actions"
-  status: "CYCLE55_TURN3_COMPLETE; EXACT_REVISION_CI_PASS; 28_UNIT_TESTS_PASS; SIX_FIXTURE_SIMULATION_PASS; RESEARCH_ONLY"
+  cycle: 56
+  turn: "4"
+  current_step: "Compare arrival-time, fixed-offset, and bounded-uncertainty-window alignment on predeclared paired synthetic fixtures"
+  status: "CYCLE56_TURN4_COMPLETE; PREDECLARED_280_FIXTURE_RUN_CI_VERIFIED; 38_UNIT_TESTS_PASS; SYNTHETIC_ONLY; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_code_artifact_commit: "d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c"
+  latest_code_artifact_commit: "27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4"
   base_branch: "community-development"
   scope:
     games:
@@ -159,7 +159,7 @@ yaml_persistence_state_footer:
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures; preserve raw per-case outputs and adverse tails; do not claim real clock accuracy without measured calibration"
+    step: "Evaluate bounded-window sensitivity to miscalibrated uncertainty radii and one-to-many distractor ambiguity on a second independently committed salt; preserve adverse tails; do not claim real clock accuracy without measured calibration"
     acceptance: "Exact-revision CI passes; alignment alternatives produce raw paired results and adverse-tail reporting; claim provenance and prior records preserved; no estimated clock accuracy claimed without measured calibration"
 
   claim_ownership_update:
@@ -198,3 +198,45 @@ yaml_persistence_state_footer:
       - "No full multi-batch five-method benchmark or independent holdout"
       - "No production merge or live actuation"
     next_action: "Paired salted comparison of arrival-time, fixed-offset, and bounded-window alignment"
+
+  turn_4_execution:
+    global_cycle: 57
+    research_cycle: 55
+    turn: "4"
+    task: "Paired synthetic comparison of arrival-time-only, fixed-offset, and bounded-uncertainty-window alignment"
+    protocol_commit: "PREDECLARED_BEFORE_EXECUTION; SALT_COMMITMENT_794CA88FF7F5A6560F84BB93383E7E4E0384F75679DBDA641B72875527456400"
+    benchmark_code_blob: "70bd36d6f31de641cbe30e7c50db2a6800edaac7"
+    benchmark_test_blob: "e55e90463a528d97a7b3788aedf091c3af126f5b"
+    benchmark_test_commit: "27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4"
+    comparison_artifact: "TIMESTAMP_ALIGNMENT_COMPARISON_CYCLE56.md"
+    synthetic_claim: "SYN-C57-001; SIMULATION + UNIT_VERIFICATION"
+    process_candidate: "PI-2026-12-11-001; PROPOSED_FOR_EVALUATION"
+    architecture_audit: "ARCH-AUDIT-2026-12-11-RSCH-002"
+    github_actions:
+      run_id: 48712654666
+      result: "SUCCESS"
+      python: "3.12"
+      unit_tests: "38_PASSED"
+      full_predeclared_fixture_run: "280_FIXTURES; 20_PER_GAME_SCENARIO; SALT_COMMITMENT_VERIFIED"
+      separate_simulator: "6_ILLUSTRATIVE_FIXTURES; 5_ACCEPTED; 1_ABSTAINED; 0_WRONG_ACCEPTED"
+    results:
+      overwatch_2:
+        arrival_time_only: "426_TRUE;31_FALSE;965_ELIGIBLE;PRECISION_0.9322;RECALL_0.4415"
+        fixed_offset: "898_TRUE;8_FALSE;965_ELIGIBLE;PRECISION_0.9912;RECALL_0.9306"
+        bounded_window: "948_TRUE;18_FALSE;965_ELIGIBLE;PRECISION_0.9814;RECALL_0.9824"
+      fortnite_zero_build:
+        arrival_time_only: "393_TRUE;26_FALSE;955_ELIGIBLE;PRECISION_0.9379;RECALL_0.4115"
+        fixed_offset: "879_TRUE;21_FALSE;955_ELIGIBLE;PRECISION_0.9767;RECALL_0.9204"
+        bounded_window: "932_TRUE;18_FALSE;955_ELIGIBLE;PRECISION_0.9811;RECALL_0.9759"
+    raw_result_artifact:
+      sha256: "45f612e3a99505b013f5151470b7410b14cb0fc6b9cbd2d27633fea37e43d482"
+      bytes: 1584519
+      status: "LOCAL_CONVERSATION_ARTIFACT; NOT_GIT_TRACKED"
+    limitations:
+      - "All clocks, offsets, delays, uncertainty, dropout, and distractors are synthetic."
+      - "No independent holdout or repeated independent salt batch."
+      - "No measured source clock calibration or empirical game/provider timing."
+      - "No confidence intervals or power analysis."
+      - "No production runtime behavior changed."
+      - "No game, account, network, media capture, bridge, driver, or device access."
+    next_action: "Sensitivity analysis of uncertainty miscalibration and one-to-many distractor ambiguity on a second independently committed salt"
