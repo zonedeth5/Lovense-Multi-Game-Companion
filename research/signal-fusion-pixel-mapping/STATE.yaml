@@ -2,12 +2,12 @@ yaml_persistence_state_footer:
   protocol: "Offline signal-fusion research / multi-surface feature development"
   schema_version: "1.4"
   run: 1
-  cycle: 54
-  turn: "2"
-  current_step: "Add five-method tensor benchmark and inventory bridge capabilities in both interface directions"
-  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; BRIDGE_CAPABILITY_MATRIX_ADDED; INITIAL_CI_FAILURE_DIAGNOSED_AND_PATCHED; RERUN_PENDING; RESEARCH_ONLY"
+  cycle: 55
+  turn: "1"
+  current_step: "Make nondestructive claim intake recurring and add mask-conditional conformal abstention feature"
+  status: "CLAIM_LEDGER_EXPANDED; MASK_CONDITIONAL_CONFORMAL_FEATURE_ADDED; UNIT_TESTS_ADDED; RUNTIME_CI_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_code_artifact_commit: "171cfe32d9c288700f139c5aa1040c924abcb3ba"
+  latest_code_artifact_commit: "6875f347fa7318d4ef78f9df26a2f7e260bc4451"
   base_branch: "community-development"
   scope:
     games:
@@ -28,7 +28,7 @@ yaml_persistence_state_footer:
     feature_rule: "Convert confirmed answers and discovered bridge capabilities into discrete features with acceptance tests"
     bridge_exhaustion: "Map documented capabilities in both directions before declaring interface coverage complete"
     alternative_methods: "After a feature exists, build genuinely different approaches and compare benefits, costs, and failure modes"
-    research_intake: "Ingest current relevant papers and simulate tensor methods with explicit transfer limitations"
+    research_intake: "Every cycle: nondestructively ingest relevant claims, preserve provenance and source wording, synthesize across claims, adapt useful principles into features/tests/harnesses, record falsifiers and limitations"
   artifacts:
     - path: "research/signal-fusion-pixel-mapping/README.md"
       status: "FETCH_BACK_VERIFIED"
@@ -63,6 +63,11 @@ yaml_persistence_state_footer:
     - path: "research/signal-fusion-pixel-mapping/ACTIONABLE_IMPROVEMENT_PROTOCOL.md"
       status: "MULTI_SURFACE_GOVERNANCE_DESIGN; FETCH_BACK_VERIFIED"
       blob: "147b7ef33040850615050bbc08ffa72503bb4972"
+  recurring_knowledge_loop:
+    source_preservation: "ADDITIVE ONLY; NEVER OVERWRITE ORIGINAL SOURCES OR PRIOR CLAIMS"
+    claim_fields: ["stable ID", "source/author/date/DOI or URL", "paraphrased claim", "evidence class", "assumptions", "limitations", "adaptation hypothesis", "implementation link", "falsifier/acceptance test"]
+    synthesis: "Cross-claim synthesis is separate from source claims; do not promote preprints or simulations to empirical facts"
+    cadence: "EVERY CYCLE; continue even when implementation task is blocked"
   tensor_methods:
     - "Weighted common-basis additive fusion"
     - "Outer-product pairwise interaction proxy"
@@ -97,6 +102,10 @@ yaml_persistence_state_footer:
     insufficient_common_coverage: "ABSTAIN"
     candidate_comparability: "All candidates ranked on identical modality basis"
   literature_intake:
+    - "Kwon and Kim 2026 cost-aware conformal selective prediction under temporal distribution shift; DOI 10.1038/s41598-026-40637-w"
+    - "Bao et al. 2025 CAP online selective conformal prediction with FCR control; JMLR 26(287)"
+    - "Target Tracking in Asynchronous Sensor Networks Under Temporal Misalignment; IEEE TSP 74 (2026), DOI 10.1109/TSP.2026.3670489"
+    - "Zheng et al. 2026 Fusion-Conditioned Unimodal Learning; arXiv:2612.05004"
     - "Zhang et al. 2025 TDSF-Net; Tucker low-rank tensor subspace fusion; DOI 10.1109/TNNLS.2025.3541170"
     - "Borsoi et al. 2025 personalized coupled tensor decomposition; DOI 10.1109/TSP.2024.3510680"
     - "Azizi 2026 modality-aware conformal calibration; PMLR 329:343-377"
@@ -106,6 +115,8 @@ yaml_persistence_state_footer:
     - "Tokcan et al. 2026 tensor decompositions for signal processing survey; DOI 10.1016/j.sigpro.2025.110191"
     transfer_status: "PAPER RESULTS DO NOT ESTABLISH GAME PERFORMANCE OR CALIBRATION"
   evidence:
+    new_feature: "MASK-CONDITIONAL SPLIT-CONFORMAL PREDICTION SETS; DERIVATION/IMPLEMENTATION; NOT YET RUNTIME VERIFIED"
+    claim_intake: "EXTERNAL CLAIM PARAPHRASES WITH LIMITATIONS AND ADAPTATIONS; FETCH-BACK VERIFIED"
     literature_summaries: "EXTERNAL"
     tensor_method_definitions: "DEFINITION"
     structural_proxy_formulations: "DERIVATION"
@@ -126,11 +137,21 @@ yaml_persistence_state_footer:
       prior_result: "FAILURE: 2 NameError failures due to removed random import; 1 assertion expected wrong common coverage"
       repairs: "Restored random import; corrected expected common-basis coverage and weighted confidence; fixes committed in f2a6423b2fe6cc3fef30a9ea45f2f4ab79320d7b and 1ff0fe3458975f253c82f103a2fca7948b549a73"
       status: "PATCHED; NO CONFIRMED AUTOMATIC RERUN ON PATCHED REVISION"
+  artifacts:
+    - path: "research/signal-fusion-pixel-mapping/mask_conditional_conformal.py"
+      status: "ADDED; FETCH_BACK_VERIFIED; RUNTIME_VALIDATION_PENDING"
+      blob: "4ce1d2d96f1804321044df6bdd665b13ab4c2252"
+    - path: "research/signal-fusion-pixel-mapping/test_mask_conditional_conformal.py"
+      status: "ADDED; FINITE-SAMPLE FIXTURE CORRECTED; FETCH_BACK_VERIFIED; RUNTIME_VALIDATION_PENDING"
+      blob: "ed35c2ac2d1d76edbaf33a529e957ed2627ad2f9"
+    - path: "research/signal-fusion-pixel-mapping/CLAIM_INTAKE_LEDGER_CYCLE55.md"
+      status: "SEVEN SOURCE-LINKED CLAIMS; SYNTHESIS AND ADAPTATIONS ADDED; FETCH_BACK_VERIFIED"
+      blob: "f77c064782e31c5f4150fc36cbc699b2783cd9af"
   promotion:
     research_review: "ELIGIBLE"
     production_merge: "NOT_ELIGIBLE"
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Run exact-revision CI on patched code; execute paired development/holdout salt batches; review five-method outcomes; clarify bridge/game bidirectionality before any reverse-interface design"
-    acceptance: "Patched tests pass on exact branch head; raw paired outputs, independent holdout and per-game results retained; no invented bridge-to-game API; all benchmark claims remain SIMULATION"
+    step: "Verify mask-conditional conformal tests in CI; add timestamp-aware evidence alignment feature from asynchronous sensor-fusion research; continue source-linked claim intake and synthesis"
+    acceptance: "New feature tests pass on exact revision; timestamp alignment handles offset, jitter, stale and unknown clocks conservatively; claim provenance and prior records preserved; all synthetic outcomes remain SIMULATION"
