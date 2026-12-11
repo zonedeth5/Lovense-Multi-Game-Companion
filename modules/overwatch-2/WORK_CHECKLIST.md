@@ -94,6 +94,8 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 
 
+- [x] OW2-CLAIM-004 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-042; OW2-LIT-004; ADAPT-OW2-004. Venue and peer-review status recorded separately from arXiv version facts. Adaptation remains PROPOSED / NOT_PROMOTED.
+
 ## Execution log — source identity verification
 
 ### Run 1 / Cycle 43 / Turn 1 — 2026-12-11
@@ -208,3 +210,16 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Media gate:** OW2-EXP-001.f remains unchecked/BLOCKED; zero authorized assets and zero annotations. No parent was marked complete.
 - **Artifact cross-check:** OW2-LIT-003, OW2-SRC-041, ADAPT-OW2-003, ARCH-AUDIT-2026-12-11-OW2-005, queue progress, and Cycle 62 handoff are present. Exact final fetch-back is recorded in the root YAML footer.
 - **Result:** PASS_WITH_OPEN_WORK. Static repository/document audit only; no code, test, build, CI, model, backtest, live-game, account, provider, bridge, or device operation.
+
+
+## Execution log — full-text external claim intake
+
+### Run 1 / Global Cycle 65 / Overwatch Module Cycle 53 / Turn 1 — OW2-CLAIM-004
+
+- [x] Inspected complete arXiv v1 full text for Sanders and Van Durme, arXiv:2406.09646v1 (submitted 2024-06-14); CVPRW 2024 workshop venue corroborated through the authors' institutional publication listing.
+- [x] Appended source record OW2-SRC-042 and detailed note OW2-LIT-004.
+- [x] Appended separate adaptation candidate ADAPT-OW2-004; no product schema or runtime code changed.
+- [x] Promotion gate reviewed: NOT_ELIGIBLE because no rights-cleared Overwatch media, project implementation, or project evaluation exists.
+- **Finding:** Current flat effect records already preserve per-effect frame intervals and track identity, but do not explicitly encode parent/child event hierarchy. This is a possible future annotation-sidecar gap, not evidence that a schema change is necessary.
+- **No transfer:** The paper is a 105-dataset survey/taxonomy, not a detector benchmark. No numerical performance claim or Overwatch transfer is made.
+- **Safety:** documentation-only; no media acquired, no game/account/provider access, no live capture, no bridge/device operation.
