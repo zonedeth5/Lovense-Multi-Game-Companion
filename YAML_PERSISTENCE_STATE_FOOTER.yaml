@@ -42,7 +42,7 @@ yaml_persistence_state_footer:
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "superpowers using-superpowers, test-driven-development, writing-good-tests read; scheduler queue TDD RED-GREEN and mutation check executed; prior design/research skill history preserved"
+    skill_invocation: "superpowers using-superpowers, test-driven-development, writing-good-tests, verification-before-completion read; scheduler queue TDD RED-GREEN and mutation check executed; prior design/research skill history preserved"
     completed_task: "TASK-CORE-001-C; exact-action authorization grant validator, monotonic expiry, and shared replay registry"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
