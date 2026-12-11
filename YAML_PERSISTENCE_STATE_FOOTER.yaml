@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 59
+  cycle: 60
   turn: "1"
-  current_step: "Overwatch module-builder cycle: verified current Electron Overwatch GEP documentation and policy gates; added safe user-run public health probe; current provider health and exact retail-client mapping remain unresolved"
-  status: "OW2_OUT_002_PARTIAL; ELECTRON_GEP_ID_10844_AND_SEVEN_FEATURE_GROUPS_DOCUMENTED; HEALTH_NOT_RETRIEVED; RETAIL_CLIENT_MAPPING_UNKNOWN; POLICY_AUTHORIZATION_BLOCKED; SAFE_USER_RUN_PROBE_ADDED; 5_OFFLINE_PARSER_TESTS_PASS; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FINAL_FOOTER_FETCHBACK_PENDING"
+  current_step: "Overwatch module-builder cycle: registered monthly visual-effects atlas, 24-month chronology, and leakage-safe walk-forward backtest design; screenshots and backtest remain uncollected/unrun"
+  status: "EXP_OW2_001_DESIGN_REGISTERED; 24_MONTH_INDEX_2025_01_TO_2026_12; DECEMBER_2026_PATCH_NOTES_LINKED; ZERO_SCREENSHOTS_AND_EFFECT_ANNOTATIONS; FULL_TEXT_SOURCE_OW2_SRC_016_AND_ADAPT_OW2_002_INGESTED; WALK_FORWARD_PROTOCOL_DEFINED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FINAL_FOOTER_FETCHBACK_PENDING"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -53,10 +53,11 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-C; exact-action authorization grant validator, monotonic expiry, and shared replay registry"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    current_task: "OW2-OUT-002 PARTIAL; Electron GEP docs and policy reviewed; public status probe prepared; health response and exact retail-client mapping remain open"
-    module_current_task: "OW2-OUT-002 PARTIAL; .a and .d checked; .b current health JSON and .c exact retail-client mapping remain open; module NOT_COMPLETE"
+    current_task: "TASK-OW2-EXP-001 PARTIALLY_COMPLETE; monthly visual-effects atlas and chronological walk-forward backtest design registered; 24-month index; no screenshots or model/backtest yet"
+    module_current_task: "OW2-EXP-001 PARTIAL; .a-.d experiment design/source/schema/index checked; .e-.j monthly source audit, authorized screenshot intake, annotation, baseline, temporal comparison, backtest, and report remain open; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D integrate target/grant validators into admission and dispatch; implement receipt, expiry, target snapshot/generation/freshness, bridge session generation and uncertainty-latch revalidation; build serialized typed mock adapter and test recovery"
+    module_next_task: "TASK-OW2-EXP-001.e — audit official monthly Overwatch patch/build chronology and attach primary source references for each month; keep unsourced months UNKNOWN"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -595,3 +596,74 @@ yaml_persistence_state_footer:
       action: "User-run public health probe; inspect timestamped JSON; obtain explicit Overwolf confirmation of retail-client mapping; keep Blizzard written authorization gate open"
       scope: "DOCUMENTATION_AND_OFFLINE_ONLY; NO LIVE CLIENT OR DEVICE TEST WITHOUT SPECIFIC USER AUTHORIZATION"
 
+  latest_overwatch_visual_effect_experiment_execution:
+    run: 1
+    global_cycle: 60
+    module: "MOD-OW2"
+    module_cycle: 48
+    turn: "1"
+    task: "TASK-OW2-EXP-001 — monthly visual-effects atlas and chronological walk-forward backtest"
+    status: "PARTIALLY_COMPLETE; DESIGN_REGISTERED; DATA_NOT_COLLECTED; BACKTEST_NOT_RUN"
+    branch: "community-development"
+    artifacts:
+      experiment_register: "modules/overwatch-2/experiments/EXPERIMENT_REGISTER.md; blob eae692d6ec2f44b5d84cfc945ed7a5da1859b30b"
+      data_dictionary: "modules/overwatch-2/experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md; blob 2e046ba83238ec3bf3218884605e4a090da942bc"
+      monthly_index: "modules/overwatch-2/experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv; blob 9229b45c98d7a00ae4125d7aa9a054d1e402f1d6; 24 rows 2025-01..2026-12"
+      paper_note: "modules/overwatch-2/sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md; blob 3e4d4b23d1fafd05f6e64026d2d1c39c47d8dcfa; arXiv:2506.22562v2; published in IEEE Access; no local replication"
+      source_register: "modules/overwatch-2/sources/SOURCE_REGISTER.md; blob ef9179ff172615b53e0d528c5e5e5d516add3bc7; OW2-SRC-016 and OW2-SRC-017"
+      adaptations_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; blob 7c6b42d01ae5de29c8b9d8f3fb68f184082e2914; ADAPT-OW2-002 proposed/not promoted"
+      work_checklist: "modules/overwatch-2/WORK_CHECKLIST.md; blob 09a2d40846d21ed31cb764d53cc3e657b2bb1417"
+      task_queue: "docs/governance/OUTSTANDING_TASKS.md; blob f8ebb7157649f6b83f1650ccb21a5fee7204c4de"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md; blob 66af5e3c723fc3fee733e815df88cc8bc146760f"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 408badcb4d733a0de6f7fbf668e5b48e2436743c; ARCH-AUDIT-2026-12-11-OW2-003"
+    current_snapshot:
+      december_2026_patch: "2026-12-08 official Blizzard retail patch notes; Season 6: Chasing Shadows; Hudson; Blizzard World rework"
+      source_id: "OW2-SRC-017"
+      screenshot_assets_ingested: 0
+      effect_annotations: 0
+      months_with_primary_patch_sources_indexed_this_turn: 1
+      other_months: "2025-01..2026-11 NOT_AUDITED"
+    experiment:
+      id: "EXP-OW2-001"
+      status: "DESIGN_REGISTERED; DATA_NOT_COLLECTED; BACKTEST_NOT_RUN"
+      checklist_parent: "OW2-EXP-001 OPEN"
+      checked_children: "a,b,c,d"
+      open_children: "e,f,g,h,i,j"
+      protocol: "EXPANDING_WINDOW_MONTHLY_WALK_FORWARD; FROZEN_THRESHOLDS; SESSION_LEVEL_SPLITS; DEDUPLICATION; SEALED_CHRONOLOGICAL_HOLDOUT; DETERMINISTIC_BASELINE_VS_STATIC_DETECTOR_VS_TEMPORAL_TRACKLET"
+      policy: "OFFLINE_ONLY; AUTHORIZED_MEDIA_REQUIRED; NO LIVE GAME CAPTURE OR DEVICE ACTUATION"
+    recursive_audit:
+      id: "CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-03"
+      result: "PASS_WITH_OPEN_WORK"
+      active_checklist_rows: 62
+      checked: 20
+      open: 42
+      duplicate_active_ids: "NONE"
+      experiment_parent_with_open_children: "CORRECTLY_UNCHECKED"
+      monthly_rows: 24
+      exact_readback: "10_OF_10_CHANGED_NONFOOTER_PATHS_VERIFIED"
+      historical_audit_parser_corrections: "CORR-01 queue-reference count; CORR-02 Markdown Next-label parser; both preserved"
+    verification:
+      tests: "NOT_RUN; no code harness created"
+      screenshots: "NOT_COLLECTED"
+      effect_annotation: "NOT_RUN"
+      detector_training: "NOT_RUN"
+      walk_forward_backtest: "NOT_RUN"
+      resource_profiling: "NOT_RUN"
+      ci: "NOT_RUN"
+      live_game: "NOT_RUN"
+      account: "NOT_ACCESSED"
+      provider: "NOT_RUN"
+      bridge: "NOT_RUN"
+      device_actuation: "NOT_RUN"
+      final_user_acceptance: "AWAITING_USER"
+    safety:
+      live_game_capture: false
+      autonomous_live_game_or_account_tests: false
+      device_actuation_without_explicit_per_command_authorization: false
+      live_game_derived_haptics: "LIVE_DISABLED"
+      hidden_tactical_information: "EXCLUDED"
+    next_turn:
+      task_id: "TASK-OW2-EXP-001.e"
+      action: "Audit official monthly Overwatch patch/build chronology from 2025-01 through 2026-11 and attach primary references; keep unsourced months UNKNOWN; then request/ingest only authorized screenshot media"
+      tests: "NOT_RUN"
+      live_permission: "NOT_AUTHORIZED"
