@@ -150,6 +150,8 @@ This is a scoped user-approved project decision recorded in this cycle, not an a
 
 ## Current disposition
 
+- **Queue task:** TASK-OW2-POC-001 (P2, READY); next checklist item OW2-EXP-001.f2.
+
 - **Research-phase permission:** PUBLIC_SOURCE_RESEARCH_ALLOWED_BY_USER; no licensing gate for internal offline POC.
 - **Rights/terms:** UNREVIEWED_RESEARCH_ONLY; production/distribution clearance deferred.
 - **Assets actually downloaded:** 0.
