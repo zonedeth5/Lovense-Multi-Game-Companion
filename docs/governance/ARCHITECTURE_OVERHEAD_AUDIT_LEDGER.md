@@ -1,0 +1,248 @@
+# Architecture Overhead Audit Ledger
+
+Status: initialized 2026-12-11. Append-only audit trail.
+Scope: end-to-end companion architecture and its research/production workflow.
+Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
+
+## Required per-turn audit record
+
+- Audit ID, date, run/cycle/turn, branch and commit.
+- Pipeline stages inspected and exact artifact pointers.
+- Observed duplication, unnecessary hops/copies, repeated work, coupling, synchronization, state, and maintenance burden.
+- Measured resource/latency data and baseline, or explicit statement that measurement is unavailable.
+- Failure propagation, retries/replay, concurrency, stale data, observability, and provenance risks.
+- Per-game divergence and whether a shared abstraction is justified.
+- Proposed simplification, capability/safety regression risks, counterexamples, and falsifiers.
+- Follow-up task IDs and next bounded action.
+
+## ARCH-AUDIT-2026-12-11-001 — Governance and evidence pipeline baseline
+
+- **Branch:** community-development
+- **Scope:** source intake -> adaptations -> promoted claims; research-branch synthetic/math/simulation ledger; product module builders; architecture-overhead review; production/research isolation.
+- **Evidence:** STATIC_REVIEW of current governance instructions and newly added ledger boundaries. No runtime profiling, benchmark, token accounting, or end-to-end latency measurement performed.
+- **Findings:**
+  1. Separating source intake, adaptations, and promoted claims adds explicit record transitions and cross-references. This is intentional provenance overhead; currently no evidence establishes that it is excessive.
+  2. The research branch's synthetic/math/simulation ledger is a separate evidence lane. It prevents classification collapse but creates cross-branch synchronization overhead when external source claims are referenced. Use stable IDs and links; do not duplicate full source records.
+  3. Three automations share common instructions while having distinct roles. This reduces duplicated reasoning about policy but increases prompt size and requires consistent versioning. Actual context/token cost is UNKNOWN.
+  4. A full-pipeline audit on every turn adds review overhead. Keep it lightweight and evidence-linked; only open a deeper measurement/architecture task when a concrete duplication, bottleneck, coupling, or safety issue is identified.
+  5. The documented pipeline contains multiple gates: source capability/policy, event normalization/time alignment, evidence fusion/abstention, authorization/queue, bridge boundary, and recovery. These gates are not to be collapsed merely to reduce hops; their safety and provenance functions must be preserved.
+- **Unmeasured:** end-to-end latency, CPU/memory, I/O, context/token usage, polling overhead, storage duplication, and per-game adapter runtime cost.
+- **Disposition:** no architecture change justified by this static audit. Add measurement tasks only when an implementation path and baseline are available.
+- **Next:** record an audit entry on each subsequent run; quantify one identified overhead dimension before proposing optimization.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-001 — Fortnite Zero Build bootstrap
+
+- **Scope:** module governance -> instructions -> brief/foundation -> checklist/handoff; shared queue and future source/adapter/test pipeline.
+- **Classification:** STATIC_REVIEW; no runtime or resource measurement.
+- **Finding:** the separate Zero Build semantic mapper is an intentional boundary that prevents Overwatch and standard-build meaning leakage. The extra governance artifacts and handoff are coordination/provenance overhead; no measured cost is available. Minimal local feature extraction is a hypothesis, not a benchmark result.
+- **Risk controls:** retain source provenance, unknown/abstain behavior, policy gate, shared bridge boundary, and no-live-test rule. Do not collapse boundaries to reduce apparent hops.
+- **Unmeasured:** authoring effort, context/token overhead, event latency, bandwidth, CPU/GPU, memory, storage duplication.
+- **Disposition:** no optimization justified. Next measurement: compare compact event-feature pipeline with offline raw-media pipeline on matched synthetic fixtures, with accuracy/abstention non-regression.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-002 — Recursive checklist governance and feature inventory
+
+- **Scope:** process adaptation -> module governance successor -> first checklist item -> feature inventory -> checklist/queue/handoff -> recursive audit/persistence.
+- **Classification:** STATIC_REVIEW; no runtime measurement.
+- **Finding:** recursive subtasks and evidence-linked checkboxes increase documentation and review work. They make partial completion explicit, prevent parent items from being checked prematurely, and expose dependency gaps. This is a governance integrity tradeoff, not a measured performance improvement.
+- **Ordering control:** governance/adaptation precedes the first eligible checklist item; recursive audit is second-to-last; footer/readback is final. The ordering is now explicit in MOD-FTN-ZB v1.1.
+- **Minimal-telemetry interaction:** no raw runtime telemetry was introduced; audit uses repository artifacts and evidence references only.
+- **Unmeasured:** per-turn audit time, context cost, checklist maintenance time, task throughput, and reduction in premature completion errors.
+- **Disposition:** retain the rule. Measure audit effort and discrepancy rate over repeated cycles before proposing simplification. Do not weaken additive history or completion gates for efficiency.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-003 — Source/policy gate and offline mode-classification POC
+
+- **Run/cycle/turn:** Run 1 / Cycle 3 / Turn 1; branch `community-development`.
+- **Scope:** official Overwolf GEP identity and field documentation -> Epic/Overwolf policy review -> minimal Zero Build classifier -> synthetic fixture POC -> module checklist/queue/handoff/footer; also reviewed conditional research-fork governance.
+- **Classification:** STATIC_REVIEW + isolated synthetic fixture execution. No runtime profiling, game/provider test, or device test.
+- **Findings:** source identity can be normalized with a single provider game ID and a small number of explicit mode fields. A separate mode-classification gate is justified; generic mode names and selection mnemonics are insufficient. Unknown/conflicting values must abstain.
+- **Minimal telemetry:** POC consumes only `gameId`, `feature`, `key`, and `value` needed for mode classification. No player IDs, roster, message feed, party/session IDs, raw media, or device telemetry are retained.
+- **POC result:** 8/8 deterministic fixtures passed in isolated Python 3 execution. This is synthetic/unit evidence only; exact repository file fetch-back and runtime execution are tracked separately.
+- **Policy finding:** official Epic text does not settle the proposed GEP-to-external-haptic use. Live policy disposition remains UNKNOWN/BLOCKED; no live access or actuation.
+- **Research-fork governance:** the backlog adds a conditional activation gate. It introduces queue/ledger checks and should not start while higher-priority project work or janitor support remains.
+- **Overhead:** source dossier and fixture POC add one source-record and one execution artifact; runtime cost, maintenance burden, and audit-time savings are NOT_MEASURED. This static architecture review does not justify further abstraction.
+- **Unmeasured:** provider health freshness, local retail-client mapping, event latency, CPU/memory/bandwidth, end-to-end overhead, and time to complete recursive audits.
+- **Disposition:** retain small deterministic classifier and unknown-by-default semantics. Next task FTNZB-OUT-003; research forks remain conditional.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-004 — User-governed acceptance and candidate-method space
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 53 / Fortnite Module Cycle 4 / Turn 1.
+- **Scope:** governance adaptation -> acceptance authority and hard gates -> quality dimensions -> method-option catalogue -> offline evidence requirements -> deferred joint-verification register -> user review boundary.
+- **Classification:** STATIC_REVIEW / DEFINITION; no runtime measurement or benchmark.
+- **Finding:** Multi-objective acceptance is preferable to one opaque scalar because robustness, usability, reliability, overhead, and frontier capability can trade off. Pareto reporting preserves alternatives for user judgment. Hard policy/safety/privacy/consent gates remain non-compensable.
+- **Technology options:** documented events/manual input/authorized offline media; deterministic and temporal methods; classical ML and compact quantized edge models; multimodal fusion and selective prediction; formal/property/fuzz/differential/mutation/fault-injection testing. These are candidates only; no technology selection or advantage is claimed.
+- **Efficiency:** a simple deterministic baseline is mandatory; advanced methods must justify their compute, memory, bandwidth, storage, packaging, maintenance, and privacy cost on matched fixtures.
+- **Architecture boundary:** acceptance scoring does not create a new runtime layer or require raw telemetry. Joint verification remains a register, not a live test.
+- **Unmeasured:** all performance, latency, resource, reliability, usability, and accuracy metrics; no implementation benchmark exists for this module.
+- **Disposition:** retain broad candidate space and Pareto comparison. Next task FTNZB-SRC-001; no research fork activated.
+
+
+## CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-001 — Recursive checklist and artifact-integrity audit
+
+- **Timing:** SECOND_TO_LAST_ACTION of Run 1 / Global Cycle 54 / Fortnite Module Cycle 5 / Turn 1.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Work checklist:** 53 total; 23 checked; 30 open. Prior cycle snapshot was 47 total / 16 checked / 31 open; this turn adds six source-inventory children and checks those six plus FTNZB-SRC-001.
+- **Governance checklist:** 13 total; 5 checked; 8 open.
+- **Duplicate IDs:** none.
+- **Orphan subtasks:** none.
+- **Checked parents with open direct descendants:** none.
+- **FTNZB-SRC-001:** parent and children .a–.f checked; all six source inventory IDs SRC-FTNZB-001..008 present in the fetched artifact.
+- **Evidence/readback:** `OFFICIAL_SOURCE_INVENTORY_CYCLE5.md` blob `5e24e0184b113b7b60211f5a2084095a82fffcf2`; source register blob `7b427ca4cad2cd76b99cc349788f361f8677dea6`; work checklist blob `d3f24c028748a380f59b318551aa2aefaee0540d`; handoff blob `04c40ca60894e94985742c0095b75e6e509a9305`; outstanding queue blob `6bde1e1b1c71f00676986baa8095a4fa1aa8f543`; module governance blob `edc5bdc56658f353b1e14315647c6dc7d3954273`; agent instructions blob `206e3fff5d27fd6195e34242b2c677446c9f39df`.
+- **Integrity:** existing checklist IDs/order/text preserved; six additive child IDs only; no prior history deleted or rewritten. Module remains NOT_COMPLETE.
+- **Next eligible item:** FTNZB-SRC-002.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-006 — Source identity and field verification
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 55 / Fortnite Module Cycle 5 / Turn 2.
+- **Classification:** STATIC_REVIEW + EXTERNAL documentation review; public endpoint retrieval attempted but returned a tool/access error. No runtime test or benchmark.
+- **Identity result:** official Fortnite Electron GEP page, official type enum, and official sample manifest independently identify game ID 21216. Retrieved GitHub file blob identities are recorded in the source verification artifact.
+- **Contract result:** 17 documented feature groups. Zero Build mode classification must rely on exact documented mode signals; generic playlist names and contextual fields are not sufficient. Match lifecycle events are not mode signals. Creative/season/patch limitations retained.
+- **Availability result:** current PROD/per-feature health UNKNOWN / NOT_RETRIEVED; no endpoint response or health JSON obtained. Local runtime/client mapping and event delivery NOT_RUN / NOT_AUTHORIZED.
+- **Architecture effect:** no adapter, event schema, or runtime behavior changed. One focused verification artifact links from the canonical source register. This avoids duplicating the full field dossier into the work checklist and handoff.
+- **Overhead:** documentation/maintenance overhead is qualitative only. No measured context cost, CPU/GPU, memory, bandwidth, latency, or reliability change.
+- **Risk / follow-up:** dynamic documentation and mutable Git branches can drift. Pin immutable source revisions before implementation. Keep source identity, deployment, health, local runtime, and policy as independent evidence axes.
+- **Next:** resolve FTNZB-SRC-002.e with a timestamped public health response if accessible; keep .f and live verification gated by explicit user authorization.
+
+
+## CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-002 — Recursive checklist and source-artifact audit
+
+- **Timing:** SECOND_TO_LAST_ACTION of Run 1 / Global Cycle 55 / Fortnite Module Cycle 5 / Turn 2.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Work checklist:** 59 total; 27 checked; 32 open.
+- **Governance checklist:** 13 total; 5 checked; 8 open.
+- **Duplicate IDs:** none.
+- **Orphan subtasks:** none.
+- **Checked parents with open direct descendants:** none.
+- **FTNZB-SRC-002:** parent intentionally remains open. Children .a–.d checked with evidence; .e current public production/per-feature health and .f local runtime/client mapping remain open. No false parent completion.
+- **Evidence:** identity verification artifact blob `82723ed1a61b2f09645c71eb6bdb0793769912ad`; source register blob `5eac0f9fec8b4516af55365ac6899b0ddd445c65`; checklist blob `4a1dead0b049d199f694efa11700261217c6fe5b`; handoff blob `0e8f3b8be562af7cbf77cd5ea6ced159609e30d5`; source enum blob `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`; sample manifest blob `22cc5bd9036825405d98b702118b3b88df8855c0`.
+- **Identity/availability boundary:** documented provider ID 21216 VERIFIED; documented fields VERIFIED; current PROD/per-feature health NOT_RETRIEVED; local client mapping and event delivery NOT_RUN / NOT_AUTHORIZED.
+- **Integrity:** existing IDs/order preserved; six additive .a–.f children only; no prior records deleted. Module remains NOT_COMPLETE.
+- **Next:** FTNZB-SRC-002.e, subject to endpoint accessibility; .f remains gated by explicit user authorization.
+
+
+## ARCH-AUDIT-2026-12-10-RSCH-001 — Synthetic fusion benchmark CI repair and pipeline review
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 56 / 55 / 3.
+- **Branch and exact revision:** `research/signal-fusion-pixel-mapping`; tested commit `d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c`.
+- **Scope:** scenario generator -> five-method evaluator -> per-method/per-game/per-scenario counters -> deterministic tests -> GitHub Actions -> illustrative simulator output -> synthetic claim ledger and state footer.
+- **Evidence:** STATIC_REVIEW plus exact-revision GitHub Actions CI. Run `48709008179` completed SUCCESS under Python 3.12. All 28 unit tests passed; the separate six-fixture `simulator.py` command completed with five accepted, one abstained, and zero wrong accepted. These are software/synthetic results only.
+- **Observed defect and repair:** An old test literal expected 12 per-method cases despite two game profiles and seven scenario families. CI observed 14. The scenario set is now a single `SCENARIOS` constant shared by evaluator and test; cardinality expectations derive from `GAMES`, `SCENARIOS`, and `METHODS`. Per-game/per-scenario strata are asserted individually.
+- **Architecture effect:** No runtime inference layer, media capture, network access, bridge integration, driver access, or device output was added. The repair reduces duplicated test-contract state; it does not change fusion semantics or method scoring.
+- **Per-game isolation:** Overwatch 2 and Fortnite Zero Build remain separate strata in the synthetic generator and report. Generic event labels do not establish equivalent game semantics.
+- **Overhead:** GitHub Actions test command reported 28 tests in 0.023 seconds on its hosted runner; this is test-suite wall time only, not application latency or a before/after performance comparison. CPU/GPU/memory/bandwidth/storage and full benchmark runtime remain unmeasured.
+- **Failure propagation / provenance:** The failed run is retained as evidence; the successful run is tied to the exact tested commit. Code/test blob IDs are `9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0` and `bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730`. Synthetic derivation `SYN-C56-001` records the cardinality invariant separately from external paper claims.
+- **Disposition:** No runtime architecture change justified. Retain the shared scenario constant and derived cardinality tests. No empirical game-performance, probability calibration, or real clock-accuracy claim is established.
+- **Next:** Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures; preserve raw outcomes and adverse tails.
+
+
+## ARCH-AUDIT-2026-12-11-RSCH-002 — Paired timestamp alignment benchmark and CI verification
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 57 / 55 / 4.
+- **Branch:** research/signal-fusion-pixel-mapping; tested commit 27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4; benchmark source blob 70bd36d6f31de641cbe30e7c50db2a6800edaac7; test blob e55e90463a528d97a7b3788aedf091c3af126f5b.
+- **Scope:** predeclared protocol -> salted paired fixture generator -> arrival-time/fixed-offset/bounded-window methods -> deterministic greedy one-to-one matcher -> per-case raw results -> stratum summaries -> invariant tests -> exact-revision GitHub Actions.
+- **Evidence:** Exact revision CI run 48712654666 SUCCESS; Python 3.12; 38 unit tests passed. The added full-run test executed the committed salt and all 280 fixtures, verifying 20 cases in every game/scenario stratum and the salt commitment. Local detailed JSON output hash 45f612e3a99505b013f5151470b7410b14cb0fc6b9cbd2d27633fea37e43d482 (1,584,519 bytes); no repository binary/raw-output upload was performed.
+- **Method result:** Fixed-offset and bounded-window methods exhibit a precision/recall/failure-tail tradeoff that differs by game stratum and scenario. Arrival-only was weaker under the synthetic delay/jitter design. Bounded windows improved aggregate recall but did not dominate false-pair outcomes in every stratum. The result is recorded in SYN-C57-001 and the cycle comparison artifact.
+- **Architecture effect:** No production runtime path, event contract, capture path, network integration, bridge integration, driver access, or device output changed. This is a research-only benchmark harness and comparison artifact.
+- **Overhead:** The test suite completed in 0.050 seconds on the hosted runner; this is test-suite wall time, not application latency or a comparative performance measurement. Full benchmark runtime, CPU, memory, bandwidth, and storage overhead were not separately measured.
+- **Risk:** Bounded-window acceptance depends on declared uncertainty radii; miscalibration can widen intervals and increase false corroboration. Synthetic game profile values are arbitrary fixture settings, not measured source clocks. Greedy assignment may differ from global optimal assignment.
+- **Disposition:** Preserve both fixed-offset and bounded-window alternatives; no production choice or runtime adaptation is justified. Require independently committed repeated batches and measured clock calibration before claims about actual sources.
+- **Next:** Evaluate sensitivity to miscalibrated uncertainty radii and one-to-many distractor ambiguity on a second independently committed salt; maintain game-specific strata.
+
+
+## CHK-AUDIT-2026-12-11-RSCH-001 — Recursive checklist and artifact-integrity audit
+
+- **Timing:** SECOND_TO_LAST_ACTION of Run 1 / Global Cycle 57 / Research Cycle 55 / Turn 4.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Checklist:** research/signal-fusion-pixel-mapping/WORK_CHECKLIST.md; blob 80e8e7756dc187dec366f11f5b64782e84432b59 at audit start.
+- **Tree:** one parent RSCH-TSA-001; ten unique child IDs .a–.j; eight checked and two open (.i recursive audit record and .j final root-footer fetch-back). Parent intentionally remains unchecked because required descendants are still open. No checked parent has open descendants.
+- **Integrity:** no duplicate child IDs; no orphan descendants; prior research checklist was absent at this path and was not overwritten. No previous checklist IDs or history were modified.
+- **Artifact fetch-back:** benchmark source, test source, predeclared protocol, comparison report, synthetic claim ledger, state file, checklist, process-improvement ledger, and architecture audit ledger all fetched back. Expected code/test/claim/state/checklist/process blobs matched exact recorded values; protocol/report and audit-ledger blob IDs were recorded at readback. The separate research and community-development branches remain isolated.
+- **Record uniqueness:** SYN-C57-001 occurs once; PI-2026-12-11-001 occurs once; ARCH-AUDIT-2026-12-11-RSCH-002 occurs once.
+- **Verification:** GitHub Actions run 48712654666 SUCCESS; 38 unit tests passed, including the exact predeclared 280-fixture run and salt-commitment/cardinality checks.
+- **Raw output limitation:** full JSON result is retained as a conversation-local artifact with recorded SHA-256; it was not committed to GitHub. No claim of repository backup for that raw JSON is made.
+- **Scope:** offline/synthetic only; no production changes, live game/account/network/capture/bridge/driver/device access, or actuation.
+- **Next:** final root YAML footer update and exact fetch-back; on the next turn reconcile .i/.j and parent completion before starting the next independent-salt sensitivity task.
+
+## ARCH-AUDIT-2026-12-11-OW2-001 — Overwatch module scope inventory and literature adaptation
+
+- **Run / global cycle / module cycle / turn:** Run 1 / 58 / 46 / 1.
+- **Branch:** community-development.
+- **Scope:** Overwatch official source register -> workflow/feature inventory -> full-text literature note -> source claim registration -> adaptation ledger -> module checklist/handoff -> shared queue.
+- **Classification:** STATIC_REVIEW + EXTERNAL full-text literature inspection. No application runtime, build, test, CI, game, provider, account, bridge, or device measurement.
+- **Architecture path:** Source identity/status and policy are separate gates. The inventory adds no runtime layer; it maps candidate user workflows and documented fields to future adapter/UI/bridge boundaries. Paper content is stored once in a literature note and cross-referenced from the source register/adaptation ledger, avoiding repeated full-text duplication.
+- **Per-game divergence:** Overwatch semantics remain game-specific. The detailed feature page inspected is in the Native docs namespace; Electron enum/sample ID evidence does not prove exact current Overwatch 2 retail-client compatibility. No shared game semantics were inferred from Fortnite.
+- **Measured overhead:** NONE. CPU, memory, latency, bandwidth, storage, context cost, authoring time, and audit time NOT_MEASURED.
+- **Static findings:** Two documentation artifacts and two ledger updates add review/provenance overhead. Cross-references reduce duplicated content. No evidence supports collapsing source/policy/identity gates or introducing a new runtime abstraction.
+- **Safety/policy:** All game-derived haptics remain LIVE_DISABLED; hidden/tactical information remains excluded; device communication remains exclusively behind the shared bridge.
+- **Next:** OW2-OUT-002 source identity and availability verification; no runtime test without explicit test-specific authorization.
+
+## ARCH-AUDIT-2026-12-11-OW2-002 — Source-health diagnostic and policy gate
+
+- **Run / global cycle / module cycle / turn:** 1 / 59 / 47 / 1.
+- **Scope:** official Electron Overwatch GEP docs -> source register -> public health endpoint -> read-only probe -> timestamped user evidence -> module source/degraded-state handling; plus Blizzard EULA/Defense Matrix policy gate.
+- **Classification:** EXTERNAL documentation review + static design + offline parser unit checks. No live game/client/provider/bridge/device observation.
+- **Identity boundary:** Overwolf GEP ID 10844 is canonical Overwatch; PTR ID 21438 is separate. Exact current Overwatch 2 retail-client mapping remains UNKNOWN.
+- **Status boundary:** public status endpoint response not retrieved; no current health claim. User-run probe is a future evidence path, not proof of availability.
+- **Probe design:** fixed HTTPS endpoint, no credentials, 8s timeout, 1MB cap, JSON shape validation, raw parsed response retention, timestamp. No local process scan, game launch, GEP subscription, screen/audio capture, or device transport.
+- **Policy boundary:** EULA and OW2 Defense Matrix language leave exact passive GEP/self-event haptic behavior unresolved; live use remains disabled pending written authorization.
+- **Tests:** 5/5 offline parser tests executed from exact temporary copies of committed probe and test contents. No network test, build, or CI workflow run.
+- **Measured overhead:** no probe network latency, runtime CPU/memory, local client overhead, or provider status measured. Offline parser suite completed in 0.005s in temporary Python runner; this is not application performance evidence.
+- **Architecture decision:** no runtime adapter/bridge integration added. Keep source health as a separate status dependency; if future integration occurs, use provider feature/key status to gate only dependent features and fail closed on unknown/stale/partial health.
+- **Next:** obtain user-run health JSON and explicit Overwolf retail-client mapping; no live client or device tests without specific authorization.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-003 — Monthly visual-effects archive and backtest design
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1; branch `community-development`.
+- **Scope:** monthly patch chronology -> authorized screenshot/media intake -> immutable monthly snapshot -> stable effect/hero labels -> chronological train/validation/test -> event policy -> shared bridge boundary (deferred).
+- **Classification:** STATIC_REVIEW / DEFINITION. No screenshots, detector runtime, GPU, memory, latency, or annotation-effort measurements were collected.
+- **Finding:** a single monthly index plus stable effect IDs and private media references centralizes provenance while keeping proprietary binaries out of public Git. Hashes and frozen model/config snapshots are needed to prevent asset substitution and temporal leakage. The extra annotation and metadata burden is real structurally but its magnitude is NOT_MEASURED.
+- **Risk:** if a patch or month is missing, a model may appear current while being tested on an incomplete archive; mark coverage PARTIAL/UNKNOWN, not complete. Avoid random frame splits and near-duplicate cross-month leakage.
+- **Capability preservation:** do not omit rare/short-lived/hero-specific effects or collapse visually similar effects to reduce dataset size without evidence. Keep all candidate methods and adverse cases.
+- **Unmeasured:** image storage, annotation hours, monthly patch ingestion cost, model latency/CPU/GPU/memory, false-positive rate, event delay, and per-patch drift.
+- **Disposition:** design registered; no runtime architecture change. Next measurement only after authorized media and deterministic fixtures exist.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-004 — Monthly patch chronology source indexing
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 61 / Overwatch Module Cycle 49 / Turn 1; branch `community-development`.
+- **Scope:** index official Blizzard retail patch-note archive sources for 2025-01..2026-11; preserve December 2026 source; update monthly manifest, source register, checklist, queue, and handoff.
+- **Classification:** EXTERNAL source discovery + STATIC_REVIEW. No runtime or image-processing measurements.
+- **Result:** 23 new official monthly archive source records (OW2-SRC-018..040) indexed; 24/24 monthly slots now have official Blizzard archive URLs/source IDs.
+- **Retrieval limitation:** search-indexed official-domain pages and dated snippets; direct page-open calls failed. This is not a full-page archive download. Build identifiers remain UNKNOWN where not explicitly surfaced.
+- **Evidence boundary:** patch notes establish chronology and named changes, not complete VFX coverage. 0 screenshots; 0 effect annotations; coverage NOT_ASSESSED.
+- **Overhead:** one source ID and URL per month; no new binary storage or runtime component. Indexing/annotation effort not measured.
+- **Risk control:** do not synthesize build numbers, infer visual effects from balance changes, or mark screenshot coverage complete. Preserve all 24 monthly rows.
+- **Disposition:** OW2-EXP-001.e checked for source indexing only; .f-.j remain open; experiment parent and module remain NOT_COMPLETE.
+- **Next:** authorized screenshot/clip intake with rights basis and hashes; no live game capture or device action.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-005 — EVISTA claim intake and authorized-media dependency
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1; branch `community-development`.
+- **Scope:** monthly patch index and source register -> media rights/provenance gate -> private asset reference/hash -> keyframe and metadata index -> optional visual/OCR evidence -> temporal association -> chronological evaluation -> user-facing event candidate -> shared bridge boundary (deferred).
+- **Classification:** EXTERNAL full-text paper review + STATIC_REVIEW / INFERRED architecture findings. No media assets, runtime, or performance measurements.
+- **Source intake:** OW2-SRC-041 / OW2-LIT-003 inspected complete arXiv v1. The paper's shared keyframe index and optional OCR/ASR evidence can inform offline retrieval design; its temporal alignment method is relevant only to clips, not isolated screenshots. The paper's curated OCR evaluation and non-game datasets constrain transfer.
+- **Static findings:** A single keyframe identity/index with modality evidence attached to the same frame can avoid separate, duplicate frame stores. Optional OCR may add value for visible HUD/UI text. ASR has no established need for the screenshot-first VFX atlas and should not be added without an explicit audio use case. Temporal path optimization cannot be evaluated until authorized clips and event timestamps exist. The current design already stores binary assets privately and public metadata/provenance separately.
+- **Measured overhead:** NONE. CPU/GPU, memory, storage, inference latency, OCR error, annotation time, query time, and per-month ingestion effort remain NOT_MEASURED.
+- **Risks/counterevidence:** OCR noise/missing text, over-weighting text evidence, temporal penalties that harm some event classes, extra model/index complexity, and false continuity across unrelated effects. A deterministic/static baseline may suffice. No runtime abstraction or method promotion justified.
+- **Safety/policy:** no authorized screenshot/clip was available; no asset acquired or annotated. No live-game capture, hidden tactical inference, GEP, bridge, or device operation.
+- **Next:** obtain one user-provided or independently verified rights-cleared Overwatch screenshot/clip with explicit rights basis; then record provenance/hash and annotate only what the asset supports.
+
+
+## ARCH-AUDIT-2026-12-11-CORE-001 — Typed adapter outcome boundary
+
+- **Run / global cycle / turn:** Run 1 / Cycle 62 / Turn 1; branch `community-development`.
+- **Scope:** command intent -> admission policy -> bounded queue -> typed adapter boundary -> existing Lovense LAN transport; static review plus isolated adapter-contract test.
+- **Classification:** STATIC_REVIEW + DEFINITION + UNIT_VERIFICATION. No live transport, bridge, game, account, or device observation.
+- **Architecture finding:** the new `CommandAdapter` interface accepts the existing typed `CommandAdmissionQueue.Intent` rather than raw JSON. Its normalized outcome is one of DEFINITELY_NOT_SENT, API_ACKNOWLEDGED, or UNCERTAIN. The acknowledgement state cannot claim physical completion; the reserved code `PHYSICALLY_STOPPED` is rejected. This establishes a narrow type boundary only; no scheduler or production adapter call site is wired yet.
+- **Pipeline overhead:** no additional runtime hop exists until a scheduler invokes the interface. One source file and one test file add maintenance surface; CI now compiles and executes the contract test. No latency, CPU, memory, I/O, storage, or context-cost baseline is available.
+- **Measured results:** 5 adapter contract scenarios pass locally and in exact-commit CI run 48809713503. These are correctness checks, not performance measurements.
+- **Risks / counterexamples:** a future concrete adapter could misclassify an ambiguous exception as DEFINITELY_NOT_SENT; transport-specific evidence rules must constrain that mapping. Interface typing alone cannot enforce no-retry behavior in all implementations, dispatch serialization, receipt revalidation, or uncertainty-latch recovery.
+- **Disposition:** retain the interface as a transport-neutral contract; do not connect it to live Lovense transport in this slice. No optimization or capability reduction justified.
+- **Measurement task:** add a bounded offline dispatch-path baseline after scheduler wiring and mock transport exist; measure p50/p95 admission-to-adapter latency, queue wait, allocation/heap proxy, and one-in-flight contention under fixed synthetic load. No baseline can be measured yet.
+- **Next:** CORE-POL-007 typed admission integration; preserve dispatch-time revalidation and adapter invocation as separate later checklist items.
