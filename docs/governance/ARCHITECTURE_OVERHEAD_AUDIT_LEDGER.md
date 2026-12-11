@@ -137,3 +137,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Failure propagation / provenance:** The failed run is retained as evidence; the successful run is tied to the exact tested commit. Code/test blob IDs are `9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0` and `bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730`. Synthetic derivation `SYN-C56-001` records the cardinality invariant separately from external paper claims.
 - **Disposition:** No runtime architecture change justified. Retain the shared scenario constant and derived cardinality tests. No empirical game-performance, probability calibration, or real clock-accuracy claim is established.
 - **Next:** Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures; preserve raw outcomes and adverse tails.
+
+
+## ARCH-AUDIT-2026-12-11-RSCH-002 — Paired timestamp alignment benchmark and CI verification
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 57 / 55 / 4.
+- **Branch:** research/signal-fusion-pixel-mapping; tested commit 27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4; benchmark source blob 70bd36d6f31de641cbe30e7c50db2a6800edaac7; test blob e55e90463a528d97a7b3788aedf091c3af126f5b.
+- **Scope:** predeclared protocol -> salted paired fixture generator -> arrival-time/fixed-offset/bounded-window methods -> deterministic greedy one-to-one matcher -> per-case raw results -> stratum summaries -> invariant tests -> exact-revision GitHub Actions.
+- **Evidence:** Exact revision CI run 48712654666 SUCCESS; Python 3.12; 38 unit tests passed. The added full-run test executed the committed salt and all 280 fixtures, verifying 20 cases in every game/scenario stratum and the salt commitment. Local detailed JSON output hash 45f612e3a99505b013f5151470b7410b14cb0fc6b9cbd2d27633fea37e43d482 (1,584,519 bytes); no repository binary/raw-output upload was performed.
+- **Method result:** Fixed-offset and bounded-window methods exhibit a precision/recall/failure-tail tradeoff that differs by game stratum and scenario. Arrival-only was weaker under the synthetic delay/jitter design. Bounded windows improved aggregate recall but did not dominate false-pair outcomes in every stratum. The result is recorded in SYN-C57-001 and the cycle comparison artifact.
+- **Architecture effect:** No production runtime path, event contract, capture path, network integration, bridge integration, driver access, or device output changed. This is a research-only benchmark harness and comparison artifact.
+- **Overhead:** The test suite completed in 0.050 seconds on the hosted runner; this is test-suite wall time, not application latency or a comparative performance measurement. Full benchmark runtime, CPU, memory, bandwidth, and storage overhead were not separately measured.
+- **Risk:** Bounded-window acceptance depends on declared uncertainty radii; miscalibration can widen intervals and increase false corroboration. Synthetic game profile values are arbitrary fixture settings, not measured source clocks. Greedy assignment may differ from global optimal assignment.
+- **Disposition:** Preserve both fixed-offset and bounded-window alternatives; no production choice or runtime adaptation is justified. Require independently committed repeated batches and measured clock calibration before claims about actual sources.
+- **Next:** Evaluate sensitivity to miscalibrated uncertainty radii and one-to-many distractor ambiguity on a second independently committed salt; maintain game-specific strata.
