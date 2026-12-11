@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 67
   turn: "1"
   current_step: "Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1: discovered Overwatch 2 public datasets/models and legacy event analyzers; established research-only POC disposition; appended OW2-SRC-048..057 and ADAPT-OW2-006"
-  status: "CYCLE67_OW2_POC_SOURCE_DISCOVERY_COMPLETE; OW2-SRC-048_THROUGH_057_AND_POC_INVENTORY_APPENDED; ADAPT-OW2-006_PROPOSED_NOT_PROMOTED; RESEARCH_ONLY_PUBLIC_ASSET_STAGING_ALLOWED_BY_USER; RIGHTS_UNREVIEWED_NOT_PRODUCTION_CLEARED; ZERO_ASSETS_DOWNLOADED_ZERO_INFERENCE_RUN; NO_SCHEMA_OR_RUNTIME_CHANGE; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
+  status: "CYCLE67_OW2_POC_SOURCE_DISCOVERY_COMPLETE; OW2-SRC-048_THROUGH_057_AND_POC_INVENTORY_APPENDED; ADAPT-OW2-006_PROPOSED_NOT_PROMOTED; RESEARCH_ONLY_PUBLIC_ASSET_STAGING_ALLOWED_BY_USER; RIGHTS_UNREVIEWED_NOT_PRODUCTION_CLEARED; ZERO_ASSETS_DOWNLOADED_ZERO_INFERENCE_RUN; NO_SCHEMA_OR_RUNTIME_CHANGE; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; ALL_8_NONFOOTER_PATHS_FETCHBACK_VERIFIED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -907,7 +907,16 @@ yaml_persistence_state_footer:
     tests_ci_runtime: "NOT_RUN"
     safety: "OFFLINE_SOURCE_RESEARCH_ONLY; NO_GAME_ACCOUNT_PROCESS_ANTI_CHEAT_TRAFFIC_BRIDGE_OR_DEVICE_ACCESS; NO_ACTUATION"
     process_allocation: "PLANNED_ALLOCATION; actual compute telemetry unavailable"
-    changed_paths_fetchback: "PENDING"
+    changed_paths_fetchback: "VERIFIED_8_OF_8_NONFOOTER_PATHS; ROOT_FOOTER_READBACK_VERIFIED_SEPARATELY"
+    readback_blobs:
+      research_inventory: "b0fd6c5f1df97049f171b86855f7a531dafab1bb"
+      source_register: "ee4d377ccf84b6c11cdb66f450d49a1f84a6c1fe"
+      adaptations_ledger: "78a17a1fb7d5b77ec4e8906244f46b434880e669"
+      experiment_register: "aa62cfb872141fc78d4b271af4b018c18404d437"
+      work_checklist: "8e1d47e3914ca9a68a5418cbcd50fd9a45ea2d51"
+      outstanding_tasks: "b900358b8ffda1c0a82324e950decf22e67fe9ed"
+      task_handoff: "89a9bb05fa2cc4000bb5cf643be3d6a69ac01f36"
+      architecture_audit: "7491fddb677ab88bafcfddf2a943903a3a124518"
     next_turn:
       step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline"
       acceptance: "Raw TP/FP/FN, per-image predictions, p50/p95 latency, source/model hashes, split-independence caveat; no public binary commit"
