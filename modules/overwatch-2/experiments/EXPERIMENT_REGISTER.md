@@ -39,6 +39,7 @@
 
 ## Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1 — executable killfeed baseline
 
+- **Checklist:** OW2-EXP-001.f2a (runner prepared); OW2-EXP-001.f2b (local execution open).
 - **Runner:** `poc/killfeed-baseline/run_killfeed_baseline.py` with `requirements.txt` and `run_windows.ps1`.
 - **Pinned inputs:** dataset `tnguyen2002/overwatch2-killfeed-rows`, revision `c00fbe7`, test folder only; detector `tnguyen2002/overwatch2-killfeed-detector`, revision `192d5a7`, file `killfeed.onnx`.
 - **Method:** model confidence 0.25, image size 640, CPU execution; one-to-one greedy IoU matching at 0.50 and 0.75; first inference excluded from latency distribution.
