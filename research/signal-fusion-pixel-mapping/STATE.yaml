@@ -1,0 +1,77 @@
+yaml_persistence_state_footer:
+  protocol: "Offline signal-fusion research / synthetic promotion loop"
+  schema_version: "1.2"
+  run: 1
+  cycle: 52
+  turn: "1"
+  current_step: "Implement isolated multimodal evidence fusion, confidence abstention, and RGB proposal simulation"
+  status: "RESEARCH_BRANCH_IMPLEMENTED; INITIAL_CI_PASS_ON_PRE_PROFILE_CORRECTION_REVISION; FINAL_FIXTURE_REVISION_NOT_YET_EXECUTED"
+  branch: "research/signal-fusion-pixel-mapping"
+  base_branch: "community-development"
+  scope:
+    games:
+      - "Overwatch 2"
+      - "Fortnite Battle Royale Zero Build"
+    excluded:
+      - "Deadlock"
+      - "Fortnite standard Battle Royale"
+    live_actuation: "DISABLED"
+    game_process_access: "DISABLED"
+    bridge_integration: "NONE"
+    graphics_driver_access: "NONE; telemetry schema is read-only and hypothetical"
+  artifacts:
+    - path: "research/signal-fusion-pixel-mapping/README.md"
+      status: "FETCH_BACK_VERIFIED"
+      blob: "0ae8a8dcf77ba93a6f8da5c6236a5d24fbe1ea89"
+    - path: "research/signal-fusion-pixel-mapping/simulator.py"
+      status: "FETCH_BACK_VERIFIED; LAST FIXTURE ASSIGNMENT CORRECTION NOT CI VERIFIED"
+      blob: "fa6d55782b6e804e90af1266a631cf01cfef0a38"
+    - path: "research/signal-fusion-pixel-mapping/test_simulator.py"
+      status: "FETCH_BACK_VERIFIED"
+      blob: "3172e337adfeb89071d977ba1f95a53425383035"
+    - path: ".github/workflows/synthetic-signal-fusion.yml"
+      status: "FETCH_BACK_VERIFIED"
+      blob: "10a96c5d7ba1cc181cf568e5b4a6bc8600715618"
+  model:
+    modality_weights:
+      screen: 0.45
+      audio: 0.25
+      offline_video: 0.20
+      documented_read_only_telemetry: 0.10
+    minimum_coverage: 0.40
+    minimum_score: 0.70
+    minimum_winner_margin: 0.15
+    status: "PROPOSED_SYNTHETIC_PARAMETERS_NOT_CALIBRATED"
+    missing_modality_policy: "EXCLUDE_FROM_NUMERATOR_AND_DENOMINATOR"
+    ambiguous_or_invalid_input: "ABSTAIN"
+    output: "RGB_DATA_RECORD_ONLY"
+  evidence:
+    model_definition: "DEFINITION"
+    weighted_normalization: "DERIVATION"
+    initial_ci_run:
+      run_id: 48697375321
+      commit: "61b677384d833ecdd9ac27f12ae11e0d2b7777a1"
+      conclusion: "SUCCESS"
+      tests: "6 UNIT TESTS PASSED"
+      fixtures: "6 SYNTHETIC CASES; 5 ACCEPTED, 1 ABSTAINED, 5 CORRECT ACCEPTED, 0 WRONG ACCEPTED"
+      limitation: "This CI run preceded the final fixture-profile assignment correction and count-label cleanup."
+    final_revision_ci: "NOT_FOUND_FOR_COMMIT_48e3d1b7522333dbdb8b3f14c1ace5bf4875660f"
+    empirical_validity: "NOT_ESTABLISHED"
+    representative_game_accuracy: "UNKNOWN"
+  promotion:
+    eligible_for_research_review: true
+    eligible_for_production_merge: false
+    requirements:
+      - "Execute tests and simulator on final fixture revision"
+      - "Add baseline and adversarial comparisons"
+      - "Measure calibration, precision, recall, F1, false-positive rate, abstention, delay, and resource use on labelled offline data"
+      - "Keep Overwatch 2 and Fortnite Zero Build semantics separately validated"
+      - "Complete per-game source and policy assessment"
+      - "Obtain explicit joint user approval before any live confirmation"
+  repository:
+    last_commit: "48e3d1b7522333dbdb8b3f14c1ace5bf4875660f"
+    production_branch_modified: false
+    fetch_back: "ALL FOUR PRIMARY ARTIFACTS FETCHED; RESEARCH STATE FOOTER ADDITIVE"
+  next_turn:
+    step: "Run the final corrected simulator and tests; then add adversarial/correlation/noise fixtures and a baseline comparison"
+    acceptance: "Exact final-commit CI success with raw output; no live integration"
