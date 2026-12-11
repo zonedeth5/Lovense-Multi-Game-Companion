@@ -220,3 +220,47 @@ User-run public health probe; review its unedited JSON. Separately seek explicit
 - **Module status:** NOT_COMPLETE; provider health, retail-client mapping, policy authorization, shared core dependency, bridge contract, implementation, and joint verification remain open or blocked.
 - **Safety:** no local process/client inspection, game launch, account access, GEP subscription, screen/audio capture, bridge call, or device actuation.
 - **Next bounded action:** user-run health probe and obtain explicit Overwolf retail-client mapping; keep policy response gate open.
+
+
+## Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1 — EXP-OW2-001
+
+### Turn-open compliance receipt
+- Current `STATE_CONSTITUTION.md` v1.3 fetched first from `community-development` — PASS.
+- Foundational instructions v1.1, atomic read map, module instructions, module checklist, queue, handoff, source register, claim adaptations, architecture ledger, and YAML footer fetched — PASS.
+- Protected foundations unchanged — PASS.
+- Selected bounded task: TASK-OW2-EXP-001; current module source/client/policy blockers retained — PASS.
+- Safety: documentation and offline experiment design only; no game, account, process, provider, screen capture, bridge, or device operation — PASS.
+- Applicable skills: brainstorming and verification-before-completion read; no production code or model implementation started.
+
+### Work completed
+- Created `experiments/EXPERIMENT_REGISTER.md` with EXP-OW2-001, an offline-only monthly visual-effects atlas and chronological walk-forward backtest.
+- Created `experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md` defining effect taxonomy, stable IDs, screenshot provenance/rights, annotation fields, monthly snapshots, walk-forward/no-look-ahead rules, baselines, and evaluation metrics.
+- Created `experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv` with 24 calendar months from 2025-01 through 2026-12. Unknown months remain NOT_AUDITED; 2026-12 has official patch notes indexed but zero screenshot assets/effect records collected.
+- Current official Blizzard retail patch notes dated 2026-12-08 identify Season 6: Chasing Shadows, new Damage Hero Hudson, reworked Blizzard World, and hero/ability changes. This establishes current patch chronology only, not exhaustive visual-effect coverage.
+- Inspected complete full text of Singh and Ray, “Improving Token-based Object Detection with Video,” arXiv:2506.22562v2 (2025-08-20), published in IEEE Access, DOI 10.1109/ACCESS.2025.3596215. Added OW2-SRC-016 and OW2-LIT-002; appended ADAPT-OW2-002 as a proposal only.
+
+### Backtest design
+- Expanding-window month-by-month walk-forward; freeze detector, thresholds, and policy before each test month.
+- Split by entire capture/session; no adjacent-frame or replay leakage; deduplicate across months; sealed final chronological holdout.
+- Initial candidate methods: deterministic/template baseline, static per-frame detector, temporal tracklet/association with explicit absent/occluded states and abstention.
+- Report event precision/recall/F1, false positives/minute, event delay, calibration, abstention coverage-risk, per-month/per-hero adverse tails, and measured resource cost. No threshold optimization on the test month.
+
+### Evidence and blockers
+- **EXTERNAL:** full-text paper; official Blizzard patch notes.
+- **DEFINITION / INFERRED:** proposed database schema, taxonomy, and evaluation protocol.
+- **NOT_RUN:** screenshot ingestion, annotation, detector implementation, offline model tests, chronological backtest, GPU/resource profiling.
+- **BLOCKED/UNKNOWN:** historical monthly patch/source coverage not yet audited; no authorized screenshot assets supplied/ingested; current GEP retail-client mapping, health, and Blizzard live-use authorization remain unresolved.
+- No proprietary image/video binaries were added to the public repository. The manifest stores metadata only; private source media must have a documented rights basis.
+
+### Checklist status
+- OW2-EXP-001.a–.d checked against artifacts; .e–.j open. Parent OW2-EXP-001 remains open. Overall module remains NOT_COMPLETE.
+
+### Architecture-overhead audit
+- **ID:** ARCH-AUDIT-2026-12-11-OW2-003.
+- **Classification:** STATIC_REVIEW; no runtime measurements.
+- **Finding:** one monthly index plus stable effect IDs and private media references avoids copying binary screenshots into public Git and keeps provenance centralized. The added metadata fields and hash checks add storage/annotation overhead; magnitude NOT_MEASURED. Per-month snapshots and model hashes are justified to prevent look-ahead and patch drift.
+- **No optimization justified:** do not deduplicate away patch variants or omit rare effects to reduce data volume. Measure index size, annotation effort, and inference cost after real fixtures exist.
+- **Next:** audit primary patch notes for each month, then ingest authorized captures.
+
+### Next action
+TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach primary patch-note references for each month; keep months UNKNOWN until sourced.
