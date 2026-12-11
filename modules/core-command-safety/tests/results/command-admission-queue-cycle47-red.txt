@@ -1,0 +1,11 @@
+Run 1 / Cycle 47 — RED phase
+Command:
+javac -Xlint:all -Werror -d /tmp/core-scheduler/out /tmp/core-scheduler/src/test/java/domain/command/CommandAdmissionQueueTest.java
+Exit: 1
+Expected failure: scheduler production type absent before implementation.
+Compiler: 33 errors, all missing CommandAdmissionQueue type/member references.
+Representative diagnostic:
+CommandAdmissionQueueTest.java:17: error: cannot find symbol
+        CommandAdmissionQueue queue = new CommandAdmissionQueue(CommandAdmissionQueueTest::approve);
+        ^
+This is an expected compile-time RED result, not a runtime test failure.
