@@ -55,3 +55,6 @@ The article's results are relevant only as an external accessibility-design sour
 
 
 | OW2-SRC-016 | Singh and Ray, “Improving Token-based Object Detection with Video,” arXiv:2506.22562v2 (2025-08-20), published in IEEE Access; https://arxiv.org/abs/2506.22562; DOI 10.1109/ACCESS.2025.3596215 | Full-text external method evidence for variable-length temporal tracklets, absent/occluded states, sliding windows, and temporal fusion; used only to design a matched offline comparison. | EXTERNAL | Full text inspected 2026-12-11. Datasets are ACAD/IPSC/UA-DETRAC, not Overwatch. Authors report no significant and consistent advantage across all experiments and identify compute/batch-size bottlenecks. No local replication or Overwatch transfer claim. Detailed note: sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md. |
+
+
+| OW2-SRC-017 | Blizzard Entertainment, “Overwatch Retail Patch Notes – December 8, 2026,” https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/ | Current retail patch chronology: Season 6: Chasing Shadows, Hudson hero addition, Blizzard World rework, and hero/ability changes. Used to anchor the December 2026 snapshot only. | EXTERNAL | Retrieved 2026-12-11. Patch notes are not screenshots, a complete VFX inventory, or proof that every balance change alters visuals. Other months remain unaudited in EXP-OW2-001. |
