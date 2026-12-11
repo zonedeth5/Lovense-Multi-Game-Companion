@@ -345,3 +345,13 @@ The earlier historical line naming TASK-OW2-POLICY-001 as the next eligible task
 ### Cycle 47 evidence correction
 
 The 5-scenario GREEN result is limited to a locally reconstructed source/test pair. Local Git-blob hashes did not match the fetched committed file blob IDs. The committed source and test were fetched back, but the byte-identical committed test execution and full branch runner remain NOT_RUN. Parent TASK-CORE-001-D remains CLAIMED; next implementation slice remains dispatch-time revalidation and serialized mock-adapter invocation, with exact-byte test execution tracked as an acceptance prerequisite.
+
+
+### TASK-CORE-001-D progress — Run 1 / Cycle 48
+
+- Status: CLAIMED / PARTIALLY_COMPLETE; parent acceptance not met.
+- Completed bounded item: exact committed-byte verification for the admission queue. Git blob hashes for source and test matched the branch-fetched IDs exactly; focused Java 21 compile/test passed 5 scenarios with `-Xlint:all -Werror`.
+- Evidence: `modules/core-command-safety/tests/results/command-admission-queue-cycle48-exact-byte-green.txt`.
+- CORE-TST-009 is now checked as SYNTHETICALLY_CHECKED. CORE-TST-010 remains open because the full repository runner was NOT_RUN; clone attempt failed on container DNS resolution for `github.com`.
+- No live bridge/device/game/account operation.
+- Next bounded action: implement dispatch-time receipt/target/session revalidation and serialized typed mock-adapter invocation; preserve fail-closed behavior and keep production transport disabled. Numerical cooldown/deadline values remain unresolved and must not be invented.
