@@ -309,3 +309,39 @@ TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach 
 - **Queue:** 1 active experiment row; next pointer .f.
 - **Evidence limits:** 0 screenshots, 0 effect annotations; no detector/backtest; build IDs not normalized; direct page-open retrieval unavailable.
 - **Module:** NOT_COMPLETE; live haptics LIVE_DISABLED; no live game, account, provider, bridge, or device actions.
+
+
+## Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1 — claim intake; media task blocked
+
+### Turn-open compliance receipt
+- Current `STATE_CONSTITUTION.md` v1.3 fetched first from `community-development` — PASS.
+- Atomic read map, foundational instructions v1.1, shared queue, root footer, Overwatch primary governance v1.0, module instructions, checklist, source register, experiment protocol/register, prior handoff, adaptations ledger, promoted-claims gate, and architecture ledger fetched — PASS.
+- Foundation/module governance versions verified unchanged from the latest branch documents — PASS.
+- Selected eligible module checklist work: recurring claim intake/adaptation/promotion review; next experiment media task .f is blocked by absent rights-cleared assets — PASS.
+- Applicable skill: NOT_APPLICABLE; this slice was full-text research ingestion and documentation, not novel product design or code implementation.
+- Safety/policy: offline documentation only; no live game, account, process, capture, provider, bridge, or device action — PASS.
+
+### Claim intake and synthesis
+- Inspected complete 15-page PDF for Tran et al., “EVISTA: Unified Multimodal Video Search with Evidence-Aware Temporal Path Optimization,” arXiv:2610.14510v1, submitted 2026-10-10. The arXiv record lists no publication venue; peer-review/formal publication status is NOT_ESTABLISHED. Do not describe it as peer-reviewed.
+- Added source note `sources/OW2-LIT-003_EVISTA_MULTIMODAL_TEMPORAL_RETRIEVAL.md`, source register record OW2-SRC-041, and adaptation ADAPT-OW2-003.
+- Bounded synthesis: optional OCR can complement visual evidence for visible HUD/UI text; ordered temporal alignment is relevant only for authorized clips, not single screenshots. The paper's self-authored 36-query set used author-inspected keyframes and verified OCR cues, so its results are an upper-bound feasibility study rather than evidence of robustness. No project transfer claim is made.
+- Promotion review: NOT_ELIGIBLE; no Overwatch-specific data, implementation, or evaluation gate has passed. Promoted claims ledger remains unchanged.
+
+### Media blocker and task disposition
+- TASK-OW2-EXP-001.f remains unchecked and BLOCKED: no user-provided or independently verified rights-cleared screenshot/clip was available in the current workspace.
+- No asset was downloaded, copied, stored, or annotated. Do not use search-result images or official marketing assets without explicit, applicable reuse/annotation rights. Do not capture a live game session.
+- Existing rights/provenance schema remains authoritative; no duplicate schema or speculative media manifest was added.
+
+### Architecture-overhead audit
+- **ID:** ARCH-AUDIT-2026-12-11-OW2-005.
+- **Classification:** STATIC_REVIEW / INFERRED; no runtime measurements.
+- **Finding:** a shared keyframe identity/index with modality evidence attached to each frame can avoid separate duplicate frame stores. OCR may help visible UI text; ASR has no established requirement for the screenshot-first VFX atlas. Temporal alignment cannot be tested without authorized clips and timestamps. A deterministic/static baseline remains necessary.
+- **Measured overhead:** NONE; CPU/GPU, memory, storage, latency, annotation effort, and indexing cost NOT_MEASURED. No runtime architecture change or optimization claim.
+
+### Persistence and verification
+- Checklist claim items OW2-CLAIM-001..003 and OW2-ARCH-001 checked with source/adaptation/audit artifacts. OW2-EXP-001.f and its parent remain open.
+- No tests, build, CI, model, backtest, live game, account, provider, bridge, or device verification run.
+- Exact repository readback and footer update are the final persistence gate for this cycle.
+
+### Next bounded action
+TASK-OW2-EXP-001.f — ingest one user-provided or independently verified rights-cleared Overwatch screenshot/clip; record rights basis, provenance, and SHA-256 before annotation. If no qualifying asset is available, keep this item blocked and do not substitute live capture.
