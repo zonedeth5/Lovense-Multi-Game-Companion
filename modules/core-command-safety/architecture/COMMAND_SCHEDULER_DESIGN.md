@@ -70,3 +70,16 @@ Cooldown scope and Stop interaction; finite queue/transport deadlines; adapter a
 ## Evidence boundary
 
 DEFINITION/DERIVATION only. This document does not prove implementation, concurrency correctness, transport behavior, or physical-device behavior.
+
+
+## Implementation status — Run 1 / Global Cycle 68
+
+- **Admission:** implemented in CORE-POL-007; exact target and single-use grant checked at admission; grant is not re-consumed at dispatch.
+- **Dispatch gate:** CORE-POL-008.a implemented. The service's public dispatchNext method removes one queued command and routes it through CommandDispatchGate before invoking the typed adapter. pollNext is package-private.
+- **Receipt:** includes a full-intent domain-separated length-prefixed SHA-256 binding digest. This is an unkeyed integrity checksum, not authentication or proof of human consent.
+- **Dispatch validation order:** validate receipt structure and full-intent binding; retrieve and validate current target snapshot/freshness; re-read current bridge-session generation; check grant expiry at the exclusive boundary; invoke adapter. Provider/clock failures fail closed.
+- **Offline evidence:** exact-commit CI run 48833476239, commit aabbbbe4abeb92120816e6522a8e749c2191376d, SUCCESS; 50 assertions / 8 dispatch scenarios. See tests/results/dispatch-revalidation-cycle68.txt.
+- **Residual TOCTOU:** final session-generation read and adapter entry are not atomic. Live transport remains disabled until a shared lifecycle lock or adapter-side session-epoch check is designed and tested.
+- **Outcome gap:** adapter exceptions and missing outcomes map to UNCERTAIN without retry; session-wide uncertainty latch, reconnect behavior, and explicit recovery are not yet implemented (CORE-POL-009).
+- **Unresolved policy:** cooldown scope/values and queue/transport deadlines remain unresolved; do not infer defaults. One-in-flight concurrency and broader state-machine tests remain open.
+- **Evidence class:** DEFINITION + UNIT_VERIFICATION on synthetic/offline fixtures. No live transport, bridge, game/account, or device behavior.
