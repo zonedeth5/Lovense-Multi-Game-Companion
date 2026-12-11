@@ -21,7 +21,9 @@ public final class SessionRecoveryCoordinatorTest {
         newUncertaintyDuringRecoveryPreventsClear();
         sessionChangeDuringConfirmationPreventsClear();
         snapshotMustRemainFreshAfterConfirmation();
-        System.out.println("PASS: " + checks + " assertions across 9 recovery scenarios");
+        snapshotMustBeBoundToReestablishedSession();
+        failedRecoveryCanBeRetried();
+        System.out.println("PASS: " + checks + " assertions across 11 recovery scenarios");
     }
 
     private static void rejectsRecoveryWhenNotLatched() {
@@ -108,7 +110,9 @@ public final class SessionRecoveryCoordinatorTest {
         check(f.service().submit(oldActivation, grant(oldActivation, f.clock(), "old-grant")).accepted(),
                 "old-session activation admitted before uncertainty");
         f.latch().markUncertain(unresolved(7, "TIMEOUT_AFTER_WRITE"));
-        f.session().incrementAndGet();
+        f.latch().markUncertain(new SessionUncertaintyLatch.UnresolvedOutcome(
+                "uncertain-command-2", CommandAdmissionQueue.Kind.ACTIVATE, 7L, "SECOND_TIMEOUT"));
+        reconnect(f);
 
         CommandAdmissionQueue.Intent currentStop = intent(
                 "new-session-stop", CommandAdmissionQueue.Kind.FUNCTION_STOP, "toy-B");
@@ -117,7 +121,7 @@ public final class SessionRecoveryCoordinatorTest {
 
         // Reconstruct the facade while reusing the same lifecycle-owned latch and queue.
         CommandAdmissionService reconnected = service(f, f.latch(), f.queue());
-        AtomicReference<SessionUncertaintyLatch.UnresolvedOutcome> shown = new AtomicReference<>();
+        AtomicReference<List<SessionUncertaintyLatch.UnresolvedOutcome>> shown = new AtomicReference<>();
         var result = reconnected.recoverSession(outcome -> {
             shown.set(outcome);
             return true;
@@ -125,10 +129,12 @@ public final class SessionRecoveryCoordinatorTest {
 
         check(result.recovered(), "all recovery gates permit explicit recovery");
         check(result.rejection() == null, "successful recovery has no rejection");
-        check(shown.get().commandId().equals("uncertain-command"),
-                "confirmation presents the unresolved command identifier");
-        check(shown.get().reasonCode().equals("TIMEOUT_AFTER_WRITE"),
-                "confirmation presents the unresolved delivery reason");
+        check(shown.get().size() == 2,
+                "confirmation presents every unresolved outcome, not only the latest one");
+        check(shown.get().get(0).commandId().equals("uncertain-command"),
+                "confirmation preserves the first unresolved command");
+        check(shown.get().get(1).reasonCode().equals("SECOND_TIMEOUT"),
+                "confirmation also presents the later unresolved delivery");
         check(result.cancelledCommandIds().equals(List.of("old-activation")),
                 "only stale prior-session commands are cancelled");
         check(reconnected.size() == 1, "new-session Stop remains queued");
@@ -145,7 +151,7 @@ public final class SessionRecoveryCoordinatorTest {
 
     private static void rejectsConcurrentRecoveryAttempt() {
         Fixture f = latchedFixture();
-        f.session().incrementAndGet();
+        reconnect(f);
         AtomicReference<SessionRecoveryCoordinator.Rejection> nested = new AtomicReference<>();
         var outer = f.service().recoverSession(outcome -> {
             nested.set(f.service().recoverSession(ignored -> true).rejection());
@@ -159,21 +165,25 @@ public final class SessionRecoveryCoordinatorTest {
 
     private static void newUncertaintyDuringRecoveryPreventsClear() {
         Fixture f = latchedFixture();
-        f.session().incrementAndGet();
+        reconnect(f);
         var result = f.service().recoverSession(outcome -> {
-            f.latch().markUncertain(unresolved(f.session().get(), "SECOND_TIMEOUT"));
+            f.latch().markUncertain(new SessionUncertaintyLatch.UnresolvedOutcome(
+                    "second-uncertain-command", CommandAdmissionQueue.Kind.ACTIVATE,
+                    f.session().get(), "SECOND_TIMEOUT"));
             return true;
         });
         check(result.rejection() == SessionRecoveryCoordinator.Rejection.RECOVERY_INTERRUPTED,
                 "a new uncertain delivery interrupts recovery");
         check(f.latch().isLatched(), "new uncertainty cannot be cleared by older approval");
-        check(f.latch().unresolvedOutcome().reasonCode().equals("SECOND_TIMEOUT"),
-                "new uncertainty replaces the unresolved outcome");
+        check(f.latch().unresolvedOutcomes().size() == 2,
+                "new uncertainty is appended without losing the earlier unresolved outcome");
+        check(f.latch().unresolvedOutcomes().get(1).reasonCode().equals("SECOND_TIMEOUT"),
+                "new uncertainty remains visible in the unresolved outcome set");
     }
 
     private static void sessionChangeDuringConfirmationPreventsClear() {
         Fixture f = latchedFixture();
-        f.session().incrementAndGet();
+        reconnect(f);
         var result = f.service().recoverSession(outcome -> {
             f.session().incrementAndGet();
             return true;
@@ -185,7 +195,7 @@ public final class SessionRecoveryCoordinatorTest {
 
     private static void snapshotMustRemainFreshAfterConfirmation() {
         Fixture f = latchedFixture();
-        f.session().incrementAndGet();
+        reconnect(f);
         var result = f.service().recoverSession(outcome -> {
             f.clock().addAndGet(Duration.ofSeconds(5).toNanos());
             return true;
@@ -199,6 +209,7 @@ public final class SessionRecoveryCoordinatorTest {
         AtomicLong clock = new AtomicLong(300_000_000_000L);
         AtomicLong session = new AtomicLong(7L);
         AtomicLong snapshotCapture = new AtomicLong(clock.get());
+        AtomicLong snapshotSession = new AtomicLong(7L);
         AtomicReference<String> snapshotMode = new AtomicReference<>("NORMAL");
         SessionUncertaintyLatch latch = new SessionUncertaintyLatch();
         CommandAdmissionQueue queue = new CommandAdmissionQueue();
@@ -209,13 +220,38 @@ public final class SessionRecoveryCoordinatorTest {
             List<String> toys = "DUPLICATE".equals(snapshotMode.get())
                     ? List.of("toy-A", "toy-A") : List.of("toy-A", "toy-B");
             return new StopTargetValidator.DiscoverySnapshot(
-                    "snapshot-recovery", 3L, snapshotCapture.get(), toys);
+                    "snapshot-recovery", 3L, snapshotCapture.get(), toys, snapshotSession.get());
         };
         StopTargetValidator validator = new StopTargetValidator(Duration.ofSeconds(5), clock::get);
         CommandAdmissionService service = new CommandAdmissionService(
                 validator, grants, snapshotSupplier, session::get, latch, queue);
-        return new Fixture(clock, session, snapshotCapture, snapshotMode, latch, queue,
+        return new Fixture(clock, session, snapshotCapture, snapshotSession, snapshotMode, latch, queue,
                 grants, validator, snapshotSupplier, service);
+    }
+
+    private static void reconnect(Fixture f) {
+        long generation = f.session().incrementAndGet();
+        f.snapshotSession().set(generation);
+    }
+
+    private static void snapshotMustBeBoundToReestablishedSession() {
+        Fixture f = latchedFixture();
+        f.session().incrementAndGet(); // Provider still returns a snapshot from the previous session.
+        var result = f.service().recoverSession(outcome -> true);
+        check(result.rejection() == SessionRecoveryCoordinator.Rejection.SNAPSHOT_INVALID,
+                "a fresh-looking snapshot from the old bridge session cannot clear uncertainty");
+        check(f.latch().isLatched(), "session-mismatched discovery leaves latch set");
+    }
+
+    private static void failedRecoveryCanBeRetried() {
+        Fixture f = latchedFixture();
+        reconnect(f);
+        var declined = f.service().recoverSession(outcome -> false);
+        check(declined.rejection() == SessionRecoveryCoordinator.Rejection.USER_DECLINED,
+                "declined recovery returns to a retryable latched state");
+        var retry = f.service().recoverSession(outcome -> true);
+        check(retry.recovered(), "a later explicit approval can retry recovery");
+        check(!f.latch().isLatched(), "successful retry clears the latch");
     }
 
     private static Fixture latchedFixture() {
@@ -262,7 +298,7 @@ public final class SessionRecoveryCoordinatorTest {
     }
 
     private record Fixture(
-            AtomicLong clock, AtomicLong session, AtomicLong snapshotCapture,
+            AtomicLong clock, AtomicLong session, AtomicLong snapshotCapture, AtomicLong snapshotSession,
             AtomicReference<String> snapshotMode, SessionUncertaintyLatch latch,
             CommandAdmissionQueue queue, AuthorizationGrantValidator grants,
             StopTargetValidator validator,
