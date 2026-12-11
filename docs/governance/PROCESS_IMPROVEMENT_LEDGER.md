@@ -163,3 +163,15 @@ Every candidate receives a stable ID and records:
 - **Implementation:** CI checks out the exact triggering commit, runs `git hash-object` against three production Java files, three test files, and the core runner script, and compares each result to the expected Git blob SHA before compiling/testing.
 - **Verification:** GitHub Actions run `48696192165` completed SUCCESS; all seven printed hashes matched expected values. Run `48696121830` independently passed the existing runner and separate queue harness.
 - **Scope:** Adopted for the core-command-safety module only. Cross-project promotion remains pending review. Git blob identity proves byte identity, not semantic correctness or live runtime behavior.
+
+### PI-2026-12-11-009 — Recurring nondestructive claim ingestion, synthesis, and adaptation
+- **Category:** RESEARCH_AND_SOURCE_DISCOVERY; SKILLS_AND_AGENT_METHODS; DOMAIN_SPECIFIC_KNOWLEDGE; ARCHITECTURE_AND_DESIGN_PATTERNS; TESTING_AND_EVALUATION; DOCUMENTATION_AND_REUSE.
+- **Origin:** Explicit user direction, 2026-12-11: claim ingestion, synthesis, and adaptation must be a regular part of the loop, while useful independent feature work continues when a selected task is blocked.
+- **Problem:** Prior instructions described research ingestion and process learning, but did not make claim intake/synthesis an explicit every-run activity; some loops could treat it only as a fallback after implementation became blocked.
+- **Adopted instruction:** Every run performs a bounded claim-intake and synthesis pass relevant to the active objective, whether or not implementation is blocked. Preserve source claims and provenance; append corrections/synthesis separately; adapt only defensible findings into traceable feature requirements, tests, harnesses, simulations, skills, checklists, or process changes.
+- **Blocker handling:** A blocked dependency blocks only dependent work. Record the precise blocker, create stable-ID child tasks, and advance the next independent eligible item rather than waiting. Do not invent speculative work.
+- **Evaluation discipline:** Where materially different methods exist, compare on matched task-derived cases with declared baseline/metrics, paired inputs, randomized order, raw outcomes, uncertainty, adverse tails, and independent holdout where feasible. Compare up to five genuinely distinct methods when useful; keep Overwatch 2 and Fortnite Zero Build results separate.
+- **Evidence boundary:** This is a user-authorized process instruction, not evidence that task throughput or quality has improved. Performance evaluation remains pending. Literature claims, simulations, and local empirical results retain distinct evidence classes.
+- **Status:** PROPOSED_FOR_EVALUATION; operational instruction authorized by user; effectiveness NOT_YET_MEASURED.
+- **Adoption scope:** All three daily Companion Task Loop automations and manual continuations in this project.
+- **Implementation pointers:** STATE_CONSTITUTION.md#16; docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md#14; saved automations Morning, Afternoon, and Governance Queue Steward.
