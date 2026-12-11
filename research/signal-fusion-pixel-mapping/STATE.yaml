@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Offline signal-fusion research / multi-surface feature development"
   schema_version: "1.4"
   run: 1
-  cycle: 56
-  turn: "4"
-  current_step: "Compare arrival-time, fixed-offset, and bounded-uncertainty-window alignment on predeclared paired synthetic fixtures"
-  status: "CYCLE56_TURN4_COMPLETE; PREDECLARED_280_FIXTURE_RUN_CI_VERIFIED; 38_UNIT_TESTS_PASS; SYNTHETIC_ONLY; RESEARCH_ONLY"
+  cycle: 57
+  turn: "6"
+  current_step: "RSCH-TSA-002.c preflight: protocol ambiguity identified; exact ambiguity displacement is not specified; runner implementation held"
+  status: "CYCLE57_TURN6_PREFLIGHT_COMPLETE; RSCH-TSA-002.C_BLOCKED_BY_UNDERSPECIFIED_PROTOCOL; NO_RUNNER_IMPLEMENTED; NO_TESTS_RUN; SYNTHETIC_ONLY; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
   latest_code_artifact_commit: "27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4"
   base_branch: "community-development"
@@ -262,3 +262,25 @@ yaml_persistence_state_footer:
       - "No empirical game/provider clock calibration"
       - "No production runtime change or live access"
     next_action: "Implement RSCH-TSA-002.c committed sensitivity runner with raw matched-pair output"
+
+
+  turn_6_execution:
+    global_cycle: 64
+    research_cycle: 57
+    turn: "6"
+    task: "RSCH-TSA-002.c preflight and reproducibility challenge"
+    task_claim:
+      agent: "Governance Queue Steward"
+      status: "CLAIMED_FOR_THIS_BOUNDED_TURN"
+      claimed_slice: "Inspect frozen sensitivity protocol and base benchmark to establish whether exact transform can be implemented without adding post hoc assumptions"
+      date: "2026-12-11"
+    finding: "BLOCKED: protocol does not specify numeric deterministic local-time displacement or complete construction rule for duplicated B observations and paired distractors"
+    evidence:
+      protocol_path: "TIMESTAMP_ALIGNMENT_SENSITIVITY_PROTOCOL_CYCLE57.md"
+      protocol_blob: "c4a28b52fe2cfee00c0dfa354d117e51ab35e89"
+      base_runner_path: "timestamp_alignment_benchmark.py"
+      base_runner_blob: "70bd36d6f31de641cbe30e7c50db2a6800edaac7"
+    disposition: "NO_CODE_CHANGE; NO_GUESSED_DEFAULT; NO_TEST_EXECUTION; NO_CLAIM_PROMOTION"
+    next_action: "Append an explicit protocol amendment defining displacement magnitude/sign/derivation, duplicate selection, distractor truth/time construction, and transformation order; then implement runner"
+    research_intake: "Existing claim ledgers and relevant protocol reviewed; no new external or synthetic claim added because no new evidence was generated"
+    architecture_audit: "ARCH-AUDIT-2026-12-11-RSCH-004; STATIC_REVIEW; runtime overhead NOT_MEASURED"
