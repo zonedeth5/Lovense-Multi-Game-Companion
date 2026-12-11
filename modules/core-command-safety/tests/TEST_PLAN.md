@@ -145,3 +145,15 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Exact committed Git blob IDs: adapter `86a0a567f60002a191c2f4d4ac40541860d04987`; test `9a82e8d8461ecb4692ae2c696947361baa6f86dc`.
 - CI: GitHub Actions run `48809713503`, commit `8151782f69a6d4b1e68a1cc7108141d6b85f6436`, SUCCESS; exact blob check, existing core suite, queue harness, and adapter contract harness all succeeded.
 - Limits: no scheduler integration, live adapter, network request, bridge, game/account, or device operation. API acknowledgement is not physical completion.
+
+
+## Typed scheduler admission execution — Run 1 / Global Cycle 67 / Turn 1
+
+- **Scope:** `ValidatedAdmissionPolicy` and `CommandAdmissionService`; explicit target validation, exact-action grant binding/consumption, bridge-session generation check, immutable admission receipt, and queue-capacity preflight. Offline synthetic fixtures only.
+- **TDD RED:** GitHub Actions run `48821519020`, commit `4cb39328806db034b8eb09e29db84b386821a599`; exact blob checks passed, compilation failed as expected because `CommandAdmissionService` did not yet exist. Compiler reported unresolved `CommandAdmissionService` symbols in the new test.
+- **Intervening CI pin mismatch:** run `48822128050` failed before Java compilation because a concurrent commit changed the canonical test runner while the workflow still pinned the previous runner blob. The workflow's expected runner identity was refreshed; this was not a code/test failure.
+- **TDD GREEN:** run `48822727277`, commit `7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e`, SUCCESS. Exact committed Git blob identities passed. Temurin Java `21.0.13+2`; `javac -Xlint:all -Werror`; `java -ea`.
+- **Results:** target validator 44 assertions / 10 scenarios; authorization validator 1,088 assertions / 16 scenarios; queue 5 scenarios; adapter contract 5 scenarios; typed admission 62 assertions / 7 scenarios. Exact stdout and RED/GREEN provenance retained in `tests/results/typed-admission-cycle67.txt`.
+- **Typed-admission cases:** current explicit Stop target and receipt binding; ACTIVATE/STOP grant-kind binding; stale and unknown target rejection before grant consumption; snapshot-provider failure; invalid bridge-session generation; cross-service grant replay rejection; missing/expired grant rejection; queue-full rejection without consuming the grant.
+- **Queue ordering change:** queue capacity is preflighted before admission policy invocation. Same-target Stop pre-emption is only applied after policy acceptance; a denied Stop does not remove queued activations.
+- **Limits:** CI exact-commit execution is VERIFIED for the committed Java harness. No separate local execution this turn. No dispatch-time receipt revalidation, adapter dispatch, one-in-flight/concurrency state machine, cooldown/deadline values, uncertainty latch, reconnect, or recovery implementation. No live bridge/network/game/account/device test.
