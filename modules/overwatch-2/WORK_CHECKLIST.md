@@ -10,6 +10,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [x] OW2-OUT-001.b Enumerate candidate features, source provenance, risk disposition, and explicit exclusions. Evidence: FEATURE_INVENTORY.md §§3–4; SOURCE_REGISTER.md OW2-SRC-001..014.
   - [x] OW2-OUT-001.c Record dependencies, completion boundaries, and acceptance criteria. Evidence: FEATURE_INVENTORY.md §§1, 5–6.
 - [ ] OW2-OUT-002 Confirm exact Overwatch 2 game identity/provider compatibility and source gates.
+  - [x] OW2-OUT-002.a Verify current Electron GEP page, canonical game ID, separate PTR ID, and documented field/event surface. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §§1–2; OW2-SRC-008..010, OW2-SRC-015.
+  - [ ] OW2-OUT-002.b Obtain timestamped current production health JSON for ID 10844 and feature/key states. Probe prepared; user-run result NOT_RECEIVED.
+  - [ ] OW2-OUT-002.c Verify exact mapping to current Overwatch 2 retail client. Official page labels game “Overwatch”; exact retail-client mapping UNKNOWN.
+  - [x] OW2-OUT-002.d Review current Blizzard EULA and Overwatch 2 third-party-software guidance; record exact proposed-output disposition. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §4; live authorization remains BLOCKED/UNKNOWN.
 - [ ] OW2-OUT-003 Define acceptance criteria and live-verification deferrals.
 
 ## Tier 2 — Workstreams
@@ -116,3 +120,15 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - Result: COMPLETE_FOR_SCOPE_INVENTORY_ONLY. The module remains NOT_COMPLETE. Exact Overwatch 2 retail-client mapping, current provider health, publisher clarification, shared core bridge contract, implementation, tests, and live verification remain open or blocked.
 - Full-text external paper intake: OW2-SRC-014; detailed note sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md. Adaptation ADAPT-OW2-001 appended; not promoted.
 - No application code, runtime, test, CI, game, account, provider, bridge, or device operation was performed.
+
+## Execution log — source identity and policy gate review
+
+### Run 1 / Global Cycle 59 / Overwatch Module Cycle 47 / Turn 1 — OW2-OUT-002
+
+- [x] OW2-OUT-002.a Current official Overwolf Electron Overwatch GEP page inspected; canonical Overwatch ID 10844 cross-checked against enum and pinned sample; PTR ID 21438 kept separate; seven documented feature groups and field/event surface recorded. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §§1–2; OW2-SRC-015.
+- [ ] OW2-OUT-002.b Current production health endpoint retrieval attempted but inaccessible through available web retrieval channel; no HTTP status/body/state observed. Safe fixed-endpoint read-only probe prepared at poc/gep-status-probe/. User-run result still required.
+- [ ] OW2-OUT-002.c Exact Overwatch 2 retail-client mapping remains UNKNOWN; current official page uses “Overwatch” label and does not name retail executable/build.
+- [x] OW2-OUT-002.d Current accessible Blizzard EULA and Overwatch 2 Defense Matrix materials reviewed. Exact passive GEP-to-self-event haptic use remains unresolved; live game-derived haptics remain LIVE_DISABLED.
+- Probe parser offline tests: 5/5 passed from exact temporary copies of the committed probe/test contents. No network request was run by the tests.
+- Result: PARTIAL. Parent OW2-OUT-002 remains open because .b and .c are unresolved.
+- No local client/process inspection, game launch, account access, GEP subscription, screen/audio capture, bridge call, or device actuation.
