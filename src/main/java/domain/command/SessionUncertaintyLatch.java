@@ -1,5 +1,7 @@
 package domain.command;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -32,22 +34,38 @@ public final class SessionUncertaintyLatch {
         }
     }
 
-    private record Snapshot(State state, UnresolvedOutcome unresolvedOutcome) { }
+    private record Snapshot(State state, List<UnresolvedOutcome> unresolvedOutcomes) {
+        private Snapshot {
+            unresolvedOutcomes = List.copyOf(unresolvedOutcomes);
+        }
+    }
 
     private final AtomicReference<Snapshot> snapshot =
-            new AtomicReference<>(new Snapshot(State.CLEAR, null));
+            new AtomicReference<>(new Snapshot(State.CLEAR, List.of()));
 
-    /** Records ambiguous delivery and supersedes any older unresolved outcome. */
+    /**
+     * Records ambiguous delivery without discarding other unresolved commands.
+     * This matters while dispatch concurrency remains a separate open gate.
+     */
     public void markUncertain(UnresolvedOutcome outcome) {
-        snapshot.set(new Snapshot(State.LATCHED, Objects.requireNonNull(outcome, "outcome")));
+        Objects.requireNonNull(outcome, "outcome");
+        while (true) {
+            Snapshot current = snapshot.get();
+            List<UnresolvedOutcome> unresolved = new ArrayList<>(current.unresolvedOutcomes());
+            boolean alreadyRecorded = unresolved.stream()
+                    .anyMatch(existing -> existing.commandId().equals(outcome.commandId()));
+            if (!alreadyRecorded) unresolved.add(outcome);
+            Snapshot latched = new Snapshot(State.LATCHED, unresolved);
+            if (snapshot.compareAndSet(current, latched)) return;
+        }
     }
 
     public boolean isLatched() {
         return snapshot.get().state() != State.CLEAR;
     }
 
-    public UnresolvedOutcome unresolvedOutcome() {
-        return snapshot.get().unresolvedOutcome();
+    public List<UnresolvedOutcome> unresolvedOutcomes() {
+        return snapshot.get().unresolvedOutcomes();
     }
 
     /** Only ordinary activation is blocked; a new explicit Stop retains its normal gates. */
@@ -59,8 +77,8 @@ public final class SessionUncertaintyLatch {
     boolean beginRecovery() {
         while (true) {
             Snapshot current = snapshot.get();
-            if (current.state() != State.LATCHED || current.unresolvedOutcome() == null) return false;
-            Snapshot recovering = new Snapshot(State.RECOVERING, current.unresolvedOutcome());
+            if (current.state() != State.LATCHED || current.unresolvedOutcomes().isEmpty()) return false;
+            Snapshot recovering = new Snapshot(State.RECOVERING, current.unresolvedOutcomes());
             if (snapshot.compareAndSet(current, recovering)) return true;
         }
     }
@@ -74,7 +92,7 @@ public final class SessionUncertaintyLatch {
             Snapshot current = snapshot.get();
             if (current.state() != State.RECOVERING) return false;
             if (snapshot.compareAndSet(current,
-                    new Snapshot(State.LATCHED, current.unresolvedOutcome()))) return true;
+                    new Snapshot(State.LATCHED, current.unresolvedOutcomes()))) return true;
         }
     }
 
@@ -82,8 +100,7 @@ public final class SessionUncertaintyLatch {
         while (true) {
             Snapshot current = snapshot.get();
             if (current.state() != State.RECOVERING) return false;
-            if (snapshot.compareAndSet(current,
-                    new Snapshot(State.CLEAR, current.unresolvedOutcome()))) return true;
+            if (snapshot.compareAndSet(current, new Snapshot(State.CLEAR, List.of()))) return true;
         }
     }
 }

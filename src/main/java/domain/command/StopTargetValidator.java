@@ -25,7 +25,12 @@ public final class StopTargetValidator {
 
     /** Immutable snapshot; malformed input is retained so validation can fail closed. */
     public record DiscoverySnapshot(String snapshotId, long generation,
-                                     long capturedAtMonotonicNanos, List<String> toyIds) {
+                                     long capturedAtMonotonicNanos, List<String> toyIds,
+                                     long bridgeSessionGeneration) {
+        public DiscoverySnapshot(String snapshotId, long generation,
+                                 long capturedAtMonotonicNanos, List<String> toyIds) {
+            this(snapshotId, generation, capturedAtMonotonicNanos, toyIds, -1L);
+        }
         public DiscoverySnapshot {
             toyIds = toyIds == null ? null : Collections.unmodifiableList(new ArrayList<>(toyIds));
         }
@@ -66,6 +71,16 @@ public final class StopTargetValidator {
         return monotonicClock.getAsLong();
     }
 
+
+    /** Also requires the snapshot to have been produced for the expected bridge session. */
+    public ValidationResult validateDiscoverySnapshot(
+            DiscoverySnapshot snapshot, long expectedBridgeSessionGeneration) {
+        if (expectedBridgeSessionGeneration < 0 || snapshot == null
+                || snapshot.bridgeSessionGeneration() != expectedBridgeSessionGeneration) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_MISMATCH);
+        }
+        return validateDiscoverySnapshot(snapshot);
+    }
 
     /**
      * Validates a complete discovery snapshot for recovery, including freshness

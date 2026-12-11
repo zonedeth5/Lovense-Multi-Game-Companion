@@ -83,7 +83,14 @@ public final class SessionRecoveryCoordinator {
             if (sessionGeneration < 0) {
                 return fail(Rejection.BRIDGE_SESSION_UNAVAILABLE, sessionGeneration);
             }
-            if (sessionGeneration == unresolved.bridgeSessionGeneration()) {
+            boolean sourceSessionStillActive = false;
+            for (SessionUncertaintyLatch.UnresolvedOutcome outcome : unresolved) {
+                if (sessionGeneration == outcome.bridgeSessionGeneration()) {
+                    sourceSessionStillActive = true;
+                    break;
+                }
+            }
+            if (sourceSessionStillActive) {
                 return fail(Rejection.SESSION_NOT_REESTABLISHED, sessionGeneration);
             }
 
