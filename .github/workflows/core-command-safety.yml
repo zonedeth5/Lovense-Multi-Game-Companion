@@ -35,13 +35,14 @@ jobs:
           done <<'EOF'
           d7d481516269eafebd4b716d9882233f8c6b3e94 src/main/java/domain/command/StopTargetValidator.java
           699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
-          ba1084695702bfd1f3d6f30bac49a47d6afc96c8 src/main/java/domain/command/CommandAdmissionQueue.java
+          e14c1e1b4dee0415755b2316b6b8cc34a86ab795 src/main/java/domain/command/CommandAdmissionQueue.java
           3b8747599a9a87c6ade6d477ced4d3770930bd82 src/main/java/domain/command/CommandAdmissionService.java
-          9c2bf036c22310cbf74e60266cd8a6dbe72f29ee src/main/java/domain/command/ValidatedAdmissionPolicy.java
+          3a336014750daf68961ddcbe9fe6fef2ea32013f src/main/java/domain/command/ValidatedAdmissionPolicy.java
+          cdc3b8265699681555393c15ae9a11f9c2d7e1f7 src/main/java/domain/command/CommandDispatchGate.java
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
-          4ead0d04d4832e69ba72008e15f50f97d35a2669 src/test/java/domain/command/CommandAdmissionQueueTest.java
+          fa3dce570820ad716b8ce3a1502805fb600e02ed src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           c22f5afaf26649a066c2e400eaa3b38e083a4158 src/test/java/domain/command/CommandDispatchGateTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
