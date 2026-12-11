@@ -43,7 +43,7 @@ jobs:
           4ead0d04d4832e69ba72008e15f50f97d35a2669 src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
-          bfdd1279a0e3d46524d0545445d21592c4f4d189 scripts/test-core-command-safety.sh
+          42ac479cedb2af8f74a7c976ca4d4f3d20ffb772 scripts/test-core-command-safety.sh
           EOF
       - name: Set up Java 21
         uses: actions/setup-java@v4
