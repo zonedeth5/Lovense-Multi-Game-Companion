@@ -1,0 +1,42 @@
+name: Core Command Safety
+
+on:
+  push:
+    branches: [community-development]
+    paths:
+      - "src/**"
+      - "scripts/test-core-command-safety.sh"
+      - ".github/workflows/core-command-safety.yml"
+  pull_request:
+    branches: [community-development]
+    paths:
+      - "src/**"
+      - "scripts/test-core-command-safety.sh"
+      - ".github/workflows/core-command-safety.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact triggering commit
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run existing core safety suite unchanged
+        run: bash scripts/test-core-command-safety.sh
+      - name: Run queue admission harness (not currently included in script)
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d "${RUNNER_TEMP}/queue-admission.XXXXXX")"
+          trap 'rm -rf "$OUT"' EXIT
+          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
+          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
+          java -ea -cp "$OUT" domain.command.CommandAdmissionQueueTest
