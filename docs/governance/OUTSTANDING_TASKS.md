@@ -642,3 +642,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Research intake:** current research branch `STATE.yaml` and `SYNTHETIC_MATH_SIMULATION_CLAIMS.md` reviewed at research commit `a8c0e333097d75f9a178a0c26b4d70192f28eea9`. Latest SYN-C57-001 remains SIMULATION + UNIT_VERIFICATION; no empirical clock calibration. No new research claim or promotion was justified by this product-code slice.
 - **Architecture audit:** ARCH-AUDIT-2026-12-11-CORE-003 appended; static pipeline findings only; no runtime performance baseline.
 - **Next bounded action:** CORE-POL-009.a — add a deterministic session-wide uncertainty latch that blocks ordinary activation after UNCERTAIN and cannot be cleared by reconnect alone; offline mock only. Explicit recovery UX and reconnect lifecycle remain separate child work.
+
+
+### CORE-POL-008.a race-hardening closeout — Run 1 / Global Cycle 68 / Turn 1
+
+- **Adversarial counterexamples added:** expiry while discovery refresh is in progress; bridge-session generation changes while discovery refresh is in progress.
+- **Observed failure:** run 48833059967 failed the expiry-during-refresh regression because the expiry check preceded the snapshot provider. The dispatch gate now refreshes/validates target first, reads current session generation after that provider, then checks grant expiry immediately before adapter invocation.
+- **Clock failure classification:** run 48833245397 caught target-validator clock exceptions being collapsed into TARGET_REJECTED. StopTargetValidator now exposes TARGET_CLOCK_UNAVAILABLE; dispatch maps it to CLOCK_UNAVAILABLE.
+- **Final verification:** run 48833476239 on exact commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS; exact blob checks passed; full suite: 44 target/10, 1,088 grants/16, 5 queue, 5 adapter, 62 admission/7, 50 dispatch/8. Raw results appended to dispatch-revalidation-cycle68.txt.
+- **Residual concurrency boundary:** the final session-generation read and adapter entry are not atomic under a shared bridge lifecycle lock. The offline contract verifies changes occurring during discovery refresh but does not rule out a session transition in the final read-to-call interval. Keep live transport disabled until a lifecycle lock or adapter-side epoch check is designed and tested.
+- **Parent state:** CORE-POL-008 remains open for unresolved cooldown/deadline scope; CORE-POL-009 uncertainty latch/reconnect/recovery remains open; TASK-CORE-001-D remains PARTIALLY_COMPLETE.
+- **Next:** CORE-POL-009.a session-wide uncertainty latch; offline mock only.
