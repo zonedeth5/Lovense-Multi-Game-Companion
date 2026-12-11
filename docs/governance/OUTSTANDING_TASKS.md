@@ -37,6 +37,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
 | FTNZB-OUT-002 | P2 | Verify Fortnite Zero Build profile/source identity and source/output policy gates. | COMPLETE_WITH_LIVE_USE_BLOCKED | None; module checklist FTNZB-OUT-001 complete | Official source identity/fields and policy disposition documented; current health/runtime mapping and live-use permission remain explicitly UNKNOWN/BLOCKED; offline POC 8/8. |
+| FTNZB-OUT-003 | P2 | Define user-governed module acceptance criteria and deferred joint verification. | COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED | FTNZB-OUT-002; core safety and bridge requirements remain hard dependencies for later implementation/verification | Acceptance standard records hard gates, quality dimensions, method options, offline evidence requirements, joint verification register, and explicit user-only final acceptance. |
 | RFORK-001 | P4 | Instantiate one problem-specific research fork from the approved backlog only after the queue-clear gate passes. | BLOCKED | No eligible P0–P3 project work remains; ledger-janitor assistance queue is empty; research branch is ready for isolated work | Select one falsifiable objective, create isolated fork workspace/governance/checklist/footer, define baseline/metrics/falsifiers, and preserve separate claim ledgers. |
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
@@ -450,3 +451,17 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Gate:** no eligible P0–P3 product/safety/source/governance task remains; no other project needs ledger-janitor assistance; provenance and claim-ledger maintenance are current.
 - **Candidates:** RF-FTNZB-MODE-001, RF-OW2-SOURCE-001, RF-LOWTELEM-FUSION-001, RF-SCHED-UNCERTAINTY-001.
 - **No fork was activated or merged.**
+
+
+### FTNZB-OUT-003 — User-governed acceptance criteria and deferred joint verification
+
+- **Status:** COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED.
+- **Artifact:** `modules/fortnite-zero-build/ACCEPTANCE_AND_JOINT_VERIFICATION.md`.
+- **Acceptance authority:** user is the only final module acceptance judge. The agent may recommend, not accept or release.
+- **Hard gates:** scope/mode semantics, publisher/provider policy, source legitimacy, consent, safety, shared bridge boundary, privacy, security/isolation, and evidence integrity. These are not offset by weighted quality scores.
+- **Quality dimensions:** completeness, robustness, reliability, ease of use, low overhead/efficiency, frontier capability, maintainability, extensibility.
+- **Options:** documented provider, manual input, authorized screen/offline video/audio; deterministic rules/state machines; statistical/temporal methods; compact ML; multimodal/edge inference; advanced calibration/abstention; property/fuzz/differential/mutation/fault-injection/model-based testing. No method selected without matched evidence.
+- **Comparison:** deterministic baseline, up to five distinct methods where useful, matched fixtures, raw results, uncertainty, adverse tails, and Pareto frontier. Proposed scores/thresholds remain unapproved until user review.
+- **Joint verification:** JVG-FTNZB-001..006 register created. Every live/local/bridge/device test remains NOT_RUN, NOT_AUTHORIZED, or BLOCKED pending specific user approval.
+- **Checklist:** FTNZB-OUT-003 and children .a–.d checked as the acceptance-definition artifact and register are complete. This does not accept the module.
+- **Next:** FTNZB-SRC-001 — inventory official Epic/provider documentation; continue in checklist order.
