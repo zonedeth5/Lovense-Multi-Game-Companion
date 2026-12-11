@@ -144,7 +144,12 @@ Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or sch
 ### TASK-CORE-001-D implementation slice — Run 1 / Cycle 47
 
 - [x] CORE-POL-010 — Implement transport-independent typed admission queue with immutable admission receipt boundary, pending capacity 32, FIFO within priority, duplicate-ID reservation, and same-target queued activation pre-emption by an authorized Stop. Status: DONE_LOCALLY.
-- [x] CORE-TST-009 — Add deterministic offline queue tests for same-target pre-emption, cross-target FIFO preservation, capacity 32/33rd rejection, duplicate reservation after dequeue, policy denial, and signed monotonic expiry representation. Status: SYNTHETICALLY_CHECKED; 5 scenarios passed.
+- [ ] CORE-TST-009 — Add deterministic offline queue tests for same-target pre-emption, cross-target FIFO preservation, capacity 32/33rd rejection, duplicate reservation after dequeue, policy denial, and signed monotonic expiry representation. Status: NOT_RUN against byte-identical committed files; local reconstructed harness passed.
 - Evidence: OpenJDK 21.0.12.1; `javac -Xlint:all -Werror`; focused harness only. RED, GREEN, and mutation outputs retained in `tests/results/command-admission-queue-cycle47-*.txt`.
 - Scope limitation: CORE-POL-007/008/009, CORE-ADP-005, CORE-TST-007/008 remain open. The injected policy boundary is not yet wired to existing target/grant validators. Dispatch-time checks, adapter serialization, uncertainty, reconnect, recovery, cooldown, and deadlines remain NOT_RUN.
 - No device, bridge, game, or account operation.
+
+
+### Cycle 47 verification qualification
+
+The focused 5-scenario harness passed on a locally reconstructed source/test pair. GitHub fetch-back blob IDs did not match the local Git-blob hashes (source local `f6d617c37d4cc2608cfd15a3e186964b627e8922` vs fetched `51b6a5036d9d73c34b19565954250f197821b62d`; test local `cd1324a5584925b49d4c9294c4f3615bf4e4ebde` vs fetched `4ead0d04d4832e69ba72008e15f50f97d35a2669`). Therefore the committed branch files have not yet been proven byte-identical to the executed pair. CORE-TST-009 remains unchecked pending a byte-identical checkout and full runner execution.
