@@ -3,9 +3,9 @@
 ## Current state
 
 - Objective: CORE-CMD-SAFETY.
-- Run 1 / Cycle 40: completed TASK-CORE-001-C transport-independent exact-action grant validation and shared single-use replay registry after Cycle 39 target validator.
-- Current task: TASK-CORE-001-C.
-- Status: TASK-CORE-001-C implementation and isolated offline harness DONE_LOCALLY / SYNTHETICALLY_CHECKED; repository readback pending this cycle's final verification. Adapter/admission integration remains NOT_STARTED.
+- Run 1 / Cycle 46: TASK-CORE-001-D is CLAIMED; scheduler design v1.0 defined as the first slice of the user-selected broader scheduler path.
+- Current task: TASK-CORE-001-D.
+- Status: design artifact DEFINED and awaiting implementation; scheduler code, adapter mock, and scheduler tests NOT_RUN. Earlier target/grant validator evidence remains as recorded below.
 - Branch: community-development.
 - Constitution: STATE_CONSTITUTION.md v1.1.
 - Module primary governance: v1.0 initialized from approved template.
@@ -114,3 +114,13 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 - Footer blob: `a7401701a1acf098caf3328145da7225698024f1`.
 - Local Java 21 harness result remains 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios. Exact byte-identical repository checkout build remains NOT_RUN due unavailable container network/checkout.
 - No device, bridge, game, or account operation occurred.
+
+
+## TASK-CORE-001-D scheduler design — Run 1 / Cycle 46
+
+- User selected the broader scheduler/integration path, not a standalone Stop admission gate.
+- Design artifact: `architecture/COMMAND_SCHEDULER_DESIGN.md` v1.0.
+- Defined: single bridge-session scheduler authority; typed admission; target and exact-action grant validation; one-time grant consumption; immutable admission receipt; dispatch-time receipt/target/session/expiry revalidation without consuming the grant twice; pending capacity 32; serialized dispatch; Stop priority and same-target pre-emption; FIFO within priority; duplicate IDs; normalized transport outcomes; uncertainty latch; no replay on reconnect; explicit recovery; concurrency/lock rules.
+- Unresolved: cooldown scope and Stop/cooldown interaction; queue/transport deadline values; transport cancellation; command-ID retention; trusted UI grant issuer; multi-process replay.
+- Evidence: DEFINITION / DERIVATION only. No scheduler code, build, scheduler test, adapter dispatch, device command, live bridge, game/account activity, or physical verification.
+- Next bounded task: implement deterministic scheduler with injected clock/snapshot provider/mock adapter, then add offline tests. Production adapter wiring remains disabled.
