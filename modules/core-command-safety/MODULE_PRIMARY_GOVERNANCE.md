@@ -139,3 +139,5 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 
 
 | 2026-12-10 | Run 1 / Cycle 46 | CORE-CON-007 / TASK-CORE-001-D | User selected broader scheduler; scheduler state machine and integration design defined; implementation/tests NOT_RUN | architecture/COMMAND_SCHEDULER_DESIGN.md v1.0; queue/checklist/handoff/test plan/overview/footer updated; fetch-back pending | Implement deterministic offline scheduler and mock-adapter tests |
+
+| 2026-12-10 | Run 1 / Cycle 47 | CORE-POL-010 / CORE-TST-009 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; bounded typed admission queue; 5 focused Java 21 scenarios pass; dispatch and adapter integration NOT_RUN | CommandAdmissionQueue.java and CommandAdmissionQueueTest.java; RED/GREEN/mutation result records added; fetch-back pending | Dispatch-time revalidation and serialized mock adapter boundary |
