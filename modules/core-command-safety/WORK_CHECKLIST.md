@@ -169,3 +169,8 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
 - Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
 - The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
+
+### Cycle 50 verification correction
+
+- [x] CORE-TST-010 — Full committed-branch core-safety runner executed in GitHub Actions on exact commit; 44 target assertions / 10 scenarios and 1,088 authorization assertions / 16 scenarios passed; separate queue harness passed 5 scenarios. Follow-up CI run verified all seven source/test/runner Git blob identities using `git hash-object`. Runs: `48696121830` and `48696192165`; commits: `8837a3f24859ce453ee5be793dbcbc24cef3f407` and `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`. Scope: offline Java harnesses only; no live/device behavior.
+- Next implementation checklist slice: actual target/grant validator wiring; dispatch-time receipt/expiry/target/session/uncertainty checks; serialized typed mock adapter; one-in-flight and uncertain-delivery recovery tests.
