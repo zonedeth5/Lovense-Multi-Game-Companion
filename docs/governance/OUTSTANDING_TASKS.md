@@ -409,3 +409,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** PARTIALLY_COMPLETE. Six module artifacts plus the queue, architecture audit ledger, and footer were fetched back successfully. Remaining: README, CHANGELOG, COMPATIBILITY, SOURCE_REGISTER, architecture overview/contracts, threat model, policy assessment, TEST_PLAN, and process adoption map.
 - **Tests/CI/live validation:** NOT_RUN.
 - **Next:** create remaining module bootstrap docs and verify all paths.
+
+
+### GOV-FTN-BOOTSTRAP-001 progress — Run 1 / Cycle 2
+
+- **Current state:** PARTIALLY_COMPLETE; historical Cycle 1 bootstrap record retained unchanged.
+- **Governance successor:** `modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE_v1.1.md` created as additive successor to protected v1.0. It defines unchecked-until-fully-complete semantics, recursive stable-ID subtasks, additive-only checklist expansion, module completion gating, first-eligible-item priority after governance adaptation, second-to-last recursive audit, and final footer/readback action.
+- **Process adaptation:** PI-2026-12-10-011 appended to `PROCESS_IMPROVEMENT_LEDGER.md`.
+- **First eligible work item:** FTNZB-OUT-001 completed with `FEATURE_INVENTORY.md`; inventory contains 12 workflows, 22 feature entries, explicit exclusions, dependencies, and current status boundaries. Three child subtasks (.a–.c) were added and checked only after their evidence was created.
+- **Checklist state:** FTNZB-OUT-001 and its three children are checked. The module remains NOT_COMPLETE; numerous required items remain unchecked or source/policy gated.
+- **Agent instructions:** now bind to governance v1.1; v1.0 preserved unchanged.
+- **Evidence:** governance/process adaptation and feature inventory are DEFINITION/process records; repository writes await final exact fetch-back in this cycle. No tests, CI, source verification, live-game, account, bridge, or device tests were run.
+- **Next eligible checklist item:** FTNZB-OUT-002 — verify Zero Build profile/source identity and policy gates. This item is source/policy dependent and must be worked or precisely blocked; do not skip to later items.
