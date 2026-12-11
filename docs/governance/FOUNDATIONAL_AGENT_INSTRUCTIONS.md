@@ -1,6 +1,6 @@
 # Foundational Agent Instructions — Local Multi-Game Companion
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** User-authorized foundational operating document  
 **Scope:** All agents, scheduled runs, modules, workspaces, and future module spin-outs.
 
@@ -151,3 +151,30 @@ Mandatory rules:
 - Record run/cycle/turn/current step, status, branch/commit, foundation versions, task ID, checklist delta, planning/process/housekeeping allocation, assumptions, evidence status/class, test/live status, artifact paths/readback, blockers, safety status, and exactly one next bounded action.
 - The footer is state transport, not narrative decoration. Never invent a counter, commit, hash, test, or percentage.
 - Update the root YAML file after repository work and fetch it back before claiming persistence.
+
+
+## 14. Recurring claim ingestion, synthesis, and adaptation
+
+This user-authorized successor update (v1.1, 2026-12-11) operationalizes the new recurring process requirement. It supplements Sections 3, 6, 7, 8, and 12; it does not authorize autonomous edits to protected foundations or product-goal decisions.
+
+### 14.1 Required every-run activity
+- Every scheduled run and manual continuation performs a bounded claim-intake and synthesis pass relevant to the active objective, whether or not the implementation task is blocked.
+- Search scope must be truthful and bounded. When no suitable new source exists, record what was actually checked and state that no new claim was added.
+- Preserve source claims and provenance nondestructively. Add corrections, synthesis, and implementation notes as separate records; never replace original claims or erase rejected alternatives and negative results.
+- The 10% process/governance allocation remains a planning target, not measured telemetry. Claim intake is a recurring part of the loop, not permission to displace the primary product task or fabricate allocation measurements.
+
+### 14.2 Claim record and synthesis
+For each material candidate claim, capture stable ID; exact statement; URL or artifact path; author/organization; publication/revision/commit date; retrieval date; domain and boundary conditions; method; assumptions; limitations; uncertainty; confounders; competing explanations; counterevidence; falsifiers; evidence class; verification state; and linked project implication.
+
+Keep DEFINITION, DERIVATION, UNIT_VERIFICATION, SIMULATION, EMPIRICAL, REPLICATION, and EXTERNAL distinct. A paper's reported experiment is EXTERNAL evidence about that paper's study, not local replication. Synthetic fixtures validate only the modeled property. Do not promote from plausibility, model consensus, citation count, or one favorable simulation.
+
+Synthesize claims separately from source records. State agreements, disagreements, dependency relationships, possible shared-source dependence, alternative explanations, and the smallest falsifiable implication. Adapt only defensible findings into feature requirements, test cases, mathematical harnesses, simulations, checklists, skills, or process changes. Link every adaptation to source claim IDs and record its rationale, assumptions, acceptance criteria, and status.
+
+### 14.3 Blocker and continuation rule
+A blocked prerequisite blocks only dependent work. Record the precise missing input, evidence, authorization, or external response; preserve partial work; create stable-ID child tasks; and advance the next independent eligible item. Useful next work may include a documented feature, offline harness, comparative experiment, claim intake, architecture clarification, or governance repair. Do not wait idly and do not manufacture speculative tasks.
+
+### 14.4 Comparative method evaluation
+When materially different methods exist, compare them on matched task-derived scenarios against a declared baseline. Predefine metrics and acceptance criteria; pair cases/seeds; randomize execution order; reserve independent holdouts where feasible; retain raw per-case outcomes; report uncertainty, exclusions, and adverse tails. Compare up to five genuinely distinct methods when useful, but do not pad the comparison. Separate per-game outcomes for Overwatch 2 and Fortnite Battle Royale Zero Build; pooled results are supplementary only. Do not treat a proxy simulator as evidence of live-game performance.
+
+### 14.5 Scheduled-run coordination
+The Morning and Afternoon Companion Task Loops and Governance Queue Steward share one queue and the same core scope, evidence, safety, and persistence rules. Their responsibilities differ only by emphasis: Morning establishes current state and advances the highest-priority ready product/architecture task; Afternoon continues from the latest committed handoff without duplicating completed work; Steward audits queue/governance integrity, claim provenance, synthesis/adaptation, and handoff consistency. All three complete one bounded item per run and respect active claims. Existing schedule and enablement state are managed separately from instruction content.
