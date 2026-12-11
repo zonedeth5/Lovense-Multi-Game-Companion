@@ -967,3 +967,5 @@ yaml_persistence_state_footer:
     next_turn:
       step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline"
       acceptance: "Raw TP/FP/FN, per-image predictions, p50/p95 latency, source/model hashes, split-independence caveat; no public binary commit"
+
+  main_branch_erratum: "NON_AUTHORITATIVE_DUPLICATE_CREATED_BY_ACCIDENTAL_BRANCH_OMISSION_ON_2026-12-11; project state authority remains community-development/STATE_CONSTITUTION.md and community-development/YAML_PERSISTENCE_STATE_FOOTER.yaml; do not use this main-branch file as current state or merge it into community-development"
