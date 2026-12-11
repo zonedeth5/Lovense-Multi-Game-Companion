@@ -24,19 +24,25 @@ public final class CommandDispatchGateTest {
 
     private static void dispatchesOnlyAfterAllCurrentChecksPass() {
         Fixture fixture = fixture(100_000_000_000L, 21L);
-        CommandAdmissionQueue.QueuedCommand queued = admit(fixture, "dispatch-valid", "toy-A");
+        submit(fixture, "dispatch-valid", "toy-A");
         AtomicInteger calls = new AtomicInteger();
-        CommandDispatchGate gate = gate(fixture, () -> 21L,
-                () -> snapshot(fixture.clock().get(), "toy-A"), fixture.clock()::get);
-        CommandDispatchGate.DispatchResult result = gate.dispatch(queued, intent -> {
+        CommandDispatchGate.DispatchResult result = fixture.service().dispatchNext(intent -> {
             calls.incrementAndGet();
             return CommandAdapter.Outcome.acknowledged();
         });
-        check(result.adapterInvoked(), "valid receipt invokes adapter");
+        check(result.adapterInvoked(), "valid receipt invokes adapter through service facade");
         check(result.rejection() == null, "valid receipt has no rejection");
         check(result.outcome().state() == CommandAdapter.DeliveryState.API_ACKNOWLEDGED,
                 "adapter outcome is preserved as API acknowledgement");
         check(calls.get() == 1, "valid command invokes adapter exactly once");
+        var empty = fixture.service().dispatchNext(intent -> {
+            calls.incrementAndGet();
+            return CommandAdapter.Outcome.acknowledged();
+        });
+        check(!empty.adapterInvoked(), "empty queue cannot invoke adapter");
+        check(empty.rejection() == CommandDispatchGate.Rejection.NO_PENDING_COMMAND,
+                "empty queue has explicit result");
+        check(calls.get() == 1, "dequeued command cannot be dispatched twice");
     }
 
     private static void rejectsReceiptBoundToDifferentIntentWithoutAdapterCall() {
@@ -194,6 +200,12 @@ public final class CommandDispatchGateTest {
                                              java.util.function.LongSupplier clock) {
         return new CommandDispatchGate(new StopTargetValidator(Duration.ofSeconds(5), clock),
                 snapshot, session, clock);
+    }
+
+    private static void submit(Fixture fixture, String id, String toyId) {
+        var intent = intent(id, toyId);
+        var result = fixture.service().submit(intent, grant(intent, "grant-" + id, fixture.clock()));
+        check(result.accepted(), "fixture command must be admitted");
     }
 
     private static CommandAdmissionQueue.QueuedCommand admit(Fixture fixture, String id, String toyId) {
