@@ -21,7 +21,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] OW2-SRC-001 Inventory official Overwolf GEP documentation and exact supported-game identity.
 - [ ] OW2-SRC-002 Query current GEP event-status data for each required feature; preserve response and timestamp.
 - [x] OW2-SRC-003 Review current Blizzard EULA, Overwatch-specific third-party software guidance, and precise proposed outputs. (Desk review complete; live-use authorization unresolved.)
-- [ ] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions.
+- [x] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions. Evidence: sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md; OW2-SRC-043..047; ADAPT-OW2-005. Live use remains unauthorized.
 - [ ] OW2-SRC-005 Record licensing, version, privacy, and data-retention constraints.
 
 ### A. Policy clarification
@@ -223,3 +223,14 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Finding:** Current flat effect records already preserve per-effect frame intervals and track identity, but do not explicitly encode parent/child event hierarchy. This is a possible future annotation-sidecar gap, not evidence that a schema change is necessary.
 - **No transfer:** The paper is a 105-dataset survey/taxonomy, not a detector benchmark. No numerical performance claim or Overwatch transfer is made.
 - **Safety:** documentation-only; no media acquired, no game/account/provider access, no live capture, no bridge/device operation.
+
+## Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1 — OW2-SRC-004
+
+- [x] OW2-SRC-004 — Investigate official/manual user-directed fallback and offline recording permissions.
+- **Result:** COMPLETE_FOR_SOURCE_AND_DISPOSITION_REVIEW. Microsoft documents user-triggered Windows Game Bar recording and local capture storage. Blizzard's video policy permits qualifying community video productions under conditions but does not expressly clear automated companion analysis, model training, or live game-derived haptics. Historical Replay/Highlight feature notes are not current capability guarantees.
+- **Artifacts:** sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md; sources/OW2-LIT-005_MULTIMODAL_DATA_PROVENANCE.md; SOURCE_REGISTER.md OW2-SRC-043..047; ADAPT-OW2-005.
+- **Rights gate:** user-provided/local capture is not by itself a sufficient rights basis. Existing rights/provenance fields retained; no schema change. Retention duration/deletion procedure remain undefined, so EXP-OW2-001.f remains BLOCKED pending purpose-specific rights and a bounded retention rule.
+- **Promotion:** NOT_ELIGIBLE; no media ingested or project evaluation.
+- **Verification:** repository writes require exact fetch-back; tests/build/CI/runtime NOT_RUN. No live game/account/provider/capture/bridge/device access or actuation.
+- **Architecture:** ARCH-AUDIT-2026-12-11-OW2-007 appended; static review only.
+- **Next:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; do not ingest media until retention and rights gates are explicit.
