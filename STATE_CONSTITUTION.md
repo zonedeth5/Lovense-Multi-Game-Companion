@@ -1,5 +1,5 @@
 # Project State Constitution
-Version: 1.2
+Version: 1.3
 Status: User-approved durable project governance baseline
 Effective branch: community-development
 Authority: User-approved project direction; amendments to core require explicit user approval.
@@ -160,3 +160,26 @@ For productive planning and offline implementation, agents may proceed on the us
 ## 15. User-authorized game-scope amendment — 2026-12-10
 
 The active game scope is limited to Overwatch 2 and Fortnite Battle Royale Zero Build. Overwatch 2 is the first implementation target; Fortnite Zero Build is second. All active priorities, module workspaces, task queues, examples, and integration plans must use this two-game scope. Fortnite Zero Build must be treated as a distinct mode where event semantics, provider availability, or policy differ from other Fortnite modes. No other game module is active. This amendment changes game scope and priority only; it does not change the Lovense bridge boundary, safety requirements, offline-first development restrictions, per-game policy gates, or joint live-verification requirements.
+
+
+## 16. User-authorized recurring claim ingestion and adaptation amendment — 2026-12-11
+
+This amendment makes claim ingestion, synthesis, and defensible adaptation a regular part of every scheduled and manual work loop. It supplements Sections 13–15 and does not weaken the protected core, per-game policy gates, offline-first restrictions, or joint live-verification requirement.
+
+### 16.1 Recurring evidence intake
+- Every run includes a bounded claim-intake pass relevant to its active objective, even when implementation is unblocked. If no suitable new source is found, record the actual search scope and retain the existing ledger without inventing a new claim.
+- Ingest claims nondestructively: preserve original source text or concise exact claim, provenance, source revision/date, scope, assumptions, method, limitations, uncertainty, confounders, counterevidence, falsifiers, evidence class, and verification state. Corrections and synthesis are separate appended records.
+- Prioritize official product/platform/API/publisher documentation for interface and policy claims; use peer-reviewed research, technical reports, reproducible pinned repositories, standards, and knowledge bases as appropriate. Forums remain discovery leads unless independently corroborated.
+- Keep DEFINITION, DERIVATION, UNIT_VERIFICATION, SIMULATION, EMPIRICAL, REPLICATION, and EXTERNAL evidence distinct. Literature-reported results are not local replications; synthetic results are not empirical game results.
+
+### 16.2 Synthesis and adaptation
+- Synthesize multiple claims into explicit implications, disagreements, alternative explanations, and falsifiable project hypotheses.
+- Adapt only the smallest defensible principle into a feature requirement, test, mathematical harness, simulation, checklist, skill, or process improvement. Record the source claim IDs, adaptation rationale, assumptions, acceptance criteria, and current status.
+- Retain rejected candidates, negative results, and unproven proposals. Do not promote by plausibility, repeated model agreement, or citation count.
+- If a selected task is blocked, record its exact blocker and advance the next independent eligible feature, research, test, or documentation item. Claim ingestion is not a substitute for useful implementation progress, and implementation is not a reason to omit claim intake.
+
+### 16.3 Comparative evaluation
+Where multiple materially different approaches exist, compare them on common task-derived scenarios with a declared baseline, metrics, acceptance criteria, paired cases/seeds, randomized order, raw results, uncertainty, and adverse-tail reporting. Use an independent holdout where feasible. Up to five methods may be compared when that is useful and affordable; do not force five methods when fewer are genuinely distinct. Keep Overwatch 2 and Fortnite Zero Build results separate before any supplementary pooled analysis. Simulation remains SIMULATION.
+
+### 16.4 Scope and authority
+This amendment applies to Overwatch 2 first and Fortnite Battle Royale Zero Build second. It does not authorize any additional game, live-game/account test, device actuation, new permission, production promotion, or core safety change. Existing research/production branch isolation and approval gates remain in force.
