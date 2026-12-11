@@ -125,7 +125,7 @@ Only append dated execution records and update checkbox states here.
 - [ ] G10 — Queue dependencies and task IDs registered.
 - [ ] G11 — One-click offline POC and acceptance checks defined where blocked.
 - [x] G12 — Architecture-overhead audit recorded.
-- [ ] G13 — Footer updated; exact readback completed.
+- [x] G13 — Footer updated; exact readback completed.
 
 ### Append-only execution records
 
@@ -135,3 +135,5 @@ Only append dated execution records and update checkbox states here.
 | 2026-12-10 | Run 1 / Cycle 2 | G01 | VERIFIED: module scope, protected boundaries, Zero Build-only semantics, and completion boundary reviewed | Successor v1.1 created; readback pending | Complete first eligible module work item |
 | 2026-12-10 | Run 1 / Cycle 2 | G05 | VERIFIED: three-tier checklist populated; first outcome decomposed into three evidence-linked child subtasks | WORK_CHECKLIST.md and FEATURE_INVENTORY.md | Continue in checklist order |
 | 2026-12-10 | Run 1 / Cycle 2 | G12 | VERIFIED: per-turn static architecture-overhead audit recorded; runtime measures explicitly NOT_RUN | ARCH-AUDIT-2026-12-10-FTNZB-002 | Continue in checklist order |
+
+| 2026-12-10 | Run 1 / Cycle 2 closeout replay | G13 | VERIFIED: Cycle 2 root footer was committed and fetched back; exact footer blob c940b2275bc2ea7252c7588330c452989147caf5 is recorded in the original closeout | community-development; original footer commit a97a6bbcb6eca4add06e87e1e2b6cd2c87e2e222 | Continue Cycle 3 in checklist order |
