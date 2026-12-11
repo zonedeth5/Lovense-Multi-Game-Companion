@@ -35,11 +35,13 @@ jobs:
           done <<'EOF'
           d7d481516269eafebd4b716d9882233f8c6b3e94 src/main/java/domain/command/StopTargetValidator.java
           699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
-          51b6a5036d9d73c34b19565954250f197821b62d src/main/java/domain/command/CommandAdmissionQueue.java
+          ba1084695702bfd1f3d6f30bac49a47d6afc96c8 src/main/java/domain/command/CommandAdmissionQueue.java
+          2a045e9a0e58cae907f2ca645c7bc0bc23ce0d44 src/main/java/domain/command/CommandAdmissionService.java
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
           4ead0d04d4832e69ba72008e15f50f97d35a2669 src/test/java/domain/command/CommandAdmissionQueueTest.java
+          23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
           bfdd1279a0e3d46524d0545445d21592c4f4d189 scripts/test-core-command-safety.sh
           EOF
@@ -69,3 +71,13 @@ jobs:
           mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
           javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
           java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
+
+      - name: Run typed command admission harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d "${RUNNER_TEMP}/typed-command-admission.XXXXXX")"
+          trap 'rm -rf "$OUT"' EXIT
+          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
+          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
+          java -ea -cp "$OUT" domain.command.CommandAdmissionServiceTest
