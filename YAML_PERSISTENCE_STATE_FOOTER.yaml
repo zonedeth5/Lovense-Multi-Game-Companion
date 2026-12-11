@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 60
   turn: "1"
   current_step: "Overwatch module-builder cycle: registered monthly visual-effects atlas, 24-month chronology, and leakage-safe walk-forward backtest design; screenshots and backtest remain uncollected/unrun"
-  status: "EXP_OW2_001_DESIGN_REGISTERED; 24_MONTH_INDEX_2025_01_TO_2026_12; DECEMBER_2026_PATCH_NOTES_LINKED; ZERO_SCREENSHOTS_AND_EFFECT_ANNOTATIONS; FULL_TEXT_SOURCE_OW2_SRC_016_AND_ADAPT_OW2_002_INGESTED; WALK_FORWARD_PROTOCOL_DEFINED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FINAL_FOOTER_FETCHBACK_PENDING"
+  status: "EXP_OW2_001_DESIGN_REGISTERED; 24_MONTH_INDEX_2025_01_TO_2026_12; DECEMBER_2026_PATCH_NOTES_LINKED; ZERO_SCREENSHOTS_AND_EFFECT_ANNOTATIONS; FULL_TEXT_SOURCE_OW2_SRC_016_AND_ADAPT_OW2_002_INGESTED; WALK_FORWARD_PROTOCOL_DEFINED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; CYCLE60_CLOSEOUT_REPLAY_AUDIT_PASS_WITH_OPEN_WORK; FINAL_FOOTER_FETCHBACK_TO_BE_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -631,6 +631,20 @@ yaml_persistence_state_footer:
       open_children: "e,f,g,h,i,j"
       protocol: "EXPANDING_WINDOW_MONTHLY_WALK_FORWARD; FROZEN_THRESHOLDS; SESSION_LEVEL_SPLITS; DEDUPLICATION; SEALED_CHRONOLOGICAL_HOLDOUT; DETERMINISTIC_BASELINE_VS_STATIC_DETECTOR_VS_TEMPORAL_TRACKLET"
       policy: "OFFLINE_ONLY; AUTHORIZED_MEDIA_REQUIRED; NO LIVE GAME CAPTURE OR DEVICE ACTUATION"
+    closeout_replay:
+      id: "CHK-AUDIT-2026-12-11-OW2-CYCLE48-REPLAY-01"
+      result: "PASS_WITH_OPEN_WORK"
+      scope: "Replay of Global Cycle 60 / Overwatch Module Cycle 48 closeout"
+      canonical_experiment_checklist: "OW2-EXP-001 parent OPEN; children .a-.d CHECKED; .e-.j OPEN"
+      monthly_index: "24 chronological slots 2025-01..2026-12; 2026-12 INDEXED; 2025-01..2026-11 NOT_AUDITED"
+      queue: "one active TASK-OW2-EXP-001 row; one exact TASK-OW2-EXP-001.e next pointer"
+      screenshot_assets: 0
+      effect_annotations: 0
+      detector_or_backtest: "NOT_RUN"
+      module_status: "NOT_COMPLETE"
+      live_game_derived_haptics: "LIVE_DISABLED"
+      prior_audit_history: "CORR-01, CORR-02, and CORR-03 retained unchanged"
+      final_footer_action: "THIS_UPDATE_AND_EXACT_FETCHBACK"
     recursive_audit:
       id: "CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-03"
       result: "PASS_WITH_OPEN_WORK"
