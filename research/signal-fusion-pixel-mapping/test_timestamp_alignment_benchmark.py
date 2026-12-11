@@ -1,5 +1,9 @@
+import hashlib
 import unittest
 from timestamp_alignment_benchmark import GAMES, METHODS, SCENARIOS, align, make_fixture, run
+
+PREDECLARED_SALT = "d48436a4a339c6d1f2e7dae4304f6717c68a0120d939f133703f2ca36902dcc8"
+PREDECLARED_COMMITMENT = "794ca88ff7f5a6560f84bb93383e7e4e0384f75679dbda641b72875527456400"
 
 class TimestampAlignmentBenchmarkTests(unittest.TestCase):
  def test_paired_strata_and_raw_cardinality(self):
@@ -29,4 +33,12 @@ class TimestampAlignmentBenchmarkTests(unittest.TestCase):
  def test_games_remain_separate(self):
   result=run("44"*32,cases_per_stratum=1)
   self.assertEqual({f"{g}:{s}" for g in GAMES for s in SCENARIOS},set(result["strata_summary"]))
+ def test_predeclared_280_fixture_run_and_salt_commitment(self):
+  self.assertEqual(PREDECLARED_COMMITMENT,hashlib.sha256(bytes.fromhex(PREDECLARED_SALT)).hexdigest())
+  result=run(PREDECLARED_SALT,cases_per_stratum=20)
+  self.assertEqual(280,result["fixture_count"])
+  self.assertEqual(PREDECLARED_COMMITMENT,result["salt_commitment_sha256"])
+  for game in GAMES:
+   for scenario in SCENARIOS:
+    self.assertEqual(20,result["strata_summary"][f"{game}:{scenario}"][METHODS[0]]["cases"])
 if __name__=="__main__": unittest.main()
