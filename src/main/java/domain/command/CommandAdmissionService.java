@@ -1,5 +1,6 @@
 package domain.command;
 
+import domain.adapter.CommandAdapter;
 import java.util.Objects;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
@@ -11,6 +12,7 @@ public final class CommandAdmissionService {
     private final Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier;
     private final LongSupplier bridgeSessionGenerationSupplier;
     private final CommandAdmissionQueue queue = new CommandAdmissionQueue();
+    private final CommandDispatchGate dispatchGate;
 
     public CommandAdmissionService(
             StopTargetValidator targetValidator,
@@ -22,6 +24,9 @@ public final class CommandAdmissionService {
         this.snapshotSupplier = Objects.requireNonNull(snapshotSupplier, "snapshotSupplier");
         this.bridgeSessionGenerationSupplier =
                 Objects.requireNonNull(bridgeSessionGenerationSupplier, "bridgeSessionGenerationSupplier");
+        this.dispatchGate = new CommandDispatchGate(
+                this.targetValidator, this.snapshotSupplier, this.bridgeSessionGenerationSupplier,
+                this.targetValidator::monotonicNow);
     }
 
     /** Submit one intent with the grant supplied for that exact user action. */
@@ -34,7 +39,19 @@ public final class CommandAdmissionService {
         return queue.submit(intent, policy);
     }
 
-    public CommandAdmissionQueue.QueuedCommand pollNext() {
+    /** Dispatches the next queued command only after the private dispatch gate accepts it. */
+    public CommandDispatchGate.DispatchResult dispatchNext(CommandAdapter adapter) {
+        if (adapter == null) {
+            return CommandDispatchGate.DispatchResult.reject(CommandDispatchGate.Rejection.ADAPTER_UNAVAILABLE);
+        }
+        CommandAdmissionQueue.QueuedCommand next = queue.pollNext();
+        if (next == null) {
+            return CommandDispatchGate.DispatchResult.reject(CommandDispatchGate.Rejection.NO_PENDING_COMMAND);
+        }
+        return dispatchGate.dispatch(next, adapter);
+    }
+
+    CommandAdmissionQueue.QueuedCommand pollNext() {
         return queue.pollNext();
     }
 
