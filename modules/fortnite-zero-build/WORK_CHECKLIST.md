@@ -58,3 +58,11 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 |---|---|---|---|---|---|
 | FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Primary governance, instructions, brief, foundation, checklist, and handoff fetched back from community-development | Create remaining docs |
 | FTNZB-OUT-001 | ACCEPTED_FOR_SCOPE_DEFINITION | VERIFIED | DEFINITION | FEATURE_INVENTORY.md records 12 user workflows, 22 features, exclusions, dependencies, and completion boundaries; it explicitly does not claim implementation or source/policy verification | FTNZB-OUT-002 |
+
+
+## Governance and completion state
+
+- Current binding governance: `MODULE_PRIMARY_GOVERNANCE_v1.1.md`; historical v1.0 remains preserved.
+- Checklist policy: additive-only item/subtask creation; checkbox changes only from unchecked to checked after full acceptance and evidence; parent requires all required descendants; module completion requires the entire required tree to pass.
+- Recursive audit: second-to-last action of every turn; final action is YAML footer update and exact readback.
+- Current module state: **NOT_COMPLETE**. FTNZB-OUT-001 and children .a–.c are complete; all other unchecked required items remain open. The checked bootstrap item FTNZB-BOOT-001 is not a module-completion claim.
