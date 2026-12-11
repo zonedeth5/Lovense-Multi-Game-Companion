@@ -5,7 +5,10 @@ Status vocabulary: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTH
 Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.
 
 ## Tier 1 — Module outcome
-- [ ] OW2-OUT-001 Define supported user workflows and full feature inventory.
+- [x] OW2-OUT-001 Define supported user workflows and full feature inventory.
+  - [x] OW2-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §2.
+  - [x] OW2-OUT-001.b Enumerate candidate features, source provenance, risk disposition, and explicit exclusions. Evidence: FEATURE_INVENTORY.md §§3–4; SOURCE_REGISTER.md OW2-SRC-001..014.
+  - [x] OW2-OUT-001.c Record dependencies, completion boundaries, and acceptance criteria. Evidence: FEATURE_INVENTORY.md §§1, 5–6.
 - [ ] OW2-OUT-002 Confirm exact Overwatch 2 game identity/provider compatibility and source gates.
 - [ ] OW2-OUT-003 Define acceptance criteria and live-verification deferrals.
 
@@ -102,3 +105,14 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-CLAIM-002 — Append source claims to the module source ledger and separate adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`; link stable IDs and preserve original records.
 - [ ] OW2-CLAIM-003 — Evaluate promotion eligibility against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not promote without all gate evidence.
 - [ ] OW2-ARCH-001 — Complete a per-turn end-to-end architecture-overhead audit; record measured versus static findings and one next action.
+
+## Execution log — workflow and feature inventory
+
+### Run 1 / Global Cycle 58 / Overwatch Module Cycle 46 / Turn 1 — OW2-OUT-001
+
+- [x] OW2-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §2.
+- [x] OW2-OUT-001.b Enumerate candidate features, source provenance, risk disposition, and explicit exclusions. Evidence: FEATURE_INVENTORY.md §§3–4; SOURCE_REGISTER.md OW2-SRC-001..014.
+- [x] OW2-OUT-001.c Record dependencies, completion boundaries, and acceptance criteria. Evidence: FEATURE_INVENTORY.md §§1, 5–6.
+- Result: COMPLETE_FOR_SCOPE_INVENTORY_ONLY. The module remains NOT_COMPLETE. Exact Overwatch 2 retail-client mapping, current provider health, publisher clarification, shared core bridge contract, implementation, tests, and live verification remain open or blocked.
+- Full-text external paper intake: OW2-SRC-014; detailed note sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md. Adaptation ADAPT-OW2-001 appended; not promoted.
+- No application code, runtime, test, CI, game, account, provider, bridge, or device operation was performed.
