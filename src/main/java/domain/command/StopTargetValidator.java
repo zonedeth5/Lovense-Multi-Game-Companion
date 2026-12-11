@@ -60,6 +60,10 @@ public final class StopTargetValidator {
         this.monotonicClock = Objects.requireNonNull(monotonicClock, "monotonicClock");
     }
 
+    long monotonicNow() {
+        return monotonicClock.getAsLong();
+    }
+
     public ValidationResult validate(TargetRef target, DiscoverySnapshot currentSnapshot) {
         if (target == null) return ValidationResult.reject(Rejection.TARGET_MISSING);
         String toyId = target.toyId();
