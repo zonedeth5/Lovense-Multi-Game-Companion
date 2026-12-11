@@ -36,3 +36,12 @@
 - **Split rule:** group by source recording/match and deduplicate before split. If group identity cannot be recovered, mark independence UNKNOWN and do not claim a generalization result.
 - **Boundary:** offline media only; no live game/account, process, anti-cheat, traffic, bridge, or device access.
 - **Status:** DISCOVERY_COMPLETE; DOWNLOAD/INFERENCE_NOT_RUN; END_TO_END_NOT_PROVEN.
+
+## Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1 — executable killfeed baseline
+
+- **Runner:** `poc/killfeed-baseline/run_killfeed_baseline.py` with `requirements.txt` and `run_windows.ps1`.
+- **Pinned inputs:** dataset `tnguyen2002/overwatch2-killfeed-rows`, revision `c00fbe7`, test folder only; detector `tnguyen2002/overwatch2-killfeed-detector`, revision `192d5a7`, file `killfeed.onnx`.
+- **Method:** model confidence 0.25, image size 640, CPU execution; one-to-one greedy IoU matching at 0.50 and 0.75; first inference excluded from latency distribution.
+- **Outputs:** `results/sha256_manifest.json`, `results/raw_predictions.json`, `results/per_image_results.csv`, `results/summary.json`. Outputs remain local and are not committed.
+- **Status:** RUNNER_COMMITTED; DOWNLOAD_AND_INFERENCE_NOT_RUN. The current execution environment cannot resolve external hosts. No model-card metric is treated as a reproduced result.
+- **Next:** run the PowerShell wrapper on a network-enabled Windows machine and inspect all raw outputs before interpreting aggregate metrics.
