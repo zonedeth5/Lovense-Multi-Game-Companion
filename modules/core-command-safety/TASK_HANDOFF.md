@@ -231,3 +231,13 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - **Architecture audit:** ARCH-AUDIT-2026-12-11-CORE-003 appended; static pipeline review; no runtime performance/resource baseline.
 - **Safety:** offline Java harness and in-memory recording adapter only; no network, live bridge, game/account, or device operation.
 - **Next bounded action:** CORE-POL-009.a — implement a deterministic session-wide uncertainty latch that blocks ordinary activation after UNCERTAIN and is not cleared by reconnect; offline mock only. Follow with explicit recovery and reconnect lifecycle children.
+
+
+### CORE-POL-008.a race-hardening supplement — final state
+
+- Added expiry-during-snapshot-refresh and session-change-during-snapshot-refresh tests. Run 48833059967 exposed the expiry TOCTOU ordering defect; the gate now refreshes/validates target first, re-reads session after discovery, then checks grant expiry immediately before adapter invocation.
+- Run 48833245397 exposed clock-failure classification loss inside StopTargetValidator. Added TARGET_CLOCK_UNAVAILABLE and preserved CLOCK_UNAVAILABLE at the dispatch boundary.
+- Final exact-commit CI run 48833476239 on commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS; exact blobs passed; dispatch tests 50 assertions / 8 scenarios; all six harnesses passed.
+- Latest blobs: StopTargetValidator 8fab706237c58d6c454a245ed2c456856a1ea5c6; CommandDispatchGate 65752b2e68eb3d5b6bd1cec27899baac84736506; dispatch test 07599dcf315896c55d2631c486231151bdd79e5b; workflow a1e8bbe895efff01e4dcce143408a41792940ed0.
+- Residual: bridge-session generation read and adapter entry are not atomic; a lifecycle lock or adapter epoch check remains required before live transport. This slice remains offline-only.
+- Next remains CORE-POL-009.a — session-wide uncertainty latch; reconnect alone must not clear it.
