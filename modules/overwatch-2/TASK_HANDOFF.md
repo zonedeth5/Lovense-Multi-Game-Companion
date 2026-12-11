@@ -156,3 +156,17 @@ No tests, build, CI, live provider check, account access, bridge test, or device
 - **Integrity:** historical checklist rows preserved; three stable child IDs appended under OW2-OUT-001; no governance or safety foundation modified.
 - **Evidence boundary:** external literature and documentation inventory only; no code, tests, CI, live game/account/provider, bridge, or device test.
 - **Next eligible module checklist item:** OW2-OUT-002 — verify exact source identity, availability, and policy gates; preserve UNKNOWN/BLOCKED where evidence is unavailable.
+
+
+## CHK-AUDIT-2026-12-11-OW2-CYCLE46-001-CORR-01 — Checklist-tree parser correction
+
+- **Purpose:** Preserve and correct the prior audit record without deleting history.
+- **Correction:** The initial audit counted repeated stable IDs in historical execution-log rows as duplicate checklist-tree IDs. Those are historical references, not duplicate structural checklist entries. Re-audited only the active three-tier checklist region between `## Tier 1` and `## Per-item record`.
+- **Corrected result:** PASS_WITH_OPEN_WORK.
+- **Structural checklist rows:** 47; checked 14; open 33.
+- **Duplicate structural IDs:** NONE.
+- **Orphan structural subtasks:** NONE.
+- **Checked structural parents with open children:** NONE.
+- **OW2-OUT-001 parent/children:** [{"id":"OW2-OUT-001","checked":true},{"id":"OW2-OUT-001.a","checked":true},{"id":"OW2-OUT-001.b","checked":true},{"id":"OW2-OUT-001.c","checked":true}].
+- **Module completion:** NOT_COMPLETE; remaining required checklist items are open.
+- **Audit note:** Historical execution-log references are retained; stable IDs in those logs do not create duplicate checklist nodes.
