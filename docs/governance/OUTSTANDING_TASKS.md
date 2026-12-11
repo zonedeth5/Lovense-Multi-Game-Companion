@@ -558,3 +558,17 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Architecture audit:** ARCH-AUDIT-2026-12-11-CORE-001 appended. No runtime path or performance baseline exists; no optimization claim made. Measurement task TASK-CORE-MEASURE-001 added with dependencies on scheduler completion and shared bridge contract.
 - **Claim intake:** existing core API source and research-branch synthetic/math ledger reviewed; no new claim was justified by this narrow interface contract, and no claim was promoted.
 - **Next bounded action:** CORE-POL-007 — wire typed admission to StopTargetValidator and AuthorizationGrantValidator, consuming the exact-action grant once at admission. Do not implement dispatch or live adapter wiring in that slice.
+
+
+
+
+### OW2-CLAIM-004 claim and completion — Run 1 / Global Cycle 65 / Overwatch Module Cycle 53 / Turn 1
+
+- **Claim status:** CLAIMED then COMPLETE for one bounded documentation-only slice; agent = ChatGPT inline executor; date = 2026-12-11.
+- **Scope:** inspect one complete arXiv-hosted full-text paper relevant to the Overwatch visual-effects atlas; append exact source provenance and a separate project adaptation; review promotion eligibility.
+- **Source:** OW2-SRC-042; Kate Sanders and Benjamin Van Durme, A Survey of Video Datasets for Grounded Event Understanding, arXiv:2406.09646v1 (2024-06-14), DOI 10.48550/arXiv.2406.09646; CVPRW 2024 venue corroborated by institutional publication listing; full-text note OW2-LIT-004.
+- **Adaptation:** ADAPT-OW2-004 proposes an optional event-structure sidecar for compositional/hierarchical multi-frame effects. It is not implemented and does not change the data dictionary or runtime.
+- **Promotion:** NOT_ELIGIBLE; no rights-cleared Overwatch media, project-specific implementation, or evaluation gate.
+- **Architecture:** ARCH-AUDIT-2026-12-11-OW2-006 appended; static review only; no measured runtime/resource overhead.
+- **Safety:** no game/account/provider access, media capture, bridge call, or device actuation.
+- **Next:** continue Overwatch module work without bypassing shared core dependencies; media-dependent EXP-OW2-001.f remains blocked until authorized media is supplied.
