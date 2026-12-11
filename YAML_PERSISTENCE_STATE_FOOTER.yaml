@@ -93,8 +93,8 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
   next_turn:
-    step: "Continue Overwatch 2 module work with OW2-SRC-005: record licensing, version, privacy, and data-retention constraints; keep media ingestion blocked until asset-specific rights and bounded retention/deletion are explicit"
-    acceptance: "One bounded module task; exact artifact readback; external source/adaptation/promotion ledgers remain separate; no schema/runtime changes without approval; no live game/account/provider/capture/bridge/device access"
+    step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline"
+    acceptance: "Local private research staging; exact source revision and SHA-256; label/metadata inspection; raw TP/FP/FN and p50/p95 inference latency; no public media/weights commit, no live game/account/bridge/device access"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
     product_module_builders: "Morning and Afternoon; complete full-text arXiv-hosted research paper intake, source claims, adaptations, promotion submissions"
@@ -436,8 +436,8 @@ yaml_persistence_state_footer:
       open_items: "paired timestamp alignment comparison; full multi-batch benchmark; independent holdout/power analysis; source clock calibration"
     next_turn:
       branch: "research/signal-fusion-pixel-mapping"
-      step: "Continue Overwatch 2 module work with TASK-OW2-POC-001 / OW2-EXP-001.f2: privately stage a small public killfeed dataset/model subset, inspect metadata/labels, pin hashes, and run first offline inference baseline"
-      acceptance: "Local private research staging; exact source revision and SHA-256; label/metadata inspection; raw TP/FP/FN and p50/p95 inference latency; no public media/weights commit, no live game/account/bridge/device access"
+      step: "Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
+      acceptance: "Predeclared paired cases; separate Overwatch 2 and Fortnite Zero Build strata; raw per-case results; adverse-tail reporting; no real clock accuracy claim without measured calibration"
       safety: "RESEARCH_ONLY; OFFLINE/SYNTHETIC; NO LIVE GAME OR DEVICE ACCESS"
 
   turn_4_execution:
