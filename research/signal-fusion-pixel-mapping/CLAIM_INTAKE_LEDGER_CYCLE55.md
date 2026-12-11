@@ -136,3 +136,8 @@ The utility accepts labelled calibration rows keyed by a predeclared availabilit
 **Implementation status:** Design note only; no online selection-aware calibration code.
 
 **Falsifiers / acceptance:** Simulate selection based on score, modality mask, and recent history; compare naive post-selection coverage with a selection-aware method. Preserve chronological ordering and prevent calibration/test leakage.
+
+
+## Additive implementation note — CLM-C55-005
+
+The timestamp-alignment hypothesis now has a first bounded implementation in `timestamp_alignment.py`, with tests in `test_timestamp_alignment.py`. It requires an explicit source clock domain, calibrated offset, and offset uncertainty; rejects unknown or uncalibrated clocks, stale/future events, and excessive offset uncertainty; and permits cross-source alignment only when both inputs pass eligibility. This is a deterministic gate, not an offset estimator. The acceptance window and calibration quality remain unvalidated for real sources. This note supplements, and does not replace, the original claim record.
