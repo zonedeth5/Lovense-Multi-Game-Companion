@@ -60,7 +60,8 @@ public final class CommandAdmissionQueueTest {
 
     private static void signedMonotonicExpiryIsNotAssumedPositive() {
         CommandAdmissionQueue queue = new CommandAdmissionQueue(intent ->
-                new CommandAdmissionQueue.AdmissionReceipt(intent.commandId(), "a".repeat(64), "grant-1",
+                new CommandAdmissionQueue.AdmissionReceipt(intent.commandId(),
+                        CommandAdmissionQueue.commandBindingDigest(intent), "a".repeat(64), "grant-1",
                         intent.targetSnapshotId(), intent.targetGeneration(), -1L, 1));
         check(queue.submit(intent("negative-time", CommandAdmissionQueue.Kind.ACTIVATE, "toy-A")).accepted(),
                 "monotonic clock instants may be negative; admission policy owns expiry validation");
