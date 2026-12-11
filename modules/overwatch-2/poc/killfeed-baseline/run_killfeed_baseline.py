@@ -147,7 +147,7 @@ def main() -> int:
     # Hash every staged test file and the model before inference.
     staged_files = sorted(
         path for path in test_dir.rglob("*") if path.is_file()
-    ) + [model_path]
+    ) + [model_path, ROOT / "run_killfeed_baseline.py", ROOT / "requirements.txt"]
     hash_manifest = {
         str(path.relative_to(ROOT)): {
             "bytes": path.stat().st_size,
@@ -256,6 +256,9 @@ def main() -> int:
             "platform": platform.platform(),
             "ultralytics": __import__("ultralytics").__version__,
             "pillow": __import__("PIL").__version__,
+            "huggingface_hub": __import__("huggingface_hub").__version__,
+            "onnxruntime": __import__("onnxruntime").__version__,
+            "numpy": __import__("numpy").__version__,
         },
         "hash_manifest": "sha256_manifest.json",
         "raw_predictions": "raw_predictions.json",
