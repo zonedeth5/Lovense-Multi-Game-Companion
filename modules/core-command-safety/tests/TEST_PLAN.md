@@ -89,3 +89,17 @@ Current evidence: design definition only. Java implementation, compilation, test
 ### Cycle 47 verification qualification
 
 The reported 5-scenario GREEN run used a locally reconstructed source/test pair. Local Git-blob hashes did not match the fetched committed file blob IDs: source local `f6d617c37d4cc2608cfd15a3e186964b627e8922` vs repository `51b6a5036d9d73c34b19565954250f197821b62d`; test local `cd1324a5584925b49d4c9294c4f3615bf4e4ebde` vs repository `4ead0d04d4832e69ba72008e15f50f97d35a2669`. Treat the result as a local reconstruction check only. The committed branch files and full repository runner remain NOT_RUN; CORE-TST-009 acceptance is pending exact-byte checkout execution.
+
+
+## Scheduler queue exact-byte execution — Run 1 / Cycle 48
+
+- Exact source blob: `src/main/java/domain/command/CommandAdmissionQueue.java` — `51b6a5036d9d73c34b19565954250f197821b62d`.
+- Exact test blob: `src/test/java/domain/command/CommandAdmissionQueueTest.java` — `4ead0d04d4832e69ba72008e15f50f97d35a2669`.
+- `git hash-object` on the staged source and test matched both fetched GitHub blob IDs exactly.
+- Environment: OpenJDK 21.0.12.1; javac 21.0.12.1; Linux x86_64.
+- Command: `javac -Xlint:all -Werror -d /tmp/core-cycle48/out <exact source> <exact test>` followed by `java -ea -cp /tmp/core-cycle48/out domain.command.CommandAdmissionQueueTest`.
+- Result: compile exit 0; `PASS: 5 scheduler admission queue scenarios`; runtime exit 0; stderr empty.
+- This establishes exact-byte focused execution for CORE-TST-009. It does not establish full-repository runner success.
+- Full runner `scripts/test-core-command-safety.sh`: NOT_RUN. Shallow clone failed because container DNS could not resolve `github.com`; remaining repository source/test files were unavailable locally. CORE-TST-010 remains open.
+- No live bridge, device, game, or account operation.
+
