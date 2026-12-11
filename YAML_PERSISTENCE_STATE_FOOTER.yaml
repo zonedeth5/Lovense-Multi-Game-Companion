@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 69
+  cycle: 70
   turn: "1"
-  current_step: "Run 1 / Global Cycle 69 / Turn 1: created append-only user-requested tests ledger and PowerShell collector; execution NOT_RUN"
-  status: "TASK_CORE_TEST_REPORT_001_ARTIFACTS_CREATED_AND_FETCHBACK_VERIFIED; POWERSHELL_EXECUTION_NOT_RUN; TESTS_NOT_RUN; GIT_PUSH_NOT_RUN; CORE_POL_009_A_REMAINS_NEXT; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 70 / Turn 1: registered APDR-MERKLE-001; exact definition and test vectors; atomic registry+footer commit"
+  status: "APDR_MERKLE_SPEC_REGISTERED; ONE_RECORD; MERKLE_ROOT_COMPUTED; ATOMIC_TWO_FILE_COMMIT; FETCHBACK_PENDING; CORE_POL_009_A_NEXT; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -33,7 +33,7 @@ yaml_persistence_state_footer:
     fortnite_zero_build_source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; cycle 5 supplement linked"
     fortnite_zero_build_source_inventory: "modules/fortnite-zero-build/sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md"
     fortnite_zero_build_offline_poc: "modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py"
-    atomic_proof_definition_registry: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; schema v1.0.0; registry snapshot commit dca244e9d40f84f5c510848aee6cc069c40b4b52; blob 17a3d630f3066cb1d0a7bf30d0a24bca65156bcc; 0 imported records; canonicalization/hash rules defined; exact commit-pinned pointers required; root pending first populated snapshot"
+    atomic_proof_definition_registry: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; schema v1.0.0; 1 record; record APDR-MERKLE-001/PREFIXED_BINARY_SPLIT_V1/1.0.0; record_sha256 c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4; Merkle root a43a66d35a5c6e86ed20b685c7017f687641fe31cf26841e376b8d6adfd81533; snapshot commit recorded in cycle_70_execution"
     research_fork_backlog: "docs/governance/RESEARCH_FORK_BACKLOG.md; four candidates; queue-clear gated"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
@@ -53,7 +53,7 @@ yaml_persistence_state_footer:
     skill_invocation: "superpowers test-driven-development and verification-before-completion skills read; expected RED compile failure and exact-commit Java 21 GREEN CI verified; exact Git blob identities checked; no live operation"
     completed_task: "TASK-CORE-001-D partial; CORE-POL-007 typed target/grant admission; CORE-TST-012 62 assertions across 7 scenarios; CI run 48822727277 SUCCESS"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested; Cycle 62 core API and research-branch ledgers reviewed; Global Cycle 67 research STATE and SYN-C57-001 reviewed; no new synthetic/math claim warranted and none promoted"
-    provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
+    provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
     module_current_task: "MOD-OW2: OW2-EXP-001.f1 public POC source inventory/disposition complete; OW2-SRC-048..057 and ADAPT-OW2-006 appended; public research-only assets allowed with UNREVIEWED_RESEARCH_ONLY status; 0 assets downloaded/0 inference; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
@@ -1018,3 +1018,22 @@ yaml_persistence_state_footer:
     next_turn:
       step: "User/local invocation: pwsh -File scripts/Collect-CoreSafetyTestResults.ps1; optionally add -PushToGit; inspect first captured output. Then resume CORE-POL-009.a."
       acceptance: "Real PowerShell execution, accurate source identity, complete raw output, correct exit code, ledger append; if push requested, exact normal commit and remote readback; no force push"
+
+  cycle_70_execution:
+    task: "APDR-REG-001.a — register the first standalone Merkle construction definition and deterministic test vectors"
+    turn: "1"
+    status: "COMPLETE_FOR_SPECIFICATION_REGISTRATION; INDEPENDENT_IMPLEMENTATION_AND_PROOF_TOOLING_OPEN"
+    record_id: "APDR-MERKLE-001"
+    variant_id: "PREFIXED_BINARY_SPLIT_V1"
+    version: "1.0.0"
+    record_sha256: "c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4"
+    registry_merkle_root_sha256: "a43a66d35a5c6e86ed20b685c7017f687641fe31cf26841e376b8d6adfd81533"
+    record_count: 1
+    test_vectors: "EMPTY; ONE; TWO; THREE leaf vectors computed and internally consistent; independent implementation NOT_RUN"
+    changed_paths: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; YAML_PERSISTENCE_STATE_FOOTER.yaml"
+    atomicity: "Both files staged in one Git tree and one commit; branch update guarded by expected parent SHA"
+    safety: "DOCUMENTATION_AND_DETERMINISTIC_HASH SPEC ONLY; NO LIVE GAME, ACCOUNT, BRIDGE, OR DEVICE OPERATION"
+    next_turn:
+      step: "TASK-CORE-001-D / CORE-POL-009.a — implement the session-wide UNCERTAIN latch in offline mocks; reconnect must not clear it"
+      acceptance: "UNCERTAIN blocks ordinary activation across the session; reconnect alone does not clear; explicit recovery state required; exact committed-byte tests and raw results retained"
+
