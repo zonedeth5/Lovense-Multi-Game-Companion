@@ -182,3 +182,15 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 
 - [x] CORE-TST-010 — Full committed-branch core-safety runner executed in GitHub Actions on exact commit; 44 target assertions / 10 scenarios and 1,088 authorization assertions / 16 scenarios passed; separate queue harness passed 5 scenarios. Follow-up CI run verified all seven source/test/runner Git blob identities using `git hash-object`. Runs: `48696121830` and `48696192165`; commits: `8837a3f24859ce453ee5be793dbcbc24cef3f407` and `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`. Scope: offline Java harnesses only; no live/device behavior.
 - Next implementation checklist slice: actual target/grant validator wiring; dispatch-time receipt/expiry/target/session/uncertainty checks; serialized typed mock adapter; one-in-flight and uncertain-delivery recovery tests.
+
+### Recursive checklist and artifact-integrity audit — Run 1 / Cycle 62 / Turn 2
+
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Checklist:** 46 checkbox rows; 21 checked; 25 open. All five Tier-1 outcome parents remain unchecked because required implementation/acceptance descendants remain open. No checked outcome parent has open descendants.
+- **Stable-ID review:** repeated references found for CORE-CON-004 and CORE-POL-001 in the historical Tier-3 recap, and CORE-ADP-005 in this cycle's execution record. These are repeated references to existing IDs, not new competing IDs; no new duplicate ID was introduced. No orphan task child was found in the inspected scheduler subtree.
+- **Scheduler closure:** CORE-ADP-005 is checked with exact source/test and CI evidence. CORE-POL-007/008/009 and CORE-TST-007/008 remain open; TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; parent TASK-CORE-001 remains PARTIALLY_COMPLETE.
+- **Queue:** TASK-CORE-MEASURE-001 is present with dependencies on TASK-CORE-001-D and TASK-CORE-002; it is deferred until scheduler and shared bridge contract exist.
+- **Artifact integrity:** adapter blob 86a0a567f60002a191c2f4d4ac40541860d04987; test blob 9a82e8d8461ecb4692ae2c696947361baa6f86dc; RED result blob fd030836844c5978f5956976aa096b56144c75c8; GREEN result blob 4615a2fc7f3c243a102b5b7cf8f533ad5961e4ca. CI workflow, queue, handoff, test plan, module governance, and architecture audit ledger fetched back with expected markers.
+- **Branch correction:** first audit-ledger append was mis-targeted to default `main`; an additive erratum was fetched back on `main`, and the authoritative audit record is present on `community-development`. No implementation files were copied to `main`.
+- **Evidence boundary:** repository readback VERIFIED; local Java harness 5/5 and CI run 48809713503 SUCCESS; no live transport, bridge, game/account, or device verification.
+- **Next:** CORE-POL-007. Preserve all open parent outcomes and unresolved dispatch/recovery work.
