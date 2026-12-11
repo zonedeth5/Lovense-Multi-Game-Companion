@@ -272,3 +272,9 @@ TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach 
 - Experiment parent open; .a–.d checked; .e–.j open; no duplicate active IDs; 24 monthly rows chronologically ordered.
 - All new source, adaptation, experiment, monthly index, data dictionary, queue, and architecture records present.
 - No screenshot assets or model/backtest evidence exist yet; module remains NOT_COMPLETE.
+
+
+### Audit-count correction — CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-01
+
+- The first audit's queue-reference assertion incorrectly expected two mentions. The queue correctly contains three intentional references: one active task row, one progress-history heading, and one next-action pointer. This is not a duplicate task registration.
+- The initial FAIL audit record is preserved unchanged. A fresh recursive audit will recheck queue row uniqueness and all artifact pointers.
