@@ -239,3 +239,11 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - **Parent/child integrity:** all five Tier-1 outcome parents remain open; no checked outcome parent has open descendants. No orphan child found in the inspected TASK-CORE-001-D subtree.
 - **Current task:** CORE-POL-008.a checked and verified; parent CORE-POL-008 remains open for unresolved cooldown/deadline scope. CORE-POL-009 and CORE-TST-007/008 remain open. TASK-CORE-001-D and TASK-CORE-001 remain PARTIALLY_COMPLETE.
 - **Next:** CORE-POL-009.a session-wide uncertainty latch; offline mock only.
+
+
+### User-requested test collection tooling — Run 1 / Global Cycle 69
+
+- [x] CORE-TST-013 — Create append-only user-requested test ledger and unified PowerShell collector for the canonical offline Java suite. Artifacts: tests/USER_REQUESTED_TESTS_LEDGER.md and scripts/Collect-CoreSafetyTestResults.ps1. Exact repository readback verified.
+- Evidence status: DONE_LOCALLY for documentation/tooling artifacts only; PowerShell execution and collector self-test NOT_RUN. This checkbox does not mean the Java suite passed.
+- Git delivery mode: optional -PushToGit; clean worktree, expected branch, matching origin, scoped staging, normal commit and non-force push.
+- Next: user runs the collector from a local checkout; review first raw output and fix any Windows/PowerShell compatibility issues before marking collector operational.
