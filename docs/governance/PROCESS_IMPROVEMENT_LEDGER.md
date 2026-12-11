@@ -245,3 +245,17 @@ Every candidate receives a stable ID and records:
 - **Baseline:** Duplicated literal count 12; exact CI failure.
 - **Status:** PROPOSED_FOR_EVALUATION; exact revised CI passes, but multi-change mutation testing and repeated-cycle benefit measurement remain NOT_RUN.
 - **Adoption scope:** Research benchmark only; cross-project reuse requires review.
+
+
+### PI-2026-12-11-001 — Commit paired benchmark protocol and salt before evaluation; execute the frozen design in CI
+
+- **Category:** TESTING_AND_EVALUATION; RESEARCH_AND_SOURCE_DISCOVERY; TOOLING_AND_AUTOMATION.
+- **Origin:** Run 1 / Global Cycle 57 / Research Cycle 55 / Turn 4.
+- **Observed gap:** The existing benchmark harness supported deterministic salted fixtures, but the current workflow did not require the full predeclared case count or verify a protocol commitment before accepting a result.
+- **Proposal:** Commit the scenario/method/parameter protocol and SHA-256 salt commitment before generating results; disclose the salt afterward; include an exact full-design test in CI that checks the commitment, total fixture count, and every game/scenario stratum count.
+- **Mechanism:** The protocol commit establishes a reviewable pre-evaluation design record; the test prevents a smaller or altered run from being mistaken for the declared 280-fixture comparison.
+- **Evidence:** Timestamp alignment protocol committed before evaluation; test now executes the predeclared 280 fixtures and checks the commitment and 20-case per-stratum counts. GitHub Actions run 48712654666 completed SUCCESS with 38 unit tests under Python 3.12.
+- **Expected benefit / metric:** Reduce post-hoc scenario changes and incomplete benchmark runs. Future evaluation should track protocol/test mismatches, omitted strata, and rerun reproducibility. No measured throughput or research-quality gain is claimed.
+- **Risks / falsifiers:** A salt commitment does not authenticate source truth or guarantee a trustworthy timestamp; deterministic fixture generation can still encode unrealistic assumptions. CI can verify cardinality and code execution but cannot establish empirical validity or statistical power.
+- **Status:** PROPOSED_FOR_EVALUATION; one exact run passed; independent repeated-batch benefit measurement NOT_RUN.
+- **Adoption scope:** Research benchmark workflows only; cross-project reuse requires review.
