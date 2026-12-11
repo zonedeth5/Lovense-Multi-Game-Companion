@@ -54,7 +54,7 @@ public final class SessionRecoveryCoordinatorTest {
 
     private static void rejectsUnavailableStaleAndMalformedDiscovery() {
         Fixture unavailable = latchedFixture();
-        unavailable.session().incrementAndGet();
+        reconnect(unavailable);
         unavailable.snapshotMode().set("NULL");
         var noSnapshot = unavailable.service().recoverSession(outcome -> true);
         check(noSnapshot.rejection() == SessionRecoveryCoordinator.Rejection.SNAPSHOT_UNAVAILABLE,
@@ -62,7 +62,7 @@ public final class SessionRecoveryCoordinatorTest {
         check(unavailable.latch().isLatched(), "missing discovery leaves latch set");
 
         Fixture stale = latchedFixture();
-        stale.session().incrementAndGet();
+        reconnect(stale);
         stale.clock().addAndGet(Duration.ofSeconds(5).toNanos());
         var staleResult = stale.service().recoverSession(outcome -> true);
         check(staleResult.rejection() == SessionRecoveryCoordinator.Rejection.SNAPSHOT_INVALID,
@@ -70,7 +70,7 @@ public final class SessionRecoveryCoordinatorTest {
         check(stale.latch().isLatched(), "stale snapshot leaves latch set");
 
         Fixture malformed = latchedFixture();
-        malformed.session().incrementAndGet();
+        reconnect(malformed);
         malformed.snapshotMode().set("DUPLICATE");
         var malformedResult = malformed.service().recoverSession(outcome -> true);
         check(malformedResult.rejection() == SessionRecoveryCoordinator.Rejection.SNAPSHOT_INVALID,
@@ -80,21 +80,21 @@ public final class SessionRecoveryCoordinatorTest {
 
     private static void missingDeclinedAndThrowingConfirmationKeepLatch() {
         Fixture missing = latchedFixture();
-        missing.session().incrementAndGet();
+        reconnect(missing);
         var noApproval = missing.service().recoverSession(null);
         check(noApproval.rejection() == SessionRecoveryCoordinator.Rejection.USER_CONFIRMATION_REQUIRED,
                 "missing confirmation callback fails closed");
         check(missing.latch().isLatched(), "missing confirmation leaves latch set");
 
         Fixture declined = latchedFixture();
-        declined.session().incrementAndGet();
+        reconnect(declined);
         var no = declined.service().recoverSession(outcome -> false);
         check(no.rejection() == SessionRecoveryCoordinator.Rejection.USER_DECLINED,
                 "user decline is distinct");
         check(declined.latch().isLatched(), "user decline leaves latch set");
 
         Fixture throwing = latchedFixture();
-        throwing.session().incrementAndGet();
+        reconnect(throwing);
         var failed = throwing.service().recoverSession(outcome -> {
             throw new IllegalStateException("synthetic UI failure");
         });
