@@ -377,3 +377,14 @@ The 5-scenario GREEN result is limited to a locally reconstructed source/test pa
 - Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
 - Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
 - The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
+
+### Cycle 50 verification correction — CORE-TST-010
+
+Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHub Actions verification.
+- Workflow run `48696121830` on commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`: completed SUCCESS.
+- Existing `scripts/test-core-command-safety.sh`: PASS; 44 target-validation assertions / 10 scenarios and 1,088 authorization-grant assertions / 16 scenarios.
+- Separate `CommandAdmissionQueueTest`: PASS; 5 scheduler admission queue scenarios.
+- Follow-up run `48696192165` on commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`: completed SUCCESS; `git hash-object` matched all seven expected production/test/runner blob IDs.
+- Exact triggering commit was checked out by Actions; compiler used `javac -Xlint:all -Werror`; Java Temurin 21.0.13+2.
+- `CORE-TST-010` is now SYNTHETICALLY_CHECKED / PASS for the repository Java harnesses. This does not validate dispatch integration, transport, device behavior, or live game/account behavior.
+- Next eligible core task: wire the existing target/grant validators to scheduler admission/dispatch and implement dispatch-time receipt, target snapshot/generation/freshness, session-generation and uncertainty-latch checks; no second grant consumption. Then test with serialized typed mock adapter. Cooldown/deadline values remain gated.
