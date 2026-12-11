@@ -137,3 +137,8 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 - Numerical cooldown and deadline choices remain unresolved; no values were invented.
 - Exact repository-wide runner / byte-identical branch build NOT_RUN in this container. Focused isolated source/test pair only. Live bridge, device, game, and account operations NOT_RUN.
 - Next step: implement dispatch-time receipt/target/session revalidation and serialized adapter invocation behind a typed interface and mock only; preserve fail-closed behavior and keep production transport disabled.
+
+
+### Cycle 47 evidence qualification
+
+The focused 5-scenario GREEN run was executed against a locally reconstructed source/test pair, not proven byte-identical to the committed branch files. Local Git-blob hashes differ from fetched repository blob IDs (source `f6d617c37d4cc2608cfd15a3e186964b627e8922` vs `51b6a5036d9d73c34b19565954250f197821b62d`; test `cd1324a5584925b49d4c9294c4f3615bf4e4ebde` vs `4ead0d04d4832e69ba72008e15f50f97d35a2669`). Keep implementation status DONE_LOCALLY, but committed test execution and CORE-TST-009 SYNTHETICALLY_CHECKED status are not established. Next verification must execute exact fetched bytes in a byte-identical checkout; full branch runner also remains NOT_RUN.
