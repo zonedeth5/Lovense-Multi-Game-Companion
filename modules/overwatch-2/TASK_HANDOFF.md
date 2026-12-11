@@ -110,3 +110,33 @@ No application code, local tests, build, game launch, account access, Overwolf r
 - Checklist commit: c8a0098e015e6374da03d91404b6aa94594b9ded; readback blob: 7b07d16372760957e8d1e26937cfadcd2e47b788.
 - Handoff commit: 5946671042b2b64bca2b8b6590523fb562cd7f8d; readback blob: 76f763541827bae2794d9367bd5e6306d009d341.
 - Root footer first-write commit: f8b6792034bb472bfd8b3404a433915851b9889a; readback blob: c771b5ced07a35000aa398993bd1317736a759d9.
+
+## Run 1 / Global Cycle 58 / Overwatch Module Cycle 46 / Turn 1 — OW2-OUT-001
+
+### Turn-open compliance receipt
+- Current constitution v1.3 fetched from community-development — PASS.
+- Foundational instructions, atomic read map, module governance v1.0, agent instructions, queue, checklist, source register, prior handoff, footer, and matching ledgers fetched — PASS.
+- Protected module governance prose unchanged — PASS.
+- Role ownership checked: module builder owns Overwatch/Fortnite product modules and full-text external-paper intake; research steward retains research-branch synthetic/math/simulation claims — PASS.
+- Safety/policy gate: offline/documentation only; no live game/account/provider/bridge/device activity — PASS.
+- Skill routing: using-superpowers and brainstorming read; this is an existing, user-directed bounded inventory task with explicit checklist acceptance criteria — PASS.
+- One bounded objective: complete OW2-OUT-001 workflow and feature inventory — PASS.
+
+### Outcome
+- Created `modules/overwatch-2/FEATURE_INVENTORY.md`: 14 user workflows, 16 candidate features, source and policy dispositions, exclusions, acceptance criteria, and dependencies.
+- Created full-text note `modules/overwatch-2/sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md`.
+- Added OW2-SRC-014 to the source register and ADAPT-OW2-001 to the shared adaptation ledger. No claim was promoted.
+- OW2-OUT-001 and children .a–.c checked with evidence. No existing checklist wording/order was changed; only the parent's checkbox was advanced and three stable child items were appended beneath it.
+- Module remains NOT_COMPLETE. Current GEP health, exact Overwatch 2 retail-client mapping, publisher authorization, bridge contract integration, implementation, tests, and live verification remain unresolved.
+
+### Literature transfer boundary
+Granados, Canare, and Vangsness (2024), *Level-Up! Comparing accessibility features based on gameplay performance*, JACCES 14(2), DOI 10.17411/jacces.v14i2.400. Full text inspected. Study used a custom 3D TPS, 39 hearing and 4 hard-of-hearing participants, and visual/haptic/audio cue conditions. It supports evaluating optionality and cue load as a design hypothesis; it does not establish Overwatch-specific effects or permission. Adaptation ADAPT-OW2-001 remains unpromoted.
+
+### Architecture-overhead audit
+See ARCH-AUDIT-2026-12-11-OW2-001. Static path: official source register -> feature inventory -> source intake note -> adaptation ledger -> future shared core adapter -> offline fixtures -> user-configured UI -> shared bridge. No runtime layer, data capture, or bridge hop was added. Documentation adds one inventory and one literature note, with a cross-reference rather than duplicating paper text in the feature list. Runtime latency/resource costs and authoring/audit effort are NOT_MEASURED. No architecture optimization is justified from this documentation-only turn.
+
+### Next bounded action
+OW2-OUT-002 — verify exact Overwatch 2 source identity, current availability, and policy/source gates. The documented ID 10844 and Native documentation examples do not prove current retail-client mapping or current Electron feature health; preserve UNKNOWN/BLOCKED if authoritative evidence cannot be obtained.
+
+### Verification
+No tests, build, CI, live provider check, account access, bridge test, or device actuation. Changed repository files must be fetched back and content-checked before the recursive audit and final footer action.
