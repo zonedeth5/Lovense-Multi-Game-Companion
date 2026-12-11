@@ -491,7 +491,7 @@ TASK-OW2-POC-001 / OW2-EXP-001.f2 — stage a small private subset of the killfe
 - Added pinned dependency file `poc/killfeed-baseline/requirements.txt`.
 - Added Windows wrapper `poc/killfeed-baseline/run_windows.ps1`.
 - Dataset pinned to revision `c00fbe7`, test split only; model pinned to `192d5a7`, ONNX file `killfeed.onnx`.
-- Runner downloads to local `assets/`, hashes every staged test file and model, parses pixel-coordinate COCO boxes from `metadata.jsonl`, runs CPU inference, and writes raw predictions, per-image CSV, summary metrics at IoU 0.50/0.75, and p50/p95 latency excluding first-call warm-up.
+- Runner downloads to local `assets/`, hashes every staged test file and model, parses pixel-coordinate COCO boxes from `metadata.jsonl`, runs CPU inference, and writes raw predictions, per-image CSV, summary metrics at IoU 0.50/0.75, and p50/p95 latency excluding first-call warm-up. The latency timer measures the full per-image `model.predict` call (image loading/decoding, preprocessing, inference, and postprocessing), excluding model initialization, downloads, and the first warm-up call. The runner asserts the pinned test split contains 45 images.
 - Dataset images are already cropped to the killfeed band; no second crop transform is applied.
 
 ### Verification and limitations
