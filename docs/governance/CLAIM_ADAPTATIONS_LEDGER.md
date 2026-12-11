@@ -60,3 +60,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL source-domain support + DEFINITION/INFERRED project hypothesis. No Overwatch media, project implementation, or test result yet.
 - **Status:** PROPOSED; NOT_PROMOTED; no project-specific result.
 - **Policy:** OFFLINE_ONLY; no live capture, hidden tactical inference, GEP integration, bridge call, or device actuation.
+
+
+## ADAPT-OW2-003 — Optional OCR evidence and ordered temporal association for authorized visual-effect media
+
+- **Source claim ID:** OW2-SRC-041; source note: `modules/overwatch-2/sources/OW2-LIT-003_EVISTA_MULTIMODAL_TEMPORAL_RETRIEVAL.md`.
+- **Target:** MOD-OW2 / EXP-OW2-001; offline authorized screenshots/clips only.
+- **Source-domain claim:** EVISTA/TEMPO-P combines visual retrieval with OCR/ASR evidence and uses a monotonic dynamic program to select temporally ordered keyframes. Its candidate-video union reduces the risk that one weak event eliminates a relevant video. Reported results are task-specific; the paper itself notes small/curated evaluation limitations and modality-dependent effects of the compactness penalty.
+- **Project adaptation (hypothesis):** Keep the deterministic/template and static per-frame visual baselines. For rights-cleared clips only, test optional OCR evidence for visible HUD/UI text and temporal association for repeated effect observations. Preserve separate modality evidence, source timestamps, frame IDs, UNKNOWN/ABSTAIN states, and per-effect provenance. A still screenshot can support static annotation but cannot validate temporal association.
+- **Not transferred:** No Overwatch effect detection accuracy, OCR reliability, game HUD coverage, hero/ability taxonomy, frame interval, temporal penalty, model/embedding choice, runtime latency, media rights, publisher authorization, or live-game permission is established.
+- **Evaluation:** matched chronological authorized-media fixtures; deterministic baseline vs static visual detector vs optional visual+OCR/temporal candidate; session-level splits; no adjacent-frame leakage; OCR deletion/substitution/noise and missing/occluded evidence scenarios; per-month/per-hero/per-effect raw counts; precision/recall/F1, false positives/minute, event delay, calibration/abstention, worst-class and resource costs. Freeze parameters before each walk-forward test month.
+- **Counterevidence/alternatives:** OCR can be wrong or absent; compactness penalties can harm some event classes; temporal processing may add latency/storage/annotation cost. A static visual baseline may be sufficient for single-frame effects. Keep OCR/temporal modules optional and do not add them to the runtime path without matched evidence.
+- **Falsifiers:** no improvement on later-month holdouts; increased false positives/minute, delay, calibration error, or resource cost; poor robustness to OCR corruption/occlusion; or loss of rare-effect recall.
+- **Evidence:** EXTERNAL source-domain method + DEFINITION/INFERRED project hypothesis. Project implementation, local replication, and evaluation NOT_RUN.
+- **Policy disposition:** OFFLINE_ONLY; requires documented rights basis before media storage or annotation. No live capture, hidden tactical inference, GEP integration, bridge call, or device actuation.
+- **Promotion eligibility:** NOT_ELIGIBLE; no project-specific evaluation gate has passed. Preserve as proposed adaptation only.
