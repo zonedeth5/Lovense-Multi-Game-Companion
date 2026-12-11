@@ -604,3 +604,17 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** raw TP/FP/FN and per-class metrics; no copied model-card metrics; source-recording/match-grouped holdout where possible; event-level tIoU/F1, false events/minute, onset/offset error when temporal clips/labels exist; abstention/unknown preserved; environment and raw outputs retained.
 - **Queue relationship:** TASK-OW2-ARCH-001 remains dependent on TASK-CORE-002 / TASK-CORE-001-D. Research POC is separate and must not be presented as bridge integration or production readiness.
 - **Next:** TASK-OW2-POC-001 / checklist OW2-EXP-001.f2.
+
+
+### TASK-CORE-001-D progress — Run 1 / Global Cycle 67 / Turn 1
+
+- **Bounded slice:** CORE-POL-007 COMPLETE_LOCALLY / SYNTHETICALLY_CHECKED; CORE-TST-012 added and passed. The implementation is transport-independent and offline-only.
+- **Claim-cycle clarification:** the claim refresh was appended under Global Cycle 66 while the Overwatch module builder concurrently used that global cycle. This implementation closeout is Global Cycle 67; no earlier history is rewritten.
+- **Artifacts:** `ValidatedAdmissionPolicy.java`, `CommandAdmissionService.java`, per-submission policy overload and capacity preflight in `CommandAdmissionQueue.java`, and `CommandAdmissionServiceTest.java`. Test results retained in `modules/core-command-safety/tests/results/typed-admission-cycle67.txt`.
+- **Verification:** expected RED compile failure in run 48821519020; intervening runner-blob pin mismatch in run 48822128050 (no tests executed); exact-commit GREEN run 48822727277 SUCCESS on commit 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e. Full Java suite: 44 target assertions/10 scenarios; 1,088 grant assertions/16 scenarios; 5 queue scenarios; 5 adapter scenarios; 62 typed-admission assertions/7 scenarios.
+- **Queue semantics:** capacity preflight precedes grant consumption; Stop pre-emption only occurs after policy acceptance. A denied Stop does not remove pending activation commands.
+- **Claim boundary:** target, snapshot, grant, and session checks occur at admission only. Dispatch-time revalidation, adapter dispatch, one-in-flight serialization, uncertain-delivery latch, reconnect/recovery, cooldown/deadline policy remain open. Trusted UI grant issuance is not implemented; current grant validation is an in-process gate, not human-consent proof.
+- **Architecture:** ARCH-AUDIT-2026-12-11-CORE-002 appended; static review only; no latency/resource baseline or optimization claim. Process candidate PI-2026-12-11-009 recorded as PROPOSED_FOR_EVALUATION.
+- **Research intake:** current research branch STATE and synthetic/math ledger reviewed; SYN-C57-001 remains SIMULATION + UNIT_VERIFICATION, not empirical. No new synthetic claim or promotion justified by this product-code slice.
+- **Parent status:** TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; TASK-CORE-001 remains PARTIALLY_COMPLETE.
+- **Next:** CORE-POL-008 — dispatch-time receipt/target freshness/grant expiry/bridge-session revalidation before adapter invocation; offline mock only.
