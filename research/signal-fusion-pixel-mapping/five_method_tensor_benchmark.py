@@ -6,10 +6,8 @@ import argparse
 import hashlib
 import json
 import math
-import random
 import secrets
 from collections import defaultdict
-from typing import Callable
 
 WEIGHTS = {"screen": 0.45, "audio": 0.25, "video": 0.20, "telemetry": 0.10}
 EVENTS = ("event_A", "event_B", "event_C")
@@ -124,7 +122,11 @@ def generate_case(salt: bytes, game: str, scenario: str, index: int) -> dict:
             "telemetry": telemetry,
         }
 
-    if scenario == "missing":
+    if scenario == "correlated":
+        # Exact duplicate visual stream: screen and video are the same source.
+        for event in EVENTS:
+            evidence[event]["video"] = evidence[event]["screen"]
+    elif scenario == "missing":
         for event in EVENTS:
             for modality in ("audio", "video", "telemetry"):
                 if rng.random() < 0.65:
@@ -163,9 +165,10 @@ def evaluate(salt_hex: str, cases_per_scenario: int = 100) -> dict:
     if len(salt) < 16:
         raise ValueError("salt must contain at least 16 bytes (32 hex characters)")
     commitment = hashlib.sha256(salt).hexdigest()
-    scenarios = ("nominal", "missing", "noise", "contradiction", "stale", "domain_shift")
+    scenarios = ("nominal", "correlated", "missing", "noise", "contradiction", "stale", "domain_shift")
     totals = {method: defaultdict(int) for method in METHODS}
     raw = []
+    by_case = defaultdict(dict)
     for game in GAMES:
         for scenario in scenarios:
             for i in range(cases_per_scenario):
@@ -182,6 +185,7 @@ def evaluate(salt_hex: str, cases_per_scenario: int = 100) -> dict:
                         "common_modalities": common_modalities(case["evidence"]),
                     }
                     raw.append(record)
+                    by_case[case["case_id"]][method] = record
                     t = totals[method]
                     t["cases"] += 1
                     t["accepted"] += int(predicted is not None)
@@ -192,6 +196,48 @@ def evaluate(salt_hex: str, cases_per_scenario: int = 100) -> dict:
                     t[f"{game}:{scenario}:accepted"] += int(predicted is not None)
                     t[f"{game}:{scenario}:correct"] += int(correct)
                     t[f"{game}:{scenario}:wrong"] += int(predicted is not None and not correct)
+    def paired_stats(values):
+        n = len(values)
+        if n == 0:
+            return {"n": 0, "mean_delta": None, "standard_error": None, "normal_95_ci": None}
+        mean = sum(values) / n
+        if n < 2:
+            se = None
+            interval = None
+        else:
+            variance = sum((x - mean) ** 2 for x in values) / (n - 1)
+            se = math.sqrt(variance / n)
+            interval = [mean - 1.96 * se, mean + 1.96 * se]
+        return {"n": n, "mean_delta": mean, "standard_error": se, "normal_95_ci": interval}
+
+    paired_vs_weighted = {}
+    for method in METHODS:
+        if method == "weighted_common":
+            continue
+        correctness_delta = []
+        acceptance_delta = []
+        per_game = {}
+        for game in GAMES:
+            game_correct, game_accept = [], []
+            for case_id, results in by_case.items():
+                if not case_id.startswith(game + ":"):
+                    continue
+                candidate = results[method]
+                baseline = results["weighted_common"]
+                game_correct.append(int(candidate["correct_accepted"]) - int(baseline["correct_accepted"]))
+                game_accept.append(int(candidate["accepted"]) - int(baseline["accepted"]))
+            correctness_delta.extend(game_correct)
+            acceptance_delta.extend(game_accept)
+            per_game[game] = {
+                "correct_accepted_delta": paired_stats(game_correct),
+                "acceptance_delta": paired_stats(game_accept),
+            }
+        paired_vs_weighted[method] = {
+            "correct_accepted_delta": paired_stats(correctness_delta),
+            "acceptance_delta": paired_stats(acceptance_delta),
+            "by_game": per_game,
+        }
+
     return {
         "evidence_class": "SIMULATION",
         "salt_commitment_sha256": commitment,
@@ -199,6 +245,7 @@ def evaluate(salt_hex: str, cases_per_scenario: int = 100) -> dict:
         "generator": "five_method_tensor_benchmark.py:v1",
         "cases_per_game_scenario": cases_per_scenario,
         "methods": {m: dict(totals[m]) for m in METHODS},
+        "paired_vs_weighted_common": paired_vs_weighted,
         "raw_case_results": raw,
         "limitations": [
             "Synthetic generated scores are not real game observations.",
@@ -214,6 +261,7 @@ def main() -> None:
     parser.add_argument("--salt", help="hex salt; publish its SHA-256 commitment before running")
     parser.add_argument("--commit-only", action="store_true",
                         help="print only the commitment for a supplied salt")
+    parser.add_argument("--holdout-salt", help="independent holdout salt; must differ from --salt")
     parser.add_argument("--cases-per-scenario", type=int, default=100)
     parser.add_argument("--output", default="-", help="JSON output path, or - for stdout")
     args = parser.parse_args()
@@ -225,7 +273,11 @@ def main() -> None:
     if args.commit_only:
         print(json.dumps({"salt_commitment_sha256": commitment}, indent=2))
         return
-    result = evaluate(salt_hex, args.cases_per_scenario)
+    if args.holdout_salt and args.holdout_salt == salt_hex:
+        parser.error("--holdout-salt must be independent of --salt")
+    result = {"development": evaluate(salt_hex, args.cases_per_scenario)}
+    if args.holdout_salt:
+        result["holdout"] = evaluate(args.holdout_salt, args.cases_per_scenario)
     rendered = json.dumps(result, indent=2, sort_keys=True)
     if args.output == "-":
         print(rendered)
