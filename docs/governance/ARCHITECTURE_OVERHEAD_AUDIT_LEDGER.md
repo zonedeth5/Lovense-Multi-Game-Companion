@@ -39,3 +39,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk controls:** retain source provenance, unknown/abstain behavior, policy gate, shared bridge boundary, and no-live-test rule. Do not collapse boundaries to reduce apparent hops.
 - **Unmeasured:** authoring effort, context/token overhead, event latency, bandwidth, CPU/GPU, memory, storage duplication.
 - **Disposition:** no optimization justified. Next measurement: compare compact event-feature pipeline with offline raw-media pipeline on matched synthetic fixtures, with accuracy/abstention non-regression.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-002 — Recursive checklist governance and feature inventory
+
+- **Scope:** process adaptation -> module governance successor -> first checklist item -> feature inventory -> checklist/queue/handoff -> recursive audit/persistence.
+- **Classification:** STATIC_REVIEW; no runtime measurement.
+- **Finding:** recursive subtasks and evidence-linked checkboxes increase documentation and review work. They make partial completion explicit, prevent parent items from being checked prematurely, and expose dependency gaps. This is a governance integrity tradeoff, not a measured performance improvement.
+- **Ordering control:** governance/adaptation precedes the first eligible checklist item; recursive audit is second-to-last; footer/readback is final. The ordering is now explicit in MOD-FTN-ZB v1.1.
+- **Minimal-telemetry interaction:** no raw runtime telemetry was introduced; audit uses repository artifacts and evidence references only.
+- **Unmeasured:** per-turn audit time, context cost, checklist maintenance time, task throughput, and reduction in premature completion errors.
+- **Disposition:** retain the rule. Measure audit effort and discrepancy rate over repeated cycles before proposing simplification. Do not weaken additive history or completion gates for efficiency.
