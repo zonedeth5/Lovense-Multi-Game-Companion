@@ -43,8 +43,8 @@ class SignalFusionTests(unittest.TestCase):
         })
         self.assertTrue(result.accepted)
         self.assertEqual("combat_alert", result.event)
-        self.assertAlmostEqual(0.45, result.coverage)
-        self.assertAlmostEqual(0.91, result.confidence)
+        self.assertAlmostEqual(0.65, result.coverage)
+        self.assertAlmostEqual((0.91 * 0.45 + 0.99 * 0.20) / 0.65, result.confidence)
 
     def test_empty_common_modality_set_abstains(self):
         result = infer({
