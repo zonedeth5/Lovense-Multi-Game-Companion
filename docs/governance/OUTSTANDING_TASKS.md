@@ -653,3 +653,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Residual concurrency boundary:** the final session-generation read and adapter entry are not atomic under a shared bridge lifecycle lock. The offline contract verifies changes occurring during discovery refresh but does not rule out a session transition in the final read-to-call interval. Keep live transport disabled until a lifecycle lock or adapter-side epoch check is designed and tested.
 - **Parent state:** CORE-POL-008 remains open for unresolved cooldown/deadline scope; CORE-POL-009 uncertainty latch/reconnect/recovery remains open; TASK-CORE-001-D remains PARTIALLY_COMPLETE.
 - **Next:** CORE-POL-009.a session-wide uncertainty latch; offline mock only.
+
+
+### TASK-CORE-TEST-REPORT-001 — User-requested test ledger and unified collector — Run 1 / Global Cycle 69
+
+- Priority: P1; user-requested; bounded tooling/documentation task.
+- Status: DONE_LOCALLY for artifact creation and exact readback; runtime execution NOT_RUN.
+- Artifacts: modules/core-command-safety/tests/USER_REQUESTED_TESTS_LEDGER.md; scripts/Collect-CoreSafetyTestResults.ps1.
+- Acceptance: append-only test-run index; canonical test runner reused; one timestamped output containing source commit, runner blob, environment, stdout/stderr, exit code and evidence limitations; optional scoped non-force Git push.
+- Safety: local offline Java harness only; no game/account/network/bridge/device action. Email integration omitted because no recipient/provider was requested or configured.
+- Verification: artifact fetch-back completed; no local PowerShell runtime or GitHub Actions execution performed in this task.
+- Parent core task remains PARTIALLY_COMPLETE; no change to CORE-POL-009 priority.
+- Next: user/local invocation of the PowerShell collector; then continue CORE-POL-009.a uncertainty latch offline implementation.
