@@ -1107,7 +1107,7 @@ yaml_persistence_state_footer:
   cycle_71_core_execution:
     task: "TASK-CORE-001-D / CORE-POL-009.a — monotonic session-wide uncertainty latch"
     turn: "2"
-    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_PENDING; NO_LIVE_OPERATION"
+    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_VERIFIED; NO_LIVE_OPERATION"
     branch: "community-development"
     task_claim_commit: "019302da7c8dd6284e8a3f0afc2abc31cec85ef0"
     tdd_red_commit: "028459c6035e1cbec6402db84c7408a55f4364a3"
@@ -1124,6 +1124,13 @@ yaml_persistence_state_footer:
       canonical_runner: "8e44e4bb42df84f05d53c77a1bc09f7974a2b4a9"
       workflow: "c00a4d334dedcc8126fb30083dafeedf8bc8d779"
     test_result: "SessionUncertaintyLatchTest 28 assertions / 5 scenarios; prior core harnesses all PASS in same full run"
+    user_requested_test_ledger:
+      entry_id: "URT-RUN-001"
+      path: "modules/core-command-safety/tests/USER_REQUESTED_TESTS_LEDGER.md"
+      blob: "6b4cb7edca1dfe6e19cce660d92a6520bf1d85e7"
+      run_id: "48873252933"
+      source_commit: "d47732d51409af3291d62f35ab17f2cab7fe1f46"
+      runner_blob: "8e44e4bb42df84f05d53c77a1bc09f7974a2b4a9"
     semantics: "UNCERTAIN, missing adapter outcome, and adapter exception latch; ACTIVATE blocked at admission and dispatch across targets; same latch instance persists across reconnect/service reconstruction; FUNCTION_STOP remains explicit-target/grant-gated and cannot clear; DEFINITELY_NOT_SENT and API_ACKNOWLEDGED do not latch"
     limitations: "No one-in-flight concurrency enforcement; already-entered adapter call may remain in flight; no durable process-restart persistence; no explicit recovery state machine yet"
     safety: "OFFLINE_SYNTHETIC_ONLY; NO_NETWORK_BRIDGE_GAME_ACCOUNT_OR_DEVICE_OPERATION"

@@ -34,8 +34,9 @@ Scope: offline core command-safety Java harness only. This ledger does not autho
 | URT-CORE-004 | CommandAdapterContractTest | Typed adapter result semantics and uncertainty | 5 scenarios; historical exact-commit CI |
 | URT-CORE-005 | CommandAdmissionServiceTest | Validated target/grant admission and one-use grant behavior | 62 assertions / 7 scenarios; historical exact-commit CI |
 | URT-CORE-006 | CommandDispatchGateTest | Dispatch receipt, target, session, expiry and no-call-on-denial behavior | 50 assertions / 8 scenarios; historical exact-commit CI |
+| URT-CORE-007 | SessionUncertaintyLatchTest | Session-wide uncertain delivery latch, reconnect persistence, Stop exception, and pre-adapter blocking | 28 assertions / 5 scenarios; exact-commit CI run 48873252933 |
 
-Historical counts above are inherited from prior repository handoffs and test records; this ledger does not claim a fresh execution. The next collector run must independently capture the then-current canonical runner result.
+Counts for URT-CORE-001 through URT-CORE-006 are inherited from prior repository handoffs and test records. URT-CORE-007 is fresh exact-commit CI evidence recorded in URT-RUN-001. The local PowerShell collector bootstrap remains NOT_RUN.
 
 ## Run entries
 
@@ -49,3 +50,20 @@ Historical counts above are inherited from prior repository handoffs and test re
 - Optional Git delivery: `pwsh -File scripts/Collect-CoreSafetyTestResults.ps1 -PushToGit`
 - Output path: generated on invocation under `modules/core-command-safety/tests/results/user-requested/`.
 - Limitations: GitHub connector access cannot execute the user's local PowerShell environment; no email account or recipient was assumed.
+
+
+### URT-RUN-001 — Session uncertainty latch exact-commit CI
+
+- **Date/time (UTC):** 2026-12-11T20:51:59Z.
+- **Run/cycle/turn:** Run 1 / Global Cycle 71 / Core Turn 2.
+- **State:** SUCCESS — GitHub Actions workflow run 48873252933, job java-safety completed successfully at 2026-12-11T20:52:16Z.
+- **Branch:** community-development.
+- **Source commit:** d47732d51409af3291d62f35ab17f2cab7fe1f46.
+- **Canonical runner:** scripts/test-core-command-safety.sh; Git blob 8e44e4bb42df84f05d53c77a1bc09f7974a2b4a9.
+- **Command:** bash scripts/test-core-command-safety.sh.
+- **Environment:** GitHub Actions ubuntu-latest; workflow configured for Temurin Java 21. Exact patch version was not returned by the inspected run metadata.
+- **Exit status:** 0 (workflow step and job SUCCESS).
+- **Results:** target validator 44 assertions / 10 scenarios; authorization grant validator 1,088 assertions / 16 scenarios; queue 5 scenarios; adapter contract 5 scenarios; admission 62 assertions / 7 scenarios; dispatch gate 50 assertions / 8 scenarios; session uncertainty latch 28 assertions / 5 scenarios. Exact committed Git blob identity verification PASS before the Java suite.
+- **Raw output:** retained in GitHub Actions run logs at https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48873252933. The connector returned job/step status but not the complete stdout/stderr text; this ledger does not claim a local raw-log mirror.
+- **Git delivery:** test source/runner/workflow are committed; this ledger entry is appended separately. No local collector execution or separate push from the user's machine.
+- **Evidence limits:** exact-commit CI unit/synthetic evidence only. No local PowerShell execution; no live game, account, network, bridge, or device test.
