@@ -3,7 +3,7 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 1
   cycle: 71
-  turn: "1"
+  turn: "2"
   current_step: "Run 1 / Global Cycle 71 / Core Turn 2: implemented and exact-commit CI-verified session uncertainty latch; Overwatch module Cycle 56 runner remains separately recorded"
   status: "CORE_POL_009_A_SYNTHETICALLY_CHECKED_CI_48873252933; OVERWATCH_CYCLE_71_RUNNER_COMMITTED_DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
   branch: "community-development"
