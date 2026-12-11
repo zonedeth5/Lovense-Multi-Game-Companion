@@ -10,7 +10,7 @@ public final class CommandAdmissionQueueTest {
         rejectedAdmissionDoesNotEnterQueue();
         signedMonotonicExpiryIsNotAssumedPositive();
         cancelsOnlyStaleSessionCommandsAndRetainsIds();
-        System.out.println("PASS: 5 scheduler admission queue scenarios");
+        System.out.println("PASS: 6 scheduler admission queue scenarios");
     }
 
     private static void stopPreemptsOnlyQueuedActivationForSameTarget() {
