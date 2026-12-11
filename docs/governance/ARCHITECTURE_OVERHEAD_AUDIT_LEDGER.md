@@ -179,3 +179,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static findings:** Two documentation artifacts and two ledger updates add review/provenance overhead. Cross-references reduce duplicated content. No evidence supports collapsing source/policy/identity gates or introducing a new runtime abstraction.
 - **Safety/policy:** All game-derived haptics remain LIVE_DISABLED; hidden/tactical information remains excluded; device communication remains exclusively behind the shared bridge.
 - **Next:** OW2-OUT-002 source identity and availability verification; no runtime test without explicit test-specific authorization.
+
+## ARCH-AUDIT-2026-12-11-OW2-002 — Source-health diagnostic and policy gate
+
+- **Run / global cycle / module cycle / turn:** 1 / 59 / 47 / 1.
+- **Scope:** official Electron Overwatch GEP docs -> source register -> public health endpoint -> read-only probe -> timestamped user evidence -> module source/degraded-state handling; plus Blizzard EULA/Defense Matrix policy gate.
+- **Classification:** EXTERNAL documentation review + static design + offline parser unit checks. No live game/client/provider/bridge/device observation.
+- **Identity boundary:** Overwolf GEP ID 10844 is canonical Overwatch; PTR ID 21438 is separate. Exact current Overwatch 2 retail-client mapping remains UNKNOWN.
+- **Status boundary:** public status endpoint response not retrieved; no current health claim. User-run probe is a future evidence path, not proof of availability.
+- **Probe design:** fixed HTTPS endpoint, no credentials, 8s timeout, 1MB cap, JSON shape validation, raw parsed response retention, timestamp. No local process scan, game launch, GEP subscription, screen/audio capture, or device transport.
+- **Policy boundary:** EULA and OW2 Defense Matrix language leave exact passive GEP/self-event haptic behavior unresolved; live use remains disabled pending written authorization.
+- **Tests:** 5/5 offline parser tests executed from exact temporary copies of committed probe and test contents. No network test, build, or CI workflow run.
+- **Measured overhead:** no probe network latency, runtime CPU/memory, local client overhead, or provider status measured. Offline parser suite completed in 0.005s in temporary Python runner; this is not application performance evidence.
+- **Architecture decision:** no runtime adapter/bridge integration added. Keep source health as a separate status dependency; if future integration occurs, use provider feature/key status to gate only dependent features and fail closed on unknown/stale/partial health.
+- **Next:** obtain user-run health JSON and explicit Overwolf retail-client mapping; no live client or device tests without specific authorization.
