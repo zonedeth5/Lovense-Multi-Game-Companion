@@ -298,3 +298,14 @@ TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach 
 
 ### Recursive audit — CHK-AUDIT-2026-12-11-OW2-CYCLE49-001
 - Pending final closeout audit; no prior audit records overwritten.
+
+
+### Recursive audit — CHK-AUDIT-2026-12-11-OW2-CYCLE49-001
+
+- **Result:** PASS_WITH_OPEN_WORK; structural checks PASS.
+- **Monthly index:** 24/24 rows, 12 columns each, exact chronological order; all rows have official Blizzard URLs, source IDs, indexed status, and UNKNOWN build IDs.
+- **Source register:** OW2-SRC-018..040 present; duplicate source IDs: 0.
+- **Checklist:** experiment parent remains open; .a–.e checked; .f–.j open.
+- **Queue:** 1 active experiment row; next pointer .f.
+- **Evidence limits:** 0 screenshots, 0 effect annotations; no detector/backtest; build IDs not normalized; direct page-open retrieval unavailable.
+- **Module:** NOT_COMPLETE; live haptics LIVE_DISABLED; no live game, account, provider, bridge, or device actions.
