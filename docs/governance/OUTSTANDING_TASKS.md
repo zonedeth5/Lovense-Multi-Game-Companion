@@ -329,3 +329,14 @@ The earlier historical line naming TASK-OW2-POLICY-001 as the next eligible task
 - Safety: design/documentation only; no adapter call, device command, live bridge, game, account, or physical test.
 - Unresolved: cooldown scope/Stop interaction; queue/transport deadlines; cancellation guarantees; command-ID retention; trusted UI grant issuer; multi-process replay.
 - Next: implement scheduler state machine and deterministic mock-adapter tests. No production dispatch path or physical commands.
+
+### TASK-CORE-001-D progress — Run 1 / Cycle 47
+
+- Claim: current ChatGPT continuation; bounded slice = implement the transport-independent typed admission queue, capacity/FIFO policy, duplicate-ID reservation, and same-target Stop pre-emption.
+- Status: PARTIALLY_COMPLETE; parent task remains CLAIMED.
+- Implemented: `src/main/java/domain/command/CommandAdmissionQueue.java`; injected admission-policy boundary returns an immutable receipt; malformed/denied admission fails closed; pending capacity 32; Stop priority; same-target queued activation pre-emption; FIFO within priority; command IDs remain reserved after dequeue.
+- Tests: `src/test/java/domain/command/CommandAdmissionQueueTest.java`; 5 focused Java 21 scenarios passed with `javac -Xlint:all -Werror`.
+- TDD: initial missing-class compile RED recorded; focused GREEN recorded; signed-monotonic-expiry mutation rejected and then removed.
+- Limitation: the policy adapter is an injected boundary, not yet wired to `StopTargetValidator` and `AuthorizationGrantValidator`; no dispatch-time revalidation, in-flight serialization, mock transport, uncertainty latch, recovery, cooldown, or deadline policy is implemented in this slice.
+- Repository code/test/results are committed; exact fetch-back and root footer update are pending at this queue-record point.
+- Next bounded slice: implement dispatch-time receipt/target/session revalidation and serialized typed adapter invocation with a mock outcome boundary; keep production adapter disabled.
