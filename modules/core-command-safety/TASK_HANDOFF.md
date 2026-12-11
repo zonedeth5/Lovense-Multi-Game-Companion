@@ -188,3 +188,16 @@ Cycle 49's staging blocker is resolved through GitHub Actions exact-commit check
 - CORE-TST-010: SYNTHETICALLY_CHECKED / PASS for current repository Java harness scope.
 
 Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with queue admission/dispatch; dispatch revalidates receipt, grant expiry, target snapshot/generation/freshness, bridge session generation, and uncertainty latch. Do not consume grant again at dispatch. Implement serialized typed mock-adapter outcomes, one-in-flight rule, and uncertainty/recovery behavior. Keep cooldown/deadline numerical values unresolved until authoritative policy exists.
+
+## Run 1 / Cycle 62 handoff — typed adapter contract
+
+- Current parent: TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE. Prior claim was stale (>24 hours) and reclaimed in the shared queue with its original history preserved.
+- Completed bounded slice: CORE-ADP-005; added `src/main/java/domain/adapter/CommandAdapter.java` and `src/test/java/domain/adapter/CommandAdapterContractTest.java`.
+- Contract: one transport-neutral typed `dispatch(Intent)` boundary; normalized states are DEFINITELY_NOT_SENT, API_ACKNOWLEDGED, and UNCERTAIN. Stable uppercase reason codes are required. Acknowledgement uses only API_ACKNOWLEDGED; PHYSICALLY_STOPPED is rejected as a code. Adapter implementers must not retry ambiguous delivery.
+- TDD evidence: RED compilation with interface absent (20 expected missing-symbol errors); GREEN exact local Java 21 harness, `-Xlint:all -Werror`, 5 scenarios passed. Raw RED/GREEN records are committed under `tests/results/command-adapter-contract-cycle62-*.txt`.
+- CI: run 48809713503 SUCCESS on commit 8151782f69a6d4b1e68a1cc7108141d6b85f6436; exact source/test blob identity checks, existing core tests, queue tests, and adapter contract tests all passed.
+- Architecture boundary: the interface is not wired to CommandAdmissionQueue or LovenseLanClient. No raw JSON, live transport, retry, cancellation, or physical-device behavior was added.
+- Claim intake: reviewed the current official Lovense API source already recorded in the core source register and the current synthetic/math research-branch ledger. No new external or mathematical claim was warranted by this adapter-contract slice; no claim was promoted.
+- Architecture overhead audit: one typed interface and outcome record add a single explicit boundary; no runtime path is yet connected and no latency, CPU, memory, I/O, or storage baseline exists. No optimization is justified. A deferred measurement task is recorded in the shared queue.
+- Next bounded action: CORE-POL-007 — wire typed admission to StopTargetValidator and AuthorizationGrantValidator, consuming the grant once at admission; no dispatch integration in that next slice.
+- Safety: no network, game/account, bridge, or device operation; live verification remains deferred to joint user-approved process.
