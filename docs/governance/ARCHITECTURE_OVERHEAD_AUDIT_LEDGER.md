@@ -365,3 +365,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Risk: shell/PowerShell compatibility and remote divergence; Git delivery is opt-in and should fail rather than rewrite history. Report output may include compiler/test diagnostics; the collector deliberately omits raw user paths, remote URL, and credentials.
 - Disposition: retain as a bounded test-operations tool; do not call it operational until a real local run succeeds.
 - Next: obtain first local run and measure report completeness and failure handling; then continue CORE-POL-009.a.
+
+## ARCH-AUDIT-2026-12-11-OW2-009 — Reproducible killfeed baseline runner
+
+- **Run / global cycle / module cycle / turn:** Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1.
+- **Scope:** local source acquisition -> pinned dataset/model -> file hashing -> CPU detector inference -> one-to-one IoU evaluation -> raw predictions and aggregate report.
+- **Evidence class:** STATIC_REVIEW / INFERRED; repository artifact creation is verified after fetch-back. Runtime behavior is NOT_RUN.
+- **Structural finding:** one script centralizes download, input validation, hashes, inference, raw per-image output, and metrics. The PowerShell wrapper delegates to the Python runner rather than duplicating inference/evaluation. No new product runtime component or bridge coupling is introduced.
+- **Measured overhead:** none. Download size/time, CPU/GPU, memory, disk use, p50/p95 inference latency, and end-to-end elapsed time NOT_MEASURED.
+- **Risks:** pinned short revisions must resolve successfully; ONNX runtime/provider compatibility is not yet exercised; annotation metadata and actual image set still require local inspection; a 45-image test split has limited statistical power and source-group independence remains UNKNOWN.
+- **Disposition:** retain the narrow single-class detector baseline. No schema, bridge, safety, or runtime changes.
+- **Next measurement:** execute the runner on a network-enabled Windows environment and preserve the generated hash manifest and raw per-image results.
