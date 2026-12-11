@@ -665,3 +665,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Verification: artifact fetch-back completed; no local PowerShell runtime or GitHub Actions execution performed in this task.
 - Parent core task remains PARTIALLY_COMPLETE; no change to CORE-POL-009 priority.
 - Next: user/local invocation of the PowerShell collector; then continue CORE-POL-009.a uncertainty latch offline implementation.
+
+
+### TASK-CORE-001-D / CORE-POL-009.a claim — Run 1 / Global Cycle 71 / Turn 1
+
+- **Claimant:** Governance Queue Steward; manual continuation; 2026-12-11 15:43 America/New_York.
+- **Parent:** TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; this is an additive bounded-slice reclaim after the prior Cycle 68 handoff and Cycle 69 tooling task.
+- **Bounded slice:** implement a shared session uncertainty latch: any adapter outcome classified UNCERTAIN latches the shared service state; ordinary ACTIVATE admission and dispatch are rejected across all targets; FUNCTION_STOP remains available only through its existing explicit-target and exact-action grant gates; changing bridge-session generation/reconnect does not clear the latch. No recovery-clear API in this slice.
+- **Expected artifacts:** latch type; service/admission/dispatch integration; deterministic offline tests for uncertain outcome, cross-target activation denial, Stop exception, reconnect persistence, and non-uncertain outcomes; raw exact-commit CI results; checklist, queue, handoff, test-plan, process/architecture audit, and root-footer updates.
+- **Acceptance:** test-first RED against missing latch behavior; exact-commit Java 21 GREEN through canonical runner; exact Git blob pins; zero adapter calls for blocked activations; no grant consumption on latched admission; uncertain adapter outcome persists across session-generation changes.
+- **Safety:** in-memory offline fixtures and recording adapters only; no network, Lovense bridge, game/account, or device operation. Explicit recovery and one-in-flight concurrency remain separate open work.
