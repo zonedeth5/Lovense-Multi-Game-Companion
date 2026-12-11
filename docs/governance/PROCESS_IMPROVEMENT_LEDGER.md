@@ -135,7 +135,7 @@ Every candidate receives a stable ID and records:
 - **Status:** PROPOSED; user-directed requirement captured; no Merkle implementation or benchmark performed in Cycle 40.
 - **Adoption scope:** Project claims/evidence library; requires a separate bounded implementation task and explicit acceptance review.
 
-### PI-2026-12-11-007 — Treat monotonic clock values as signed opaque instants
+### PI-2026-12-10-007 — Treat monotonic clock values as signed opaque instants
 
 - **Category:** MATHEMATICAL_TRANSFORMS; TESTING_AND_EVALUATION; SKILLS_AND_AGENT_METHODS.
 - **Origin:** Run 1 / Cycle 47, TASK-CORE-001-D queue implementation.
