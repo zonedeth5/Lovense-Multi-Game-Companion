@@ -9,6 +9,7 @@ public final class CommandAdmissionQueueTest {
         duplicateIdsRemainReservedAfterRemoval();
         rejectedAdmissionDoesNotEnterQueue();
         signedMonotonicExpiryIsNotAssumedPositive();
+        cancelsOnlyStaleSessionCommandsAndRetainsIds();
         System.out.println("PASS: 5 scheduler admission queue scenarios");
     }
 
@@ -65,6 +66,36 @@ public final class CommandAdmissionQueueTest {
                         intent.targetSnapshotId(), intent.targetGeneration(), -1L, 1));
         check(queue.submit(intent("negative-time", CommandAdmissionQueue.Kind.ACTIVATE, "toy-A")).accepted(),
                 "monotonic clock instants may be negative; admission policy owns expiry validation");
+    }
+
+
+    private static void cancelsOnlyStaleSessionCommandsAndRetainsIds() {
+        CommandAdmissionQueue queue = new CommandAdmissionQueue();
+        queue.submit(intent("old-activation", CommandAdmissionQueue.Kind.ACTIVATE, "toy-A"),
+                intent -> approveAtSession(intent, 7));
+        queue.submit(intent("current-stop", CommandAdmissionQueue.Kind.FUNCTION_STOP, "toy-B"),
+                intent -> approveAtSession(intent, 8));
+
+        List<String> cancelled = queue.cancelStaleSessionCommands(8);
+
+        check(cancelled.equals(List.of("old-activation")),
+                "recovery cancels only commands bound to the prior bridge session");
+        check(queue.size() == 1, "current-session commands remain pending");
+        check(queue.pollNext().intent().commandId().equals("current-stop"),
+                "new-session explicit Stop remains queued");
+        var duplicate = queue.submit(intent("old-activation", CommandAdmissionQueue.Kind.ACTIVATE, "toy-A"),
+                intent -> approveAtSession(intent, 8));
+        check(!duplicate.accepted()
+                        && duplicate.rejection() == CommandAdmissionQueue.Rejection.COMMAND_ID_DUPLICATE,
+                "cancelling stale work does not release its command ID for replay");
+    }
+
+    private static CommandAdmissionQueue.AdmissionReceipt approveAtSession(
+            CommandAdmissionQueue.Intent intent, long sessionGeneration) {
+        return new CommandAdmissionQueue.AdmissionReceipt(intent.commandId(),
+                CommandAdmissionQueue.commandBindingDigest(intent), "a".repeat(64),
+                "grant-" + intent.commandId(), intent.targetSnapshotId(), intent.targetGeneration(),
+                5_000_000_000L, sessionGeneration);
     }
 
     private static CommandAdmissionQueue.AdmissionReceipt approve(CommandAdmissionQueue.Intent intent) {

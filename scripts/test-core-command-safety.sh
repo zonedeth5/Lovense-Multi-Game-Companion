@@ -16,3 +16,4 @@ java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
 java -ea -cp "$OUT" domain.command.CommandAdmissionServiceTest
 java -ea -cp "$OUT" domain.command.CommandDispatchGateTest
 java -ea -cp "$OUT" domain.command.SessionUncertaintyLatchTest
+java -ea -cp "$OUT" domain.command.SessionRecoveryCoordinatorTest

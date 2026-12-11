@@ -120,7 +120,9 @@ public final class SessionUncertaintyLatchTest {
         check(submission.accepted(), "activation is admitted before uncertainty occurs");
         var queued = fixture.service().pollNext();
         Supplier<StopTargetValidator.DiscoverySnapshot> provider = () -> {
-            fixture.latch().markUncertain();
+            fixture.latch().markUncertain(new SessionUncertaintyLatch.UnresolvedOutcome(
+                    "refresh-race-activation", CommandAdmissionQueue.Kind.ACTIVATE,
+                    fixture.session().get(), "SYNTHETIC_RACE"));
             return snapshot(fixture.clock().get());
         };
         var gate = new CommandDispatchGate(

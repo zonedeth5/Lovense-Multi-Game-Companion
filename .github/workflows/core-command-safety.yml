@@ -43,12 +43,13 @@ jobs:
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
-          1e7c03114a871ee6768427d3ebc636c19d151718 src/test/java/domain/command/CommandAdmissionQueueTest.java
+          644237097ff193d22c6839c67b17570c7d8c6a22 src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           07599dcf315896c55d2631c486231151bdd79e5b src/test/java/domain/command/CommandDispatchGateTest.java
-          2592f0387c55abf02d4b962926f12e131c6dbfc7 src/test/java/domain/command/SessionUncertaintyLatchTest.java
+          7a62b49a2a9fb47ad56e4ae2b22f89008e265478 src/test/java/domain/command/SessionRecoveryCoordinatorTest.java
+          7c8f0c28ef1c0ee6f4cb1a3186a0eca26c7991d4 src/test/java/domain/command/SessionUncertaintyLatchTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
-          8e44e4bb42df84f05d53c77a1bc09f7974a2b4a9 scripts/test-core-command-safety.sh
+          fd5ec7ecdbb4d11719ffdf6a3b638252a569fbb5 scripts/test-core-command-safety.sh
           EOF
       - name: Set up Java 21
         uses: actions/setup-java@v4
