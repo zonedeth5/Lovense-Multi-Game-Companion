@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 65
+  cycle: 66
   turn: "1"
-  current_step: "Run 1 / Global Cycle 65 / Overwatch Module Cycle 53 / Turn 1: full-text event-dataset survey ingested as OW2-SRC-042; ADAPT-OW2-004 retained as an unimplemented hypothesis; architecture audit appended"
-  status: "CYCLE65_OVERWATCH_MODULE_CLAIM_INTAKE_COMPLETE; OW2-SRC-042_AND_ADAPT-OW2-004_APPENDED; NO_SCHEMA_OR_RUNTIME_CHANGE; PROMOTION_NOT_ELIGIBLE; EXPERIMENT_MEDIA_GATE_BLOCKED; SHARED_CORE_DEPENDENCY_BLOCKS_ARCHITECTURE_INTEGRATION; ARCHITECTURE_AUDIT_APPENDED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
+  current_step: "Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1: completed OW2-SRC-004 manual fallback and offline recording source review; ingested OW2-SRC-047 full text; appended ADAPT-OW2-005 and architecture audit"
+  status: "CYCLE66_OW2-SRC-004_COMPLETE_FOR_SOURCE_AND_DISPOSITION_REVIEW; OW2-SRC-043_THROUGH_047_AND_OW2-LIT-005_APPENDED; ADAPT-OW2-005_PROPOSED_NOT_PROMOTED; NO_SCHEMA_OR_RUNTIME_CHANGE; EXPERIMENT_MEDIA_AND_RETENTION_GATES_BLOCKED; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -53,11 +53,11 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D partial; CORE-ADP-005 typed adapter boundary and normalized outcomes; CORE-TST-011 5 scenarios; CI run 48809713503 SUCCESS"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app; Cycle 62 adapter slice reviewed existing core API and research-branch claim ledgers; no new external/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    current_task: "Global Cycle 65: Overwatch module-builder completed OW2-CLAIM-004 full-text source intake and ADAPT-OW2-004 proposal; architecture audit ARCH-AUDIT-2026-12-11-OW2-006 appended; no implementation or promotion"
-    module_current_task: "MOD-OW2: OW2-CLAIM-004 complete; OW2-SRC-042 / OW2-LIT-004 and ADAPT-OW2-004 appended; EXP-OW2-001.f blocked pending rights-cleared media; .g-.j open; TASK-OW2-ARCH-001 waits on TASK-CORE-002; module NOT_COMPLETE"
+    current_task: "Global Cycle 66: Overwatch module-builder completed OW2-SRC-004 official/manual capture and offline recording review; ingested full-text OW2-SRC-047; appended ADAPT-OW2-005 and ARCH-AUDIT-2026-12-11-OW2-007; no schema/runtime change or promotion"
+    module_current_task: "MOD-OW2: OW2-SRC-004 complete for source/disposition review; OW2-SRC-043..047 / OW2-LIT-005 and ADAPT-OW2-005 appended; EXP-OW2-001.f blocked pending purpose-specific rights and bounded retention; TASK-OW2-ARCH-001 waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D / CORE-POL-007 — wire typed admission to StopTargetValidator and AuthorizationGrantValidator; consume exact-action grant once at admission; offline only"
-    module_next_task: "TASK-OW2-EXP-001.f — ingest authorized screenshot/clip media with rights basis and hashes; if unavailable, continue an independent eligible Overwatch module documentation task; no live capture"
+    module_next_task: "OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; do not ingest media until rights and bounded retention/deletion gates are explicit"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -93,7 +93,7 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
   next_turn:
-    step: "Continue Overwatch 2 module work; if rights-cleared media remains unavailable for EXP-OW2-001.f, advance an independent eligible module documentation task; preserve shared-core dependency and module-governance compatibility gates"
+    step: "Continue Overwatch 2 module work with OW2-SRC-005: record licensing, version, privacy, and data-retention constraints; keep media ingestion blocked until asset-specific rights and bounded retention/deletion are explicit"
     acceptance: "One bounded module task; exact artifact readback; external source/adaptation/promotion ledgers remain separate; no schema/runtime changes without approval; no live game/account/provider/capture/bridge/device access"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
@@ -124,7 +124,7 @@ yaml_persistence_state_footer:
   current_turn_audit:
     classification: "STATIC_REVIEW"
     measured_performance: "NOT_RUN"
-    key_finding: "Separate source/adaptation/promotion ledgers add provenance steps; cost not measured; do not optimize without baseline"
+    key_finding: "Manual capture/import adds a user-mediated file step; existing hash/private-URI/provenance fields suffice for now; content rights and source/capture terms remain separate; no runtime overhead measured"
 
   latest_governance_migration:
     community_development_commit: "6a17ed2d005b158ba6f8e55445203a99a337831a"
@@ -854,3 +854,29 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Continue Overwatch module work; preserve rights-cleared media gate and shared core dependency"
       acceptance: "One bounded module task; no live access; exact readback of changed paths; evidence classes preserved"
+
+ 
+  turn_66_execution:
+    task: "OW2-SRC-004 — official/manual user-directed fallback and offline recording permissions"
+    module: "MOD-OW2"
+    module_cycle: 54
+    turn: "1"
+    task_claim: "ChatGPT inline executor; bounded source and policy review; 2026-12-11"
+    repository_head_before_footer: "e980691514ee8598d26b130f20924ed9f05622fd"
+    source_records: "OW2-SRC-043 Blizzard Video Policy; OW2-SRC-044 Microsoft Xbox Game Bar; OW2-SRC-045 historical Overwatch Replays; OW2-SRC-046 historical Highlights; OW2-SRC-047 Longpre et al. arXiv:2412.17847v2 / ICLR 2025"
+    literature_note: "modules/overwatch-2/sources/OW2-LIT-005_MULTIMODAL_DATA_PROVENANCE.md; complete 70-page PDF inspected; venue independently verified"
+    task_note: "modules/overwatch-2/sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md"
+    adaptation: "ADAPT-OW2-005; purpose-specific content-rights and source/capture-terms provenance; PROPOSED_NOT_PROMOTED"
+    checklist: "OW2-SRC-004 checked; next OW2-SRC-005"
+    architecture_audit: "ARCH-AUDIT-2026-12-11-OW2-007; STATIC_REVIEW; runtime overhead NOT_MEASURED"
+    disposition: "MANUAL_USER_DIRECTED_CAPTURE_IMPORT_IS_TECHNICALLY_DOCUMENTED; DOWNSTREAM_RIGHTS_AND_LIVE_USE_REVIEW_REQUIRED; NO_AUTOMATIC_CAPTURE_OR_HAPTIC_PATH"
+    blockers: "EXP-OW2-001.f requires asset-specific purpose rights and bounded retention/deletion rule; TASK-OW2-ARCH-001 remains dependent on TASK-CORE-002 and TASK-CORE-001-D"
+    schema_runtime: "UNCHANGED"
+    promotion: "NOT_ELIGIBLE; no media ingested or project evaluation"
+    tests_ci_runtime: "NOT_RUN"
+    safety: "DOCUMENTATION_ONLY; NO_GAME_ACCOUNT_PROVIDER_CAPTURE_BRIDGE_OR_DEVICE_ACCESS; NO_ACTUATION"
+    process_allocation: "PLANNED_ALLOCATION; actual compute telemetry unavailable"
+    changed_paths_fetchback: "PENDING"
+    next_turn:
+      step: "OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints"
+      acceptance: "Document source/content rights separately from source/capture terms, version and privacy limits, retention duration/deletion, and exact purpose; no media ingest until gates pass"
