@@ -1,0 +1,56 @@
+# Fortnite Zero Build Work Checklist
+
+Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_CHECKED, DEFERRED_TO_JOINT_VERIFICATION, ACCEPTED, REJECTED.  
+Evidence: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED.  
+Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.
+
+## Tier 1 — Outcome
+- [ ] FTNZB-OUT-001 Define supported user workflows and complete feature inventory.
+- [ ] FTNZB-OUT-002 Verify Zero Build profile/source identity and policy gates.
+- [ ] FTNZB-OUT-003 Define acceptance criteria and deferred joint verification.
+
+## Tier 2 — Workstreams
+### A. Sources and policy
+- [ ] FTNZB-SRC-001 Inventory official Epic/provider documentation.
+- [ ] FTNZB-SRC-002 Verify exact source identity, availability, and supported event fields.
+- [ ] FTNZB-POL-001 Assess each source/output pair and live-use disposition.
+- [ ] FTNZB-SRC-003 Record licensing, privacy, versioning, retention, and limitations.
+### B. Architecture and mapping
+- [ ] FTNZB-ARCH-001 Define provider lifecycle and health states.
+- [ ] FTNZB-ARCH-002 Define raw observation provenance schema.
+- [ ] FTNZB-ARCH-003 Define normalized event envelope and version.
+- [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
+- [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
+- [ ] FTNZB-ARCH-006 Verify shared bridge adapter compatibility.
+### C. Features and UX
+- [ ] FTNZB-FEAT-001 Session/match lifecycle.
+- [ ] FTNZB-FEAT-002 Mode/playlist/map context.
+- [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
+- [ ] FTNZB-FEAT-004 Manual user-directed fallback.
+- [ ] FTNZB-UI-001 Source health and degraded/unknown states.
+- [ ] FTNZB-UI-002 Consent, mapping controls, enable/disable, emergency stop.
+### D. Safety, privacy, reliability
+- [ ] FTNZB-SAFE-001 Threat model and fail-closed behavior.
+- [ ] FTNZB-SAFE-002 Minimal telemetry, redaction, bounded retention.
+- [ ] FTNZB-REL-001 Startup, reconnect, shutdown, timeout, and retry behavior.
+- [ ] FTNZB-REL-002 Concurrent event ordering, overload, cancellation, and recovery.
+### E. Offline tests and POC
+- [ ] FTNZB-TEST-001 Synthetic Zero Build fixtures.
+- [ ] FTNZB-TEST-002 Schema, unknown-field, and mode ambiguity tests.
+- [ ] FTNZB-TEST-003 Duplicate/out-of-order/stale/missing event tests.
+- [ ] FTNZB-TEST-004 Concurrent arrivals, drift, queue pressure, and recovery tests.
+- [ ] FTNZB-TEST-005 Privacy/redaction and compact-telemetry tests.
+- [ ] FTNZB-TEST-006 Bridge rejection/authorization contract tests.
+- [ ] FTNZB-POC-001 One-click offline POC for any blocked source or permission.
+- [ ] FTNZB-TEST-007 Baseline plan for accuracy, delay, CPU/GPU, memory, bandwidth, and abstention.
+
+## Tier 3 — Bootstrap
+- [x] FTNZB-BOOT-001 Primary governance, module instructions, brief, and foundation authored.
+- [ ] FTNZB-BOOT-002 README, changelog, compatibility, source register, and handoff.
+- [ ] FTNZB-BOOT-003 Architecture overview/contracts, threat model, policy assessment, and test plan.
+- [ ] FTNZB-BOOT-004 Process adoption map, queue registration, footer, and exact readback.
+
+## Per-item record
+| Item | Status | Evidence | Claim class | Result / limitation | Next |
+|---|---|---|---|---|---|
+| FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Four foundational module docs authored; repository readback pending | Create remaining docs and verify |
