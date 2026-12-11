@@ -90,29 +90,6 @@ public final class CommandDispatchGate {
             return DispatchResult.reject(Rejection.RECEIPT_MISMATCH);
         }
 
-        final long now;
-        try {
-            now = monotonicClock.getAsLong();
-        } catch (RuntimeException unavailable) {
-            return DispatchResult.reject(Rejection.CLOCK_UNAVAILABLE);
-        }
-        // Monotonic instants are signed; subtraction is wrap-safe for the
-        // short, bounded grant lifetime used by this application.
-        if (now - receipt.grantExpiresAtMonotonicNanos() >= 0) {
-            return DispatchResult.reject(Rejection.GRANT_EXPIRED);
-        }
-
-        final long currentSession;
-        try {
-            currentSession = bridgeSessionGenerationSupplier.getAsLong();
-        } catch (RuntimeException unavailable) {
-            return DispatchResult.reject(Rejection.BRIDGE_SESSION_UNAVAILABLE);
-        }
-        if (currentSession < 0) return DispatchResult.reject(Rejection.BRIDGE_SESSION_UNAVAILABLE);
-        if (currentSession != receipt.bridgeSessionGeneration()) {
-            return DispatchResult.reject(Rejection.BRIDGE_SESSION_MISMATCH);
-        }
-
         final StopTargetValidator.DiscoverySnapshot snapshot;
         try {
             snapshot = snapshotSupplier.get();
@@ -129,6 +106,31 @@ public final class CommandDispatchGate {
             }
         } catch (RuntimeException validationFailure) {
             return DispatchResult.reject(Rejection.TARGET_REJECTED);
+        }
+
+        // Read session and time after potentially slow discovery refresh so the
+        // final authorization checks are as close as possible to adapter entry.
+        final long currentSession;
+        try {
+            currentSession = bridgeSessionGenerationSupplier.getAsLong();
+        } catch (RuntimeException unavailable) {
+            return DispatchResult.reject(Rejection.BRIDGE_SESSION_UNAVAILABLE);
+        }
+        if (currentSession < 0) return DispatchResult.reject(Rejection.BRIDGE_SESSION_UNAVAILABLE);
+        if (currentSession != receipt.bridgeSessionGeneration()) {
+            return DispatchResult.reject(Rejection.BRIDGE_SESSION_MISMATCH);
+        }
+
+        final long now;
+        try {
+            now = monotonicClock.getAsLong();
+        } catch (RuntimeException unavailable) {
+            return DispatchResult.reject(Rejection.CLOCK_UNAVAILABLE);
+        }
+        // Monotonic instants are signed; subtraction is wrap-safe for the
+        // short, bounded grant lifetime used by this application.
+        if (now - receipt.grantExpiresAtMonotonicNanos() >= 0) {
+            return DispatchResult.reject(Rejection.GRANT_EXPIRED);
         }
 
         try {
