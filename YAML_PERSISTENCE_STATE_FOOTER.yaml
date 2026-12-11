@@ -262,7 +262,7 @@ yaml_persistence_state_footer:
       - "YAML_PERSISTENCE_STATE_FOOTER.yaml"
     verification:
       changed_paths_fetchback: "9_OF_9_NONFOOTER_PATHS_VERIFIED"
-      final_footer_fetchback: "PENDING_THIS_FINAL_ACTION"
+      final_footer_fetchback: "VERIFIED_EXACT_CONTENT; FINAL_UPDATE_BLOB_INTENTIONALLY_NOT_SELF_REFERENCED"
       offline_poc: "8_OF_8_DETERMINISTIC_FIXTURES_PASS; ISOLATED_PYTHON_3"
       repository_ci: "NOT_RUN"
       live_provider_health: "NOT_RETRIEVED"
