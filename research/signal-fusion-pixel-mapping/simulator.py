@@ -86,14 +86,20 @@ def infer(evidence: Mapping[str, Mapping[str, float | None]]) -> Decision:
 
 FIXTURES = [
     {
+        "profile": "overwatch_2",
+        "profile": "fortnite_zero_build",
+        "profile": "fortnite_zero_build",
         "truth": "combat_alert",
         "evidence": {"combat_alert": {"screen": 0.92, "audio": 0.86, "video": 0.90}, "objective_event": {"screen": 0.12, "audio": 0.10, "video": 0.08}},
     },
     {
+        "profile": "overwatch_2",
+        "profile": "fortnite_zero_build",
         "truth": "objective_event",
         "evidence": {"combat_alert": {"screen": 0.10, "audio": 0.20}, "objective_event": {"screen": 0.91, "audio": 0.84}},
     },
     {
+        "profile": "overwatch_2",
         "truth": "success_event",
         "evidence": {"success_event": {"screen": 0.88, "video": 0.92}, "combat_alert": {"screen": 0.12, "video": 0.08}},
     },
@@ -113,21 +119,19 @@ FIXTURES = [
 
 
 def run_simulation() -> dict[str, int]:
-    counts = {'cases': 0, 'accepted': 0, 'abstained': 0, 'correct_accepted': 0, 'wrong_accepted': 0, 'false_positive': 0, 'false_negative': 0}
+    counts = {'cases': 0, 'accepted': 0, 'abstained': 0, 'correct_accepted': 0, 'wrong_accepted': 0}
     for case in FIXTURES:
         decision = infer(case['evidence'])
         counts['cases'] += 1
         if not decision.accepted:
             counts['abstained'] += 1
-            counts['false_negative'] += 1
         else:
             counts['accepted'] += 1
             if decision.event == case['truth']:
                 counts['correct_accepted'] += 1
             else:
                 counts['wrong_accepted'] += 1
-                counts['false_positive'] += 1
-        print(f"truth={case['truth']} predicted={decision.event} accepted={decision.accepted} confidence={decision.confidence:.3f} coverage={decision.coverage:.2f} rgb={decision.rgb} reason={decision.reason}")
+        print(f"profile={case['profile']} truth={case['truth']} predicted={decision.event} accepted={decision.accepted} confidence={decision.confidence:.3f} coverage={decision.coverage:.2f} rgb={decision.rgb} reason={decision.reason}")
     return counts
 
 
