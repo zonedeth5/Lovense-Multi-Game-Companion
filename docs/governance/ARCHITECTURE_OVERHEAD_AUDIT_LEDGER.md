@@ -271,3 +271,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** do not implement a guessed transform or attribute outcomes to the frozen protocol. Add a protocol-clarification child task, then implement and test against the amended frozen specification. No production factor or architecture change selected.
 - **Safety/evidence:** offline repository review only; no game, account, network, capture, bridge, driver, or device access. No new claim generated or promoted.
 - **Next:** commit a precise additive protocol amendment defining displacement and distractor construction before writing the runner.
+
+
+
+
+## ARCH-AUDIT-2026-12-11-OW2-006 — Grounded event-structure annotation review
+
+- **Run / global cycle / module cycle / turn:** Run 1 / 65 / 53 / 1; module `MOD-OW2`.
+- **Scope:** authorized media intake -> screenshot/clip identity -> flat effect record -> frame/track annotations -> chronological evaluation -> normalized application event -> shared bridge boundary.
+- **Classification:** STATIC_REVIEW / INFERRED, informed by external survey OW2-SRC-042; no local media or runtime measurement.
+- **Finding:** Existing effect schema stores frame intervals and track identity but no explicit parent/child hierarchy or typed compositional relation. This is a possible representational gap only when one visual effect comprises nested/ordered sub-events. A sidecar can preserve this without altering the flat base record, but it increases annotation complexity.
+- **Measured overhead:** NONE. CPU/GPU, memory, latency, storage, annotation effort, indexing, and test burden not measured.
+- **Disposition:** no schema or runtime change. Keep the flat record authoritative. Defer sidecar evaluation until rights-cleared multi-frame clips and annotation-agreement data exist. No capability reduction, no optimization claim, no promoted claim.
+- **Safety/policy:** offline literature/repository review only; no game/account/provider/media capture/bridge/device access or actuation.
+- **Next:** obtain rights-cleared media for EXP-OW2-001.f; if unavailable, continue independent module documentation without fabricating annotations.
