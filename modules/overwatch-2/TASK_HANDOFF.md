@@ -391,3 +391,40 @@ TASK-OW2-EXP-001.f — ingest one user-provided or independently verified rights
 
 ### Next bounded action
 TASK-OW2-EXP-001.f remains the next media-dependent experiment item. If rights-cleared media is unavailable, do not substitute live capture; advance the next independent eligible Overwatch source/architecture documentation item only after dependency and module-governance compatibility checks.
+
+## Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1 — OW2-SRC-004
+
+### Turn-open compliance receipt
+- Current STATE_CONSTITUTION.md v1.3 fetched first from community-development — PASS.
+- ATOMIC_READ_MAP.md, foundational instructions v1.1, queue, root footer, process-ledger index, architecture audit, adaptation/promoted-claims ledgers, module governance v1.0, module instructions, checklist, source register, experiment register, and data dictionary fetched — PASS.
+- Foundation/module governance versions unchanged. Protected Overwatch governance prose still carries an older constitution baseline; no protected prose modified — PASS_WITH_COMPATIBILITY_NOTE.
+- Task OW2-SRC-004 and acceptance resolved from WORK_CHECKLIST.md — PASS.
+- Rights/media dependency checked: EXP-OW2-001.f remains blocked; no authorized media available. Shared core dependency still blocks architecture integration — PASS.
+- Applicable skill: NOT_APPLICABLE; this was source/policy documentation, not novel product design or code implementation.
+- Safety: documentation only; no game, account, provider, screen/audio capture, bridge, or device access — PASS.
+
+### Source intake and findings
+- Official Blizzard Video Policy, Microsoft Xbox Game Bar documentation, Blizzard Replay announcement, and historical Highlight patch notes inspected.
+- Full 70-page arXiv PDF for Longpre et al., arXiv:2412.17847v2 (2025-02-19), inspected. ICLR 2025 proceedings publication independently verified. Source note OW2-LIT-005; source register OW2-SRC-047.
+- Source register OW2-SRC-043..047 appended. Existing OW2-SRC-004 EULA record cross-referenced.
+- Microsoft documents a manual, user-triggered capture path, but that establishes capture mechanics only. Blizzard's Video Policy governs qualifying community video productions; it is not an express license for automated visual analysis, model training, or live signal use.
+- Replay/Highlight materials are historical product documentation and do not establish current feature behavior or a stable export/API.
+- Provenance research supports separate review of underlying content rights and source/capture terms. User possession, local capture, or a file export is not a blanket downstream-use permission.
+
+### Adaptation and disposition
+- ADAPT-OW2-005 appended as a proposal for purpose-specific, two-layer rights provenance using existing data dictionary fields. No schema change.
+- Proposed fallback: user independently captures, manually selects and imports a file; local/private offline handling only. No automatic/background capture, live detector, process access, or haptic output.
+- Retention duration/deletion procedure are not yet defined. No media was ingested; EXP-OW2-001.f remains BLOCKED until rights and bounded retention are documented.
+- Promoted claims ledger unchanged; adaptation NOT_ELIGIBLE / NOT_PROMOTED.
+
+### Architecture-overhead audit
+- ARCH-AUDIT-2026-12-11-OW2-007; STATIC_REVIEW / INFERRED.
+- Manual capture/import creates an external file-transfer step, but the existing asset hash/private URI/provenance fields already support duplicate detection and local media separation. Do not add an automatic capture adapter without a user-approved design and policy clearance.
+- The single rights_basis field may require a more explicit structured convention, but no demonstrated need justifies schema change before actual media intake. Record content rights and source/capture terms distinctly within current documentation.
+- CPU/GPU, memory, storage, capture/import latency, annotation time, and resource overhead NOT_MEASURED.
+
+### Verification and next action
+- New source notes created; source register, adaptation ledger, checklist, queue, handoff, architecture audit, and root footer updated.
+- Exact fetch-back of all changed paths is required before persistence is claimed.
+- Tests/build/CI/runtime NOT_RUN; no media or game data acquired.
+- **Next bounded action:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; preserve the current media-ingestion blocker until rights and retention gates are explicit.
