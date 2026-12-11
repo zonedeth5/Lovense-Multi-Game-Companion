@@ -1,0 +1,92 @@
+# Fortnite Zero Build — Source Register
+
+**Module:** MOD-FTN-ZB  
+**Record date:** 2026-12-10  
+**Status:** SOURCE IDENTITY DOCUMENTED; LIVE SOURCE HEALTH NOT RETRIEVED; LIVE-USE POLICY UNKNOWN/BLOCKED  
+**Scope:** Fortnite Battle Royale Zero Build only. No standard-build or other-mode inference.
+
+## Source identity
+
+| Field | Finding | Evidence/status |
+|---|---|---|
+| Provider | Overwolf Game Events Provider (GEP) | EXTERNAL: official Overwolf developer documentation |
+| Fortnite GEP game ID | `21216` | EXTERNAL: official Overwolf Electron supported-game page and official `ow-electron-packages-types/gep-supported-games.d.ts` enum identify Fortnite as 21216; official Fortnite sample-app manifest targets 21216 |
+| Mode signal | `game_info.build_mode` | Documented field; since GEP 298.0; documented values `Zero` and `Build` |
+| Additional mode signal | `match.mode` | Official page examples include `playlist_nobuildbr_solo` and `playlist_nobuildbr_squad`; generic `solo`, `duo`, or `squad` are not sufficient to distinguish Build from Zero Build |
+| Context fields | `game_info.game_type`, `game_info.game_title`, `game_info.title_mnemonic`, `game_info.is_ranked` | Documented, but not independently sufficient to assert active Zero Build match state |
+| Feature groups | `game_info`, `match`, `match_info`, `kill`, `killed`, `killer`, `revived`, `death`, `assist`, `rank`, `me`, `phase`, `location`, `team`, `items`, `counters`, `map`, `gep_internal` | Official Fortnite GEP supported-game page |
+| Current GEP runtime version | UNKNOWN | Documentation gives per-feature minimum versions; no local runtime version observed |
+| Current production feature health | UNKNOWN / NOT RETRIEVED | Official endpoint documented; direct retrieval of `https://game-events-status.overwolf.com/21216_prod.json` was unavailable in this research session. Documentation's state=1 example is illustrative, not a current measurement. |
+| Exact Fortnite retail-client mapping | Provider identity is documented; local runtime mapping NOT VERIFIED | No game launch, provider discovery, or local client test performed |
+
+## Event and lifecycle semantics
+
+- GEP distinguishes discrete game events from persistent game-info updates.
+- Discrete events are not stored; a listener must be active to receive them.
+- Game-info values are retained in a dictionary and can be queried, but updates may be missed or stale if subscription begins late or values do not change.
+- Required features must be registered before event capture. Registration may fail and require bounded retries.
+- Overwolf exposes per-game and per-feature health states: 0 unsupported, 1 green, 2 yellow/partial, 3 red/unavailable. Health data may lag the provider's live state.
+- Event availability can change after game updates, studio requests, or reliability issues. Treat provider health as runtime input, not a permanent guarantee.
+- Overwolf documentation warns against logging raw GEP data.
+
+## Minimal Zero Build classification contract
+
+1. Require provider game ID `21216`.
+2. Classify Zero Build only when `game_info.build_mode=Zero` or `match.mode` is exactly one of the documented `playlist_nobuildbr_solo` / `playlist_nobuildbr_squad` examples.
+3. Classify Build only when `game_info.build_mode=Build`.
+4. Generic playlist labels, `title_mnemonic=set_nobuild_playlists`, creative modes, missing fields, unknown values, conflicting signals, wrong game IDs, or stale/uncertain context produce UNKNOWN/ABSTAIN.
+5. Do not infer mode from kills, map, player roster, message feed, or other unrelated signals.
+6. Retain only the minimum classification inputs and result needed for local operation. Do not persist player names, IDs, roster, message-feed strings, party/session IDs, or raw payloads in the minimal path.
+
+The one-click offline classifier is at `poc/zero-build-profile-check/run_poc.py`. Run:
+
+```bash
+python poc/zero-build-profile-check/run_poc.py --self-test
+```
+
+It tests documented mode signals and fail-closed cases only. It does not connect to Overwolf, Fortnite, an account, the bridge, or a device.
+
+## Source/output policy disposition
+
+| Source/output pair | Disposition | Reason |
+|---|---|---|
+| Documented Overwolf GEP fields -> local offline Zero Build classifier | ALLOWED FOR OFFLINE/SYNTHETIC DEVELOPMENT | Uses documented provider fields and synthetic fixtures only; no live access |
+| Live Overwolf GEP observation -> local classification | NOT AUTHORIZED / NOT VERIFIED | Provider identity is documented, but current endpoint health, local retail-client mapping, runtime availability, and user permission have not been verified |
+| Live GEP observation -> external haptic/device output | UNKNOWN / BLOCKED | Epic says Fortnite does not officially support third-party software and advises use at own risk. Epic's current Terms prohibit cheats, tampering, circumvention, and bot automation, but do not specifically resolve this read-only event-to-external-haptic use case. No written Epic clarification has been obtained. |
+| Overwolf platform distribution | NOT IN SCOPE / NOT ASSESSED FOR RELEASE | If the app is submitted/distributed through Overwolf, the current developer terms, privacy, disclosure, review, and monetization requirements apply; no distribution submission is planned or claimed here. |
+
+### Exact policy blockers
+
+- Epic Support does not determine or disclose whether a specific third-party program can lead to a Fortnite ban; its public guidance says third-party software is not officially supported and is used at the user's risk.
+- Epic Terms of Service (effective 2026-09-10) prohibit cheats, tampering with or circumventing Gameplay Integrity Tools, and bot automation. The cited text does not expressly classify the proposed read-only GEP + external haptic output.
+- No written Epic approval or clarification for this exact source/output combination is recorded.
+- Therefore live use and device actuation remain disabled. No safety conclusion is inferred from Overwolf listing Fortnite as a supported GEP game.
+
+## Provenance and limitations
+
+1. Overwolf, **Fortnite — Supported Game Events**: https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/fortnite/  
+   Accessed 2026-12-10. Dynamic documentation; `build_mode` is listed since GEP 298.0. Exact current runtime version not observed.
+2. Overwolf, **GEP Supported Game IDs**: https://github.com/overwolf/ow-electron-packages-types/blob/main/gep-supported-games.d.ts  
+   Accessed 2026-12-10. Source enum identifies `Fortnite = 21216`.
+3. Overwolf, **Fortnite Game Events Sample App manifest**: https://github.com/overwolf/events-sample-apps/blob/master/fortnite-sample-app/manifest.json  
+   Accessed 2026-12-10. Sample manifest targets game ID 21216; this corroborates provider identity, not live client health.
+4. Overwolf, **Real-time Game Events (GEP)**: https://dev.overwolf.com/ow-native/live-game-data-gep/live-game-data-gep-intro/  
+   Accessed 2026-12-10. Event/info lifecycle, subscription, and raw-data logging guidance.
+5. Overwolf, **Verifying Game Events Statuses**: https://dev.overwolf.com/ow-native/live-game-data-gep/verifying-events-for-your-app/  
+   Accessed 2026-12-10. Defines health states and status endpoints; sample JSON is not treated as a current health measurement.
+6. Epic Games Support, **Will I be banned if I use third-party software with Fortnite?** https://www.epicgames.com/help/c-34254770/c-40491939/a15028164?lang=en-US  
+   Accessed 2026-12-10. Epic says third-party software is not officially supported and use is at the user's risk; it does not rule on this application.
+7. Epic Games, **Terms of Service**: https://legal.epicgames.com/epicgames/tos  
+   Accessed 2026-12-10; page states last updated/effective 2026-09-10. Sections 3–4 cover license/use restrictions and gameplay integrity.
+8. Overwolf, **Developer Terms and Conditions**: https://legal.overwolf.com/docs/overwolf/developers/developer-terms/  
+   Accessed 2026-12-10; page states last updated 2026-11-15. API usage must follow documentation; undocumented API access is restricted. Platform distribution obligations are conditional on using/distributing through Overwolf.
+
+## Verification boundary
+
+- External documentation review: COMPLETED for the fields and policy statements above.
+- Offline POC: 8 deterministic fixtures passed in an isolated Python 3 run; exact committed-file rerun pending fetch-back.
+- Current endpoint health: NOT_RETRIEVED.
+- Local game/provider discovery: NOT_RUN.
+- Live game/account access: NOT_RUN.
+- Bridge/device test or actuation: NOT_RUN.
+- Policy permission for live haptic output: UNKNOWN / BLOCKED pending authoritative written clarification.
