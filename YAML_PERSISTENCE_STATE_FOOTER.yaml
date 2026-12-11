@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 52
+  cycle: 53
   turn: "1"
-  current_step: "Run 1 / Global Cycle 52 / Fortnite Module Cycle 3 / Turn 1 — Cycle 2 closeout replay reconciled G13; FTNZB-OUT-002 source/policy outcome completed with live use blocked; conditional research-fork backlog added"
-  status: "CYCLE2_CLOSEOUT_RECONCILED; FTNZB_OUT_002_COMPLETE_WITH_LIVE_USE_BLOCKED; FORTNITE_MODULE_NOT_COMPLETE; CYCLE3_RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; FINAL_YAML_FETCHBACK_VERIFIED"
+  current_step: "Run 1 / Global Cycle 53 / Fortnite Module Cycle 4 / Turn 1 — FTNZB-OUT-003 acceptance standard and deferred joint-verification register completed; user remains final acceptance judge"
+  status: "FTNZB_OUT_003_COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED; FORTNITE_MODULE_NOT_COMPLETE; CYCLE4_RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; FINAL_YAML_FETCHBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -53,7 +53,7 @@ yaml_persistence_state_footer:
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
     current_task: "TASK-CORE-001-D CLAIMED_PARTIALLY_COMPLETE; GitHub Actions full Java runner and separate queue harness passed; seven source/test/runner blob identities verified"
-    module_current_task: "FTNZB-OUT-002 COMPLETE_WITH_LIVE_USE_BLOCKED; next FTNZB-OUT-003"
+    module_current_task: "FTNZB-OUT-003 COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED; next FTNZB-SRC-001"
     next_queue_task: "TASK-CORE-001-D integrate target/grant validators into admission and dispatch; implement receipt, expiry, target snapshot/generation/freshness, bridge session generation and uncertainty-latch revalidation; build serialized typed mock adapter and test recovery"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -126,7 +126,7 @@ yaml_persistence_state_footer:
     community_development_commit: "6a17ed2d005b158ba6f8e55445203a99a337831a"
     research_branch_commit: "24d44d410737570b682f488e4ade3112514bc9ce"
     overwatch_module_docs: "AGENT_INSTRUCTIONS_WORK_CHECKLIST_MODULE_PRIMARY_GOVERNANCE_UPDATED_AND_FETCHBACK_VERIFIED"
-    fortnite_module: "GOVERNANCE_V1_1_ACTIVE; FTNZB_OUT_001_AND_OUT_002_COMPLETE; LIVE_USE_BLOCKED; MODULE_NOT_COMPLETE"
+    fortnite_module: "GOVERNANCE_V1_1_ACTIVE; FTNZB_OUT_001_THROUGH_OUT_003_BOUNDED_OUTCOMES_COMPLETE; USER_ACCEPTANCE_RESERVED; MODULE_NOT_COMPLETE"
     exact_readback: "CYCLE3_ALL_9_CHANGED_PATHS_FETCHBACK_VERIFIED; FINAL_FOOTER_FETCHBACK_PENDING"
     tests: "NOT_RUN"
     ci: "NOT_RUN"
@@ -198,7 +198,7 @@ yaml_persistence_state_footer:
       live_permission: "NOT_AUTHORIZED"
     footer_commit_note: "This footer commit is intentionally not self-referenced; repository_head_before_footer identifies the verified parent head."
 
-  current_cycle_execution:
+  previous_cycle_execution:
     run: 1
     cycle: 3
     global_cycle: 52
@@ -278,6 +278,115 @@ yaml_persistence_state_footer:
       priority: "FIRST_ELIGIBLE_INCOMPLETE_MODULE_CHECKLIST_ITEM"
       global_queue_attention: "TASK-CORE-001-D REMAINS CLAIMED_P0; OTHER_PROJECT_AND_LEDGER_JANITOR_WORK REMAINS"
       research_fork_activation: "DO_NOT_START_UNTIL_RFORK-001_QUEUE_CLEAR_GATE_PASSES"
+      tests: "NOT_RUN"
+      live_permission: "NOT_AUTHORIZED"
+    footer_commit_note: "This final footer update is intentionally not self-referenced; repository_head_before_footer identifies the verified parent head."
+
+  current_cycle_execution:
+    run: 1
+    cycle: 4
+    global_cycle: 53
+    turn: "1"
+    task_id: "FTNZB-OUT-003; PI-2026-12-10-013"
+    status: "FTNZB_OUT_003_COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED; MODULE_NOT_COMPLETE"
+    current_step: "Defined user-only final acceptance authority; hard pass/fail gates; quality dimensions; broad candidate technology/method space; offline evidence criteria; deferred joint verification register; final user review packet"
+    branch: "community-development"
+    repository_head_before_footer: "8b28f497195a5c814237f796f732693b6991f811"
+    user_acceptance_authority:
+      final_judge: "USER_ONLY"
+      agent_authority: "EVIDENCE_PREPARATION_TESTING_COMPARISON_AND_READINESS_RECOMMENDATION_ONLY"
+      module_accepted: false
+      live_use_authorized: false
+    acceptance_standard:
+      artifact: "modules/fortnite-zero-build/ACCEPTANCE_AND_JOINT_VERIFICATION.md"
+      version: "1.0"
+      states: "ENGINEERING_INCOMPLETE; OFFLINE_ACCEPTANCE_CANDIDATE; JOINT_VERIFICATION_PENDING; JOINT_VERIFIED_WITH_SCOPE; USER_ACCEPTED; REJECTED_OR_REVISION_REQUIRED"
+      hard_gates: "SCOPE_SEMANTICS; PUBLISHER_PROVIDER_POLICY; SOURCE_LEGITIMACY; CONSENT_AUTHORITY; SAFETY; SHARED_BRIDGE_BOUNDARY; PRIVACY; SECURITY_ISOLATION; EVIDENCE_INTEGRITY"
+      quality_dimensions: "FEATURE_COMPLETENESS; ROBUSTNESS; RELIABILITY; EASE_OF_USE; LOW_OVERHEAD_EFFICIENCY; FRONTIER_CAPABILITY; MAINTAINABILITY; EXTENSIBILITY"
+      comparison: "DETERMINISTIC_BASELINE; UP_TO_FIVE_DISTINCT_METHODS_WHEN_USEFUL; MATCHED_FIXTURES; RAW_RESULTS; UNCERTAINTY; ADVERSE_TAILS; PARETO_FRONTIER"
+      candidate_methods: "DOCUMENTED_PROVIDER; MANUAL_INPUT; AUTHORIZED_OFFLINE_SCREEN_VIDEO_AUDIO; DETERMINISTIC_RULES_AND_STATE_MACHINES; TEMPORAL_AND_BAYESIAN_FILTERS; CLASSICAL_ML; COMPACT_QUANTIZED_EDGE_MODELS; MULTIMODAL_FUSION; SELECTIVE_PREDICTION; FORMAL_PROPERTY_FUZZ_DIFFERENTIAL_MUTATION_AND_FAULT_INJECTION_TESTS"
+      thresholds: "PROPOSED_ONLY; USER_REVIEW_REQUIRED; NO UNMEASURED PERFORMANCE CLAIMS"
+    joint_verification:
+      register: "JVG-FTNZB-001..006"
+      current_state: "NOT_RUN_BLOCKED_OR_NOT_AUTHORIZED_AS_SPECIFIED_PER_ROW"
+      explicit_per_test_user_approval_required: true
+      live_game_account_provider_bridge_device: "NOT_RUN"
+    checklist:
+      item: "FTNZB-OUT-003"
+      status: "CHECKED_FOR_CRITERIA_DEFINITION_ONLY"
+      children:
+        - "FTNZB-OUT-003.a COMPLETE"
+        - "FTNZB-OUT-003.b COMPLETE"
+        - "FTNZB-OUT-003.c COMPLETE"
+        - "FTNZB-OUT-003.d COMPLETE"
+      recursive_audit:
+        id: "CHK-AUDIT-2026-12-10-FTNZB-CYCLE4-001"
+        timing: "SECOND_TO_LAST_ACTION"
+        result: "PASS_WITH_OPEN_WORK"
+        work_checklist: "47 total; 16 checked; 31 open"
+        governance_checklist: "13 total; 5 checked; 8 open"
+        duplicate_ids: "NONE"
+        orphan_subtasks: "NONE"
+        checked_parent_open_children: "NONE"
+        historical_ids_order: "PRESERVED; FOUR_ADDITIVE_OUT_003_CHILDREN"
+        next_open_item: "FTNZB-SRC-001"
+        module_completion: "NOT_COMPLETE"
+    process_adaptation:
+      id: "PI-2026-12-10-013"
+      status: "APPENDED"
+      scope: "USER_GOVERNED_MULTI_OBJECTIVE_ACCEPTANCE; PARETO_METHOD_COMPARISON; FRONTIER_METHODS_REQUIRE_MATCHED_EVIDENCE"
+    research_fork_backlog:
+      artifact: "docs/governance/RESEARCH_FORK_BACKLOG.md"
+      preference_update: "ROBUSTNESS; COMPLETENESS; RELIABILITY; EASE_OF_USE; LOW_OVERHEAD; EFFICIENCY; NOVELTY; FRONTIER_TECH; PRESERVE_OPTIONS"
+      activation: "BLOCKED_UNTIL_CROSS_PROJECT_P0_P3_QUEUE_AND_LEDGER_JANITOR_GATES_CLEAR"
+      no_fork_activated: true
+    architecture_overhead_audit:
+      id: "ARCH-AUDIT-2026-12-10-FTNZB-004"
+      classification: "STATIC_REVIEW_AND_DEFINITION"
+      runtime_measurement: "NOT_RUN"
+      performance_benchmarks: "NOT_RUN"
+      finding: "PARETO_COMPARISON_AND_NONCOMPENSABLE_HARD_GATES_RETAIN_TRADEOFFS; NO_RUNTIME_LAYER_ADDED"
+      unmeasured: "LATENCY; CPU; GPU; MEMORY; BANDWIDTH; STORAGE; USABILITY; RELIABILITY; ACCURACY"
+    changed_paths:
+      - "modules/fortnite-zero-build/ACCEPTANCE_AND_JOINT_VERIFICATION.md"
+      - "modules/fortnite-zero-build/WORK_CHECKLIST.md"
+      - "modules/fortnite-zero-build/TASK_HANDOFF.md"
+      - "docs/governance/RESEARCH_FORK_BACKLOG.md"
+      - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+      - "docs/governance/OUTSTANDING_TASKS.md"
+      - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      - "YAML_PERSISTENCE_STATE_FOOTER.yaml"
+    commit_records:
+      acceptance_document: "e8cbb87845a8ce85c411dffa4b284d5386f39274"
+      research_fork_preference: "f42b9f28e5c27cd75923c350858f8b06509e4af8"
+      checklist: "c273f88fef912502543c7417dfbaac649d2624de"
+      process_ledger: "0010c1825c16ec4f1e8d159827fda5f504437869"
+      queue: "f68b9c5a2e1686adec945f9ca80e539a2f2be458"
+      handoff_cycle4: "f7cc0f36e7d82aba2a958da331fc131045309e81"
+      handoff_header_alignment: "5d844de078340f1fad04d1c3b5e5b610c4145bc5"
+      architecture_audit: "55c50edb5f929fa229943b6e8e5d93462f716c74"
+      recursive_audit_record: "8b28f497195a5c814237f796f732693b6991f811"
+    verification:
+      changed_paths_fetchback: "7_OF_7_NONFOOTER_ARTIFACTS_VERIFIED; CHECKLIST_AUDIT_RECORD_FETCHBACK_VERIFIED"
+      acceptance_document: "EXACT_FETCHBACK_VERIFIED"
+      research_backlog: "EXACT_FETCHBACK_VERIFIED"
+      checklist_and_children: "EXACT_FETCHBACK_VERIFIED"
+      queue_and_handoff: "EXACT_FETCHBACK_VERIFIED"
+      architecture_and_process_ledgers: "EXACT_FETCHBACK_VERIFIED"
+      repository_ci: "NOT_RUN"
+      live_game: "NOT_RUN"
+      account: "NOT_ACCESSED"
+      provider_health: "NOT_RETRIEVED"
+      bridge_test: "NOT_RUN"
+      device_actuation: "NOT_RUN"
+      joint_verification: "NOT_RUN"
+      final_user_acceptance: "AWAITING_USER"
+    next_turn:
+      task_id: "FTNZB-SRC-001"
+      action: "Inventory authoritative Epic/provider documentation, version and provenance; distinguish provider documentation from current health/runtime availability; preserve live policy blockers"
+      priority: "FIRST_ELIGIBLE_INCOMPLETE_MODULE_CHECKLIST_ITEM"
+      global_queue_attention: "TASK-CORE-001-D REMAINS CLAIMED_P0; OTHER_PROJECT_AND_LEDGER_JANITOR_WORK REMAINS"
+      research_fork_activation: "DO_NOT_ACTIVATE_UNTIL_QUEUE_CLEAR_GATE_PASSES"
       tests: "NOT_RUN"
       live_permission: "NOT_AUTHORIZED"
     footer_commit_note: "This final footer update is intentionally not self-referenced; repository_head_before_footer identifies the verified parent head."
