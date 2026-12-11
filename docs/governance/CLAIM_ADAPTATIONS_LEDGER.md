@@ -75,3 +75,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL source-domain method + DEFINITION/INFERRED project hypothesis. Project implementation, local replication, and evaluation NOT_RUN.
 - **Policy disposition:** OFFLINE_ONLY; requires documented rights basis before media storage or annotation. No live capture, hidden tactical inference, GEP integration, bridge call, or device actuation.
 - **Promotion eligibility:** NOT_ELIGIBLE; no project-specific evaluation gate has passed. Preserve as proposed adaptation only.
+
+
+## ADAPT-OW2-004 — Optional compositional/hierarchical event-structure sidecar
+
+- **Source claim ID:** OW2-SRC-042; source note: modules/overwatch-2/sources/OW2-LIT-004_GROUNDED_VIDEO_EVENT_DATASETS.md.
+- **Target:** MOD-OW2 / EXP-OW2-001; offline rights-cleared stills/clips only.
+- **Source-domain claim:** The survey distinguishes semantic event organization from temporal organization. It describes propositional, Davidsonian/template-slot, and string representations, and time-agnostic, interval, compositional, and hierarchical temporal structures. It argues that structured representations can reduce underspecification, that natural-language descriptions can complement formal structures, and that uncertainty matters for ambiguous video events.
+- **Project adaptation (hypothesis):** Keep the existing flat effect record as the canonical base. Consider an optional sidecar for genuine multi-frame composites: structure_type (atomic/compositional/hierarchical), parent_effect_id, child_order, and typed temporal relation. Existing start_frame/end_frame/effect_track_id and UNKNOWN/ABSTAIN fields remain unchanged. Do not infer hierarchy from proximity or impose structure on simple still-image labels.
+- **Not transferred:** No Overwatch-specific effect taxonomy, detector accuracy, event timing, annotation reliability, source rights, publisher permission, or live-use authorization is established by the survey.
+- **Evaluation proposal:** On rights-cleared clips only, compare flat records against optional sidecar annotations for annotation agreement, ambiguity resolution, temporal-boundary consistency, coverage, and annotation effort. Keep clip/session groups intact across splits; preserve unknowns and adverse examples.
+- **Counterevidence/alternatives:** Most effects may be atomic; a hierarchy can add cost and annotator disagreement; a flat track ID plus start/end frames may already be sufficient. Natural-language descriptions may communicate ambiguity better than forced formal slots.
+- **Falsifiers:** No meaningful compositional/hierarchical examples in the target media; poor inter-annotator agreement; no improvement in reproducible identity or temporal boundaries; or material annotation-cost increase without corresponding utility.
+- **Evidence:** EXTERNAL source-domain survey + DEFINITION/INFERRED project hypothesis. Project implementation, rights-cleared data, local replication, and evaluation NOT_RUN.
+- **Policy disposition:** OFFLINE_ONLY; media rights gate remains mandatory. No live capture, GEP integration, hidden tactical inference, bridge call, or device actuation.
+- **Promotion eligibility:** NOT_ELIGIBLE; no project-specific evaluation gate has passed. No schema/runtime change authorized by this entry.
