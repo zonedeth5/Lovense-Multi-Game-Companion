@@ -1,0 +1,159 @@
+# Overwatch 2 proof-of-concept research asset inventory
+
+**Run:** 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1  
+**Research phase:** OPEN — proof-of-concept only  
+**Retrieval date:** 2026-12-11  
+**Purpose:** Determine whether public datasets, pretrained models, and existing analyzers can support an offline visual-to-event pipeline. This is not production clearance or a legal determination.
+
+## User-directed research-phase disposition
+
+The user has explicitly directed that technical feasibility research may use publicly accessible internet sources and assets before licensing is resolved. For this phase:
+- Do not block internal, offline proof-of-concept evaluation solely because licensing review is unfinished.
+- Preserve the source URL, title/owner, revision/version, retrieval date, stated licence/terms, source provenance, intended research use, and known privacy risks.
+- Mark unresolved rights and terms `UNREVIEWED_RESEARCH_ONLY`; do not represent this as permission, fair use, or production clearance.
+- Keep source binaries, model weights, and raw clips outside the public repository. Commit only code, non-sensitive manifests, hashes, metadata, aggregate results, and citations.
+- Use local/offline evaluation only. Do not connect this research prototype to a live game, account, game process, anti-cheat surface, network traffic, Lovense bridge, or physical device.
+- Redact or avoid extracting player handles, chat, voice, and unrelated personal data. The killfeed dataset explicitly says player handles are visible and unredacted.
+- Revisit licensing, privacy, retention, and publisher policy before distribution, training reuse beyond the research scope, production integration, or live use.
+
+This is a scoped user-approved project decision recorded in this cycle, not an amendment to the protected constitution.
+
+## Source inventory and technical relevance
+
+### OW2-SRC-048 — Overwatch 2 Killfeed Rows (Hugging Face dataset)
+
+- URL: https://huggingface.co/datasets/tnguyen2002/overwatch2-killfeed-rows
+- Revision observed: dataset README commit `79efedb`; test split commit `c00fbe7`.
+- Dataset card: one object class `kill_row`; 453 images, 626 boxes, 103 deliberately empty/negative images. Train 385 images / 535 boxes / 78 empty; validation 23 / 30 / 8; test 45 / 61 / 17.
+- Images are cropped to the top-right killfeed band; original source recordings were sampled at 0.5 fps. The author reports two source recordings and two resolutions (730×453 and 487×302).
+- Labels are COCO-style `[x,y,width,height]`; one box per killfeed row. This is a narrow, high-value detection task, not general ability-effect recognition.
+- Privacy warning: visible player display names are not redacted. The detection label does not require reading those names; OCR should be disabled or redacted for the POC.
+- Dataset card says annotations are CC BY 4.0 but underlying game imagery contains Blizzard material; record rights status as UNREVIEWED for this internal experiment and do not republish assets.
+- Important split risk: the public card does not document whether train/validation/test are grouped by source recording or match. Because images are sampled from only two recordings, adjacent/related frames may cross splits. A random held-out image score may overstate generalization. Rebuild a recording-grouped split if source identity can be recovered.
+
+### OW2-SRC-049 — Overwatch 2 Killfeed Row Detector (Hugging Face model)
+
+- URL: https://huggingface.co/tnguyen2002/overwatch2-killfeed-detector
+- Observed model revision: `192d5a7`; ONNX and PyTorch weights listed. ONNX file listed at approximately 45.4 MB; PyTorch file approximately 22.5 MB.
+- Model card reports YOLOv8s, trained for 50 epochs at 640px on the 453-image dataset.
+- Author-reported held-out test results: mAP@50 0.9936, mAP@50–95 0.8302, precision 0.9784, recall 0.9836, 45 test images / 61 boxes; inference approximately 25 ms/image at 640px on Apple MPS.
+- These are EXTERNAL_REPORTED results, not reproduced here. The test set is small; split independence by source recording is not established; the task is a fixed high-contrast UI element. The author also notes loose box boundaries and patch/HUD-scale limitations.
+- Model card says input should be the killfeed band crop, not a full-frame screenshot. It predicts one class only and does not identify attacker, victim, hero, ability, final blow, or assist.
+- Use as a pretrained baseline candidate, not as evidence that broad VFX recognition works. Model card states AGPL-3.0; this is recorded but not treated as a research-phase blocker. Do not redistribute weights or deploy a network service in this phase.
+
+### OW2-SRC-050 — Overwatch2Duplicate-merged (Roboflow Universe)
+
+- URL: https://universe.roboflow.com/overwatch2-s3xrq/overwatch2duplicate-merged
+- Search-index metadata: 14,376 images, four dataset versions, 47 object classes; page labels the dataset CC BY 4.0 and reports an update about seven months before retrieval.
+- Labels include named hero abilities/ultimates and event-like classes such as Kills, Deaths, Headshots, as well as ability names (e.g. Dragonblade, GraviticFlux, KitsuneRush, Transcendence, etc.).
+- No dataset description, source-video provenance, class balance, annotation protocol, split-group methodology, or model benchmark was visible in the inspected result. Do not assume all classes are visual effects or that the data are temporally annotated.
+- Highest-priority exploratory source for checking whether an existing annotated class inventory can bootstrap ability/effect recognition. Must inspect actual examples and class distribution before treating it as a viable benchmark.
+- Status: discovered; binary data NOT_DOWNLOADED; rights/terms UNREVIEWED_RESEARCH_ONLY.
+
+### OW2-SRC-051 — Overwatch2Duplicate (Roboflow Universe)
+
+- URL: https://universe.roboflow.com/overwatch2-s3xrq/overwatch2duplicate-2euec
+- Search-index metadata: 14,479 images, four versions, 48 classes, including an additional `Assists` class relative to the merged 47-class listing; page labels CC BY 4.0.
+- Likely related to OW2-SRC-050 by name, owner, and class inventory. Treat as a related version/candidate fork, not an independent dataset, until hashes/provenance establish otherwise.
+- Status: discovered; binary data NOT_DOWNLOADED; rights/terms UNREVIEWED_RESEARCH_ONLY.
+
+### OW2-SRC-052 — Overwatch 2 Hero/Mega/Pack dataset and model (Roboflow)
+
+- Dataset URL: https://universe.roboflow.com/diyworld-wmwku/overwatch-2-ec4af
+- Model URL: https://universe.roboflow.com/euthanasia/overwatch-2-ec4af-ojqmb
+- Dataset listing: 31,351 images, three classes (Hero, Mega, Pack), licence displayed as CC BY-NC-SA 4.0.
+- A listed YOLOv11n model reports mAP@50 64.8%, precision 65.4%, recall 66.0%. A separate YOLO26n listing on the same 31,351-image source reports mAP@50 21.7%, precision 90.7%, recall 19.5%.
+- These scores are third-party page claims, not reproduced. They show model/threshold tradeoffs and that aggregate mAP alone is insufficient; report per-class AP, precision-recall curves, and missed-object cases.
+- These classes are not the same as the named ability/VFX labels in OW2-SRC-050. Use only as a scene-object baseline/contrast.
+
+### OW2-SRC-053 — Overwatch 2 enemy detection dataset (Roboflow)
+
+- URL: https://universe.roboflow.com/ninjatall12/overwatch-2-gm0nb
+- Listing: 1,454 images, one class `enemy`, one version; page displays CC BY 4.0. No dataset description or model benchmark visible.
+- Useful only as a candidate baseline for enemy/player-object localization. It does not label abilities, effects, or temporal events.
+- Status: discovered; binary data NOT_DOWNLOADED; rights/terms UNREVIEWED_RESEARCH_ONLY.
+
+### OW2-SRC-054 — Overwatch Replay Analyzer (ORA), legacy open-source project
+
+- Repository: https://github.com/appcell/OverwatchDataAnalysis
+- Inspected README, `main.py`, `main_cli.py`, and `requirements.txt`. Repository README describes offline video-to-timeline extraction for eliminations (killer/victim/ability/assists/critical), resurrection, ultimate charge/use, ultimate charge percentage, and hero switching. Requirements list scikit-image, OpenCV, and openpyxl; CLI entry delegates to `ora.command_line` and multiprocessing pool.
+- Scope is explicitly limited to non-Asian custom-game observer videos and OWL videos; it is a legacy Overwatch (not proven Overwatch 2 retail) analyzer. Video requirements include full-screen 720p+ without watermark; one match per input.
+- GPL-3.0. This is a useful architectural/feature taxonomy reference and a possible offline comparison target, not a drop-in OW2 implementation. Current compatibility, accuracy, runtime, and model internals were NOT_TESTED.
+
+### OW2-SRC-055 — Anonymized Parsertime Overwatch 2 match event dataset
+
+- Repository: https://github.com/luxdotdev/dataset
+- Inspected README at repository blob `5de64fcdd27b1fb1bd0542e8aafa2f3e26ff65bb`.
+- README describes 23 event tables and approximately 92,000+ events across 1,900+ matches; event families include kills, assists, hero spawn/swap, ultimate charged/start/end, objective/payload/point progression, match/round lifecycle, D.Va remech, Mercy rez, and Echo Duplicate.
+- Player/team identifiers are described as hashed/anonymized. A Google Drive folder is linked for SQL/CSV data; no database dump or CSV was downloaded or inspected in this cycle.
+- The README states original timestamps and sensitive metadata were removed, while its examples still refer to `match_time`; timestamp semantics require direct schema inspection. This is event ground-truth/context, not visual media, and cannot train a pixel detector by itself.
+- Repository includes an MIT license for its software/documentation; dataset terms and underlying data rights are not independently established by the repository README. UNREVIEWED_RESEARCH_ONLY.
+
+### OW2-SRC-056 — Gameplay Event Detection from Video (generic game prototype)
+
+- Repository: https://github.com/Yufy1114/Gameplay_Event_Detection
+- README inspected via GitHub. It describes YOLO11n object detection, IoU tracking, HUD OCR, HSV/contour minimap analysis, temporal confirmation/disappearance/deduplication, JSON/CSV event output, and 31 deterministic unit tests.
+- Reported results and reference configuration are specific to one PUBG Mobile clip. This is an architecture/test-pattern reference only; it provides no evidence of Overwatch accuracy or cross-game generalization.
+- Repository code/tests were not executed in this cycle.
+
+### OW2-SRC-057 — Event-centric evaluation paper
+
+- Narges Rashvand, Shanle Yao, Armin Danesh Pazho, Babak Rahimi Ardabili, and Hamed Tabkhi, “From Frames to Events: Rethinking Evaluation in Human-Centric Video Anomaly Detection.”
+- arXiv:2604.09327v1, submitted 2026-04-10; DOI https://doi.org/10.48550/arXiv.2604.09327; full text https://arxiv.org/pdf/2604.09327; abstract/full HTML https://arxiv.org/abs/2604.09327. Retrieved 2026-12-11. No peer-reviewed venue/publication confirmation was found in this intake; classify as an arXiv preprint, not a peer-reviewed publication.
+- Full 10-page PDF inspected. Methods: audit event structure in SHT, CHAD, NWPUC, HuVAD; convert frame-level scores into events with hierarchical Gaussian smoothing, adaptive/multi-threshold binarization, temporal majority refinement and short-event filtering; also propose a dual-branch short/long temporal-window model with aligned score fusion. Evaluate events using temporal IoU (tIoU) and precision/recall/F1 at multiple overlap thresholds.
+- The paper argues frame-wise metrics can conceal fragmented or badly localized events. Its reported results are benchmark-specific, not game data and not a transfer guarantee. Its event-level results vary substantially by dataset; the NWPUC results remain difficult.
+- Limitations for transfer: pose-based human-centric anomaly detection is not Overwatch ability/VFX detection; benchmark semantics, sample rates, event definitions, and physical constraints differ. Do not import its human-motion minimum-duration assumptions into game effects.
+- Project adaptation: evaluate event-level onset/end localization and tIoU at multiple thresholds in addition to per-frame detector AP/F1. Compare raw frame thresholding against simple temporal grouping/smoothing and a tracked-event baseline. Tune only on training/validation groups; preserve a sealed match/video holdout.
+
+## Synthesis: what appears technically feasible
+
+1. **Fixed HUD signal detection:** high feasibility for a narrow, fixed region such as the killfeed. There is an existing dataset, pretrained model, explicit input crop, and a reported held-out image benchmark. Reproduction and group-independent generalization remain unverified.
+2. **Hero/object detection:** plausible but variable. Existing public datasets and models exist, but available listings show weak-to-moderate performance and sparse provenance.
+3. **Ability/ultimate class detection:** plausible as an offline POC because a 14k-image/47-class dataset and a related 14.5k/48-class version exist. Viability is UNKNOWN until sample images, class balance, annotations, splits, and near-duplicates are inspected.
+4. **Video-to-event timeline:** strong architectural precedent from ORA and the PUBG event-detection prototype. ORA is legacy/limited-scope; the PUBG pipeline is not an Overwatch benchmark.
+5. **Ground-truth/event semantics:** the anonymized Parsertime dataset may supply a useful event taxonomy and event records, but timestamps and alignment must be inspected before joining to visual clips.
+6. **Full end-to-end module:** NOT_PROVEN. No source was downloaded, no model was run, no dataset was joined to event labels, and no local accuracy/latency results were produced in this cycle.
+
+## POC experiment plan
+
+### POC-1: fixed killfeed baseline
+- Retrieve the public dataset and pretrained ONNX checkpoint into a private, disposable local research cache. Pin revisions and compute SHA-256. Do not commit image or weight binaries.
+- Run the checkpoint against the supplied test split using the documented killfeed-band crop. Record per-image predictions and raw TP/FP/FN at IoU thresholds 0.50 and 0.75, AP/mAP where reproducible, p50/p95 inference latency, hardware/runtime, and memory.
+- Reconstruct a source-recording-grouped evaluation if source IDs can be recovered; otherwise explicitly mark group independence UNKNOWN and avoid presenting the public random split as an independent-match test.
+- Compare pretrained weights with a simple color/shape/template baseline and a detector-only no-temporal baseline.
+
+### POC-2: ability/effect dataset triage
+- Retrieve a small representative sample first; inspect all 47/48 class names, annotation geometry, positive/negative balance, image duplicates, and class confusion.
+- Build image-hash and perceptual-hash duplicate groups before splitting. Keep related Roboflow versions 050/051 from leaking duplicate images across train/test.
+- Separate true effect labels from HUD/event labels such as Kills, Deaths, Headshots, Assists. Do not conflate visual presence with a semantic event.
+- Train/run a small detector only after the class map and group split are frozen. Report per-class precision/recall/AP and unknown/abstention cases.
+
+### POC-3: temporal event construction
+- Convert per-frame observations into bounded event intervals using explicit start/end rules, confidence hysteresis, short-gap merging, deduplication, and unknown states.
+- Compare no smoothing, fixed-window/majority grouping, and Gaussian/temporal smoothing. Avoid assuming the paper's human-motion durations transfer to VFX.
+- Evaluate event precision/recall/F1 and tIoU at 0.2, 0.3, 0.4, 0.5; onset/offset error; false events per minute; duplicate event rate; and latency.
+- If reliable match-time ground truth is found in OW2-SRC-055, align only after checking clock definitions, offset, missing events, and video/match identity.
+
+### POC-4: contract-only integration
+- Serialize candidate observations into the existing versioned module event envelope with source, timestamp, confidence, and unknown reason.
+- Use synthetic/mock consumers only. Do not connect to Lovense bridge or devices; do not perform live game capture or account interaction.
+
+## Acceptance gates for research feasibility
+
+- Source files/revisions and SHA-256 recorded; exact dataset counts/classes/splits independently parsed.
+- Duplicate groups do not cross train/validation/test. If source-video grouping is unavailable, report the limitation.
+- Detection metrics include raw counts and per-class results, not just mAP.
+- Temporal metrics include event-level F1/tIoU and false events per minute.
+- Latency includes p50/p95 on a named hardware/runtime environment; no model-card numbers are copied as local measurements.
+- Unknown/low-confidence cases abstain rather than being mapped to an event.
+- No binary media, model weights, player handles, or private clips committed to public Git.
+
+## Current disposition
+
+- **Research-phase permission:** PUBLIC_SOURCE_RESEARCH_ALLOWED_BY_USER; no licensing gate for internal offline POC.
+- **Rights/terms:** UNREVIEWED_RESEARCH_ONLY; production/distribution clearance deferred.
+- **Assets actually downloaded:** 0.
+- **Model inference actually run:** 0.
+- **Local replication:** NOT_RUN.
+- **End-to-end feasibility:** NOT_PROVEN.
+- **Next task:** OW2-EXP-001.f2 — acquire a small private subset of the killfeed dataset and ONNX model, inspect files/labels, pin hashes, and run the first offline inference baseline. Then triage the 47/48-class ability datasets.
