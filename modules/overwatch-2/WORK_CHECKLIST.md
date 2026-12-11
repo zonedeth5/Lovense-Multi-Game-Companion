@@ -64,6 +64,20 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-DOC-001 User guide, troubleshooting and compatibility documentation.
 - [ ] OW2-HANDOFF-001 Final bootstrap handoff and later joint-verification register.
 
+### G. Offline visual-effects research experiment
+
+- [ ] OW2-EXP-001 Register the monthly visual-effects atlas and chronological walk-forward backtest experiment. Parent remains open until all children are complete or explicitly deferred.
+  - [x] OW2-EXP-001.a Add experiment register entry, scope, coverage taxonomy, policy boundary, and acceptance criteria. Evidence: experiments/EXPERIMENT_REGISTER.md §EXP-OW2-001.
+  - [x] OW2-EXP-001.b Inspect one complete relevant arXiv full text and append source/adaptation lineage. Evidence: sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md; OW2-SRC-016; ADAPT-OW2-002. No local replication.
+  - [x] OW2-EXP-001.c Define screenshot/effect record schema, rights/provenance rules, and walk-forward leakage controls. Evidence: experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md.
+  - [x] OW2-EXP-001.d Create 24-month chronological index (2025-01 through 2026-12) with unknown months explicit. Evidence: experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv.
+  - [ ] OW2-EXP-001.e Audit official monthly patch/build chronology and attach authoritative source references for each month.
+  - [ ] OW2-EXP-001.f Ingest authorized screenshots/clips and annotate all represented HUD, generic, environmental, and hero-specific effects; preserve rights basis and hashes.
+  - [ ] OW2-EXP-001.g Implement deterministic per-frame baseline and reproducible offline fixture/annotation validator.
+  - [ ] OW2-EXP-001.h Implement and compare static detector and temporal tracklet candidate on matched chronological fixtures.
+  - [ ] OW2-EXP-001.i Run expanding-window walk-forward backtest and sealed chronological holdout; retain raw outputs, uncertainty, and adverse tails.
+  - [ ] OW2-EXP-001.j Produce coverage, drift, reliability, resource, and limitations report; submit for user review.
+
 ## Tier 3 — First-run governance/bootstrap
 - [x] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
 - [x] OW2-BOOT-002 Custom agent instructions created.
@@ -132,3 +146,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - Probe parser offline tests: 5/5 passed from exact temporary copies of the committed probe/test contents. No network request was run by the tests.
 - Result: PARTIAL. Parent OW2-OUT-002 remains open because .b and .c are unresolved.
 - No local client/process inspection, game launch, account access, GEP subscription, screen/audio capture, bridge call, or device actuation.
+
+
+### Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1 — EXP-OW2-001 registration
+
+- [x] OW2-EXP-001.a–.d completed as documentation/design artifacts only: experiment register, full-text source note, adaptation record, data dictionary, and 24-month index.
+- [ ] OW2-EXP-001.e–.j remain open: monthly source chronology, authorized image intake, annotation, baseline/model implementation, backtest, and report.
+- No screenshots were captured; no effect records were annotated; no model or backtest was executed. Current GEP identity/policy gates remain unresolved and are not changed by this offline experiment.
