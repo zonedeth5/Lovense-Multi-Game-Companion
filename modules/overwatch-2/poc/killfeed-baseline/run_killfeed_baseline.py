@@ -141,6 +141,8 @@ def main() -> int:
     image_paths = sorted(test_dir / name for name in truth_by_file)
     if not image_paths:
         raise RuntimeError("No test images were found in metadata.jsonl")
+    if len(image_paths) != 45:
+        raise RuntimeError(f"Expected 45 pinned test images; found {len(image_paths)}")
 
     # Hash every staged test file and the model before inference.
     staged_files = sorted(
@@ -242,6 +244,7 @@ def main() -> int:
         "input": {"images": len(image_paths), "confidence": CONFIDENCE, "image_size": IMAGE_SIZE,
                   "device": "cpu", "first_call_excluded_from_latency": True},
         "metrics": metrics,
+        "latency_scope": "Per-image model.predict wall time; includes image loading/decoding, preprocessing, inference, and postprocessing; excludes model initialization and downloads.",
         "latency_ms": {
             "measured_images": len(measured_latencies),
             "p50": percentile(measured_latencies, 0.50),
