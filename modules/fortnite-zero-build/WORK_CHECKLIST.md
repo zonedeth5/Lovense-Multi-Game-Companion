@@ -5,7 +5,10 @@ Evidence: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED.
 Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.
 
 ## Tier 1 — Outcome
-- [ ] FTNZB-OUT-001 Define supported user workflows and complete feature inventory.
+- [x] FTNZB-OUT-001 Define supported user workflows and complete feature inventory.
+  - [x] FTNZB-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §1.
+  - [x] FTNZB-OUT-001.b Enumerate in-scope features, layers, and current implementation/source/policy status. Evidence: FEATURE_INVENTORY.md §2.
+  - [x] FTNZB-OUT-001.c Record explicit exclusions, dependencies, and module completion boundary. Evidence: FEATURE_INVENTORY.md §§3–5.
 - [ ] FTNZB-OUT-002 Verify Zero Build profile/source identity and policy gates.
 - [ ] FTNZB-OUT-003 Define acceptance criteria and deferred joint verification.
 
@@ -54,3 +57,4 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 | Item | Status | Evidence | Claim class | Result / limitation | Next |
 |---|---|---|---|---|---|
 | FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Primary governance, instructions, brief, foundation, checklist, and handoff fetched back from community-development | Create remaining docs |
+| FTNZB-OUT-001 | ACCEPTED_FOR_SCOPE_DEFINITION | VERIFIED | DEFINITION | FEATURE_INVENTORY.md records 12 user workflows, 22 features, exclusions, dependencies, and completion boundaries; it explicitly does not claim implementation or source/policy verification | FTNZB-OUT-002 |
