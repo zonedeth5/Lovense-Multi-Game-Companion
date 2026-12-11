@@ -137,7 +137,8 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [x] CORE-POL-008.a — Add service-enforced dispatch gate: verify full intent/receipt binding, exclusive grant expiry, current target snapshot/freshness, and bridge-session generation immediately before typed adapter invocation; fail closed without adapter call. DONE_LOCALLY / SYNTHETICALLY_CHECKED; CI 48833476239; 50 assertions / 8 scenarios; expiry/session recheck after discovery refresh.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
 - [x] CORE-POL-009.a — Add monotonic shared session uncertainty latch; block ACTIVATE across targets at admission/dispatch; preserve explicit Stop; reconnect does not clear. SYNTHETICALLY_CHECKED; CI 48873252933; 28 assertions / 5 scenarios.
-- [ ] CORE-POL-009.b — Implement explicit user recovery state machine: re-established session, fresh discovery, stale-queue cancellation, unresolved-outcome presentation, and explicit user recovery approval before clearing the latch; offline mocks only.
+- [x] CORE-POL-009.b — Implement explicit user recovery state machine: re-established session, fresh session-bound discovery, stale prior-session queue cancellation, presentation of every unresolved outcome, and explicit user approval before clearing; offline mocks only. DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860.
+- [ ] CORE-POL-009.c — Bind discovery snapshot session generation at admission and dispatch; reject unbound/stale session snapshots before grant consumption and adapter entry. Offline mocks only.
 - [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
 - [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
@@ -257,3 +258,17 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - New latch harness: 28 assertions across 5 scenarios. Full prior core safety suite also passed; exact committed Git blob identities passed before compilation.
 - Evidence: test `src/test/java/domain/command/SessionUncertaintyLatchTest.java`; workflow run https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48873252933.
 - Limits: no live transport, bridge, game/account, device, explicit recovery UI, durable restart persistence, or one-in-flight concurrency verification.
+
+### CORE-POL-009.b execution record — Run 1 / Global Cycle 72 / Core Turn 1
+
+- Status: DONE_LOCALLY / SYNTHETICALLY_CHECKED for the core recovery coordinator; actual UI/provider integration remains DEFERRED.
+- State machine: CLEAR → LATCHED → RECOVERING → CLEAR only after all gates pass; failure returns to LATCHED. A new uncertain delivery during RECOVERING re-latches and defeats the final compare-and-set.
+- Unresolved outcomes: latch retains all distinct unresolved command summaries; the confirmation callback receives the complete immutable list. The user-facing summary omits target IDs.
+- Recovery gates: all source session generations must differ from the current generation; discovery snapshot must be fresh, structurally valid, and explicitly bound to the current bridge session; trusted UI callback must present all outcomes and return true only after deliberate user approval; stale prior-session pending commands are cancelled while current-session work remains; duplicate command IDs stay reserved.
+- Race checks: session and snapshot are revalidated after user confirmation and again after synchronized queue cancellation. New uncertainty, session change, or snapshot expiry prevents latch clear.
+- Tests: 48 recovery assertions / 12 scenarios; queue suite now 6 scenarios. Exact-commit Java 21 CI run 48882775860 SUCCESS; exact Git blob manifest PASS. Full canonical suite: target 44/10; grants 1,088/16; queue 6 scenarios; adapter 5; admission 62/7; dispatch 50/8; latch 28/5; recovery 48/12.
+- TDD evidence: test-first run 48879881520 failed with missing recovery APIs (35 compiler errors); second test-first run 48881316967 failed with missing multi-outcome/session-bound APIs (4 compiler errors); final-session-refresh race test run 48882640187 failed as intended before the final session recheck; final run 48882775860 passed. Intermediate run 48881733688 exposed stale test fixtures after the new session-binding requirement; fixture generation alignment was corrected before final verification.
+- Integration requirements: the production snapshot provider must use the five-argument DiscoverySnapshot constructor and supply its bridge-session generation; the legacy four-argument constructor sets -1 and recovery rejects it. A trusted UI must implement ExplicitUserConfirmation; no UI is wired in this slice. Reconstructed service facades must share both latch and queue to cancel retained pending work.
+- Open risks: no durable process-restart persistence; no one-in-flight enforcement; unresolved-outcome list has no explicit cap while dispatch concurrency is unbounded; a narrow session transition after the final generation read and before the latch CAS still needs lifecycle synchronization/adapter epoch validation. Admission/dispatch snapshot-session binding is CORE-POL-009.c.
+- Safety: offline synthetic fixtures only; no live bridge, network, game/account, or device operation.
+

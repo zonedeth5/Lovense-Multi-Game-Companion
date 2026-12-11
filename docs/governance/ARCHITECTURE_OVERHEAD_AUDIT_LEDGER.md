@@ -384,3 +384,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. CI verifies behavior, not latency/resource benefit.
 - **Residual risks:** no one-in-flight serialization; an already-entered adapter call can remain in flight when another call sets the latch. Same latch instance must be retained by the lifecycle owner across service reconstruction; process restart persistence is absent.
 - **Next:** explicit recovery state machine and concurrency boundary review; do not collapse the latch with authorization or target validation.
+
+## ARCH-AUDIT-2026-12-11-CORE-006 — Explicit session uncertainty recovery
+
+- Run / global cycle / turn: Run 1 / Global Cycle 72 / Core Turn 1; branch community-development.
+- Components: atomic CLEAR/LATCHED/RECOVERING latch with immutable unresolved-outcome list; recovery coordinator; session-bound DiscoverySnapshot validation; bounded queue stale-session cancellation; service facade sharing latch and queue.
+- Structural cost: one immutable-list append/CAS per uncertain outcome; recovery performs two discovery-provider reads around user confirmation, repeated freshness validation, session-generation reads before/after the prompt and after queue cancellation, one synchronized pending-queue scan (maximum pending queue size 32), and one final latch CAS. No new library/dependency or network/device path.
+- Measured overhead: NOT_MEASURED. CI validates behavior only; callback latency, allocation, queue-scan time, CPU, and memory were not benchmarked.
+- Positive safety structure: every unresolved outcome is retained for presentation; stale prior-session queued commands are cancelled without releasing command IDs; current-session pending commands are preserved; a new uncertain outcome interrupts recovery; the four-argument legacy snapshot constructor is unbound (-1) and recovery rejects it.
+- Residual risks: user confirmation callback and production session-bound snapshot provider are not integrated; unresolved list has no explicit cap while dispatch concurrency is unbounded; no one-in-flight serialization or durable restart persistence; session transition after final session read and before latch CAS still requires a shared lifecycle lock/adapter epoch check. Admission and dispatch do not yet compare snapshot.bridgeSessionGeneration; tracked as CORE-POL-009.c.
+- Evidence: exact-commit CI run 48882775860 SUCCESS; 48 recovery assertions / 12 scenarios; full core suite and exact Git blob pins PASS. No local PowerShell or live tests.
+- Disposition: retain as core-only implementation; do not enable live transport or promote cross-module until trusted UI, provider, admission/dispatch binding, and lifecycle concurrency gates are complete.
+- Next: CORE-POL-009.c — bind snapshot session generation at admission and dispatch.
+

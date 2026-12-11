@@ -308,3 +308,17 @@ Every candidate receives a stable ID and records:
 - **Evidence update:** exact-commit GitHub Actions run `48873252933` passed the full Java 21 suite and exact blob manifest; the new latch harness passed 28 assertions / 5 scenarios.
 - **Status:** PROPOSED_FOR_EVALUATION; one exact-commit synthetic run passed. Repeated reconnect lifecycle tests, concurrency stress, mutation testing, durable restart behavior, and measured performance remain NOT_RUN.
 - **Decision:** retain as a core-only candidate. Do not promote to a general cross-module pattern until lifecycle ownership and explicit recovery are validated.
+
+### PI-2026-12-11-015 — Preserve all ambiguous outcomes and revalidate after human recovery delay
+
+- Category: SAFETY_AND_PRIVACY; ARCHITECTURE_AND_DESIGN_PATTERNS; TESTING_AND_EVALUATION.
+- Origin: Run 1 / Global Cycle 72 / Core Turn 1; CORE-POL-009.b review and adversarial regression tests.
+- Observed hazards: a single unresolved-outcome slot could overwrite an earlier uncertain command when multiple dispatches overlap; a bridge session could change during the final discovery refresh or queue cancellation after user confirmation.
+- Adaptation: retain an immutable list of unresolved command summaries; require the trusted confirmation callback to present the complete list; bind discovery snapshots to bridge-session generation; revalidate snapshot freshness and session identity after the confirmation callback and again after stale queue cancellation; clear only with an atomic RECOVERING-to-CLEAR compare-and-set.
+- Mechanism: 12 offline recovery scenarios, including multiple unresolved outcomes, session-mismatched discovery, session change during confirmation, and session change during final discovery refresh. Old-session queued work is cancelled; current-session work remains; command IDs remain reserved.
+- Evidence: exact-commit Java 21 CI run 48882775860 SUCCESS; 48 recovery assertions / 12 scenarios; complete canonical runner and exact blob manifest PASS. RED race run 48882640187 failed before the final session recheck.
+- Expected benefit: avoid hiding concurrent uncertain deliveries and avoid clearing uncertainty against a stale bridge session or expired discovery snapshot. No performance benefit is claimed.
+- Risks/falsifiers: no one-in-flight enforcement or durable process-restart persistence; unresolved list is unbounded; actual trusted UI and production session-bound snapshot provider are not wired; a narrow session transition after the final generation read and before latch CAS remains. Admission/dispatch session binding and lifecycle synchronization remain follow-ups.
+- Status: PROPOSED_FOR_EVALUATION; core-only synthetic evidence. Repeated concurrency stress, mutation testing, durable restart, live integration, and measured overhead NOT_RUN.
+- Adoption scope: core command-safety recovery only; no cross-module adoption until UI/lifecycle ownership and concurrency controls are validated.
+

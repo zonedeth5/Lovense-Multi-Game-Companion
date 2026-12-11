@@ -203,3 +203,14 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - RED evidence: test-only commit `028459c6035e1cbec6402db84c7408a55f4364a3` workflow run `48872675455` failed at the complete-suite step after blob verification. Raw diagnostic unavailable; static source delta establishes missing API references before implementation.
 - Evidence boundary: exact-commit CI unit/synthetic evidence only. No local PowerShell or Java execution; no live bridge, network, game/account, or device test.
 - Next: CORE-POL-009.b explicit recovery state machine. Do not add an autonomous clear/reset method to the latch.
+
+## CORE-POL-009.b verification closeout — Run 1 / Global Cycle 72 / Core Turn 1
+
+- Exact commit: 390c7c1aa6d01e06f54b998958c23d20b849811f.
+- Workflow: Core Command Safety, run 48882775860; job java-safety SUCCESS; exact committed Git blob identity step PASS; Java Temurin 21.0.13+2; command bash scripts/test-core-command-safety.sh; exit status 0.
+- Recovery harness: 48 assertions / 12 scenarios. Coverage includes unlatched and same-session rejection; session-bound, fresh, structurally valid discovery; unavailable/stale/duplicate snapshots; missing/declined/throwing confirmation; multiple unresolved outcomes; only old-session queue cancellation; command-ID reservation after cancellation; repeated recovery; concurrent recovery; new uncertainty during recovery; session change during confirmation and final discovery refresh; snapshot expiry during confirmation; and retry after a declined attempt.
+- Other harnesses: target 44 assertions / 10 scenarios; grants 1,088 / 16; queue 6 scenarios; adapter 5; admission 62 / 7; dispatch 50 / 8; latch 28 / 5.
+- TDD RED: run 48879881520 (35 missing API compile errors); run 48881316967 (4 missing multi-outcome/session-bound API compile errors); run 48882640187 (final-discovery session-transition regression failed before the final session recheck). Intermediate run 48881733688 exposed fixture snapshots still bound to the old session; fixtures were corrected. Final exact-commit run 48882775860 PASS.
+- Implementation boundaries: recovery checks snapshot bridge-session generation. The legacy four-argument DiscoverySnapshot constructor leaves generation -1 and is rejected for recovery. Actual UI callback and production snapshot-provider integration remain NOT_IMPLEMENTED. The admission/dispatch paths do not yet enforce the new snapshot session field; tracked as CORE-POL-009.c.
+- Evidence class: exact-commit CI / synthetic unit tests only. No local Java or PowerShell run, live bridge, network, game/account, or device test.
+

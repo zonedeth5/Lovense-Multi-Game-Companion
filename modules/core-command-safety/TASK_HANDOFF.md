@@ -1,5 +1,16 @@
 # Core Command Safety — Task Handoff
 
+## Latest handoff — Run 1 / Global Cycle 72 / Core Turn 1
+
+- Current bounded task: CORE-POL-009.b — explicit session uncertainty recovery.
+- Result: core recovery coordinator DONE_LOCALLY / SYNTHETICALLY_CHECKED; exact-commit Java 21 CI run 48882775860 SUCCESS on commit 390c7c1aa6d01e06f54b998958c23d20b849811f.
+- Behavior: preserves all unresolved outcomes; requires a different bridge session generation, a fresh discovery snapshot bound to that generation, explicit trusted-UI confirmation after presenting every unresolved outcome, stale prior-session queue cancellation, and final session/snapshot revalidation before clearing.
+- Tests: 48 assertions / 12 recovery scenarios; full core runner passed (target 44/10; grants 1,088/16; queue 6; adapter 5; admission 62/7; dispatch 50/8; latch 28/5; recovery 48/12).
+- Integration is not complete: no real UI confirmation callback or bridge snapshot provider is wired. The provider must supply DiscoverySnapshot.bridgeSessionGeneration; legacy 4-argument snapshots are intentionally rejected for recovery. Service reconstruction must share both the latch and queue.
+- Open: durable restart persistence; one-in-flight/concurrency; final session-epoch atomicity; admission/dispatch snapshot-session binding (CORE-POL-009.c); local PowerShell collector run; all live verification.
+- Next bounded action: CORE-POL-009.c — enforce discovery-session binding at admission and dispatch, before grant consumption and adapter entry.
+
+
 ## Current state
 
 - Objective: CORE-CMD-SAFETY.

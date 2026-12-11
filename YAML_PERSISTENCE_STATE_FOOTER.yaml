@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 71
-  turn: "2"
-  current_step: "Run 1 / Global Cycle 71 / Core Turn 2: implemented and exact-commit CI-verified session uncertainty latch; Overwatch module Cycle 56 runner remains separately recorded"
-  status: "CORE_POL_009_A_SYNTHETICALLY_CHECKED_CI_48873252933; OVERWATCH_CYCLE_71_RUNNER_COMMITTED_DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
+  cycle: 72
+  turn: "1"
+  current_step: "Run 1 / Global Cycle 72 / Core Turn 1: implemented explicit multi-outcome session recovery; exact-commit CI 48882775860 PASS; UI/provider integration and live operation remain deferred"
+  status: "CORE_POL_009_B_SYNTHETICALLY_CHECKED_CI_48882775860; OVERWATCH_CYCLE_71_RUNNER_COMMITTED_DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -50,14 +50,14 @@ yaml_persistence_state_footer:
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "superpowers using-superpowers, brainstorming, test-driven-development, and verification-before-completion skills read; RED workflow failure observed with compiler diagnostic unavailable; exact-commit Java 21 GREEN CI run 48873252933; exact Git blob identities checked; no live operation"
+    skill_invocation: "superpowers using-superpowers, brainstorming, writing-plans, test-driven-development, executing-plans, verification-before-completion, and requesting-code-review skills read; multiple RED runs and final session-race regression observed; exact-commit Java 21 GREEN CI run 48882775860; exact Git blob identities checked; no live operation"
     completed_task: "TASK-CORE-001-D partial; CORE-POL-007 typed target/grant admission; CORE-TST-012 62 assertions across 7 scenarios; CI run 48822727277 SUCCESS"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested; Cycle 62 core API and research-branch ledgers reviewed; Global Cycle 67 research STATE and SYN-C57-001 reviewed; no new synthetic/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f2; pinned dataset/model runner committed in Global Cycle 71; binaries not downloaded; inference NOT_RUN; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
-    next_queue_task: "TASK-CORE-001-D / CORE-POL-009.b — explicit user recovery state machine; offline mock only; preserve no-clear-on-reconnect invariant"
+    next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2b — execute modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1 on a network-enabled Windows checkout; inspect hashes, raw predictions, TP/FP/FN, and p50/p95 latency"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -1137,3 +1137,36 @@ yaml_persistence_state_footer:
     next_turn:
       step: "CORE-POL-009.b — explicit user recovery state machine; offline mocks only"
       acceptance: "Require explicit user recovery action, re-established session, fresh discovery, stale-queue cancellation, and unresolved-outcome presentation before a separately controlled clear; reconnect/Stop acknowledgement never clear"
+
+  cycle_72_core_execution:
+    task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b — explicit user recovery state machine"
+    turn: "1"
+    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_PENDING; NO_LIVE_OPERATION"
+    branch: "community-development"
+    task_claim_commit: "66a1f5cb40a6adc2dd4519e10b4319a943a769fb"
+    tdd_red_commits:
+      initial_missing_recovery_api: "5aa410ddf4f7fa6fd3e5636bfc053ffc983476eb; CI 48879881520; 35 missing API compile errors"
+      multiple_outcome_and_session_binding: "891f5f001a84706e52b94b5d27a746274a9766e3; CI 48881316967; 4 missing API compile errors"
+      final_session_refresh_race: "8836c03dd2000cfd34cac97ff8aed9a4453fc770; CI 48882640187; assertion failed before final session recheck"
+    intermediate_fixture_correction: "7a525395d4dac1f0bc90cc95aa360abb63241477; CI 48881733688; fixture still returned prior session generation; corrected"
+    final_implementation_commit: "390c7c1aa6d01e06f54b998958c23d20b849811f"
+    green_ci_run: "48882775860; SUCCESS; Java Temurin 21.0.13+2; exact blob checks PASS; full canonical runner PASS"
+    changed_code_blobs:
+      latch: "18d6b00274cc461d6d3b4877269ae3bbb4770c53"
+      recovery_coordinator: "066407aa574c4d2a238e95001f15348ebec47a57"
+      admission_queue: "6189e6eee4bfa35115f2a64e18e17f47055cc66d"
+      target_validator: "4f414f9fbffe3d8c0bfda7da0d28ef17cea25e07"
+      admission_service: "3ec1ae5f073c9b7160ba7e074b6af0892a7f5d7f"
+      dispatch_gate: "da79a2d1e4623639f09b54d1bf78c07501c2babd"
+      recovery_test: "f0c3065d7461c8f93fd9c3e48f52acb079895536"
+      queue_test: "ae696fb304464277361f0b04fa08fee204101226"
+      latch_test: "7c8f0c28ef1c0ee6f4cb1a3186a0eca26c7991d4"
+      canonical_runner: "fd5ec7ecdbb4d11719ffdf6a3b638252a569fbb5"
+      workflow: "49609c78a69c1ab1a7e279e6060a5e4998d087f2"
+    test_result: "48 recovery assertions / 12 scenarios; full suite target 44/10, grants 1088/16, queue 6, adapter 5, admission 62/7, dispatch 50/8, latch 28/5; all PASS"
+    semantics: "retain all unresolved outcomes; require different bridge session generation; fresh structurally valid snapshot bound to current bridge session; trusted user confirmation presents every outcome; cancel pending commands from older sessions only; preserve command ID reservations; revalidate snapshot and session after confirmation and queue cancellation; CAS clear only while still RECOVERING"
+    limitations: "UI confirmation and production snapshot provider not integrated; legacy four-argument snapshots unbound and rejected for recovery; admission/dispatch snapshot session binding remains CORE-POL-009.c; no durable restart persistence; no one-in-flight; unresolved list unbounded; final session read-to-CAS race needs lifecycle synchronization/adapter epoch validation"
+    safety: "OFFLINE_SYNTHETIC_ONLY; NO_NETWORK_BRIDGE_GAME_ACCOUNT_OR_DEVICE_OPERATION"
+    next_turn:
+      step: "CORE-POL-009.c — enforce discovery session binding at admission and dispatch"
+      acceptance: "Unbound or mismatched DiscoverySnapshot.bridgeSessionGeneration is rejected before single-use grant consumption at admission and before adapter invocation at dispatch; exact-commit offline suite passes"

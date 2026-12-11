@@ -55,12 +55,22 @@
 - `CommandAdmissionService.recoverSession(ExplicitUserConfirmation)`: invoke the coordinator without issuing any device command or authorization grant.
 
 **Steps:**
-- [ ] Write tests first for non-latched state, reconnect requirement, unavailable/stale/malformed discovery, missing/declined/throwing user confirmation, successful recovery, stale-only queue cancellation, duplicate-ID retention, repeated recovery, and uncertainty arriving during recovery.
-- [ ] Run the canonical Java suite and verify RED from the missing recovery API/behavior.
-- [ ] Implement the latch state transitions and attach unresolved delivery metadata at the dispatch boundary.
-- [ ] Implement validated snapshot checks and stale-session queue cancellation.
-- [ ] Implement the recovery coordinator and service facade; fail closed on all provider/callback errors.
-- [ ] Run the complete canonical Java suite, then exact-commit CI with blob identity checks.
+- [x] Write tests first for non-latched state, reconnect requirement, unavailable/stale/malformed/session-mismatched discovery, missing/declined/throwing user confirmation, successful recovery, stale-only queue cancellation, duplicate-ID retention, multiple unresolved outcomes, repeated recovery, and uncertainty/session changes during recovery.
+- [x] Run the canonical Java suite and verify RED from the missing recovery API/behavior. Runs 48879881520 and 48881316967 show missing API compile failures; run 48882640187 proves the final-session-refresh race test fails before the final recheck.
+- [x] Implement the latch state transitions and attach unresolved delivery metadata at the dispatch boundary.
+- [x] Implement validated snapshot checks and stale-session queue cancellation.
+- [x] Implement the recovery coordinator and service facade; fail closed on all provider/callback errors.
+- [x] Run the complete canonical Java suite, then exact-commit CI with blob identity checks; final run 48882775860 SUCCESS.
 - [ ] Append checklist, queue, handoff, test-ledger, process-ledger, architecture-audit, and root-footer records; fetch back every changed path.
 
 **Acceptance:** A successful recovery requires a latched unresolved outcome, a nonnegative session generation different from the source generation, a structurally valid fresh snapshot, and a callback that explicitly confirms after presenting the unresolved outcome. Only after those checks may old-session pending commands be cancelled and the latch transition to CLEAR. Any new uncertain delivery during RECOVERING defeats the compare-and-set clear and leaves the latch set.
+
+## Execution rulings — Cycle 72 review
+
+1. Multiple ambiguous deliveries: the latch stores an immutable list rather than one latest outcome. Without one-in-flight serialization, overwriting the first uncertainty would hide unresolved work. Recovery presents the full list. Deduplication is by command ID.
+2. Session-bound discovery: DiscoverySnapshot now carries bridgeSessionGeneration. The legacy four-argument constructor sets -1; recovery rejects unbound snapshots rather than guessing. Production provider integration must populate the field.
+3. Human-confirmation delay and race checks: session generation and discovery are checked before the prompt and after the prompt; discovery freshness and session identity are checked again after stale-queue cancellation. A session change during final refresh is covered by a regression test.
+4. Lifecycle ownership: reconstructed services must share both the uncertainty latch and pending queue. The five-argument service constructor shares only the latch; the six-argument constructor is required when pending queue state must survive facade reconstruction.
+5. Deferred integration: no UI callback or production snapshot provider is wired here. Admission/dispatch must also validate the new snapshot session field; tracked as CORE-POL-009.c. Durable restart persistence, one-in-flight, and a lifecycle lock/epoch check remain separate.
+
+Final evidence: exact-commit CI run 48882775860 SUCCESS on commit 390c7c1aa6d01e06f54b998958c23d20b849811f; 48 recovery assertions / 12 scenarios; no live operation.

@@ -30,13 +30,14 @@ Scope: offline core command-safety Java harness only. This ledger does not autho
 |---|---|---|---|
 | URT-CORE-001 | StopTargetValidatorTest | Explicit target, freshness, malformed/unknown/stale target behavior | 44 assertions / 10 scenarios; historical exact-commit CI |
 | URT-CORE-002 | AuthorizationGrantValidatorTest | Exact-action binding, expiry, replay, shared registry | 1,088 assertions / 16 scenarios; historical exact-commit CI |
-| URT-CORE-003 | CommandAdmissionQueueTest | Queue capacity, ordering, duplicate and Stop pre-emption behavior | 5 scenarios; historical exact-commit CI |
+| URT-CORE-003 | CommandAdmissionQueueTest | Queue capacity, ordering, duplicate, Stop pre-emption, stale-session cancellation and ID retention | 6 scenarios; exact-commit CI run 48882775860 |
 | URT-CORE-004 | CommandAdapterContractTest | Typed adapter result semantics and uncertainty | 5 scenarios; historical exact-commit CI |
 | URT-CORE-005 | CommandAdmissionServiceTest | Validated target/grant admission and one-use grant behavior | 62 assertions / 7 scenarios; historical exact-commit CI |
 | URT-CORE-006 | CommandDispatchGateTest | Dispatch receipt, target, session, expiry and no-call-on-denial behavior | 50 assertions / 8 scenarios; historical exact-commit CI |
 | URT-CORE-007 | SessionUncertaintyLatchTest | Session-wide uncertain delivery latch, reconnect persistence, Stop exception, and pre-adapter blocking | 28 assertions / 5 scenarios; exact-commit CI run 48873252933 |
+| URT-CORE-008 | SessionRecoveryCoordinatorTest | Explicit recovery gates, session-bound discovery, unresolved-outcome presentation, stale queue cancellation, and race rejection | 48 assertions / 12 scenarios; exact-commit CI run 48882775860 |
 
-Counts for URT-CORE-001 through URT-CORE-006 are inherited from prior repository handoffs and test records. URT-CORE-007 is fresh exact-commit CI evidence recorded in URT-RUN-001. The local PowerShell collector bootstrap remains NOT_RUN.
+Counts for URT-CORE-001 through URT-CORE-006 are inherited from prior repository handoffs and test records. URT-CORE-007 is fresh exact-commit CI evidence recorded in URT-RUN-001; URT-CORE-008 is fresh exact-commit CI evidence recorded in URT-RUN-002. The local PowerShell collector bootstrap remains NOT_RUN.
 
 ## Run entries
 
@@ -67,3 +68,19 @@ Counts for URT-CORE-001 through URT-CORE-006 are inherited from prior repository
 - **Raw output:** retained in GitHub Actions run logs at https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48873252933. The connector returned job/step status but not the complete stdout/stderr text; this ledger does not claim a local raw-log mirror.
 - **Git delivery:** test source/runner/workflow are committed; this ledger entry is appended separately. No local collector execution or separate push from the user's machine.
 - **Evidence limits:** exact-commit CI unit/synthetic evidence only. No local PowerShell execution; no live game, account, network, bridge, or device test.
+
+### URT-RUN-002 — Explicit session recovery exact-commit CI
+
+- Date/time (UTC): 2026-12-11T21:47:50Z to 2026-12-11T21:48:07Z.
+- Run/cycle/turn: Run 1 / Global Cycle 72 / Core Turn 1.
+- State: SUCCESS — GitHub Actions workflow run 48882775860, job java-safety.
+- Branch: community-development.
+- Source commit: 390c7c1aa6d01e06f54b998958c23d20b849811f.
+- Canonical runner: scripts/test-core-command-safety.sh; Git blob fd5ec7ecdbb4d11719ffdf6a3b638252a569fbb5.
+- Command: bash scripts/test-core-command-safety.sh.
+- Environment: GitHub Actions ubuntu-latest; Temurin Java 21.0.13+2.
+- Exit status: 0; exact blob identity verification and complete canonical runner passed.
+- Results: target 44 assertions / 10 scenarios; grants 1,088 / 16; queue 6 scenarios; adapter 5; admission 62 / 7; dispatch 50 / 8; latch 28 / 5; recovery 48 / 12.
+- Raw output: exact stdout and job logs retained in GitHub Actions run logs: https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48882775860. No local raw-log mirror is claimed.
+- Evidence limits: exact-commit CI synthetic evidence only. No local PowerShell collector execution; no live bridge, network, game/account, or device test.
+
