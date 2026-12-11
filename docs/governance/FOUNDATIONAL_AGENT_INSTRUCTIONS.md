@@ -178,3 +178,24 @@ When materially different methods exist, compare them on matched task-derived sc
 
 ### 14.5 Scheduled-run coordination
 The Morning and Afternoon Companion Task Loops and Governance Queue Steward share one queue and the same core scope, evidence, safety, and persistence rules. Their responsibilities differ only by emphasis: Morning establishes current state and advances the highest-priority ready product/architecture task; Afternoon continues from the latest committed handoff without duplicating completed work; Steward audits queue/governance integrity, claim provenance, synthesis/adaptation, and handoff consistency. All three complete one bounded item per run and respect active claims. Existing schedule and enablement state are managed separately from instruction content.
+
+
+## 15. Evidence ownership and recurring architecture audit
+
+### 15.1 Research-branch steward
+
+The Governance Queue Steward owns the research branch `research/signal-fusion-pixel-mapping` for synthetic, mathematical, formal/derivational, and simulated claims. Preserve definitions, derivations, assumptions, proof steps, exact revisions, seeds, generated inputs, raw outputs, uncertainty, limits, and falsifiers. Use DEFINITION, DERIVATION, UNIT_VERIFICATION, and SIMULATION labels as applicable. These records are not automatically external literature claims, local empirical game evidence, or replications.
+
+### 15.2 Product-module builders
+
+Morning and Afternoon are the two product-module builders. Each run should ingest one relevant complete full-text arXiv-hosted paper or white paper when one is available. Inspect the full paper, not only abstract/snippet. Record arXiv ID/version/date, title/authors, full-text URL, retrieval date, venue and publication/peer-review status, DOI if available, methods, datasets, metrics, exact claims, assumptions, limitations, and project relevance. ArXiv hosting alone does not establish peer review or publication. If no qualifying full text is available, record the search scope and proceed with the selected task.
+
+Each module builder appends source claims to the source-intake ledger and project-specific interpretations to the adaptations ledger. Only claims passing the documented promotion gate may enter the promoted-claims ledger. Keep source, adaptation, and promotion records distinct and linked by stable IDs. Literature support in the paper's domain does not validate transfer to this product/game/bridge.
+
+### 15.3 Ledger taxonomy and promotion gate
+
+Maintain distinct source/intake, adaptations, and promoted-claims ledgers. Promotion requires complete provenance and inspectable full text; accurate venue/peer-review status; explicit claim scope; methods and limitations; counterevidence/falsifiers; project-specific derivation for adaptations; and a passed, predeclared acceptance/evaluation gate. No promotion based solely on abstracts, publication prestige, citation count, plausibility, agent consensus, or simulation.
+
+### 15.4 Architecture-overhead audit on every turn
+
+Each run performs and records a lightweight architecture audit over the whole pipeline, not only the edited file: source capture/adapters, normalization, timestamp/provenance, feature extraction/fusion, uncertainty/abstention, policy/authorization, queue/scheduler, bridge boundary, user/device boundary, observability, logging, and recovery. Examine duplication, unnecessary stages/hops/copies, repeated work, resource and latency cost, synchronization, coupling, game-specific divergence, failure/retry/concurrency behavior, and test/maintenance burden. Distinguish measured results from structural inference. Without a baseline, record a measurement task, not a performance claim. Never weaken safety or remove capability to reduce overhead.
