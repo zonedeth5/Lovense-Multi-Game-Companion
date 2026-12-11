@@ -14,6 +14,8 @@ public final class CommandDispatchGateTest {
         dispatchesOnlyAfterAllCurrentChecksPass();
         rejectsReceiptBoundToDifferentIntentWithoutAdapterCall();
         rejectsExpiredGrantAtExclusiveBoundaryWithoutAdapterCall();
+        rejectsGrantThatExpiresDuringSnapshotRefresh();
+        rejectsSessionChangeDuringSnapshotRefresh();
         rejectsStaleOrChangedTargetWithoutAdapterCall();
         rejectsChangedBridgeSessionWithoutAdapterCall();
         rejectsUnavailableProvidersAndClockWithoutAdapterCall();
@@ -79,6 +81,41 @@ public final class CommandDispatchGateTest {
         check(result.rejection() == CommandDispatchGate.Rejection.GRANT_EXPIRED,
                 "expiry boundary has stable rejection");
         check(calls.get() == 0, "expired grant never invokes adapter");
+    }
+
+    private static void rejectsGrantThatExpiresDuringSnapshotRefresh() {
+        Fixture fixture = fixture(125_000_000_000L, 231L);
+        CommandAdmissionQueue.QueuedCommand queued = admit(fixture, "dispatch-expiry-race", "toy-A");
+        AtomicInteger calls = new AtomicInteger();
+        var result = gate(fixture, () -> 231L, () -> {
+            fixture.clock().addAndGet(Duration.ofSeconds(2).toNanos());
+            return snapshot(fixture.clock().get(), "toy-A");
+        }, fixture.clock()::get).dispatch(queued, intent -> {
+            calls.incrementAndGet();
+            return CommandAdapter.Outcome.acknowledged();
+        });
+        check(!result.adapterInvoked(), "grant expiring during snapshot refresh blocks adapter");
+        check(result.rejection() == CommandDispatchGate.Rejection.GRANT_EXPIRED,
+                "expiry during refresh is detected at final dispatch check");
+        check(calls.get() == 0, "grant expiring during refresh never invokes adapter");
+    }
+
+    private static void rejectsSessionChangeDuringSnapshotRefresh() {
+        Fixture fixture = fixture(127_000_000_000L, 232L);
+        CommandAdmissionQueue.QueuedCommand queued = admit(fixture, "dispatch-session-race", "toy-A");
+        AtomicLong session = new AtomicLong(232L);
+        AtomicInteger calls = new AtomicInteger();
+        var result = gate(fixture, session::get, () -> {
+            session.incrementAndGet();
+            return snapshot(fixture.clock().get(), "toy-A");
+        }, fixture.clock()::get).dispatch(queued, intent -> {
+            calls.incrementAndGet();
+            return CommandAdapter.Outcome.acknowledged();
+        });
+        check(!result.adapterInvoked(), "session change during snapshot refresh blocks adapter");
+        check(result.rejection() == CommandDispatchGate.Rejection.BRIDGE_SESSION_MISMATCH,
+                "session is re-read after snapshot refresh");
+        check(calls.get() == 0, "changed session never invokes adapter");
     }
 
     private static void rejectsStaleOrChangedTargetWithoutAdapterCall() {
