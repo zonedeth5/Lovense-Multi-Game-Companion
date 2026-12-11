@@ -51,6 +51,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-OW2-POLICY-003 | P1 | After the user submits the clarification request, record and assess Blizzard's complete written response against each proposed source/output combination. | BLOCKED | TASK-OW2-POLICY-002 | User supplies sanitized sent request and complete response/case reference; map each answer to permitted/prohibited/conditional/unknown; keep live features disabled until reviewed. |
 | TASK-OW2-ARCH-001 | P1 | Reconcile Overwatch 2 event envelope/provider lifecycle draft with the shared core adapter contract. | READY | TASK-CORE-002; TASK-OW2-SRC-001 | Versioned compatible contract, lifecycle/error/health model, compatibility tests and migration notes; preserve game-specific semantics. |
 | TASK-OW2-TEST-001 | P2 | Create deterministic synthetic Overwatch 2 provider fixtures and offline contract test harness. | READY | TASK-OW2-ARCH-001 | Reproducible fixture suite covering normal, missing, unknown, duplicate, stale, ordering, unavailable, reconnect, privacy and bridge rejection cases; raw outputs retained. |
+| TASK-OW2-EXP-001 | P4 | Register and develop the monthly Overwatch visual-effects atlas and chronological walk-forward backtest. | PARTIALLY_COMPLETE | Offline media design is independent; authorized screenshot assets, monthly source chronology, and later implementation remain open | Experiment register, source/adaptation lineage, data dictionary, 24-month index, authorized screenshot/effect annotations, deterministic baseline, matched temporal comparison, leakage-safe monthly backtest, raw results, and limitations report. |
 | TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
 
@@ -495,3 +496,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Tests:** five offline parser tests passed from exact temporary copies of committed probe/test contents. No GitHub push workflow run was returned; no CI claim.
 - **Artifacts:** `modules/overwatch-2/sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md`; `poc/gep-status-probe/{probe.py,test_probe.py,README.md}`; source register OW2-SRC-015.
 - **Next:** user-run timestamped status JSON; explicit Overwolf retail-client mapping; written Blizzard response. Continue documentation/offline work only until those gates clear.
+
+
+### TASK-OW2-EXP-001 claim and progress — Run 1 / Global Cycle 60 / Module Cycle 48 / Turn 1
+
+- **Claim:** module-builder loop; date 2026-12-11 (clock-time precision not captured); bounded slice: register the offline visual-effects atlas/backtest experiment, inspect one full-text source, and create the chronological data dictionary/index.
+- **Status:** PARTIALLY_COMPLETE; design artifacts committed/readback to be verified; screenshot assets, full monthly patch audit, model implementation, and backtest remain open.
+- **Source:** OW2-SRC-016, Singh and Ray, arXiv:2506.22562v2 / IEEE Access, full text inspected; source-domain temporal tracklet methods only.
+- **Artifacts:** `modules/overwatch-2/experiments/EXPERIMENT_REGISTER.md`; `experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md`; `MONTHLY_SNAPSHOT_INDEX.csv`; `sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md`; `OW2-SRC-016`; `ADAPT-OW2-002`.
+- **Limits:** 24 months indexed (2025-01..2026-12); only 2026-12-08 official patch notes indexed this turn; 0 screenshots and 0 effect annotations ingested; no model/test/backtest executed.
+- **Next:** TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach one primary patch-note source per month, without inventing missing months/builds.
