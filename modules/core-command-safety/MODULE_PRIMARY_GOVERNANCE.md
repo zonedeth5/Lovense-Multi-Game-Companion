@@ -163,3 +163,5 @@ The focused queue test result is a local reconstruction check only. Local source
 - The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
 
 | 2026-12-11 | Run 1 / Cycle 50 | CORE-TST-010 | PASS on exact triggering commit; 44 target assertions / 10 scenarios; 1,088 authorization assertions / 16 scenarios; 5 queue scenarios | GitHub Actions run 48696121830; workflow commit 8837a3f24859ce453ee5be793dbcbc24cef3f407 | Verify follow-up explicit blob-hash CI run; then begin dispatch-time integration |
+
+| 2026-12-10 | Run 1 / Cycle 50 | CORE-TST-010 | SYNTHETICALLY_CHECKED / PASS; full runner plus separate queue harness; 44 target assertions, 1,088 grant assertions, 5 queue scenarios; seven exact Git blob identities checked in follow-up run | GitHub Actions runs 48696121830 and 48696192165; commits 8837a3f24859ce453ee5be793dbcbc24cef3f407 and 8130e4b282c0ecca04c3f0e40979ef9c773e3cbc | Implement dispatch-time validator wiring and serialized mock adapter boundary |
