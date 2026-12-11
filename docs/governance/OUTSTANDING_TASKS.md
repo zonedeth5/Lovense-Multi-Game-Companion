@@ -313,3 +313,8 @@ Append records below. Do not replace previous records.
 - It explicitly excludes hidden/tactical enemy intelligence and gameplay automation; distinguishes Blizzard permission from Overwolf technical support; labels all unresolved points UNKNOWN.
 - No external outreach was sent. Added TASK-OW2-POLICY-003 as BLOCKED pending the user's submission and receipt of Blizzard's written response.
 - All live game-derived haptics remain LIVE_DISABLED / OFFLINE_ONLY. No game/account/provider/device activity or live tests occurred.
+
+
+### Queue pointer correction — Run 1 / Cycle 45
+
+The earlier historical line naming TASK-OW2-POLICY-001 as the next eligible task is superseded by the Cycle 45 result. Current state: TASK-OW2-POLICY-002 COMPLETE; TASK-OW2-POLICY-003 BLOCKED pending user submission and receipt of Blizzard's written response. TASK-OW2-SRC-002 remains separately BLOCKED. No unblocked policy follow-up is currently eligible from this dependency chain.
