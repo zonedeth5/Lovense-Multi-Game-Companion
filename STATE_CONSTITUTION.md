@@ -183,3 +183,39 @@ Where multiple materially different approaches exist, compare them on common tas
 
 ### 16.4 Scope and authority
 This amendment applies to Overwatch 2 first and Fortnite Battle Royale Zero Build second. It does not authorize any additional game, live-game/account test, device actuation, new permission, production promotion, or core safety change. Existing research/production branch isolation and approval gates remain in force.
+
+
+## 17. User-authorized claim ownership, ledger routing, and architecture-overhead audit — 2026-12-11
+
+This amendment assigns distinct evidence responsibilities to the research-branch steward and the two product-module builders. It supplements Sections 13–16 and preserves all safety, scope, branch-isolation, and approval requirements.
+
+### 17.1 Research branch: synthetic, mathematical, and simulated claims
+
+The Governance Queue Steward owns the research branch `research/signal-fusion-pixel-mapping` and is responsible for synthetic, mathematical, formal/derivational, and simulated claims. This includes equations, invariants, mathematical bounds, toy models, synthetic data, simulator outcomes, adversarial scenarios, uncertainty analysis, dependence/time-alignment analysis, and falsification.
+
+Every such record must preserve its assumptions, definitions, derivation steps, exact source/code revision, seeds, generated cases, raw outputs, uncertainty, limitations, and falsifiers. Classify as DEFINITION, DERIVATION, UNIT_VERIFICATION, or SIMULATION as appropriate. Do not relabel these as EXTERNAL literature claims, local empirical game results, or replication. The research branch remains isolated from production.
+
+### 17.2 Product module builders: complete full-text arXiv research intake
+
+The Morning and Afternoon product-module builders each perform a bounded intake of one relevant complete, inspectable, full-text arXiv-hosted research paper or white paper per run when a suitable source exists. A search snippet or abstract alone is not a complete intake. If no qualifying source is available, record the search scope and continue the module task.
+
+For every source, record title, authors, arXiv identifier and version/date, full-text URL, retrieval date, publication venue and status, peer-review status, DOI where available, methods, datasets, metrics, exact claims, assumptions, limitations, caveats, and relevance. ArXiv hosting is a repository/version fact, not proof of peer review or formal publication. Never label an arXiv preprint as peer-reviewed or published unless independently verified.
+
+### 17.3 Separate source, adaptation, and promoted-claim ledgers
+
+Maintain three linked but distinct records:
+1. **Source/intake ledger:** faithful external claim, citation, provenance, version, publication status, methods, scope, limitations, and counterevidence.
+2. **Adaptations ledger:** source claim ID, project-specific interpretation, proposed feature/test/harness, derivation, assumptions, acceptance criteria, risks, and evidence status.
+3. **Promoted claims ledger:** only claims that pass a documented promotion gate.
+
+Preserve stable lineage IDs across the ledgers. Promotion requires complete inspectable provenance, accurate source/publication classification, a bounded claim whose scope is explicit, counterevidence and falsifiers, a project-specific derivation where adaptation is asserted, and a passed declared acceptance/evaluation gate. An externally supported principle may be promoted within the paper's actual domain without implying that its transfer to Overwatch 2, Fortnite Zero Build, or the Lovense bridge has been validated. Adaptation transfer remains separately unverified until project-specific evidence exists. Publication, citation count, plausibility, or simulation alone never qualifies a claim for promotion.
+
+### 17.4 Ownership separation
+
+The research steward develops and verifies synthetic/mathematical/simulation claims and may cross-reference module-builder source claims. Product builders ingest complete full-text external papers, append source records and adaptations, and submit eligible claims to the promotion gate. Neither role may collapse these evidence classes or silently overwrite source records.
+
+### 17.5 Architecture-overhead audit on every turn
+
+Every manual and scheduled turn includes a lightweight architecture-overhead audit across the full relevant pipeline: capture/source adapter, normalization, timestamps/provenance, feature extraction/fusion, confidence/abstention, policy/authorization, queue/scheduler, bridge adapter, user/device boundary, logging, and recovery.
+
+Record structural or measured evidence for duplicated transformations/state, unnecessary hops/copies, repeated parsing/polling, latency, compute/memory/I/O, synchronization, storage, maintenance/context overhead, coupling, interface mismatch, per-game divergence, failure propagation, retry/replay/concurrency hazards, observability gaps, and test burden. Separate measured findings from STATIC_REVIEW/INFERRED observations. Where no baseline exists, create a bounded measurement task rather than asserting overhead. Do not optimize by removing capability, weakening safety, or performing architecture rewrites solely to satisfy the audit. Log scope, evidence, risks, counterexamples, unresolved questions, and one next action.
