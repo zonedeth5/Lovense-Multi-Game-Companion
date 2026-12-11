@@ -172,3 +172,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 - The first audit's queue-reference assertion incorrectly expected two mentions. The queue correctly contains three intentional references: one active task row, one progress-history heading, and one next-action pointer. This is not a duplicate task registration.
 - The initial FAIL audit record is preserved unchanged. A fresh recursive audit will recheck queue row uniqueness and all artifact pointers.
+
+
+### Audit-parser correction — CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-02
+
+- The second audit's next-action parser expected the literal unformatted string `Next:`. The queue uses the Markdown label `**Next:**`; the exact next-action pointer `TASK-OW2-EXP-001.e` is present once. This is a parser false negative, not a missing queue action.
+- Both prior audit records remain preserved. A fresh audit will validate the exact pointer string directly.
