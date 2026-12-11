@@ -301,3 +301,20 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/counterexamples:** Manual import can introduce duplicate files or metadata omissions; hash checks mitigate exact duplicates but not semantic duplication. Rights review can be conservative, but an unverified “user-provided” label can conceal upstream restrictions. Do not optimize by removing provenance or policy gates.
 - **Disposition:** retain manual offline import as a candidate only; no architecture/schema/runtime change. EXP-OW2-001.f remains blocked until asset-specific rights and bounded retention/deletion rules are recorded.
 - **Next:** OW2-SRC-005 — document licensing, version, privacy, and retention constraints; then audit whether existing rights/provenance fields are sufficient without schema change.
+## ARCH-AUDIT-2026-12-11-OW2-008 — Public-source visual-to-event proof-of-concept pipeline
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1; branch community-development.
+- **Scope:** public source inventory -> private research cache -> frame/crop preparation -> object/ability detector -> optional OCR/metadata -> temporal tracking/event grouping -> confidence/abstention -> normalized module event -> mock consumer.
+- **Classification:** STATIC_REVIEW / INFERRED; no runtime/resource measurements.
+- **Findings:**
+  1. The killfeed task has a direct public dataset/model pair, reducing bootstrap effort. Its input contract is a top-right band crop; full-frame use would reduce effective object resolution. Keep crop preparation explicit and versioned.
+  2. The pretrained detector is a single-class locator, not an event semantic classifier. OCR, hero/ability attribution and temporal deduplication are separate stages and should not be hidden inside the detector adapter.
+  3. The 47/48-class dataset family is a candidate ability/event label source, but no public split methodology, class balance, source grouping, or duplicate policy was established. Dataset triage must precede model comparison.
+  4. Two related Roboflow dataset versions may overlap; exact/perceptual deduplication and source-group splits are required to avoid optimistic leakage.
+  5. Event-level evaluation is mandatory in addition to frame-level detection: a stable event interval, onset/offset, false events/minute and tIoU should be measured. Do not treat high frame mAP as end-to-end event success.
+  6. Keep media and model binaries in a private research cache; public Git stores metadata, hashes, code and aggregate results only. Rights status is UNREVIEWED_RESEARCH_ONLY under explicit user direction, not cleared.
+  7. Do not route visual inference through the Lovense bridge. Module output is a candidate normalized event consumed by a mock boundary until shared contract and later joint approval.
+- **Measured overhead:** NONE. Data transfer, storage, crop/inference latency, memory, CPU/GPU and event-processing overhead NOT_MEASURED.
+- **Risk/counterexample:** the killfeed test split has only 45 images and may contain correlated samples from two VODs; group independence is unknown. The 14k class labels may mix visual abilities and semantic outcomes. The pretrained scores may not transfer to current HUD scale or patch.
+- **Disposition:** retain modular POC plan; no schema/runtime changes and no live integration.
+- **Next measurement:** private download/hash/label audit and inference on held-out test images; then inspect ability dataset groups and build event-level evaluation.
