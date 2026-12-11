@@ -241,3 +241,15 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - Latest blobs: StopTargetValidator 8fab706237c58d6c454a245ed2c456856a1ea5c6; CommandDispatchGate 65752b2e68eb3d5b6bd1cec27899baac84736506; dispatch test 07599dcf315896c55d2631c486231151bdd79e5b; workflow a1e8bbe895efff01e4dcce143408a41792940ed0.
 - Residual: bridge-session generation read and adapter entry are not atomic; a lifecycle lock or adapter epoch check remains required before live transport. This slice remains offline-only.
 - Next remains CORE-POL-009.a — session-wide uncertainty latch; reconnect alone must not clear it.
+
+
+## Run 1 / Global Cycle 69 handoff — user-requested test collection
+
+- User request: create a dedicated user-requested tests ledger and a unified PowerShell collector that captures the canonical core safety test run into one artifact and can push it to Git.
+- Added: modules/core-command-safety/tests/USER_REQUESTED_TESTS_LEDGER.md; scripts/Collect-CoreSafetyTestResults.ps1.
+- Collector behavior: runs scripts/test-core-command-safety.sh via Bash; captures complete stdout/stderr, exit code, UTC times, source commit, runner blob, PowerShell/OS/Java/Javac versions; writes timestamped Markdown under tests/results/user-requested/; appends a summary to the ledger.
+- Optional delivery: -PushToGit checks clean starting worktree, community-development branch, and matching repository origin; stages only report and ledger; normal commit and non-force push. It does not email or handle mail credentials.
+- Evidence: both artifacts created and exact fetch-back verified. Test runner execution, PowerShell parsing, and Git push from a local checkout are NOT_RUN; no report output was generated in this bootstrap cycle.
+- No code/runtime, game, account, network, bridge, or device behavior changed or tested.
+- Architecture audit: one collection script reuses the existing canonical runner rather than duplicating Java compile/test logic. This avoids a second source of truth; no measured runtime or maintenance saving yet.
+- Next: user/local PowerShell invocation; inspect raw report and ledger entry; then decide whether to add a CI artifact-export path. Keep any Git push opt-in.
