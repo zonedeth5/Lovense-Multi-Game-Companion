@@ -132,12 +132,13 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 ### Scheduler expansion — TASK-CORE-001-D (Run 1 / Cycle 46)
 
 - [x] CORE-CON-007 — Define scheduler lifecycle, admission receipt, dispatch-time revalidation, bounded queue, Stop priority/pre-emption, adapter outcome taxonomy, uncertainty latch, and recovery. Artifact: `architecture/COMMAND_SCHEDULER_DESIGN.md` v1.0; design only.
-- [ ] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates.
+- [x] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Global Cycle 67; exact target + single-use grant + immutable receipt)
 - [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
 - [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
 - [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
+- [x] CORE-TST-012 — Add deterministic typed-admission integration tests for target freshness, exact grant binding/expiry/replay, provider/session failure, receipt binding, and queue-capacity grant preservation. (62 assertions / 7 scenarios; exact-commit CI PASS)
 
 Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or scheduler test executed. Cooldown and timeout policy values remain unresolved.
 
@@ -194,3 +195,14 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - **Branch correction:** first audit-ledger append was mis-targeted to default `main`; an additive erratum was fetched back on `main`, and the authoritative audit record is present on `community-development`. No implementation files were copied to `main`.
 - **Evidence boundary:** repository readback VERIFIED; local Java harness 5/5 and CI run 48809713503 SUCCESS; no live transport, bridge, game/account, or device verification.
 - **Next:** CORE-POL-007. Preserve all open parent outcomes and unresolved dispatch/recovery work.
+
+
+### TASK-CORE-001-D typed admission slice — Run 1 / Global Cycle 67 / Turn 1
+
+- [x] CORE-POL-007 — Added `ValidatedAdmissionPolicy` and `CommandAdmissionService`; admission maps ACTIVATE/FUNCTION_STOP to exact grant kinds, validates the current explicit target against a discovery snapshot, rejects invalid bridge-session generations, atomically consumes the exact-action grant once, and returns an immutable receipt binding command ID, grant ID/digest, target snapshot/generation, grant expiry, and bridge-session generation.
+- [x] CORE-TST-012 — Added seven deterministic offline scenarios (62 assertions): valid Stop receipt; activation-kind binding and mismatch rejection; stale/unknown target rejection without grant consumption; unavailable snapshot/invalid session fail-closed behavior; replay rejection across service instances; missing/expired grants; queue-full rejection without consuming the grant.
+- [x] Queue safety refinement — queue capacity is preflighted before invoking the one-shot admission policy; same-target Stop pre-emption is calculated before authorization but applied only after authorization succeeds. This prevents full-queue rejection from consuming a grant or pre-empting queued activations.
+- **RED:** GitHub Actions run 48821519020 failed as expected because `CommandAdmissionService` did not yet exist; the compile error identified the missing class. This is the test-first RED result.
+- **GREEN:** GitHub Actions run 48822727277 SUCCESS on commit 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e; exact Git blob identity checks passed; 44 target assertions / 10 scenarios, 1,088 grant assertions / 16 scenarios, 5 queue scenarios, 5 adapter scenarios, and 62 typed-admission assertions / 7 scenarios all passed.
+- **Verification limitation:** CI compiled and executed exact committed branch sources on Temurin Java 21.0.13+2; no separate local/container Java run was performed this turn. No live bridge, network, game/account, or device behavior.
+- **Not included:** dispatch-time revalidation, adapter dispatch wiring, one-in-flight serialization, cooldown/deadline numerical policy, uncertain-delivery latch, reconnect, and user recovery; these remain open.
