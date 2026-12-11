@@ -44,7 +44,7 @@ jobs:
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
           1e7c03114a871ee6768427d3ebc636c19d151718 src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
-          d5f11a60beb16581efc7455b0d499e773b91cf10 src/test/java/domain/command/CommandDispatchGateTest.java
+          07599dcf315896c55d2631c486231151bdd79e5b src/test/java/domain/command/CommandDispatchGateTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
           560fce6a3250d19ea9f64629c1b715e353ddc299 scripts/test-core-command-safety.sh
           EOF
