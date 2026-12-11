@@ -127,3 +127,11 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
 - Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
 - The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
+
+## Cycle 50 exact-commit execution results
+
+- Run `48696121830` (`Core Command Safety`, commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`) completed SUCCESS.
+- `scripts/test-core-command-safety.sh`: PASS; `StopTargetValidatorTest`: 44 assertions / 10 scenarios; `AuthorizationGrantValidatorTest`: 1,088 assertions / 16 scenarios.
+- Additional explicit `CommandAdmissionQueueTest`: PASS; 5 scheduler admission queue scenarios. All compilation used `javac -Xlint:all -Werror` on Temurin Java 21.0.13+2.
+- Follow-up run `48696192165` (commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`) completed SUCCESS and verified seven exact Git blob IDs using `git hash-object` before running tests.
+- This supersedes Cycle 49's NOT_RUN/BLOCKED result for CORE-TST-010. It does not establish dispatch, adapter, bridge, device, or live-game/account behavior.
