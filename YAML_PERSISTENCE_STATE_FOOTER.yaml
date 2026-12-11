@@ -103,3 +103,13 @@ yaml_persistence_state_footer:
     automation_updates: "THREE_SUCCESSFUL; ALL_PAUSED_STATE_PRESERVED"
     tests: "NOT_RUN"
     research_branch_files: "NOT_UPDATED_IN_THIS_TURN"
+
+  governance_ledgers:
+    adaptations: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+    promoted_claims: "docs/governance/PROMOTED_CLAIMS_LEDGER.md; no retroactive promotion"
+    architecture_overhead_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+    outstanding_migration_tasks: "docs/governance/OUTSTANDING_TASKS.md; GOV-CLAIM-001 through GOV-FOOTER-001"
+  current_turn_audit:
+    classification: "STATIC_REVIEW"
+    measured_performance: "NOT_RUN"
+    key_finding: "Separate source/adaptation/promotion ledgers add provenance steps; cost not measured; do not optimize without baseline"
