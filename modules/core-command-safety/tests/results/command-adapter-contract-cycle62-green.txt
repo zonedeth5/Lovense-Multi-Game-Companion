@@ -1,0 +1,8 @@
+Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; isolated temporary workspace.
+Command:
+javac -Xlint:all -Werror -d /tmp/core-cycle62/out /tmp/core-cycle62/src/domain/command/CommandAdmissionQueue.java /tmp/core-cycle62/src/domain/adapter/CommandAdapter.java /tmp/core-cycle62/src/domain/adapter/CommandAdapterContractTest.java
+java -ea -cp /tmp/core-cycle62/out domain.adapter.CommandAdapterContractTest
+Exit: 0
+Stdout: PASS: 5 typed adapter contract scenarios
+Stderr: empty
+Coverage: typed-intent pass-through; definite pre-delivery failure; API acknowledgement only; ambiguous delivery; malformed/reserved physical-completion outcome rejection.
