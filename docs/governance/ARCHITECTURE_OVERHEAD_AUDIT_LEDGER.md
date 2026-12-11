@@ -151,3 +151,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk:** Bounded-window acceptance depends on declared uncertainty radii; miscalibration can widen intervals and increase false corroboration. Synthetic game profile values are arbitrary fixture settings, not measured source clocks. Greedy assignment may differ from global optimal assignment.
 - **Disposition:** Preserve both fixed-offset and bounded-window alternatives; no production choice or runtime adaptation is justified. Require independently committed repeated batches and measured clock calibration before claims about actual sources.
 - **Next:** Evaluate sensitivity to miscalibrated uncertainty radii and one-to-many distractor ambiguity on a second independently committed salt; maintain game-specific strata.
+
+
+## CHK-AUDIT-2026-12-11-RSCH-001 — Recursive checklist and artifact-integrity audit
+
+- **Timing:** SECOND_TO_LAST_ACTION of Run 1 / Global Cycle 57 / Research Cycle 55 / Turn 4.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Checklist:** research/signal-fusion-pixel-mapping/WORK_CHECKLIST.md; blob 80e8e7756dc187dec366f11f5b64782e84432b59 at audit start.
+- **Tree:** one parent RSCH-TSA-001; ten unique child IDs .a–.j; eight checked and two open (.i recursive audit record and .j final root-footer fetch-back). Parent intentionally remains unchecked because required descendants are still open. No checked parent has open descendants.
+- **Integrity:** no duplicate child IDs; no orphan descendants; prior research checklist was absent at this path and was not overwritten. No previous checklist IDs or history were modified.
+- **Artifact fetch-back:** benchmark source, test source, predeclared protocol, comparison report, synthetic claim ledger, state file, checklist, process-improvement ledger, and architecture audit ledger all fetched back. Expected code/test/claim/state/checklist/process blobs matched exact recorded values; protocol/report and audit-ledger blob IDs were recorded at readback. The separate research and community-development branches remain isolated.
+- **Record uniqueness:** SYN-C57-001 occurs once; PI-2026-12-11-001 occurs once; ARCH-AUDIT-2026-12-11-RSCH-002 occurs once.
+- **Verification:** GitHub Actions run 48712654666 SUCCESS; 38 unit tests passed, including the exact predeclared 280-fixture run and salt-commitment/cardinality checks.
+- **Raw output limitation:** full JSON result is retained as a conversation-local artifact with recorded SHA-256; it was not committed to GitHub. No claim of repository backup for that raw JSON is made.
+- **Scope:** offline/synthetic only; no production changes, live game/account/network/capture/bridge/driver/device access, or actuation.
+- **Next:** final root YAML footer update and exact fetch-back; on the next turn reconcile .i/.j and parent completion before starting the next independent-salt sensitivity task.
