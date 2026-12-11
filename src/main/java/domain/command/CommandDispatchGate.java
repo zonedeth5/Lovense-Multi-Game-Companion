@@ -21,7 +21,8 @@ public final class CommandDispatchGate {
         BRIDGE_SESSION_MISMATCH,
         SNAPSHOT_UNAVAILABLE,
         TARGET_REJECTED,
-        ADAPTER_UNAVAILABLE
+        ADAPTER_UNAVAILABLE,
+        SESSION_UNCERTAIN
     }
 
     /** A denied result guarantees that the adapter was not invoked. */
@@ -49,17 +50,29 @@ public final class CommandDispatchGate {
     private final Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier;
     private final LongSupplier bridgeSessionGenerationSupplier;
     private final LongSupplier monotonicClock;
+    private final SessionUncertaintyLatch uncertaintyLatch;
 
     public CommandDispatchGate(
             StopTargetValidator targetValidator,
             Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
             LongSupplier bridgeSessionGenerationSupplier,
             LongSupplier monotonicClock) {
+        this(targetValidator, snapshotSupplier, bridgeSessionGenerationSupplier,
+                monotonicClock, new SessionUncertaintyLatch());
+    }
+
+    public CommandDispatchGate(
+            StopTargetValidator targetValidator,
+            Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
+            LongSupplier bridgeSessionGenerationSupplier,
+            LongSupplier monotonicClock,
+            SessionUncertaintyLatch uncertaintyLatch) {
         this.targetValidator = Objects.requireNonNull(targetValidator, "targetValidator");
         this.snapshotSupplier = Objects.requireNonNull(snapshotSupplier, "snapshotSupplier");
         this.bridgeSessionGenerationSupplier =
                 Objects.requireNonNull(bridgeSessionGenerationSupplier, "bridgeSessionGenerationSupplier");
         this.monotonicClock = Objects.requireNonNull(monotonicClock, "monotonicClock");
+        this.uncertaintyLatch = Objects.requireNonNull(uncertaintyLatch, "uncertaintyLatch");
     }
 
     /**
@@ -91,6 +104,10 @@ public final class CommandDispatchGate {
         }
 
         final StopTargetValidator.DiscoverySnapshot snapshot;
+        if (uncertaintyLatch.blocks(intent.kind())) {
+            return DispatchResult.reject(Rejection.SESSION_UNCERTAIN);
+        }
+
         try {
             snapshot = snapshotSupplier.get();
         } catch (RuntimeException unavailable) {
@@ -137,18 +154,26 @@ public final class CommandDispatchGate {
             return DispatchResult.reject(Rejection.GRANT_EXPIRED);
         }
 
+        if (uncertaintyLatch.blocks(intent.kind())) {
+            return DispatchResult.reject(Rejection.SESSION_UNCERTAIN);
+        }
+
         try {
             CommandAdapter.Outcome outcome = adapter.dispatch(intent);
             if (outcome == null) {
-                return DispatchResult.invoked(
-                        CommandAdapter.Outcome.uncertain("ADAPTER_OUTCOME_MISSING"));
+                return invokedOutcome(CommandAdapter.Outcome.uncertain("ADAPTER_OUTCOME_MISSING"));
             }
-            return DispatchResult.invoked(outcome);
+            return invokedOutcome(outcome);
         } catch (RuntimeException ambiguousFailure) {
             // Invocation began; do not retry or claim that no bytes were sent.
-            return DispatchResult.invoked(
+            return invokedOutcome(
                     CommandAdapter.Outcome.uncertain("ADAPTER_EXCEPTION_AFTER_INVOCATION"));
         }
+    }
+
+    private DispatchResult invokedOutcome(CommandAdapter.Outcome outcome) {
+        if (outcome.state() == CommandAdapter.DeliveryState.UNCERTAIN) uncertaintyLatch.markUncertain();
+        return DispatchResult.invoked(outcome);
     }
 
     private static boolean isSha256(String value) {

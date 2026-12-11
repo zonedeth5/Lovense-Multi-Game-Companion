@@ -15,6 +15,7 @@ public final class ValidatedAdmissionPolicy implements CommandAdmissionQueue.Adm
     private final Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier;
     private final Function<CommandAdmissionQueue.Intent, AuthorizationGrantValidator.AuthorizationGrant> grantSupplier;
     private final LongSupplier bridgeSessionGenerationSupplier;
+    private final SessionUncertaintyLatch uncertaintyLatch;
 
     public ValidatedAdmissionPolicy(
             StopTargetValidator targetValidator,
@@ -22,17 +23,29 @@ public final class ValidatedAdmissionPolicy implements CommandAdmissionQueue.Adm
             Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
             Function<CommandAdmissionQueue.Intent, AuthorizationGrantValidator.AuthorizationGrant> grantSupplier,
             LongSupplier bridgeSessionGenerationSupplier) {
+        this(targetValidator, grantValidator, snapshotSupplier, grantSupplier,
+                bridgeSessionGenerationSupplier, new SessionUncertaintyLatch());
+    }
+
+    public ValidatedAdmissionPolicy(
+            StopTargetValidator targetValidator,
+            AuthorizationGrantValidator grantValidator,
+            Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
+            Function<CommandAdmissionQueue.Intent, AuthorizationGrantValidator.AuthorizationGrant> grantSupplier,
+            LongSupplier bridgeSessionGenerationSupplier,
+            SessionUncertaintyLatch uncertaintyLatch) {
         this.targetValidator = Objects.requireNonNull(targetValidator, "targetValidator");
         this.grantValidator = Objects.requireNonNull(grantValidator, "grantValidator");
         this.snapshotSupplier = Objects.requireNonNull(snapshotSupplier, "snapshotSupplier");
         this.grantSupplier = Objects.requireNonNull(grantSupplier, "grantSupplier");
         this.bridgeSessionGenerationSupplier =
                 Objects.requireNonNull(bridgeSessionGenerationSupplier, "bridgeSessionGenerationSupplier");
+        this.uncertaintyLatch = Objects.requireNonNull(uncertaintyLatch, "uncertaintyLatch");
     }
 
     @Override
     public CommandAdmissionQueue.AdmissionReceipt admit(CommandAdmissionQueue.Intent intent) {
-        if (intent == null) return null;
+        if (intent == null || uncertaintyLatch.blocks(intent.kind())) return null;
 
         final StopTargetValidator.DiscoverySnapshot snapshot;
         final AuthorizationGrantValidator.AuthorizationGrant grant;
@@ -61,6 +74,7 @@ public final class ValidatedAdmissionPolicy implements CommandAdmissionQueue.Adm
         AuthorizationGrantValidator.CommandBinding binding =
                 new AuthorizationGrantValidator.CommandBinding("v1", intent.commandId(),
                         kind, target, intent.parametersDigest());
+        if (uncertaintyLatch.blocks(intent.kind())) return null;
         AuthorizationGrantValidator.ValidationResult authorization =
                 grantValidator.validateAndConsume(grant, binding);
         if (!authorization.accepted()) return null;

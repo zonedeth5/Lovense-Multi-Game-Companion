@@ -35,9 +35,10 @@ public final class SessionUncertaintyLatchTest {
         CommandAdmissionQueue.Intent activation = intent(
                 "blocked-activation", CommandAdmissionQueue.Kind.ACTIVATE, "toy-B");
         var activationGrant = grant(activation, "grant-blocked-activation", fixture.clock());
-        var blocked = fixture.service().submit(activation, activationGrant);
-        check(!blocked.accepted(), "latched session rejects activation on a different target");
-        check(fixture.service().size() == 0, "blocked activation never enters the queue");
+        var reconnectedService = service(fixture, fixture.latch());
+        var blocked = reconnectedService.submit(activation, activationGrant);
+        check(!blocked.accepted(), "latched session rejects activation on a different target after service reconstruction");
+        check(reconnectedService.size() == 0, "blocked activation never enters the queue");
 
         // Reusing the same grant through a fresh service/latch proves the
         // blocked admission did not consume its one-shot authorization.
