@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 public final class CommandDispatchGate {
     public enum Rejection {
         COMMAND_MISSING,
+        NO_PENDING_COMMAND,
         RECEIPT_MISSING,
         RECEIPT_MISMATCH,
         GRANT_EXPIRED,
