@@ -41,7 +41,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
 | TASK-OW2-BOOT-001 | P1 | First-time initialize Overwatch 2 module workspace, primary governance copy, custom instructions, source register, architecture, safety/policy assessment, test plan, and three-tier checklist. | COMPLETE | None | Workspace and required docs created/read back; G07 actual fixture artifacts/execution explicitly deferred to TASK-OW2-TEST-001; exact paths/pointers verified. |
 | TASK-FN-ZB-BOOT-001 | P1 | First-time initialize Fortnite Battle Royale Zero Build workspace and task-specific instruction set using approved templates. | READY | TASK-OW2-BOOT-001 | Module-specific documents, source register, mode-specific policy assessment, test plan, checklist, and queue children created and read back. |
-| TASK-OW2-SRC-001 | P1 | Confirm Overwatch 2 identity/Game ID and query current official Overwolf GEP aggregate and per-game feature health. | READY | TASK-OW2-BOOT-001 | Official game ID mapping and timestamped status payload retained; each required feature classified supported/partial/unavailable/unsupported/unknown. |
+| TASK-OW2-SRC-001 | P1 | Confirm Overwatch 2 identity/Game ID and query current official Overwolf GEP aggregate and per-game feature health. | CLAIMED | TASK-OW2-BOOT-001 | Official game ID mapping and timestamped status payload retained; each required feature classified supported/partial/unavailable/unsupported/unknown. |
 | TASK-OW2-POLICY-001 | P1 | Review exact Overwatch 2 source-to-output behaviors against current Blizzard policy and obtain authoritative clarification where ambiguous. | READY | TASK-OW2-SRC-001 | Per-feature source/output dossier with cited policy clauses, counterarguments, and explicit live disposition; no legal claim beyond evidence. |
 | TASK-OW2-ARCH-001 | P1 | Reconcile Overwatch 2 event envelope/provider lifecycle draft with the shared core adapter contract. | READY | TASK-CORE-002; TASK-OW2-SRC-001 | Versioned compatible contract, lifecycle/error/health model, compatibility tests and migration notes; preserve game-specific semantics. |
 | TASK-OW2-TEST-001 | P2 | Create deterministic synthetic Overwatch 2 provider fixtures and offline contract test harness. | READY | TASK-OW2-ARCH-001 | Reproducible fixture suite covering normal, missing, unknown, duplicate, stale, ordering, unavailable, reconnect, privacy and bridge rejection cases; raw outputs retained. |
@@ -254,3 +254,12 @@ Append records below. Do not replace previous records.
 - Policy disposition: live game-derived haptic feedback remains LIVE_DISABLED / REVIEW_REQUIRED; no legal conclusion.
 - Readback: all module artifacts and updated queue/footer were fetched from community-development; no application code, build, local tests, live game/account activity, provider connection, or device command performed.
 - Next bounded task: TASK-OW2-SRC-001.
+
+
+### TASK-OW2-SRC-001 claim — 2026-12-11
+
+- Status: CLAIMED / IN_PROGRESS; Run 1 / Cycle 43 / Turn 1.
+- Agent: ChatGPT inline executor; claim timestamp: 2026-12-11T00:56:00Z.
+- Bounded slice: establish the authoritative Overwolf GEP game ID mapping from official source repositories and attempt a timestamped read of the official production event-health endpoint for that ID.
+- Expected artifacts: source-register additions with pinned official repository revisions, identity/ID finding, status-query result or explicit blocker, and exact fetch-back verification.
+- Safety: documentation-only; no Overwolf client access, game launch, account operation, provider connection, live event capture, or device command.
