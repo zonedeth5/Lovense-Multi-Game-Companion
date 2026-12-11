@@ -156,3 +156,10 @@ Every candidate receives a stable ID and records:
 - **Cycle 48 evidence:** Source hash `51b6a5036d9d73c34b19565954250f197821b62d` and test hash `4ead0d04d4832e69ba72008e15f50f97d35a2669` matched fetched branch IDs; the exact pair compiled and passed 5 scenarios.
 - **Limit:** This establishes exact bytes only for those two files. It does not prove the full branch checkout, full runner, transport, or device behavior. Full runner remained NOT_RUN due clone/DNS failure.
 - **Status:** PROPOSED; local evidence-backed verification method, not yet promoted to a cross-project mandatory control.
+
+### PI-2026-12-10-008 — Cycle 50 adoption evidence
+
+- **Status:** ADOPTED_MODULE_LOCAL; automated CI gate added to `.github/workflows/core-command-safety.yml`.
+- **Implementation:** CI checks out the exact triggering commit, runs `git hash-object` against three production Java files, three test files, and the core runner script, and compares each result to the expected Git blob SHA before compiling/testing.
+- **Verification:** GitHub Actions run `48696192165` completed SUCCESS; all seven printed hashes matched expected values. Run `48696121830` independently passed the existing runner and separate queue harness.
+- **Scope:** Adopted for the core-command-safety module only. Cross-project promotion remains pending review. Git blob identity proves byte identity, not semantic correctness or live runtime behavior.
