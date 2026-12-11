@@ -340,3 +340,8 @@ The earlier historical line naming TASK-OW2-POLICY-001 as the next eligible task
 - Limitation: the policy adapter is an injected boundary, not yet wired to `StopTargetValidator` and `AuthorizationGrantValidator`; no dispatch-time revalidation, in-flight serialization, mock transport, uncertainty latch, recovery, cooldown, or deadline policy is implemented in this slice.
 - Repository code/test/results are committed; exact fetch-back and root footer update are pending at this queue-record point.
 - Next bounded slice: implement dispatch-time receipt/target/session revalidation and serialized typed adapter invocation with a mock outcome boundary; keep production adapter disabled.
+
+
+### Cycle 47 evidence correction
+
+The 5-scenario GREEN result is limited to a locally reconstructed source/test pair. Local Git-blob hashes did not match the fetched committed file blob IDs. The committed source and test were fetched back, but the byte-identical committed test execution and full branch runner remain NOT_RUN. Parent TASK-CORE-001-D remains CLAIMED; next implementation slice remains dispatch-time revalidation and serialized mock-adapter invocation, with exact-byte test execution tracked as an acceptance prerequisite.
