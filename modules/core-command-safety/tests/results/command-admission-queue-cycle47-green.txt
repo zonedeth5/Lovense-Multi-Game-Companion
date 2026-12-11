@@ -1,0 +1,11 @@
+Run 1 / Cycle 47 — GREEN phase
+Environment: OpenJDK 21.0.12.1; javac 21.0.12.1; Linux x86_64 container.
+Command:
+javac -Xlint:all -Werror -d /tmp/core-scheduler/out /tmp/core-scheduler/src/main/java/domain/command/CommandAdmissionQueue.java /tmp/core-scheduler/src/test/java/domain/command/CommandAdmissionQueueTest.java
+java -ea -cp /tmp/core-scheduler/out domain.command.CommandAdmissionQueueTest
+Exit: 0
+stdout:
+PASS: 5 scheduler admission queue scenarios
+stderr: empty
+Coverage: same-target Stop pre-emption; preservation of other-target FIFO; capacity 32 and rejection of item 33; duplicate ID reservation after dequeue; policy denial before queue insertion; signed monotonic expiry representation.
+Scope limitation: focused two-file harness only. Existing repository-wide runner and earlier validator tests were not rerun from a byte-identical branch checkout in this environment. No adapter, live bridge, device, game, or account test.
