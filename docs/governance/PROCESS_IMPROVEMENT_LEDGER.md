@@ -146,3 +146,13 @@ Every candidate receives a stable ID and records:
 - **Falsifiers/limits:** Arithmetic overflow and cross-session clock reuse still require explicit handling; this candidate does not validate any particular clock API's guarantees beyond the tested representation case.
 - **Status:** PROPOSED; module-local test-backed lesson, not promoted cross-project.
 - **Adoption scope:** Current scheduler module only pending review.
+
+### PI-2026-12-10-008 — Require Git blob identity before attributing test results to committed code
+
+- **Category:** TESTING_AND_EVALUATION; TOOLING_AND_AUTOMATION; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 1 / Cycle 47–48, TASK-CORE-001-D. A locally reconstructed test pair initially passed but its Git blob hashes differed from the committed source/test blobs.
+- **Problem:** A passing local reconstruction cannot establish that the exact committed bytes passed. Content drift can arise during manual reconstruction, line-ending changes, or omitted edits.
+- **Method:** Fetch the exact branch contents; stage those bytes unchanged; compute Git blob identity with `git hash-object`; compare against the fetched repository blob SHA; only then execute and attribute test results to the committed artifact. Retain expected and observed hashes, exact command, toolchain, raw output, and limitations.
+- **Cycle 48 evidence:** Source hash `51b6a5036d9d73c34b19565954250f197821b62d` and test hash `4ead0d04d4832e69ba72008e15f50f97d35a2669` matched fetched branch IDs; the exact pair compiled and passed 5 scenarios.
+- **Limit:** This establishes exact bytes only for those two files. It does not prove the full branch checkout, full runner, transport, or device behavior. Full runner remained NOT_RUN due clone/DNS failure.
+- **Status:** PROPOSED; local evidence-backed verification method, not yet promoted to a cross-project mandatory control.
