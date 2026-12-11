@@ -175,3 +175,15 @@ Every candidate receives a stable ID and records:
 - **Status:** PROPOSED_FOR_EVALUATION; operational instruction authorized by user; effectiveness NOT_YET_MEASURED.
 - **Adoption scope:** All three daily Companion Task Loop automations and manual continuations in this project.
 - **Implementation pointers:** STATE_CONSTITUTION.md#16; docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md#14; saved automations Morning, Afternoon, and Governance Queue Steward.
+
+
+### PI-2026-12-11-010 — Separate synthetic research claims from module external-paper intake and require per-turn architecture audit
+
+- **Category:** RESEARCH_AND_SOURCE_DISCOVERY; MATHEMATICAL_TRANSFORMS; TESTING_AND_EVALUATION; ARCHITECTURE_AND_DESIGN_PATTERNS; DOCUMENTATION_AND_REUSE.
+- **Origin:** Explicit user direction, 2026-12-11.
+- **Ownership:** Governance Queue Steward owns synthetic, mathematical, formal/derivational, and simulated claims on `research/signal-fusion-pixel-mapping`. Morning and Afternoon are product-module builders responsible for complete full-text arXiv-hosted paper intake relevant to their selected module task.
+- **Ledger separation:** External source/intake claims, project adaptations, and promoted claims must remain distinct linked ledgers. Source records preserve full provenance, version, venue and peer-review status, methods, datasets, exact claims, assumptions, limitations, and counterevidence. Adaptations record project-specific derivation, proposed implementation/tests, risks, and acceptance criteria. Promoted claims require a documented gate; arXiv availability, publication, citations, or simulation alone do not satisfy it.
+- **Research evidence:** Synthetic/math/simulation records preserve equations, derivations, assumptions, exact code revision, seeds, generated cases, raw outputs, uncertainty, limitations, and falsifiers. They are not external literature or empirical game validation.
+- **Architecture overhead:** Every turn audits the end-to-end pipeline for duplicated work/state, unnecessary hops/copies, repeated parsing/polling, resource/latency costs, synchronization, coupling, per-game divergence, failure/retry/concurrency hazards, observability, and test/maintenance burden. Findings must be labelled measured or static inference; without a baseline, create a bounded measurement task. No capability deletion or safety weakening for optimization.
+- **Evaluation status:** User-authorized operating process; no throughput, overhead reduction, or quality gain is claimed until measured.
+- **Adoption scope:** Morning, Afternoon, Governance Queue Steward, manual continuations.
