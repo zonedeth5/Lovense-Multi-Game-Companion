@@ -232,3 +232,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/counterevidence:** OCR noise/missing text, over-weighting text evidence, temporal penalties that harm some event classes, extra model/index complexity, and false continuity across unrelated effects. A deterministic/static baseline may suffice. No runtime abstraction or method promotion justified.
 - **Safety/policy:** no authorized screenshot/clip was available; no asset acquired or annotated. No live-game capture, hidden tactical inference, GEP, bridge, or device operation.
 - **Next:** obtain one user-provided or independently verified rights-cleared Overwatch screenshot/clip with explicit rights basis; then record provenance/hash and annotate only what the asset supports.
+
+
+## ARCH-AUDIT-2026-12-11-CORE-001 — Typed adapter outcome boundary
+
+- **Run / global cycle / turn:** Run 1 / Cycle 62 / Turn 2; branch `community-development`.
+- **Scope:** command intent -> admission policy -> bounded queue -> typed adapter boundary -> existing Lovense LAN transport; static review plus isolated adapter-contract test.
+- **Classification:** STATIC_REVIEW + DEFINITION + UNIT_VERIFICATION. No live transport, bridge, game, account, or device observation.
+- **Architecture finding:** the new `CommandAdapter` interface accepts the existing typed `CommandAdmissionQueue.Intent` rather than raw JSON. Its normalized outcome is one of DEFINITELY_NOT_SENT, API_ACKNOWLEDGED, or UNCERTAIN. The acknowledgement state cannot claim physical completion; the reserved code `PHYSICALLY_STOPPED` is rejected. This establishes a narrow type boundary only; no scheduler or production adapter call site is wired yet.
+- **Pipeline overhead:** no additional runtime hop exists until a scheduler invokes the interface. One source file and one test file add maintenance surface; CI now compiles and executes the contract test. No latency, CPU, memory, I/O, storage, or context-cost baseline is available.
+- **Measured results:** 5 adapter contract scenarios pass locally and in exact-commit CI run 48809713503. These are correctness checks, not performance measurements.
+- **Risks / counterexamples:** a future concrete adapter could misclassify an ambiguous exception as DEFINITELY_NOT_SENT; transport-specific evidence rules must constrain that mapping. Interface typing alone cannot enforce no-retry behavior in all implementations, dispatch serialization, receipt revalidation, or uncertainty-latch recovery.
+- **Disposition:** retain the interface as a transport-neutral contract; do not connect it to live Lovense transport in this slice. No optimization or capability reduction justified.
+- **Measurement task:** add a bounded offline dispatch-path baseline after scheduler wiring and mock transport exist; measure p50/p95 admission-to-adapter latency, queue wait, allocation/heap proxy, and one-in-flight contention under fixed synthetic load. No baseline can be measured yet.
+- **Next:** CORE-POL-007 typed admission integration; preserve dispatch-time revalidation and adapter invocation as separate later checklist items.
