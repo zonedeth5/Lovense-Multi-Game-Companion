@@ -367,3 +367,13 @@ The 5-scenario GREEN result is limited to a locally reconstructed source/test pa
 - Local environment: OpenJDK 21.0.12.1 and javac 21.0.12.1 available. /tmp/core-cycle48 contains only the exact queue source/test pair and compiled classes. github.com does not resolve in the container; no complete checkout exists. Connector fetch returns content to the conversation but does not stage files into the execution filesystem. Therefore the full repository runner was NOT_RUN; no claim of full-runner success.
 - Disposition: CORE-TST-010 remains NOT_RUN/BLOCKED on exact local staging of the remaining committed Java sources/tests. The runner's omission of CommandAdmissionQueueTest is an additional acceptance-coverage gap; fix it in a separate bounded task after baseline execution or include it in the test-runner correction. No source, runtime, game, account, bridge, or device behavior was changed or exercised.
 - Next: obtain a byte-preserving repository checkout/staging path, verify all Git blob IDs, then run the full runner and explicitly execute CommandAdmissionQueueTest; retain raw stdout/stderr and exit codes.
+### Cycle 50 — exact-commit CI verification
+
+- Added `.github/workflows/core-command-safety.yml` (commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`) to execute the existing repository runner unchanged and separately invoke `CommandAdmissionQueueTest` on Java 21.
+- GitHub Actions run `48696121830`, workflow `Core Command Safety`, run number 1, completed with conclusion `success` against exact triggering commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`.
+- Environment: Ubuntu 26.04 runner; Temurin Java `21.0.13+2`.
+- Existing `scripts/test-core-command-safety.sh`: PASS; `StopTargetValidatorTest`: 44 assertions across 10 scenarios; `AuthorizationGrantValidatorTest`: 1,088 assertions across 16 scenarios.
+- Separate queue harness: PASS; 5 scheduler admission queue scenarios.
+- Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
+- Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
+- The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
