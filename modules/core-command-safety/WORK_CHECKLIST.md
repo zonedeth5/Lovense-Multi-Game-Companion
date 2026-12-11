@@ -206,3 +206,13 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - **GREEN:** GitHub Actions run 48822727277 SUCCESS on commit 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e; exact Git blob identity checks passed; 44 target assertions / 10 scenarios, 1,088 grant assertions / 16 scenarios, 5 queue scenarios, 5 adapter scenarios, and 62 typed-admission assertions / 7 scenarios all passed.
 - **Verification limitation:** CI compiled and executed exact committed branch sources on Temurin Java 21.0.13+2; no separate local/container Java run was performed this turn. No live bridge, network, game/account, or device behavior.
 - **Not included:** dispatch-time revalidation, adapter dispatch wiring, one-in-flight serialization, cooldown/deadline numerical policy, uncertain-delivery latch, reconnect, and user recovery; these remain open.
+
+
+### Recursive checklist audit — Run 1 / Global Cycle 67 / Turn 1
+
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Checkbox inventory:** 45 task rows; 21 checked; 24 open.
+- **Stable IDs:** no duplicate checkbox IDs after historical completion references were normalized to narrative bullets; stable task history and completion details remain preserved.
+- **Parent/child integrity:** all five Tier-1 outcome parents remain open; no checked outcome parent has open descendants. No orphan child found in the inspected CORE-001-D scheduler subtree.
+- **Current task:** CORE-POL-007 and CORE-TST-012 checked; CORE-POL-008/009 and CORE-TST-007/008 remain open. TASK-CORE-001-D and parent TASK-CORE-001 remain PARTIALLY_COMPLETE.
+- **Next:** CORE-POL-008 dispatch-time revalidation; offline mock only.
