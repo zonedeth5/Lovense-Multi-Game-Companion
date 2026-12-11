@@ -134,7 +134,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [x] CORE-CON-007 — Define scheduler lifecycle, admission receipt, dispatch-time revalidation, bounded queue, Stop priority/pre-emption, adapter outcome taxonomy, uncertainty latch, and recovery. Artifact: `architecture/COMMAND_SCHEDULER_DESIGN.md` v1.0; design only.
 - [x] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Global Cycle 67; exact target + single-use grant + immutable receipt)
 - [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
-- [x] CORE-POL-008.a — Add service-enforced dispatch gate: verify full intent/receipt binding, exclusive grant expiry, current target snapshot/freshness, and bridge-session generation immediately before typed adapter invocation; fail closed without adapter call. DONE_LOCALLY / SYNTHETICALLY_CHECKED; CI 48832204106; 50 assertions / 8 scenarios; expiry/session recheck after discovery refresh.
+- [x] CORE-POL-008.a — Add service-enforced dispatch gate: verify full intent/receipt binding, exclusive grant expiry, current target snapshot/freshness, and bridge-session generation immediately before typed adapter invocation; fail closed without adapter call. DONE_LOCALLY / SYNTHETICALLY_CHECKED; CI 48833476239; 50 assertions / 8 scenarios; expiry/session recheck after discovery refresh.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
 - [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
@@ -229,3 +229,13 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - **Safety:** no live bridge/network/game/account/device operation; no actuation.
 
 - **Race-hardening supplement:** added expiry-during-snapshot-refresh and session-change-during-snapshot-refresh regressions. Run 48833059967 exposed the expiry-order defect; run 48833245397 exposed clock-error misclassification; final run 48833476239 passed all suites with 50 dispatch assertions / 8 scenarios. Residual session-transition/adapter-entry atomicity remains unproven and requires a future lifecycle lock or adapter epoch check.
+
+
+### Recursive checklist audit — Run 1 / Global Cycle 68 / Turn 1
+
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Checkbox inventory:** 46 task rows; 22 checked; 24 open.
+- **Stable IDs:** no duplicate checkbox IDs.
+- **Parent/child integrity:** all five Tier-1 outcome parents remain open; no checked outcome parent has open descendants. No orphan child found in the inspected TASK-CORE-001-D subtree.
+- **Current task:** CORE-POL-008.a checked and verified; parent CORE-POL-008 remains open for unresolved cooldown/deadline scope. CORE-POL-009 and CORE-TST-007/008 remain open. TASK-CORE-001-D and TASK-CORE-001 remain PARTIALLY_COMPLETE.
+- **Next:** CORE-POL-009.a session-wide uncertainty latch; offline mock only.
