@@ -398,3 +398,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - [ ] **GOV-FOOTER-001 — Reconcile root YAML footer pointers and counters with current constitution, branch roles, ledgers, and automation paused states.** Acceptance: schema preserved; no fabricated counters or statuses.
 
 - [ ] **GOV-FTN-BOOTSTRAP-001 — Initialize Fortnite Battle Royale Zero Build module workspace.** Existing `modules/fortnite-zero-build/AGENT_INSTRUCTIONS.md` and `WORK_CHECKLIST.md` were not found on community-development during this audit. Use the approved module templates, copy the role split and shared claim/audit pointers, and preserve Fortnite-specific event semantics. Acceptance: module governance, agent instructions, checklist, source register, test plan, safety/policy assessment, and handoff exist and are fetched back; no assumption of Overwatch equivalence.
+
+
+### GOV-FTN-BOOTSTRAP-001 progress — Run 1 / Cycle 1
+
+- **Claim:** GOV-FTN-BOOTSTRAP-001; bounded slice: initialize protected module baseline and task-specific operating instructions.
+- **Completed locally in repository:** `modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE.md`, `AGENT_INSTRUCTIONS.md`, `MODULE_BRIEF.md`, `MODULE_FOUNDATION.md`, `WORK_CHECKLIST.md`, and `TASK_HANDOFF.md` authored on `community-development`.
+- **Scope controls:** Fortnite Battle Royale Zero Build only; no standard-build assumptions; no Overwatch semantic inheritance; shared contracts only after semantic equivalence; offline/synthetic work only.
+- **New rule:** blocker-to-POC, minimal telemetry, concurrent-input simulation, and tensor/deep-learning only when it beats matched simpler baselines are included in module governance.
+- **Acceptance:** PARTIALLY_COMPLETE. Remaining: README, CHANGELOG, COMPATIBILITY, SOURCE_REGISTER, architecture overview/contracts, threat model, policy assessment, TEST_PLAN, process adoption map, queue reconciliation, footer, and exact fetch-back.
+- **Tests/CI/live validation:** NOT_RUN.
+- **Next:** create remaining module bootstrap docs and verify all paths.
