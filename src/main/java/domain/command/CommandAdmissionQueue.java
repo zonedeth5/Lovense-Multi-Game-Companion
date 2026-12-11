@@ -73,29 +73,54 @@ public final class CommandAdmissionQueue {
     private final Set<String> reservedCommandIds = new HashSet<>();
     private long nextEnqueueSequence;
 
+    /** A queue without a configured policy fails closed unless a per-submission policy is supplied. */
+    public CommandAdmissionQueue() {
+        this(intent -> null);
+    }
+
     public CommandAdmissionQueue(AdmissionPolicy admissionPolicy) {
         this.admissionPolicy = Objects.requireNonNull(admissionPolicy, "admissionPolicy");
     }
 
     public synchronized Submission submit(Intent intent) {
+        return submit(intent, admissionPolicy);
+    }
+
+    /** Per-submission policy keeps authorization context bound to this exact intent. */
+    public synchronized Submission submit(Intent intent, AdmissionPolicy policy) {
         if (intent == null) return reject(Rejection.INTENT_MISSING, List.of());
         if (!isValid(intent)) return reject(Rejection.INTENT_INVALID, List.of());
         if (reservedCommandIds.contains(intent.commandId())) {
             return reject(Rejection.COMMAND_ID_DUPLICATE, List.of());
         }
+        if (policy == null) return reject(Rejection.ADMISSION_DENIED, List.of());
+
+        List<String> preemptible = new ArrayList<>();
+        if (intent.kind() == Kind.FUNCTION_STOP) {
+            for (QueuedCommand command : pending) {
+                if (command.intent().kind() == Kind.ACTIVATE
+                        && command.intent().targetId().equals(intent.targetId())) {
+                    preemptible.add(command.intent().commandId());
+                }
+            }
+        }
+        // Capacity is checked before the policy consumes a single-use grant.
+        if (pending.size() - preemptible.size() >= MAX_PENDING_COMMANDS) {
+            return reject(Rejection.QUEUE_FULL, List.of());
+        }
 
         final AdmissionReceipt receipt;
         try {
-            receipt = admissionPolicy.admit(intent);
+            receipt = policy.admit(intent);
         } catch (RuntimeException policyFailure) {
             return reject(Rejection.ADMISSION_DENIED, List.of());
         }
         if (receipt == null) return reject(Rejection.ADMISSION_DENIED, List.of());
         if (!receiptMatches(intent, receipt)) return reject(Rejection.RECEIPT_MISMATCH, List.of());
-
         if (nextEnqueueSequence == Long.MAX_VALUE) {
             return reject(Rejection.INTENT_INVALID, List.of());
         }
+
         List<String> preempted = new ArrayList<>();
         if (intent.kind() == Kind.FUNCTION_STOP) {
             pending.removeIf(command -> {
@@ -105,10 +130,6 @@ public final class CommandAdmissionQueue {
                 return match;
             });
         }
-        if (pending.size() >= MAX_PENDING_COMMANDS) {
-            return reject(Rejection.QUEUE_FULL, preempted);
-        }
-
         QueuedCommand queued = new QueuedCommand(intent, receipt, nextEnqueueSequence++);
         reservedCommandIds.add(intent.commandId());
         pending.add(queued);
