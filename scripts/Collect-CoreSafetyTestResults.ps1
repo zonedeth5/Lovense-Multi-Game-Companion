@@ -54,16 +54,22 @@ if (Get-Command javac -ErrorAction SilentlyContinue) { $javacVersion = (& javac 
 $stdoutFile = [IO.Path]::GetTempFileName()
 $stderrFile = [IO.Path]::GetTempFileName()
 $testExitCode = 125
+$launchError = ""
 $startUtc = [DateTime]::UtcNow
 try {
     $process = Start-Process -FilePath (Get-Command bash).Source -ArgumentList @($runnerRelative) -WorkingDirectory $repoRoot -RedirectStandardOutput $stdoutFile -RedirectStandardError $stderrFile -NoNewWindow -Wait -PassThru
     $testExitCode = $process.ExitCode
+}
+catch {
+    $launchError = $_.Exception.Message
+    $testExitCode = 125
 }
 finally {
     $endUtc = [DateTime]::UtcNow
 }
 $stdout = if (Test-Path $stdoutFile) { Get-Content -Raw -LiteralPath $stdoutFile } else { "" }
 $stderr = if (Test-Path $stderrFile) { Get-Content -Raw -LiteralPath $stderrFile } else { "" }
+if ($launchError) { $stderr = ($stderr + [Environment]::NewLine + "COLLECTOR_LAUNCH_ERROR: " + $launchError).Trim() }
 Remove-Item -Force -ErrorAction SilentlyContinue $stdoutFile, $stderrFile
 
 $testState = if ($testExitCode -eq 0) { "PASS" } else { "FAIL_OR_NOT_COMPLETED" }
