@@ -23,7 +23,8 @@ public final class SessionRecoveryCoordinatorTest {
         snapshotMustRemainFreshAfterConfirmation();
         snapshotMustBeBoundToReestablishedSession();
         failedRecoveryCanBeRetried();
-        System.out.println("PASS: " + checks + " assertions across 11 recovery scenarios");
+        sessionChangeDuringFinalDiscoveryRefreshPreventsClear();
+        System.out.println("PASS: " + checks + " assertions across 12 recovery scenarios");
     }
 
     private static void rejectsRecoveryWhenNotLatched() {
@@ -252,6 +253,25 @@ public final class SessionRecoveryCoordinatorTest {
         var retry = f.service().recoverSession(outcome -> true);
         check(retry.recovered(), "a later explicit approval can retry recovery");
         check(!f.latch().isLatched(), "successful retry clears the latch");
+    }
+
+    private static void sessionChangeDuringFinalDiscoveryRefreshPreventsClear() {
+        Fixture f = latchedFixture();
+        reconnect(f);
+        AtomicInteger snapshots = new AtomicInteger();
+        Supplier<StopTargetValidator.DiscoverySnapshot> supplier = () -> {
+            StopTargetValidator.DiscoverySnapshot snapshot = f.snapshotSupplier().get();
+            if (snapshots.incrementAndGet() == 2) {
+                f.session().incrementAndGet();
+            }
+            return snapshot;
+        };
+        CommandAdmissionService service = new CommandAdmissionService(
+                f.validator(), f.grants(), supplier, f.session()::get, f.latch(), f.queue());
+        var result = service.recoverSession(outcome -> true);
+        check(result.rejection() == SessionRecoveryCoordinator.Rejection.SESSION_CHANGED_DURING_RECOVERY,
+                "session change during the final discovery refresh blocks latch clearing");
+        check(f.latch().isLatched(), "late session change leaves uncertainty latched");
     }
 
     private static Fixture latchedFixture() {

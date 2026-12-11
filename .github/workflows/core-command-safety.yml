@@ -47,7 +47,7 @@ jobs:
           ae696fb304464277361f0b04fa08fee204101226 src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           07599dcf315896c55d2631c486231151bdd79e5b src/test/java/domain/command/CommandDispatchGateTest.java
-          b01b3b95a0255c2acabc6164f30b76159da081a9 src/test/java/domain/command/SessionRecoveryCoordinatorTest.java
+          f0c3065d7461c8f93fd9c3e48f52acb079895536 src/test/java/domain/command/SessionRecoveryCoordinatorTest.java
           7c8f0c28ef1c0ee6f4cb1a3186a0eca26c7991d4 src/test/java/domain/command/SessionUncertaintyLatchTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
           fd5ec7ecdbb4d11719ffdf6a3b638252a569fbb5 scripts/test-core-command-safety.sh
