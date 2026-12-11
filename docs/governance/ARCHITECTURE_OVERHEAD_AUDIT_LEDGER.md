@@ -166,3 +166,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Raw output limitation:** full JSON result is retained as a conversation-local artifact with recorded SHA-256; it was not committed to GitHub. No claim of repository backup for that raw JSON is made.
 - **Scope:** offline/synthetic only; no production changes, live game/account/network/capture/bridge/driver/device access, or actuation.
 - **Next:** final root YAML footer update and exact fetch-back; on the next turn reconcile .i/.j and parent completion before starting the next independent-salt sensitivity task.
+
+## ARCH-AUDIT-2026-12-11-OW2-001 — Overwatch module scope inventory and literature adaptation
+
+- **Run / global cycle / module cycle / turn:** Run 1 / 58 / 46 / 1.
+- **Branch:** community-development.
+- **Scope:** Overwatch official source register -> workflow/feature inventory -> full-text literature note -> source claim registration -> adaptation ledger -> module checklist/handoff -> shared queue.
+- **Classification:** STATIC_REVIEW + EXTERNAL full-text literature inspection. No application runtime, build, test, CI, game, provider, account, bridge, or device measurement.
+- **Architecture path:** Source identity/status and policy are separate gates. The inventory adds no runtime layer; it maps candidate user workflows and documented fields to future adapter/UI/bridge boundaries. Paper content is stored once in a literature note and cross-referenced from the source register/adaptation ledger, avoiding repeated full-text duplication.
+- **Per-game divergence:** Overwatch semantics remain game-specific. The detailed feature page inspected is in the Native docs namespace; Electron enum/sample ID evidence does not prove exact current Overwatch 2 retail-client compatibility. No shared game semantics were inferred from Fortnite.
+- **Measured overhead:** NONE. CPU, memory, latency, bandwidth, storage, context cost, authoring time, and audit time NOT_MEASURED.
+- **Static findings:** Two documentation artifacts and two ledger updates add review/provenance overhead. Cross-references reduce duplicated content. No evidence supports collapsing source/policy/identity gates or introducing a new runtime abstraction.
+- **Safety/policy:** All game-derived haptics remain LIVE_DISABLED; hidden/tactical information remains excluded; device communication remains exclusively behind the shared bridge.
+- **Next:** OW2-OUT-002 source identity and availability verification; no runtime test without explicit test-specific authorization.
