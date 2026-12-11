@@ -354,4 +354,4 @@ The 5-scenario GREEN result is limited to a locally reconstructed source/test pa
 - Evidence: `modules/core-command-safety/tests/results/command-admission-queue-cycle48-exact-byte-green.txt`.
 - CORE-TST-009 is now checked as SYNTHETICALLY_CHECKED. CORE-TST-010 remains open because the full repository runner was NOT_RUN; clone attempt failed on container DNS resolution for `github.com`.
 - No live bridge/device/game/account operation.
-- Next bounded action: implement dispatch-time receipt/target/session revalidation and serialized typed mock-adapter invocation; preserve fail-closed behavior and keep production transport disabled. Numerical cooldown/deadline values remain unresolved and must not be invented.
+- Next bounded action: stage the exact remaining committed Java source/test files through the connected repository fetch, verify each Git blob hash, and run `scripts/test-core-command-safety.sh`; if it passes, proceed to dispatch-time receipt/target/session revalidation and serialized typed mock-adapter invocation. Keep production transport disabled. Numerical cooldown/deadline values remain unresolved and must not be invented.
