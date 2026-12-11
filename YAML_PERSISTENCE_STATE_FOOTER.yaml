@@ -102,7 +102,7 @@ yaml_persistence_state_footer:
     process_improvement_ledger: "PI-2026-12-11-010_APPENDED"
     automation_updates: "THREE_SUCCESSFUL; ALL_PAUSED_STATE_PRESERVED"
     tests: "NOT_RUN"
-    research_branch_files: "NOT_UPDATED_IN_THIS_TURN"
+    research_branch_files: "SYNTHETIC_MATH_SIMULATION_CLAIMS.md_CREATED_AND_STATE_YAML_UPDATED; FETCHBACK_VERIFIED"
 
   governance_ledgers:
     adaptations: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
@@ -113,3 +113,13 @@ yaml_persistence_state_footer:
     classification: "STATIC_REVIEW"
     measured_performance: "NOT_RUN"
     key_finding: "Separate source/adaptation/promotion ledgers add provenance steps; cost not measured; do not optimize without baseline"
+
+  latest_governance_migration:
+    community_development_commit: "3ef5c1d83fdde99b7edc9727d93d1d5fa8073756"
+    research_branch_commit: "b51527eac3e97095771f1ba7ee5e1bd3aa35a50b"
+    overwatch_module_docs: "AGENT_INSTRUCTIONS_WORK_CHECKLIST_MODULE_PRIMARY_GOVERNANCE_UPDATED_AND_FETCHBACK_VERIFIED"
+    fortnite_module: "MODULE_PATHS_NOT_FOUND; BOOTSTRAP_QUEUED_GOV-FTN-BOOTSTRAP-001"
+    exact_readback: "ALL_CHANGED_PATHS_LISTED_IN_2026-12-11_HANDOFF_FETCHED_BACK"
+    tests: "NOT_RUN"
+    ci: "NOT_RUN"
+    runtime_overhead_measurement: "NOT_RUN; STATIC_REVIEW_ONLY"
