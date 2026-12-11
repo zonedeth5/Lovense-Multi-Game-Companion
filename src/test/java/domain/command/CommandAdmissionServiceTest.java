@@ -120,7 +120,7 @@ public final class CommandAdmissionServiceTest {
         long now = 60_000_000_000L;
         AtomicLong clock = new AtomicLong(now);
         var intent = intent("stop-expired", CommandAdmissionQueue.Kind.FUNCTION_STOP, "toy-A");
-        var fixture = fixture(clock, () -> snapshot(now, "toy-A"), () -> 12L);
+        var fixture = fixture(clock, () -> snapshot(clock.get(), "toy-A"), () -> 12L);
         check(!fixture.service().submit(intent, null).accepted(), "missing grant must reject");
         var expired = grant(intent, "grant-expired", clock);
         clock.addAndGet(Duration.ofSeconds(5).toNanos());
