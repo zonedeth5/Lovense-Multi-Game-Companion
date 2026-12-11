@@ -352,3 +352,42 @@ TASK-OW2-EXP-001.f — ingest one user-provided or independently verified rights
 - OW2-EXP-001 remains open; .f–.j remain open; .f is blocked pending rights-cleared media. OW2-OUT-002 remains open with .b/.c unresolved.
 - Cycle 62 claim source, adaptation, promotion review, and architecture audit artifacts are present. No promoted claim or project-performance assertion was added.
 - Exact fetch-back of changed paths and final footer is the persistence gate; no runtime/test/live verification.
+
+
+
+
+## Run 1 / Global Cycle 65 / Overwatch Module Cycle 53 / Turn 1 — OW2-CLAIM-004
+
+### Turn-open compliance receipt
+- Current STATE_CONSTITUTION.md v1.3 fetched first from community-development — PASS.
+- Atomic read map, foundational instructions v1.1, queue, root footer, and process ledger fetched — PASS.
+- Overwatch module governance v1.0 and AGENT_INSTRUCTIONS.md fetched. Governance copy still cites an older constitution baseline; its protected prose was not changed. Compatibility migration remains a separate review item.
+- Module checklist, handoff, source register, experiment data dictionary/register, policy assessment, and adaptation/promoted-claims ledgers reviewed — PASS.
+- Task claim: OW2-CLAIM-004; bounded slice = full-text event-dataset survey intake and separate adaptation record — PASS.
+- Safety/policy: full-text literature review only; no game/account/media/provider/bridge/device operation — PASS.
+- Applicable skill: brainstorming not triggered; no new feature or schema behavior implemented. No code/test skill invoked because this slice is documentation-only.
+- One bounded action: append OW2-SRC-042 / OW2-LIT-004 / ADAPT-OW2-004 and audit architecture overhead — PASS.
+
+### Source intake
+- Paper: Kate Sanders and Benjamin Van Durme, A Survey of Video Datasets for Grounded Event Understanding, arXiv:2406.09646v1, submitted 2024-06-14; DOI 10.48550/arXiv.2406.09646.
+- Full text inspected. CVPRW 2024 workshop proceedings venue corroborated by author institutional publication listing. arXiv v1 and publication venue are recorded as separate facts.
+- Survey scope: 105 datasets; content/presentation/structure curation axes; semantic and temporal event-structure taxonomy; event extraction task families; ambiguity and uncertainty.
+- Source note: modules/overwatch-2/sources/OW2-LIT-004_GROUNDED_VIDEO_EVENT_DATASETS.md.
+- Source register: OW2-SRC-042.
+- Adaptation: ADAPT-OW2-004 proposes (not implements) optional compositional/hierarchical event sidecar metadata.
+- Promotion: NOT_ELIGIBLE; no rights-cleared Overwatch media, project replication, or evaluation. Promoted claims ledger unchanged.
+
+### Module disposition
+- No changes to existing data dictionary, schema, feature taxonomy, runtime, or experiment code.
+- EXP-OW2-001.f remains BLOCKED pending rights-cleared media; .g-.j remain open and no baseline/backtest result is claimed.
+- TASK-OW2-ARCH-001 remains dependency-blocked by TASK-CORE-002, which depends on completion of TASK-CORE-001-D. No core scheduler or bridge contract work was taken over in this turn.
+
+### Architecture-overhead audit
+- **ID:** ARCH-AUDIT-2026-12-11-OW2-006.
+- **Classification:** STATIC_REVIEW / INFERRED; no runtime measurements.
+- **Finding:** The current effect record already stores frame bounds and track identity. An optional event hierarchy sidecar could preserve relationships without duplicating media or changing the flat base schema, but it adds annotation fields and review burden. No measured evidence shows the gap is material.
+- **Measured overhead:** NONE; CPU/GPU, memory, latency, storage, annotation time, and indexing cost NOT_MEASURED.
+- **Disposition:** preserve the flat schema; defer sidecar pending rights-cleared multi-frame clips and annotation-agreement evaluation. No architecture rewrite or optimization claim.
+
+### Next bounded action
+TASK-OW2-EXP-001.f remains the next media-dependent experiment item. If rights-cleared media is unavailable, do not substitute live capture; advance the next independent eligible Overwatch source/architecture documentation item only after dependency and module-governance compatibility checks.
