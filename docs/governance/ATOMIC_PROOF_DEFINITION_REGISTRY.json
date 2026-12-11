@@ -1,0 +1,95 @@
+{
+  "registry": {
+    "name": "Atomic Proof and Definition Registry",
+    "short_name": "APDR",
+    "schema_version": "1.0.0",
+    "status": "ACTIVE_EMPTY_REGISTRY",
+    "authority": "STATE_CONSTITUTION.md v1.3; additive-only; no claim is promoted by registration",
+    "purpose": "Store exact, independently addressable definitions, typed variables, derivations, proof packages, and evidence manifests once; let footers, checklists, ledgers, and whitepapers cite immutable atomic pointers instead of repeating content.",
+    "canonicalization": "RFC 8785 JSON Canonicalization Scheme (JCS), UTF-8, no BOM, no trailing newline for hashed payloads; reject duplicate object keys, non-finite numbers, invalid Unicode, and values not representable by JCS.",
+    "hash_algorithm": "SHA-256",
+    "hash_domains": {
+      "record": "UTF8('APDR:RECORD:v1\\0') || JCS(record_payload)",
+      "leaf": "0x00 || raw_32_byte_record_digest",
+      "node": "0x01 || raw_32_byte_left_child || raw_32_byte_right_child",
+      "empty_tree": "SHA256(UTF8('APDR:EMPTY:v1\\0'))"
+    },
+    "merkle_construction": "Sort leaves by bytewise ascending UTF-8 record_id, then variant_id, then version; reject duplicate (record_id, variant_id, version) tuples. Build a deterministic RFC-6962-style tree: for n>1 split at the largest power of two strictly less than n; node-hash the left and right subtree roots. The root commits to this exact ordered record set and canonicalization version, not to truth, validity, authorship, or external availability.",
+    "atomicity": "A published registry snapshot is immutable. Additions create a new Git commit containing the complete new registry snapshot; never mutate a published record in place. One registry snapshot update must be one Git commit. Multi-file changes that must succeed together must be staged in one Git tree and committed once; if the connector cannot guarantee that operation, do not split the change into sequential file writes.",
+    "pointer_resolution": "Resolve only an exact immutable tuple: repository + commit SHA + path + record_id + variant_id + version + record_sha256. A branch name, tag, 'latest', filename alone, or mutable URL is not an atomic pointer. Fail closed on any mismatch, missing object, ambiguous match, unsupported canonicalization, or hash mismatch.",
+    "pointer_format": "apdr://<owner>/<repo>/<path>@<full_commit_sha>/<record_id>/<variant_id>/<version>?sha256=<64-lowercase-hex>",
+    "git_identity": "Record the Git commit SHA and Git blob SHA separately from record_sha256 and registry_merkle_root_sha256. Git object identity and APDR content identity are different commitments and must never be substituted for one another.",
+    "status_vocabulary": [
+      "DEFINITION",
+      "DERIVATION",
+      "OBSERVATION",
+      "SIMULATION",
+      "EMPIRICAL",
+      "EXTERNAL",
+      "PROPOSED",
+      "CHECKED",
+      "VERIFIED",
+      "FALSIFIED",
+      "SUPERSEDED"
+    ],
+    "status_rule": "Evidence class and verification state are orthogonal. Registration is not verification. A hash proves byte-level identity/integrity relative to a known digest; it does not prove semantic correctness, completeness, independence, reproducibility, or truth.",
+    "record_schema": {
+      "required": {
+        "record_id": "Stable semantic identifier; never reused for a different meaning.",
+        "variant_id": "Stable variant label; distinct formulations or scopes receive distinct variants.",
+        "version": "Immutable semantic version string; any meaning-changing edit creates a new version.",
+        "record_type": "DEFINITION | VARIABLE | DERIVATION | PROOF | EVIDENCE | WHITEPAPER | SPECIFICATION.",
+        "title": "Concise unambiguous label.",
+        "statement": "Exact normative or mathematical content; define all symbols and scope locally or point to exact dependency pointers.",
+        "evidence_class": "One or more of DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.",
+        "verification_state": "One of PROPOSED, CHECKED, VERIFIED, FALSIFIED, SUPERSEDED.",
+        "dependencies": "Ordered list of exact APDR atomic pointers; no floating references.",
+        "record_sha256": "SHA-256 digest of the canonical record payload excluding record_sha256 and any derived pointer fields."
+      },
+      "optional": {
+        "variables": "Typed variable declarations with symbol, canonical_name, type/domain, units, constraints, default (only if defined), and scope.",
+        "assumptions": "Explicit premises; each is itself a statement or exact pointer.",
+        "definitions": "Exact local definitions or exact pointers to reusable definitions.",
+        "derivation": "Numbered inference steps; each step identifies premises, inference rule, and resulting expression.",
+        "proof_obligations": "Unproven lemmas, side conditions, invariants, and required external facts.",
+        "proof_checker": "Checker/tool name, exact version or commit, command, environment, and raw result pointer.",
+        "tests": "Deterministic cases, expected result, observed result, and raw evidence pointer.",
+        "counterexamples": "Known counterexamples or adversarial cases; explicit NONE_RECORDED is allowed but not equivalent to exhaustive search.",
+        "falsifiers": "Observable conditions that would invalidate the claim.",
+        "limitations": "Scope exclusions, uncertainty, dependencies, and unverified assumptions.",
+        "provenance": "Creator, source URI or artifact pointer, retrieval date, source version, and extraction method where applicable.",
+        "supersedes": "Exact prior record pointers; history remains preserved.",
+        "notes": "Non-normative commentary, clearly separated from statement."
+      }
+    },
+    "standalone_proof_contract": {
+      "required_sections": [
+        "IDENTITY_AND_SCOPE",
+        "EXACT_CLAIM",
+        "SYMBOL_AND_VARIABLE_TABLE",
+        "DEFINITIONS_AND_ASSUMPTIONS",
+        "DEPENDENCY_POINTERS",
+        "DERIVATION_OR_PROOF_STEPS",
+        "PROOF_OBLIGATIONS",
+        "COUNTEREXAMPLES_AND_ADVERSARIAL_CASES",
+        "FALSIFIERS",
+        "VERIFICATION_METHOD_AND_EXACT_TOOL_VERSION",
+        "RAW_RESULTS_AND_REPRODUCTION_COMMAND",
+        "LIMITATIONS_AND_UNCERTAINTY",
+        "PROVENANCE"
+      ],
+      "acceptance_rule": "A proof is VERIFIED only when every required section is present or explicitly justified as not applicable, all dependencies resolve immutably, all proof obligations are discharged by valid derivations or a named sound checker under stated assumptions, raw results are preserved, and an independent replay or review passes. Otherwise retain PROPOSED or CHECKED with exact blockers. Simulation alone cannot verify a mathematical theorem or empirical claim."
+    },
+    "variable_definition_contract": "Every reusable variable must declare a unique symbol within its namespace, canonical name, type, domain, units or dimensionlessness, allowed range, nullability, scope, interpretation, and any invariants. Distinguish constants, parameters, state variables, observations, random variables, and derived quantities. State whether bounds are inclusive. Never infer units, defaults, or distributions.",
+    "variant_rule": "Use a new variant_id when assumptions, scope, semantics, units, quantifiers, or proof method materially differ. Use a new version when a record's content changes without changing its identity. Never overwrite prior versions or silently redirect an existing pointer.",
+    "citation_rule": "Cite the smallest sufficient exact record pointer immediately at the claim it supports. For whitepapers, cite section/claim-level records where possible and cite the whitepaper artifact separately. Every citation must resolve to a commit-pinned pointer and include the expected record digest.",
+    "privacy_rule": "Do not register secrets, credentials, personal sensitive data, or unnecessary identifiers. Keep large binaries/raw datasets outside the text registry and reference immutable content-addressed artifacts with declared access and retention.",
+    "initialization": {
+      "records": [],
+      "record_count": 0,
+      "registry_merkle_root_sha256": null,
+      "root_state": "UNINITIALIZED_EMPTY; compute the domain-separated empty-tree digest when the first canonical snapshot is generated.",
+      "note": "No pre-existing claim, variable, whitepaper, or proof has been imported or reclassified by this initialization."
+    }
+  }
+}
