@@ -29,8 +29,8 @@ public final class SessionRecoveryCoordinator {
 
     @FunctionalInterface
     public interface ExplicitUserConfirmation {
-        /** Present the unresolved outcome and return true only after explicit user approval. */
-        boolean confirm(SessionUncertaintyLatch.UnresolvedOutcome outcome);
+        /** Present every unresolved outcome and return true only after explicit user approval. */
+        boolean confirm(List<SessionUncertaintyLatch.UnresolvedOutcome> outcomes);
     }
 
     public record RecoveryResult(
@@ -72,8 +72,8 @@ public final class SessionRecoveryCoordinator {
 
         long sessionGeneration = -1L;
         try {
-            SessionUncertaintyLatch.UnresolvedOutcome unresolved = latch.unresolvedOutcome();
-            if (unresolved == null) return fail(Rejection.UNRESOLVED_OUTCOME_MISSING, sessionGeneration);
+            List<SessionUncertaintyLatch.UnresolvedOutcome> unresolved = latch.unresolvedOutcomes();
+            if (unresolved.isEmpty()) return fail(Rejection.UNRESOLVED_OUTCOME_MISSING, sessionGeneration);
 
             try {
                 sessionGeneration = bridgeSessionGenerationSupplier.getAsLong();
@@ -96,7 +96,7 @@ public final class SessionRecoveryCoordinator {
 
             StopTargetValidator.DiscoverySnapshot snapshot = readSnapshot();
             if (snapshot == null) return fail(Rejection.SNAPSHOT_UNAVAILABLE, sessionGeneration);
-            if (!targetValidator.validateDiscoverySnapshot(snapshot).accepted()) {
+            if (!targetValidator.validateDiscoverySnapshot(snapshot, sessionGeneration).accepted()) {
                 return fail(Rejection.SNAPSHOT_INVALID, sessionGeneration);
             }
             if (confirmation == null) {
@@ -131,7 +131,7 @@ public final class SessionRecoveryCoordinator {
             if (confirmedSnapshot == null) {
                 return fail(Rejection.SNAPSHOT_UNAVAILABLE, confirmedSession);
             }
-            if (!targetValidator.validateDiscoverySnapshot(confirmedSnapshot).accepted()) {
+            if (!targetValidator.validateDiscoverySnapshot(confirmedSnapshot, confirmedSession).accepted()) {
                 return fail(Rejection.SNAPSHOT_INVALID, confirmedSession);
             }
             if (!latch.isRecoveryInProgress()) {

@@ -40,7 +40,7 @@ jobs:
           848c8b1b8e15bc23ca8191ebd479175db4c392c1 src/main/java/domain/command/ValidatedAdmissionPolicy.java
           da79a2d1e4623639f09b54d1bf78c07501c2babd src/main/java/domain/command/CommandDispatchGate.java
           18d6b00274cc461d6d3b4877269ae3bbb4770c53 src/main/java/domain/command/SessionUncertaintyLatch.java
-          a7558be9667013ddd360fa0c26e8443b4dc77b6f src/main/java/domain/command/SessionRecoveryCoordinator.java
+          59b259a30f0d9b0def992d1465bb879611e34f4d src/main/java/domain/command/SessionRecoveryCoordinator.java
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
