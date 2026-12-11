@@ -23,7 +23,13 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 ## Tier 2 — Workstreams
 ### A. Sources and policy
-- [ ] FTNZB-SRC-001 Inventory official Epic/provider documentation.
+- [x] FTNZB-SRC-001 Inventory official Epic/provider documentation.
+  - [x] FTNZB-SRC-001.a Inventory Fortnite-specific GEP source identity, supported feature groups, and documented Zero Build signals. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §1.
+  - [x] FTNZB-SRC-001.b Inventory GEP lifecycle, discrete-event/game-info behavior, and DEV/PROD rollout caveats. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§1–2.
+  - [x] FTNZB-SRC-001.c Inventory provider health codes, status endpoints, and status-freshness limitations. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§1–2.
+  - [x] FTNZB-SRC-001.d Inventory Epic Support guidance and current Epic Terms relevant to third-party software/gameplay integrity. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§1, 3.
+  - [x] FTNZB-SRC-001.e Inventory Overwolf developer terms, undocumented API restrictions, and conditional platform-distribution obligations. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§1, 3.
+  - [x] FTNZB-SRC-001.f Reconcile source identity, deployment, health, policy, and local-runtime facts; preserve unknowns and falsifiers. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§2–5.
 - [ ] FTNZB-SRC-002 Verify exact source identity, availability, and supported event fields.
 - [ ] FTNZB-POL-001 Assess each source/output pair and live-use disposition.
 - [ ] FTNZB-SRC-003 Record licensing, privacy, versioning, retention, and limitations.
@@ -69,6 +75,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 | FTNZB-OUT-001 | ACCEPTED_FOR_SCOPE_DEFINITION | VERIFIED | DEFINITION | FEATURE_INVENTORY.md records 12 user workflows, 22 features, exclusions, dependencies, and completion boundaries; it explicitly does not claim implementation or source/policy verification | FTNZB-OUT-002 |
 | FTNZB-OUT-002 | ACCEPTED_FOR_SOURCE_IDENTITY_AND_POLICY_DISPOSITION | VERIFIED; LIVE_USE_BLOCKED | EXTERNAL + SIMULATION | Official Overwolf Fortnite GEP identity/fields and Epic/Overwolf policy sources recorded; exact current provider health and local retail-client runtime mapping remain UNKNOWN; live GEP-to-haptic use remains blocked pending authoritative clarification; offline POC passed 8/8 fixtures | FTNZB-OUT-003 |
 | FTNZB-OUT-003 | ACCEPTANCE_STANDARD_DEFINED; USER_ACCEPTANCE_RESERVED | VERIFIED | DEFINITION | User-only final acceptance authority; hard gates; broad quality dimensions; Pareto comparison; candidate methods; offline acceptance evidence; JVG-FTNZB-001..006; final review packet | FTNZB-SRC-001 |
+| FTNZB-SRC-001 | COMPLETE_FOR_OFFICIAL_DOCUMENT_INVENTORY | VERIFIED | EXTERNAL | Eight official Epic/Overwolf documentation and source-code references inventoried with dates/versions, scope, limitations, deployment and health caveats, conditional platform terms, policy boundaries, and unresolved falsifiers. Does not establish live health, client mapping, or permission. | FTNZB-SRC-002 |
 
 
 ## Governance and completion state
