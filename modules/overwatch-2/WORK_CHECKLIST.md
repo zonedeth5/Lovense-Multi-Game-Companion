@@ -119,9 +119,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 ### Recurring claim and architecture work — 2026-12-11
 
-- [ ] OW2-CLAIM-001 — Inspect one complete full-text arXiv-hosted paper relevant to an eligible Overwatch 2 task; record exact version and peer-review/publication status.
-- [ ] OW2-CLAIM-002 — Append source claims to the module source ledger and separate adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`; link stable IDs and preserve original records.
-- [ ] OW2-CLAIM-003 — Evaluate promotion eligibility against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not promote without all gate evidence.
+- [x] OW2-CLAIM-001 — Inspect one complete full-text arXiv-hosted paper relevant to an eligible Overwatch 2 task; record exact version and peer-review/publication status.
+- [x] OW2-CLAIM-002 — Append source claims to the module source ledger and separate adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`; link stable IDs and preserve original records.
+- [x] OW2-CLAIM-003 — Evaluate promotion eligibility against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not promote without all gate evidence.
 - [ ] OW2-ARCH-001 — Complete a per-turn end-to-end architecture-overhead audit; record measured versus static findings and one next action.
 
 ## Execution log — workflow and feature inventory
@@ -188,3 +188,13 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] Preserved 0 screenshot assets and 0 effect annotations; patch-note chronology is not VFX coverage.
 - [ ] OW2-EXP-001.f — authorized screenshot/clip ingestion and annotation remains open.
 - Retrieval limitation: direct page-open calls failed; evidence is official-domain indexed page results and visible dated retail patch-note excerpts. Full-page archival retrieval remains a follow-up if required.
+
+
+### Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1 — claim intake and media blocker
+- [x] OW2-CLAIM-001 — Inspected the complete 15-page arXiv:2610.14510v1 PDF (2026-10-10) and recorded version, venue/peer-review status as NOT_ESTABLISHED, methods, datasets, metrics, findings, limitations, and project relevance in sources/OW2-LIT-003_EVISTA_MULTIMODAL_TEMPORAL_RETRIEVAL.md.
+- [x] OW2-CLAIM-002 — Appended OW2-SRC-041 to SOURCE_REGISTER.md and ADAPT-OW2-003 to the separate shared adaptations ledger; lineage and non-transferability preserved.
+- [x] OW2-CLAIM-003 — Checked the promoted-claims gate. ADAPT-OW2-003 is NOT_ELIGIBLE because no Overwatch-specific media, implementation, or project evaluation exists; no claim was promoted.
+- [x] OW2-ARCH-001 — Per-turn architecture-overhead audit appended as ARCH-AUDIT-2026-12-11-OW2-005; all runtime/resource overhead remains NOT_MEASURED.
+- [ ] OW2-EXP-001.f — BLOCKED: no user-provided or independently verified rights-cleared screenshot/clip is available in the current workspace. No asset was downloaded, stored, or annotated. Continue only after authorized media and its rights basis are available; no live capture.
+- **Result:** claim intake/adaptation/promotion review complete; experiment media ingestion remains open; parent OW2-EXP-001 remains unchecked.
+- **Safety:** no game launch, account access, local process inspection, screen/audio capture, provider request, bridge call, or device actuation.
