@@ -11,7 +11,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 ## Tier 2 — Workstreams
 ### A. Source and policy
-- [ ] OW2-SRC-001 Inventory official Overwolf GEP documentation and exact supported-game identity.
+- [x] OW2-SRC-001 Inventory official Overwolf GEP documentation and exact supported-game identity.
 - [ ] OW2-SRC-002 Query current GEP event-status data for each required feature; preserve response and timestamp.
 - [ ] OW2-SRC-003 Review current Blizzard EULA, Overwatch-specific third-party software guidance, and precise proposed outputs.
 - [ ] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions.
@@ -67,3 +67,14 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
+
+
+## Execution log — source identity verification
+
+### Run 1 / Cycle 43 / Turn 1 — 2026-12-11
+- [x] Official Overwolf GEP supported-game type definition fetched from `overwolf/ow-electron-packages-types`, path `gep-supported-games.d.ts`, ref `main`, blob `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`; it defines `Overwatch = 10844`.
+- [x] Official Overwolf game-list type definition fetched from `overwolf/ow-electron-packages-types`, path `game-list.d.ts`, ref `main`, blob `c1d8414b4dbe6446659a42e7ad10659f41e30faf`; it separately defines `OverwatchPublicTestRegion = 21438`.
+- [x] Official Overwolf sample manifest fetched from `overwolf/events-sample-apps`, commit `d9b94954289a7d629502675a70d63f12bcc8e912`, blob `43183b20d9edd91af3fd41bf6a035f94b02ee89c`; the Overwatch consumer sample declares `game_targeting`, `game_events`, and launch events for ID 10844.
+- [ ] Current production status endpoint `https://game-events-status.overwolf.com/10844_prod.json` read and timestamped. BLOCKED: direct endpoint retrieval returned an access/internal error in the available web retrieval channel; no current state is asserted. Documentation's example JSON is illustrative, not a current observation.
+- Result: GEP identity/ID is VERIFIED as Overwolf's canonical `Overwatch` GEP ID 10844. The official sources inspected do not explicitly state that this ID maps to the current Overwatch 2 retail client rather than a legacy/other client variant; keep exact retail-client mapping UNKNOWN pending current client game-list evidence or Overwolf confirmation.
+- No game, account, Overwolf client, live provider, or device was accessed.
