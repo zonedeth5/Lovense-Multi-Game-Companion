@@ -139,10 +139,31 @@ public final class SessionRecoveryCoordinator {
             }
 
             List<String> cancelled = queue.cancelStaleSessionCommands(confirmedSession);
-            if (!latch.completeRecovery()) {
-                return reject(Rejection.RECOVERY_INTERRUPTED, confirmedSession, cancelled);
+
+            // Queue cancellation is bounded but synchronized; revalidate both
+            // snapshot freshness and session identity after that variable-latency step.
+            if (!targetValidator.validateDiscoverySnapshot(confirmedSnapshot, confirmedSession).accepted()) {
+                return fail(Rejection.SNAPSHOT_INVALID, confirmedSession, cancelled);
             }
-            return new RecoveryResult(true, null, confirmedSession, cancelled);
+            final long finalSession;
+            try {
+                finalSession = bridgeSessionGenerationSupplier.getAsLong();
+            } catch (RuntimeException unavailable) {
+                return fail(Rejection.BRIDGE_SESSION_UNAVAILABLE, confirmedSession, cancelled);
+            }
+            if (finalSession < 0) {
+                return fail(Rejection.BRIDGE_SESSION_UNAVAILABLE, finalSession, cancelled);
+            }
+            if (finalSession != confirmedSession) {
+                return fail(Rejection.SESSION_CHANGED_DURING_RECOVERY, finalSession, cancelled);
+            }
+            if (!latch.isRecoveryInProgress()) {
+                return reject(Rejection.RECOVERY_INTERRUPTED, finalSession, cancelled);
+            }
+            if (!latch.completeRecovery()) {
+                return reject(Rejection.RECOVERY_INTERRUPTED, finalSession, cancelled);
+            }
+            return new RecoveryResult(true, null, finalSession, cancelled);
         } catch (RuntimeException unexpected) {
             return fail(Rejection.RECOVERY_FAILED, sessionGeneration);
         }
@@ -157,8 +178,13 @@ public final class SessionRecoveryCoordinator {
     }
 
     private RecoveryResult fail(Rejection rejection, long sessionGeneration) {
+        return fail(rejection, sessionGeneration, List.of());
+    }
+
+    private RecoveryResult fail(
+            Rejection rejection, long sessionGeneration, List<String> cancelled) {
         latch.abortRecovery();
-        return reject(rejection, sessionGeneration, List.of());
+        return reject(rejection, sessionGeneration, cancelled);
     }
 
     private static RecoveryResult reject(
