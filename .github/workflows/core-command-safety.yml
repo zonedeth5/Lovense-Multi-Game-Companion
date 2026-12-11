@@ -33,12 +33,12 @@ jobs:
             printf '%s  %s\\n' "$actual" "$file"
             test "$actual" = "$expected"
           done <<'EOF'
-          daf44d4bb31efc7ac0877aa7fe0dd842d32d0048 src/main/java/domain/command/StopTargetValidator.java
+          8fab706237c58d6c454a245ed2c456856a1ea5c6 src/main/java/domain/command/StopTargetValidator.java
           699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
           e14c1e1b4dee0415755b2316b6b8cc34a86ab795 src/main/java/domain/command/CommandAdmissionQueue.java
           b46b7f4159d9b53e3209833774e037f58b26709a src/main/java/domain/command/CommandAdmissionService.java
           3a336014750daf68961ddcbe9fe6fef2ea32013f src/main/java/domain/command/ValidatedAdmissionPolicy.java
-          5d544afb37d14f2e5389fe5cc6126f9c8610a890 src/main/java/domain/command/CommandDispatchGate.java
+          65752b2e68eb3d5b6bd1cec27899baac84736506 src/main/java/domain/command/CommandDispatchGate.java
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
