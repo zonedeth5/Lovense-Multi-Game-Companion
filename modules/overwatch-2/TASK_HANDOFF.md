@@ -475,3 +475,37 @@ TASK-OW2-EXP-001.f remains the next media-dependent experiment item. If rights-c
 
 ### Next bounded action
 TASK-OW2-POC-001 / OW2-EXP-001.f2 — stage a small private subset of the killfeed dataset and ONNX checkpoint; inspect labels/metadata, pin hashes, and run the first offline inference baseline. No public media/weights commit.
+
+## Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1 — executable killfeed baseline
+
+### Orientation and compliance receipt
+- Current constitution v1.3 fetched first; protected foundation unchanged.
+- Atomic read map fetched next; foundational instructions, queue, root footer, Overwatch module governance/instructions, checklist, handoff, source register, and experiment register inspected.
+- Task ID and acceptance: TASK-OW2-POC-001 / OW2-EXP-001.f2; runner creation is a partial implementation, not task completion.
+- Applicable safety: offline-only local inference; no game/account/process/provider/bridge/device operation.
+- Full-text paper intake this turn: no new qualifying full text inspected; prior OW2-SRC-057 remains the most recent completed paper intake. This turn advances the executable POC.
+- One bounded action: add a reproducible runner and local bootstrap.
+
+### Implementation
+- Added `poc/killfeed-baseline/run_killfeed_baseline.py`.
+- Added pinned dependency file `poc/killfeed-baseline/requirements.txt`.
+- Added Windows wrapper `poc/killfeed-baseline/run_windows.ps1`.
+- Dataset pinned to revision `c00fbe7`, test split only; model pinned to `192d5a7`, ONNX file `killfeed.onnx`.
+- Runner downloads to local `assets/`, hashes every staged test file and model, parses pixel-coordinate COCO boxes from `metadata.jsonl`, runs CPU inference, and writes raw predictions, per-image CSV, summary metrics at IoU 0.50/0.75, and p50/p95 latency excluding first-call warm-up.
+- Dataset images are already cropped to the killfeed band; no second crop transform is applied.
+
+### Verification and limitations
+- Three files created on `community-development`; GitHub returned individual commit IDs.
+- Local syntax check, dependency installation, asset download, hash calculation, inference, and metric calculation NOT_RUN.
+- The current execution environment cannot resolve external hostnames; therefore no binary download or local inference was possible. Do not describe the model-card values as reproduced.
+- Split source-group independence remains UNKNOWN. Test set has only 45 images and 61 boxes; report raw counts and avoid broad generalization claims.
+- Output filenames and box coordinates are retained; no OCR or player-name extraction is implemented.
+
+### Architecture-overhead audit
+- Added a single local runner that owns acquisition, hash manifest, inference, and evaluation. It does not add a runtime module, duplicate bridge logic, or send device commands.
+- The pipeline remains dataset -> pinned model -> per-image inference -> one-to-one matching -> raw and aggregate outputs.
+- Structural cost: one local Python environment and a bounded output directory. Actual transfer time, CPU/GPU, memory, disk use, and inference latency NOT_MEASURED.
+- No architecture or schema changes.
+
+### Next bounded action
+Run the PowerShell wrapper in a network-enabled Windows checkout; inspect the exact outputs, verify hashes, and record raw TP/FP/FN and p50/p95 latency. Then continue with the 47/48-class ability/effect dataset audit.
