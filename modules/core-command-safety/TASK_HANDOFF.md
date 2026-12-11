@@ -142,3 +142,15 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 ### Cycle 47 evidence qualification
 
 The focused 5-scenario GREEN run was executed against a locally reconstructed source/test pair, not proven byte-identical to the committed branch files. Local Git-blob hashes differ from fetched repository blob IDs (source `f6d617c37d4cc2608cfd15a3e186964b627e8922` vs `51b6a5036d9d73c34b19565954250f197821b62d`; test `cd1324a5584925b49d4c9294c4f3615bf4e4ebde` vs `4ead0d04d4832e69ba72008e15f50f97d35a2669`). Keep implementation status DONE_LOCALLY, but committed test execution and CORE-TST-009 SYNTHETICALLY_CHECKED status are not established. Next verification must execute exact fetched bytes in a byte-identical checkout; full branch runner also remains NOT_RUN.
+
+
+## Run 1 / Cycle 48 handoff — exact committed-byte verification
+
+- Current task remains `TASK-CORE-001-D` CLAIMED / PARTIALLY_COMPLETE.
+- Cycle 47's unverified-reconstruction concern for the queue pair is resolved: fetched source blob `51b6a5036d9d73c34b19565954250f197821b62d` and test blob `4ead0d04d4832e69ba72008e15f50f97d35a2669` were staged in the isolated container; local `git hash-object` matched both exact repository blob IDs.
+- Focused exact-byte compile/test: OpenJDK/javac 21.0.12.1; `javac -Xlint:all -Werror`; `java -ea`; exit 0; `PASS: 5 scheduler admission queue scenarios`; stderr empty.
+- Raw output: `tests/results/command-admission-queue-cycle48-exact-byte-green.txt`.
+- CORE-TST-009 is now SYNTHETICALLY_CHECKED for this focused test pair.
+- CORE-TST-010 remains NOT_RUN: full `scripts/test-core-command-safety.sh` requires the remaining exact branch Java source/test files. Shallow clone failed because container DNS could not resolve `github.com`; no claim of full-suite success.
+- Dispatch-time receipt/target/session revalidation, adapter serialization, uncertainty handling, recovery, and live integration remain NOT_RUN. Cooldown/deadline numerical choices remain gated.
+- Next bounded action: implement dispatch-time revalidation and serialized typed mock-adapter invocation, while keeping production transport disabled; do not change unresolved cooldown/deadline policy.
