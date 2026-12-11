@@ -247,3 +247,13 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **New adaptation:** ADAPT-OW2-006 — detector-to-event pipeline and event-centric evaluation; PROPOSED / NOT_PROMOTED.
 - **Research status:** source inventory complete; 0 assets downloaded; 0 local inferences; 0 local replications; no accuracy/latency result established.
 - **Next:** OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline.
+
+## Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1 — killfeed baseline runner
+
+- [x] OW2-EXP-001.f2a — add a pinned, reproducible offline test-split runner and Windows one-command bootstrap.
+- **Artifacts:** `poc/killfeed-baseline/run_killfeed_baseline.py`; `requirements.txt`; `run_windows.ps1`.
+- **Runner contract:** downloads the pinned 45-image test split and `killfeed.onnx`; hashes staged files; runs CPU inference; writes per-image predictions, raw TP/FP/FN at IoU 0.50/0.75, p50/p95 latency excluding first-call warm-up, environment metadata, and SHA-256 manifest.
+- [ ] OW2-EXP-001.f2b — execute on a network-enabled local environment; inspect downloaded labels/images; retain raw output and verify hashes.
+- **Execution status:** runner committed; downloads and inference NOT_RUN in this session because external host resolution is unavailable. No performance result claimed.
+- **Safety:** offline files and local CPU inference only; no game process, account, provider, bridge, or device access.
+- **Next:** run `pwsh -File modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1` from a network-enabled Windows checkout.
