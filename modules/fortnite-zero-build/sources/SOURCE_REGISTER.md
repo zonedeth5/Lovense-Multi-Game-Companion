@@ -95,3 +95,11 @@ It tests documented mode signals and fail-closed cases only. It does not connect
 ## Cycle 5 official source inventory supplement
 
 The expanded official-source inventory, version/date metadata, deployment/health caveats, conditional Overwolf distribution terms, source/output boundaries, and unresolved questions are recorded additively in [OFFICIAL_SOURCE_INVENTORY_CYCLE5.md](OFFICIAL_SOURCE_INVENTORY_CYCLE5.md). This supplement does not replace the historical source entries or change the live-use disposition: current provider health and local client mapping remain UNKNOWN/NOT_VERIFIED; live GEP-to-haptic output remains UNKNOWN/BLOCKED.
+
+
+## Cycle 5 — source identity and field verification
+
+- Official identity cross-check: Overwolf Electron Fortnite GEP documentation, official `kGepSupportedGameIds.Fortnite=21216` enum, and official Fortnite sample manifest all independently identify game ID `21216`. The fetched enum and sample manifest blob identities are recorded in [SOURCE_IDENTITY_VERIFICATION_CYCLE5.md](SOURCE_IDENTITY_VERIFICATION_CYCLE5.md).
+- The Electron page lists 17 feature groups. The Zero Build-relevant field contract is `game_info.build_mode` (GEP 298.0; examples `Zero` / `Build`), `match.match_info.mode` (GEP 110.0; documented no-build examples), and `matchStart` / `matchEnd` (GEP 110.0; lifecycle only). Context-only fields and deprecated/irrelevant events are explicitly excluded from mode proof.
+- Current PROD and per-feature health remain UNKNOWN / NOT_RETRIEVED: the documented Fortnite status endpoint could not be retrieved in this session. No JSON health observation was obtained. Local provider version, retail-client mapping, and live event delivery remain NOT_RUN / NOT_AUTHORIZED.
+- See [SOURCE_IDENTITY_VERIFICATION_CYCLE5.md](SOURCE_IDENTITY_VERIFICATION_CYCLE5.md) for provenance, field semantics, source-version caveats, and acceptance boundaries.
