@@ -1,0 +1,4 @@
+huggingface_hub>=0.30,<2
+ultralytics==8.4.95
+onnxruntime>=1.20
+Pillow>=10
