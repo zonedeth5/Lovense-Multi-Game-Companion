@@ -66,3 +66,10 @@ Actual HTTPS handshake, phone endpoint, pairing/authorization, physical Stop beh
 - Verification limitation: the isolated container had no network access and no repository checkout. The local Java harness was reconstructed from the reviewed branch implementation and test cases; the committed GitHub files were fetched and reviewed, but the exact branch runner was not executed from a byte-identical clone. This is recorded as a verification limitation, not hidden.
 - Not covered: trusted UI issuance/proof of human action, durable or multi-process replay state, admission/scheduler integration, adapter dispatch, live bridge/device behavior, or live game/account behavior.
 - TDD result records are retained under `tests/results/target-validator-cycle40-*.txt`. The initial 50-error compiler transcript is summarized with representative stderr rather than copied in full; the 5-error shared-registry compile result and cross-validator clock-regression failure are retained as concise records; final green stdout is retained.
+
+
+## Scheduler acceptance plan — TASK-CORE-001-D (design only, Run 1 / Cycle 46)
+
+The scheduler design and required offline acceptance matrix are recorded in `../architecture/COMMAND_SCHEDULER_DESIGN.md`. No scheduler test has run. Implementation must cover invalid target/grant rejection, single grant consumption plus dispatch-time receipt/expiry/target revalidation, queue capacity 32, Stop priority and same-target pre-emption, FIFO, duplicate IDs, activation bounds, Stop-only sentinel mapping, cooldown/deadline boundaries after policy resolution, transport outcome normalization, uncertainty latch, no replay after reconnect, explicit recovery, and concurrency limits. Use synthetic fixtures and a mock adapter only; retain raw outputs and exact source/test identities.
+
+Current evidence: design definition only. Java implementation, compilation, tests, live adapter, bridge, and device behavior remain NOT_RUN.
