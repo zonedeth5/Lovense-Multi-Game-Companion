@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 54
   turn: "2"
   current_step: "Add five-method tensor benchmark and inventory bridge capabilities in both interface directions"
-  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; BRIDGE_CAPABILITY_MATRIX_ADDED; FINAL_REVISION_RUNTIME_VALIDATION_PENDING; RESEARCH_ONLY"
+  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; BRIDGE_CAPABILITY_MATRIX_ADDED; INITIAL_CI_FAILURE_DIAGNOSED_AND_PATCHED; RERUN_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
   latest_code_artifact_commit: "b0aa8b87b818d91d505a61b21d506a59f1d9b064"
   base_branch: "community-development"
@@ -38,13 +38,13 @@ yaml_persistence_state_footer:
       blob: "6fc7041fe5b3b4003e4f493ab73e658ac2860eff"
     - path: "research/signal-fusion-pixel-mapping/test_simulator.py"
       status: "COMMON_BASIS_EDGE_CASE_TESTS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
-      blob: "85aa5fbe4ababa4c087e657df9e64ade04463451"
+      blob: "b65a72ffe55c967b434e354835064d691c409ab4"
     - path: "research/signal-fusion-pixel-mapping/FRONTIER_TENSOR_REVIEW.md"
       status: "LITERATURE_REVIEW_ADDED; FETCH_BACK_VERIFIED"
       blob: "48244c588d7942ca8a52a563d3d66547c3880632"
     - path: "research/signal-fusion-pixel-mapping/five_method_tensor_benchmark.py"
       status: "FIVE_METHOD_SIMULATION_HARNESS_ADDED; CORRELATED_STRESS_AND_PAIRED_DELTAS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
-      blob: "0c2c156772822c40ead21ea100cb7169e6afb718"
+      blob: "f6572a93029918ccaf940b96af058e3f691e4dc9"
     - path: "research/signal-fusion-pixel-mapping/test_five_method_tensor_benchmark.py"
       status: "COMMON_BASIS_AND_PAIRED_SEED_TESTS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
       blob: "7115dcadac2df8e1adde72b14d040ecb80486170"
@@ -119,7 +119,10 @@ yaml_persistence_state_footer:
         - "Run synthetic fixture simulation"
       limitation: "Run predates common-basis correction and later paired/correlated benchmark edits; it does not validate the final revision"
     final_revision:
-      status: "NO CONFIRMED WORKFLOW RUN FOUND"
+      prior_run_id: 48699172471
+      prior_result: "FAILURE: 2 NameError failures due to removed random import; 1 assertion expected wrong common coverage"
+      repairs: "Restored random import; corrected expected common-basis coverage and weighted confidence"
+      status: "PATCHED; RERUN_PENDING"
   promotion:
     research_review: "ELIGIBLE"
     production_merge: "NOT_ELIGIBLE"
