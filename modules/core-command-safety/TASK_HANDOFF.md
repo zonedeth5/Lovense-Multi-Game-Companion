@@ -124,3 +124,16 @@ Next: TASK-CORE-001-D — integrate target and authorization policy gates into t
 - Unresolved: cooldown scope and Stop/cooldown interaction; queue/transport deadline values; transport cancellation; command-ID retention; trusted UI grant issuer; multi-process replay.
 - Evidence: DEFINITION / DERIVATION only. No scheduler code, build, scheduler test, adapter dispatch, device command, live bridge, game/account activity, or physical verification.
 - Next bounded task: implement deterministic scheduler with injected clock/snapshot provider/mock adapter, then add offline tests. Production adapter wiring remains disabled.
+
+## Run 1 / Cycle 47 handoff — TASK-CORE-001-D
+
+- Current state: bounded typed admission queue implemented locally and committed; parent scheduler task remains CLAIMED / PARTIALLY_COMPLETE.
+- New implementation: `src/main/java/domain/command/CommandAdmissionQueue.java`.
+- New test: `src/test/java/domain/command/CommandAdmissionQueueTest.java`.
+- Raw evidence: `tests/results/command-admission-queue-cycle47-red.txt`, `command-admission-queue-cycle47-green.txt`, and `command-admission-queue-cycle47-monotonic-mutation.txt`.
+- Focused result: 5 scenarios pass under OpenJDK 21.0.12.1 with `javac -Xlint:all -Werror`; no warnings or stderr. Initial missing-class compile failure and negative-monotonic-time mutation failure retained.
+- Queue semantics covered: pending bound 32; FIFO within priority; Stop priority; Stop pre-empts queued activation for same exact target only; other-target pending work retains FIFO; IDs remain reserved after dequeue; policy denial does not enqueue.
+- Boundary: `AdmissionPolicy` is an injected gate. Actual wiring to `StopTargetValidator` and `AuthorizationGrantValidator` is NOT_RUN. Receipt dispatch-time validation, bridge session generation check, one-in-flight serialization, adapter mock/outcome normalization, uncertainty latch, reconnect and recovery remain NOT_RUN.
+- Numerical cooldown and deadline choices remain unresolved; no values were invented.
+- Exact repository-wide runner / byte-identical branch build NOT_RUN in this container. Focused isolated source/test pair only. Live bridge, device, game, and account operations NOT_RUN.
+- Next step: implement dispatch-time receipt/target/session revalidation and serialized adapter invocation behind a typed interface and mock only; preserve fail-closed behavior and keep production transport disabled.
