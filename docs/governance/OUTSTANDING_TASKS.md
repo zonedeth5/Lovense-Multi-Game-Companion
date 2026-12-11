@@ -32,7 +32,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-A | P0 | Define typed Stop intent and explicit-target policy contract. | COMPLETE | TASK-CORE-BOOT-001 COMPLETE; TASK-CORE-001 contract review | Contract v1.0 defines typed intent, current explicit target, exact-action authorization, Stop sentinel, lifecycle/rejection states, and fail-closed uncertain outcomes; exact readback verified. |
 | TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | COMPLETE | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale/wildcard/duplicate targets rejected; valid explicit target accepted; 44 offline assertions and raw results retained. |
 | TASK-CORE-001-C | P0 | Implement exact-action, single-use authorization-grant validation and finite monotonic grant lifetime. | COMPLETE | TASK-CORE-001-B COMPLETE | Exact command/target/parameter grant binding; 5-second monotonic lifetime policy; atomic shared single-use replay; expiry, replay, concurrency, cache-capacity, and clock-regression tests recorded. |
-| TASK-CORE-001-D | P0 | Integrate target and authorization policy gates into typed Stop admission before adapter dispatch. | READY | TASK-CORE-001-C COMPLETE | No Stop intent can reach the adapter without one current explicit target and a valid single-use Stop authorization; rejection paths tested offline. |
+| TASK-CORE-001-D | P0 | Implement the shared bounded command scheduler, including typed admission, dispatch-time revalidation, Stop priority/pre-emption, adapter outcome normalization, and fail-closed recovery. | CLAIMED | TASK-CORE-001-C COMPLETE | Scheduler enforces v1 target/authorization gates, queue bound 32, priority/FIFO, duplicate/cooldown policy, dispatch-time receipt/target checks, serialized adapter boundary, and uncertain-delivery latch; deterministic offline tests and raw results retained. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
@@ -318,3 +318,14 @@ Append records below. Do not replace previous records.
 ### Queue pointer correction — Run 1 / Cycle 45
 
 The earlier historical line naming TASK-OW2-POLICY-001 as the next eligible task is superseded by the Cycle 45 result. Current state: TASK-OW2-POLICY-002 COMPLETE; TASK-OW2-POLICY-003 BLOCKED pending user submission and receipt of Blizzard's written response. TASK-OW2-SRC-002 remains separately BLOCKED. No unblocked policy follow-up is currently eligible from this dependency chain.
+
+
+### TASK-CORE-001-D claim — Run 1 / Cycle 46
+
+- Status: CLAIMED / IN_PROGRESS for one bounded design slice: define the broader shared command scheduler before implementation.
+- User direction: selected the broader scheduler/integration path rather than a standalone Stop admission gate.
+- Inputs: STATE_CONSTITUTION.md v1.2; command-intent contract v1.0; target validator; authorization validator/shared replay registry; core architecture and safety requirements.
+- Output: modules/core-command-safety/architecture/COMMAND_SCHEDULER_DESIGN.md v1.0.
+- Safety: design/documentation only; no adapter call, device command, live bridge, game, account, or physical test.
+- Unresolved: cooldown scope/Stop interaction; queue/transport deadlines; cancellation guarantees; command-ID retention; trusted UI grant issuer; multi-process replay.
+- Next: implement scheduler state machine and deterministic mock-adapter tests. No production dispatch path or physical commands.
