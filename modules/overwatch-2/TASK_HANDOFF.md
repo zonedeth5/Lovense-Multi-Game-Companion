@@ -69,3 +69,34 @@ No application code, local tests, build, game launch, account access, Overwolf r
 - https://www.blizzard.com/en-us/legal/bfbbb648-bcc6-4b78-a5c7-e2fe20c135df/blizzard-end-user-license-agreement
 - https://overwatch.blizzard.com/en-us/news/24173281/
 - https://us.forums.blizzard.com/en/overwatch/en/overwatch/t/unauthorized-third-party-software/213220
+
+
+## Run 1 / Cycle 45 / Turn 1 — TASK-OW2-POLICY-002
+
+### Turn-open compliance receipt
+- Current STATE_CONSTITUTION.md v1.2 fetched first from community-development — PASS.
+- Foundational agent instructions and atomic read map fetched — PASS.
+- Overwatch module primary governance v1.0 and custom agent instructions fetched — PASS; protected governance prose unchanged.
+- Queue, checklist, prior handoff, policy assessment, source register, and root footer fetched — PASS.
+- Current task/dependency checked; TASK-OW2-POLICY-002 claimed before drafting — PASS.
+- Policy/safety gate checked: no live GEP, game, account, or device access; no message submission — PASS.
+- Applicable skill invocation: no additional design/code skill required for a publisher inquiry draft; prior workflow skill context retained.
+- One bounded objective: prepare precise user-submittable policy clarification request — PASS.
+
+### Draft content
+- Added safety/BLIZZARD_POLICY_CLARIFICATION_REQUEST_DRAFT.md.
+- Questions cover documented Overwolf GEP third-party use, exact Overwatch 2 retail-client mapping for ID 10844, session/context cues, own kill/assist/death cues, mode differences, accessibility, required approvals/conditions, and private versus public distribution.
+- Proposed architecture is explicitly framed as intended, not implemented or approved: documented GEP only; no process memory, injection, hooking, game-file modification, traffic interception, anti-cheat interaction, or gameplay automation; haptic output routed via Lovense app bridge; hidden/tactical enemy information excluded; identifiers minimized; live feature disabled.
+- The draft distinguishes Blizzard policy authorization from Overwolf technical support and asks for controlling policy text/conditions.
+- No external message was sent. Draft is not evidence of permission.
+
+### Queue / checklist
+- TASK-OW2-POLICY-002 COMPLETE.
+- TASK-OW2-POLICY-003 BLOCKED until user submits and supplies Blizzard's complete written response.
+- Checklist OW2-POL-001 marked complete; response assessment remains unchecked.
+- All game-derived live haptics remain LIVE_DISABLED / OFFLINE_ONLY; hidden/tactical enemy intelligence remains REJECTED_LIVE.
+
+### Verification and limitations
+- Draft file created on community-development; fetch-back still pending at handoff write time.
+- No tests/builds/live verification were run; no game, account, Overwolf provider, or device was accessed.
+- No outreach was sent.
