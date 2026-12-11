@@ -93,3 +93,46 @@ The utility accepts labelled calibration rows keyed by a predeclared availabilit
 - Robust dependence modelling where screen and offline video share source frames.
 - Conformal risk control / selective prediction with explicit abstention costs.
 - Calibration under match/session distribution shift.
+
+
+### CLM-C55-005 — Temporal misalignment must be modelled rather than hidden by fusion
+
+**Source:** "Target Tracking in Asynchronous Sensor Networks Under Temporal Misalignment," IEEE Transactions on Signal Processing 74 (2026), pp. 1064–1078, DOI 10.1109/TSP.2026.3670489.
+
+**Source claim (paraphrase):** The paper studies fusion when sensor time offsets are uncertain and estimates offsets jointly with fusion using a logarithmic opinion pool in recursive estimation settings.
+
+**Evidence classification:** EXTERNAL (peer-reviewed publication metadata and abstract). Its target-tracking assumptions and results do not transfer automatically to game event detection.
+
+**Adaptation hypothesis:** Every future screen, audio, offline-video, and telemetry feature should carry capture timestamp, event-time estimate, clock domain, and uncertainty/age. A feature with unknown or stale temporal relation should be excluded or force abstention rather than being treated as simultaneous corroboration.
+
+**Implementation status:** Not implemented. The existing stale-source benchmark scenario merely removes channels; it does not model timestamp offsets. This claim therefore opens a new feature: timestamp-aware evidence alignment and stale-evidence rejection.
+
+**Falsifiers / acceptance:** Generate known offset patterns and jitter; compare naive arrival-time fusion, bounded-window alignment, and estimated-offset fusion on identical synthetic streams. Report false corroboration, missed events, delay, and abstention. Never infer actual game timing accuracy from synthetic clocks.
+
+### CLM-C55-006 — Selective prediction should be evaluated by risk among accepted cases and coverage
+
+**Source:** Hyun Kwon and Dae-Jin Kim, "Conformal selective prediction with cost aware deferral for safe clinical triage under distribution shift," Scientific Reports 16, Article 10016 (2026), DOI 10.1038/s41598-026-40637-w.
+
+**Source claim (paraphrase):** The paper combines calibrated probabilities, conformal sets, and a cost-aware deferral threshold, and reports risk/coverage behavior on temporally separated in-distribution and shifted clinical data.
+
+**Evidence classification:** EXTERNAL. The clinical cost matrix and reported effect sizes are not applicable to game-event costs without a separate user-approved utility model.
+
+**Adaptation hypothesis:** Report error among accepted decisions jointly with coverage/abstention and per-game/per-mask slices. A lower accepted-case error rate is not an improvement if coverage collapses or a critical game/event subgroup regresses.
+
+**Implementation status:** The mask-conditional utility can emit a prediction set and abstain on unknown or overly broad sets. No cost-optimized deferral threshold is implemented.
+
+**Falsifiers / acceptance:** Compare methods on identical held-out cases and report accepted-case risk, coverage, wrong-accepted count, abstentions, and adverse tails. Any scalar cost objective requires explicit game-specific costs approved by the user.
+
+### CLM-C55-007 — Online selective conformal methods require selection-aware calibration
+
+**Source:** Yajie Bao, Yuyang Huo, Haojie Ren, Changliang Zou, "CAP: A General Algorithm for Online Selective Conformal Prediction with FCR Control," Journal of Machine Learning Research 26 (2025), Article 287.
+
+**Source claim (paraphrase):** The paper studies conformal inference after online selection and develops calibration procedures intended to control false coverage-statement rate under adaptive selection.
+
+**Evidence classification:** EXTERNAL (peer-reviewed JMLR article).
+
+**Adaptation hypothesis:** If the eventual bridge filters events before emitting predictions, calibration must account for that selection process. A conformal guarantee established before filtering cannot automatically be assumed to survive adaptive selection.
+
+**Implementation status:** Design note only; no online selection-aware calibration code.
+
+**Falsifiers / acceptance:** Simulate selection based on score, modality mask, and recent history; compare naive post-selection coverage with a selection-aware method. Preserve chronological ordering and prevent calibration/test leakage.
