@@ -135,3 +135,13 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Additional explicit `CommandAdmissionQueueTest`: PASS; 5 scheduler admission queue scenarios. All compilation used `javac -Xlint:all -Werror` on Temurin Java 21.0.13+2.
 - Follow-up run `48696192165` (commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`) completed SUCCESS and verified seven exact Git blob IDs using `git hash-object` before running tests.
 - This supersedes Cycle 49's NOT_RUN/BLOCKED result for CORE-TST-010. It does not establish dispatch, adapter, bridge, device, or live-game/account behavior.
+
+## Adapter contract execution — Run 1 / Cycle 62
+
+- Test: `src/test/java/domain/adapter/CommandAdapterContractTest.java`; production contract: `src/main/java/domain/adapter/CommandAdapter.java`.
+- TDD RED: compiled the exact test against the existing typed intent dependency with the adapter interface absent; expected missing-symbol failure (20 compiler errors). Raw stderr SHA-256: `60cfbe58f4563601e6723e86f18345afdb0faffc920c2703d3c16e59e80e5a2c`.
+- GREEN: OpenJDK 21.0.12.1 / javac 21.0.12.1; `javac -Xlint:all -Werror`; `java -ea`; exit 0; 5 scenarios passed; stderr empty.
+- Scenarios: exact typed-intent pass-through; definite pre-delivery failure; API acknowledgement remains API-level; ambiguous delivery remains UNCERTAIN; malformed/reserved physical-completion outcome codes rejected.
+- Exact committed Git blob IDs: adapter `86a0a567f60002a191c2f4d4ac40541860d04987`; test `9a82e8d8461ecb4692ae2c696947361baa6f86dc`.
+- CI: GitHub Actions run `48809713503`, commit `8151782f69a6d4b1e68a1cc7108141d6b85f6436`, SUCCESS; exact blob check, existing core suite, queue harness, and adapter contract harness all succeeded.
+- Limits: no scheduler integration, live adapter, network request, bridge, game/account, or device operation. API acknowledgement is not physical completion.
