@@ -421,3 +421,11 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Agent instructions:** now bind to governance v1.1; v1.0 preserved unchanged.
 - **Evidence:** governance/process adaptation and feature inventory are DEFINITION/process records; repository writes await final exact fetch-back in this cycle. No tests, CI, source verification, live-game, account, bridge, or device tests were run.
 - **Next eligible checklist item:** FTNZB-OUT-002 — verify Zero Build profile/source identity and policy gates. This item is source/policy dependent and must be worked or precisely blocked; do not skip to later items.
+
+
+### FTNZB-OUT-002 — Verify Zero Build profile/source identity and policy gates
+- **Status:** READY; next eligible module checklist item in declared order.
+- **Parent:** MOD-FTN-ZB / FTNZB-OUT-002.
+- **Acceptance:** authoritative source identity and supported fields documented; source/output policy disposition explicit; unknowns and unavailable permissions recorded as blockers; no source or live compatibility claims without evidence; any independent offline POC split into additive child tasks.
+- **Dependencies:** FTNZB-SRC-001, FTNZB-SRC-002, FTNZB-POL-001.
+- **Next action:** inspect authoritative Epic/provider documentation and applicable policy sources; record source lineage and exact limitations.
