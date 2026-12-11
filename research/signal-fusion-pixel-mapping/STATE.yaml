@@ -3,11 +3,11 @@ yaml_persistence_state_footer:
   schema_version: "1.4"
   run: 1
   cycle: 54
-  turn: "1"
-  current_step: "Ingest frontier tensor literature, add five distinct fusion proxies, and correct common-evidence scoring"
-  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; FINAL_REVISION_RUNTIME_VALIDATION_PENDING; RESEARCH_ONLY"
+  turn: "2"
+  current_step: "Add five-method tensor benchmark and inventory bridge capabilities in both interface directions"
+  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; BRIDGE_CAPABILITY_MATRIX_ADDED; FINAL_REVISION_RUNTIME_VALIDATION_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_commit: "f877b88e5da84a6e7ef6c42435a2cd39f14abb7f"
+  latest_code_artifact_commit: "b0aa8b87b818d91d505a61b21d506a59f1d9b064"
   base_branch: "community-development"
   scope:
     games:
@@ -51,6 +51,9 @@ yaml_persistence_state_footer:
     - path: "research/signal-fusion-pixel-mapping/FIVE_METHOD_BENCHMARK_PROTOCOL.md"
       status: "SALTED_PAIRED_EVALUATION_PROTOCOL_ADDED; FETCH_BACK_VERIFIED"
       blob: "ec67cc023e43dabc9ef93360ce401de3baec0232"
+    - path: "research/signal-fusion-pixel-mapping/BRIDGE_CAPABILITY_MATRIX.md"
+      status: "DIRECTIONAL_FEATURE_INVENTORY_ADDED; FETCH_BACK_PENDING"
+      blob: "PENDING"
     - path: "research/signal-fusion-pixel-mapping/POLICY_OPTIMIZATION.md"
       status: "DESIGN_AND_DERIVATION_ONLY; FETCH_BACK_VERIFIED"
       blob: "4c36f473e1f4f472ddaf5cb50ca8e56a7d5c07d3"
@@ -123,5 +126,5 @@ yaml_persistence_state_footer:
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Execute final benchmark and tests; repair any failures; run independently committed development/holdout salts; report five-way paired outcomes by game and scenario"
-    acceptance: "Successful exact-revision tests, raw paired outputs, holdout isolation, uncertainty and adverse-tail report; all claims remain SIMULATION"
+    step: "Fetch back bridge matrix; execute exact-revision tests and five-way salted simulation; resolve meaning of bidirectional bridge/game communication before designing unsupported reverse interface"
+    acceptance: "Fetched bridge matrix, exact-revision tests, raw paired outputs, independent holdout and per-game results; no invented bridge-to-game API; all benchmark claims remain SIMULATION"
