@@ -134,3 +134,15 @@ Every candidate receives a stable ID and records:
 - **Baseline:** Existing records have individual Git blob SHAs and fetch-back checks; no dedicated Merkle manifest/tree implementation was found in the inspected project tree. This is a bounded tree inspection, not a claim about all external storage.
 - **Status:** PROPOSED; user-directed requirement captured; no Merkle implementation or benchmark performed in Cycle 40.
 - **Adoption scope:** Project claims/evidence library; requires a separate bounded implementation task and explicit acceptance review.
+
+### PI-2026-12-11-007 — Treat monotonic clock values as signed opaque instants
+
+- **Category:** MATHEMATICAL_TRANSFORMS; TESTING_AND_EVALUATION; SKILLS_AND_AGENT_METHODS.
+- **Origin:** Run 1 / Cycle 47, TASK-CORE-001-D queue implementation.
+- **Observed issue:** A proposed receipt check treated a monotonic expiry instant as invalid when its numeric representation was non-positive. Monotonic clock APIs provide an arbitrary origin; valid instants are not guaranteed to be positive.
+- **Proposal:** Validate elapsed durations and expiry relationships by subtraction/comparison against a reading from the same clock domain. Do not infer validity from an absolute monotonic timestamp's sign. Keep wall-clock values out of expiry logic.
+- **Expected benefit:** Avoid rejecting valid sessions on runtimes whose monotonic origin produces negative values; reduce clock-domain assumptions.
+- **Test evidence:** A deliberate positive-only mutation failed the signed-monotonic-instant test; removing the mutation restored the 5-scenario focused suite. This is a local synthetic regression result, not cross-runtime empirical proof.
+- **Falsifiers/limits:** Arithmetic overflow and cross-session clock reuse still require explicit handling; this candidate does not validate any particular clock API's guarantees beyond the tested representation case.
+- **Status:** PROPOSED; module-local test-backed lesson, not promoted cross-project.
+- **Adoption scope:** Current scheduler module only pending review.
