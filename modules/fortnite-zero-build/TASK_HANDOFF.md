@@ -3,10 +3,10 @@
 **Module:** MOD-FTN-ZB  
 **Branch:** community-development  
 **Run:** 1  
-**Cycle:** 3  
+**Cycle:** 4  
 **Turn:** 1  
-**Current task:** FTNZB-OUT-002  
-**Status:** FTNZB-OUT-002_COMPLETE_WITH_LIVE_USE_BLOCKED; MODULE_NOT_COMPLETE
+**Current task:** FTNZB-OUT-003  
+**Status:** FTNZB-OUT-003_COMPLETE_FOR_CRITERIA_DEFINITION; USER_ACCEPTANCE_RESERVED; MODULE_NOT_COMPLETE
 
 ## Verified orientation
 - Current community branch head at cycle start: 48acc705ae966407ab09507d8e63c1ae59e2e0f3.
