@@ -69,7 +69,7 @@ yaml_persistence_state_footer:
       - "Complete per-game source and policy assessment"
       - "Obtain explicit joint user approval before any live confirmation"
   repository:
-    last_commit: "61fd17ab84001a14d6f85e17fe889aa63b8d75e9"
+    last_commit: "62fc6c2bc4927cdbbd9135abcdad74de4bd38577"
     production_branch_modified: false
     final_validation_marker: "research/signal-fusion-pixel-mapping/FINAL_VALIDATION_REVISION.md"
     fetch_back: "ALL FOUR PRIMARY ARTIFACTS FETCHED; RESEARCH STATE FOOTER ADDITIVE"
