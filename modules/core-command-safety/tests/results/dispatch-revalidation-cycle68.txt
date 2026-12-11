@@ -67,3 +67,5 @@ Limitations:
 - **Final GREEN:** GitHub Actions run 48833476239 on exact commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS. Exact blob pins passed; all six harnesses passed. Dispatch revalidation now reports 50 assertions across 8 scenarios, including expiry-during-refresh and session-change-during-refresh.
 - **Latest exact blobs:** StopTargetValidator 8fab706237c58d6c454a245ed2c456856a1ea5c6; CommandDispatchGate 65752b2e68eb3d5b6bd1cec27899baac84736506; dispatch test 07599dcf315896c55d2631c486231151bdd79e5b; workflow a1e8bbe895efff01e4dcce143408a41792940ed0.
 - **Latest suite output:** 44 target assertions / 10 scenarios; 1,088 grant assertions / 16 scenarios; 5 queue scenarios; 5 adapter scenarios; 62 admission assertions / 7 scenarios; 50 dispatch assertions / 8 scenarios. No compiler warnings or test errors in the retrieved job log.
+
+Final exact-commit run 48833476239: PASS: 50 assertions across 8 dispatch revalidation scenarios; full six-harness suite SUCCESS.
