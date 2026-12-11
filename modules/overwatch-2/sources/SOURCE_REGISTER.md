@@ -12,7 +12,10 @@
 | OW2-SRC-004 | Blizzard, "End User License Agreement", https://www.blizzard.com/en-us/legal/08b946df-660a-40e4-a072-1fbde65173b1/blizzard-end-user-license-agreement | Prohibitions on unauthorized cheats/bots/hacks, gameplay-facilitating software, data mining, and unauthorized connections. | EXTERNAL | Retrieved 2026-12-10. Legal/policy interpretation is not made here; exact use needs review. |
 | OW2-SRC-005 | Blizzard Overwatch forum, "Unauthorized Third-party Software", https://us.forums.blizzard.com/en/overwatch/en/overwatch/t/unauthorized-third-party-software/213220 | Publisher representative states competitive-integrity concern for third-party apps supplying enemy position, health, ability use, or ultimate readiness. | EXTERNAL | Dated 2018-09-19; useful specific warning, but older than current game build. Treat as supporting policy evidence, not current standalone authorization. |
 | OW2-SRC-006 | Blizzard, "Defense Matrix — Keeping Overwatch 2 Fair and Fun", https://overwatch.blizzard.com/en-us/news/24173281/ | Current-era Overwatch 2 anti-cheat/third-party software context; discusses unapproved peripherals/software and third-party software reading and processing game information for advantage. | EXTERNAL | Retrieved 2026-12-10. Exact scope for this companion's user-configured haptics remains unresolved. |
-| OW2-SRC-007 | Overwolf, "Game events status health", https://dev.overwolf.com/ow-native/live-game-data-gep/game-events-status-health/ | Current feature availability/health monitoring. | EXTERNAL | Endpoint not queried in this bootstrap; current status NOT_RUN. |
+| OW2-SRC-007 | Overwolf, "Game events status health", https://dev.overwolf.com/ow-native/live-game-data-gep/game-events-status-health/ | Current feature availability/health monitoring. | EXTERNAL | Endpoint documented; exact production status query for ID 10844 attempted 2026-12-11 but retrieval failed in available web channel. Current feature status NOT_RUN. |
+| OW2-SRC-008 | Overwolf, `ow-electron-packages-types/gep-supported-games.d.ts`, https://github.com/overwolf/ow-electron-packages-types/blob/main/gep-supported-games.d.ts | Canonical GEP supported-game enum; defines `Overwatch = 10844`. | EXTERNAL | Fetched from official Overwolf GitHub repository; blob `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`; retrieved 2026-12-11. Does not explicitly say Overwatch 2 retail-client mapping. |
+| OW2-SRC-009 | Overwolf, `ow-electron-packages-types/game-list.d.ts`, https://github.com/overwolf/ow-electron-packages-types/blob/main/game-list.d.ts | Cross-checks Overwolf game ID and distinguishes Overwatch from Overwatch Public Test Region. | EXTERNAL | Defines `Overwatch = 10844` and `OverwatchPublicTestRegion = 21438`; blob `c1d8414b4dbe6446659a42e7ad10659f41e30faf`; retrieved 2026-12-11. |
+| OW2-SRC-010 | Overwolf, `events-sample-apps/overwatch-events-sample-app/manifest.json`, https://github.com/overwolf/events-sample-apps/blob/d9b94954289a7d629502675a70d63f12bcc8e912/overwatch-events-sample-app/manifest.json | Official consumer sample requests GEP and launch events for game ID 10844. | EXTERNAL | Pinned commit `d9b94954289a7d629502675a70d63f12bcc8e912`; blob `43183b20d9edd91af3fd41bf6a035f94b02ee89c`; retrieved 2026-12-11. Sample proves Overwolf's intended ID usage, not current event uptime or exact Overwatch 2 retail-client compatibility. |
 
 ## Findings and open questions
 1. Overwolf publicly documents an Overwatch GEP surface with match, kill, assist, death, and roster feature groups.
@@ -26,3 +29,12 @@
 - Review all event payload fields actually needed; minimize roster and account identifiers.
 - Obtain authoritative policy clarity for any proposed live haptic mapping before enabling it.
 - Keep all tests synthetic until the joint verification gate is separately approved.
+
+
+## Cycle 43 source identity update
+
+- Verified official Overwolf GEP canonical ID: `Overwatch = 10844` (OW2-SRC-008; OW2-SRC-009).
+- Official Overwolf consumer sample also requests ID `10844` for GEP and launch events (OW2-SRC-010).
+- `OverwatchPublicTestRegion = 21438` is a distinct identifier; do not substitute it for the main Overwatch GEP ID.
+- Exact mapping from canonical Overwatch ID 10844 to the current Overwatch 2 retail client remains UNKNOWN; sources use the label "Overwatch" without an explicit retail-client/version statement.
+- The documented production status endpoint for 10844 could not be read through the available retrieval channel. Current state and per-feature states remain NOT_RUN; the sample health JSON in docs is not evidence of present status.
