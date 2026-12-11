@@ -103,3 +103,16 @@ The reported 5-scenario GREEN run used a locally reconstructed source/test pair.
 - Full runner `scripts/test-core-command-safety.sh`: NOT_RUN. Shallow clone failed because container DNS could not resolve `github.com`; remaining repository source/test files were unavailable locally. CORE-TST-010 remains open.
 - No live bridge, device, game, or account operation.
 
+
+
+## Cycle 49 runner audit — CORE-TST-010
+
+2026-12-10 — Run 1 / Cycle 49
+Objective: resolve CORE-TST-010 full-runner verification gap.
+Evidence retrieved from community-development:
+- STATE_CONSTITUTION.md v1.2; foundational agent instructions; atomic read map; module governance/instructions/checklist/handoff; scheduler design; test plan; queue; root footer.
+- Exact committed blob identities confirmed by GitHub fetch for StopTargetValidator.java (d7d481516269eafebd4b716d9882233f8c6b3e94), AuthorizationGrantValidator.java (699fb249ec88a418703e90a287973276590f8d31), StopTargetValidatorTest.java (8c7c4720a53abdacc20612dad6ed92388a86937c), AuthorizationGrantValidatorTest.java (b0fa075ed1252be39e50c60a4364a2801d648f07), and scripts/test-core-command-safety.sh (bfdd1279a0e3d46524d0545445d21592c4f4d189).
+- Runner inspection: compiles every .java under src/main/java and src/test/java with javac -Xlint:all -Werror; invokes StopTargetValidatorTest and AuthorizationGrantValidatorTest. It does not invoke CommandAdmissionQueueTest, although that class is present and previously passed its own exact-byte focused run in Cycle 48.
+- Local environment: OpenJDK 21.0.12.1 and javac 21.0.12.1 available. /tmp/core-cycle48 contains only the exact queue source/test pair and compiled classes. github.com does not resolve in the container; no complete checkout exists. Connector fetch returns content to the conversation but does not stage files into the execution filesystem. Therefore the full repository runner was NOT_RUN; no claim of full-runner success.
+Disposition: CORE-TST-010 remains NOT_RUN/BLOCKED on exact local staging of the remaining committed Java sources/tests. The runner's omission of CommandAdmissionQueueTest is an additional acceptance-coverage gap; fix it in a separate bounded task after baseline execution or include it in the test-runner correction. No source, runtime, game, account, bridge, or device behavior was changed or exercised.
+Next: obtain a byte-preserving repository checkout/staging path, verify all Git blob IDs, then run the full runner and explicitly execute CommandAdmissionQueueTest; retain raw stdout/stderr and exit codes.
