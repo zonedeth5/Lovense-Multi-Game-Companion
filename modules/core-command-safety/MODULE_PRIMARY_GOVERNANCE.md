@@ -141,3 +141,8 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | 2026-12-10 | Run 1 / Cycle 46 | CORE-CON-007 / TASK-CORE-001-D | User selected broader scheduler; scheduler state machine and integration design defined; implementation/tests NOT_RUN | architecture/COMMAND_SCHEDULER_DESIGN.md v1.0; queue/checklist/handoff/test plan/overview/footer updated; fetch-back pending | Implement deterministic offline scheduler and mock-adapter tests |
 
 | 2026-12-10 | Run 1 / Cycle 47 | CORE-POL-010 / CORE-TST-009 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; bounded typed admission queue; 5 focused Java 21 scenarios pass; dispatch and adapter integration NOT_RUN | CommandAdmissionQueue.java and CommandAdmissionQueueTest.java; RED/GREEN/mutation result records added; fetch-back pending | Dispatch-time revalidation and serialized mock adapter boundary |\n\n### Cycle 47 execution record (append-only)\n\n| Date | Run/cycle | Checklist ID | Result/evidence | Artifact/readback | Next |\n|---|---|---|---|---|---|\n| 2026-12-10 | Run 1 / Cycle 47 | CORE-POL-010 / CORE-TST-009 | DONE_LOCALLY / SYNTHETICALLY_CHECKED; 5 focused Java 21 scenarios; parent scheduler remains incomplete | New queue, test and result files fetched back; full footer updated | Dispatch-time revalidation and serialized mock adapter boundary |
+
+
+### Cycle 47 evidence qualification (append-only)
+
+The focused queue test result is a local reconstruction check only. Local source/test Git-blob hashes did not match the committed file blob IDs. Therefore CORE-TST-009 is unchecked pending exact-byte branch execution; no claim is made that the committed test file passed.
