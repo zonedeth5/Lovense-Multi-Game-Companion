@@ -203,3 +203,17 @@ Every candidate receives a stable ID and records:
 - **Evidence boundary:** This is a user-authorized process adaptation, not evidence of increased throughput or defect reduction. Audit effectiveness remains to be measured.
 - **Status:** USER_AUTHORIZED; module implementation and first-item execution underway.
 - **Adoption scope:** MOD-FTN-ZB initially; reusable template adoption requires a later additive template update.
+
+
+### PI-2026-12-10-012 — Goal-oriented research forks with queue-clear activation gate
+
+- **Category:** RESEARCH_AND_SOURCE_DISCOVERY; TESTING_AND_EVALUATION; DOCUMENTATION_AND_REUSE; SKILLS_AND_AGENT_METHODS.
+- **Origin:** Explicit user direction, 2026-12-10.
+- **Problem:** General research loops can continue generating work after a project has no higher-value actionable tasks, while other modules or the ledger janitor may still need support. Unbounded research also risks vague objectives and untestable claims.
+- **Proposal:** Maintain a finite backlog of problem-specific research forks. Activate one fork only after the cross-project P0–P3 queue has no eligible work and no other project requires ledger-janitor assistance. Each fork must have one falsifiable objective, explicit scope/exclusions, baseline, competing methods, predeclared metrics, raw results, uncertainty, falsifiers, recursive checklist, and isolated YAML footer.
+- **Initial candidates:** RF-FTNZB-MODE-001 (Zero Build mode classification under missing/stale/conflicting signals); RF-OW2-SOURCE-001 (Overwatch GEP identity/health/retail mapping); RF-LOWTELEM-FUSION-001 (compact telemetry vs raw-media fusion); RF-SCHED-UNCERTAINTY-001 (dispatch and uncertain-delivery invariants).
+- **Isolation:** Research forks live under the research branch and do not alter production. Source claims, adaptations, synthetic/math/simulation claims, and promoted claims remain separate. No automatic merge or promotion.
+- **Activation gate:** All eligible higher-priority work is complete or blocked with no independent next action; ledger-janitor assistance queue is empty; selected fork can proceed offline and safely. Otherwise leave candidates in backlog and advance project work.
+- **Evaluation:** Measure objective completion, falsifier coverage, reproducibility, useful adaptations, and opportunity cost versus queued product work. No efficiency gain is claimed at adoption.
+- **Status:** USER_AUTHORIZED_PROCESS_RULE; backlog persisted; activation NOT_AUTHORIZED_BY_GATE_IN_THIS_CYCLE.
+- **Adoption scope:** Governance Queue Steward and future manual research continuations.
