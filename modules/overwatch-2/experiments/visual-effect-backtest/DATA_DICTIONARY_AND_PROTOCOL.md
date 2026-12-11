@@ -90,6 +90,6 @@ A cost-sensitive signal-policy utility may be computed only after false-positive
 
 ## 8. Current known baseline and limits
 
-Official Blizzard retail patch notes dated 2026-12-08 describe Season 6: Chasing Shadows, a new Damage Hero (Hudson), a reworked Blizzard World, and numerous 5v5/6v6 hero and ability changes. Patch notes are version chronology, not a substitute for visual capture. The current Overwatch GEP identity/client mapping and provider health remain unresolved in the module's existing source gate; this visual experiment does not resolve them.
+Official Blizzard retail patch notes dated 2026-12-08 ([patch archive](https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/), OW2-SRC-017) describe Season 6: Chasing Shadows, a new Damage Hero (Hudson), a reworked Blizzard World, and numerous 5v5/6v6 hero and ability changes. Patch notes are version chronology, not a substitute for visual capture. The current Overwatch GEP identity/client mapping and provider health remain unresolved in the module's existing source gate; this visual experiment does not resolve them.
 
 No screenshot assets, effect annotations, model results, or project-specific performance measurements were produced in Cycle 48.
