@@ -535,3 +535,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Its media-dependent child .f remains blocked by absent user-provided or independently verified rights-cleared media; no duplicate task row was added.
 - Cycle 62 claim intake and adaptation records are linked by OW2-SRC-041 / ADAPT-OW2-003; promotion gate failed for lack of project-specific evaluation, so PROMOTED_CLAIMS_LEDGER.md remains unchanged.
 - Next module action remains TASK-OW2-EXP-001.f; no live capture.
+
+
+### TASK-CORE-001-D reclaim — Run 1 / Cycle 62 / Turn 1
+
+- **Claim status:** CLAIMED / IN_PROGRESS; prior claim began Cycle 46 and its latest detailed handoff is Cycle 50, so the >24-hour claim is treated as stale and reclaimed with history preserved.
+- **Agent/run:** Governance Queue Steward; manual continuation; 2026-12-11.
+- **Bounded slice:** CORE-ADP-005 — define the transport-independent typed adapter interface and normalized mock transport outcome contract; no production transport wiring.
+- **Expected outputs:** typed adapter contract, deterministic contract test, raw RED/GREEN results, module checklist/test-plan/handoff updates, architecture-overhead audit, queue and root footer update.
+- **Acceptance:** tests fail before interface exists and pass after; outcome states distinguish definite pre-delivery failure, API acknowledgement, and ambiguous delivery; no outcome claims physical completion; exact changed-path readback verified.
+- **Safety:** offline local Java harness only; no live bridge, network, game/account, or device action.
