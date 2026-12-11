@@ -25,3 +25,14 @@
 - **Current baseline:** official Overwatch Retail Patch Notes dated 2026-12-08 ([patch archive](https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/), OW2-SRC-017) identify Season 6: Chasing Shadows, Hudson as a new Damage Hero, a reworked Blizzard World, and multiple hero/ability balance changes. This is patch chronology only; it is not a screenshot dataset or proof of visual changes for every listed balance change.
 - **Current dataset state:** 24 month slots indexed; official Blizzard monthly retail patch-note archive pages are indexed for 2025-01 through 2026-12 (OW2-SRC-017..040; 2026-12 remains OW2-SRC-017 and the 2025-01..2026-11 pages are OW2-SRC-018..040). Build identifiers are not normalized and remain UNKNOWN where not explicit. Screenshot assets and effect annotations collected: 0. Monthly page retrieval was via official-domain search-index snippets because direct page-open retrieval failed; no claim of complete full-page archival capture.
 - **Next:** obtain authorized historical monthly captures, populate asset manifests, then build deterministic annotation/validation and baseline harness. No live test.
+## Research-only proof-of-concept track (user-directed 2026-12-11)
+
+- **Purpose:** establish technical feasibility using publicly accessible datasets/models before production licensing/policy review.
+- **Inventory:** `sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md`; source IDs OW2-SRC-048..057.
+- **Current priority:** (1) OW2 killfeed row detector/dataset baseline; (2) inspect the ~14.4k-image/47–48-class ability/effect dataset family; (3) test temporal event grouping; (4) compare event output against available anonymized match-event metadata if timestamp alignment can be established.
+- **Research-only asset status:** `UNREVIEWED_RESEARCH_ONLY`; public source binaries/weights remain private local cache only. No licensing clearance or production permission is inferred.
+- **Experiment steps:** OW2-EXP-001.f1 source inventory and research-phase disposition (complete); .f2 private subset download, hash, metadata/label inspection and first inference baseline (open); .f3 ability/effect dataset class/duplicate audit (open); .f4 temporal event grouping and event-level evaluation (open).
+- **Metrics:** per-class precision/recall/AP, TP/FP/FN at IoU 0.50/0.75, tIoU event precision/recall/F1 at 0.2/0.3/0.4/0.5, onset/offset error, false events/minute, duplicate rate, abstention, p50/p95 latency, CPU/GPU/memory where measured.
+- **Split rule:** group by source recording/match and deduplicate before split. If group identity cannot be recovered, mark independence UNKNOWN and do not claim a generalization result.
+- **Boundary:** offline media only; no live game/account, process, anti-cheat, traffic, bridge, or device access.
+- **Status:** DISCOVERY_COMPLETE; DOWNLOAD/INFERENCE_NOT_RUN; END_TO_END_NOT_PROVEN.
