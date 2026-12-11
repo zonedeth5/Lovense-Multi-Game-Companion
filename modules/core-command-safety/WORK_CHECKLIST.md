@@ -140,3 +140,11 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
 
 Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or scheduler test executed. Cooldown and timeout policy values remain unresolved.
+
+### TASK-CORE-001-D implementation slice — Run 1 / Cycle 47
+
+- [x] CORE-POL-010 — Implement transport-independent typed admission queue with immutable admission receipt boundary, pending capacity 32, FIFO within priority, duplicate-ID reservation, and same-target queued activation pre-emption by an authorized Stop. Status: DONE_LOCALLY.
+- [x] CORE-TST-009 — Add deterministic offline queue tests for same-target pre-emption, cross-target FIFO preservation, capacity 32/33rd rejection, duplicate reservation after dequeue, policy denial, and signed monotonic expiry representation. Status: SYNTHETICALLY_CHECKED; 5 scenarios passed.
+- Evidence: OpenJDK 21.0.12.1; `javac -Xlint:all -Werror`; focused harness only. RED, GREEN, and mutation outputs retained in `tests/results/command-admission-queue-cycle47-*.txt`.
+- Scope limitation: CORE-POL-007/008/009, CORE-ADP-005, CORE-TST-007/008 remain open. The injected policy boundary is not yet wired to existing target/grant validators. Dispatch-time checks, adapter serialization, uncertainty, reconnect, recovery, cooldown, and deadlines remain NOT_RUN.
+- No device, bridge, game, or account operation.
