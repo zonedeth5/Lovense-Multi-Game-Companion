@@ -51,8 +51,8 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 ## Tier 3 — Bootstrap and execution records
 
 - [x] CORE-BOOT-001 — Create objective workspace, governance copy, instructions, brief, foundation, checklist, source register, architecture contract, threat/policy records, test plan, and process map. Evidence: files committed and readback verified in Run 1 / Cycle 37.
-- [x] CORE-CON-004 — Define typed Stop intent and explicit-target policy contract (shared queue TASK-CORE-001-A; completed Run 1 / Cycle 38).
-- [x] CORE-POL-001 — Implement target validator and deterministic offline tests (shared queue TASK-CORE-001-B; completed Run 1 / Cycle 39; exact readback pending).
+- Historical completion reference — CORE-CON-004: typed Stop intent and explicit-target policy contract (shared queue TASK-CORE-001-A; completed Run 1 / Cycle 38).
+- Historical completion reference — CORE-POL-001: target validator and deterministic offline tests (shared queue TASK-CORE-001-B; completed Run 1 / Cycle 39; exact readback pending).
 
 ## Execution record
 
@@ -146,7 +146,7 @@ Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or sch
 
 ### TASK-CORE-001-D adapter contract slice — Run 1 / Cycle 62
 
-- [x] CORE-ADP-005 — Add transport-neutral `CommandAdapter` with typed `DeliveryState` values `DEFINITELY_NOT_SENT`, `API_ACKNOWLEDGED`, and `UNCERTAIN`; outcome codes are constrained and `PHYSICALLY_STOPPED` is rejected in every state.
+- Historical completion reference — CORE-ADP-005: added transport-neutral `CommandAdapter` with typed `DeliveryState` values `DEFINITELY_NOT_SENT`, `API_ACKNOWLEDGED`, and `UNCERTAIN`; outcome codes are constrained and `PHYSICALLY_STOPPED` is rejected in every state.
 - [x] CORE-TST-011 — Add deterministic adapter contract tests for typed-intent pass-through, definite pre-delivery failure, API-only acknowledgement, ambiguous delivery, and invalid/reserved outcome codes. Five scenarios passed locally and in GitHub Actions run 48809713503.
 - Evidence: OpenJDK 21.0.12.1 local isolated harness; `javac -Xlint:all -Werror`; exit 0; exact committed source/test blob identities checked by workflow; no live transport.
 - Scope: interface only; no scheduler dispatch wiring, JSON mapping, Lovense adapter implementation, or physical-device claim.
@@ -199,8 +199,8 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 
 ### TASK-CORE-001-D typed admission slice — Run 1 / Global Cycle 67 / Turn 1
 
-- [x] CORE-POL-007 — Added `ValidatedAdmissionPolicy` and `CommandAdmissionService`; admission maps ACTIVATE/FUNCTION_STOP to exact grant kinds, validates the current explicit target against a discovery snapshot, rejects invalid bridge-session generations, atomically consumes the exact-action grant once, and returns an immutable receipt binding command ID, grant ID/digest, target snapshot/generation, grant expiry, and bridge-session generation.
-- [x] CORE-TST-012 — Added seven deterministic offline scenarios (62 assertions): valid Stop receipt; activation-kind binding and mismatch rejection; stale/unknown target rejection without grant consumption; unavailable snapshot/invalid session fail-closed behavior; replay rejection across service instances; missing/expired grants; queue-full rejection without consuming the grant.
+- **CORE-POL-007 implementation record:** Added `ValidatedAdmissionPolicy` and `CommandAdmissionService`; admission maps ACTIVATE/FUNCTION_STOP to exact grant kinds, validates the current explicit target against a discovery snapshot, rejects invalid bridge-session generations, atomically consumes the exact-action grant once, and returns an immutable receipt binding command ID, grant ID/digest, target snapshot/generation, grant expiry, and bridge-session generation.
+- **CORE-TST-012 test record:** Added seven deterministic offline scenarios (62 assertions): valid Stop receipt; activation-kind binding and mismatch rejection; stale/unknown target rejection without grant consumption; unavailable snapshot/invalid session fail-closed behavior; replay rejection across service instances; missing/expired grants; queue-full rejection without consuming the grant.
 - [x] Queue safety refinement — queue capacity is preflighted before invoking the one-shot admission policy; same-target Stop pre-emption is calculated before authorization but applied only after authorization succeeds. This prevents full-queue rejection from consuming a grant or pre-empting queued activations.
 - **RED:** GitHub Actions run 48821519020 failed as expected because `CommandAdmissionService` did not yet exist; the compile error identified the missing class. This is the test-first RED result.
 - **GREEN:** GitHub Actions run 48822727277 SUCCESS on commit 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e; exact Git blob identity checks passed; 44 target assertions / 10 scenarios, 1,088 grant assertions / 16 scenarios, 5 queue scenarios, 5 adapter scenarios, and 62 typed-admission assertions / 7 scenarios all passed.
