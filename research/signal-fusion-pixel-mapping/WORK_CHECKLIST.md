@@ -42,3 +42,18 @@ yaml_persistence_state_footer:
     step: "Evaluate bounded-window sensitivity to uncertainty miscalibration and one-to-many distractor ambiguity on an independently committed salt"
     acceptance: "Predeclared second batch; raw per-case outcomes; separate game strata; adverse tails; exact-revision CI; no real clock-accuracy claim"
 ```
+
+
+## RSCH-TSA-002 — Reproducible uncertainty-miscalibration and one-to-many ambiguity sensitivity
+
+Status: IN_PROGRESS; research-only; offline/synthetic.
+
+- [x] RSCH-TSA-002.a — Predeclare independent salt commitment, factors, ambiguity transform, metrics, and falsifiers. Evidence: TIMESTAMP_ALIGNMENT_SENSITIVITY_PROTOCOL_CYCLE57.md; protocol commit 71c03b26491d9de7208a20b1542cceb1a42010c0.
+- [x] RSCH-TSA-002.b — Run exploratory independent reimplementation to identify sensitivity patterns; preserve limitations and do not promote. Evidence: TIMESTAMP_ALIGNMENT_SENSITIVITY_EXPLORATORY_CYCLE57.md; exploratory only, committed runner NOT_EXECUTED, raw output NOT_PERSISTED.
+- [ ] RSCH-TSA-002.c — Implement the exact predeclared transform and factor sweep in a committed runner with raw matched-pair output.
+- [ ] RSCH-TSA-002.d — Add deterministic invariant tests for commitment, fixture cardinality, one-to-many transformation, pair reconciliation, and cap-induced abstention.
+- [ ] RSCH-TSA-002.e — Execute exact-revision tests/CI; preserve raw per-case results and adverse tails.
+- [ ] RSCH-TSA-002.f — Append verified synthetic claim and update research state/handoff after acceptance criteria pass.
+- [ ] RSCH-TSA-002.g — Recursive checklist/artifact audit and exact final state/footer readback.
+- [ ] RSCH-TSA-002 — Parent completion; keep open until all descendants pass.
+
