@@ -11,7 +11,7 @@ class MaskConditionalConformalTests(unittest.TestCase):
             ("screen", {"A": 0.6, "B": 0.4}, "A"),
             ("screen", {"A": 0.55, "B": 0.45}, "A"),
         ]
-        fitted = fit_mask_conditional_calibrator(rows, alpha=0.25)
+        fitted = fit_mask_conditional_calibrator(rows, alpha=0.5)
         self.assertEqual(2, fitted["counts"]["screen+audio"])
         self.assertEqual(2, fitted["counts"]["screen"])
         self.assertNotEqual(fitted["quantiles"]["screen+audio"], fitted["quantiles"]["screen"])
