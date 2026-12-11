@@ -505,7 +505,7 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Source:** OW2-SRC-016, Singh and Ray, arXiv:2506.22562v2 / IEEE Access, full text inspected; source-domain temporal tracklet methods only.
 - **Artifacts:** `modules/overwatch-2/experiments/EXPERIMENT_REGISTER.md`; `experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md`; `MONTHLY_SNAPSHOT_INDEX.csv`; `sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md`; `OW2-SRC-016`; `ADAPT-OW2-002`.
 - **Limits:** 24 months indexed (2025-01..2026-12); only 2026-12-08 official patch notes indexed this turn; 0 screenshots and 0 effect annotations ingested; no model/test/backtest executed.
-- **Next:** TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach one primary patch-note source per month, without inventing missing months/builds.
+- **Next:** TASK-OW2-EXP-001.f — acquire authorized screenshot/clip media, record rights/provenance and hashes, then begin effect annotation; no live capture.
 
 
 ### TASK-OW2-EXP-001 progress — Run 1 / Global Cycle 61 / Module Cycle 49 / Turn 1
