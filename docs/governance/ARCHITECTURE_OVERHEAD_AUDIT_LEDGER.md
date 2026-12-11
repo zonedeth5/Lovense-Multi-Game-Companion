@@ -93,3 +93,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence/readback:** `OFFICIAL_SOURCE_INVENTORY_CYCLE5.md` blob `5e24e0184b113b7b60211f5a2084095a82fffcf2`; source register blob `7b427ca4cad2cd76b99cc349788f361f8677dea6`; work checklist blob `d3f24c028748a380f59b318551aa2aefaee0540d`; handoff blob `04c40ca60894e94985742c0095b75e6e509a9305`; outstanding queue blob `6bde1e1b1c71f00676986baa8095a4fa1aa8f543`; module governance blob `edc5bdc56658f353b1e14315647c6dc7d3954273`; agent instructions blob `206e3fff5d27fd6195e34242b2c677446c9f39df`.
 - **Integrity:** existing checklist IDs/order/text preserved; six additive child IDs only; no prior history deleted or rewritten. Module remains NOT_COMPLETE.
 - **Next eligible item:** FTNZB-SRC-002.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-006 — Source identity and field verification
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 55 / Fortnite Module Cycle 5 / Turn 2.
+- **Classification:** STATIC_REVIEW + EXTERNAL documentation review; public endpoint retrieval attempted but returned a tool/access error. No runtime test or benchmark.
+- **Identity result:** official Fortnite Electron GEP page, official type enum, and official sample manifest independently identify game ID 21216. Retrieved GitHub file blob identities are recorded in the source verification artifact.
+- **Contract result:** 17 documented feature groups. Zero Build mode classification must rely on exact documented mode signals; generic playlist names and contextual fields are not sufficient. Match lifecycle events are not mode signals. Creative/season/patch limitations retained.
+- **Availability result:** current PROD/per-feature health UNKNOWN / NOT_RETRIEVED; no endpoint response or health JSON obtained. Local runtime/client mapping and event delivery NOT_RUN / NOT_AUTHORIZED.
+- **Architecture effect:** no adapter, event schema, or runtime behavior changed. One focused verification artifact links from the canonical source register. This avoids duplicating the full field dossier into the work checklist and handoff.
+- **Overhead:** documentation/maintenance overhead is qualitative only. No measured context cost, CPU/GPU, memory, bandwidth, latency, or reliability change.
+- **Risk / follow-up:** dynamic documentation and mutable Git branches can drift. Pin immutable source revisions before implementation. Keep source identity, deployment, health, local runtime, and policy as independent evidence axes.
+- **Next:** resolve FTNZB-SRC-002.e with a timestamped public health response if accessible; keep .f and live verification gated by explicit user authorization.
