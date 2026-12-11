@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 62
-  turn: "2"
-  current_step: "Run 1 / Cycle 62 / Turn 2: CORE-ADP-005 typed adapter contract completed; 5 offline scenarios pass locally and in exact-commit CI; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "CYCLE62_FULL_TEXT_SOURCE_OW2_SRC_041_INGESTED; ADAPT_OW2_003_APPENDED_NOT_PROMOTED; CLAIM_REVIEW_COMPLETE; ARCHITECTURE_AUDIT_005_APPENDED; EXP_OW2_001_F_BLOCKED_NO_RIGHTS_CLEARED_MEDIA; ZERO_ASSETS_AND_ANNOTATIONS; NO_TESTS_OR_LIVE_ACTIONS; REPOSITORY_READBACK_VERIFIED; CORE_ADP_005_TYPED_ADAPTER_CONTRACT_COMPLETE; CORE_TST_011_FIVE_SCENARIOS_PASS; CI_48809713503_SUCCESS; CORE_001_D_PARTIALLY_COMPLETE; LIVE_TRANSPORT_AND_DEVICE_NOT_RUN"
+  cycle: 63
+  turn: "1"
+  current_step: "Run 1 / Global Cycle 63 / Research Cycle 56 / Turn 5: sensitivity protocol predeclared; exploratory uncertainty-radius and one-to-many analysis recorded; committed runner and raw-output verification remain open"
+  status: "CYCLE63_RESEARCH_SENSITIVITY_EXPLORATORY_ONLY; PROTOCOL_AND_REPORT_COMMITTED; ARCHITECTURE_AUDIT_APPENDED; RAW_RESULTS_NOT_PERSISTED; EXACT_RUNNER_AND_CI_NOT_RUN; CORE_MODULE_WORK_HELD_PENDING_FOUNDATION_COMPATIBILITY_REVIEW; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -93,8 +93,8 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
   next_turn:
-    step: "Evaluate bounded-window sensitivity to uncertainty miscalibration and one-to-many distractor ambiguity on a second independently committed salt"
-    acceptance: "Predeclare the second batch; retain raw per-case outcomes and adverse tails; keep game strata separate; run exact-revision CI; do not claim real clock accuracy without measured calibration"
+    step: "Implement RSCH-TSA-002.c: committed sensitivity runner with raw matched-pair output; then add deterministic invariant tests"
+    acceptance: "Execute the predeclared factors and ambiguity transform on identical fixtures; preserve raw pair identities and adverse tails; exact-revision CI; keep game strata separate; no empirical clock claim"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
     product_module_builders: "Morning and Afternoon; complete full-text arXiv-hosted research paper intake, source claims, adaptations, promotion submissions"
