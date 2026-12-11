@@ -1,15 +1,10 @@
 package domain.command;
 
-import java.time.Duration;
 import java.util.Objects;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
-/**
- * Typed scheduler admission boundary. It validates the current explicit target
- * and consumes the exact-action grant before the command can enter the queue.
- * This in-process gate is not proof that a trusted UI captured human consent.
- */
+/** Typed facade binding one supplied authorization grant to one queued intent. */
 public final class CommandAdmissionService {
     private final StopTargetValidator targetValidator;
     private final AuthorizationGrantValidator grantValidator;
@@ -33,7 +28,10 @@ public final class CommandAdmissionService {
     public CommandAdmissionQueue.Submission submit(
             CommandAdmissionQueue.Intent intent,
             AuthorizationGrantValidator.AuthorizationGrant grant) {
-        return queue.submit(intent, candidate -> admit(candidate, grant));
+        ValidatedAdmissionPolicy policy = new ValidatedAdmissionPolicy(
+                targetValidator, grantValidator, snapshotSupplier, ignored -> grant,
+                bridgeSessionGenerationSupplier);
+        return queue.submit(intent, policy);
     }
 
     public CommandAdmissionQueue.QueuedCommand pollNext() {
@@ -42,46 +40,5 @@ public final class CommandAdmissionService {
 
     public int size() {
         return queue.size();
-    }
-
-    private CommandAdmissionQueue.AdmissionReceipt admit(
-            CommandAdmissionQueue.Intent intent,
-            AuthorizationGrantValidator.AuthorizationGrant grant) {
-        if (intent == null || grant == null) return null;
-
-        final StopTargetValidator.DiscoverySnapshot snapshot;
-        final long bridgeSessionGeneration;
-        try {
-            snapshot = snapshotSupplier.get();
-            bridgeSessionGeneration = bridgeSessionGenerationSupplier.getAsLong();
-        } catch (RuntimeException unavailable) {
-            return null;
-        }
-        if (snapshot == null || bridgeSessionGeneration < 0) return null;
-
-        StopTargetValidator.TargetRef target =
-                new StopTargetValidator.TargetRef(intent.targetId(), intent.targetSnapshotId(),
-                        intent.targetGeneration());
-        try {
-            if (!targetValidator.validate(target, snapshot).accepted()) return null;
-        } catch (RuntimeException validationFailure) {
-            return null;
-        }
-
-        AuthorizationGrantValidator.CommandKind commandKind =
-                intent.kind() == CommandAdmissionQueue.Kind.FUNCTION_STOP
-                        ? AuthorizationGrantValidator.CommandKind.FUNCTION_STOP
-                        : AuthorizationGrantValidator.CommandKind.ACTIVATE;
-        AuthorizationGrantValidator.CommandBinding binding =
-                new AuthorizationGrantValidator.CommandBinding("v1", intent.commandId(),
-                        commandKind, target, intent.parametersDigest());
-        AuthorizationGrantValidator.ValidationResult authorization =
-                grantValidator.validateAndConsume(grant, binding);
-        if (!authorization.accepted()) return null;
-
-        return new CommandAdmissionQueue.AdmissionReceipt(
-                intent.commandId(), grant.intentDigest(), grant.grantId(),
-                intent.targetSnapshotId(), intent.targetGeneration(),
-                grant.expiresAtMonotonicNanos(), bridgeSessionGeneration);
     }
 }
