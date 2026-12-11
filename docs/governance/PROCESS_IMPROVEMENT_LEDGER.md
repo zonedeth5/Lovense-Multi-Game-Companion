@@ -259,3 +259,17 @@ Every candidate receives a stable ID and records:
 - **Risks / falsifiers:** A salt commitment does not authenticate source truth or guarantee a trustworthy timestamp; deterministic fixture generation can still encode unrealistic assumptions. CI can verify cardinality and code execution but cannot establish empirical validity or statistical power.
 - **Status:** PROPOSED_FOR_EVALUATION; one exact run passed; independent repeated-batch benefit measurement NOT_RUN.
 - **Adoption scope:** Research benchmark workflows only; cross-project reuse requires review.
+
+
+### PI-2026-12-11-011 — Preflight bounded capacity before consuming one-shot authorization
+
+- **Category:** ARCHITECTURE_AND_DESIGN_PATTERNS; SAFETY_AND_PRIVACY; TESTING_AND_EVALUATION.
+- **Origin:** Run 1 / Global Cycle 67 / Turn 1; CORE-POL-007 typed scheduler admission.
+- **Observed hazard:** The queue originally invoked its admission policy before checking capacity. A one-use grant could therefore be consumed even though a full queue rejected the command. The original Stop path also removed same-target queued activations before the final capacity check, allowing a capacity-rejected Stop to mutate pending work.
+- **Adaptation:** Calculate projected queue capacity before invoking the one-shot policy. For Stop, account for eligible same-target queued activations in projected capacity, but defer actual pre-emption until target and grant validation succeeds.
+- **Mechanism:** QUEUE_FULL does not consume a grant; denied Stop does not remove queued activations. Preflight and insertion remain within the synchronized queue method.
+- **Evidence:** `CommandAdmissionQueue.java` and `CommandAdmissionServiceTest.java`; test fills the 32-command queue, verifies rejection, frees one slot, then successfully reuses the same grant. Exact-commit CI run `48822727277` passed the full Java suite, including 62 typed-admission assertions across seven scenarios.
+- **Expected benefit / metric:** Avoid unnecessary reauthorization and prevent unauthorized queue mutation. Future metrics: grant-consumption count on QUEUE_FULL and pending-command set before/after denied Stop. No measured UX, latency, or resource benefit is claimed.
+- **Risks / falsifiers:** Capacity preflight and actual Stop pre-emption must remain equivalent. Any queue mutation outside the same synchronized method could invalidate the invariant. A regression showing grant consumption on QUEUE_FULL or queue mutation on denied Stop falsifies this implementation.
+- **Status:** PROPOSED_FOR_EVALUATION; one exact-commit synthetic test suite passed; repeated-cycle mutation testing NOT_RUN.
+- **Adoption scope:** Core command admission only; cross-module reuse requires review.
