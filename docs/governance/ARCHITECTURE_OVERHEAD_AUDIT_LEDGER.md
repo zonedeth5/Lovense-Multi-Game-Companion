@@ -122,3 +122,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Identity/availability boundary:** documented provider ID 21216 VERIFIED; documented fields VERIFIED; current PROD/per-feature health NOT_RETRIEVED; local client mapping and event delivery NOT_RUN / NOT_AUTHORIZED.
 - **Integrity:** existing IDs/order preserved; six additive .a–.f children only; no prior records deleted. Module remains NOT_COMPLETE.
 - **Next:** FTNZB-SRC-002.e, subject to endpoint accessibility; .f remains gated by explicit user authorization.
+
+
+## ARCH-AUDIT-2026-12-10-RSCH-001 — Synthetic fusion benchmark CI repair and pipeline review
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 56 / 55 / 3.
+- **Branch and exact revision:** `research/signal-fusion-pixel-mapping`; tested commit `d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c`.
+- **Scope:** scenario generator -> five-method evaluator -> per-method/per-game/per-scenario counters -> deterministic tests -> GitHub Actions -> illustrative simulator output -> synthetic claim ledger and state footer.
+- **Evidence:** STATIC_REVIEW plus exact-revision GitHub Actions CI. Run `48709008179` completed SUCCESS under Python 3.12. All 28 unit tests passed; the separate six-fixture `simulator.py` command completed with five accepted, one abstained, and zero wrong accepted. These are software/synthetic results only.
+- **Observed defect and repair:** An old test literal expected 12 per-method cases despite two game profiles and seven scenario families. CI observed 14. The scenario set is now a single `SCENARIOS` constant shared by evaluator and test; cardinality expectations derive from `GAMES`, `SCENARIOS`, and `METHODS`. Per-game/per-scenario strata are asserted individually.
+- **Architecture effect:** No runtime inference layer, media capture, network access, bridge integration, driver access, or device output was added. The repair reduces duplicated test-contract state; it does not change fusion semantics or method scoring.
+- **Per-game isolation:** Overwatch 2 and Fortnite Zero Build remain separate strata in the synthetic generator and report. Generic event labels do not establish equivalent game semantics.
+- **Overhead:** GitHub Actions test command reported 28 tests in 0.023 seconds on its hosted runner; this is test-suite wall time only, not application latency or a before/after performance comparison. CPU/GPU/memory/bandwidth/storage and full benchmark runtime remain unmeasured.
+- **Failure propagation / provenance:** The failed run is retained as evidence; the successful run is tied to the exact tested commit. Code/test blob IDs are `9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0` and `bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730`. Synthetic derivation `SYN-C56-001` records the cardinality invariant separately from external paper claims.
+- **Disposition:** No runtime architecture change justified. Retain the shared scenario constant and derived cardinality tests. No empirical game-performance, probability calibration, or real clock-accuracy claim is established.
+- **Next:** Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures; preserve raw outcomes and adverse tails.
