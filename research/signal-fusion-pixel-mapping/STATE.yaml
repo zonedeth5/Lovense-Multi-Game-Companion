@@ -3,11 +3,11 @@ yaml_persistence_state_footer:
   schema_version: "1.4"
   run: 1
   cycle: 55
-  turn: "2"
-  current_step: "Add timestamp-aware evidence alignment from newly ingested asynchronous sensor-fusion claims"
-  status: "CLAIM_LEDGER_EXPANDED; MASK_CONDITIONAL_CONFORMAL_AND_TIMESTAMP_ALIGNMENT_FEATURES_ADDED; FETCH_BACK_VERIFIED; CI_PENDING; RESEARCH_ONLY"
+  turn: "3"
+  current_step: "Centralize benchmark scenario contract; repair stale case-count test; verify exact revision with GitHub Actions"
+  status: "CYCLE55_TURN3_COMPLETE; EXACT_REVISION_CI_PASS; 28_UNIT_TESTS_PASS; SIX_FIXTURE_SIMULATION_PASS; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_code_artifact_commit: "1c7fca1a2600d1c9fbdd4a819acf39ce4d33c808"
+  latest_code_artifact_commit: "d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c"
   base_branch: "community-development"
   scope:
     games:
@@ -43,11 +43,11 @@ yaml_persistence_state_footer:
       status: "LITERATURE_REVIEW_ADDED; FETCH_BACK_VERIFIED"
       blob: "48244c588d7942ca8a52a563d3d66547c3880632"
     - path: "research/signal-fusion-pixel-mapping/five_method_tensor_benchmark.py"
-      status: "FIVE_METHOD_SIMULATION_HARNESS_ADDED; CORRELATED_STRESS_AND_PAIRED_DELTAS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
-      blob: "f6572a93029918ccaf940b96af058e3f691e4dc9"
+      status: "FIVE_METHOD_HARNESS; SCENARIO_SET_CENTRALIZED; EXACT_REVISION_CI_PASS; FETCH_BACK_VERIFIED"
+      blob: "9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0"
     - path: "research/signal-fusion-pixel-mapping/test_five_method_tensor_benchmark.py"
-      status: "COMMON_BASIS_AND_PAIRED_SEED_TESTS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
-      blob: "7115dcadac2df8e1adde72b14d040ecb80486170"
+      status: "COMMON_BASIS_AND_PAIRED_SEED_TESTS; SCENARIO_DERIVED_CARDINALITY_ASSERTIONS; EXACT_REVISION_CI_PASS; FETCH_BACK_VERIFIED"
+      blob: "bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730"
     - path: "research/signal-fusion-pixel-mapping/FIVE_METHOD_BENCHMARK_PROTOCOL.md"
       status: "SALTED_PAIRED_EVALUATION_PROTOCOL_ADDED; FETCH_BACK_VERIFIED"
       blob: "ec67cc023e43dabc9ef93360ce401de3baec0232"
@@ -120,8 +120,8 @@ yaml_persistence_state_footer:
     literature_summaries: "EXTERNAL"
     tensor_method_definitions: "DEFINITION"
     structural_proxy_formulations: "DERIVATION"
-    benchmark_outputs: "SIMULATION ONLY; NOT YET EXECUTED IN THIS TURN"
-    unit_verification: "FINAL REVISION PENDING"
+    benchmark_outputs: "SIMULATION ONLY; CI EXECUTED SIX ILLUSTRATIVE FIXTURES; FIVE ACCEPTED; ONE ABSTAINED; ZERO WRONG_ACCEPTED; FULL FIVE-METHOD MULTI-BATCH RUN NOT PERFORMED"
+    unit_verification: "28_TESTS_PASS_ON_EXACT_COMMIT_d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c; RUN_48709008179"
     empirical_validity: "NOT_ESTABLISHED"
     calibrated_probabilities: "NOT_ESTABLISHED"
   ci:
@@ -159,7 +159,7 @@ yaml_persistence_state_footer:
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Run CI for the exact Cycle 55 branch head; repair any failures; then compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
+    step: "Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures; preserve raw per-case outputs and adverse tails; do not claim real clock accuracy without measured calibration"
     acceptance: "Exact-revision CI passes; alignment alternatives produce raw paired results and adverse-tail reporting; claim provenance and prior records preserved; no estimated clock accuracy claimed without measured calibration"
 
   claim_ownership_update:
@@ -171,5 +171,30 @@ yaml_persistence_state_footer:
   architecture_overhead_audit:
     cadence: "EVERY_TURN"
     scope: "END_TO_END_PIPELINE"
-    current_turn_audit: "STATIC_REVIEW_ONLY; NO_RUNTIME_PROFILE_OR_RESOURCE_BENCHMARK"
+    current_turn_audit: "STATIC_REVIEW_PLUS_EXACT_REVISION_GITHUB_ACTIONS_CI; NO_RUNTIME_RESOURCE_PROFILE_OR_PERFORMANCE_BENCHMARK"
     next_action: "Record per-turn scoped findings and measure one concrete overhead candidate before optimization"
+
+  turn_3_execution:
+    global_cycle: 56
+    research_cycle: 55
+    turn: "3"
+    task: "Repair stale scenario-cardinality assertion and validate exact research branch revision"
+    code_commit: "6c72905c057d7299f5371974d706016b69dae779"
+    test_commit: "d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c"
+    claim_ledger_commit: "cdc58d5347bdd650d0ef8d4fac327ff0db0bc46d"
+    code_blob: "9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0"
+    test_blob: "bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730"
+    synthetic_claim: "SYN-C56-001; DERIVATION_AND_UNIT_VERIFICATION"
+    github_actions:
+      run_id: 48709008179
+      result: "SUCCESS"
+      python: "3.12"
+      unit_tests: "28_PASSED"
+      simulator: "6_ILLUSTRATIVE_FIXTURES; 5_ACCEPTED; 1_ABSTAINED; 0_WRONG_ACCEPTED"
+    limitations:
+      - "No empirical game observations"
+      - "No calibrated probabilities"
+      - "No measured clock accuracy"
+      - "No full multi-batch five-method benchmark or independent holdout"
+      - "No production merge or live actuation"
+    next_action: "Paired salted comparison of arrival-time, fixed-offset, and bounded-window alignment"
