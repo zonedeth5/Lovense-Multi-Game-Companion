@@ -1,33 +1,39 @@
 # Overwatch 2 Module Handoff
 
-**Date:** 2026-12-10  
+**Date:** 2026-12-11  
 **Branch:** community-development  
-**Task:** TASK-OW2-BOOT-001  
-**Status:** TASK-OW2-BOOT-001 complete; module documents and queue registration fetched back; G07 fixture artifact creation/execution deferred to TASK-OW2-TEST-001.
+**Completed task:** TASK-OW2-BOOT-001  
+**Latest task:** TASK-OW2-SRC-001  
+**Status:** Canonical Overwatch GEP identifier verified; current production status and exact Overwatch 2 retail-client mapping remain unresolved and are tracked separately.
 
-## Completed in this slice
-- Read current STATE_CONSTITUTION.md v1.2 before other project actions.
-- Read foundational agent instructions, atomic read map, primary governance template, workspace template, checklist template, latest governance handoff, queue, footer, architecture/consolidation plan, and process-improvement ledger.
-- Claimed TASK-OW2-BOOT-001.
-- Reviewed official Overwolf GEP overview, API reference, and Overwatch supported-game page.
-- Reviewed Blizzard EULA search result, Overwatch third-party software statement, and Defense Matrix article.
-- Created module governance, custom instructions, brief, foundation, README, compatibility/changelog, checklist, source register, architecture overview and event-envelope draft, threat model, policy assessment, test plan, process-adoption map, and queue child tasks.
+## Turn-open compliance receipt
+- Foundation: STATE_CONSTITUTION.md v1.2 fetched from community-development before other project actions — PASS.
+- Foundational instructions and atomic read map fetched — PASS.
+- Module governance v1.0 and AGENT_INSTRUCTIONS.md fetched; no protected prose changed — PASS.
+- Queue, work checklist, source register, prior handoff, and YAML footer fetched — PASS.
+- Safety gate: documentation-only; no game/account activity, live provider connection, or device actuation — PASS.
+- One bounded objective: canonical Overwolf GEP ID and Public Test Region distinction — PASS.
 
-## Evidence and limitations
-- Official Overwolf page is labelled "Overwatch"; exact Overwatch 2 game ID/product mapping and current event-status response remain NOT_RUN.
-- GEP page lists game_info, match_info, kill, assist, death, roster; this is external documentation, not a live provider test.
-- Overwolf warns not to log GEP data; design will use redacted/synthetic diagnostics.
-- Blizzard policy creates a hard review gate for third-party software facilitating gameplay or giving competitive advantage; live haptic use remains LIVE_DISABLED / REVIEW_REQUIRED.
-- No application code, local tests, build, game launch, account access, provider connection, device command, or physical test was performed.
-- Process improvement: PI-2026-12-10-006 remains deferred; no Merkle implementation or benchmark.
+## Completed source identity work
+- Official Overwolf `ow-electron-packages-types/gep-supported-games.d.ts` defines `Overwatch = 10844`; blob `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`.
+- Official Overwolf `ow-electron-packages-types/game-list.d.ts` separately defines `Overwatch = 10844` and `OverwatchPublicTestRegion = 21438`; blob `c1d8414b4dbe6446659a42e7ad10659f41e30faf`.
+- Official Overwolf consumer sample manifest at commit `d9b94954289a7d629502675a70d63f12bcc8e912` requests GEP and launch events for ID 10844; blob `43183b20d9edd91af3fd41bf6a035f94b02ee89c`.
+- Result: canonical Overwolf Overwatch GEP ID = 10844 (VERIFIED / EXTERNAL). Do not confuse it with the Public Test Region ID 21438.
 
-## Final bootstrap result
+## Explicit unresolved items
+- Official docs and sample label the profile "Overwatch"; they do not explicitly establish whether ID 10844 maps to the current Overwatch 2 retail client in the user's installed Overwolf version. Exact mapping remains UNKNOWN.
+- Current production health URL `https://game-events-status.overwolf.com/10844_prod.json` was attempted on 2026-12-11 but the retrieval channel returned an access/internal error. Current status and feature states remain NOT_RUN. The example status object in documentation is not a live observation.
+- These are tracked by TASK-OW2-SRC-002. No game/client/account was accessed.
 
-- TASK-OW2-BOOT-001 acceptance satisfied: workspace, protected primary governance, custom instructions, brief, module foundation, checklist, source register, architecture/event-envelope draft, policy assessment, threat model, test plan, process-adoption map, compatibility/changelog, queue children, and root footer created and read back.
-- G07 is explicitly deferred: actual synthetic fixture files, measured baselines, and execution belong to TASK-OW2-TEST-001 after contract reconciliation. The test plan and fixture families are defined.
-- Overwolf exact game ID/current GEP health remains NOT_RUN; source/policy implementation gates remain open.
-- No code, build, local test, live provider, game/account action, or device command was performed.
+## Evidence references
+- OW2-SRC-001..010 in `sources/SOURCE_REGISTER.md`.
+- Official Overwolf docs: supported Overwatch GEP page, GEP lifecycle/status docs, and game-ID guide.
+- Official Overwolf GitHub type definitions and sample manifest; exact blob IDs above.
 
-## Next bounded action
+## Next eligible task
 
-TASK-OW2-SRC-001 — verify exact Overwatch 2 identity/Game ID and query official Overwolf GEP health. No other work is authorized by this handoff.
+TASK-OW2-POLICY-001 — review the exact proposed source-to-output behaviors against current Blizzard policy, distinguish documented policy from interpretation, and keep live haptic outputs disabled pending authoritative clarity.
+
+## Safety and execution status
+
+No application code, local tests, build, game launch, account access, Overwolf runtime/provider connection, device command, or physical test was performed. Synthetic/offline work only.
