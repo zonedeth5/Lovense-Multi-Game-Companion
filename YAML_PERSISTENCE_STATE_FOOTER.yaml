@@ -4,7 +4,7 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 47
   turn: "1"
-  current_step: "TASK-CORE-001-D: typed bounded admission queue implemented; 5 focused offline scenarios passed; dispatch and recovery NOT_RUN"
+  current_step: "TASK-CORE-001-D: typed bounded admission queue committed; 5 local reconstruction scenarios passed; committed-byte test verification, dispatch and recovery NOT_RUN"
   status: "TASK_CORE_001_D_CLAIMED_PARTIALLY_COMPLETE; SCHEDULER_DESIGN_V1_DEFINED; ADMISSION_QUEUE_DONE_LOCALLY; FOCUSED_QUEUE_HARNESS_LOCAL_RECONSTRUCTION_PASS; COMMITTED_QUEUE_TEST_NOT_VERIFIED; DISPATCH_AND_RECOVERY_NOT_RUN; BLIZZARD_RESPONSE_UNKNOWN_UNVERIFIABLE_TASK_OW2_POLICY_003_BLOCKED; OVERWATCH_LIVE_FEATURES_DISABLED; NO_DEVICE_OR_LIVE_GAME_TESTS"
   branch: "community-development"
   governance:
