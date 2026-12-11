@@ -426,11 +426,11 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 
 
 ### FTNZB-OUT-002 — Verify Zero Build profile/source identity and policy gates
-- **Status:** READY; next eligible module checklist item in declared order.
+- **Status:** COMPLETE_WITH_LIVE_USE_BLOCKED; bounded source-identity and policy-disposition acceptance met; Fortnite module remains NOT_COMPLETE.
 - **Parent:** MOD-FTN-ZB / FTNZB-OUT-002.
 - **Acceptance:** authoritative source identity and supported fields documented; source/output policy disposition explicit; unknowns and unavailable permissions recorded as blockers; no source or live compatibility claims without evidence; any independent offline POC split into additive child tasks.
 - **Dependencies:** none; FTNZB-SRC-001, FTNZB-SRC-002, and FTNZB-POL-001 are execution components of this outcome, not prerequisites.
-- **Next action:** inspect authoritative Epic/provider documentation and applicable policy sources; record source lineage and exact limitations.
+- **Next action:** FTNZB-OUT-003 — define acceptance criteria and deferred joint verification; keep live use blocked pending authoritative clarification.
 
 
 ### Run 1 / Cycle 3 progress — FTNZB-OUT-002
