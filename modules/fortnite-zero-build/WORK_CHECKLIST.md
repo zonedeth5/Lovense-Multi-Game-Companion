@@ -9,7 +9,12 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §1.
   - [x] FTNZB-OUT-001.b Enumerate in-scope features, layers, and current implementation/source/policy status. Evidence: FEATURE_INVENTORY.md §2.
   - [x] FTNZB-OUT-001.c Record explicit exclusions, dependencies, and module completion boundary. Evidence: FEATURE_INVENTORY.md §§3–5.
-- [ ] FTNZB-OUT-002 Verify Zero Build profile/source identity and policy gates.
+- [x] FTNZB-OUT-002 Verify Zero Build profile/source identity and policy gates.
+  - [x] FTNZB-OUT-002.a Record authoritative Overwolf Fortnite GEP identity, game ID, supported feature groups, and documented field provenance. Evidence: sources/SOURCE_REGISTER.md §§1–2.
+  - [x] FTNZB-OUT-002.b Define Zero Build-only positive signals and unknown/ambiguous mode handling without importing generic Build or Creative semantics. Evidence: sources/SOURCE_REGISTER.md §3; poc/zero-build-profile-check/run_poc.py.
+  - [x] FTNZB-OUT-002.c Review Epic and Overwolf policy sources; record exact source/output disposition and unresolved permission question. Evidence: sources/SOURCE_REGISTER.md §§4–5.
+  - [x] FTNZB-OUT-002.d Record current GEP health, local retail-client mapping, and live-use verification gaps as UNKNOWN/BLOCKED rather than inferred. Evidence: sources/SOURCE_REGISTER.md §§1, 5, 6.
+  - [x] FTNZB-OUT-002.e Build and run a one-click offline fail-closed profile POC against adversarial fixtures. Evidence: poc/zero-build-profile-check/run_poc.py; 8/8 deterministic fixtures passed in isolated Python 3 execution.
 - [ ] FTNZB-OUT-003 Define acceptance criteria and deferred joint verification.
 
 ## Tier 2 — Workstreams
@@ -58,6 +63,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 |---|---|---|---|---|---|
 | FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Primary governance, instructions, brief, foundation, checklist, and handoff fetched back from community-development | Create remaining docs |
 | FTNZB-OUT-001 | ACCEPTED_FOR_SCOPE_DEFINITION | VERIFIED | DEFINITION | FEATURE_INVENTORY.md records 12 user workflows, 22 features, exclusions, dependencies, and completion boundaries; it explicitly does not claim implementation or source/policy verification | FTNZB-OUT-002 |
+| FTNZB-OUT-002 | ACCEPTED_FOR_SOURCE_IDENTITY_AND_POLICY_DISPOSITION | VERIFIED; LIVE_USE_BLOCKED | EXTERNAL + SIMULATION | Official Overwolf Fortnite GEP identity/fields and Epic/Overwolf policy sources recorded; exact current provider health and local retail-client runtime mapping remain UNKNOWN; live GEP-to-haptic use remains blocked pending authoritative clarification; offline POC passed 8/8 fixtures | FTNZB-OUT-003 |
 
 
 ## Governance and completion state
