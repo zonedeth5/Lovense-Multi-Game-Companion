@@ -7,7 +7,7 @@ yaml_persistence_state_footer:
   current_step: "Add five-method tensor benchmark and inventory bridge capabilities in both interface directions"
   status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; BRIDGE_CAPABILITY_MATRIX_ADDED; INITIAL_CI_FAILURE_DIAGNOSED_AND_PATCHED; RERUN_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_code_artifact_commit: "b0aa8b87b818d91d505a61b21d506a59f1d9b064"
+  latest_code_artifact_commit: "171cfe32d9c288700f139c5aa1040c924abcb3ba"
   base_branch: "community-development"
   scope:
     games:
@@ -54,6 +54,9 @@ yaml_persistence_state_footer:
     - path: "research/signal-fusion-pixel-mapping/BRIDGE_CAPABILITY_MATRIX.md"
       status: "DIRECTIONAL_FEATURE_INVENTORY_ADDED; FETCH_BACK_VERIFIED"
       blob: "a5143541ba71f017c4d4d98c3d4b3b9036021466"
+    - path: "research/signal-fusion-pixel-mapping/SIMULATION_RUNBOOK.md"
+      status: "FETCH_BACK_VERIFIED; RUN INSTRUCTIONS ADDED"
+      blob: "7d434d1aa8e8c7b06f3f0773e46276845f87597e"
     - path: "research/signal-fusion-pixel-mapping/POLICY_OPTIMIZATION.md"
       status: "DESIGN_AND_DERIVATION_ONLY; FETCH_BACK_VERIFIED"
       blob: "4c36f473e1f4f472ddaf5cb50ca8e56a7d5c07d3"
@@ -121,13 +124,13 @@ yaml_persistence_state_footer:
     final_revision:
       prior_run_id: 48699172471
       prior_result: "FAILURE: 2 NameError failures due to removed random import; 1 assertion expected wrong common coverage"
-      repairs: "Restored random import; corrected expected common-basis coverage and weighted confidence"
-      status: "PATCHED; RERUN_PENDING"
+      repairs: "Restored random import; corrected expected common-basis coverage and weighted confidence; fixes committed in f2a6423b2fe6cc3fef30a9ea45f2f4ab79320d7b and 1ff0fe3458975f253c82f103a2fca7948b549a73"
+      status: "PATCHED; NO CONFIRMED AUTOMATIC RERUN ON PATCHED REVISION"
   promotion:
     research_review: "ELIGIBLE"
     production_merge: "NOT_ELIGIBLE"
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Fetch back bridge matrix; execute exact-revision tests and five-way salted simulation; resolve meaning of bidirectional bridge/game communication before designing unsupported reverse interface"
-    acceptance: "Fetched bridge matrix, exact-revision tests, raw paired outputs, independent holdout and per-game results; no invented bridge-to-game API; all benchmark claims remain SIMULATION"
+    step: "Run exact-revision CI on patched code; execute paired development/holdout salt batches; review five-method outcomes; clarify bridge/game bidirectionality before any reverse-interface design"
+    acceptance: "Patched tests pass on exact branch head; raw paired outputs, independent holdout and per-game results retained; no invented bridge-to-game API; all benchmark claims remain SIMULATION"
