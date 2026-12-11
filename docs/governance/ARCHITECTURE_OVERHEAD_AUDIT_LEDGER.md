@@ -50,3 +50,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Minimal-telemetry interaction:** no raw runtime telemetry was introduced; audit uses repository artifacts and evidence references only.
 - **Unmeasured:** per-turn audit time, context cost, checklist maintenance time, task throughput, and reduction in premature completion errors.
 - **Disposition:** retain the rule. Measure audit effort and discrepancy rate over repeated cycles before proposing simplification. Do not weaken additive history or completion gates for efficiency.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-003 — Source/policy gate and offline mode-classification POC
+
+- **Run/cycle/turn:** Run 1 / Cycle 3 / Turn 1; branch `community-development`.
+- **Scope:** official Overwolf GEP identity and field documentation -> Epic/Overwolf policy review -> minimal Zero Build classifier -> synthetic fixture POC -> module checklist/queue/handoff/footer; also reviewed conditional research-fork governance.
+- **Classification:** STATIC_REVIEW + isolated synthetic fixture execution. No runtime profiling, game/provider test, or device test.
+- **Findings:** source identity can be normalized with a single provider game ID and a small number of explicit mode fields. A separate mode-classification gate is justified; generic mode names and selection mnemonics are insufficient. Unknown/conflicting values must abstain.
+- **Minimal telemetry:** POC consumes only `gameId`, `feature`, `key`, and `value` needed for mode classification. No player IDs, roster, message feed, party/session IDs, raw media, or device telemetry are retained.
+- **POC result:** 8/8 deterministic fixtures passed in isolated Python 3 execution. This is synthetic/unit evidence only; exact repository file fetch-back and runtime execution are tracked separately.
+- **Policy finding:** official Epic text does not settle the proposed GEP-to-external-haptic use. Live policy disposition remains UNKNOWN/BLOCKED; no live access or actuation.
+- **Research-fork governance:** the backlog adds a conditional activation gate. It introduces queue/ledger checks and should not start while higher-priority project work or janitor support remains.
+- **Overhead:** source dossier and fixture POC add one source-record and one execution artifact; runtime cost, maintenance burden, and audit-time savings are NOT_MEASURED. This static architecture review does not justify further abstraction.
+- **Unmeasured:** provider health freshness, local retail-client mapping, event latency, CPU/memory/bandwidth, end-to-end overhead, and time to complete recursive audits.
+- **Disposition:** retain small deterministic classifier and unknown-by-default semantics. Next task FTNZB-OUT-003; research forks remain conditional.
