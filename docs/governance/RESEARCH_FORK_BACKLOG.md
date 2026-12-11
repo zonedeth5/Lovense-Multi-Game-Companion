@@ -71,3 +71,16 @@ Every activated fork must contain:
 - No automatic production merge or claim promotion.
 
 Forks are activated one at a time unless the user explicitly authorizes parallel execution.
+
+
+## User-directed candidate selection and comparison preference — 2026-12-10
+
+Research forks should retain a broad but bounded option set. Prioritize robust feature coverage, reliability, ease of use, low overhead, efficiency, maintainability, and frontier methods with testable value. Do not select a method merely because it is newer or smaller.
+
+For each activated fork:
+- Keep the deterministic/simple baseline and up to four materially distinct alternatives where useful.
+- Include frontier methods only when a concrete problem, data permission, baseline, and falsifier exist.
+- Compare on matched fixtures and report the Pareto frontier across quality, reliability, abstention, latency, CPU/GPU, memory, bandwidth, storage, privacy, and maintenance cost.
+- Preserve negative results and rejected candidates.
+- Do not let a weighted score override safety, policy, privacy, or user-consent gates.
+- The user retains final acceptance authority over module/product choices; fork results are evidence and recommendations, not automatic adoption.
