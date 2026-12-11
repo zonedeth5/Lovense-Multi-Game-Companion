@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 56
-  turn: "3"
-  current_step: "Run 1 / Global Cycle 56 / Research Cycle 55 / Turn 3 — repaired scenario-cardinality test; exact-commit CI PASS; Fortnite source-health and local-runtime gates remain open"
-  status: "RESEARCH_CYCLE55_TURN3_EXACT_REVISION_CI_PASS; 28_UNIT_TESTS_PASS; SIX_FIXTURE_SIMULATION_PASS; SYN_C56_001_RECORDED; FORTNITE_SRC_002_PARTIAL; AVAILABILITY_NOT_RETRIEVED; LOCAL_RUNTIME_NOT_AUTHORIZED; FORTNITE_MODULE_NOT_COMPLETE; RECURSIVE_ARTIFACT_AUDIT_PASS_WITH_OPEN_WORK; FINAL_YAML_FETCHBACK_VERIFIED"
+  cycle: 57
+  turn: "4"
+  current_step: "Paired synthetic timestamp-alignment comparison across separate Overwatch 2 and Fortnite Zero Build strata"
+  status: "CYCLE56_TURN4_COMPLETE; PREDECLARED_280_FIXTURE_RUN_CI_VERIFIED; 38_UNIT_TESTS_PASS; SYNTHETIC_ONLY; RESEARCH_ONLY; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; FINAL_FOOTER_FETCHBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -92,9 +92,8 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
   next_turn:
-    step: "Implement actual target/grant validator wiring and dispatch-time receipt/expiry/target snapshot-generation-freshness/session-generation/uncertainty-latch checks; do not consume grants again at dispatch; then build serialized typed mock-adapter outcomes and recovery tests; cooldown/deadline values remain gated"
-    scope: "Overwatch 2 first; Fortnite Battle Royale Zero Build second; standardize shared provider lifecycle, event contracts, normalization, compatibility, reliability, and bridge adapter boundaries; offline/synthetic work only; no autonomous live-game/account tests or device actuation"
-
+    step: "Evaluate bounded-window sensitivity to uncertainty miscalibration and one-to-many distractor ambiguity on a second independently committed salt"
+    acceptance: "Predeclare the second batch; retain raw per-case outcomes and adverse tails; keep game strata separate; run exact-revision CI; do not claim real clock accuracy without measured calibration"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
     product_module_builders: "Morning and Afternoon; complete full-text arXiv-hosted research paper intake, source claims, adaptations, promotion submissions"
@@ -438,3 +437,50 @@ yaml_persistence_state_footer:
       step: "Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
       acceptance: "Predeclared paired cases; separate Overwatch 2 and Fortnite Zero Build strata; raw per-case results; adverse-tail reporting; no real clock accuracy claim without measured calibration"
       safety: "RESEARCH_ONLY; OFFLINE/SYNTHETIC; NO LIVE GAME OR DEVICE ACCESS"
+
+  turn_4_execution:
+    global_cycle: 57
+    research_cycle: 55
+    turn: "4"
+    task: "Paired synthetic timestamp-alignment comparison"
+    research_branch: "research/signal-fusion-pixel-mapping"
+    tested_commit: "27d95736cd2fccadcf0cbf1ab9b1583a3503e7f4"
+    benchmark_code_blob: "70bd36d6f31de641cbe30e7c50db2a6800edaac7"
+    benchmark_test_blob: "e55e90463a528d97a7b3788aedf091c3af126f5b"
+    protocol_blob: "bb4a74eefe68bea0ddabd4215446d76f4513183c"
+    comparison_report_blob: "88839bab90081f8fb833d167e02d758911df0eb2"
+    synthetic_claim: "SYN-C57-001; SIMULATION + UNIT_VERIFICATION"
+    process_improvement: "PI-2026-12-11-001; PROPOSED_FOR_EVALUATION"
+    architecture_audit: "ARCH-AUDIT-2026-12-11-RSCH-002"
+    recursive_audit: "CHK-AUDIT-2026-12-11-RSCH-001; PASS_WITH_OPEN_WORK"
+    github_actions:
+      run_id: 48712654666
+      result: "SUCCESS"
+      python: "3.12"
+      tests: "38_PASSED"
+      frozen_fixture_run: "280_FIXTURES; 20_PER_GAME_SCENARIO; SALT_COMMITMENT_VERIFIED"
+    results:
+      overwatch_2:
+        arrival_time_only: "426_TRUE;31_FALSE;965_ELIGIBLE;PRECISION_0.9322;RECALL_0.4415"
+        fixed_offset: "898_TRUE;8_FALSE;965_ELIGIBLE;PRECISION_0.9912;RECALL_0.9306"
+        bounded_window: "948_TRUE;18_FALSE;965_ELIGIBLE;PRECISION_0.9814;RECALL_0.9824"
+      fortnite_zero_build:
+        arrival_time_only: "393_TRUE;26_FALSE;955_ELIGIBLE;PRECISION_0.9379;RECALL_0.4115"
+        fixed_offset: "879_TRUE;21_FALSE;955_ELIGIBLE;PRECISION_0.9767;RECALL_0.9204"
+        bounded_window: "932_TRUE;18_FALSE;955_ELIGIBLE;PRECISION_0.9811;RECALL_0.9759"
+    raw_result_artifact:
+      sha256: "45f612e3a99505b013f5151470b7410b14cb0fc6b9cbd2d27633fea37e43d482"
+      bytes: 1584519
+      storage: "CONVERSATION_LOCAL_ARTIFACT; NOT_GIT_TRACKED"
+    checklist:
+      path: "research/signal-fusion-pixel-mapping/WORK_CHECKLIST.md"
+      checked_children: 8
+      open_children: 2
+      parent: "RSCH-TSA-001_OPEN_PENDING_AUDIT_AND_FINAL_FOOTER_CHECKBOX_RECONCILIATION"
+    evidence_boundary:
+      - "All clocks, offsets, jitter, delays, uncertainty, dropout, and distractors are synthetic."
+      - "No independent holdout, repeated independent salt batch, confidence interval, or power analysis."
+      - "No measured source clock calibration or empirical game/provider timing."
+      - "No production runtime changes."
+      - "No game, account, network, capture, bridge, driver, or device interaction."
+    final_footer_fetchback: "VERIFIED_EXACT"
