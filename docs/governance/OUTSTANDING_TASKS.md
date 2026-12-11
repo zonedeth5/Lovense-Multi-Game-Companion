@@ -273,3 +273,12 @@ Append records below. Do not replace previous records.
 - Evidence refs: OW2-SRC-008, OW2-SRC-009, OW2-SRC-010; official source repository blob IDs retained in module source register.
 - Current health endpoint query for `10844_prod.json` was attempted but unavailable through the current retrieval channel. No state value is inferred from illustrative documentation JSON.
 - Next eligible task: TASK-OW2-POLICY-001. Separate blocker: TASK-OW2-SRC-002 requires current endpoint payload and/or current Overwolf client game-list confirmation.
+
+
+### TASK-OW2-POLICY-001 claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS; Run 1 / Cycle 44 / Turn 1.
+- Agent: ChatGPT inline executor; claim timestamp: 2026-12-10T20:02:00-05:00.
+- Bounded slice: refresh authoritative Blizzard policy sources and produce a feature-level source-to-output policy assessment for the currently proposed Overwatch 2 event candidates; distinguish explicit policy text, engineering interpretation, and unresolved publisher questions.
+- Expected artifacts: dated policy assessment update, source-register provenance, queue progress, module handoff, and root YAML state update with exact fetch-back verification.
+- Safety: documentation/research only; no game launch, account activity, provider connection, live event capture, or device actuation. Live haptics remain disabled.
