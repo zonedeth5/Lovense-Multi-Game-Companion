@@ -87,14 +87,11 @@ def infer(evidence: Mapping[str, Mapping[str, float | None]]) -> Decision:
 FIXTURES = [
     {
         "profile": "overwatch_2",
-        "profile": "fortnite_zero_build",
-        "profile": "fortnite_zero_build",
         "truth": "combat_alert",
         "evidence": {"combat_alert": {"screen": 0.92, "audio": 0.86, "video": 0.90}, "objective_event": {"screen": 0.12, "audio": 0.10, "video": 0.08}},
     },
     {
         "profile": "overwatch_2",
-        "profile": "fortnite_zero_build",
         "truth": "objective_event",
         "evidence": {"combat_alert": {"screen": 0.10, "audio": 0.20}, "objective_event": {"screen": 0.91, "audio": 0.84}},
     },
@@ -104,14 +101,17 @@ FIXTURES = [
         "evidence": {"success_event": {"screen": 0.88, "video": 0.92}, "combat_alert": {"screen": 0.12, "video": 0.08}},
     },
     {
+        "profile": "fortnite_zero_build",
         "truth": "combat_alert",
         "evidence": {"combat_alert": {"screen": 0.72, "audio": 0.30}, "objective_event": {"screen": 0.68, "audio": 0.32}},
     },
     {
+        "profile": "fortnite_zero_build",
         "truth": "objective_event",
         "evidence": {"objective_event": {"screen": 0.93}, "combat_alert": {"screen": 0.08}},
     },
     {
+        "profile": "fortnite_zero_build",
         "truth": "combat_alert",
         "evidence": {"combat_alert": {"screen": 0.95, "audio": 0.92}, "success_event": {"screen": 0.05, "audio": 0.08}},
     },
