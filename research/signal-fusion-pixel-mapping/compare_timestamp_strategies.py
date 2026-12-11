@@ -163,6 +163,6 @@ def main():
     text=json.dumps(result,indent=2,sort_keys=True)
     if args.output=="-": print(text)
     else:
-        with open(args.output,"w",encoding="utf-8") as f: f.write(text+"\\n")
+        with open(args.output,"w",encoding="utf-8") as f: f.write(text+"\n")
 
 if __name__=="__main__": main()
