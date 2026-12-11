@@ -3,10 +3,10 @@
 **Module:** MOD-FTN-ZB  
 **Branch:** community-development  
 **Run:** 1  
-**Cycle:** 1  
+**Cycle:** 3  
 **Turn:** 1  
-**Current task:** GOV-FTN-BOOTSTRAP-001  
-**Status:** PARTIALLY_COMPLETE
+**Current task:** FTNZB-OUT-002  
+**Status:** FTNZB-OUT-002_COMPLETE_WITH_LIVE_USE_BLOCKED; MODULE_NOT_COMPLETE
 
 ## Verified orientation
 - Current community branch head at cycle start: 48acc705ae966407ab09507d8e63c1ae59e2e0f3.
@@ -37,3 +37,25 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Not complete:** source identity, source/policy dispositions, architecture contracts, tests, threat model, POC, and other required module tasks remain open. No implementation, source support, policy approval, live compatibility, or device behavior is claimed.
 - **Architecture-overhead audit:** STATIC_REVIEW only. Recursive task decomposition adds record-keeping overhead; no measured cost. It reduces risk of false parent completion and hidden unfinished work. Do not remove subtasks to reduce overhead.
 - **Next:** FTNZB-OUT-002 — verify Zero Build profile/source identity and policy gates; record authoritative evidence or exact blocker and add justified subtasks.
+
+
+## Run 1 / Cycle 2 closeout replay — G13 reconciliation
+
+- The original Cycle 2 audit recorded 4/13 governance items checked and left G13 unchecked in its audit snapshot.
+- The original root footer was subsequently committed and fetched back; the exact fetched footer blob is `c940b2275bc2ea7252c7588330c452989147caf5`, from commit `a97a6bbcb6eca4add06e87e1e2b6cd2c87e2e222`.
+- G13's stated acceptance criterion is therefore met. Its checkbox was changed to checked in the append-only execution region, with this reconciliation record.
+- The original Cycle 2 audit remains preserved as a historical snapshot; no prior count or wording was rewritten.
+
+## Run 1 / Cycle 3 / Turn 1 — FTNZB-OUT-002
+
+- **Source identity:** Official Overwolf documentation and sample artifacts identify Fortnite GEP game ID 21216. The supported-game page documents `game_info.build_mode` (GEP 298.0+) with values `Zero` and `Build`, and examples of explicit no-build playlist identifiers. Generic solo/duo/squad and selection mnemonic alone are insufficient.
+- **Policy:** Epic's current support article says third-party software is not officially supported and is used at the user's risk. Epic's Terms prohibit cheats, tampering/circumvention, and bot automation, but the public text does not specifically resolve read-only GEP observations mapped to external haptic output. Live-use disposition remains UNKNOWN/BLOCKED pending written clarification.
+- **Provider health:** the documented per-game health endpoint was not retrievable in this session. The documentation's example state is not a current health measurement. Local retail-client mapping and runtime version remain NOT_VERIFIED.
+- **POC:** added `poc/zero-build-profile-check/run_poc.py`; isolated Python 3 execution passed 8/8 deterministic fixtures. Unknown, missing, generic, conflicting, creative, and wrong-game inputs abstain. The POC does not access the game, provider, account, bridge, or device.
+- **Completion:** FTNZB-OUT-002 and children .a–.e are checked because source identity, field semantics, policy disposition, blockers, and offline POC acceptance are all documented. This does not complete the separate source workstreams or authorize live use.
+- **Next eligible checklist item:** FTNZB-OUT-003 — define acceptance criteria and deferred joint verification.
+
+## Research-fork gate
+
+- Added `docs/governance/RESEARCH_FORK_BACKLOG.md` with four bounded candidates: Zero Build mode classification robustness; Overwatch GEP source identity/health; minimal-telemetry multimodal fusion; scheduler uncertain-delivery invariants.
+- RFORK-001 remains BLOCKED/conditional until no eligible P0–P3 project work remains and the ledger-janitor assistance queue is empty. No fork was activated in this cycle.
