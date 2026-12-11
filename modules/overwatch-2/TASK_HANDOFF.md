@@ -428,3 +428,50 @@ TASK-OW2-EXP-001.f remains the next media-dependent experiment item. If rights-c
 - Exact fetch-back of all changed paths is required before persistence is claimed.
 - Tests/build/CI/runtime NOT_RUN; no media or game data acquired.
 - **Next bounded action:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; preserve the current media-ingestion blocker until rights and retention gates are explicit.
+## Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1 — research-only POC source discovery
+
+### Orientation
+- Current STATE_CONSTITUTION.md v1.3 fetched first from community-development — PASS.
+- ATOMIC_READ_MAP.md, foundational instructions v1.1, queue, root footer, Overwatch module instructions, checklist, handoff, source register, experiment register, and data dictionary fetched — PASS.
+- Protected constitution unchanged. User's research-phase direction is compatible with existing offline-first research authority; recorded as a scoped module research disposition, not a protected-governance amendment.
+- Current shared-core dependency remains intact: TASK-OW2-ARCH-001 depends on TASK-CORE-002, which depends on TASK-CORE-001-D.
+
+### External research discovered and inspected
+- OW2-SRC-048: Hugging Face Overwatch 2 Killfeed Rows dataset; 453 images, 626 boxes, 103 negatives; two source recordings, 0.5 fps sample, top-right killfeed crop, visible unredacted player handles.
+- OW2-SRC-049: pretrained YOLOv8s killfeed detector; model card reports mAP50 0.9936, mAP50-95 0.8302, precision 0.9784, recall 0.9836, 45 test images / 61 boxes, ~25 ms/image Apple MPS. These are external reported values, not locally reproduced; source-recording-group independence is UNKNOWN.
+- OW2-SRC-050/051: Roboflow Overwatch2Duplicate-merged/Overwatch2Duplicate, ~14.4k images and 47/48 classes including ability/ultimate and event-like labels; methodology, class balance, splits and duplicates unknown.
+- OW2-SRC-052/053: Hero/Mega/Pack and enemy-object datasets; useful secondary object baselines, not effect labels.
+- OW2-SRC-054: legacy ORA video-to-event analyzer, limited to non-Asian custom games and OWL observer videos; not proven Overwatch 2 retail compatible.
+- OW2-SRC-055: anonymized Parsertime event dataset README describes ~92k events across ~1.9k matches and 23 event tables; no data dump fetched; timestamp semantics unresolved.
+- OW2-SRC-056: generic PUBG gameplay event detector with YOLO, IoU tracking, OCR, temporal deduplication and 31 unit tests; only an architecture pattern, not OW2 evidence.
+- OW2-SRC-057: full 10-page arXiv:2604.09327v1 paper inspected. Event-centric tIoU/multi-threshold F1 evaluation; pose-based anomaly domain only; no venue peer review verified.
+- Detailed note: modules/overwatch-2/sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md.
+
+### Synthesis
+- Narrow fixed-HUD killfeed detection has a concrete public dataset and pretrained checkpoint, so it is the first reproducible POC target.
+- Ability/effect detection has a promising 47/48-class dataset family but is not yet trustworthy as a benchmark until sample inspection, class balance, annotation semantics, duplicate groups and source split are audited.
+- Temporal event grouping is a separate required stage; per-frame AP alone cannot establish coherent event timing.
+- End-to-end feasibility remains NOT_PROVEN.
+
+### User-directed research-phase disposition
+- Public internet assets may be used for internal offline POC before licensing review.
+- Rights/terms remain UNREVIEWED_RESEARCH_ONLY; this is not a legal determination or production clearance.
+- Keep raw media/model weights private; do not commit binaries, player handles, or private clips.
+- No live game/account/process, anti-cheat, network traffic, bridge, or device operation.
+- No assets downloaded, no inference run, no local replication in this turn.
+
+### Adaptation and checklist
+- ADAPT-OW2-006 appended; PROPOSED / NOT_PROMOTED.
+- OW2-EXP-001.f1 source inventory/disposition checked.
+- New open children: .f2 private killfeed dataset/model staging and inference; .f3 ability/effect dataset class/duplicate audit; .f4 temporal event grouping/evaluation.
+- New independent queue item TASK-OW2-POC-001 (P2, READY) added; does not replace or unblock core bridge dependencies.
+
+### Architecture-overhead audit
+- ARCH-AUDIT-2026-12-11-OW2-008; STATIC_REVIEW / INFERRED.
+- Candidate pipeline: private media cache -> crop/ROI -> detector -> optional OCR/metadata -> tracklet/event grouping -> confidence/abstention -> normalized module event -> mock consumer.
+- Keep detector, temporal grouper, source adapters and event mapper separable; avoid duplicating raw video/frame storage and avoid forcing one detector to solve both object localization and event semantics.
+- Do not place model inference in the Lovense bridge/adapter or let the visual module own device transport.
+- CPU/GPU/memory, asset transfer, inference, event latency and storage overhead NOT_MEASURED.
+
+### Next bounded action
+TASK-OW2-POC-001 / OW2-EXP-001.f2 — stage a small private subset of the killfeed dataset and ONNX checkpoint; inspect labels/metadata, pin hashes, and run the first offline inference baseline. No public media/weights commit.
