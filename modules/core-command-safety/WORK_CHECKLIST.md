@@ -134,6 +134,7 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [x] CORE-CON-007 — Define scheduler lifecycle, admission receipt, dispatch-time revalidation, bounded queue, Stop priority/pre-emption, adapter outcome taxonomy, uncertainty latch, and recovery. Artifact: `architecture/COMMAND_SCHEDULER_DESIGN.md` v1.0; design only.
 - [x] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Global Cycle 67; exact target + single-use grant + immutable receipt)
 - [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
+- [x] CORE-POL-008.a — Add service-enforced dispatch gate: verify full intent/receipt binding, exclusive grant expiry, current target snapshot/freshness, and bridge-session generation immediately before typed adapter invocation; fail closed without adapter call. DONE_LOCALLY / SYNTHETICALLY_CHECKED; CI 48832204106; 42 assertions / 8 scenarios.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
 - [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
@@ -216,3 +217,13 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - **Parent/child integrity:** all five Tier-1 outcome parents remain open; no checked outcome parent has open descendants. No orphan child found in the inspected CORE-001-D scheduler subtree.
 - **Current task:** CORE-POL-007 and CORE-TST-012 checked; CORE-POL-008/009 and CORE-TST-007/008 remain open. TASK-CORE-001-D and parent TASK-CORE-001 remain PARTIALLY_COMPLETE.
 - **Next:** CORE-POL-008 dispatch-time revalidation; offline mock only.
+
+
+### Dispatch revalidation slice — Run 1 / Global Cycle 68 / Turn 1
+
+- **CORE-POL-008.a COMPLETE_LOCALLY / SYNTHETICALLY_CHECKED:** Added `CommandDispatchGate`, integrated through `CommandAdmissionService.dispatchNext`. Dispatch validates exact command/receipt binding, grant expiry, bridge-session generation, and fresh current explicit target immediately before adapter invocation. The one-shot grant is not consumed again.
+- **Receipt hardening:** admission receipt now carries a domain-separated, length-prefixed SHA-256 digest of all intent fields, including kind and parameters; queue and dispatch reject substitution. This is an unkeyed binding checksum, not an authenticator or proof of consent.
+- **Tests:** `CommandDispatchGateTest` added to the canonical runner; 42 assertions / 8 scenarios. Denials for receipt mismatch, malformed digest, expiry, stale/unknown target, session mismatch, and provider/clock failures all show zero adapter calls; valid dispatch exactly once; adapter exception becomes UNCERTAIN without retry.
+- **Evidence:** RED runs 48830657075 (missing gate) and 48831995350 (missing service facade); intermediate test-fixture compile correction run 48831327130 recorded separately; GREEN run 48832204106 exact commit `d682a943744f6ebdd428aa793d9f64270d162915` SUCCESS. Raw output: `tests/results/dispatch-revalidation-cycle68.txt`.
+- **Parent remains open:** CORE-POL-008 still includes queue ordering/Stop pre-emption/dedup/cooldown/deadline completion. CORE-POL-009 uncertain latch/reconnect/recovery and CORE-TST-007/008 broader state-machine/concurrency tests remain open. TASK-CORE-001-D remains PARTIALLY_COMPLETE.
+- **Safety:** no live bridge/network/game/account/device operation; no actuation.
