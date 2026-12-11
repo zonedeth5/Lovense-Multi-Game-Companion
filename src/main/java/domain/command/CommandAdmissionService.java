@@ -25,7 +25,10 @@ public final class CommandAdmissionService {
                 new SessionUncertaintyLatch(), new CommandAdmissionQueue());
     }
 
-    /** Reuse the same latch instance when reconstructing this service after reconnect. */
+    /**
+     * Shares only the latch across service reconstruction. Use the six-argument
+     * overload with the same queue as well when recovery must cancel prior pending work.
+     */
     public CommandAdmissionService(
             StopTargetValidator targetValidator,
             AuthorizationGrantValidator grantValidator,

@@ -6,9 +6,9 @@ import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
 /**
- * Coordinates explicit, fail-closed recovery after an uncertain adapter outcome.
- * The confirmation callback belongs to the trusted UI: it must present the
- * unresolved outcome and return true only after a deliberate user action.
+ * Coordinates explicit, fail-closed recovery after uncertain adapter outcomes.
+ * The confirmation callback belongs to the trusted UI: it must present all
+ * unresolved outcomes and return true only after a deliberate user action.
  */
 public final class SessionRecoveryCoordinator {
     public enum Rejection {

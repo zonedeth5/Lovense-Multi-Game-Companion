@@ -33,14 +33,14 @@ jobs:
             printf '%s  %s\\n' "$actual" "$file"
             test "$actual" = "$expected"
           done <<'EOF'
-          eb692e5c8e29633ee7129163c87539b94ec6e224 src/main/java/domain/command/StopTargetValidator.java
+          4f414f9fbffe3d8c0bfda7da0d28ef17cea25e07 src/main/java/domain/command/StopTargetValidator.java
           699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
           6189e6eee4bfa35115f2a64e18e17f47055cc66d src/main/java/domain/command/CommandAdmissionQueue.java
-          947289bf74b349d749f7745bbaca3cdf750fdd00 src/main/java/domain/command/CommandAdmissionService.java
+          3ec1ae5f073c9b7160ba7e074b6af0892a7f5d7f src/main/java/domain/command/CommandAdmissionService.java
           848c8b1b8e15bc23ca8191ebd479175db4c392c1 src/main/java/domain/command/ValidatedAdmissionPolicy.java
           da79a2d1e4623639f09b54d1bf78c07501c2babd src/main/java/domain/command/CommandDispatchGate.java
           18d6b00274cc461d6d3b4877269ae3bbb4770c53 src/main/java/domain/command/SessionUncertaintyLatch.java
-          59b259a30f0d9b0def992d1465bb879611e34f4d src/main/java/domain/command/SessionRecoveryCoordinator.java
+          a7d264d34df7cd0c0db1d104adf389602e5880a3 src/main/java/domain/command/SessionRecoveryCoordinator.java
           86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java

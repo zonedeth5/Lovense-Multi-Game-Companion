@@ -27,6 +27,7 @@ public final class StopTargetValidator {
     public record DiscoverySnapshot(String snapshotId, long generation,
                                      long capturedAtMonotonicNanos, List<String> toyIds,
                                      long bridgeSessionGeneration) {
+        /** Legacy unbound snapshot; recovery rejects it until a bridge session is supplied. */
         public DiscoverySnapshot(String snapshotId, long generation,
                                  long capturedAtMonotonicNanos, List<String> toyIds) {
             this(snapshotId, generation, capturedAtMonotonicNanos, toyIds, -1L);
