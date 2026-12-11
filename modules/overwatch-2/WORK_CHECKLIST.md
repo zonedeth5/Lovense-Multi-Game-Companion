@@ -94,3 +94,11 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] OW2-POL-001 — Prepared user-submittable Blizzard policy clarification request; stored at safety/BLIZZARD_POLICY_CLARIFICATION_REQUEST_DRAFT.md.
 - Draft covers GEP third-party authorization, ID 10844 client mapping, session/context and self-event cues, mode distinctions, accessibility, approval conditions, and distribution. It excludes hidden/tactical enemy data and automation.
 - No message sent. Written response tracking is TASK-OW2-POLICY-003 and remains blocked pending user submission/response. Live haptics remain disabled.
+
+
+### Recurring claim and architecture work — 2026-12-11
+
+- [ ] OW2-CLAIM-001 — Inspect one complete full-text arXiv-hosted paper relevant to an eligible Overwatch 2 task; record exact version and peer-review/publication status.
+- [ ] OW2-CLAIM-002 — Append source claims to the module source ledger and separate adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`; link stable IDs and preserve original records.
+- [ ] OW2-CLAIM-003 — Evaluate promotion eligibility against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not promote without all gate evidence.
+- [ ] OW2-ARCH-001 — Complete a per-turn end-to-end architecture-overhead audit; record measured versus static findings and one next action.
