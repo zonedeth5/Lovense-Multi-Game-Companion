@@ -1,0 +1,1 @@
+Final validation trigger revision. This file is a provenance marker only; the simulator and unit-test sources are unchanged by this commit. The workflow run on this commit is the acceptance check for the corrected per-game fixture assignments.
