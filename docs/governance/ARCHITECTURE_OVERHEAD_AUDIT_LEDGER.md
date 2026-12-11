@@ -246,3 +246,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** retain the interface as a transport-neutral contract; do not connect it to live Lovense transport in this slice. No optimization or capability reduction justified.
 - **Measurement task:** add a bounded offline dispatch-path baseline after scheduler wiring and mock transport exist; measure p50/p95 admission-to-adapter latency, queue wait, allocation/heap proxy, and one-in-flight contention under fixed synthetic load. No baseline can be measured yet.
 - **Next:** CORE-POL-007 typed admission integration; preserve dispatch-time revalidation and adapter invocation as separate later checklist items.
+
+
+## ARCH-AUDIT-2026-12-11-RSCH-003 — Uncertainty-radius sensitivity and ambiguity stress review
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 63 / 56 / 5; research branch `research/signal-fusion-pixel-mapping`.
+- **Scope:** base timestamp alignment generator and matching logic -> uncertainty-radius scaling -> one-to-many synthetic distractor transform -> per-game summaries.
+- **Classification:** STATIC_REVIEW + exploratory SIMULATION; the committed benchmark runner was not executed. The sensitivity calculations used an independent in-memory reimplementation of inspected source logic.
+- **Static architecture finding:** the uncertainty cap is both a safety/quality rejection gate and a contributor to abstention. Increasing the radius multiplier can cause more observations to exceed the cap; apparent precision gains can therefore arise from selective rejection rather than better temporal alignment. This distinction must remain explicit in metrics.
+- **Exploratory results:** bounded multipliers 0.5 and 1 had the strongest recall in the two synthetic strata; multipliers 2 and 4 triggered many cap rejections and reduced recall while reducing false-pair totals. Full per-game values are in `TIMESTAMP_ALIGNMENT_SENSITIVITY_EXPLORATORY_CYCLE57.md`.
+- **Measured runtime overhead:** NONE. No application runtime, latency, CPU, memory, I/O, storage, or device measurement was performed.
+- **Evidence gap:** raw matched-pair results were generated in the analysis runtime but not persisted; no exact-revision CI or reproducibility test was run. Treat numerical results as exploratory only.
+- **Disposition:** no production factor selected; no runtime or architecture change justified. Retain fixed-offset and all bounded-window alternatives. Next add a committed runner that preserves raw pairs and explicitly separates cap rejection from matching failure.
+- **Safety:** offline synthetic only; no game/account/network/capture/bridge/driver/device access or actuation.
