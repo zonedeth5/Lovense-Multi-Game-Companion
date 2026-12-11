@@ -113,7 +113,7 @@ The first eligible checklist item takes precedence after the governance/adaptati
 
 Only append dated execution records and update checkbox states here.
 
-- [ ] G01 — First-time initialization and scope reviewed.
+- [x] G01 — First-time initialization and scope reviewed.
 - [ ] G02 — Module source manifest and clone provenance recorded.
 - [x] G03 — Module-specific instructions and brief verified.
 - [ ] G04 — Foundation, README, changelog, compatibility, and handoff verified.
@@ -132,3 +132,4 @@ Only append dated execution records and update checkbox states here.
 | Date | Run/cycle/turn | Item | Result/evidence | Readback | Next |
 |---|---|---|---|---|---|
 | 2026-12-10 | Run 1 / Cycle 1 | G03 | VERIFIED: module instructions and brief fetched back; primary governance, foundation, checklist, and handoff also read back | community-development fetch-back verified | Create remaining module docs |
+| 2026-12-10 | Run 1 / Cycle 2 | G01 | VERIFIED: module scope, protected boundaries, Zero Build-only semantics, and completion boundary reviewed | Successor v1.1 created; readback pending | Complete first eligible module work item |
