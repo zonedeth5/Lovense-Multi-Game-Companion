@@ -17,6 +17,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions.
 - [ ] OW2-SRC-005 Record licensing, version, privacy, and data-retention constraints.
 
+### A. Policy clarification
+- [x] OW2-POL-001 Draft a user-submittable Blizzard request covering documented GEP authorization, exact client identity, event/output classes, game modes, accessibility, and distribution. (Draft created; not sent.)
+- [ ] OW2-POL-002 Record and assess Blizzard's written response after user submission; live haptics remain disabled pending review.
+
 ### B. Architecture and contracts
 - [ ] OW2-ARCH-001 Define provider lifecycle and health states.
 - [ ] OW2-ARCH-002 Define raw observation schema and provenance.
@@ -84,3 +88,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] OW2-SRC-003 — Retrieved current official Blizzard EULA and Overwatch 2 Defense Matrix policy material; reviewed the Blizzard Overwatch third-party-software statement; mapped each candidate source/output to explicit text, interpretation, counterevidence, risk, and disposition.
 - Result: dossier updated in safety/POLICY_ASSESSMENT.md; all live game-derived haptics remain LIVE_DISABLED; hidden/tactical enemy information remains REJECTED_LIVE.
 - Outstanding: authoritative Blizzard answer on exact GEP authorization and self-event haptic outputs. Tracked as TASK-OW2-POLICY-002; no external contact sent.
+
+
+### Run 1 / Cycle 45 / Turn 1 — 2026-12-10
+- [x] OW2-POL-001 — Prepared user-submittable Blizzard policy clarification request; stored at safety/BLIZZARD_POLICY_CLARIFICATION_REQUEST_DRAFT.md.
+- Draft covers GEP third-party authorization, ID 10844 client mapping, session/context and self-event cues, mode distinctions, accessibility, approval conditions, and distribution. It excludes hidden/tactical enemy data and automation.
+- No message sent. Written response tracking is TASK-OW2-POLICY-003 and remains blocked pending user submission/response. Live haptics remain disabled.
