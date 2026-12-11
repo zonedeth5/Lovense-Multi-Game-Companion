@@ -3,11 +3,11 @@ yaml_persistence_state_footer:
   schema_version: "1.4"
   run: 1
   cycle: 55
-  turn: "1"
-  current_step: "Make nondestructive claim intake recurring and add mask-conditional conformal abstention feature"
-  status: "CLAIM_LEDGER_EXPANDED; MASK_CONDITIONAL_CONFORMAL_FEATURE_ADDED; UNIT_TESTS_ADDED; RUNTIME_CI_PENDING; RESEARCH_ONLY"
+  turn: "2"
+  current_step: "Add timestamp-aware evidence alignment from newly ingested asynchronous sensor-fusion claims"
+  status: "CLAIM_LEDGER_EXPANDED; MASK_CONDITIONAL_CONFORMAL_AND_TIMESTAMP_ALIGNMENT_FEATURES_ADDED; FETCH_BACK_VERIFIED; CI_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
-  latest_code_artifact_commit: "6875f347fa7318d4ef78f9df26a2f7e260bc4451"
+  latest_code_artifact_commit: "1c7fca1a2600d1c9fbdd4a819acf39ce4d33c808"
   base_branch: "community-development"
   scope:
     games:
@@ -144,14 +144,20 @@ yaml_persistence_state_footer:
     - path: "research/signal-fusion-pixel-mapping/test_mask_conditional_conformal.py"
       status: "ADDED; FINITE-SAMPLE FIXTURE CORRECTED; FETCH_BACK_VERIFIED; RUNTIME_VALIDATION_PENDING"
       blob: "ed35c2ac2d1d76edbaf33a529e957ed2627ad2f9"
+    - path: "research/signal-fusion-pixel-mapping/timestamp_alignment.py"
+      status: "TIMESTAMP FRESHNESS AND OFFSET-BOUNDED ALIGNMENT ADDED; FETCH_BACK_VERIFIED; CI PENDING"
+      blob: "87eb8cd01639ec8db57f84891ba30741adc27545"
+    - path: "research/signal-fusion-pixel-mapping/test_timestamp_alignment.py"
+      status: "CLOCK DOMAIN, OFFSET, STALENESS, FUTURE, UNCERTAINTY, AND WINDOW TESTS ADDED; FETCH_BACK_VERIFIED; CI PENDING"
+      blob: "dd157b2ed152a3b9d6a5a592ec0219d8124ac5ee"
     - path: "research/signal-fusion-pixel-mapping/CLAIM_INTAKE_LEDGER_CYCLE55.md"
       status: "SEVEN SOURCE-LINKED CLAIMS; SYNTHESIS AND ADAPTATIONS ADDED; FETCH_BACK_VERIFIED"
-      blob: "f77c064782e31c5f4150fc36cbc699b2783cd9af"
+      blob: "6a30ae65a7ab8278eb8f62052d864c782bfd0ade"
   promotion:
     research_review: "ELIGIBLE"
     production_merge: "NOT_ELIGIBLE"
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Verify mask-conditional conformal tests in CI; add timestamp-aware evidence alignment feature from asynchronous sensor-fusion research; continue source-linked claim intake and synthesis"
-    acceptance: "New feature tests pass on exact revision; timestamp alignment handles offset, jitter, stale and unknown clocks conservatively; claim provenance and prior records preserved; all synthetic outcomes remain SIMULATION"
+    step: "Run CI for the exact Cycle 55 branch head; repair any failures; then compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
+    acceptance: "Exact-revision CI passes; alignment alternatives produce raw paired results and adverse-tail reporting; claim provenance and prior records preserved; no estimated clock accuracy claimed without measured calibration"
