@@ -84,3 +84,8 @@ Current evidence: design definition only. Java implementation, compilation, test
 - Mutation check: adding a positive-only check for monotonic expiry caused the signed-instant test to fail as expected; mutation removed; 5-scenario suite passed again.
 - Covered: same-target Stop pre-emption, cross-target FIFO preservation, pending queue capacity 32, 33rd-command rejection, duplicate-ID reservation after dequeue, denied admission rejection, signed monotonic timestamp representation.
 - Limits: focused pair only; exact branch-wide runner and prior validators not rerun in this container; no dispatch, adapter, bridge, device, game, or account test.
+
+
+### Cycle 47 verification qualification
+
+The reported 5-scenario GREEN run used a locally reconstructed source/test pair. Local Git-blob hashes did not match the fetched committed file blob IDs: source local `f6d617c37d4cc2608cfd15a3e186964b627e8922` vs repository `51b6a5036d9d73c34b19565954250f197821b62d`; test local `cd1324a5584925b49d4c9294c4f3615bf4e4ebde` vs repository `4ead0d04d4832e69ba72008e15f50f97d35a2669`. Treat the result as a local reconstruction check only. The committed branch files and full repository runner remain NOT_RUN; CORE-TST-009 acceptance is pending exact-byte checkout execution.
