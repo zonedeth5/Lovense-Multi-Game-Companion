@@ -187,3 +187,19 @@ Every candidate receives a stable ID and records:
 - **Architecture overhead:** Every turn audits the end-to-end pipeline for duplicated work/state, unnecessary hops/copies, repeated parsing/polling, resource/latency costs, synchronization, coupling, per-game divergence, failure/retry/concurrency hazards, observability, and test/maintenance burden. Findings must be labelled measured or static inference; without a baseline, create a bounded measurement task. No capability deletion or safety weakening for optimization.
 - **Evaluation status:** User-authorized operating process; no throughput, overhead reduction, or quality gain is claimed until measured.
 - **Adoption scope:** Morning, Afternoon, Governance Queue Steward, manual continuations.
+
+
+### PI-2026-12-10-011 — Additive recursive checklist integrity and completion gating
+
+- **Category:** SKILLS_AND_AGENT_METHODS; DOCUMENTATION_AND_REUSE; TOOLING_AND_AUTOMATION; TESTING_AND_EVALUATION.
+- **Origin:** Explicit user direction, 2026-12-10.
+- **Problem:** A loop could record partial progress in prose or handoff while prematurely checking a parent checklist item, leaving unfinished substeps implicit or losing a clear completion boundary.
+- **Adopted module rule:** A checklist item remains unchecked until every acceptance criterion and required child task is complete and evidenced. Parent completion requires all descendants and dependencies to satisfy their declared acceptance criteria. A blocked, deferred, unverified, or partially completed item is not complete.
+- **Additive decomposition:** Preserve original item IDs and text. Add stable-ID subtasks beneath the relevant item whenever additional work is discovered. Do not delete, merge away, rewrite, or weaken prior checklist entries. Checklist scope can grow additively.
+- **Checkbox rule:** Checkbox state is the only mutable field on an existing checklist line. Change unchecked to checked only after completion evidence is recorded; the update is mandatory when the item actually completes. Never check a parent while any child remains open. Later defects are tracked as new corrective child tasks and audit records, preserving history.
+- **Turn order:** (1) read governing rules and perform the relevant process/governance adaptation step; (2) work the first eligible incomplete item in checklist order, unless a documented dependency or safety blocker prevents it; (3) perform all remaining bounded work; (4) conduct a high-fidelity recursive audit of the entire checklist tree as the second-to-last action; (5) make the persistence/footer update and exact readback the final action.
+- **Recursive audit coverage:** Every parent and descendant, stable IDs, ordering, additions, duplicates/orphans, parent-child completion consistency, dependency closure, acceptance criteria, evidence/readback, blocked/deferred states, checkbox correctness, and module-level completion gate. Record audit results and unresolved gaps.
+- **Completion boundary:** Module completion is prohibited while any required item/descendant is unchecked, blocked, deferred, unverified, or lacks evidence. Optional/deferred-to-joint-verification work must be explicitly categorized by the module's approved acceptance rules; it cannot be silently treated as complete.
+- **Evidence boundary:** This is a user-authorized process adaptation, not evidence of increased throughput or defect reduction. Audit effectiveness remains to be measured.
+- **Status:** USER_AUTHORIZED; module implementation and first-item execution underway.
+- **Adoption scope:** MOD-FTN-ZB initially; reusable template adoption requires a later additive template update.
