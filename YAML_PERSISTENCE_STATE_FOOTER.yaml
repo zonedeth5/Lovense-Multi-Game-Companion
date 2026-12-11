@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 58
+  cycle: 59
   turn: "1"
-  current_step: "Overwatch 2 module-builder cycle: completed workflow/feature inventory and full-text accessibility literature intake; appended source adaptation; recursive checklist audit passed with open work"
-  status: "OW2_OUT_001_COMPLETE_FOR_SCOPE_INVENTORY_ONLY; 14_WORKFLOWS_16_CANDIDATE_FEATURES; FULL_TEXT_EXTERNAL_PAPER_INGESTED; ADAPTATION_UNPROMOTED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FINAL_FOOTER_FETCHBACK_PENDING"
+  current_step: "Overwatch module-builder cycle: verified current Electron Overwatch GEP documentation and policy gates; added safe user-run public health probe; current provider health and exact retail-client mapping remain unresolved"
+  status: "OW2_OUT_002_PARTIAL; ELECTRON_GEP_ID_10844_AND_SEVEN_FEATURE_GROUPS_DOCUMENTED; HEALTH_NOT_RETRIEVED; RETAIL_CLIENT_MAPPING_UNKNOWN; POLICY_AUTHORIZATION_BLOCKED; SAFE_USER_RUN_PROBE_ADDED; 5_OFFLINE_PARSER_TESTS_PASS; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FINAL_FOOTER_FETCHBACK_PENDING"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -53,13 +53,13 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-C; exact-action authorization grant validator, monotonic expiry, and shared replay registry"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    current_task: "TASK-CORE-001-D CLAIMED_PARTIALLY_COMPLETE; GitHub Actions full Java runner and separate queue harness passed; seven source/test/runner blob identities verified"
-    module_current_task: "OW2-OUT-001 COMPLETE_FOR_SCOPE_INVENTORY_ONLY; Overwatch 2 module remains NOT_COMPLETE; source/runtime/policy/core bridge gates remain open"
+    current_task: "OW2-OUT-002 PARTIAL; Electron GEP docs and policy reviewed; public status probe prepared; health response and exact retail-client mapping remain open"
+    module_current_task: "OW2-OUT-002 PARTIAL; .a and .d checked; .b current health JSON and .c exact retail-client mapping remain open; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D integrate target/grant validators into admission and dispatch; implement receipt, expiry, target snapshot/generation/freshness, bridge session generation and uncertainty-latch revalidation; build serialized typed mock adapter and test recovery"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
-    source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; RETRIEVAL_ERROR; CURRENT_STATE_NOT_RUN; TASK-OW2-SRC-002"
+    source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
@@ -542,4 +542,56 @@ yaml_persistence_state_footer:
       task_id: "OW2-OUT-002"
       action: "Verify Overwatch 2 source identity, current availability, and source/policy gates; preserve UNKNOWN/BLOCKED where authoritative evidence is unavailable"
       scope: "DOCUMENTATION_AND_OFFLINE_ONLY; NO LIVE TEST WITHOUT SPECIFIC USER AUTHORIZATION"
+
+  latest_module_builder_execution:
+    run: 1
+    global_cycle: 59
+    module: "MOD-OW2"
+    module_cycle: 47
+    turn: "1"
+    task: "OW2-OUT-002 — confirm exact Overwatch 2 game identity/provider compatibility and source gates"
+    status: "PARTIAL; MODULE_NOT_COMPLETE"
+    branch: "community-development"
+    artifacts:
+      source_report: "modules/overwatch-2/sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md; blob 3246b1905cc2d0ac83d40af5b67142cb42f24543"
+      source_register: "modules/overwatch-2/sources/SOURCE_REGISTER.md; blob 2bdd72ef4e76fdfc514a6836e736c0ab8f46e26f; OW2-SRC-015"
+      status_probe: "modules/overwatch-2/poc/gep-status-probe/probe.py; blob c22bd1ba1210990a2a647bbb06e30753307c50dc"
+      probe_tests: "modules/overwatch-2/poc/gep-status-probe/test_probe.py; blob efc58741fc7e413c085ca5a2ea36c53f8b355001"
+      probe_readme: "modules/overwatch-2/poc/gep-status-probe/README.md; blob d0262237f2bb56cf2733bbbb0c27ecc22642632b"
+      work_checklist: "modules/overwatch-2/WORK_CHECKLIST.md; blob dfe31fcf2056209df6a2d2063a63b6a11c31478b"
+      task_handoff: "modules/overwatch-2/TASK_HANDOFF.md; final audit blob f3ef723f0bd0a86681d58fcc608c2bb50c32865b"
+      outstanding_queue: "docs/governance/OUTSTANDING_TASKS.md; blob 5eac43df22abd85be4baa4691bad89234d057547"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob af791bee828646675a18d6fbd4cbd5fa6cf6224a"
+    evidence:
+      canonical_overwolf_game_id: "Overwatch = 10844; VERIFIED from official Electron enum and pinned sample"
+      public_test_region_id: "21438; DISTINCT"
+      current_electron_feature_groups: "gep_internal; game_info; match_info; kill; assist; death; roster (7)"
+      exact_overwatch_2_retail_client_mapping: "UNKNOWN"
+      production_health: "NOT_RETRIEVED; endpoint inaccessible via web retrieval; no current state asserted"
+      blizzard_policy: "EULA and Overwatch 2 Defense Matrix reviewed; exact passive GEP/self-event haptic use unresolved; LIVE_DISABLED"
+      probe_network_request: "NOT_RUN; user-run read-only probe prepared"
+      offline_parser_tests: "5_OF_5_PASS; executed from exact temporary copies of committed probe/test contents"
+      github_actions: "NO_PUSH_WORKFLOW_RUN_RETURNED; CI_NOT_CLAIMED"
+    checklist:
+      parent: "OW2-OUT-002 OPEN"
+      children: "a VERIFIED/CHECKED; b HEALTH RESPONSE OPEN; c RETAIL CLIENT MAPPING OPEN; d POLICY TEXT REVIEW CHECKED"
+      recursive_audit: "CHK-AUDIT-2026-12-11-OW2-CYCLE47-001; PASS_WITH_OPEN_WORK"
+      structural_rows: 51
+      checked: 16
+      open: 35
+      duplicate_ids: "NONE"
+      orphan_subtasks: "NONE"
+      checked_parents_with_open_children: "NONE"
+    safety:
+      local_process_or_client_inspection: "NOT_RUN"
+      game_launch_or_account_access: "NOT_RUN"
+      gep_subscription_or_event_capture: "NOT_RUN"
+      screen_audio_capture: "NOT_RUN"
+      bridge_or_device_actuation: "NOT_RUN"
+      live_game_derived_haptics: "LIVE_DISABLED"
+      hidden_tactical_information: "EXCLUDED"
+    next_turn:
+      task_id: "OW2-OUT-002.b / OW2-OUT-002.c"
+      action: "User-run public health probe; inspect timestamped JSON; obtain explicit Overwolf confirmation of retail-client mapping; keep Blizzard written authorization gate open"
+      scope: "DOCUMENTATION_AND_OFFLINE_ONLY; NO LIVE CLIENT OR DEVICE TEST WITHOUT SPECIFIC USER AUTHORIZATION"
 
