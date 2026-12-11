@@ -3,7 +3,7 @@
 **Paper:** Abhineet Singh and Nilanjan Ray, “Improving Token-based Object Detection with Video.”  
 **arXiv:** [2506.22562v2](https://arxiv.org/abs/2506.22562), submitted 2025-06-27; v2 revised 2025-08-20.  
 **Full text:** https://arxiv.org/pdf/2506.22562  
-**Venue/status:** arXiv page states “Published in IEEE Access.” Related DOI: [10.1109/ACCESS.2025.3596215](https://doi.org/10.1109/ACCESS.2025.3596215). Peer-reviewed publication is indicated by the journal publication record; arXiv hosting itself is not the peer-review evidence.  
+**Venue/status:** arXiv page states “Published in IEEE Access.” Related DOI: [10.1109/ACCESS.2025.3596215](https://doi.org/10.1109/ACCESS.2025.3596215). The journal publication is recorded; the peer-review process was not independently audited in this intake. ArXiv hosting itself is not peer-review evidence.  
 **Retrieved and full text inspected:** 2026-12-11.  
 **Evidence class:** EXTERNAL.
 
