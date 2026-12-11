@@ -15,7 +15,11 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-OUT-002.c Review Epic and Overwolf policy sources; record exact source/output disposition and unresolved permission question. Evidence: sources/SOURCE_REGISTER.md §§4–5.
   - [x] FTNZB-OUT-002.d Record current GEP health, local retail-client mapping, and live-use verification gaps as UNKNOWN/BLOCKED rather than inferred. Evidence: sources/SOURCE_REGISTER.md §§1, 5, 6.
   - [x] FTNZB-OUT-002.e Build and run a one-click offline fail-closed profile POC against adversarial fixtures. Evidence: poc/zero-build-profile-check/run_poc.py; 8/8 deterministic fixtures passed in isolated Python 3 execution.
-- [ ] FTNZB-OUT-003 Define acceptance criteria and deferred joint verification.
+- [x] FTNZB-OUT-003 Define acceptance criteria and deferred joint verification.
+  - [x] FTNZB-OUT-003.a Define user authority, acceptance states, and non-compensable hard gates. Evidence: ACCEPTANCE_AND_JOINT_VERIFICATION.md §§1–2.
+  - [x] FTNZB-OUT-003.b Define broad quality dimensions, Pareto comparison, and candidate technology/method options. Evidence: ACCEPTANCE_AND_JOINT_VERIFICATION.md §§3–4, 8.
+  - [x] FTNZB-OUT-003.c Define offline evidence requirements and explicit deferred joint-verification register. Evidence: ACCEPTANCE_AND_JOINT_VERIFICATION.md §§5–6.
+  - [x] FTNZB-OUT-003.d Define final user review packet and user-only acceptance decision boundary. Evidence: ACCEPTANCE_AND_JOINT_VERIFICATION.md §§1, 7–9.
 
 ## Tier 2 — Workstreams
 ### A. Sources and policy
@@ -64,6 +68,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 | FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Primary governance, instructions, brief, foundation, checklist, and handoff fetched back from community-development | Create remaining docs |
 | FTNZB-OUT-001 | ACCEPTED_FOR_SCOPE_DEFINITION | VERIFIED | DEFINITION | FEATURE_INVENTORY.md records 12 user workflows, 22 features, exclusions, dependencies, and completion boundaries; it explicitly does not claim implementation or source/policy verification | FTNZB-OUT-002 |
 | FTNZB-OUT-002 | ACCEPTED_FOR_SOURCE_IDENTITY_AND_POLICY_DISPOSITION | VERIFIED; LIVE_USE_BLOCKED | EXTERNAL + SIMULATION | Official Overwolf Fortnite GEP identity/fields and Epic/Overwolf policy sources recorded; exact current provider health and local retail-client runtime mapping remain UNKNOWN; live GEP-to-haptic use remains blocked pending authoritative clarification; offline POC passed 8/8 fixtures | FTNZB-OUT-003 |
+| FTNZB-OUT-003 | ACCEPTANCE_STANDARD_DEFINED; USER_ACCEPTANCE_RESERVED | VERIFIED | DEFINITION | User-only final acceptance authority; hard gates; broad quality dimensions; Pareto comparison; candidate methods; offline acceptance evidence; JVG-FTNZB-001..006; final review packet | FTNZB-SRC-001 |
 
 
 ## Governance and completion state
@@ -71,4 +76,4 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - Current binding governance: `MODULE_PRIMARY_GOVERNANCE_v1.1.md`; historical v1.0 remains preserved.
 - Checklist policy: additive-only item/subtask creation; checkbox changes only from unchecked to checked after full acceptance and evidence; parent requires all required descendants; module completion requires the entire required tree to pass.
 - Recursive audit: second-to-last action of every turn; final action is YAML footer update and exact readback.
-- Current module state: **NOT_COMPLETE**. FTNZB-OUT-001 and children .a–.c are complete; all other unchecked required items remain open. The checked bootstrap item FTNZB-BOOT-001 is not a module-completion claim.
+- Current module state: **NOT_COMPLETE**. FTNZB-OUT-001, FTNZB-OUT-002, and FTNZB-OUT-003 are complete as bounded outcome-definition/source-dossier tasks; implementation, reliability, usability, policy, joint-verification, and user-acceptance work remains open. The checked bootstrap item FTNZB-BOOT-001 is not a module-completion claim.
