@@ -37,3 +37,35 @@ TASK-OW2-POLICY-001 — review the exact proposed source-to-output behaviors aga
 ## Safety and execution status
 
 No application code, local tests, build, game launch, account access, Overwolf runtime/provider connection, device command, or physical test was performed. Synthetic/offline work only.
+
+
+## Run 1 / Cycle 44 / Turn 1 — TASK-OW2-POLICY-001
+
+### Turn-open compliance receipt
+- Current STATE_CONSTITUTION.md v1.2 fetched first from community-development — PASS.
+- Foundational instructions v1.0, atomic read map, module governance v1.0, module instructions, queue, checklist, source register, prior handoff, footer, and process-ledger index fetched — PASS.
+- Module governance prose remained unchanged; no protected foundation modified — PASS.
+- Task/dependency/claim state checked; TASK-OW2-POLICY-001 claimed before research — PASS.
+- Safety gate: documentation/research only; no game/account/provider/device operation — PASS.
+- Skill: superpowers using-superpowers read; no feature design or code implementation in this turn — PASS.
+- One bounded objective: current Blizzard policy review and feature-level source-to-output disposition — PASS.
+
+### Findings
+- Current EULA text addresses unauthorized gameplay facilitation/advantage, bots, hacks, unauthorized platform data collection/reading, discretionary third-party UI allowances, and unauthorized connections.
+- Overwatch 2 Defense Matrix describes third-party game-reading software that provides automation or exploitive information for advantage.
+- Blizzard's 2018 Overwatch statement explicitly names enemy position, health, ability use, and Ultimate readiness as examples of competitive-integrity violations; treated as supporting historical guidance, not a complete current policy matrix.
+- No reviewed source authorizes this companion's Overwolf collection or user-configured haptic mappings. Personal/non-commercial use and external-provider access do not resolve that question.
+- Dossier classifies session/match metadata and self-event cues as unresolved R2 REVIEW_REQUIRED; roster/identifiers R3 REVIEW_REQUIRED and excluded from live output; hidden/tactical enemy information R3 HIGH / REJECTED_LIVE; synthetic fixtures OFFLINE_ALLOWED.
+- All game-derived live haptics remain LIVE_DISABLED. No legal conclusion is made.
+
+### Repository artifacts
+- Updated modules/overwatch-2/safety/POLICY_ASSESSMENT.md with policy clauses, interpretation boundaries, feature/output matrix, counterevidence, gates, and open questions.
+- Updated modules/overwatch-2/sources/SOURCE_REGISTER.md with OW2-SRC-011..013.
+- Updated WORK_CHECKLIST.md OW2-SRC-003 record.
+- TASK-OW2-POLICY-001 is PARTIALLY_COMPLETE because authoritative publisher clarification remains unavailable. Added TASK-OW2-POLICY-002 to prepare a user-submittable request; agent will not send it.
+- No tests/builds/live verification were run.
+
+### Sources
+- https://www.blizzard.com/en-us/legal/bfbbb648-bcc6-4b78-a5c7-e2fe20c135df/blizzard-end-user-license-agreement
+- https://overwatch.blizzard.com/en-us/news/24173281/
+- https://us.forums.blizzard.com/en/overwatch/en/overwatch/t/unauthorized-third-party-software/213220
