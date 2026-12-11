@@ -580,3 +580,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Bounded slice:** CORE-POL-007 — implement typed scheduler admission that validates the current explicit target, binds the exact command/target/parameter tuple to a single-use grant, consumes that grant once only after pre-admission checks, and produces an immutable admission receipt before queue insertion.
 - **Acceptance:** valid exact binding admitted; missing/mismatched/expired/replayed grants and invalid/stale/unknown targets rejected; invalid snapshot/session provider fails closed; receipt binds command ID, grant ID/digest, snapshot ID/generation, expiry, and bridge-session generation; deterministic offline tests; no grant consumed when pre-admission target/snapshot/session checks fail or queue capacity rejects.
 - **Safety:** offline Java harness and synthetic snapshots/grants only; no network, live bridge, game/account, or device operation. Grant validation remains an in-process gate, not proof of human consent; trusted UI/service issuer remains future work.
+
+### OW2-SRC-004 progress — Run 1 / Global Cycle 66 / Overwatch Module Cycle 54
+
+- **Claim:** ChatGPT inline executor; bounded slice OW2-SRC-004 — investigate official/manual user-directed fallback and offline recording permissions; date 2026-12-11.
+- **Status:** COMPLETE_FOR_SOURCE_AND_DISPOSITION_REVIEW; module remains NOT_COMPLETE.
+- **Sources:** OW2-SRC-043 Blizzard Video Policy; OW2-SRC-044 Microsoft Xbox Game Bar recording documentation; OW2-SRC-045 historical Overwatch Replay announcement; OW2-SRC-046 historical Highlight patch notes; OW2-SRC-047 Longpre et al., arXiv:2412.17847v2 / ICLR 2025, complete 70-page PDF inspected.
+- **Artifacts:** sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md; sources/OW2-LIT-005_MULTIMODAL_DATA_PROVENANCE.md; SOURCE_REGISTER.md; CLAIM_ADAPTATIONS_LEDGER.md ADAPT-OW2-005.
+- **Disposition:** manual user-operated capture/import is a technical offline fallback only. The inspected sources do not clear automated companion analysis, model training, or live haptics. User possession/capture is not a sufficient rights basis.
+- **Blockers:** EXP-OW2-001.f remains BLOCKED pending asset-specific rights for each intended use and a bounded retention/deletion rule. TASK-OW2-ARCH-001 remains dependent on TASK-CORE-002, which depends on TASK-CORE-001-D.
+- **Promotion:** NOT_ELIGIBLE; no media, local replication, or project evaluation. No code/schema/runtime change.
+- **Safety/verification:** no game/account/provider/capture/bridge/device operation; no actuation; tests/build/CI NOT_RUN. Exact fetch-back is the persistence gate.
+- **Next:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints.
