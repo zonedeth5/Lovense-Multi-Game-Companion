@@ -83,3 +83,16 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Checklist:** FTNZB-SRC-001 and children .a–.f checked for the bounded official-document inventory only. This does not complete FTNZB-SRC-002, policy clearance, live verification, or module acceptance.
 - **Architecture-overhead review:** STATIC_REVIEW only; source inventory adds one linked supplement rather than duplicating the original source dossier. No runtime/resource benchmark was performed.
 - **Next eligible item:** FTNZB-SRC-002 — verify exact source identity, availability, and supported event fields, using permitted documentation and leaving runtime observations NOT_RUN absent specific approval.
+
+
+## Run 1 / Global Cycle 55 / Fortnite Module Cycle 5 / Turn 2 — FTNZB-SRC-002
+
+- **Governance/adaptation:** reviewed governing v1.1 and existing process adaptations; no new governance amendment justified. User-only acceptance and all hard gates remain unchanged.
+- **Task result:** PARTIAL — exact documented identity and field support verified; current provider availability and local runtime mapping remain open.
+- **Identity evidence:** Overwolf Electron Fortnite GEP page, official enum `Fortnite=21216`, and official sample manifest `game_ids=[21216]` corroborate game ID 21216. Retrieved file blob SHAs: enum `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`; sample manifest `22cc5bd9036825405d98b702118b3b88df8855c0`.
+- **Field evidence:** page lists 17 feature groups. Mode proof is limited to exact documented `game_info.build_mode=Zero` (GEP 298.0+) or documented no-build playlist examples under `match.match_info.mode` (GEP 110.0+). `matchStart`/`matchEnd` are lifecycle events only. Generic playlists, title mnemonics, game type/title, phase, kills, and other gameplay events are not independent mode proof. Creative event reliability and playlist rotation caveats retained.
+- **Availability:** public endpoint retrieval for `https://game-events-status.overwolf.com/21216_prod.json` returned an access/tool error; no response body, HTTP status, or health state was obtained. PROD/per-feature health remain UNKNOWN / NOT_RETRIEVED. No inference from documentation sample JSON.
+- **Local/runtime:** NOT_RUN / NOT_AUTHORIZED. No client discovery, game launch, account interaction, provider subscription, raw event capture, bridge call, or device actuation.
+- **Artifact:** `sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md`; linked from SOURCE_REGISTER. Checklist parent remains open because availability and local runtime children .e/.f are unresolved. Children .a–.d are checked.
+- **Architecture-overhead review:** STATIC_REVIEW. One focused identity/field verification artifact is linked from the source register; no duplicate schema transcription across multiple ledgers. No runtime or resource measurements.
+- **Next eligible checklist item:** FTNZB-SRC-002 remains the active incomplete parent; next actionable subtask is .e (timestamped public production/per-feature health response). If endpoint remains unavailable, preserve NOT_RETRIEVED and proceed only under the governance-defined blocked/deferred path; do not simulate a health response.
