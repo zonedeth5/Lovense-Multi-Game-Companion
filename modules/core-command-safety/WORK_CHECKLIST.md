@@ -127,3 +127,16 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - Required content checks passed for exact grant binding, digest binding of issue/expiry, shared replay registry, global monotonic clock guard, test entry point, research sources, Merkle process candidate, queue state, and footer next-task pointer.
 - Local Java 21 isolated harness: 44 target assertions / 10 scenarios and 1,088 grant assertions / 16 scenarios passed with `-Xlint:all -Werror`; exact byte-identical branch checkout build remains NOT_RUN.
 - TASK-CORE-001-C COMPLETE; parent TASK-CORE-001 PARTIALLY_COMPLETE; TASK-CORE-001-D READY.
+
+
+### Scheduler expansion — TASK-CORE-001-D (Run 1 / Cycle 46)
+
+- [x] CORE-CON-007 — Define scheduler lifecycle, admission receipt, dispatch-time revalidation, bounded queue, Stop priority/pre-emption, adapter outcome taxonomy, uncertainty latch, and recovery. Artifact: `architecture/COMMAND_SCHEDULER_DESIGN.md` v1.0; design only.
+- [ ] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates.
+- [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
+- [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
+- [ ] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path.
+- [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
+- [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
+
+Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or scheduler test executed. Cooldown and timeout policy values remain unresolved.
