@@ -166,3 +166,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Artifact checks:** experiment register, data dictionary, full-text source note, source IDs OW2-SRC-016/017, adaptation ADAPT-OW2-002, queue entry, and architecture audit review required.
 - **Failed checks:** queue_entry_present.
 - **Scope:** static repository/document audit only; no screenshots inspected, no image labels verified, no test suite/model/backtest/CI/live game/provider/account/bridge/device operation.
+
+
+### Audit-count correction — CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-01
+
+- The first audit's queue-reference assertion incorrectly expected two mentions. The queue correctly contains three intentional references: one active task row, one progress-history heading, and one next-action pointer. This is not a duplicate task registration.
+- The initial FAIL audit record is preserved unchanged. A fresh recursive audit will recheck queue row uniqueness and all artifact pointers.
