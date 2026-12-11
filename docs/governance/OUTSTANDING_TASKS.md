@@ -465,3 +465,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Joint verification:** JVG-FTNZB-001..006 register created. Every live/local/bridge/device test remains NOT_RUN, NOT_AUTHORIZED, or BLOCKED pending specific user approval.
 - **Checklist:** FTNZB-OUT-003 and children .a–.d checked as the acceptance-definition artifact and register are complete. This does not accept the module.
 - **Next:** FTNZB-SRC-001 — inventory official Epic/provider documentation; continue in checklist order.
+
+
+### FTNZB-SRC-001 — Official Epic/provider documentation inventory (Run 1 / Global Cycle 54)
+
+- **Status:** COMPLETE_FOR_OFFICIAL_DOCUMENT_INVENTORY; does not imply runtime or policy clearance.
+- **Artifact:** `modules/fortnite-zero-build/sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md`; linked from `sources/SOURCE_REGISTER.md`.
+- **Coverage:** eight official Epic/Overwolf sources or source-code references; field semantics; GEP event/game-info lifecycle; DEV/PROD rollout; provider health codes and freshness; Epic Support and Terms; Overwolf developer terms and conditional platform-distribution monetization requirement.
+- **Limitations:** no current health endpoint query, local client discovery, provider subscription, game/account access, policy inquiry, bridge/device test, or legal opinion. Live GEP-to-haptic disposition remains UNKNOWN/BLOCKED.
+- **Checklist:** FTNZB-SRC-001 and children .a–.f checked against the inventory artifact. Fortnite module remains NOT_COMPLETE.
+- **Next:** FTNZB-SRC-002 — verify exact source identity, availability, and supported event fields.
