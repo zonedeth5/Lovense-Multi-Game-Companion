@@ -205,3 +205,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Capability preservation:** do not omit rare/short-lived/hero-specific effects or collapse visually similar effects to reduce dataset size without evidence. Keep all candidate methods and adverse cases.
 - **Unmeasured:** image storage, annotation hours, monthly patch ingestion cost, model latency/CPU/GPU/memory, false-positive rate, event delay, and per-patch drift.
 - **Disposition:** design registered; no runtime architecture change. Next measurement only after authorized media and deterministic fixtures exist.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-004 — Monthly patch chronology source indexing
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 61 / Overwatch Module Cycle 49 / Turn 1; branch `community-development`.
+- **Scope:** index official Blizzard retail patch-note archive sources for 2025-01..2026-11; preserve December 2026 source; update monthly manifest, source register, checklist, queue, and handoff.
+- **Classification:** EXTERNAL source discovery + STATIC_REVIEW. No runtime or image-processing measurements.
+- **Result:** 23 new official monthly archive source records (OW2-SRC-018..040) indexed; 24/24 monthly slots now have official Blizzard archive URLs/source IDs.
+- **Retrieval limitation:** search-indexed official-domain pages and dated snippets; direct page-open calls failed. This is not a full-page archive download. Build identifiers remain UNKNOWN where not explicitly surfaced.
+- **Evidence boundary:** patch notes establish chronology and named changes, not complete VFX coverage. 0 screenshots; 0 effect annotations; coverage NOT_ASSESSED.
+- **Overhead:** one source ID and URL per month; no new binary storage or runtime component. Indexing/annotation effort not measured.
+- **Risk control:** do not synthesize build numbers, infer visual effects from balance changes, or mark screenshot coverage complete. Preserve all 24 monthly rows.
+- **Disposition:** OW2-EXP-001.e checked for source indexing only; .f-.j remain open; experiment parent and module remain NOT_COMPLETE.
+- **Next:** authorized screenshot/clip intake with rights basis and hashes; no live game capture or device action.
