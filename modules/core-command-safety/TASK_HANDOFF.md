@@ -178,3 +178,13 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
 - Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
 - The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
+
+## Cycle 50 handoff correction — CORE-TST-010
+
+Cycle 49's staging blocker is resolved through GitHub Actions exact-commit checkout.
+- Run `48696121830`, commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`: SUCCESS. Existing runner passed (44 target assertions / 10 scenarios; 1,088 authorization-grant assertions / 16 scenarios); separate queue harness passed (5 scenarios).
+- Run `48696192165`, commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc`: SUCCESS. Seven `git hash-object` values matched the expected Git blob IDs for every production class, test class, and runner script.
+- Java Temurin 21.0.13+2; `javac -Xlint:all -Werror`; no live game, account, bridge, or device operations.
+- CORE-TST-010: SYNTHETICALLY_CHECKED / PASS for current repository Java harness scope.
+
+Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with queue admission/dispatch; dispatch revalidates receipt, grant expiry, target snapshot/generation/freshness, bridge session generation, and uncertainty latch. Do not consume grant again at dispatch. Implement serialized typed mock-adapter outcomes, one-in-flight rule, and uncertainty/recovery behavior. Keep cooldown/deadline numerical values unresolved until authoritative policy exists.
