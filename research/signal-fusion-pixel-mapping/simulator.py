@@ -7,12 +7,7 @@ import math
 from typing import Mapping
 
 
-WEIGHTS = {
-    "screen": 0.45,
-    "audio": 0.25,
-    "video": 0.20,
-    "telemetry": 0.10,
-}
+WEIGHTS = {"screen": 0.45, "audio": 0.25, "video": 0.20, "telemetry": 0.10}
 PALETTE = {
     "combat_alert": (255, 48, 32),
     "objective_event": (32, 160, 255),
@@ -40,36 +35,38 @@ def _valid_score(value: object) -> bool:
 
 
 def infer(evidence: Mapping[str, Mapping[str, float | None]]) -> Decision:
-    """Fuse per-event modality scores; missing/invalid inputs fail closed."""
+    """Rank every candidate on one common modality basis; fail closed otherwise."""
     if not isinstance(evidence, Mapping) or not evidence:
         return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "no_event_candidates")
 
-    present: set[str] = set()
-    for scores in evidence.values():
+    for event, scores in evidence.items():
+        if not isinstance(event, str) or not event:
+            return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "invalid_event_id")
         if not isinstance(scores, Mapping):
             return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "invalid_modality_map")
         for modality, value in scores.items():
             if modality not in WEIGHTS:
                 return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "unknown_modality")
-            if value is not None:
-                if not _valid_score(value):
-                    return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "invalid_score")
-                present.add(modality)
-    coverage = sum(WEIGHTS[m] for m in present)
+            if value is not None and not _valid_score(value):
+                return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "invalid_score")
+
+    # A modality contributes only if it is validly present for every candidate.
+    common = set(WEIGHTS)
+    for scores in evidence.values():
+        common.intersection_update(
+            modality for modality, value in scores.items() if value is not None
+        )
+    if not common:
+        return Decision(False, "unknown", 0.0, 0.0, 0.0, PALETTE["unknown"], "no_common_modalities")
+
+    coverage = sum(WEIGHTS[m] for m in common)
     if coverage < MIN_COVERAGE:
-        return Decision(False, "unknown", 0.0, coverage, 0.0, PALETTE["unknown"], "insufficient_coverage")
+        return Decision(False, "unknown", 0.0, coverage, 0.0, PALETTE["unknown"], "insufficient_common_coverage")
 
-    scores_by_event: dict[str, float] = {}
-    for event, scores in evidence.items():
-        if not isinstance(event, str) or not event:
-            return Decision(False, "unknown", 0.0, coverage, 0.0, PALETTE["unknown"], "invalid_event_id")
-        weighted = [(WEIGHTS[m] * value, WEIGHTS[m]) for m, value in scores.items() if value is not None]
-        denominator = sum(weight for _, weight in weighted)
-        if denominator > 0:
-            scores_by_event[event] = sum(value for value, _ in weighted) / denominator
-    if not scores_by_event:
-        return Decision(False, "unknown", 0.0, coverage, 0.0, PALETTE["unknown"], "no_scored_candidates")
-
+    scores_by_event = {
+        event: sum(WEIGHTS[m] * float(scores[m]) for m in common) / coverage
+        for event, scores in evidence.items()
+    }
     ranked = sorted(scores_by_event.items(), key=lambda item: (-item[1], item[0]))
     event, confidence = ranked[0]
     runner_up = ranked[1][1] if len(ranked) > 1 else 0.0
@@ -78,7 +75,7 @@ def infer(evidence: Mapping[str, Mapping[str, float | None]]) -> Decision:
         return Decision(False, "unknown", confidence, coverage, margin, PALETTE["unknown"], "score_below_threshold")
     if margin < MIN_MARGIN:
         return Decision(False, "unknown", confidence, coverage, margin, PALETTE["unknown"], "ambiguous_margin")
-    if event not in PALETTE or event == 'unknown':
+    if event not in PALETTE or event == "unknown":
         return Decision(False, "unknown", confidence, coverage, margin, PALETTE["unknown"], "unmapped_event")
     rgb = tuple(max(0, min(255, round(channel * confidence))) for channel in PALETTE[event])
     return Decision(True, event, confidence, coverage, margin, rgb, "accepted_synthetic_hypothesis")
@@ -119,23 +116,23 @@ FIXTURES = [
 
 
 def run_simulation() -> dict[str, int]:
-    counts = {'cases': 0, 'accepted': 0, 'abstained': 0, 'correct_accepted': 0, 'wrong_accepted': 0}
+    counts = {"cases": 0, "accepted": 0, "abstained": 0, "correct_accepted": 0, "wrong_accepted": 0}
     for case in FIXTURES:
-        decision = infer(case['evidence'])
-        counts['cases'] += 1
+        decision = infer(case["evidence"])
+        counts["cases"] += 1
         if not decision.accepted:
-            counts['abstained'] += 1
+            counts["abstained"] += 1
         else:
-            counts['accepted'] += 1
-            if decision.event == case['truth']:
-                counts['correct_accepted'] += 1
+            counts["accepted"] += 1
+            if decision.event == case["truth"]:
+                counts["correct_accepted"] += 1
             else:
-                counts['wrong_accepted'] += 1
+                counts["wrong_accepted"] += 1
         print(f"profile={case['profile']} truth={case['truth']} predicted={decision.event} accepted={decision.accepted} confidence={decision.confidence:.3f} coverage={decision.coverage:.2f} rgb={decision.rgb} reason={decision.reason}")
     return counts
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     result = run_simulation()
-    print('SYNTHETIC_COUNTS', result)
-    print('Evidence class: SIMULATION; fixture set is illustrative and not representative gameplay data.')
+    print("SYNTHETIC_COUNTS", result)
+    print("Evidence class: SIMULATION; fixture set is illustrative and not representative gameplay data.")
