@@ -169,3 +169,13 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - **Results:** 44 target assertions / 10 scenarios; 1,088 grant assertions / 16 scenarios; 5 queue scenarios; 5 adapter scenarios; 62 typed-admission assertions / 7 scenarios; 42 dispatch-revalidation assertions / 8 scenarios. Raw output and all blob IDs retained in `tests/results/dispatch-revalidation-cycle68.txt`.
 - **Denial guarantees:** receipt/intent mismatch, malformed digest, grant expiry at exact boundary, stale/unknown target, session mismatch, snapshot/session/clock provider failure all produce a rejection and zero adapter invocations. A valid command invokes exactly once. An adapter exception after invocation begins maps to UNCERTAIN and is not retried.
 - **Open gates:** no session-wide uncertainty latch/recovery/reconnect state machine, one-in-flight concurrency enforcement, queue/transport deadline, cooldown policy, or full queue state-machine coverage. No live transport, network, bridge, game/account, or device test.
+
+
+### Dispatch revalidation race hardening — Run 1 / Global Cycle 68 / Turn 1
+
+- Added two race scenarios: grant expires while the snapshot provider is refreshing; bridge-session generation changes while the snapshot provider is refreshing.
+- Initial race RED run 48833059967 demonstrated the first case was accepted because expiry was checked before the provider call. The gate was reordered: refresh/validate target first, then re-read session generation, then check grant expiry immediately before adapter invocation.
+- Run 48833245397 caught a clock-error classification defect after that reorder: a clock exception inside target validation was mapped to TARGET_REJECTED. StopTargetValidator now returns TARGET_CLOCK_UNAVAILABLE; dispatch preserves CLOCK_UNAVAILABLE.
+- Final exact-commit CI run 48833476239 on commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS; exact blob pins passed; dispatch suite now 50 assertions / 8 scenarios. Full suite: 44 target / 10, 1,088 grant / 16, 5 queue, 5 adapter, 62 admission / 7, 50 dispatch / 8.
+- Residual race boundary: the bridge-session generation read and adapter invocation are not protected by a shared lifecycle lock. A session transition in the narrow interval after the final read and before adapter entry is not ruled out by this unit contract. A future adapter/session epoch check or lifecycle synchronization is required before a live transport implementation.
+- The dispatch receipt digest is an unkeyed SHA-256 binding checksum. It detects accidental or structural intent/receipt substitution; it is not a trusted authenticator or proof of consent.
