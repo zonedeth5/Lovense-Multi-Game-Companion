@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           while read -r expected file; do
             actual="$(git hash-object "$file")"
-            printf '%s  %s\n' "$actual" "$file"
+            printf '%s  %s\\n' "$actual" "$file"
             test "$actual" = "$expected"
           done <<'EOF'
           d7d481516269eafebd4b716d9882233f8c6b3e94 src/main/java/domain/command/StopTargetValidator.java
@@ -43,41 +43,12 @@ jobs:
           4ead0d04d4832e69ba72008e15f50f97d35a2669 src/test/java/domain/command/CommandAdmissionQueueTest.java
           23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
           9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
-          42ac479cedb2af8f74a7c976ca4d4f3d20ffb772 scripts/test-core-command-safety.sh
+          bf25c4e5cd28422ac6a8e9514f658855a69528fe scripts/test-core-command-safety.sh
           EOF
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-      - name: Run existing core safety suite unchanged
+      - name: Run complete core safety suite
         run: bash scripts/test-core-command-safety.sh
-      - name: Run queue admission harness (not currently included in script)
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT="$(mktemp -d "${RUNNER_TEMP}/queue-admission.XXXXXX")"
-          trap 'rm -rf "$OUT"' EXIT
-          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
-          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
-          java -ea -cp "$OUT" domain.command.CommandAdmissionQueueTest
-
-      - name: Run typed adapter contract harness
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT="$(mktemp -d "${RUNNER_TEMP}/adapter-contract.XXXXXX")"
-          trap 'rm -rf "$OUT"' EXIT
-          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
-          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
-          java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
-
-      - name: Run typed command admission harness
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT="$(mktemp -d "${RUNNER_TEMP}/typed-command-admission.XXXXXX")"
-          trap 'rm -rf "$OUT"' EXIT
-          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
-          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
-          java -ea -cp "$OUT" domain.command.CommandAdmissionServiceTest
