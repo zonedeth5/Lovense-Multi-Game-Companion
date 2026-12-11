@@ -205,3 +205,18 @@ See ARCH-AUDIT-2026-12-11-OW2-002. Static path: public provider health endpoint 
 
 ### Next action
 User-run public health probe; review its unedited JSON. Separately seek explicit Overwolf confirmation of 10844 retail-client mapping and written Blizzard policy response. No live client/event/bridge/device verification without specific authorization.
+
+## CHK-AUDIT-2026-12-11-OW2-CYCLE47-001 — Recursive checklist and artifact audit
+
+- **Timing:** SECOND_TO_LAST_ACTION of Run 1 / Global Cycle 59 / Overwatch Module Cycle 47 / Turn 1.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Active structural checklist region:** 51 rows; 16 checked; 35 open.
+- **Duplicate structural IDs:** NONE.
+- **Orphan subtasks:** NONE.
+- **Checked parents with open direct descendants:** NONE.
+- **OW2-OUT-002:** parent remains unchecked; .a and .d checked; .b and .c open. This is correct because current health and exact retail-client mapping are unresolved.
+- **Artifact fetch-back:** all nine changed paths fetched from community-development; expected markers present. Current blob identities: modules/overwatch-2/sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md=3246b1905cc2d0ac83d40af5b67142cb42f24543; modules/overwatch-2/poc/gep-status-probe/probe.py=c22bd1ba1210990a2a647bbb06e30753307c50dc; modules/overwatch-2/poc/gep-status-probe/test_probe.py=efc58741fc7e413c085ca5a2ea36c53f8b355001; modules/overwatch-2/poc/gep-status-probe/README.md=d0262237f2bb56cf2733bbbb0c27ecc22642632b; modules/overwatch-2/sources/SOURCE_REGISTER.md=2bdd72ef4e76fdfc514a6836e736c0ab8f46e26f; modules/overwatch-2/WORK_CHECKLIST.md=dfe31fcf2056209df6a2d2063a63b6a11c31478b; modules/overwatch-2/TASK_HANDOFF.md=PRE_AUDIT_BLOB; docs/governance/OUTSTANDING_TASKS.md=5eac43df22abd85be4baa4691bad89234d057547; docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md=af791bee828646675a18d6fbd4cbd5fa6cf6224a.
+- **Offline parser verification:** 5/5 tests passed using exact temporary copies of committed probe/test file contents. Network request, build, and CI NOT_RUN.
+- **Module status:** NOT_COMPLETE; provider health, retail-client mapping, policy authorization, shared core dependency, bridge contract, implementation, and joint verification remain open or blocked.
+- **Safety:** no local process/client inspection, game launch, account access, GEP subscription, screen/audio capture, bridge call, or device actuation.
+- **Next bounded action:** user-run health probe and obtain explicit Overwolf retail-client mapping; keep policy response gate open.
