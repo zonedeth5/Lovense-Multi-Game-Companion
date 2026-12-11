@@ -1,0 +1,60 @@
+TDD RED — Run 1 / Global Cycle 68 / Turn 1
+Workflow: Core Command Safety
+Run 48830657075 — commit 3c69b74bca216671a1f4021f5680cac7d4862f13
+Result: expected compilation failure because CommandDispatchGate did not exist. Exact pre-existing blob checks passed. Compiler reported missing CommandDispatchGate symbols in CommandDispatchGateTest.
+
+TDD RED — service-path integration
+Run 48831995350 — commit cbda4158820c714fb7c26a4a289099254bd9a06a
+Result: expected compilation failure because CommandAdmissionService.dispatchNext(CommandAdapter) did not yet exist. Exact blob checks passed. This verified the test required a service-level dispatch path rather than only direct gate invocation.
+
+Intermediate CI correction
+Run 48831327130 — commit fd9158126a8eecfb4a4f4652e8cee3d358981957
+Result: unexpected test-fixture compilation failure. CommandAdmissionQueueTest still used the old seven-field AdmissionReceipt constructor after the receipt schema gained commandBindingDigest. No Java tests executed. Corrected the fixture and updated the exact blob pin; this failure is retained rather than relabelled as RED.
+
+TDD GREEN — exact triggering commit
+Workflow: Core Command Safety
+Run 48832204106 — commit d682a943744f6ebdd428aa793d9f64270d162915
+Conclusion: SUCCESS
+Environment: GitHub-hosted Ubuntu; Eclipse Temurin Java 21.0.13+2
+Compile: javac -Xlint:all -Werror
+Runtime: java -ea
+Exact committed Git blob checks: PASS
+Raw test stdout:
+PASS: 44 assertions across 10 target-validation scenarios
+PASS: 1088 assertions across 16 authorization-grant scenarios
+PASS: 5 scheduler admission queue scenarios
+PASS: 5 typed adapter contract scenarios
+PASS: 62 assertions across 7 typed admission scenarios
+PASS: 42 assertions across 8 dispatch revalidation scenarios
+Workflow exit: 0
+The canonical scripts/test-core-command-safety.sh runner now explicitly invokes CommandDispatchGateTest.
+
+Dispatch revalidation behavior covered:
+1. Current, matching receipt/session/target/grant expiry passes and invokes adapter exactly once.
+2. A changed command kind/parameter binding fails with RECEIPT_MISMATCH and zero adapter calls.
+3. Grant expiry is exclusive; at the exact expiry instant, dispatch is denied and adapter call count remains zero.
+4. Stale target snapshot and target absent from current discovery are denied before adapter invocation.
+5. Changed bridge-session generation denies the old receipt before adapter invocation.
+6. Snapshot-provider, session-provider, and monotonic-clock failures fail closed with zero adapter calls.
+7. Malformed receipt digest is rejected before adapter invocation.
+8. Adapter exception after invocation begins is normalized to UNCERTAIN; no retry is attempted.
+
+Implementation artifacts and exact Git blob IDs:
+- StopTargetValidator.java: daf44d4bb31efc7ac0877aa7fe0dd842d32d0048
+- CommandAdmissionQueue.java: e14c1e1b4dee0415755b2316b6b8cc34a86ab795
+- ValidatedAdmissionPolicy.java: 3a336014750daf68961ddcbe9fe6fef2ea32013f
+- CommandAdmissionService.java: b46b7f4159d9b53e3209833774e037f58b26709a
+- CommandDispatchGate.java: f8000ec9c9d7b8af5c721ae4660215767bc75579
+- CommandAdmissionQueueTest.java: 1e7c03114a871ee6768427d3ebc636c19d151718
+- CommandDispatchGateTest.java: d5f11a60beb16581efc7455b0d499e773b91cf10
+- scripts/test-core-command-safety.sh: 560fce6a3250d19ea9f64629c1b715e353ddc299
+- .github/workflows/core-command-safety.yml: 16a5f680ea6d62693d1617a69692e983c5f34388
+
+Evidence class: DEFINITION + UNIT_VERIFICATION on synthetic/offline fixtures.
+Limitations:
+- The receipt commandBindingDigest is an unkeyed SHA-256 binding checksum, not an authenticator or proof of human consent.
+- The grant's original exact-action digest was validated and consumed once at admission; dispatch does not re-consume it. Dispatch verifies receipt fields and expiry but does not re-authenticate the consumed grant against a trusted issuer.
+- The gate is integrated into CommandAdmissionService.dispatchNext; pollNext is package-private.
+- Adapter exception is returned as UNCERTAIN. The session-wide uncertainty latch, explicit recovery, reconnect invalidation, one-in-flight concurrency enforcement, queue deadlines, cooldown, and broader Stop/FIFO/dedup policy remain separate open work.
+- No local container Java execution this turn; exact triggering commit CI is the execution evidence.
+- No live network, Lovense bridge, game/account, or device operation.
