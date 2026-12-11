@@ -93,8 +93,8 @@ yaml_persistence_state_footer:
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
     process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
   next_turn:
-    step: "Implement RSCH-TSA-002.c: committed sensitivity runner with raw matched-pair output; then add deterministic invariant tests"
-    acceptance: "Execute the predeclared factors and ambiguity transform on identical fixtures; preserve raw pair identities and adverse tails; exact-revision CI; keep game strata separate; no empirical clock claim"
+    step: "Continue Overwatch 2 module work; if rights-cleared media remains unavailable for EXP-OW2-001.f, advance an independent eligible module documentation task; preserve shared-core dependency and module-governance compatibility gates"
+    acceptance: "One bounded module task; exact artifact readback; external source/adaptation/promotion ledgers remain separate; no schema/runtime changes without approval; no live game/account/provider/capture/bridge/device access"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
     product_module_builders: "Morning and Afternoon; complete full-text arXiv-hosted research paper intake, source claims, adaptations, promotion submissions"
