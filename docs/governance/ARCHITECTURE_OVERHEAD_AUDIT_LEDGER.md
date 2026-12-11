@@ -259,3 +259,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence gap:** raw matched-pair results were generated in the analysis runtime but not persisted; no exact-revision CI or reproducibility test was run. Treat numerical results as exploratory only.
 - **Disposition:** no production factor selected; no runtime or architecture change justified. Retain fixed-offset and all bounded-window alternatives. Next add a committed runner that preserves raw pairs and explicitly separates cap rejection from matching failure.
 - **Safety:** offline synthetic only; no game/account/network/capture/bridge/driver/device access or actuation.
+
+
+## ARCH-AUDIT-2026-12-11-RSCH-004 — Sensitivity protocol reproducibility preflight
+
+- **Run / global cycle / research cycle / turn:** Run 1 / 64 / 57 / 6; research branch `research/signal-fusion-pixel-mapping`.
+- **Scope:** frozen sensitivity protocol -> base timestamp fixture generator -> ambiguity transform specification -> proposed sensitivity runner.
+- **Classification:** STATIC_REVIEW / INFERRED; no simulation, runtime execution, or performance measurement.
+- **Finding:** the protocol requires a deterministic small local-time displacement for duplicated B observations but gives no magnitude, sign, or derivation. It also does not fully define the distractor's corrected-time coordinate construction or exact transform ordering. These choices can materially alter candidate neighborhoods and one-to-many ambiguity; selecting them now would be a post hoc change to the predeclared experiment.
+- **Measured overhead:** NONE. No code was changed or run; CPU, memory, latency, I/O, and storage remain NOT_MEASURED.
+- **Disposition:** do not implement a guessed transform or attribute outcomes to the frozen protocol. Add a protocol-clarification child task, then implement and test against the amended frozen specification. No production factor or architecture change selected.
+- **Safety/evidence:** offline repository review only; no game, account, network, capture, bridge, driver, or device access. No new claim generated or promoted.
+- **Next:** commit a precise additive protocol amendment defining displacement and distractor construction before writing the runner.
