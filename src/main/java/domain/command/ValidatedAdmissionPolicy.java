@@ -66,7 +66,8 @@ public final class ValidatedAdmissionPolicy implements CommandAdmissionQueue.Adm
         if (!authorization.accepted()) return null;
 
         return new CommandAdmissionQueue.AdmissionReceipt(
-                intent.commandId(), grant.intentDigest(), grant.grantId(),
+                intent.commandId(), CommandAdmissionQueue.commandBindingDigest(intent),
+                grant.intentDigest(), grant.grantId(),
                 intent.targetSnapshotId(), intent.targetGeneration(),
                 grant.expiresAtMonotonicNanos(), bridgeSessionGeneration);
     }
