@@ -1068,6 +1068,9 @@ yaml_persistence_state_footer:
       runner: "18b85312ff3e08345bb5ace9289eb369280ab801"
       requirements: "c09d8be0bc9e2d09f228fd869646e1650f2b2451"
       windows_wrapper: "a116f4433d300fd904e0d9cf67252bf7baac6418"
+      runner_measurement_semantics_update: "5473dcb4234e3cbb1ee84d40ee55893640d0568b"
+      experiment_checklist_link: "b8ec3eafe880959c34f6db8c1e7512f14a635e94"
+      handoff_latency_semantics_update: "87e822a66c38ea26ceace5b4d7725a764d8442ce"
       checklist: "c14c55a0c30119247e462fab03920b8c3a0508aa"
       experiment_register: "67984b356bae563b62b6c6b84fc6030e8eb5a34d"
       handoff: "975357100e08570573455fd51a813f57cf75dc06"
@@ -1076,6 +1079,8 @@ yaml_persistence_state_footer:
     verification:
       created_files: "3_OF_3_GITHUB_CREATE_RESPONSES_SUCCESS"
       runner_execution: "NOT_RUN"
+      latency_definition: "model.predict wall time includes image load/decode, preprocessing, inference, postprocessing; excludes model initialization/download; first call excluded"
+      expected_test_images: 45
       syntax_check: "NOT_RUN"
       dependency_installation: "NOT_RUN"
       external_download: "BLOCKED_DNS_RESOLUTION_FAILURE_IN_CURRENT_CONTAINER"
