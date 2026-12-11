@@ -40,3 +40,14 @@ Read this section at the beginning of every turn:
 ## Read escalation
 
 Read a full source document only when: first-time module initialization; source version changed; a relevant pointer is unresolved; a contradiction is detected; a safety/policy issue arises; or the user explicitly requests a full audit. Record escalation reason and sections read. Never trade correctness for token savings.
+
+
+## Per-turn ownership and architecture audit pointers
+
+Every turn must also consult:
+- Claim ownership and evidence routing: `STATE_CONSTITUTION.md#17`.
+- Research-branch synthetic/math/simulation claims: `research/signal-fusion-pixel-mapping/CLAIM_INTAKE_LEDGER_CYCLE55.md` and current research-branch `STATE.yaml`; fetch the current research branch, not production.
+- Product-module full-text paper intake, adaptation, and promotion: module source/claim intake ledger, adaptations ledger, and promoted-claims ledger referenced by that module's governance/checklist. If any ledger is missing, create a queued additive bootstrap task; do not imply it already exists.
+- Architecture-overhead audit: inspect the whole pipeline and append the turn's scoped findings to the architecture/process ledger or module handoff. Separate measured overhead from static inference and record a measurement task when no baseline exists.
+
+Role split: Morning and Afternoon own complete full-text external paper intake plus module adaptations/promotion submissions; Governance Queue Steward owns synthetic/mathematical/simulation claim work on the research branch. All three perform the architecture-overhead audit every turn.
