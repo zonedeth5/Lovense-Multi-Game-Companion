@@ -219,3 +219,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk control:** do not synthesize build numbers, infer visual effects from balance changes, or mark screenshot coverage complete. Preserve all 24 monthly rows.
 - **Disposition:** OW2-EXP-001.e checked for source indexing only; .f-.j remain open; experiment parent and module remain NOT_COMPLETE.
 - **Next:** authorized screenshot/clip intake with rights basis and hashes; no live game capture or device action.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-005 — EVISTA claim intake and authorized-media dependency
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1; branch `community-development`.
+- **Scope:** monthly patch index and source register -> media rights/provenance gate -> private asset reference/hash -> keyframe and metadata index -> optional visual/OCR evidence -> temporal association -> chronological evaluation -> user-facing event candidate -> shared bridge boundary (deferred).
+- **Classification:** EXTERNAL full-text paper review + STATIC_REVIEW / INFERRED architecture findings. No media assets, runtime, or performance measurements.
+- **Source intake:** OW2-SRC-041 / OW2-LIT-003 inspected complete arXiv v1. The paper's shared keyframe index and optional OCR/ASR evidence can inform offline retrieval design; its temporal alignment method is relevant only to clips, not isolated screenshots. The paper's curated OCR evaluation and non-game datasets constrain transfer.
+- **Static findings:** A single keyframe identity/index with modality evidence attached to the same frame can avoid separate, duplicate frame stores. Optional OCR may add value for visible HUD/UI text. ASR has no established need for the screenshot-first VFX atlas and should not be added without an explicit audio use case. Temporal path optimization cannot be evaluated until authorized clips and event timestamps exist. The current design already stores binary assets privately and public metadata/provenance separately.
+- **Measured overhead:** NONE. CPU/GPU, memory, storage, inference latency, OCR error, annotation time, query time, and per-month ingestion effort remain NOT_MEASURED.
+- **Risks/counterevidence:** OCR noise/missing text, over-weighting text evidence, temporal penalties that harm some event classes, extra model/index complexity, and false continuity across unrelated effects. A deterministic/static baseline may suffice. No runtime abstraction or method promotion justified.
+- **Safety/policy:** no authorized screenshot/clip was available; no asset acquired or annotated. No live-game capture, hidden tactical inference, GEP, bridge, or device operation.
+- **Next:** obtain one user-provided or independently verified rights-cleared Overwatch screenshot/clip with explicit rights basis; then record provenance/hash and annotate only what the asset supports.
