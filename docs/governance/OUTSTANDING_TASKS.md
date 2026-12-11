@@ -53,6 +53,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-OW2-ARCH-001 | P1 | Reconcile Overwatch 2 event envelope/provider lifecycle draft with the shared core adapter contract. | READY | TASK-CORE-002; TASK-OW2-SRC-001 | Versioned compatible contract, lifecycle/error/health model, compatibility tests and migration notes; preserve game-specific semantics. |
 | TASK-OW2-TEST-001 | P2 | Create deterministic synthetic Overwatch 2 provider fixtures and offline contract test harness. | READY | TASK-OW2-ARCH-001 | Reproducible fixture suite covering normal, missing, unknown, duplicate, stale, ordering, unavailable, reconnect, privacy and bridge rejection cases; raw outputs retained. |
 | TASK-OW2-EXP-001 | P4 | Register and develop the monthly Overwatch visual-effects atlas and chronological walk-forward backtest. | PARTIALLY_COMPLETE | Monthly official patch-note source index is populated; authorized screenshot assets and later implementation remain open | Experiment register, source/adaptation lineage, data dictionary, 24-month index with monthly source IDs, authorized screenshot/effect annotations, deterministic baseline, matched temporal comparison, leakage-safe monthly backtest, raw results, and limitations report. |
+| TASK-OW2-POC-001 | P2 | Run a research-only offline visual-to-event proof of concept using public Overwatch 2 datasets/models. | READY | None; independent of live game and shared bridge contract | Private source/model staging with hashes; exact metadata/labels inspected; pretrained killfeed baseline reproduced with raw TP/FP/FN and p50/p95 latency; ability dataset duplicate/class/split audit; temporal event metrics where labels permit; no public media/weights or live integration. |
 | TASK-GOV-002 | P1 | Install immutable per-module primary governance template, custom instruction template, atomic read map, skill routing, YAML footer contract, and budget/housekeeping rules. | COMPLETE | User authorization | Templates and pointers committed; two product loops and one governance steward prompt read back; checklist-only mutation rule documented. |
 | TASK-GOV-001 | P1 | Install queue-driven governance, protected foundations, three-tier checklist, process ledger, module clone template, and shared automation prompts. | COMPLETE | User authorization | All governance paths and three automation prompts read back; schedules retained. |
 
@@ -592,3 +593,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Promotion:** NOT_ELIGIBLE; no media, local replication, or project evaluation. No code/schema/runtime change.
 - **Safety/verification:** no game/account/provider/capture/bridge/device operation; no actuation; tests/build/CI NOT_RUN. Exact fetch-back is the persistence gate.
 - **Next:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints.
+
+ 
+### Research-phase POC direction — Run 1 / Global Cycle 67 / Overwatch Module Cycle 55
+
+- **User instruction:** Use public internet sources/assets for internal proof-of-concept now; licensing review will be handled later.
+- **Scope:** research-only, offline, private staging. Rights status is UNREVIEWED_RESEARCH_ONLY, not permission or production clearance. No source binaries/weights/raw clips/player handles in public Git. No live game/account/process/anti-cheat/traffic/bridge/device access.
+- **Completed discovery slice:** OW2-EXP-001.f1; source inventory OW2-SRC-048..057; adaptation ADAPT-OW2-006. Source discovery is complete; no dataset/model binaries downloaded and no local inference performed.
+- **New task:** TASK-OW2-POC-001 (P2, READY, independent of core bridge dependency) — acquire a small private subset of the Overwatch 2 killfeed dataset and pretrained ONNX detector; inspect files/labels, pin hashes, run offline inference, report raw detection counts and local p50/p95 latency; then triage the 47/48-class ability dataset for class semantics, duplicates, source grouping, and split quality.
+- **Acceptance:** raw TP/FP/FN and per-class metrics; no copied model-card metrics; source-recording/match-grouped holdout where possible; event-level tIoU/F1, false events/minute, onset/offset error when temporal clips/labels exist; abstention/unknown preserved; environment and raw outputs retained.
+- **Queue relationship:** TASK-OW2-ARCH-001 remains dependent on TASK-CORE-002 / TASK-CORE-001-D. Research POC is separate and must not be presented as bridge integration or production readiness.
+- **Next:** TASK-OW2-POC-001 / checklist OW2-EXP-001.f2.
