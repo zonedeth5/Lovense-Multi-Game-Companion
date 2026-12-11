@@ -1,5 +1,9 @@
 package domain.command;
 
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -37,6 +41,7 @@ public final class CommandAdmissionQueue {
     /** Internal receipt returned only after policy validation and grant consumption. */
     public record AdmissionReceipt(
             String commandId,
+            String commandBindingDigest,
             String bindingDigest,
             String grantId,
             String targetSnapshotId,
@@ -178,8 +183,44 @@ public final class CommandAdmissionQueue {
                 && value.codePoints().noneMatch(Character::isISOControl);
     }
 
+    static String commandBindingDigest(Intent intent) {
+        if (!isValid(intent)) return null;
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            digest.update("LOVENSE-COMMAND-BINDING-V1\\0".getBytes(StandardCharsets.UTF_8));
+            updateDigestString(digest, intent.schemaVersion());
+            updateDigestString(digest, intent.commandId());
+            updateDigestString(digest, intent.kind().name());
+            updateDigestString(digest, intent.targetId());
+            updateDigestString(digest, intent.targetSnapshotId());
+            updateDigestString(digest, intent.parametersDigest());
+            digest.update(ByteBuffer.allocate(Long.BYTES).putLong(intent.targetGeneration()).array());
+            return toHex(digest.digest());
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException("SHA-256 is required by the Java platform", impossible);
+        }
+    }
+
+    private static void updateDigestString(MessageDigest digest, String value) {
+        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
+        digest.update(ByteBuffer.allocate(Integer.BYTES).putInt(bytes.length).array());
+        digest.update(bytes);
+    }
+
+    private static String toHex(byte[] bytes) {
+        char[] alphabet = "0123456789abcdef".toCharArray();
+        char[] result = new char[bytes.length * 2];
+        for (int i = 0; i < bytes.length; i++) {
+            int value = bytes[i] & 0xff;
+            result[i * 2] = alphabet[value >>> 4];
+            result[i * 2 + 1] = alphabet[value & 0x0f];
+        }
+        return new String(result);
+    }
+
     private static boolean receiptMatches(Intent intent, AdmissionReceipt receipt) {
         return intent.commandId().equals(receipt.commandId())
+                && commandBindingDigest(intent).equals(receipt.commandBindingDigest())
                 && isSha256(receipt.bindingDigest())
                 && canonicalId(receipt.grantId())
                 && intent.targetSnapshotId().equals(receipt.targetSnapshotId())
