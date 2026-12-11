@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 67
   turn: "1"
-  current_step: "Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1: discovered Overwatch 2 public datasets/models and legacy event analyzers; established research-only POC disposition; appended OW2-SRC-048..057 and ADAPT-OW2-006"
-  status: "CYCLE67_OW2_POC_SOURCE_DISCOVERY_COMPLETE; OW2-SRC-048_THROUGH_057_AND_POC_INVENTORY_APPENDED; ADAPT-OW2-006_PROPOSED_NOT_PROMOTED; RESEARCH_ONLY_PUBLIC_ASSET_STAGING_ALLOWED_BY_USER; RIGHTS_UNREVIEWED_NOT_PRODUCTION_CLEARED; ZERO_ASSETS_DOWNLOADED_ZERO_INFERENCE_RUN; NO_SCHEMA_OR_RUNTIME_CHANGE; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; ALL_8_NONFOOTER_PATHS_FETCHBACK_VERIFIED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
+  current_step: "Run 1 / Global Cycle 67 / Turn 1: CORE-POL-007 typed scheduler admission implemented; exact-commit Java 21 CI passed; concurrent Overwatch module work preserved"
+  status: "CORE_POL_007_COMPLETE_LOCALLY; CORE_TST_012_SYNTHETICALLY_CHECKED; CI_48822727277_SUCCESS; 62_TYPED_ADMISSION_ASSERTIONS_7_SCENARIOS; TASK_CORE_001_D_PARTIALLY_COMPLETE; CORE_POL_008_NEXT; NO_LIVE_TRANSPORT_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -49,14 +49,14 @@ yaml_persistence_state_footer:
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "superpowers verification-before-completion and test-driven-development skills read; test-first RED and Java 21 GREEN executed; exact-byte Git blob identity check and GitHub Actions verification completed; no live operation"
-    completed_task: "TASK-CORE-001-D partial; CORE-ADP-005 typed adapter boundary and normalized outcomes; CORE-TST-011 5 scenarios; CI run 48809713503 SUCCESS"
-    research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app; Cycle 62 adapter slice reviewed existing core API and research-branch claim ledgers; no new external/math claim warranted and none promoted"
+    skill_invocation: "superpowers test-driven-development and verification-before-completion skills read; expected RED compile failure and exact-commit Java 21 GREEN CI verified; exact Git blob identities checked; no live operation"
+    completed_task: "TASK-CORE-001-D partial; CORE-POL-007 typed target/grant admission; CORE-TST-012 62 assertions across 7 scenarios; CI run 48822727277 SUCCESS"
+    research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested; Cycle 62 core API and research-branch ledgers reviewed; Global Cycle 67 research STATE and SYN-C57-001 reviewed; no new synthetic/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    current_task: "Global Cycle 67: Overwatch module-builder completed public POC dataset/model source discovery OW2-SRC-048..057; appended OW2-POC-RESEARCH-ASSET-INVENTORY.md, ADAPT-OW2-006, and ARCH-AUDIT-2026-12-11-OW2-008; no assets downloaded or inference run"
+    current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
     module_current_task: "MOD-OW2: OW2-EXP-001.f1 public POC source inventory/disposition complete; OW2-SRC-048..057 and ADAPT-OW2-006 appended; public research-only assets allowed with UNREVIEWED_RESEARCH_ONLY status; 0 assets downloaded/0 inference; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
-    next_queue_task: "TASK-CORE-001-D / CORE-POL-007 — wire typed admission to StopTargetValidator and AuthorizationGrantValidator; consume exact-action grant once at admission; offline only"
+    next_queue_task: "TASK-CORE-001-D / CORE-POL-008 — implement dispatch-time receipt, target freshness, grant expiry, and bridge-session revalidation before adapter invocation; offline mock only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline; keep binaries out of public Git"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -87,14 +87,16 @@ yaml_persistence_state_footer:
     cycle48_artifacts: "Exact-byte green result; source/test Git blob hash comparison; Cycle 48 checklist/test-plan/handoff/queue/module-governance/process-ledger/footer updates"
     cycle49_artifacts: "Full-runner audit; exact validator/test/runner blob IDs; runner invocation gap for CommandAdmissionQueueTest; CORE-TST-010 NOT_RUN/BLOCKED; queue, handoff, test plan, module governance, and footer updated and fetched back"
     cycle50_artifacts: "GitHub Actions full runner plus separate queue harness passed; seven exact Git blob IDs verified; queue, handoff, checklist, test plan, module governance, process ledger, workflow, and footer updated"
-    tests: "PRIOR_ISOLATED_JAVA21_TARGET_AND_GRANT_HARNESSES_PASS_AS_RECORDED; CYCLE48_EXACT_COMMITTED_QUEUE_SOURCE_TEST_GIT_BLOB_HASHES_MATCH; JAVAC_-Xlint:all_-Werror_PASS; 5_SCHEDULER_QUEUE_SCENARIOS_PASS; CORE_TST_010_GITHUB_ACTIONS_PASS; 44_TARGET_ASSERTIONS_10_SCENARIOS; 1088_AUTHORIZATION_ASSERTIONS_16_SCENARIOS; 5_QUEUE_SCENARIOS; SEVEN_GIT_BLOB_IDENTITIES_MATCHED; no live/device tests; CORE_ADAPTER_CONTRACT_JAVA21_5_SCENARIOS_PASS; GITHUB_ACTIONS_48809713503_SUCCESS; EXACT_ADAPTER_AND_TEST_BLOBS_VERIFIED; NO_LIVE_TRANSPORT_OR_DEVICE_TEST"
-    implementation: "StopTargetValidator and AuthorizationGrantValidator remain implemented as previously recorded; CommandAdmissionQueue added with typed v1 intent, injected admission policy/receipt, pending capacity 32, FIFO within priority, Stop priority and same-target queued activation pre-emption, duplicate-ID reservation; actual target/grant validator wiring, dispatch-time receipt checks, serialized adapter, uncertainty latch, reconnect/recovery, cooldown/deadline policy remain NOT_RUN; CommandAdapter.java adds typed dispatch(Intent) and DEFINITELY_NOT_SENT/API_ACKNOWLEDGED/UNCERTAIN outcomes; PHYSICALLY_STOPPED outcome code rejected; no scheduler wiring or live adapter implementation"
+    tests: "PRIOR_TARGET_GRANT_QUEUE_ADAPTER_HARNESSES_PASS; CYCLE67_CORE_SUITE_EXACT_COMMIT_CI_48822727277_SUCCESS; 44_TARGET_ASSERTIONS_10_SCENARIOS; 1088_GRANT_ASSERTIONS_16_SCENARIOS; 5_QUEUE_SCENARIOS; 5_ADAPTER_SCENARIOS; 62_TYPED_ADMISSION_ASSERTIONS_7_SCENARIOS; NO_LIVE_DEVICE_TEST"
+    implementation: "StopTargetValidator and AuthorizationGrantValidator remain; CommandAdmissionQueue now accepts per-submission policy and preflights capacity before one-shot grant consumption; ValidatedAdmissionPolicy validates current explicit target, exact command-kind/target/parameter grant binding, bridge-session generation, consumes grant once, and emits immutable receipt; CommandAdmissionService binds one supplied grant to one typed submission; dispatch-time revalidation, adapter dispatch, one-in-flight serialization, uncertainty latch, reconnect/recovery, cooldown/deadline policy remain NOT_RUN"
     live_verification: "NOT_RUN; DEFERRED_TO_JOINT_PROCESS; NO_GAME_LAUNCH_ACCOUNT_ACCESS_PROVIDER_CONNECTION_OR_DEVICE_COMMAND"
     research_ledger_entry: "research/ledger/SCI-2026-12-10-005-authorization-grant-replay.md; external, derivation, and synthetic evidence separated"
-    process_improvement_candidate: "PI-2026-12-10-006 Merkle provenance checkpoints PROPOSED_NOT_IMPLEMENTED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity before test attribution ADOPTED_MODULE_LOCAL; CI git hash-object gate implemented and verified in run 48696192165"
+    process_improvement_candidate: "PI-2026-12-10-006 Merkle checkpoints PROPOSED; PI-2026-12-10-007 signed monotonic instants PROPOSED; PI-2026-12-10-008 Git blob identity ADOPTED_MODULE_LOCAL; PI-2026-12-11-011 preflight capacity before one-shot grant PROPOSED_FOR_EVALUATION"
+    core_cycle67: "CORE-POL-007 and CORE-TST-012; RED run 48821519020 expected missing CommandAdmissionService; runner-pin mismatch run 48822128050 resolved; GREEN run 48822727277 SUCCESS on 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e; exact blobs: queue ba1084695702bfd1f3d6f30bac49a47d6afc96c8; policy 9c2bf036c22310cbf74e60266cd8a6dbe72f29ee; service 3b8747599a9a87c6ade6d477ced4d3770930bd82; test 23d6551b3bd0f24736a4275db7445c0feec3e051; results 522953a8887e64511a3b55d1fb8c3b35c9505251; checklist 829a28c0c7af15c9323a13d82c32398f633dc10d; test_plan ec820d7b292cbc6dfd0b7b4e46342a456331ee89; handoff a0f719bc90b0702ea8b343078882d089274ba34d; queue b900358b8ffda1c0a82324e950decf22e67fe9ed; architecture audit 025b6cdc8e1ec9e204349f4b4c09a028933e3071; process ledger a02d092457d837001f3de669031684649ed1563b; module governance 3554e7bccfc7418f0cccf4927f630e9edc2c9c7e"
+    core_cycle67_scope: "Admission only; no dispatch, network, bridge, game/account, or device operation; API acknowledgement/physical behavior not implicated"
   next_turn:
-    step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline"
-    acceptance: "Local private research staging; exact source revision and SHA-256; label/metadata inspection; raw TP/FP/FN and p50/p95 inference latency; no public media/weights commit, no live game/account/bridge/device access"
+    step: "TASK-CORE-001-D / CORE-POL-008 — implement dispatch-time receipt, target freshness, grant expiry, and bridge-session revalidation before typed adapter invocation"
+    acceptance: "Offline mock only; stale/mismatched/expired receipt rejected; adapter not invoked on denial; raw deterministic test results and exact blob identities retained; no live transport/device operation"
   claim_ownership:
     research_branch: "Governance Queue Steward; synthetic, mathematical, formal/derivational, and simulated claims only; research/signal-fusion-pixel-mapping"
     product_module_builders: "Morning and Afternoon; complete full-text arXiv-hosted research paper intake, source claims, adaptations, promotion submissions"
@@ -121,6 +123,13 @@ yaml_persistence_state_footer:
     architecture_overhead_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
     outstanding_migration_tasks: "docs/governance/OUTSTANDING_TASKS.md; GOV-CLAIM-001 through GOV-FOOTER-001"
     problem_specific_research_forks: "docs/governance/RESEARCH_FORK_BACKLOG.md; RFORK-001 BLOCKED until project queue and ledger-janitor gates clear"
+  current_turn_audit_core:
+    classification: "STATIC_REVIEW + UNIT_VERIFICATION"
+    measured_performance: "NOT_MEASURED"
+    key_finding: "Typed admission now validates current target and exact single-use grant before queue entry; queue capacity preflight prevents grant consumption on QUEUE_FULL and prevents denied Stop pre-emption; dispatch-time revalidation remains open"
+    structural_overhead: "Queue monitor held during local snapshot/target/grant validation; one small policy object per submission; Stop preflight/removal each scan at most 32 pending entries; no runtime cost measured"
+    measurement_task: "TASK-CORE-MEASURE-001 remains deferred until scheduler and mock-adapter dispatch wiring exist"
+
   current_turn_audit:
     classification: "STATIC_REVIEW"
     measured_performance: "NOT_RUN"
@@ -486,6 +495,44 @@ yaml_persistence_state_footer:
       - "No production runtime changes."
       - "No game, account, network, capture, bridge, driver, or device interaction."
     final_footer_fetchback: "VERIFIED_EXACT"
+  current_steward_execution:
+    run: 1
+    global_cycle: 67
+    turn: "1"
+    task: "CORE-POL-007 typed scheduler admission with current explicit target and single-use exact-action grant"
+    branch: "community-development"
+    implementation_commit: "7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e"
+    verified_ci:
+      workflow: "Core Command Safety"
+      run_id: 48822727277
+      result: "SUCCESS"
+      java: "Temurin 21.0.13+2"
+      compile_flags: "javac -Xlint:all -Werror"
+      runtime_flags: "java -ea"
+    tests:
+      target_validation: "44_ASSERTIONS_10_SCENARIOS"
+      authorization_grants: "1088_ASSERTIONS_16_SCENARIOS"
+      admission_queue: "5_SCENARIOS"
+      adapter_contract: "5_SCENARIOS"
+      typed_admission: "62_ASSERTIONS_7_SCENARIOS"
+    artifacts:
+      queue: "src/main/java/domain/command/CommandAdmissionQueue.java; blob ba1084695702bfd1f3d6f30bac49a47d6afc96c8"
+      policy: "src/main/java/domain/command/ValidatedAdmissionPolicy.java; blob 9c2bf036c22310cbf74e60266cd8a6dbe72f29ee"
+      service: "src/main/java/domain/command/CommandAdmissionService.java; blob 3b8747599a9a87c6ade6d477ced4d3770930bd82"
+      test: "src/test/java/domain/command/CommandAdmissionServiceTest.java; blob 23d6551b3bd0f24736a4275db7445c0feec3e051"
+      raw_results: "modules/core-command-safety/tests/results/typed-admission-cycle67.txt; blob 522953a8887e64511a3b55d1fb8c3b35c9505251"
+      architecture_audit: "ARCH-AUDIT-2026-12-11-CORE-002"
+      process_candidate: "PI-2026-12-11-011; PROPOSED_FOR_EVALUATION"
+    evidence_class: "DEFINITION + UNIT_VERIFICATION"
+    limitations:
+      - "Grant validation is an in-process policy gate, not proof of human consent."
+      - "Trusted UI/service grant issuance is not implemented."
+      - "Dispatch-time revalidation and adapter invocation remain NOT_RUN."
+      - "No latency/resource baseline; structural overhead is STATIC_REVIEW/INFERRED."
+      - "No live bridge, network, game/account, or device operation."
+    research_intake: "Current research branch STATE.yaml and SYN-C57-001 reviewed; existing evidence remains synthetic/unit-verification; no new claim or promotion."
+    next_action: "CORE-POL-008 dispatch-time receipt, target freshness, grant expiry, and bridge-session revalidation before adapter invocation; offline mock only."
+
   active_role: "MODULE_BUILDER; research steward retains synthetic/math/simulation claims on research branch"
   latest_module_builder_execution:
     run: 1
