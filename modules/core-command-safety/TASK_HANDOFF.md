@@ -253,3 +253,15 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - No code/runtime, game, account, network, bridge, or device behavior changed or tested.
 - Architecture audit: one collection script reuses the existing canonical runner rather than duplicating Java compile/test logic. This avoids a second source of truth; no measured runtime or maintenance saving yet.
 - Next: user/local PowerShell invocation; inspect raw report and ledger entry; then decide whether to add a CI artifact-export path. Keep any Git push opt-in.
+
+
+## Run 1 / Global Cycle 71 / Core Turn 2 closeout — CORE-POL-009.a
+
+- **Implementation:** `SessionUncertaintyLatch` uses an atomic monotonic flag with no clear/reset API. The same object is injected into `ValidatedAdmissionPolicy` and `CommandDispatchGate` through `CommandAdmissionService`. Reconstructed services must reuse the same latch instance across reconnect.
+- **Admission:** latched ACTIVATE is rejected before snapshot/grant work and rechecked immediately before one-shot grant consumption; the test reuses the same grant with a fresh latch to show the blocked attempt did not consume it.
+- **Dispatch:** ACTIVATE is checked before refresh and again immediately before adapter entry. An uncertain result, missing result, or adapter exception latches. A new explicit FUNCTION_STOP remains subject to current target and exact-action grant validation and cannot clear the latch.
+- **Tests:** 28 assertions / 5 scenarios; exact-commit Java 21 GitHub Actions run `48873252933` SUCCESS. Workflow exact-blob manifest passed. Run URL: https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48873252933.
+- **TDD RED:** test-only commit `028459c6035e1cbec6402db84c7408a55f4364a3` produced failed workflow `48872675455` after blob checks. Exact compiler diagnostic could not be retrieved; the expected missing-symbol cause is inferred from the pre-implementation source and new test contract, not claimed as a captured diagnostic.
+- **Residuals:** one already-in-flight adapter call may remain active after another call sets the latch; this slice does not implement one-in-flight serialization. Latch persistence across process restart is not provided. Explicit recovery and unresolved-outcome UX are CORE-POL-009.b.
+- **Safety:** all tests use in-memory grants, synthetic discovery snapshots, and recording adapters. No network, bridge, game/account, or device operation.
+- **Next:** CORE-POL-009.b — explicit user recovery state machine; offline mocks only.

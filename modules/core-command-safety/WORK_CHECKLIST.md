@@ -136,6 +136,8 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
 - [x] CORE-POL-008.a — Add service-enforced dispatch gate: verify full intent/receipt binding, exclusive grant expiry, current target snapshot/freshness, and bridge-session generation immediately before typed adapter invocation; fail closed without adapter call. DONE_LOCALLY / SYNTHETICALLY_CHECKED; CI 48833476239; 50 assertions / 8 scenarios; expiry/session recheck after discovery refresh.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
+- [x] CORE-POL-009.a — Add monotonic shared session uncertainty latch; block ACTIVATE across targets at admission/dispatch; preserve explicit Stop; reconnect does not clear. SYNTHETICALLY_CHECKED; CI 48873252933; 28 assertions / 5 scenarios.
+- [ ] CORE-POL-009.b — Implement explicit user recovery state machine: re-established session, fresh discovery, stale-queue cancellation, unresolved-outcome presentation, and explicit user recovery approval before clearing the latch; offline mocks only.
 - [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
 - [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
@@ -247,3 +249,11 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Evidence status: DONE_LOCALLY for documentation/tooling artifacts only; PowerShell execution and collector self-test NOT_RUN. This checkbox does not mean the Java suite passed.
 - Git delivery mode: optional -PushToGit; clean worktree, expected branch, matching origin, scoped staging, normal commit and non-force push.
 - Next: user runs the collector from a local checkout; review first raw output and fix any Windows/PowerShell compatibility issues before marking collector operational.
+
+
+### CORE-POL-009.a execution record — Run 1 / Global Cycle 71 / Core Turn 2
+
+- Status: DONE_LOCALLY / SYNTHETICALLY_CHECKED; exact-commit Java 21 CI run 48873252933 SUCCESS.
+- New latch harness: 28 assertions across 5 scenarios. Full prior core safety suite also passed; exact committed Git blob identities passed before compilation.
+- Evidence: test `src/test/java/domain/command/SessionUncertaintyLatchTest.java`; workflow run https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/48873252933.
+- Limits: no live transport, bridge, game/account, device, explicit recovery UI, durable restart persistence, or one-in-flight concurrency verification.

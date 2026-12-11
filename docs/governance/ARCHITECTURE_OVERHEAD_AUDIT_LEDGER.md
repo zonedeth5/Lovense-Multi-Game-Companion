@@ -376,3 +376,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks:** pinned short revisions must resolve successfully; ONNX runtime/provider compatibility is not yet exercised; annotation metadata and actual image set still require local inspection; a 45-image test split has limited statistical power and source-group independence remains UNKNOWN.
 - **Disposition:** retain the narrow single-class detector baseline. No schema, bridge, safety, or runtime changes.
 - **Next measurement:** execute the runner on a network-enabled Windows environment and preserve the generated hash manifest and raw per-image results.
+
+
+### ARCH-AUDIT-2026-12-11-CORE-005 verification supplement
+
+- **Exact-commit evidence:** run `48873252933` SUCCESS; blob pins PASS; Java 21 full suite PASS; new latch harness 28 assertions / 5 scenarios.
+- **Measured overhead:** NOT_MEASURED. CI verifies behavior, not latency/resource benefit.
+- **Residual risks:** no one-in-flight serialization; an already-entered adapter call can remain in flight when another call sets the latch. Same latch instance must be retained by the lifecycle owner across service reconstruction; process restart persistence is absent.
+- **Next:** explicit recovery state machine and concurrency boundary review; do not collapse the latch with authorization or target validation.

@@ -301,3 +301,10 @@ Every candidate receives a stable ID and records:
 - Risks/falsifiers: PowerShell/Bash compatibility, Git identity/authentication, remote divergence, output sanitization, and runner drift may cause failure. A successful report generation with missing raw output or incorrect source identity falsifies acceptance.
 - Status: PROPOSED_FOR_EVALUATION; artifact existence VERIFIED; operational behavior NOT_RUN.
 - Adoption scope: core command-safety test workflow only; cross-module reuse requires review.
+
+
+### PI-2026-12-11-014 evaluation supplement — Run 1 / Global Cycle 71
+
+- **Evidence update:** exact-commit GitHub Actions run `48873252933` passed the full Java 21 suite and exact blob manifest; the new latch harness passed 28 assertions / 5 scenarios.
+- **Status:** PROPOSED_FOR_EVALUATION; one exact-commit synthetic run passed. Repeated reconnect lifecycle tests, concurrency stress, mutation testing, durable restart behavior, and measured performance remain NOT_RUN.
+- **Decision:** retain as a core-only candidate. Do not promote to a general cross-module pattern until lifecycle ownership and explicit recovery are validated.

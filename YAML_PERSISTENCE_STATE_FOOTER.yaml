@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 71
   turn: "1"
-  current_step: "Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1: committed pinned killfeed test-split inference runner; external downloads and inference NOT_RUN"
-  status: "CORE_CYCLE_70_APDR_MERKLE_SPEC_REGISTERED; OVERWATCH_CYCLE_71_RUNNER_COMMITTED; DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 71 / Core Turn 2: implemented and exact-commit CI-verified session uncertainty latch; Overwatch module Cycle 56 runner remains separately recorded"
+  status: "CORE_POL_009_A_SYNTHETICALLY_CHECKED_CI_48873252933; OVERWATCH_CYCLE_71_RUNNER_COMMITTED_DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -50,14 +50,14 @@ yaml_persistence_state_footer:
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
-    skill_invocation: "superpowers test-driven-development and verification-before-completion skills read; expected RED compile failure and exact-commit Java 21 GREEN CI verified; exact Git blob identities checked; no live operation"
+    skill_invocation: "superpowers using-superpowers, brainstorming, test-driven-development, and verification-before-completion skills read; RED workflow failure observed with compiler diagnostic unavailable; exact-commit Java 21 GREEN CI run 48873252933; exact Git blob identities checked; no live operation"
     completed_task: "TASK-CORE-001-D partial; CORE-POL-007 typed target/grant admission; CORE-TST-012 62 assertions across 7 scenarios; CI run 48822727277 SUCCESS"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested; Cycle 62 core API and research-branch ledgers reviewed; Global Cycle 67 research STATE and SYN-C57-001 reviewed; no new synthetic/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f2; pinned dataset/model runner committed in Global Cycle 71; binaries not downloaded; inference NOT_RUN; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
-    next_queue_task: "TASK-CORE-001-D / CORE-POL-009.a — session-wide uncertainty latch; offline mock only; first user-requested collector invocation is optional and pending"
+    next_queue_task: "TASK-CORE-001-D / CORE-POL-009.b — explicit user recovery state machine; offline mock only; preserve no-clear-on-reconnect invariant"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2b — execute modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1 on a network-enabled Windows checkout; inspect hashes, raw predictions, TP/FP/FN, and p50/p95 latency"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -1102,3 +1102,31 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Execute run_windows.ps1 on a network-enabled Windows checkout; inspect exact outputs and hashes"
       acceptance: "Raw per-image predictions; TP/FP/FN at IoU 0.50/0.75; p50/p95 CPU latency; environment and source/model hashes"
+
+
+  cycle_71_core_execution:
+    task: "TASK-CORE-001-D / CORE-POL-009.a — monotonic session-wide uncertainty latch"
+    turn: "2"
+    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_PENDING; NO_LIVE_OPERATION"
+    branch: "community-development"
+    task_claim_commit: "019302da7c8dd6284e8a3f0afc2abc31cec85ef0"
+    tdd_red_commit: "028459c6035e1cbec6402db84c7408a55f4364a3"
+    tdd_red_run: "48872675455; blob checks PASS; full suite step FAILURE; compiler diagnostic unavailable"
+    implementation_commit: "77859be1e31b86bd89cc4b67e872de3b49a1e82a"
+    workflow_pin_commit: "d47732d51409af3291d62f35ab17f2cab7fe1f46"
+    green_ci_run: "48873252933; SUCCESS; Java 21; exact blob checks PASS; full canonical runner PASS"
+    changed_code_blobs:
+      latch: "ed629c07ec87effc8b2f6b136a75679775164bc1"
+      admission_policy: "848c8b1b8e15bc23ca8191ebd479175db4c392c1"
+      admission_service: "d2ba89a91170e1b2051913eeaec77d3f1b319349"
+      dispatch_gate: "df14f484ff68c1cd7966361ca49cddaddd1d375f"
+      latch_test: "2592f0387c55abf02d4b962926f12e131c6dbfc7"
+      canonical_runner: "8e44e4bb42df84f05d53c77a1bc09f7974a2b4a9"
+      workflow: "c00a4d334dedcc8126fb30083dafeedf8bc8d779"
+    test_result: "SessionUncertaintyLatchTest 28 assertions / 5 scenarios; prior core harnesses all PASS in same full run"
+    semantics: "UNCERTAIN, missing adapter outcome, and adapter exception latch; ACTIVATE blocked at admission and dispatch across targets; same latch instance persists across reconnect/service reconstruction; FUNCTION_STOP remains explicit-target/grant-gated and cannot clear; DEFINITELY_NOT_SENT and API_ACKNOWLEDGED do not latch"
+    limitations: "No one-in-flight concurrency enforcement; already-entered adapter call may remain in flight; no durable process-restart persistence; no explicit recovery state machine yet"
+    safety: "OFFLINE_SYNTHETIC_ONLY; NO_NETWORK_BRIDGE_GAME_ACCOUNT_OR_DEVICE_OPERATION"
+    next_turn:
+      step: "CORE-POL-009.b — explicit user recovery state machine; offline mocks only"
+      acceptance: "Require explicit user recovery action, re-established session, fresh discovery, stale-queue cancellation, and unresolved-outcome presentation before a separately controlled clear; reconnect/Stop acknowledgement never clear"

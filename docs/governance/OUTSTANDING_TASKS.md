@@ -686,3 +686,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance progress:** runner is designed to emit hashes, raw per-image predictions, TP/FP/FN at IoU 0.50/0.75, and p50/p95 CPU latency. No metric is yet available.
 - **Blocker:** execution environment DNS resolution failed for external hosts. No binaries downloaded, dependencies installed, or inference executed.
 - **Next:** execute the committed wrapper in a network-enabled Windows checkout; inspect the complete raw outputs.
+
+### CORE-POL-009.a verification closeout — Run 1 / Global Cycle 71 / Core Turn 2
+
+- **Status:** DONE_LOCALLY / SYNTHETICALLY_CHECKED for the bounded latch slice; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE / CLAIMED.
+- **Exact-commit verification:** GitHub Actions run `48873252933` on commit `d47732d51409af3291d62f35ab17f2cab7fe1f46` SUCCESS. Exact blob identity step and complete Java 21 suite passed. New latch harness: 28 assertions / 5 scenarios.
+- **TDD history:** test-only commit `028459c6035e1cbec6402db84c7408a55f4364a3` run `48872675455` failed at the full-suite step after blob checks; compiler diagnostic unavailable, so exact missing-symbol text is not asserted.
+- **Scope:** UNCERTAIN/missing outcome/adapter exception latches; ACTIVATE denied at admission and dispatch across targets; explicit grant-gated Stop remains available; same latch survives reconnect/service reconstruction; no clear API.
+- **Remaining:** explicit recovery, queue cancellation and unresolved-outcome presentation, durable restart persistence, one-in-flight concurrency, cooldown/deadline policy, and all live validation remain open/NOT_RUN.
+- **Next bounded action:** CORE-POL-009.b — design and implement the explicit user recovery state machine in offline mocks. The latch must not clear on reconnect, Stop acknowledgement, timeout, or automatic retry.

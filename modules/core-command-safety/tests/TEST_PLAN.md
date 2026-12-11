@@ -192,3 +192,14 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Test execution for bootstrap: NOT_RUN. The GitHub connector can write/read repository files but cannot execute PowerShell in the user's Windows checkout.
 - No email integration or recipient was assumed. Git is the canonical output transport; no mail credentials or personal data are collected.
 - Acceptance: ledger and collector exist and are fetched back; first actual PowerShell execution remains pending user/local invocation.
+
+
+## CORE-POL-009.a verification closeout — Run 1 / Global Cycle 71 / Core Turn 2
+
+- Exact commit under test: `d47732d51409af3291d62f35ab17f2cab7fe1f46` (Java 21; workflow `Core Command Safety`).
+- GitHub Actions run `48873252933`: SUCCESS. Exact blob identity verification: PASS. Complete canonical Java runner: PASS.
+- New harness: `SessionUncertaintyLatchTest`; 28 assertions / 5 scenarios: uncertain outcome blocks ACTIVATE across targets after reconnect/service reconstruction; blocked admission does not consume its grant; explicit Stop remains available but cannot clear; definitive pre-delivery failure and API acknowledgement do not latch; adapter exception latches without retry; latch appearing during snapshot refresh blocks adapter invocation.
+- Prior harnesses remain in the same canonical run: target validator 44/10; grant validator 1,088/16; queue 5 scenarios; adapter contract 5 scenarios; admission 62/7; dispatch gate 50/8.
+- RED evidence: test-only commit `028459c6035e1cbec6402db84c7408a55f4364a3` workflow run `48872675455` failed at the complete-suite step after blob verification. Raw diagnostic unavailable; static source delta establishes missing API references before implementation.
+- Evidence boundary: exact-commit CI unit/synthetic evidence only. No local PowerShell or Java execution; no live bridge, network, game/account, or device test.
+- Next: CORE-POL-009.b explicit recovery state machine. Do not add an autonomous clear/reset method to the latch.
