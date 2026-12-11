@@ -42,3 +42,11 @@
 - `OverwatchPublicTestRegion = 21438` is a distinct identifier; do not substitute it for the main Overwatch GEP ID.
 - Exact mapping from canonical Overwatch ID 10844 to the current Overwatch 2 retail client remains UNKNOWN; sources use the label "Overwatch" without an explicit retail-client/version statement.
 - The documented production status endpoint for 10844 could not be read through the available retrieval channel. Current state and per-feature states remain NOT_RUN; the sample health JSON in docs is not evidence of present status.
+
+## Full-text literature intake — 2026-12-11
+
+| ID | Source | Exact use | Evidence class | Status / limitation |
+|---|---|---|---|---|
+| OW2-SRC-014 | Granados, Canare, Vangsness (2024), “Level-Up! Comparing accessibility features based on gameplay performance,” *Journal of Accessibility and Design for All*, 14(2), 1–15. https://doi.org/10.17411/jacces.v14i2.400 | Full-text external evidence on visual/haptic accessibility cue conditions, workload, measured performance, and subjective efficacy in a custom 3D TPS. | EXTERNAL | Full text inspected 2026-12-11; accepted 2024-02-19, published 2024-11-11. Study: 39 hearing + 4 hard-of-hearing participants. Not Overwatch 2, not GEP/Lovense, and not evidence of Blizzard authorization or competitive-play safety. CC BY-NC 4.0 stated in article. Detailed note: sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md. |
+
+The article's results are relevant only as an external accessibility-design source. Its small hard-of-hearing subgroup and simple custom TPS constrain generalization. Do not import its reported numerical effects as Overwatch acceptance thresholds.
