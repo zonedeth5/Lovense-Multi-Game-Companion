@@ -572,3 +572,11 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Architecture:** ARCH-AUDIT-2026-12-11-OW2-006 appended; static review only; no measured runtime/resource overhead.
 - **Safety:** no game/account/provider access, media capture, bridge call, or device actuation.
 - **Next:** continue Overwatch module work without bypassing shared core dependencies; media-dependent EXP-OW2-001.f remains blocked until authorized media is supplied.
+
+
+### TASK-CORE-001-D claim refresh — Run 1 / Global Cycle 66 / Turn 1
+
+- **Claim:** Governance Queue Steward; 2026-12-11; parent remains CLAIMED; refreshed from the Cycle 62 handoff without altering prior history.
+- **Bounded slice:** CORE-POL-007 — implement typed scheduler admission that validates the current explicit target, binds the exact command/target/parameter tuple to a single-use grant, consumes that grant once only after pre-admission checks, and produces an immutable admission receipt before queue insertion.
+- **Acceptance:** valid exact binding admitted; missing/mismatched/expired/replayed grants and invalid/stale/unknown targets rejected; invalid snapshot/session provider fails closed; receipt binds command ID, grant ID/digest, snapshot ID/generation, expiry, and bridge-session generation; deterministic offline tests; no grant consumed when pre-admission target/snapshot/session checks fail or queue capacity rejects.
+- **Safety:** offline Java harness and synthetic snapshots/grants only; no network, live bridge, game/account, or device operation. Grant validation remains an in-process gate, not proof of human consent; trusted UI/service issuer remains future work.
