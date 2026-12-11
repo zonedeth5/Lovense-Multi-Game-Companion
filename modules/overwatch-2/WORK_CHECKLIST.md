@@ -153,3 +153,16 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] OW2-EXP-001.a–.d completed as documentation/design artifacts only: experiment register, full-text source note, adaptation record, data dictionary, and 24-month index.
 - [ ] OW2-EXP-001.e–.j remain open: monthly source chronology, authorized image intake, annotation, baseline/model implementation, backtest, and report.
 - No screenshots were captured; no effect records were annotated; no model or backtest was executed. Current GEP identity/policy gates remain unresolved and are not changed by this offline experiment.
+
+
+## Recursive checklist and artifact audit — CHK-AUDIT-2026-12-11-OW2-CYCLE48-001
+
+- **Timing:** second-to-last project action, Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1.
+- **Result:** FAIL_REQUIRES_CORRECTION.
+- **Active checklist tree:** 62 checkbox rows; 20 checked; 42 open.
+- **EXP-OW2-001:** parent remains unchecked; children .a–.d checked; .e–.j open. This is correct because monthly source audit, authorized screenshots, annotation, model implementation, backtest, and final report are not complete.
+- **Integrity checks:** no duplicate active IDs; all ten experiment children present; no checked experiment parent with open descendants.
+- **Monthly index:** 24 rows; 2025-01 through 2026-12; exact chronological sequence PASS. December 2026 source link present; 0 screenshots and 0 effect annotations recorded, with coverage NOT_ASSESSED.
+- **Artifact checks:** experiment register, data dictionary, full-text source note, source IDs OW2-SRC-016/017, adaptation ADAPT-OW2-002, queue entry, and architecture audit review required.
+- **Failed checks:** queue_entry_present.
+- **Scope:** static repository/document audit only; no screenshots inspected, no image labels verified, no test suite/model/backtest/CI/live game/provider/account/bridge/device operation.
