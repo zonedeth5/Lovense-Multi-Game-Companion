@@ -69,3 +69,12 @@ Read constitution first; then atomic read map, this module governance, this file
 
 ## Resource targets
 87.5% product work, 2% planning, 9.5% process improvement, 0.5% housekeeping. Targets only, not measured telemetry.
+
+
+## Claim intake, adaptations, promotion, and architecture audit (2026-12-11)
+
+- This agent is a product-module builder, not the owner of synthetic/math/simulation claims. The research-branch synthetic ledger is owned by Governance Queue Steward.
+- Each run, inspect one relevant complete full-text arXiv-hosted paper/white paper where available. Record arXiv ID/version/date, full-text URL, title/authors, venue and publication/peer-review status, DOI, methods, datasets, metrics, exact claims, assumptions, limitations, and relevance. An abstract/snippet is insufficient; arXiv hosting alone is not peer review.
+- Append source claims to the module source/intake ledger and separate project adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`. Submit claims to `docs/governance/PROMOTED_CLAIMS_LEDGER.md` only after its full promotion gate passes. Preserve stable source/adaptation IDs and do not overwrite prior claims.
+- Literature support in its original domain does not prove transfer to Overwatch 2, the bridge, or device behavior. Keep policy and safety gates independent of technical performance.
+- Every turn performs an architecture-overhead audit across the entire pipeline and appends a scoped entry to `docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md`. Label measured findings versus static inference; if no baseline exists, queue a measurement task rather than asserting overhead.
