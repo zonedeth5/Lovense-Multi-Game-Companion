@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 66
+  cycle: 67
   turn: "1"
-  current_step: "Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1: completed OW2-SRC-004 manual fallback and offline recording source review; ingested OW2-SRC-047 full text; appended ADAPT-OW2-005 and architecture audit"
-  status: "CYCLE66_OW2-SRC-004_COMPLETE_FOR_SOURCE_AND_DISPOSITION_REVIEW; OW2-SRC-043_THROUGH_047_AND_OW2-LIT-005_APPENDED; ADAPT-OW2-005_PROPOSED_NOT_PROMOTED; NO_SCHEMA_OR_RUNTIME_CHANGE; EXPERIMENT_MEDIA_AND_RETENTION_GATES_BLOCKED; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
+  current_step: "Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1: discovered Overwatch 2 public datasets/models and legacy event analyzers; established research-only POC disposition; appended OW2-SRC-048..057 and ADAPT-OW2-006"
+  status: "CYCLE67_OW2_POC_SOURCE_DISCOVERY_COMPLETE; OW2-SRC-048_THROUGH_057_AND_POC_INVENTORY_APPENDED; ADAPT-OW2-006_PROPOSED_NOT_PROMOTED; RESEARCH_ONLY_PUBLIC_ASSET_STAGING_ALLOWED_BY_USER; RIGHTS_UNREVIEWED_NOT_PRODUCTION_CLEARED; ZERO_ASSETS_DOWNLOADED_ZERO_INFERENCE_RUN; NO_SCHEMA_OR_RUNTIME_CHANGE; SHARED_CORE_DEPENDENCY_PRESERVED; ARCHITECTURE_AUDIT_APPENDED; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -53,11 +53,11 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D partial; CORE-ADP-005 typed adapter boundary and normalized outcomes; CORE-TST-011 5 scenarios; CI run 48809713503 SUCCESS"
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app; Cycle 62 adapter slice reviewed existing core API and research-branch claim ledgers; no new external/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
-    current_task: "Global Cycle 66: Overwatch module-builder completed OW2-SRC-004 official/manual capture and offline recording review; ingested full-text OW2-SRC-047; appended ADAPT-OW2-005 and ARCH-AUDIT-2026-12-11-OW2-007; no schema/runtime change or promotion"
-    module_current_task: "MOD-OW2: OW2-SRC-004 complete for source/disposition review; OW2-SRC-043..047 / OW2-LIT-005 and ADAPT-OW2-005 appended; EXP-OW2-001.f blocked pending purpose-specific rights and bounded retention; TASK-OW2-ARCH-001 waits on TASK-CORE-002; module NOT_COMPLETE"
+    current_task: "Global Cycle 67: Overwatch module-builder completed public POC dataset/model source discovery OW2-SRC-048..057; appended OW2-POC-RESEARCH-ASSET-INVENTORY.md, ADAPT-OW2-006, and ARCH-AUDIT-2026-12-11-OW2-008; no assets downloaded or inference run"
+    module_current_task: "MOD-OW2: OW2-EXP-001.f1 public POC source inventory/disposition complete; OW2-SRC-048..057 and ADAPT-OW2-006 appended; public research-only assets allowed with UNREVIEWED_RESEARCH_ONLY status; 0 assets downloaded/0 inference; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D / CORE-POL-007 — wire typed admission to StopTargetValidator and AuthorizationGrantValidator; consume exact-action grant once at admission; offline only"
-    module_next_task: "OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; do not ingest media until rights and bounded retention/deletion gates are explicit"
+    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline; keep binaries out of public Git"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -436,8 +436,8 @@ yaml_persistence_state_footer:
       open_items: "paired timestamp alignment comparison; full multi-batch benchmark; independent holdout/power analysis; source clock calibration"
     next_turn:
       branch: "research/signal-fusion-pixel-mapping"
-      step: "Compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
-      acceptance: "Predeclared paired cases; separate Overwatch 2 and Fortnite Zero Build strata; raw per-case results; adverse-tail reporting; no real clock accuracy claim without measured calibration"
+      step: "Continue Overwatch 2 module work with TASK-OW2-POC-001 / OW2-EXP-001.f2: privately stage a small public killfeed dataset/model subset, inspect metadata/labels, pin hashes, and run first offline inference baseline"
+      acceptance: "Local private research staging; exact source revision and SHA-256; label/metadata inspection; raw TP/FP/FN and p50/p95 inference latency; no public media/weights commit, no live game/account/bridge/device access"
       safety: "RESEARCH_ONLY; OFFLINE/SYNTHETIC; NO LIVE GAME OR DEVICE ACCESS"
 
   turn_4_execution:
@@ -881,3 +881,33 @@ yaml_persistence_state_footer:
     next_turn:
       step: "OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints"
       acceptance: "Document source/content rights separately from source/capture terms, version and privacy limits, retention duration/deletion, and exact purpose; no media ingest until gates pass"
+
+ 
+  turn_67_execution:
+    task: "TASK-OW2-POC-001 discovery slice / OW2-EXP-001.f1 — public-source dataset/model inventory and research-only disposition"
+    module: "MOD-OW2"
+    module_cycle: 55
+    turn: "1"
+    task_claim: "ChatGPT inline executor; source discovery, full-text paper intake, and scoped research disposition; 2026-12-11"
+    constitution: "STATE_CONSTITUTION.md v1.3 fetched first; no protected-governance change"
+    source_records: "OW2-SRC-048..057; Hugging Face killfeed dataset/model; Roboflow 47/48-class and object datasets; ORA; Parsertime anonymized match events; generic gameplay detector; arXiv:2604.09327v1"
+    literature: "OW2-SRC-057; full 10-page PDF inspected; arXiv preprint; no peer-reviewed venue verified"
+    inventory_note: "modules/overwatch-2/sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md"
+    adaptation: "ADAPT-OW2-006; research-only public-source POC and event-centric evaluation; PROPOSED_NOT_PROMOTED"
+    checklist: "OW2-EXP-001.f1 checked; .f2 private killfeed/model staging and inference next; .f3 class/duplicate audit; .f4 temporal event grouping"
+    queue: "TASK-OW2-POC-001; P2; READY; independent of shared core/live game"
+    architecture_audit: "ARCH-AUDIT-2026-12-11-OW2-008; STATIC_REVIEW; no runtime/resource measurement"
+    user_direction: "Public internet assets may be used for internal offline POC before licensing review; rights remain UNREVIEWED_RESEARCH_ONLY; production/distribution clearance deferred"
+    asset_downloads: 0
+    local_inference_runs: 0
+    local_replication: "NOT_RUN"
+    end_to_end_feasibility: "NOT_PROVEN"
+    schema_runtime: "UNCHANGED"
+    promotion: "NOT_ELIGIBLE"
+    tests_ci_runtime: "NOT_RUN"
+    safety: "OFFLINE_SOURCE_RESEARCH_ONLY; NO_GAME_ACCOUNT_PROCESS_ANTI_CHEAT_TRAFFIC_BRIDGE_OR_DEVICE_ACCESS; NO_ACTUATION"
+    process_allocation: "PLANNED_ALLOCATION; actual compute telemetry unavailable"
+    changed_paths_fetchback: "PENDING"
+    next_turn:
+      step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline"
+      acceptance: "Raw TP/FP/FN, per-image predictions, p50/p95 latency, source/model hashes, split-independence caveat; no public binary commit"
