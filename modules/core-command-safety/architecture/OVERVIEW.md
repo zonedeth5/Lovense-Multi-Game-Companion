@@ -23,3 +23,8 @@ Responses flow back as normalized transport outcomes and separately recorded phy
 ## State boundaries
 
 Discovery state, authorization state, command queue state, transport state, and physical observation state remain separate. Do not collapse API acknowledgement into physical completion.
+
+
+## Scheduler design pointer
+
+The shared scheduler lifecycle, admission receipt, dispatch-time revalidation, bounded queue, Stop priority/pre-emption, adapter outcome normalization, and uncertain-delivery recovery are specified in [COMMAND_SCHEDULER_DESIGN.md](COMMAND_SCHEDULER_DESIGN.md). The design is not an implementation; production adapter wiring remains gated.
