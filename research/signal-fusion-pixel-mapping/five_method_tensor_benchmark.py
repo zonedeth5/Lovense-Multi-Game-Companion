@@ -20,6 +20,15 @@ METHODS = (
     "cp_rank1_consensus",
     "coupled_shared_private",
 )
+SCENARIOS = (
+    "nominal",
+    "correlated",
+    "missing",
+    "noise",
+    "contradiction",
+    "stale",
+    "domain_shift",
+)
 
 
 def common_modalities(evidence: dict[str, dict[str, float | None]]) -> list[str]:
@@ -166,12 +175,11 @@ def evaluate(salt_hex: str, cases_per_scenario: int = 100) -> dict:
     if len(salt) < 16:
         raise ValueError("salt must contain at least 16 bytes (32 hex characters)")
     commitment = hashlib.sha256(salt).hexdigest()
-    scenarios = ("nominal", "correlated", "missing", "noise", "contradiction", "stale", "domain_shift")
     totals = {method: defaultdict(int) for method in METHODS}
     raw = []
     by_case = defaultdict(dict)
     for game in GAMES:
-        for scenario in scenarios:
+        for scenario in SCENARIOS:
             for i in range(cases_per_scenario):
                 case = generate_case(salt, game, scenario, i)
                 for method in METHODS:
