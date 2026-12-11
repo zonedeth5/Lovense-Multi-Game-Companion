@@ -1,0 +1,172 @@
+package domain.command;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+/**
+ * Transport-independent, bounded admission queue. Authorization and target
+ * validation are delegated to an injected policy boundary; this class never
+ * issues grants or talks to a device.
+ */
+public final class CommandAdmissionQueue {
+    public static final int MAX_PENDING_COMMANDS = 32;
+
+    public enum Kind { ACTIVATE, FUNCTION_STOP }
+
+    public enum Rejection {
+        INTENT_MISSING,
+        INTENT_INVALID,
+        COMMAND_ID_DUPLICATE,
+        ADMISSION_DENIED,
+        RECEIPT_MISMATCH,
+        QUEUE_FULL
+    }
+
+    public record Intent(
+            String schemaVersion,
+            String commandId,
+            Kind kind,
+            String targetId,
+            String targetSnapshotId,
+            long targetGeneration,
+            String parametersDigest) { }
+
+    /** Internal receipt returned only after policy validation and grant consumption. */
+    public record AdmissionReceipt(
+            String commandId,
+            String bindingDigest,
+            String grantId,
+            String targetSnapshotId,
+            long targetGeneration,
+            long grantExpiresAtMonotonicNanos,
+            long bridgeSessionGeneration) { }
+
+    @FunctionalInterface
+    public interface AdmissionPolicy {
+        /** Return null on denial; successful implementations consume the grant exactly once. */
+        AdmissionReceipt admit(Intent intent);
+    }
+
+    public record QueuedCommand(Intent intent, AdmissionReceipt receipt, long enqueueSequence) { }
+
+    public record Submission(
+            boolean accepted,
+            Rejection rejection,
+            List<String> preemptedCommandIds,
+            QueuedCommand queuedCommand) {
+        public Submission {
+            preemptedCommandIds = List.copyOf(preemptedCommandIds);
+            if (accepted == (rejection != null)) {
+                throw new IllegalArgumentException("Accepted submission has no rejection; rejected submission requires one");
+            }
+            if (accepted != (queuedCommand != null)) {
+                throw new IllegalArgumentException("Accepted submission must include its queued command");
+            }
+        }
+    }
+
+    private final AdmissionPolicy admissionPolicy;
+    private final List<QueuedCommand> pending = new ArrayList<>();
+    private final Set<String> reservedCommandIds = new HashSet<>();
+    private long nextEnqueueSequence;
+
+    public CommandAdmissionQueue(AdmissionPolicy admissionPolicy) {
+        this.admissionPolicy = Objects.requireNonNull(admissionPolicy, "admissionPolicy");
+    }
+
+    public synchronized Submission submit(Intent intent) {
+        if (intent == null) return reject(Rejection.INTENT_MISSING, List.of());
+        if (!isValid(intent)) return reject(Rejection.INTENT_INVALID, List.of());
+        if (reservedCommandIds.contains(intent.commandId())) {
+            return reject(Rejection.COMMAND_ID_DUPLICATE, List.of());
+        }
+
+        final AdmissionReceipt receipt;
+        try {
+            receipt = admissionPolicy.admit(intent);
+        } catch (RuntimeException policyFailure) {
+            return reject(Rejection.ADMISSION_DENIED, List.of());
+        }
+        if (receipt == null) return reject(Rejection.ADMISSION_DENIED, List.of());
+        if (!receiptMatches(intent, receipt)) return reject(Rejection.RECEIPT_MISMATCH, List.of());
+
+        if (nextEnqueueSequence == Long.MAX_VALUE) {
+            return reject(Rejection.INTENT_INVALID, List.of());
+        }
+        List<String> preempted = new ArrayList<>();
+        if (intent.kind() == Kind.FUNCTION_STOP) {
+            pending.removeIf(command -> {
+                boolean match = command.intent().kind() == Kind.ACTIVATE
+                        && command.intent().targetId().equals(intent.targetId());
+                if (match) preempted.add(command.intent().commandId());
+                return match;
+            });
+        }
+        if (pending.size() >= MAX_PENDING_COMMANDS) {
+            return reject(Rejection.QUEUE_FULL, preempted);
+        }
+
+        QueuedCommand queued = new QueuedCommand(intent, receipt, nextEnqueueSequence++);
+        reservedCommandIds.add(intent.commandId());
+        pending.add(queued);
+        return new Submission(true, null, preempted, queued);
+    }
+
+    /** Returns the highest-priority command, preserving FIFO within each priority. */
+    public synchronized QueuedCommand pollNext() {
+        if (pending.isEmpty()) return null;
+        int selected = 0;
+        for (int i = 1; i < pending.size(); i++) {
+            QueuedCommand candidate = pending.get(i);
+            QueuedCommand current = pending.get(selected);
+            if (priority(candidate.intent().kind()) > priority(current.intent().kind())
+                    || (priority(candidate.intent().kind()) == priority(current.intent().kind())
+                    && candidate.enqueueSequence() < current.enqueueSequence())) {
+                selected = i;
+            }
+        }
+        return pending.remove(selected);
+    }
+
+    public synchronized int size() { return pending.size(); }
+
+    private static int priority(Kind kind) {
+        return kind == Kind.FUNCTION_STOP ? 1 : 0;
+    }
+
+    private static boolean isValid(Intent intent) {
+        return "v1".equals(intent.schemaVersion())
+                && canonicalId(intent.commandId())
+                && intent.kind() != null
+                && canonicalId(intent.targetId())
+                && canonicalId(intent.targetSnapshotId())
+                && intent.targetGeneration() >= 0
+                && isSha256(intent.parametersDigest());
+    }
+
+    private static boolean isSha256(String value) {
+        return value != null && value.matches("[0-9a-f]{64}");
+    }
+
+    private static boolean canonicalId(String value) {
+        return value != null && !value.isBlank() && value.length() <= 128
+                && value.equals(value.strip())
+                && value.codePoints().noneMatch(Character::isISOControl);
+    }
+
+    private static boolean receiptMatches(Intent intent, AdmissionReceipt receipt) {
+        return intent.commandId().equals(receipt.commandId())
+                && isSha256(receipt.bindingDigest())
+                && canonicalId(receipt.grantId())
+                && intent.targetSnapshotId().equals(receipt.targetSnapshotId())
+                && intent.targetGeneration() == receipt.targetGeneration()
+                && receipt.bridgeSessionGeneration() >= 0;
+    }
+
+    private static Submission reject(Rejection reason, List<String> preempted) {
+        return new Submission(false, reason, preempted, null);
+    }
+}
