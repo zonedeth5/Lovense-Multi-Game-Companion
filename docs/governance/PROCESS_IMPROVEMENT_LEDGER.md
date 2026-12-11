@@ -287,3 +287,17 @@ Every candidate receives a stable ID and records:
 - **Risks / falsifiers:** session generation can still change in the narrow interval after the final read and before adapter entry; a shared lifecycle lock or adapter-side epoch check is required before live transport. Provider latency may still be unbounded; future design must bound it or cancel safely. A regression where either race invokes the adapter falsifies this gate.
 - **Status:** PROPOSED_FOR_EVALUATION; exact-commit synthetic test suite passed; repeated-cycle stress/mutation testing NOT_RUN.
 - **Adoption scope:** core dispatch gate only; no cross-module adoption until lifecycle synchronization is defined.
+
+
+### PI-2026-12-11-013 — Reuse canonical runner and consolidate user-requested test evidence
+
+- Category: TOOLING_AND_AUTOMATION; TESTING_AND_EVALUATION; DOCUMENTATION_AND_REUSE.
+- Origin: Run 1 / Global Cycle 69; explicit user request for a test ledger and one-click result collection/delivery.
+- Problem: test evidence was distributed across CI logs, raw result files, handoffs, and task records; a user needed a single reproducible output and stable index.
+- Adaptation: add an append-only user-requested test ledger and a PowerShell wrapper that invokes the canonical Bash runner rather than reimplementing Java compilation/test selection. It captures complete stdout/stderr, exit code, source commit, runner blob, UTC timing, and runtime summary into one timestamped Markdown report.
+- Delivery: local-only by default. Optional -PushToGit stages only the report and ledger after validating clean starting worktree, expected branch, and matching origin; uses normal commit/push without force. Email intentionally excluded.
+- Evidence: source artifacts created and fetched back. No PowerShell execution, test run, push, or measured time saving yet.
+- Expected benefit: reduce manual copying and evidence fragmentation while preserving exact source provenance. Measure user execution success, report completeness, and manual steps avoided after repeated runs.
+- Risks/falsifiers: PowerShell/Bash compatibility, Git identity/authentication, remote divergence, output sanitization, and runner drift may cause failure. A successful report generation with missing raw output or incorrect source identity falsifies acceptance.
+- Status: PROPOSED_FOR_EVALUATION; artifact existence VERIFIED; operational behavior NOT_RUN.
+- Adoption scope: core command-safety test workflow only; cross-module reuse requires review.
