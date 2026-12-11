@@ -14,7 +14,7 @@ Status: IN_PROGRESS; research-only; offline/synthetic.
 - [x] RSCH-TSA-001.f — Append bounded simulation claim without promoting it to empirical evidence. Evidence: SYN-C57-001 in SYNTHETIC_MATH_SIMULATION_CLAIMS.md.
 - [x] RSCH-TSA-001.g — Append process-improvement candidate and architecture overhead audit. Evidence: PI-2026-12-11-001; ARCH-AUDIT-2026-12-11-RSCH-002.
 - [x] RSCH-TSA-001.h — Update research branch state and next-step handoff. Evidence: STATE.yaml, Cycle 56 Turn 4 execution block.
-- [x] RSCH-TSA-001.i — Perform recursive checklist/artifact audit as second-to-last action. Evidence: audit record to be appended before final root-footer update.
+- [ ] RSCH-TSA-001.i — Perform recursive checklist/artifact audit as second-to-last action. Pending until the audit action records its findings.
 - [ ] RSCH-TSA-001.j — Update root YAML persistence footer and fetch back exact contents as the final action. No further tool actions after this step.
 - [ ] RSCH-TSA-001 — Parent completion. Keep open until every required child is checked and final footer fetch-back is verified.
 
