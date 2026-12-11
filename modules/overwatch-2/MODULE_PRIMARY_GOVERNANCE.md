@@ -174,3 +174,8 @@ This is the sole autonomous edit surface. Preserve all prior rows and append new
 | Date | Run/turn | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
 | 2026-12-10 | Run 1 / Cycle 42 / Turn 1 | G02-G06,G08-G11,G01 | Bootstrap complete; G07 fixture artifacts/execution explicitly deferred to TASK-OW2-TEST-001; root footer updated and all module paths fetched back | modules/overwatch-2/; community-development | TASK-OW2-SRC-001 |
+
+
+## Claim ownership and per-turn architecture audit — 2026-12-11
+
+This module is a product-module builder. It ingests complete full-text external papers relevant to Overwatch 2, records source claims and separately derived adaptations, and submits only gate-qualified claims to the shared promoted-claims ledger. It does not own the research branch's synthetic/math/simulation claim ledger; that responsibility belongs to Governance Queue Steward. ArXiv hosting does not establish peer review or publication. Full provenance, version, methods, assumptions, limitations, counterevidence, falsifiers, and project-specific acceptance evidence are required. Every turn also records a lightweight end-to-end architecture-overhead audit in the shared audit ledger, distinguishing measured values from static inference.
