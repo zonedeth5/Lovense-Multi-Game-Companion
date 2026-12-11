@@ -158,3 +158,14 @@ The focused 5-scenario harness passed on a locally reconstructed source/test pai
 ### Cycle 48 exact-byte verification correction
 
 The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exact fetched source/test contents were staged in the isolated container; `git hash-object` returned the exact GitHub blob IDs (source `51b6a5036d9d73c34b19565954250f197821b62d`; test `4ead0d04d4832e69ba72008e15f50f97d35a2669`). `javac -Xlint:all -Werror` and the 5-scenario test main passed. Raw output: `tests/results/command-admission-queue-cycle48-exact-byte-green.txt`. CORE-TST-010 remains unchecked because the complete repository runner could not be run without the remaining checkout files; `git clone` failed with `Could not resolve host: github.com`.
+
+### Cycle 50 — exact-commit CI verification
+
+- Added `.github/workflows/core-command-safety.yml` (commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`) to execute the existing repository runner unchanged and separately invoke `CommandAdmissionQueueTest` on Java 21.
+- GitHub Actions run `48696121830`, workflow `Core Command Safety`, run number 1, completed with conclusion `success` against exact triggering commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`.
+- Environment: Ubuntu 26.04 runner; Temurin Java `21.0.13+2`.
+- Existing `scripts/test-core-command-safety.sh`: PASS; `StopTargetValidatorTest`: 44 assertions across 10 scenarios; `AuthorizationGrantValidatorTest`: 1,088 assertions across 16 scenarios.
+- Separate queue harness: PASS; 5 scheduler admission queue scenarios.
+- Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
+- Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
+- The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
