@@ -17,7 +17,7 @@
 
 ## Status vocabulary
 
-READY, CLAIMED, IN_PROGRESS, BLOCKED, PARTIALLY_COMPLETE, DONE_LOCALLY, SYNTHETICALLY_CHECKED, DEFERRED_TO_JOINT_VERIFICATION, COMPLETE, REJECTED.
+READY, CLAIMED, IN_PROGRESS, BLOCKED, PARTIALLY_COMPLETE, DONE_LOCALLY, SYNTHETICALLY_CHECKED, DEFERRED_TO_JOINT_VERIFICATION, COMPLETE, COMPLETE_WITH_LIVE_USE_BLOCKED, REJECTED.
 
 ## Priority scale
 
@@ -36,6 +36,8 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
+| FTNZB-OUT-002 | P2 | Verify Fortnite Zero Build profile/source identity and source/output policy gates. | COMPLETE_WITH_LIVE_USE_BLOCKED | None; module checklist FTNZB-OUT-001 complete | Official source identity/fields and policy disposition documented; current health/runtime mapping and live-use permission remain explicitly UNKNOWN/BLOCKED; offline POC 8/8. |
+| RFORK-001 | P4 | Instantiate one problem-specific research fork from the approved backlog only after the queue-clear gate passes. | BLOCKED | No eligible P0–P3 project work remains; ledger-janitor assistance queue is empty; research branch is ready for isolated work | Select one falsifiable objective, create isolated fork workspace/governance/checklist/footer, define baseline/metrics/falsifiers, and preserve separate claim ledgers. |
 | TASK-APP-001 | P2 | Build shared desktop shell, manual profiles, lifecycle, configuration, diagnostics, and module loading. | READY | TASK-CORE-002 | Complete local shell and module contract tests; no automatic device activation. |
 | TASK-QA-001 | P3 | Create reusable offline test harness, synthetic event fixtures, regression suite, and module acceptance templates. | READY | None | Deterministic fixture suite with reproducible commands and raw outputs. |
 | TASK-DOC-001 | P3 | Create user setup, configuration, troubleshooting, maintenance, and module-store documentation. | READY | TASK-APP-001 | Docs match actual implementation and explicitly label unverified behavior. |
@@ -429,3 +431,22 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** authoritative source identity and supported fields documented; source/output policy disposition explicit; unknowns and unavailable permissions recorded as blockers; no source or live compatibility claims without evidence; any independent offline POC split into additive child tasks.
 - **Dependencies:** none; FTNZB-SRC-001, FTNZB-SRC-002, and FTNZB-POL-001 are execution components of this outcome, not prerequisites.
 - **Next action:** inspect authoritative Epic/provider documentation and applicable policy sources; record source lineage and exact limitations.
+
+
+### Run 1 / Cycle 3 progress — FTNZB-OUT-002
+
+- **Status:** COMPLETE_WITH_LIVE_USE_BLOCKED for the bounded source-identity/policy-disposition outcome; the Fortnite module remains NOT_COMPLETE.
+- **Official source evidence:** Overwolf Fortnite GEP supported-game documentation identifies the feature groups and mode fields; official Overwolf Electron type definitions and the Fortnite sample-app manifest identify game ID 21216. The documented `build_mode` field has explicit `Zero` and `Build` values; the supported-game page also includes explicit `playlist_nobuildbr_solo` and `playlist_nobuildbr_squad` examples.
+- **Policy:** Epic support states Fortnite does not officially support third-party software and use is at the user's risk. The current Epic Terms prohibit cheating, tampering/circumvention, and bot automation but do not expressly classify the proposed GEP-to-external-haptic use. No written clarification exists; live use remains blocked.
+- **Provider health:** the documented `21216_prod.json` endpoint could not be retrieved in this session. Example health JSON is not current health evidence. Runtime version and local retail-client mapping remain UNKNOWN/NOT_RUN.
+- **POC:** `modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py`; 8/8 deterministic synthetic fixtures passed in isolated Python 3. The classifier accepts only explicit documented signals and abstains on generic, unknown, conflicting, creative, missing, or wrong-game inputs.
+- **Evidence classes:** source/policy review = EXTERNAL; fixture behavior = SIMULATION/UNIT_VERIFICATION; live game/provider/account/bridge/device = NOT_RUN.
+- **Next:** FTNZB-OUT-003. Do not treat this bounded outcome as module completion or live-use approval.
+
+### RFORK-001 — conditional research-fork queue entry
+
+- **Status:** BLOCKED by queue-clear conditions; backlog only.
+- **Backlog:** `docs/governance/RESEARCH_FORK_BACKLOG.md`.
+- **Gate:** no eligible P0–P3 product/safety/source/governance task remains; no other project needs ledger-janitor assistance; provenance and claim-ledger maintenance are current.
+- **Candidates:** RF-FTNZB-MODE-001, RF-OW2-SOURCE-001, RF-LOWTELEM-FUSION-001, RF-SCHED-UNCERTAINTY-001.
+- **No fork was activated or merged.**
