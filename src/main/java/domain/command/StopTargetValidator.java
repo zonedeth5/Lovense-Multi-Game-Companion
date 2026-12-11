@@ -16,7 +16,7 @@ public final class StopTargetValidator {
     public enum Rejection {
         TARGET_MISSING, TARGET_EMPTY, TARGET_NON_CANONICAL, TARGET_WILDCARD_FORBIDDEN,
         TARGET_SNAPSHOT_UNAVAILABLE, TARGET_SNAPSHOT_MISMATCH, TARGET_UNKNOWN,
-        TARGET_DUPLICATE_IN_SNAPSHOT, TARGET_SNAPSHOT_STALE
+        TARGET_DUPLICATE_IN_SNAPSHOT, TARGET_SNAPSHOT_STALE, TARGET_CLOCK_UNAVAILABLE
     }
 
     public record TargetRef(String toyId, String snapshotId, long generation) { }
@@ -86,7 +86,13 @@ public final class StopTargetValidator {
         }
         if (matches == 0) return ValidationResult.reject(Rejection.TARGET_UNKNOWN);
         if (matches > 1) return ValidationResult.reject(Rejection.TARGET_DUPLICATE_IN_SNAPSHOT);
-        long ageNanos = monotonicClock.getAsLong() - currentSnapshot.capturedAtMonotonicNanos();
+        final long now;
+        try {
+            now = monotonicClock.getAsLong();
+        } catch (RuntimeException unavailable) {
+            return ValidationResult.reject(Rejection.TARGET_CLOCK_UNAVAILABLE);
+        }
+        long ageNanos = now - currentSnapshot.capturedAtMonotonicNanos();
         if (ageNanos < 0 || ageNanos >= maxSnapshotAgeNanos) {
             return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_STALE);
         }
