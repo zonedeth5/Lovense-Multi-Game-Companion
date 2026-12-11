@@ -57,3 +57,5 @@ jobs:
           java-version: "21"
       - name: Run complete core safety suite
         run: bash scripts/test-core-command-safety.sh
+
+# Cycle 71: session uncertainty latch exact-commit validation.
