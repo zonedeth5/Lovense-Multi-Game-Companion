@@ -151,3 +151,15 @@ The focused queue test result is a local reconstruction check only. Local source
 
 
 | 2026-12-10 | Run 1 / Cycle 49 | CORE-TST-010 | BLOCKED / NOT_RUN; exact remaining files retrievable via connector but not staged into local execution filesystem; runner audit found queue test main omitted | Cycle 49 audit appended to TASK_HANDOFF.md and tests/TEST_PLAN.md | Byte-preserving stage, blob-check, run full runner and queue harness |
+### Cycle 50 — exact-commit CI verification
+
+- Added `.github/workflows/core-command-safety.yml` (commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`) to execute the existing repository runner unchanged and separately invoke `CommandAdmissionQueueTest` on Java 21.
+- GitHub Actions run `48696121830`, workflow `Core Command Safety`, run number 1, completed with conclusion `success` against exact triggering commit `8837a3f24859ce453ee5be793dbcbc24cef3f407`.
+- Environment: Ubuntu 26.04 runner; Temurin Java `21.0.13+2`.
+- Existing `scripts/test-core-command-safety.sh`: PASS; `StopTargetValidatorTest`: 44 assertions across 10 scenarios; `AuthorizationGrantValidatorTest`: 1,088 assertions across 16 scenarios.
+- Separate queue harness: PASS; 5 scheduler admission queue scenarios.
+- Workflow log confirms checkout at exact triggering commit, successful compile with `javac -Xlint:all -Werror`, and successful completion of both test steps. No live game, account, bridge, or device behavior was exercised.
+- Follow-up hardening: commit `8130e4b282c0ecca04c3f0e40979ef9c773e3cbc` adds explicit `git hash-object` checks for all three production classes, all three test classes, and the runner script against the known GitHub blob IDs. This follow-up commit's CI run is pending verification; do not attribute the blob-check step to run `48696121830`.
+- The existing runner still omits `CommandAdmissionQueueTest`; the workflow compensates by running it as a separate explicit step. Changing the canonical script is deferred until a separate scoped test-runner change is reviewed.
+
+| 2026-12-11 | Run 1 / Cycle 50 | CORE-TST-010 | PASS on exact triggering commit; 44 target assertions / 10 scenarios; 1,088 authorization assertions / 16 scenarios; 5 queue scenarios | GitHub Actions run 48696121830; workflow commit 8837a3f24859ce453ee5be793dbcbc24cef3f407 | Verify follow-up explicit blob-hash CI run; then begin dispatch-time integration |
