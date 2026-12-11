@@ -515,3 +515,16 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Retrieval limitation:** indexed official-domain results with visible dated retail patch-note excerpts; direct page-open retrieval failed. Exact build IDs remain UNKNOWN where not explicitly stated. No inference from date to build.
 - **Dataset:** 24 chronology slots; 0 screenshots; 0 effect annotations; coverage NOT_ASSESSED. Patch notes are not a complete VFX catalog.
 - **Next:** TASK-OW2-EXP-001.f — authorized screenshot/clip intake and annotation; require rights basis, provenance, and hashes. No live capture.
+
+
+### TASK-OW2-EXP-001 progress — Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1
+
+- **Bounded checklist work:** recurring Overwatch claim intake and architecture audit completed while the next media-dependent experiment item was found blocked.
+- **Source:** OW2-SRC-041 / OW2-LIT-003, Tran et al., arXiv:2610.14510v1 (2026-10-10), complete 15-page PDF inspected. No venue or peer-review status established in the arXiv record; classified as an arXiv preprint.
+- **Adaptation:** ADAPT-OW2-003 appended; optional OCR for visible HUD/UI text and temporal alignment for authorized clips retained as hypotheses. No project transfer or performance claim.
+- **Promotion:** NOT_ELIGIBLE; no project-specific dataset, implementation, or evaluation gate. Promoted claims ledger unchanged.
+- **Architecture:** ARCH-AUDIT-2026-12-11-OW2-005 appended; static findings only; no measured runtime/resource overhead.
+- **Media blocker:** TASK-OW2-EXP-001.f remains open/BLOCKED because no user-provided or independently verified rights-cleared media asset is available. No image/clip acquired or annotated; no live capture.
+- **Checklist:** OW2-CLAIM-001..003 and OW2-ARCH-001 checked; OW2-EXP-001.f–.j and experiment parent remain open.
+- **Verification:** repository documentation persistence to be confirmed by exact fetch-back; tests/build/CI/model/backtest/live game/account/provider/bridge/device NOT_RUN.
+- **Next:** ingest one rights-cleared user-provided or independently verified Overwatch screenshot/clip, record rights/provenance/hash, then begin annotation. Do not substitute unlicensed assets or live capture.
