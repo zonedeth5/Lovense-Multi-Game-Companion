@@ -273,3 +273,17 @@ Every candidate receives a stable ID and records:
 - **Risks / falsifiers:** Capacity preflight and actual Stop pre-emption must remain equivalent. Any queue mutation outside the same synchronized method could invalidate the invariant. A regression showing grant consumption on QUEUE_FULL or queue mutation on denied Stop falsifies this implementation.
 - **Status:** PROPOSED_FOR_EVALUATION; one exact-commit synthetic test suite passed; repeated-cycle mutation testing NOT_RUN.
 - **Adoption scope:** Core command admission only; cross-module reuse requires review.
+
+
+### PI-2026-12-11-012 — Revalidate time-sensitive authorization after variable-latency dependencies
+
+- **Category:** SAFETY_AND_PRIVACY; ARCHITECTURE_AND_DESIGN_PATTERNS; TESTING_AND_EVALUATION.
+- **Origin:** Run 1 / Global Cycle 68 / Turn 1; CORE-POL-008.a dispatch revalidation.
+- **Observed hazard:** A dispatch gate checked grant expiry before calling the current discovery-snapshot provider. A provider that blocked or advanced the monotonic clock could allow the grant to expire before adapter invocation while the earlier check still passed.
+- **Adaptation:** Perform variable-latency current-state refresh and target validation first; re-read bridge-session generation after refresh; perform the grant-expiry check last, immediately before adapter invocation.
+- **Mechanism:** deterministic regression fixture advances the monotonic clock during snapshot refresh; dispatch must reject at the exclusive expiry boundary and must not invoke the adapter. A second fixture changes session generation during snapshot refresh and must reject the stale receipt.
+- **Evidence:** dispatch test CommandDispatchGateTest; initial race run 48833059967 failed on expiry-during-refresh as expected; final exact-commit CI run 48833476239 passed 50 assertions / 8 dispatch scenarios, including both races.
+- **Expected benefit / metric:** prevent dispatch based on a grant that expired during a slow dependency refresh and reject session generations invalidated during that refresh. Track adapter invocation count on expired/stale-session outcomes; no latency or resource benefit claimed.
+- **Risks / falsifiers:** session generation can still change in the narrow interval after the final read and before adapter entry; a shared lifecycle lock or adapter-side epoch check is required before live transport. Provider latency may still be unbounded; future design must bound it or cancel safely. A regression where either race invokes the adapter falsifies this gate.
+- **Status:** PROPOSED_FOR_EVALUATION; exact-commit synthetic test suite passed; repeated-cycle stress/mutation testing NOT_RUN.
+- **Adoption scope:** core dispatch gate only; no cross-module adoption until lifecycle synchronization is defined.
