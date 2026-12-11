@@ -90,3 +90,8 @@ It tests documented mode signals and fail-closed cases only. It does not connect
 - Live game/account access: NOT_RUN.
 - Bridge/device test or actuation: NOT_RUN.
 - Policy permission for live haptic output: UNKNOWN / BLOCKED pending authoritative written clarification.
+
+
+## Cycle 5 official source inventory supplement
+
+The expanded official-source inventory, version/date metadata, deployment/health caveats, conditional Overwolf distribution terms, source/output boundaries, and unresolved questions are recorded additively in [OFFICIAL_SOURCE_INVENTORY_CYCLE5.md](OFFICIAL_SOURCE_INVENTORY_CYCLE5.md). This supplement does not replace the historical source entries or change the live-use disposition: current provider health and local client mapping remain UNKNOWN/NOT_VERIFIED; live GEP-to-haptic output remains UNKNOWN/BLOCKED.
