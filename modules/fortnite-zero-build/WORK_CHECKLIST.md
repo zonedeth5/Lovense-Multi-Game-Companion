@@ -31,6 +31,12 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-SRC-001.e Inventory Overwolf developer terms, undocumented API restrictions, and conditional platform-distribution obligations. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§1, 3.
   - [x] FTNZB-SRC-001.f Reconcile source identity, deployment, health, policy, and local-runtime facts; preserve unknowns and falsifiers. Evidence: sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md §§2–5.
 - [ ] FTNZB-SRC-002 Verify exact source identity, availability, and supported event fields.
+  - [x] FTNZB-SRC-002.a Cross-check Fortnite GEP game ID against official documentation. Evidence: sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §1.
+  - [x] FTNZB-SRC-002.b Corroborate game ID using official Overwolf enum and Fortnite sample manifest; record mutable-source blob identities. Evidence: sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §1.
+  - [x] FTNZB-SRC-002.c Record the documented feature groups and Zero Build-relevant field/event names, values, and minimum GEP versions. Evidence: sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §§2–3.
+  - [x] FTNZB-SRC-002.d Separate Electron contract from legacy Native docs and identify version/playlist caveats. Evidence: sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §5.
+  - [ ] FTNZB-SRC-002.e Obtain a timestamped production/per-feature health response from the documented public status endpoint. Evidence: endpoint retrieval unavailable in this session; no health body/state obtained; sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §4.
+  - [ ] FTNZB-SRC-002.f Verify local provider version, retail-client mapping, and event delivery only after explicit test-specific user authorization. Evidence: NOT_RUN / NOT_AUTHORIZED; sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §4.
 - [ ] FTNZB-POL-001 Assess each source/output pair and live-use disposition.
 - [ ] FTNZB-SRC-003 Record licensing, privacy, versioning, retention, and limitations.
 ### B. Architecture and mapping
