@@ -1,0 +1,32 @@
+name: Synthetic Signal Fusion
+
+on:
+  push:
+    branches:
+      - research/signal-fusion-pixel-mapping
+    paths:
+      - 'research/signal-fusion-pixel-mapping/**'
+      - '.github/workflows/synthetic-signal-fusion.yml'
+  pull_request:
+    branches:
+      - research/signal-fusion-pixel-mapping
+    paths:
+      - 'research/signal-fusion-pixel-mapping/**'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run deterministic unit tests
+        working-directory: research/signal-fusion-pixel-mapping
+        run: python -m unittest -v
+      - name: Run synthetic fixture simulation
+        working-directory: research/signal-fusion-pixel-mapping
+        run: python simulator.py
