@@ -159,8 +159,8 @@ yaml_persistence_state_footer:
     synthetic_only_promotion: "PROHIBITED"
     live_actuation: "DISABLED"
   next_turn:
-    step: "Evaluate bounded-window sensitivity to miscalibrated uncertainty radii and one-to-many distractor ambiguity on a second independently committed salt; preserve adverse tails; do not claim real clock accuracy without measured calibration"
-    acceptance: "Exact-revision CI passes; alignment alternatives produce raw paired results and adverse-tail reporting; claim provenance and prior records preserved; no estimated clock accuracy claimed without measured calibration"
+    step: "Implement RSCH-TSA-002.c: committed sensitivity runner with raw matched-pair output; keep current exploratory results unpromoted"
+    acceptance: "Implement exact predeclared uncertainty factors and ambiguity transform; preserve raw pair identities; add deterministic invariant tests; run exact-revision CI; keep game strata separate; no empirical clock claim"
 
   claim_ownership_update:
     synthetic_math_simulation_ledger: "research/signal-fusion-pixel-mapping/SYNTHETIC_MATH_SIMULATION_CLAIMS.md"
@@ -240,3 +240,25 @@ yaml_persistence_state_footer:
       - "No production runtime behavior changed."
       - "No game, account, network, media capture, bridge, driver, or device access."
     next_action: "Sensitivity analysis of uncertainty miscalibration and one-to-many distractor ambiguity on a second independently committed salt"
+
+
+  turn_5_execution:
+    global_cycle: 63
+    research_cycle: 56
+    turn: "5"
+    task: "Predeclare and explore uncertainty-radius miscalibration plus one-to-many ambiguity sensitivity"
+    protocol_commit: "71c03b26491d9de7208a20b1542cceb1a42010c0"
+    protocol_path: "research/signal-fusion-pixel-mapping/TIMESTAMP_ALIGNMENT_SENSITIVITY_PROTOCOL_CYCLE57.md"
+    exploratory_report_commit: "b4f55e7bdf92ecdde8b068dccf0befd2f26fca57"
+    checklist_commit: "247fe4e5c861b7d9997d748d75fe2f884705e234"
+    architecture_audit_commit: "c784fb80a0570d27fdbc969e157961c18695bd0b"
+    evidence: "EXPLORATORY_SIMULATION; INDEPENDENT_IN_MEMORY_REIMPLEMENTATION; COMMITTED_RUNNER_NOT_EXECUTED; RAW_OUTPUT_NOT_PERSISTED"
+    fixture_design: "280_BASE_FIXTURES; 2_GAME_STRATA; 7_SCENARIOS; 20_CASES_PER_STRATUM; FIVE_UNCERTAINTY_FACTORS; ONE_TO_MANY_AMBIGUITY_TRANSFORM"
+    results_summary: "Bounded x0.5/x1 strongest recall; x2/x4 hit uncertainty cap frequently and traded recall for precision/abstention; no factor selected"
+    limitations:
+      - "No exact-revision runner execution or CI"
+      - "Raw matched-pair output not persisted"
+      - "Synthetic ambiguity is not provider evidence"
+      - "No empirical game/provider clock calibration"
+      - "No production runtime change or live access"
+    next_action: "Implement RSCH-TSA-002.c committed sensitivity runner with raw matched-pair output"
