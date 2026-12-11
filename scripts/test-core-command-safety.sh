@@ -14,3 +14,4 @@ java -ea -cp "$OUT" domain.command.AuthorizationGrantValidatorTest
 java -ea -cp "$OUT" domain.command.CommandAdmissionQueueTest
 java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
 java -ea -cp "$OUT" domain.command.CommandAdmissionServiceTest
+java -ea -cp "$OUT" domain.command.CommandDispatchGateTest
