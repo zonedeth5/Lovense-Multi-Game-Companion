@@ -427,5 +427,5 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Status:** READY; next eligible module checklist item in declared order.
 - **Parent:** MOD-FTN-ZB / FTNZB-OUT-002.
 - **Acceptance:** authoritative source identity and supported fields documented; source/output policy disposition explicit; unknowns and unavailable permissions recorded as blockers; no source or live compatibility claims without evidence; any independent offline POC split into additive child tasks.
-- **Dependencies:** FTNZB-SRC-001, FTNZB-SRC-002, FTNZB-POL-001.
+- **Dependencies:** none; FTNZB-SRC-001, FTNZB-SRC-002, and FTNZB-POL-001 are execution components of this outcome, not prerequisites.
 - **Next action:** inspect authoritative Epic/provider documentation and applicable policy sources; record source lineage and exact limitations.
