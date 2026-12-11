@@ -50,7 +50,8 @@ Status: IN_PROGRESS; research-only; offline/synthetic.
 
 - [x] RSCH-TSA-002.a — Predeclare independent salt commitment, factors, ambiguity transform, metrics, and falsifiers. Evidence: TIMESTAMP_ALIGNMENT_SENSITIVITY_PROTOCOL_CYCLE57.md; protocol commit 71c03b26491d9de7208a20b1542cceb1a42010c0.
 - [x] RSCH-TSA-002.b — Run exploratory independent reimplementation to identify sensitivity patterns; preserve limitations and do not promote. Evidence: TIMESTAMP_ALIGNMENT_SENSITIVITY_EXPLORATORY_CYCLE57.md; exploratory only, committed runner NOT_EXECUTED, raw output NOT_PERSISTED.
-- [ ] RSCH-TSA-002.c — Implement the exact predeclared transform and factor sweep in a committed runner with raw matched-pair output.
+- [ ] RSCH-TSA-002.c0 — Resolve protocol ambiguity before implementation: specify the exact deterministic displacement (magnitude, sign, and derivation), which B observations are duplicated, how distinct-truth distractors receive corrected-time coordinates, and transform ordering. Acceptance: protocol amendment is committed before runner code; no post hoc default is silently introduced. Status: BLOCKED on missing protocol parameters.
+- [ ] RSCH-TSA-002.c — Implement the exact amended transform and factor sweep in a committed runner with raw matched-pair output. Status: BLOCKED pending RSCH-TSA-002.c0.
 - [ ] RSCH-TSA-002.d — Add deterministic invariant tests for commitment, fixture cardinality, one-to-many transformation, pair reconciliation, and cap-induced abstention.
 - [ ] RSCH-TSA-002.e — Execute exact-revision tests/CI; preserve raw per-case results and adverse tails.
 - [ ] RSCH-TSA-002.f — Append verified synthetic claim and update research state/handoff after acceptance criteria pass.
