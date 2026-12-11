@@ -29,3 +29,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Unmeasured:** end-to-end latency, CPU/memory, I/O, context/token usage, polling overhead, storage duplication, and per-game adapter runtime cost.
 - **Disposition:** no architecture change justified by this static audit. Add measurement tasks only when an implementation path and baseline are available.
 - **Next:** record an audit entry on each subsequent run; quantify one identified overhead dimension before proposing optimization.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-001 — Fortnite Zero Build bootstrap
+
+- **Scope:** module governance -> instructions -> brief/foundation -> checklist/handoff; shared queue and future source/adapter/test pipeline.
+- **Classification:** STATIC_REVIEW; no runtime or resource measurement.
+- **Finding:** the separate Zero Build semantic mapper is an intentional boundary that prevents Overwatch and standard-build meaning leakage. The extra governance artifacts and handoff are coordination/provenance overhead; no measured cost is available. Minimal local feature extraction is a hypothesis, not a benchmark result.
+- **Risk controls:** retain source provenance, unknown/abstain behavior, policy gate, shared bridge boundary, and no-live-test rule. Do not collapse boundaries to reduce apparent hops.
+- **Unmeasured:** authoring effort, context/token overhead, event latency, bandwidth, CPU/GPU, memory, storage duplication.
+- **Disposition:** no optimization justified. Next measurement: compare compact event-feature pipeline with offline raw-media pipeline on matched synthetic fixtures, with accuracy/abstention non-regression.
