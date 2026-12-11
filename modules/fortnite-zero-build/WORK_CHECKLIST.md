@@ -53,4 +53,4 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 ## Per-item record
 | Item | Status | Evidence | Claim class | Result / limitation | Next |
 |---|---|---|---|---|---|
-| FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Four foundational module docs authored; repository readback pending | Create remaining docs and verify |
+| FTNZB-BOOT-001 | DONE_LOCALLY | VERIFIED | DEFINITION | Primary governance, instructions, brief, foundation, checklist, and handoff fetched back from community-development | Create remaining docs |
