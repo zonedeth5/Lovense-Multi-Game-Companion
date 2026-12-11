@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 51
+  cycle: 52
   turn: "1"
-  current_step: "Run 1 / Cycle 2 / Turn 1 — PI-011 recursive checklist governance persisted; first Fortnite Zero Build checklist item completed; recursive audit passed with open work"
-  status: "GOV_CHK_001_AND_FTNZB_OUT_001_COMPLETE; FORTNITE_ZERO_BUILD_MODULE_NOT_COMPLETE; RECURSIVE_CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
+  current_step: "Run 1 / Global Cycle 52 / Fortnite Module Cycle 3 / Turn 1 — Cycle 2 closeout replay reconciled G13; FTNZB-OUT-002 source/policy outcome completed with live use blocked; conditional research-fork backlog added"
+  status: "CYCLE2_CLOSEOUT_RECONCILED; FTNZB_OUT_002_COMPLETE_WITH_LIVE_USE_BLOCKED; FORTNITE_MODULE_NOT_COMPLETE; CYCLE3_RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; FINAL_YAML_FETCHBACK_VERIFIED"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -18,7 +18,7 @@ yaml_persistence_state_footer:
     custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
     atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
-    module_workspace: "modules/core-command-safety/; modules/overwatch-2/"
+    module_workspace: "modules/core-command-safety/; modules/overwatch-2/; modules/fortnite-zero-build/"
     module_primary_governance: "modules/core-command-safety/MODULE_PRIMARY_GOVERNANCE.md v1.0"
     module_instructions: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
     module_checklist: "modules/core-command-safety/WORK_CHECKLIST.md"
@@ -27,6 +27,12 @@ yaml_persistence_state_footer:
     overwatch_2_module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md"
     overwatch_2_module_checklist: "modules/overwatch-2/WORK_CHECKLIST.md"
     overwatch_2_module_foundation: "modules/overwatch-2/MODULE_FOUNDATION.md v1.0"
+    fortnite_zero_build_module_governance: "modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
+    fortnite_zero_build_module_instructions: "modules/fortnite-zero-build/AGENT_INSTRUCTIONS.md"
+    fortnite_zero_build_module_checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md"
+    fortnite_zero_build_source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md"
+    fortnite_zero_build_offline_poc: "modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py"
+    research_fork_backlog: "docs/governance/RESEARCH_FORK_BACKLOG.md; four candidates; queue-clear gated"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
     bridge_and_connections: "ASSUMED_AVAILABLE_FOR_DEVELOPMENT_PER_USER"
@@ -47,6 +53,7 @@ yaml_persistence_state_footer:
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested into module source register and research claim ledger; no transfer of external benchmark values to app"
     provenance_candidate: "PI-2026-12-10-006; batched Merkle checkpoints proposed; root commits to defined inputs, not truth; implementation deferred"
     current_task: "TASK-CORE-001-D CLAIMED_PARTIALLY_COMPLETE; GitHub Actions full Java runner and separate queue harness passed; seven source/test/runner blob identities verified"
+    module_current_task: "FTNZB-OUT-002 COMPLETE_WITH_LIVE_USE_BLOCKED; next FTNZB-OUT-003"
     next_queue_task: "TASK-CORE-001-D integrate target/grant validators into admission and dispatch; implement receipt, expiry, target snapshot/generation/freshness, bridge session generation and uncertainty-latch revalidation; build serialized typed mock adapter and test recovery"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -109,23 +116,24 @@ yaml_persistence_state_footer:
     promoted_claims: "docs/governance/PROMOTED_CLAIMS_LEDGER.md; no retroactive promotion"
     architecture_overhead_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
     outstanding_migration_tasks: "docs/governance/OUTSTANDING_TASKS.md; GOV-CLAIM-001 through GOV-FOOTER-001"
+    problem_specific_research_forks: "docs/governance/RESEARCH_FORK_BACKLOG.md; RFORK-001 BLOCKED until project queue and ledger-janitor gates clear"
   current_turn_audit:
     classification: "STATIC_REVIEW"
     measured_performance: "NOT_RUN"
     key_finding: "Separate source/adaptation/promotion ledgers add provenance steps; cost not measured; do not optimize without baseline"
 
   latest_governance_migration:
-    community_development_commit: "4d4ee260f4f9e1b8e5e824ee50a12d56c5e1fd86"
+    community_development_commit: "6a17ed2d005b158ba6f8e55445203a99a337831a"
     research_branch_commit: "24d44d410737570b682f488e4ade3112514bc9ce"
     overwatch_module_docs: "AGENT_INSTRUCTIONS_WORK_CHECKLIST_MODULE_PRIMARY_GOVERNANCE_UPDATED_AND_FETCHBACK_VERIFIED"
-    fortnite_module: "GOVERNANCE_V1_1_ACTIVE; FIRST_OUTCOME_ITEM_COMPLETE; MODULE_NOT_COMPLETE; REMAINING_CHECKLIST_ITEMS_OPEN"
-    exact_readback: "ALL_CHANGED_PATHS_LISTED_IN_2026-12-11_HANDOFF_FETCHED_BACK"
+    fortnite_module: "GOVERNANCE_V1_1_ACTIVE; FTNZB_OUT_001_AND_OUT_002_COMPLETE; LIVE_USE_BLOCKED; MODULE_NOT_COMPLETE"
+    exact_readback: "CYCLE3_ALL_9_CHANGED_PATHS_FETCHBACK_VERIFIED; FINAL_FOOTER_FETCHBACK_PENDING"
     tests: "NOT_RUN"
     ci: "NOT_RUN"
     runtime_overhead_measurement: "NOT_RUN; STATIC_REVIEW_ONLY"
 
 
-  current_cycle_execution:
+  previous_cycle_execution:
     run: 1
     cycle: 2
     turn: "1"
@@ -189,3 +197,87 @@ yaml_persistence_state_footer:
       tests: "NOT_RUN"
       live_permission: "NOT_AUTHORIZED"
     footer_commit_note: "This footer commit is intentionally not self-referenced; repository_head_before_footer identifies the verified parent head."
+
+  current_cycle_execution:
+    run: 1
+    cycle: 3
+    global_cycle: 52
+    turn: "1"
+    task_id: "G13_CLOSEOUT_REPLAY; FTNZB-OUT-002; PI-2026-12-10-012"
+    status: "FTNZB_OUT_002_COMPLETE_WITH_LIVE_USE_BLOCKED; FORTNITE_MODULE_NOT_COMPLETE"
+    current_step: "Reconciled Cycle 2 G13; verified official Fortnite GEP identity and policy disposition; built and ran offline Zero Build classifier POC; added queue-gated problem-specific research forks"
+    branch: "community-development"
+    repository_head_before_footer: "6a17ed2d005b158ba6f8e55445203a99a337831a"
+    cycle2_closeout_replay:
+      original_audit_id: "CHK-AUDIT-2026-12-10-FTNZB-CYCLE2-001"
+      original_result: "PASS_WITH_OPEN_WORK; G13 was unchecked in the audit snapshot"
+      g13_acceptance: "FOOTER_UPDATED_AND_EXACT_FETCHBACK_COMPLETED_IN_CYCLE2_FINAL_ACTION"
+      prior_footer_commit: "a97a6bbcb6eca4add06e87e1e2b6cd2c87e2e222"
+      prior_footer_blob: "c940b2275bc2ea7252c7588330c452989147caf5"
+      reconciliation: "G13 CHECKED IN GOVERNANCE_V1_1_APPEND_ONLY_EXECUTION_REGION; ORIGINAL_AUDIT_SNAPSHOT_PRESERVED"
+    current_checklist_item:
+      id: "FTNZB-OUT-002"
+      status: "COMPLETE_WITH_LIVE_USE_BLOCKED"
+      evidence: "SOURCE_REGISTER.md; official Overwolf GEP documentation and Epic/Overwolf policy sources; offline POC 8/8 fixtures"
+      subtasks:
+        - "FTNZB-OUT-002.a COMPLETE"
+        - "FTNZB-OUT-002.b COMPLETE"
+        - "FTNZB-OUT-002.c COMPLETE"
+        - "FTNZB-OUT-002.d COMPLETE; CURRENT_HEALTH_AND_RUNTIME_MAPPING_RECORDED_UNKNOWN"
+        - "FTNZB-OUT-002.e COMPLETE; OFFLINE_POC_8_OF_8"
+    recursive_audit:
+      id: "CHK-AUDIT-2026-12-10-FTNZB-CYCLE3-001"
+      timing: "SECOND_TO_LAST_ACTION"
+      result: "PASS_WITH_OPEN_WORK"
+      work_checklist: "43 total; 11 checked; 32 open; next FTNZB-OUT-003"
+      governance_checklist: "13 total; 5 checked; 8 open"
+      duplicate_ids: "NONE_DETECTED"
+      orphan_subtasks: "NONE_DETECTED"
+      prior_work_ids_and_order: "ALL_PRESERVED; FIVE_NEW_OUT_002_CHILD_IDS_ADDED"
+      checked_parent_child_consistency: "PASS"
+      module_completion: "NOT_COMPLETE"
+    architecture_overhead_audit:
+      id: "ARCH-AUDIT-2026-12-10-FTNZB-003"
+      classification: "STATIC_REVIEW_PLUS_ISOLATED_SYNTHETIC_FIXTURE_EXECUTION"
+      runtime_performance_measurement: "NOT_RUN"
+      minimal_telemetry: "MODE_CLASSIFIER_USES_ONLY_GAME_ID_FEATURE_KEY_VALUE; NO_PLAYER_IDENTIFIERS_OR_RAW_MEDIA"
+      finding: "SMALL_DETERMINISTIC_MODE_GATE_JUSTIFIED; UNKNOWN_BY_DEFAULT; NO_FURTHER_ABSTRACTION_JUSTIFIED"
+    research_fork_gate:
+      backlog: "docs/governance/RESEARCH_FORK_BACKLOG.md"
+      candidates: "RF-FTNZB-MODE-001; RF-OW2-SOURCE-001; RF-LOWTELEM-FUSION-001; RF-SCHED-UNCERTAINTY-001"
+      queue_task: "RFORK-001"
+      activation: "BLOCKED_CONDITIONAL"
+      reason: "P0-P3_PROJECT_WORK_REMAINS_AND_LEDGER_JANITOR_GOVERNANCE_TASKS_REMAIN_OPEN"
+      no_fork_activated: true
+    changed_paths:
+      - "modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
+      - "modules/fortnite-zero-build/WORK_CHECKLIST.md"
+      - "modules/fortnite-zero-build/TASK_HANDOFF.md"
+      - "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md"
+      - "modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py"
+      - "docs/governance/OUTSTANDING_TASKS.md"
+      - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+      - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      - "docs/governance/RESEARCH_FORK_BACKLOG.md"
+      - "YAML_PERSISTENCE_STATE_FOOTER.yaml"
+    verification:
+      changed_paths_fetchback: "9_OF_9_NONFOOTER_PATHS_VERIFIED"
+      final_footer_fetchback: "PENDING_THIS_FINAL_ACTION"
+      offline_poc: "8_OF_8_DETERMINISTIC_FIXTURES_PASS; ISOLATED_PYTHON_3"
+      repository_ci: "NOT_RUN"
+      live_provider_health: "NOT_RETRIEVED"
+      local_game_provider_mapping: "NOT_RUN"
+      live_game: "NOT_RUN"
+      account: "NOT_ACCESSED"
+      bridge_live_test: "NOT_RUN"
+      device_actuation: "NOT_RUN"
+      live_policy_permission: "UNKNOWN_BLOCKED_PENDING_AUTHORITATIVE_CLARIFICATION"
+    next_turn:
+      task_id: "FTNZB-OUT-003"
+      action: "Define Zero Build module acceptance criteria and deferred joint-verification register; preserve current live-use blockers and source-health unknowns"
+      priority: "FIRST_ELIGIBLE_INCOMPLETE_MODULE_CHECKLIST_ITEM"
+      global_queue_attention: "TASK-CORE-001-D REMAINS CLAIMED_P0; OTHER_PROJECT_AND_LEDGER_JANITOR_WORK REMAINS"
+      research_fork_activation: "DO_NOT_START_UNTIL_RFORK-001_QUEUE_CLEAR_GATE_PASSES"
+      tests: "NOT_RUN"
+      live_permission: "NOT_AUTHORIZED"
+    footer_commit_note: "This final footer update is intentionally not self-referenced; repository_head_before_footer identifies the verified parent head."
