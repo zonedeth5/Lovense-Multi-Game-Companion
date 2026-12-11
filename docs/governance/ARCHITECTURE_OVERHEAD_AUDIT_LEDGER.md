@@ -317,7 +317,7 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NONE. Data transfer, storage, crop/inference latency, memory, CPU/GPU and event-processing overhead NOT_MEASURED.
 - **Risk/counterexample:** the killfeed test split has only 45 images and may contain correlated samples from two VODs; group independence is unknown. The 14k class labels may mix visual abilities and semantic outcomes. The pretrained scores may not transfer to current HUD scale or patch.
 - **Disposition:** retain modular POC plan; no schema/runtime changes and no live integration.
-- **Next measurement:** private download/hash/label audit and inference on held-out test images; then inspect ability dataset groups and build event-level evaluation.
+- **Next measurement:** TASK-OW2-POC-001 / OW2-EXP-001.f2 — private download/hash/label audit and inference on held-out test images; then inspect ability dataset groups and build event-level evaluation.
 
 
 ## ARCH-AUDIT-2026-12-11-CORE-002 — Typed scheduler admission integration
