@@ -618,3 +618,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Research intake:** current research branch STATE and synthetic/math ledger reviewed; SYN-C57-001 remains SIMULATION + UNIT_VERIFICATION, not empirical. No new synthetic claim or promotion justified by this product-code slice.
 - **Parent status:** TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; TASK-CORE-001 remains PARTIALLY_COMPLETE.
 - **Next:** CORE-POL-008 — dispatch-time receipt/target freshness/grant expiry/bridge-session revalidation before adapter invocation; offline mock only.
+
+
+### TASK-CORE-001-D claim refresh — Run 1 / Global Cycle 68 / Turn 1
+
+- **Claim:** Governance Queue Steward; manual continuation; 2026-12-11; parent TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; prior Cycle 46/62/67 claims and handoffs preserved.
+- **Bounded slice:** CORE-POL-008 dispatch-time revalidation only: bind queued intent to immutable admission receipt, re-check grant expiry, current explicit target snapshot/freshness, and bridge-session generation immediately before calling the typed adapter.
+- **Implementation boundary:** one queued command is removed from pending queue; failed dispatch gate returns a typed rejection and MUST NOT invoke the adapter. No grant re-consumption, re-authorization, retargeting, retry, live transport, uncertainty latch, reconnect, cooldown/deadline policy, or concurrency/one-in-flight implementation in this slice.
+- **Expected artifacts:** dispatch gate and queue/service dispatch facade; deterministic tests for valid dispatch, receipt/intent mismatch, malformed receipt, expired grant, stale/unknown/mismatched target, provider/clock/session failure, and adapter non-invocation on denial; raw RED/GREEN evidence; checklist/test plan/handoff/architecture/process/footer updates.
+- **Acceptance:** RED test fails because dispatch gate/facade is absent; GREEN exact-commit CI compiles all Java sources and runs complete core safety suite with adapter invocation count zero for every denial and exactly one invocation for valid dispatch. Exact Git blob identities and fetch-back verified.
+- **Safety:** offline synthetic snapshots/grants and in-memory recording adapter only. No bridge/network/game/account/device operation; no actuation.
