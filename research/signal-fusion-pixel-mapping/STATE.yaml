@@ -161,3 +161,15 @@ yaml_persistence_state_footer:
   next_turn:
     step: "Run CI for the exact Cycle 55 branch head; repair any failures; then compare naive arrival-time, fixed-offset, and bounded-window alignment on paired salted asynchronous-stream fixtures"
     acceptance: "Exact-revision CI passes; alignment alternatives produce raw paired results and adverse-tail reporting; claim provenance and prior records preserved; no estimated clock accuracy claimed without measured calibration"
+
+  claim_ownership_update:
+    synthetic_math_simulation_ledger: "research/signal-fusion-pixel-mapping/SYNTHETIC_MATH_SIMULATION_CLAIMS.md"
+    owner: "Governance Queue Steward"
+    external_source_ledger: "research/signal-fusion-pixel-mapping/CLAIM_INTAKE_LEDGER_CYCLE55.md"
+    classification_rule: "DERIVATION_UNIT_VERIFICATION_SIMULATION_SEPARATE_FROM_EXTERNAL_AND_EMPIRICAL"
+    production_promotion: "NOT_AUTHORIZED"
+  architecture_overhead_audit:
+    cadence: "EVERY_TURN"
+    scope: "END_TO_END_PIPELINE"
+    current_turn_audit: "STATIC_REVIEW_ONLY; NO_RUNTIME_PROFILE_OR_RESOURCE_BENCHMARK"
+    next_action: "Record per-turn scoped findings and measure one concrete overhead candidate before optimization"
