@@ -51,3 +51,7 @@ Every turn must also consult:
 - Architecture-overhead audit: inspect the whole pipeline and append the turn's scoped findings to the architecture/process ledger or module handoff. Separate measured overhead from static inference and record a measurement task when no baseline exists.
 
 Role split: Morning and Afternoon own complete full-text external paper intake plus module adaptations/promotion submissions; Governance Queue Steward owns synthetic/mathematical/simulation claim work on the research branch. All three perform the architecture-overhead audit every turn.
+
+- Per-turn architecture audit history: `docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md`; append each turn's scoped result, separating measured from inferred findings.
+- Shared adaptation ledger: `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`.
+- Shared promoted claims ledger: `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not add claims before the promotion gate passes.
