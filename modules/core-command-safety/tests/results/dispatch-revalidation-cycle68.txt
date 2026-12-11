@@ -58,3 +58,12 @@ Limitations:
 - Adapter exception is returned as UNCERTAIN. The session-wide uncertainty latch, explicit recovery, reconnect invalidation, one-in-flight concurrency enforcement, queue deadlines, cooldown, and broader Stop/FIFO/dedup policy remain separate open work.
 - No local container Java execution this turn; exact triggering commit CI is the execution evidence.
 - No live network, Lovense bridge, game/account, or device operation.
+
+### Race-hardening regression supplement — final exact-commit GREEN
+
+- **Race test RED:** run 48833059967 on commit d4555ac0092c8d0a687a2d249f2e99068824e453 failed at the new assertion "grant expiring during snapshot refresh blocks adapter". This exposed that grant expiry was checked before potentially slow snapshot retrieval.
+- **Ordering correction:** current target snapshot is retrieved and validated first; current bridge-session generation is then read; grant expiry is checked last, immediately before adapter invocation. This reduces the time-of-check/time-of-use window. It does not make session transition and adapter invocation atomic; a future bridge-session lifecycle lock or adapter epoch check is still required for that stronger guarantee.
+- **Clock failure correction:** run 48833245397 exposed that a clock exception raised inside StopTargetValidator was being collapsed into TARGET_REJECTED rather than CLOCK_UNAVAILABLE. StopTargetValidator now emits TARGET_CLOCK_UNAVAILABLE and the dispatch gate preserves CLOCK_UNAVAILABLE.
+- **Final GREEN:** GitHub Actions run 48833476239 on exact commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS. Exact blob pins passed; all six harnesses passed. Dispatch revalidation now reports 50 assertions across 8 scenarios, including expiry-during-refresh and session-change-during-refresh.
+- **Latest exact blobs:** StopTargetValidator 8fab706237c58d6c454a245ed2c456856a1ea5c6; CommandDispatchGate 65752b2e68eb3d5b6bd1cec27899baac84736506; dispatch test 07599dcf315896c55d2631c486231151bdd79e5b; workflow a1e8bbe895efff01e4dcce143408a41792940ed0.
+- **Latest suite output:** 44 target assertions / 10 scenarios; 1,088 grant assertions / 16 scenarios; 5 queue scenarios; 5 adapter scenarios; 62 admission assertions / 7 scenarios; 50 dispatch assertions / 8 scenarios. No compiler warnings or test errors in the retrieved job log.
