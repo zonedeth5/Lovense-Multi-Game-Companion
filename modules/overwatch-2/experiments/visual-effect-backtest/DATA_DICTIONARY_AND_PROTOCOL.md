@@ -48,7 +48,7 @@ A screenshot is one still observation, not necessarily one effect instance. A si
 ## 5. Monthly snapshot protocol
 
 For each month:
-1. Record official patch-note URL, publication date, patch/build identifier, mode-specific changes, and retrieval date.
+1. Record the official monthly patch-note URL, observed publication dates, explicit patch/build identifiers (or UNKNOWN), mode-specific changes, and retrieval method/date. A search-indexed official page is not equivalent to a complete page fetch.
 2. Preserve a frozen snapshot manifest and hash it.
 3. Ingest only authorized source media; record rights basis before storage.
 4. Annotate global/UI, generic VFX, and every hero-specific ability/ultimate/passive/perk represented by that month's media.
@@ -93,3 +93,8 @@ A cost-sensitive signal-policy utility may be computed only after false-positive
 Official Blizzard retail patch notes dated 2026-12-08 ([patch archive](https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/), OW2-SRC-017) describe Season 6: Chasing Shadows, a new Damage Hero (Hudson), a reworked Blizzard World, and numerous 5v5/6v6 hero and ability changes. Patch notes are version chronology, not a substitute for visual capture. The current Overwatch GEP identity/client mapping and provider health remain unresolved in the module's existing source gate; this visual experiment does not resolve them.
 
 No screenshot assets, effect annotations, model results, or project-specific performance measurements were produced in Cycle 48.
+
+
+## 5.1 Monthly chronology source status
+
+The monthly index may record an official Blizzard retail patch-note archive as INDEXED_PRIMARY_PAGE when the official-domain page and dated retail entries are discoverable but direct page retrieval is unavailable. Preserve that retrieval limitation. Use UNKNOWN for build IDs not explicitly stated in the source; never derive build IDs from dates. This status completes source discovery only, not screenshot/VFX coverage. Patch notes are change logs, not a visual-effects inventory. Keep screenshot counts and effect-record counts at zero until authorized media is ingested and annotated.
