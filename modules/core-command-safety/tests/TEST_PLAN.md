@@ -179,3 +179,16 @@ Next: obtain a byte-preserving repository checkout/staging path, verify all Git 
 - Final exact-commit CI run 48833476239 on commit aabbbbe4abeb92120816e6522a8e749c2191376d SUCCESS; exact blob pins passed; dispatch suite now 50 assertions / 8 scenarios. Full suite: 44 target / 10, 1,088 grant / 16, 5 queue, 5 adapter, 62 admission / 7, 50 dispatch / 8.
 - Residual race boundary: the bridge-session generation read and adapter invocation are not protected by a shared lifecycle lock. A session transition in the narrow interval after the final read and before adapter entry is not ruled out by this unit contract. A future adapter/session epoch check or lifecycle synchronization is required before a live transport implementation.
 - The dispatch receipt digest is an unkeyed SHA-256 binding checksum. It detects accidental or structural intent/receipt substitution; it is not a trusted authenticator or proof of consent.
+
+
+## User-requested repeatable test collection — Run 1 / Global Cycle 69
+
+- Ledger: USER_REQUESTED_TESTS_LEDGER.md (append-only; stable URT-CORE and URT-RUN identifiers).
+- Collector: scripts/Collect-CoreSafetyTestResults.ps1.
+- Canonical command: pwsh -File scripts/Collect-CoreSafetyTestResults.ps1.
+- Optional Git delivery: add -PushToGit. The script requires a clean starting worktree, branch community-development, and a matching origin; it stages only the timestamped report and ledger, commits normally, and pushes without force.
+- Report: one timestamped Markdown file under tests/results/user-requested/ containing source commit, runner blob, runtime versions, exact command, complete stdout/stderr, exit code, and evidence boundary.
+- Local-only mode writes the report and appends the ledger without committing/pushing. Push mode records the local report and ledger in one commit.
+- Test execution for bootstrap: NOT_RUN. The GitHub connector can write/read repository files but cannot execute PowerShell in the user's Windows checkout.
+- No email integration or recipient was assumed. Git is the canonical output transport; no mail credentials or personal data are collected.
+- Acceptance: ledger and collector exist and are fetched back; first actual PowerShell execution remains pending user/local invocation.
