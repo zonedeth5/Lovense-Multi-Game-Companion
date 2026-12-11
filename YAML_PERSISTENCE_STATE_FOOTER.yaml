@@ -1141,7 +1141,7 @@ yaml_persistence_state_footer:
   cycle_72_core_execution:
     task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b — explicit user recovery state machine"
     turn: "1"
-    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_PENDING; NO_LIVE_OPERATION"
+    status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; FETCHBACK_VERIFIED; NO_LIVE_OPERATION"
     branch: "community-development"
     task_claim_commit: "66a1f5cb40a6adc2dd4519e10b4319a943a769fb"
     tdd_red_commits:
