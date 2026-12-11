@@ -16,7 +16,7 @@ class SignalFusionTests(unittest.TestCase):
         self.assertEqual("ambiguous_margin", result.reason)
 
     def test_missing_modalities_are_not_counted_as_negative_evidence(self):
-        result = infer({"combat_alert": {"screen": 0.95, "audio": None, "video": None, "telemetry": None}, "objective_event": {"screen": 0.05}})
+        result = infer({"combat_alert": {"audio": 0.95}, "objective_event": {"audio": 0.05}})
         self.assertFalse(result.accepted)
         self.assertEqual("insufficient_coverage", result.reason)
 
