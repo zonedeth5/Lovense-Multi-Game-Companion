@@ -475,3 +475,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Limitations:** no current health endpoint query, local client discovery, provider subscription, game/account access, policy inquiry, bridge/device test, or legal opinion. Live GEP-to-haptic disposition remains UNKNOWN/BLOCKED.
 - **Checklist:** FTNZB-SRC-001 and children .a–.f checked against the inventory artifact. Fortnite module remains NOT_COMPLETE.
 - **Next:** FTNZB-SRC-002 — verify exact source identity, availability, and supported event fields.
+
+### TASK-OW2-001 progress — Run 1 / Global Cycle 58 / Module Cycle 46 / Turn 1
+
+- **Bounded module checklist slice:** OW2-OUT-001 — COMPLETE_FOR_SCOPE_INVENTORY_ONLY.
+- **Artifacts:** `modules/overwatch-2/FEATURE_INVENTORY.md`; full-text literature note `modules/overwatch-2/sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md`; source register OW2-SRC-014; adaptation ADAPT-OW2-001.
+- **Evidence:** DEFINITION + EXTERNAL. Fourteen workflows and sixteen candidate features enumerated; source, policy, identity, privacy, and bridge limitations retained.
+- **Literature:** Granados, Canare, Vangsness (2024), JACCES 14(2), DOI 10.17411/jacces.v14i2.400; full text inspected. Project adaptation remains unpromoted.
+- **Dependency status:** TASK-CORE-001-D remains CLAIMED/P0; TASK-CORE-002 remains READY but dependent on 001-D. TASK-OW2-001 therefore remains READY and is not claimed as implementation-complete.
+- **No tests/build/CI/live game/account/provider/bridge/device actions.**
+- **Next module checklist item:** OW2-OUT-002. Exact retail-client mapping and current provider health remain unresolved; retain BLOCKED/UNKNOWN rather than infer.
