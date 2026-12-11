@@ -13,7 +13,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 ### A. Source and policy
 - [x] OW2-SRC-001 Inventory official Overwolf GEP documentation and exact supported-game identity.
 - [ ] OW2-SRC-002 Query current GEP event-status data for each required feature; preserve response and timestamp.
-- [ ] OW2-SRC-003 Review current Blizzard EULA, Overwatch-specific third-party software guidance, and precise proposed outputs.
+- [x] OW2-SRC-003 Review current Blizzard EULA, Overwatch-specific third-party software guidance, and precise proposed outputs. (Desk review complete; live-use authorization unresolved.)
 - [ ] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions.
 - [ ] OW2-SRC-005 Record licensing, version, privacy, and data-retention constraints.
 
@@ -78,3 +78,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Current production status endpoint `https://game-events-status.overwolf.com/10844_prod.json` read and timestamped. BLOCKED: direct endpoint retrieval returned an access/internal error in the available web retrieval channel; no current state is asserted. Documentation's example JSON is illustrative, not a current observation.
 - Result: GEP identity/ID is VERIFIED as Overwolf's canonical `Overwatch` GEP ID 10844. The official sources inspected do not explicitly state that this ID maps to the current Overwatch 2 retail client rather than a legacy/other client variant; keep exact retail-client mapping UNKNOWN pending current client game-list evidence or Overwolf confirmation.
 - No game, account, Overwolf client, live provider, or device was accessed.
+
+
+### Run 1 / Cycle 44 / Turn 1 — 2026-12-10
+- [x] OW2-SRC-003 — Retrieved current official Blizzard EULA and Overwatch 2 Defense Matrix policy material; reviewed the Blizzard Overwatch third-party-software statement; mapped each candidate source/output to explicit text, interpretation, counterevidence, risk, and disposition.
+- Result: dossier updated in safety/POLICY_ASSESSMENT.md; all live game-derived haptics remain LIVE_DISABLED; hidden/tactical enemy information remains REJECTED_LIVE.
+- Outstanding: authoritative Blizzard answer on exact GEP authorization and self-event haptic outputs. Tracked as TASK-OW2-POLICY-002; no external contact sent.
