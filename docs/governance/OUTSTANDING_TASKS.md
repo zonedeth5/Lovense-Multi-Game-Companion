@@ -485,3 +485,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Dependency status:** TASK-CORE-001-D remains CLAIMED/P0; TASK-CORE-002 remains READY but dependent on 001-D. TASK-OW2-001 therefore remains READY and is not claimed as implementation-complete.
 - **No tests/build/CI/live game/account/provider/bridge/device actions.**
 - **Next module checklist item:** OW2-OUT-002. Exact retail-client mapping and current provider health remain unresolved; retain BLOCKED/UNKNOWN rather than infer.
+
+### TASK-OW2-001 progress — Run 1 / Global Cycle 59 / Module Cycle 47 / Turn 1
+
+- **Bounded checklist slice:** OW2-OUT-002 — PARTIAL; parent remains open.
+- **Current Electron source:** canonical Overwatch GEP ID 10844 verified; PTR ID 21438 distinguished; current Electron page lists seven feature groups. Exact Overwatch 2 retail-client mapping remains UNKNOWN.
+- **Provider health:** public endpoint inaccessible through current web retrieval channel. No response state claimed. Safe user-run probe committed under `modules/overwatch-2/poc/gep-status-probe/`; network request NOT_RUN.
+- **Policy:** current accessible Blizzard EULA and Overwatch 2 Defense Matrix reviewed. Exact passive GEP-to-self-event haptic use remains unresolved; live haptics LIVE_DISABLED.
+- **Tests:** five offline parser tests passed from exact temporary copies of committed probe/test contents. No GitHub push workflow run was returned; no CI claim.
+- **Artifacts:** `modules/overwatch-2/sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md`; `poc/gep-status-probe/{probe.py,test_probe.py,README.md}`; source register OW2-SRC-015.
+- **Next:** user-run timestamped status JSON; explicit Overwolf retail-client mapping; written Blizzard response. Continue documentation/offline work only until those gates clear.
