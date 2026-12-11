@@ -193,3 +193,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** no probe network latency, runtime CPU/memory, local client overhead, or provider status measured. Offline parser suite completed in 0.005s in temporary Python runner; this is not application performance evidence.
 - **Architecture decision:** no runtime adapter/bridge integration added. Keep source health as a separate status dependency; if future integration occurs, use provider feature/key status to gate only dependent features and fail closed on unknown/stale/partial health.
 - **Next:** obtain user-run health JSON and explicit Overwolf retail-client mapping; no live client or device tests without specific authorization.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-003 — Monthly visual-effects archive and backtest design
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1; branch `community-development`.
+- **Scope:** monthly patch chronology -> authorized screenshot/media intake -> immutable monthly snapshot -> stable effect/hero labels -> chronological train/validation/test -> event policy -> shared bridge boundary (deferred).
+- **Classification:** STATIC_REVIEW / DEFINITION. No screenshots, detector runtime, GPU, memory, latency, or annotation-effort measurements were collected.
+- **Finding:** a single monthly index plus stable effect IDs and private media references centralizes provenance while keeping proprietary binaries out of public Git. Hashes and frozen model/config snapshots are needed to prevent asset substitution and temporal leakage. The extra annotation and metadata burden is real structurally but its magnitude is NOT_MEASURED.
+- **Risk:** if a patch or month is missing, a model may appear current while being tested on an incomplete archive; mark coverage PARTIAL/UNKNOWN, not complete. Avoid random frame splits and near-duplicate cross-month leakage.
+- **Capability preservation:** do not omit rare/short-lived/hero-specific effects or collapse visually similar effects to reduce dataset size without evidence. Keep all candidate methods and adverse cases.
+- **Unmeasured:** image storage, annotation hours, monthly patch ingestion cost, model latency/CPU/GPU/memory, false-positive rate, event delay, and per-patch drift.
+- **Disposition:** design registered; no runtime architecture change. Next measurement only after authorized media and deterministic fixtures exist.
