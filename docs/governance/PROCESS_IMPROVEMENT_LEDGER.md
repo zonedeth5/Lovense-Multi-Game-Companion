@@ -217,3 +217,16 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Measure objective completion, falsifier coverage, reproducibility, useful adaptations, and opportunity cost versus queued product work. No efficiency gain is claimed at adoption.
 - **Status:** USER_AUTHORIZED_PROCESS_RULE; backlog persisted; activation NOT_AUTHORIZED_BY_GATE_IN_THIS_CYCLE.
 - **Adoption scope:** Governance Queue Steward and future manual research continuations.
+
+
+### PI-2026-12-10-013 — User-governed multi-objective acceptance and frontier-method comparison
+
+- **Category:** TESTING_AND_EVALUATION; RESEARCH_AND_SOURCE_DISCOVERY; ARCHITECTURE_AND_DESIGN_PATTERNS; RESOURCE_AND_PERFORMANCE; DOCUMENTATION_AND_REUSE.
+- **Origin:** Explicit user direction, 2026-12-10.
+- **Problem:** A narrow feature or performance score can hide poor robustness, usability, reliability, privacy, or maintenance cost; automatic agent acceptance would also exceed the user's decision authority.
+- **Adopted method:** Define the user as final acceptance judge. Separate engineering readiness, offline acceptance candidacy, joint verification, and user acceptance. Apply non-compensable safety, policy, privacy, source legitimacy, consent, and bridge-boundary hard gates before any quality comparison.
+- **Quality dimensions:** feature completeness, robustness, reliability, ease of use, efficiency/low overhead, frontier capability, maintainability, and extensibility.
+- **Comparison rule:** retain a deterministic baseline and up to five materially distinct methods when useful; compare matched fixtures and raw results; report Pareto tradeoffs rather than hiding all dimensions in one weighted score. Advanced methods must beat simpler baselines on a defined task and cannot override hard gates.
+- **Technology exploration:** retain documented APIs, manual input, authorized offline screen/video/audio, deterministic rules/state machines, temporal/statistical methods, compact ML, multimodal fusion, quantized edge inference, selective prediction, formal/property-based/fuzz/mutation/fault-injection testing as candidates where relevant. No candidate is preselected or assumed superior.
+- **Evidence boundary:** acceptance standard and comparison options are DEFINITION/design records; no implementation, benchmark, live permission, or quality gain is claimed.
+- **Adoption scope:** MOD-FTN-ZB acceptance and future problem-specific research forks. Final module acceptance remains user-only.
