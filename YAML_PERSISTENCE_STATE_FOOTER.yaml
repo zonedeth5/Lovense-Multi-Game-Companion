@@ -33,7 +33,7 @@ yaml_persistence_state_footer:
     fortnite_zero_build_source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; cycle 5 supplement linked"
     fortnite_zero_build_source_inventory: "modules/fortnite-zero-build/sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md"
     fortnite_zero_build_offline_poc: "modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py"
-    atomic_proof_definition_registry: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; schema v1.0.0; 1 record; record APDR-MERKLE-001/PREFIXED_BINARY_SPLIT_V1/1.0.0; record_sha256 c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4; Merkle root a43a66d35a5c6e86ed20b685c7017f687641fe31cf26841e376b8d6adfd81533; snapshot commit recorded in cycle_70_execution"
+    atomic_proof_definition_registry: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; schema v1.0.0; 1 record; record APDR-MERKLE-001/PREFIXED_BINARY_SPLIT_V1/1.0.0; record_sha256 c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4; Merkle root a43a66d35a5c6e86ed20b685c7017f687641fe31cf26841e376b8d6adfd81533; snapshot commit 9b57e898638b99e1b8c596419c56c0f1efeb1783; blob 81080aec9f512da221bfa5d88bc4e299bfec3ed7"
     research_fork_backlog: "docs/governance/RESEARCH_FORK_BACKLOG.md; four candidates; queue-clear gated"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
@@ -1029,6 +1029,10 @@ yaml_persistence_state_footer:
     record_sha256: "c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4"
     registry_merkle_root_sha256: "a43a66d35a5c6e86ed20b685c7017f687641fe31cf26841e376b8d6adfd81533"
     record_count: 1
+    registry_snapshot_commit: "9b57e898638b99e1b8c596419c56c0f1efeb1783"
+    registry_blob: "81080aec9f512da221bfa5d88bc4e299bfec3ed7"
+    atomic_pointer: "apdr://zonedeth5/Lovense-Multi-Game-Companion/docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json@9b57e898638b99e1b8c596419c56c0f1efeb1783/APDR-MERKLE-001/PREFIXED_BINARY_SPLIT_V1/1.0.0?sha256=c7717308eb176473e155fb4293517f78da416bb7734f79bcc31cc21806c158b4"
+    footer_blob_before_readback_update: "0a1d027927e3c7f4f4c50cbcff5fe0b9d782166c"
     test_vectors: "EMPTY; ONE; TWO; THREE leaf vectors computed and internally consistent; independent implementation NOT_RUN"
     changed_paths: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; YAML_PERSISTENCE_STATE_FOOTER.yaml"
     atomicity: "Both files staged in one Git tree and one commit; branch update guarded by expected parent SHA"
