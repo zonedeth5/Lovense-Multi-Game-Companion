@@ -388,3 +388,11 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Exact triggering commit was checked out by Actions; compiler used `javac -Xlint:all -Werror`; Java Temurin 21.0.13+2.
 - `CORE-TST-010` is now SYNTHETICALLY_CHECKED / PASS for the repository Java harnesses. This does not validate dispatch integration, transport, device behavior, or live game/account behavior.
 - Next eligible core task: wire the existing target/grant validators to scheduler admission/dispatch and implement dispatch-time receipt, target snapshot/generation/freshness, session-generation and uncertainty-latch checks; no second grant consumption. Then test with serialized typed mock adapter. Cooldown/deadline values remain gated.
+
+## Governance migration tasks — 2026-12-11
+
+- [ ] **GOV-CLAIM-001 — Bind module source ledgers to adaptations ledger.** Add stable pointers and per-game intake instructions to Overwatch 2 and Fortnite Zero Build module governance/checklists. Acceptance: both module builders can trace source claim -> adaptation -> promotion candidate without rewriting source records.
+- [ ] **GOV-CLAIM-002 — Audit historical claims for promotion eligibility.** Review historical entries individually; do not bulk-promote. Acceptance: each reviewed item has explicit gate result and evidence class; unreviewed claims remain unpromoted.
+- [ ] **GOV-RESEARCH-001 — Establish research-branch synthetic/math/simulation claim ledger.** Keep synthetic and mathematical records distinct from external literature and game empirical evidence. Acceptance: ledger records assumptions, derivations, code revision, seeds, raw outputs, uncertainty, limits, and falsifiers.
+- [ ] **GOV-ARCH-001 — Add per-turn architecture-overhead audit records.** Acceptance: each run records audit scope, measured versus static findings, duplicated work/hops/state, resource/latency evidence or measurement gap, safety/capability risks, and next action.
+- [ ] **GOV-FOOTER-001 — Reconcile root YAML footer pointers and counters with current constitution, branch roles, ledgers, and automation paused states.** Acceptance: schema preserved; no fabricated counters or statuses.
