@@ -284,3 +284,17 @@ TASK-OW2-EXP-001.e — audit official monthly patch/build chronology and attach 
 
 - The second audit's next-action parser expected the literal unformatted string `Next:`. The queue uses the Markdown label `**Next:**`; the exact next-action pointer `TASK-OW2-EXP-001.e` is present once. This is a parser false negative, not a missing queue action.
 - Both prior audit records remain preserved. A fresh audit will validate the exact pointer string directly.
+
+
+### Run 1 / Global Cycle 61 / Overwatch Module Cycle 49 / Turn 1 — TASK-OW2-EXP-001.e
+
+- **Result:** official monthly retail patch-note archive pages indexed for all 23 months 2025-01..2026-11; December 2026 remains indexed from the prior cycle. Source register OW2-SRC-018..040 added; monthly index now carries one source ID and official Blizzard URL for every month in 2025-01..2026-12.
+- **Retrieval method:** official-domain search results exposed the monthly Blizzard pages and dated retail patch-note excerpts. Direct page-open retrieval failed in this run; do not represent this as full-page archive download or complete patch/build audit.
+- **Build provenance:** exact build identifiers remain UNKNOWN unless explicitly named in a primary source; no build numbers inferred from dates.
+- **Coverage boundary:** chronology only. Patch notes may identify new heroes, map updates, abilities, VFX bug fixes, and other changes, but do not provide a complete visual-effects inventory. Screenshot assets 0; effect annotations 0.
+- **Checklist:** OW2-EXP-001.e checked for monthly official source indexing; .f–.j remain open; parent remains unchecked; module NOT_COMPLETE.
+- **Architecture:** no runtime changes; no capture, model, detector, backtest, game, provider, bridge, or device actions.
+- **Next:** TASK-OW2-EXP-001.f — acquire user-provided or otherwise clearly authorized screenshot/clip media, with rights basis and hashes, before annotating any effects.
+
+### Recursive audit — CHK-AUDIT-2026-12-11-OW2-CYCLE49-001
+- Pending final closeout audit; no prior audit records overwritten.
