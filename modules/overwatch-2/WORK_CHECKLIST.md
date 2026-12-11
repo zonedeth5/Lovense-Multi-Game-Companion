@@ -73,6 +73,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [x] OW2-EXP-001.d Create 24-month chronological index (2025-01 through 2026-12) with unknown months explicit. Evidence: experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv.
   - [x] OW2-EXP-001.e Index one official Blizzard retail patch-note archive page for each month 2025-01 through 2026-11; December 2026 remains indexed as OW2-SRC-017. Evidence: SOURCE_REGISTER.md OW2-SRC-018..040; MONTHLY_SNAPSHOT_INDEX.csv. Limitation: official-domain search-index results, direct page-open unavailable; build IDs remain UNKNOWN where not explicit; this is chronology only, not VFX coverage.
   - [ ] OW2-EXP-001.f Ingest authorized screenshots/clips and annotate all represented HUD, generic, environmental, and hero-specific effects; preserve rights basis and hashes.
+  - [x] OW2-EXP-001.f1 Inventory publicly accessible OW2 datasets/models and set the user-directed research-only asset disposition; mark unresolved rights UNREVIEWED_RESEARCH_ONLY and keep binaries private. Evidence: sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md; OW2-SRC-048..057. No assets downloaded or inference run.
+  - [ ] OW2-EXP-001.f2 Download a small private subset of the killfeed dataset and ONNX model; inspect metadata/labels, compute hashes, and run first offline inference baseline with raw TP/FP/FN and latency.
+  - [ ] OW2-EXP-001.f3 Audit the 47/48-class ability/effect dataset family for label semantics, class balance, exact/perceptual duplicates, source grouping, and usable train/validation/test splits.
+  - [ ] OW2-EXP-001.f4 Build temporal event grouping and evaluate event-level tIoU/F1, onset/offset error, false events/minute, duplicates, and abstention.
   - [ ] OW2-EXP-001.g Implement deterministic per-frame baseline and reproducible offline fixture/annotation validator.
   - [ ] OW2-EXP-001.h Implement and compare static detector and temporal tracklet candidate on matched chronological fixtures.
   - [ ] OW2-EXP-001.i Run expanding-window walk-forward backtest and sealed chronological holdout; retain raw outputs, uncertainty, and adverse tails.
@@ -234,3 +238,12 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Verification:** repository writes require exact fetch-back; tests/build/CI/runtime NOT_RUN. No live game/account/provider/capture/bridge/device access or actuation.
 - **Architecture:** ARCH-AUDIT-2026-12-11-OW2-007 appended; static review only.
 - **Next:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; do not ingest media until retention and rights gates are explicit.
+## Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1 — research-only POC source discovery
+
+- [x] OW2-EXP-001.f1 — inventory publicly accessible Overwatch 2 datasets/models and set the user-directed research-only asset disposition.
+- **Source inventory:** OW2-SRC-048..057; detailed note sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md.
+- **Key discovery:** existing killfeed dataset (453 images/626 boxes/103 negatives) and YOLOv8s model with author-reported held-out metrics; separate ~14.4k-image 47/48-class ability/event label dataset family; legacy ORA timeline analyzer; anonymized Parsertime event records; generic temporal gameplay detector prototype.
+- **User-directed phase change:** licensing review does not block internal offline POC. Rights/terms remain UNREVIEWED_RESEARCH_ONLY; no permission or production clearance inferred. Raw assets/weights stay private and out of public Git. This does not change protected constitution or live/device safety boundaries.
+- **New adaptation:** ADAPT-OW2-006 — detector-to-event pipeline and event-centric evaluation; PROPOSED / NOT_PROMOTED.
+- **Research status:** source inventory complete; 0 assets downloaded; 0 local inferences; 0 local replications; no accuracy/latency result established.
+- **Next:** OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline.
