@@ -30,9 +30,12 @@ $startingStatus = & git status --porcelain
 if ($LASTEXITCODE -ne 0) { throw "Unable to inspect Git worktree status." }
 if ($PushToGit -and $startingStatus) { throw "Refusing Git delivery because the starting worktree is not clean. Commit or stash existing changes first." }
 
-$originUrl = Invoke-GitText -GitArgs @("remote", "get-url", "origin")
-if ($PushToGit -and $originUrl -notmatch "(?i)(github\.com[:/]zonedeth5/Lovense-Multi-Game-Companion)(\.git)?$") {
-    throw "Refusing Git delivery: origin does not identify zonedeth5/Lovense-Multi-Game-Companion."
+$originUrl = ""
+if ($PushToGit) {
+    $originUrl = Invoke-GitText -GitArgs @("remote", "get-url", "origin")
+    if ($originUrl -notmatch "(?i)(github\.com[:/]zonedeth5/Lovense-Multi-Game-Companion)(\.git)?$") {
+        throw "Refusing Git delivery: origin does not identify zonedeth5/Lovense-Multi-Game-Companion."
+    }
 }
 
 $sourceCommit = Invoke-GitText -GitArgs @("rev-parse", "HEAD")
