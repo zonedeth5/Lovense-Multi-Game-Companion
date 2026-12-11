@@ -135,12 +135,20 @@ Statuses: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_
 - [ ] CORE-POL-007 — Implement typed scheduler admission with target and single-use authorization gates.
 - [ ] CORE-POL-008 — Implement dispatch-time receipt/target revalidation, queue ordering/capacity, Stop pre-emption, duplicate suppression, cooldown, and deadline handling.
 - [ ] CORE-POL-009 — Implement uncertain-delivery latch, reconnect behavior, and explicit user recovery state machine.
-- [ ] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path.
+- [x] CORE-ADP-005 — Define typed adapter interface and normalized mock transport outcomes; no live device path. (DONE_LOCALLY / SYNTHETICALLY_CHECKED; Cycle 62; 5 contract scenarios; CI run 48809713503)
 - [ ] CORE-TST-007 — Add deterministic scheduler state-machine tests and retained raw results.
 - [ ] CORE-TST-008 — Add concurrency/capacity/one-in-flight regression tests.
 
 Execution record: Run 1 / Cycle 46 design defined; no Java scheduler code or scheduler test executed. Cooldown and timeout policy values remain unresolved.
 
+
+
+### TASK-CORE-001-D adapter contract slice — Run 1 / Cycle 62
+
+- [x] CORE-ADP-005 — Add transport-neutral `CommandAdapter` with typed `DeliveryState` values `DEFINITELY_NOT_SENT`, `API_ACKNOWLEDGED`, and `UNCERTAIN`; outcome codes are constrained and `PHYSICALLY_STOPPED` is rejected in every state.
+- [x] CORE-TST-011 — Add deterministic adapter contract tests for typed-intent pass-through, definite pre-delivery failure, API-only acknowledgement, ambiguous delivery, and invalid/reserved outcome codes. Five scenarios passed locally and in GitHub Actions run 48809713503.
+- Evidence: OpenJDK 21.0.12.1 local isolated harness; `javac -Xlint:all -Werror`; exit 0; exact committed source/test blob identities checked by workflow; no live transport.
+- Scope: interface only; no scheduler dispatch wiring, JSON mapping, Lovense adapter implementation, or physical-device claim.
 ### TASK-CORE-001-D implementation slice — Run 1 / Cycle 47
 
 - [x] CORE-POL-010 — Implement transport-independent typed admission queue with immutable admission receipt boundary, pending capacity 32, FIFO within priority, duplicate-ID reservation, and same-target queued activation pre-emption by an authorized Stop. Status: DONE_LOCALLY.
