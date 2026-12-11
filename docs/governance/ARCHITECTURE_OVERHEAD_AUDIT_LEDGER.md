@@ -285,3 +285,19 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** no schema or runtime change. Keep the flat record authoritative. Defer sidecar evaluation until rights-cleared multi-frame clips and annotation-agreement data exist. No capability reduction, no optimization claim, no promoted claim.
 - **Safety/policy:** offline literature/repository review only; no game/account/provider/media capture/bridge/device access or actuation.
 - **Next:** obtain rights-cleared media for EXP-OW2-001.f; if unavailable, continue independent module documentation without fabricating annotations.
+
+## ARCH-AUDIT-2026-12-11-OW2-007 — Manual media capture/import and rights provenance
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1; branch community-development.
+- **Scope:** user-operated OS/game capture -> manual file selection/import -> private asset storage/hash -> rights/provenance metadata -> offline annotation/feature extraction -> confidence/abstention -> policy gate -> shared scheduler/bridge -> user/device boundary -> logging/recovery.
+- **Classification:** STATIC_REVIEW / INFERRED; no runtime or resource measurement.
+- **Findings:**
+  1. Manual capture remains outside the companion and adds a user-mediated import step. The existing asset hash, private asset URI, source/owner, capture method/time, rights_basis, policy_class, and retention_class fields already provide a workable provenance boundary; no automatic recorder or new adapter is justified.
+  2. The paper's source-chain audit and Blizzard's distinct community-video policy show why a file's capture capability, user possession, content rights, platform terms, and downstream purpose must not be collapsed into one “user-provided” status.
+  3. The existing rights_basis field may need a more explicit convention distinguishing underlying content permission from source/capture terms. This is a documentation proposal only; do not alter the schema before a real asset demonstrates a concrete ambiguity.
+  4. Historical Replay/Highlight documentation may not match the current client. Treat it as discovery context, not a dependable runtime interface.
+  5. The import boundary must remain explicit and user-controlled. No live visual inference, automated capture, or haptic route is added.
+- **Measured overhead:** NONE. Capture/import latency, file size, storage duplication, CPU/GPU, memory, annotation time, and maintenance overhead NOT_MEASURED.
+- **Risks/counterexamples:** Manual import can introduce duplicate files or metadata omissions; hash checks mitigate exact duplicates but not semantic duplication. Rights review can be conservative, but an unverified “user-provided” label can conceal upstream restrictions. Do not optimize by removing provenance or policy gates.
+- **Disposition:** retain manual offline import as a candidate only; no architecture/schema/runtime change. EXP-OW2-001.f remains blocked until asset-specific rights and bounded retention/deletion rules are recorded.
+- **Next:** OW2-SRC-005 — document licensing, version, privacy, and retention constraints; then audit whether existing rights/provenance fields are sufficient without schema change.
