@@ -1,12 +1,13 @@
 yaml_persistence_state_footer:
-  protocol: "Offline signal-fusion research / synthetic promotion loop"
-  schema_version: "1.3"
+  protocol: "Offline signal-fusion research / multi-surface feature development"
+  schema_version: "1.4"
   run: 1
-  cycle: 53
-  turn: "2"
-  current_step: "Audit evidence comparability and add mathematically constrained policy optimization specification"
-  status: "MULTI_SURFACE_IMPROVEMENT_PROTOCOL_ADDED; SIMULATOR_REVISION_STILL_REQUIRED; RESEARCH_ONLY"
+  cycle: 54
+  turn: "1"
+  current_step: "Ingest frontier tensor literature, add five distinct fusion proxies, and correct common-evidence scoring"
+  status: "FIVE_METHOD_BENCHMARK_ADDED; COMMON_BASIS_CORRECTION_COMMITTED; FINAL_REVISION_RUNTIME_VALIDATION_PENDING; RESEARCH_ONLY"
   branch: "research/signal-fusion-pixel-mapping"
+  latest_commit: "f877b88e5da84a6e7ef6c42435a2cd39f14abb7f"
   base_branch: "community-development"
   scope:
     games:
@@ -15,96 +16,112 @@ yaml_persistence_state_footer:
     excluded:
       - "Deadlock"
       - "Fortnite standard Battle Royale"
-    live_actuation: "DISABLED"
+    production_branch_modified: false
     game_process_access: "DISABLED"
+    capture: "NOT IMPLEMENTED"
     bridge_integration: "NONE"
-    graphics_driver_access: "NONE; telemetry schema is read-only and hypothetical"
+    graphics_driver_access: "NONE; no hooks or injection"
+    live_actuation: "DISABLED"
+  user_directive:
+    unresolved_decisions: "Ask when ambiguity materially affects correctness; continue independent tasks"
+    no_answer_interpretation: "Provisionally interpret 'Jo answer' as 'no answer'; clarification pending"
+    feature_rule: "Convert confirmed answers and discovered bridge capabilities into discrete features with acceptance tests"
+    bridge_exhaustion: "Map documented capabilities in both directions before declaring interface coverage complete"
+    alternative_methods: "After a feature exists, build genuinely different approaches and compare benefits, costs, and failure modes"
+    research_intake: "Ingest current relevant papers and simulate tensor methods with explicit transfer limitations"
   artifacts:
     - path: "research/signal-fusion-pixel-mapping/README.md"
       status: "FETCH_BACK_VERIFIED"
       blob: "0ae8a8dcf77ba93a6f8da5c6236a5d24fbe1ea89"
     - path: "research/signal-fusion-pixel-mapping/simulator.py"
-      status: "FETCH_BACK_VERIFIED; COMMON_EVIDENCE_BASIS_CORRECTION_PENDING"
-      blob: "fa6d55782b6e804e90af1266a631cf01cfef0a38"
+      status: "COMMON_MODALITY_INTERSECTION_IMPLEMENTED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
+      blob: "6fc7041fe5b3b4003e4f493ab73e658ac2860eff"
     - path: "research/signal-fusion-pixel-mapping/test_simulator.py"
-      status: "FETCH_BACK_VERIFIED; COMMON_EVIDENCE_BASIS_TESTS_PENDING"
-      blob: "3172e337adfeb89071d977ba1f95a53425383035"
-    - path: ".github/workflows/synthetic-signal-fusion.yml"
-      status: "FETCH_BACK_VERIFIED"
-      blob: "10a96c5d7ba1cc181cf568e5b4a6bc8600715618"
+      status: "COMMON_BASIS_EDGE_CASE_TESTS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
+      blob: "85aa5fbe4ababa4c087e657df9e64ade04463451"
+    - path: "research/signal-fusion-pixel-mapping/FRONTIER_TENSOR_REVIEW.md"
+      status: "LITERATURE_REVIEW_ADDED; FETCH_BACK_VERIFIED"
+      blob: "48244c588d7942ca8a52a563d3d66547c3880632"
+    - path: "research/signal-fusion-pixel-mapping/five_method_tensor_benchmark.py"
+      status: "FIVE_METHOD_SIMULATION_HARNESS_ADDED; CORRELATED_STRESS_AND_PAIRED_DELTAS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
+      blob: "0c2c156772822c40ead21ea100cb7169e6afb718"
+    - path: "research/signal-fusion-pixel-mapping/test_five_method_tensor_benchmark.py"
+      status: "COMMON_BASIS_AND_PAIRED_SEED_TESTS_ADDED; FETCH_BACK_VERIFIED; FINAL_RUNTIME_VALIDATION_PENDING"
+      blob: "7115dcadac2df8e1adde72b14d040ecb80486170"
+    - path: "research/signal-fusion-pixel-mapping/FIVE_METHOD_BENCHMARK_PROTOCOL.md"
+      status: "SALTED_PAIRED_EVALUATION_PROTOCOL_ADDED; FETCH_BACK_VERIFIED"
+      blob: "ec67cc023e43dabc9ef93360ce401de3baec0232"
     - path: "research/signal-fusion-pixel-mapping/POLICY_OPTIMIZATION.md"
-      status: "CREATED_AND_FETCH_BACK_VERIFIED; DESIGN_AND_DERIVATION_ONLY"
+      status: "DESIGN_AND_DERIVATION_ONLY; FETCH_BACK_VERIFIED"
       blob: "4c36f473e1f4f472ddaf5cb50ca8e56a7d5c07d3"
     - path: "research/signal-fusion-pixel-mapping/ACTIONABLE_IMPROVEMENT_PROTOCOL.md"
-      status: "CREATED_AND_FETCH_BACK_VERIFIED; PROTOCOL_DESIGN_ONLY"
-      blob: "PENDING_FETCH_BACK"
-  model:
-    current_weights:
-      screen: 0.45
-      audio: 0.25
-      offline_video: 0.20
-      documented_read_only_telemetry: 0.10
-    current_thresholds:
-      minimum_coverage: 0.40
-      minimum_score: 0.70
-      minimum_winner_margin: 0.15
-    status: "PROVISIONAL_SYNTHETIC_PARAMETERS_NOT_CALIBRATED"
-    identified_issue: "Candidate-specific denominators can make event scores incomparable when modalities are missing unevenly."
-    proposed_correction: "Use a common modality intersection for all candidates in one decision; abstain if common coverage is insufficient."
-    correlation_issue: "Screen and offline video may share source frames; weighted averaging does not correct dependence."
-    proposed_correlation_policy: "Retain provenance; estimate joint conditional evidence on labelled data; otherwise abstain or use explicitly heuristic conservative caps."
-    optimization: "Pareto evaluation over false acceptance, missed events, abstention, delay, and robustness; cost-sensitive scalar risk only when costs are declared."
-    actionable_surfaces:
-      - "Task instructions"
-      - "Reusable skills"
-      - "Mathematical harnesses"
-      - "Task-derived simulations"
-      - "Governance and orchestration"
-    evaluation: "Paired baseline/candidate comparisons over salted randomized seeds, raw per-seed outcomes, independent holdout salts, and repeated batches."
-    attribution: "Factorial or staged ablations; report direct effects and interactions separately."
-    user_authority: "User may override or fork any project-level rule; preserve provenance where feasible; no silent merge; platform/system constraints remain applicable."
+      status: "MULTI_SURFACE_GOVERNANCE_DESIGN; FETCH_BACK_VERIFIED"
+      blob: "147b7ef33040850615050bbc08ffa72503bb4972"
+  tensor_methods:
+    - "Weighted common-basis additive fusion"
+    - "Outer-product pairwise interaction proxy"
+    - "Tucker rank-2 bottleneck proxy"
+    - "CP rank-one geometric consensus proxy"
+    - "Coupled shared/private factor proxy"
+    status: "PROXIES_ONLY; NOT FAITHFUL REPRODUCTIONS OF TRAINED PAPER ARCHITECTURES"
+    game_semantics: "Synthetic event_A/B/C labels are generic benchmark labels; they do not establish shared Overwatch/Fortnite event semantics"
+    reliability_extension: "Modality-mask-conditioned conformal calibration identified as separate orthogonal future ablation"
+  scenarios:
+    - "nominal"
+    - "exact correlated screen/video duplicate"
+    - "missing modalities"
+    - "noise"
+    - "contradictory audio"
+    - "stale-source proxy represented as unavailable channels"
+    - "domain shift"
+  evaluation:
+    paired_cases: true
+    raw_per_case_results: true
+    paired_deltas_vs_weighted_baseline: true
+    per_game_strata: true
+    independent_holdout_salt: "SUPPORTED BY HARNESS ARGUMENT; NOT YET EXECUTED"
+    salt_commitment: "SUPPORTED; must be externally timestamped before evaluation"
+    repeated_independent_batches: "NOT YET EXECUTED"
+    uncertainty: "Current normal-approximation paired interval is descriptive only; decision-grade cluster-aware analysis remains pending"
+    sample_size_power: "NOT CALCULATED; default count is not claimed sufficient"
+  mathematical_correction:
+    common_modalities: "Intersection of valid modalities present for every candidate in one decision"
+    coverage: "Sum of configured weights over common modality intersection"
+    no_common_basis: "ABSTAIN"
+    insufficient_common_coverage: "ABSTAIN"
+    candidate_comparability: "All candidates ranked on identical modality basis"
+  literature_intake:
+    - "Zhang et al. 2025 TDSF-Net; Tucker low-rank tensor subspace fusion; DOI 10.1109/TNNLS.2025.3541170"
+    - "Borsoi et al. 2025 personalized coupled tensor decomposition; DOI 10.1109/TSP.2024.3510680"
+    - "Azizi 2026 modality-aware conformal calibration; PMLR 329:343-377"
+    - "Moayedikia 2026 conformal fusion under missing modalities; arXiv:2608.07183 preprint"
+    - "Reza et al. 2025 robust multimodal learning with missing modalities; DOI 10.1109/TPAMI.2024.3476487"
+    - "Park et al. 2025 layer-wise modality decomposition; NeurIPS 2025"
+    - "Tokcan et al. 2026 tensor decompositions for signal processing survey; DOI 10.1016/j.sigpro.2025.110191"
+    transfer_status: "PAPER RESULTS DO NOT ESTABLISH GAME PERFORMANCE OR CALIBRATION"
   evidence:
-    model_definition: "DEFINITION"
-    common_basis_rule: "DERIVATION"
-    policy_risk_and_pareto_formulation: "DERIVATION"
-    policy_document: "DESIGN_ONLY; NOT EMPIRICAL"
-    final_simulator_ci:
-      run_id: 48697516433
-      commit: "fe25e4384702bcf1665f8cbb1a75352e09ecebf2"
-      conclusion: "SUCCESS"
-      job: "offline-simulation"
-      steps: "UNIT TEST STEP AND SYNTHETIC SIMULATION STEP COMPLETED SUCCESSFULLY"
-      code_scope: "Simulator and test blobs match the fetched blobs recorded above."
-      limitation: "CI was for the simulator/test revision, not the subsequently added policy document; no real gameplay data were used."
+    literature_summaries: "EXTERNAL"
+    tensor_method_definitions: "DEFINITION"
+    structural_proxy_formulations: "DERIVATION"
+    benchmark_outputs: "SIMULATION ONLY; NOT YET EXECUTED IN THIS TURN"
+    unit_verification: "FINAL REVISION PENDING"
     empirical_validity: "NOT_ESTABLISHED"
-    representative_game_accuracy: "UNKNOWN"
     calibrated_probabilities: "NOT_ESTABLISHED"
+  ci:
+    earlier_run:
+      id: 48698815283
+      result: "SUCCESS"
+      verified_steps:
+        - "Run deterministic unit tests"
+        - "Run synthetic fixture simulation"
+      limitation: "Run predates common-basis correction and later paired/correlated benchmark edits; it does not validate the final revision"
+    final_revision:
+      status: "NO CONFIRMED WORKFLOW RUN FOUND"
   promotion:
-    eligible_for_research_review: true
-    eligible_for_production_merge: false
+    research_review: "ELIGIBLE"
+    production_merge: "NOT_ELIGIBLE"
     synthetic_only_promotion: "PROHIBITED"
-    requirements:
-      - "Implement and test common evidence basis across all candidate events"
-      - "Add missingness, correlated-modality, noise, contradiction, stale-input, and domain-shift adversarial fixtures"
-      - "Compare single-modality, unweighted, current weighted, and corrected policies on identical fixtures"
-      - "Retain raw per-case outputs and per-game counts"
-      - "Use labelled, permission-compliant held-out recordings before any empirical claim"
-      - "Report uncertainty with session-level or recording-level dependence respected"
-      - "Complete separate Overwatch 2 and Fortnite Zero Build semantic and policy assessments"
-      - "Keep live integration disabled absent a separate explicit approval gate"
-  repository:
-    last_verified_simulator_commit: "fe25e4384702bcf1665f8cbb1a75352e09ecebf2"
-    policy_document_commit: "08034e18da0a797b9ab8ad30ccf42d72627c3ace"
-    production_branch_modified: false
-    improvement_protocol_commit: "76c36fba9f271d33500ee3358712894730540363"
-    production_branch_modified: false
-    latest_state_update: "PENDING"
-    fetch_back: "POLICY_OPTIMIZATION.md VERIFIED; STATE UPDATE IN PROGRESS"
-  previous_cycle_52:
-    status: "SYNTHETIC_FUSION_IMPLEMENTED; INITIAL_CI_SUCCEEDED; POLICY_AND_FINAL_REVISION_REVIEW_CONTINUED"
-    next_turn:
-      step: "Correct candidate comparability and add adversarial fixtures"
-      acceptance: "Exact source tests and reproducible raw synthetic outputs; no live integration"
+    live_actuation: "DISABLED"
   next_turn:
-    step: "Implement common-evidence-basis scoring and adversarial tests; compare task-derived policy variants over paired salted randomized seeds"
-    acceptance: "All candidates share the same evidence basis; test outputs expose every abstention reason; baseline comparisons report raw counts and remain SIMULATION"
+    step: "Execute final benchmark and tests; repair any failures; run independently committed development/holdout salts; report five-way paired outcomes by game and scenario"
+    acceptance: "Successful exact-revision tests, raw paired outputs, holdout isolation, uncertainty and adverse-tail report; all claims remain SIMULATION"
