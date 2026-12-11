@@ -65,3 +65,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** source dossier and fixture POC add one source-record and one execution artifact; runtime cost, maintenance burden, and audit-time savings are NOT_MEASURED. This static architecture review does not justify further abstraction.
 - **Unmeasured:** provider health freshness, local retail-client mapping, event latency, CPU/memory/bandwidth, end-to-end overhead, and time to complete recursive audits.
 - **Disposition:** retain small deterministic classifier and unknown-by-default semantics. Next task FTNZB-OUT-003; research forks remain conditional.
+
+
+## ARCH-AUDIT-2026-12-10-FTNZB-004 — User-governed acceptance and candidate-method space
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 53 / Fortnite Module Cycle 4 / Turn 1.
+- **Scope:** governance adaptation -> acceptance authority and hard gates -> quality dimensions -> method-option catalogue -> offline evidence requirements -> deferred joint-verification register -> user review boundary.
+- **Classification:** STATIC_REVIEW / DEFINITION; no runtime measurement or benchmark.
+- **Finding:** Multi-objective acceptance is preferable to one opaque scalar because robustness, usability, reliability, overhead, and frontier capability can trade off. Pareto reporting preserves alternatives for user judgment. Hard policy/safety/privacy/consent gates remain non-compensable.
+- **Technology options:** documented events/manual input/authorized offline media; deterministic and temporal methods; classical ML and compact quantized edge models; multimodal fusion and selective prediction; formal/property/fuzz/differential/mutation/fault-injection testing. These are candidates only; no technology selection or advantage is claimed.
+- **Efficiency:** a simple deterministic baseline is mandatory; advanced methods must justify their compute, memory, bandwidth, storage, packaging, maintenance, and privacy cost on matched fixtures.
+- **Architecture boundary:** acceptance scoring does not create a new runtime layer or require raw telemetry. Joint verification remains a register, not a live test.
+- **Unmeasured:** all performance, latency, resource, reliability, usability, and accuracy metrics; no implementation benchmark exists for this module.
+- **Disposition:** retain broad candidate space and Pareto comparison. Next task FTNZB-SRC-001; no research fork activated.
