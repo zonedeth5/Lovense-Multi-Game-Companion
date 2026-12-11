@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 68
+  cycle: 69
   turn: "1"
-  current_step: "Run 1 / Global Cycle 68 / Turn 1: CORE-POL-008.a dispatch revalidation implemented; expiry/session race checks passed exact-commit Java 21 CI; residual session-transition atomicity recorded"
-  status: "CORE_POL_008_A_COMPLETE_LOCALLY; DISPATCH_REVALIDATION_SYNTHETICALLY_CHECKED; CI_48833476239_SUCCESS; 50_DISPATCH_ASSERTIONS_8_SCENARIOS; TASK_CORE_001_D_PARTIALLY_COMPLETE; CORE_POL_009_A_NEXT; NO_LIVE_TRANSPORT_OR_DEVICE_ACTION"
+  current_step: "Run 1 / Global Cycle 69 / Turn 1: created append-only user-requested tests ledger and PowerShell collector; execution NOT_RUN"
+  status: "TASK_CORE_TEST_REPORT_001_ARTIFACTS_CREATED_AND_FETCHBACK_VERIFIED; POWERSHELL_EXECUTION_NOT_RUN; TESTS_NOT_RUN; GIT_PUSH_NOT_RUN; CORE_POL_009_A_REMAINS_NEXT; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -56,7 +56,7 @@ yaml_persistence_state_footer:
     current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
     module_current_task: "MOD-OW2: OW2-EXP-001.f1 public POC source inventory/disposition complete; OW2-SRC-048..057 and ADAPT-OW2-006 appended; public research-only assets allowed with UNREVIEWED_RESEARCH_ONLY status; 0 assets downloaded/0 inference; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
-    next_queue_task: "TASK-CORE-001-D / CORE-POL-008 — implement dispatch-time receipt, target freshness, grant expiry, and bridge-session revalidation before adapter invocation; offline mock only"
+    next_queue_task: "TASK-CORE-001-D / CORE-POL-009.a — session-wide uncertainty latch; offline mock only; first user-requested collector invocation is optional and pending"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline; keep binaries out of public Git"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
@@ -989,3 +989,31 @@ yaml_persistence_state_footer:
     next_turn:
       step: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline"
       acceptance: "Raw TP/FP/FN, per-image predictions, p50/p95 latency, source/model hashes, split-independence caveat; no public binary commit"
+
+
+  cycle_69_execution:
+    task: "TASK-CORE-TEST-REPORT-001 — user-requested test results ledger and unified collector"
+    module: "CORE-CMD-SAFETY"
+    turn: "1"
+    task_claim: "User-directed bounded test-operations tooling; 2026-12-11"
+    constitution: "STATE_CONSTITUTION.md v1.3 fetched first; foundations unchanged"
+    artifacts:
+      ledger: "modules/core-command-safety/tests/USER_REQUESTED_TESTS_LEDGER.md"
+      collector: "scripts/Collect-CoreSafetyTestResults.ps1"
+      canonical_runner: "scripts/test-core-command-safety.sh; reused unchanged"
+      output_directory: "modules/core-command-safety/tests/results/user-requested/"
+    collector_contract: "Runs canonical Bash suite; captures UTC timestamps, branch, source commit, runner blob, OS/PowerShell/Java/Javac versions, complete stdout/stderr and exit code; writes one timestamped Markdown report; appends an indexed ledger entry"
+    delivery: "LOCAL_ONLY by default; optional -PushToGit checks clean starting worktree, community-development branch, matching origin; stages only report and ledger; normal commit and non-force push; no email credentials or recipient"
+    checklist: "CORE-TST-013 DONE_LOCALLY for artifact creation only; first collector execution NOT_RUN"
+    repository_writes: "ledger commit eb6db74fd13ad3067baf5dfa5393876b003ac61f; collector commits 835708d6c65039ee81042cdab2355edc2f4c2d91 and 4d31c5e57c1e6e95eee4c3733399dd9e4615e560 and 3d651f0b73e5fe7297a5fe6bcd9610214015d5c2; test plan 3855f1245f10d145c52d6613001f2089a36b0639; checklist 8c388b18d51bb62a6fcdd345bd8185b8ddc29ade; handoff e30b3896e44cf9e2aa965ccbe44afe10c72e3405; queue 601cbc8e38fa6f2fc3ccade973f923ab7d24fd11; process ledger 4bd1d0edaa3997c4af98a767d5e800d002139b59; architecture audit b913ad6c6b81775e93522a05d05d204ef024e2df"
+    evidence:
+      artifact_fetchback: "VERIFIED for ledger, collector, test plan, checklist, handoff, queue, process ledger, and architecture audit"
+      powershell_parse_or_execution: "NOT_RUN"
+      java_test_execution: "NOT_RUN"
+      git_push_from_local_checkout: "NOT_RUN"
+      live_game_account_bridge_device: "NOT_RUN"
+      email_delivery: "NOT_IMPLEMENTED"
+    architecture_overhead: "One wrapper reuses the canonical runner; no duplicate Java compile/test logic; actual time/resource savings NOT_MEASURED"
+    next_turn:
+      step: "User/local invocation: pwsh -File scripts/Collect-CoreSafetyTestResults.ps1; optionally add -PushToGit; inspect first captured output. Then resume CORE-POL-009.a."
+      acceptance: "Real PowerShell execution, accurate source identity, complete raw output, correct exit code, ledger append; if push requested, exact normal commit and remote readback; no force push"
