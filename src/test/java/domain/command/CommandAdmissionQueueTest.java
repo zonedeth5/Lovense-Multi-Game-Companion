@@ -67,7 +67,8 @@ public final class CommandAdmissionQueueTest {
     }
 
     private static CommandAdmissionQueue.AdmissionReceipt approve(CommandAdmissionQueue.Intent intent) {
-        return new CommandAdmissionQueue.AdmissionReceipt(intent.commandId(), "a".repeat(64), "grant-" + intent.commandId(),
+        return new CommandAdmissionQueue.AdmissionReceipt(intent.commandId(),
+                CommandAdmissionQueue.commandBindingDigest(intent), "a".repeat(64), "grant-" + intent.commandId(),
                 intent.targetSnapshotId(), intent.targetGeneration(), 5_000_000_000L, 1);
     }
 
