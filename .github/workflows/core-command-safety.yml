@@ -61,4 +61,11 @@ jobs:
           java -ea -cp "$OUT" domain.command.CommandAdmissionQueueTest
 
       - name: Run typed adapter contract harness
-        run: java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d "${RUNNER_TEMP}/adapter-contract.XXXXXX")"
+          trap 'rm -rf "$OUT"' EXIT
+          mapfile -d '' SOURCES < <(find src/main/java src/test/java -type f -name '*.java' -print0)
+          javac -Xlint:all -Werror -d "$OUT" "${SOURCES[@]}"
+          java -ea -cp "$OUT" domain.adapter.CommandAdapterContractTest
