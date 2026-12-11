@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 70
+  cycle: 71
   turn: "1"
-  current_step: "Run 1 / Global Cycle 70 / Turn 1: registered APDR-MERKLE-001; exact definition and test vectors; atomic registry+footer commit"
-  status: "APDR_MERKLE_SPEC_REGISTERED; ONE_RECORD; MERKLE_ROOT_COMPUTED; ATOMIC_TWO_FILE_COMMIT; FETCHBACK_PENDING; CORE_POL_009_A_NEXT; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1: committed pinned killfeed test-split inference runner; external downloads and inference NOT_RUN"
+  status: "CORE_CYCLE_70_APDR_MERKLE_SPEC_REGISTERED; OVERWATCH_CYCLE_71_RUNNER_COMMITTED; DOWNLOAD_AND_INFERENCE_NOT_RUN; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -55,10 +55,10 @@ yaml_persistence_state_footer:
     research_ingestion: "Macaroons NDSS 2014 paper and IETF RFC 9449 ingested; Cycle 62 core API and research-branch ledgers reviewed; Global Cycle 67 research STATE and SYN-C57-001 reviewed; no new synthetic/math claim warranted and none promoted"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Global Cycle 67 concurrent work: Governance Queue Steward completed CORE-POL-007 typed admission and CORE-TST-012; Overwatch module-builder completed OW2-SRC-048..057 source discovery and ADAPT-OW2-006; both remain separate task streams"
-    module_current_task: "MOD-OW2: OW2-EXP-001.f1 public POC source inventory/disposition complete; OW2-SRC-048..057 and ADAPT-OW2-006 appended; public research-only assets allowed with UNREVIEWED_RESEARCH_ONLY status; 0 assets downloaded/0 inference; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
+    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f2; pinned dataset/model runner committed in Global Cycle 71; binaries not downloaded; inference NOT_RUN; TASK-OW2-ARCH-001 still waits on TASK-CORE-002; module NOT_COMPLETE"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D / CORE-POL-009.a — session-wide uncertainty latch; offline mock only; first user-requested collector invocation is optional and pending"
-    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run the first offline inference baseline; keep binaries out of public Git"
+    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f2b — execute modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1 on a network-enabled Windows checkout; inspect hashes, raw predictions, TP/FP/FN, and p50/p95 latency"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -1041,3 +1041,58 @@ yaml_persistence_state_footer:
       step: "TASK-CORE-001-D / CORE-POL-009.a — implement the session-wide UNCERTAIN latch in offline mocks; reconnect must not clear it"
       acceptance: "UNCERTAIN blocks ordinary activation across the session; reconnect alone does not clear; explicit recovery state required; exact committed-byte tests and raw results retained"
 
+  cycle_71_execution:
+    task: "TASK-OW2-POC-001 / OW2-EXP-001.f2a — reproducible killfeed test-split acquisition and inference runner"
+    module: "MOD-OW2"
+    module_cycle: 56
+    turn: "1"
+    task_claim: "ChatGPT inline executor; one bounded POC runner implementation slice; 2026-12-11"
+    constitution: "STATE_CONSTITUTION.md v1.3 fetched first; no protected-foundation edit"
+    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md fetched second"
+    inputs:
+      dataset: "tnguyen2002/overwatch2-killfeed-rows"
+      dataset_revision: "c00fbe7"
+      dataset_scope: "test/* only"
+      model: "tnguyen2002/overwatch2-killfeed-detector/killfeed.onnx"
+      model_revision: "192d5a7"
+    artifacts:
+      runner: "modules/overwatch-2/poc/killfeed-baseline/run_killfeed_baseline.py"
+      requirements: "modules/overwatch-2/poc/killfeed-baseline/requirements.txt"
+      windows_wrapper: "modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1"
+      checklist: "modules/overwatch-2/WORK_CHECKLIST.md; OW2-EXP-001.f2a checked; .f2b open"
+      experiment_register: "modules/overwatch-2/experiments/EXPERIMENT_REGISTER.md"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+      queue: "docs/governance/OUTSTANDING_TASKS.md; TASK-OW2-POC-001 IN_PROGRESS"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; ARCH-AUDIT-2026-12-11-OW2-009"
+    repository_commits:
+      runner: "18b85312ff3e08345bb5ace9289eb369280ab801"
+      requirements: "c09d8be0bc9e2d09f228fd869646e1650f2b2451"
+      windows_wrapper: "a116f4433d300fd904e0d9cf67252bf7baac6418"
+      checklist: "c14c55a0c30119247e462fab03920b8c3a0508aa"
+      experiment_register: "67984b356bae563b62b6c6b84fc6030e8eb5a34d"
+      handoff: "975357100e08570573455fd51a813f57cf75dc06"
+      architecture_audit: "1cf443d6d377680980b92c5fa9caf211adc38e86"
+      queue: "a3fe86214fdf16dc7e39d6aa38fb85d758c703e9"
+    verification:
+      created_files: "3_OF_3_GITHUB_CREATE_RESPONSES_SUCCESS"
+      runner_execution: "NOT_RUN"
+      syntax_check: "NOT_RUN"
+      dependency_installation: "NOT_RUN"
+      external_download: "BLOCKED_DNS_RESOLUTION_FAILURE_IN_CURRENT_CONTAINER"
+      hashes: "NOT_COMPUTED"
+      inference: "NOT_RUN"
+      local_metrics: "NOT_COMPUTED"
+      model_card_metrics: "EXTERNAL_ONLY"
+    architecture_overhead:
+      class: "STATIC_REVIEW"
+      runtime_measurements: "NOT_MEASURED"
+      conclusion: "One local runner; no runtime module or bridge coupling added"
+    safety:
+      live_game_access: false
+      account_access: false
+      process_instrumentation: false
+      bridge_access: false
+      device_actuation: false
+    next_turn:
+      step: "Execute run_windows.ps1 on a network-enabled Windows checkout; inspect exact outputs and hashes"
+      acceptance: "Raw per-image predictions; TP/FP/FN at IoU 0.50/0.75; p50/p95 CPU latency; environment and source/model hashes"
