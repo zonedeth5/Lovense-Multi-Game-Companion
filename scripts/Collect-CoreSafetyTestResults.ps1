@@ -105,10 +105,28 @@ This report captures the local canonical offline Java test runner only. A zero e
 "@
 Set-Content -LiteralPath $reportPath -Value $report -Encoding UTF8
 
+$ledgerRelative = "modules/core-command-safety/tests/USER_REQUESTED_TESTS_LEDGER.md"
+$ledgerPath = Join-Path $repoRoot $ledgerRelative
+if (-not (Test-Path -LiteralPath $ledgerPath -PathType Leaf)) { throw "User-requested test ledger not found." }
+$ledgerEntry = @"
+
+### URT-RUN-$timestamp
+
+- Timestamp: $($startUtc.ToString("o")) to $($endUtc.ToString("o"))
+- Branch/source: $branchName / $sourceCommit
+- Runner blob: $runnerBlob
+- Command: bash $runnerRelative
+- Result/exit: $testState / $testExitCode
+- Consolidated output: $reportRelative
+- Delivery: $(if ($PushToGit) { "PUSH_REQUESTED; actual push result printed by collector" } else { "LOCAL_ONLY" })
+- Evidence: captured local canonical offline harness stdout/stderr; see linked report.
+"@
+Add-Content -LiteralPath $ledgerPath -Value $ledgerEntry -Encoding UTF8
+
 $pushResult = "NOT_REQUESTED"
 if ($PushToGit) {
     try {
-        & git add -- $reportRelative
+        & git add -- $reportRelative $ledgerRelative
         if ($LASTEXITCODE -ne 0) { throw "git add failed." }
         & git commit -m "test(core): record user-requested safety run $timestamp"
         if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
