@@ -58,7 +58,9 @@ class FiveMethodTensorBenchmarkTests(unittest.TestCase):
         changed = evaluate(salt_b, cases_per_scenario=2)
         self.assertEqual(first["raw_case_results"], repeat["raw_case_results"])
         self.assertNotEqual(first["salt_commitment_sha256"], changed["salt_commitment_sha256"])
-        self.assertEqual(2 * 6 * 2 * len(METHODS), len(first["raw_case_results"]))
+        self.assertEqual(2 * 7 * 2 * len(METHODS), len(first["raw_case_results"]))
+        self.assertIn("outer_product_interaction", first["paired_vs_weighted_common"])
+        self.assertIn("normal_95_ci", first["paired_vs_weighted_common"]["outer_product_interaction"]["correct_accepted_delta"])
 
     def test_per_game_and_scenario_counts_are_retained(self):
         result = evaluate("33" * 32, cases_per_scenario=1)
