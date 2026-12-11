@@ -351,3 +351,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Other open policy:** queue deadline and cooldown scope/values remain unresolved; no defaults were invented. Queue capacity 32, FIFO within priority, Stop priority/pre-emption, and duplicate reservation were implemented in prior slices.
 - **Disposition:** retain current boundary; do not claim performance improvement. Do not enable live transport until session-transition atomicity and uncertainty latch/recovery gates are complete.
 - **Next:** CORE-POL-009.a session-wide uncertainty latch, offline mock only.
+
+
+## ARCH-AUDIT-2026-12-11-CORE-004 — User-requested test collection pipeline
+
+- Run/cycle/turn: Run 1 / Global Cycle 69 / Turn 1; branch community-development.
+- Pipeline inspected: canonical Bash test runner -> Java compiler/harnesses -> stdout/stderr and exit code -> timestamped Markdown report -> append-only user-requested ledger -> optional scoped Git commit/push.
+- Structural change: one PowerShell wrapper reuses the existing runner; it does not duplicate compile flags or test-class enumeration. This avoids parallel runner logic and gives the user one local invocation.
+- Provenance captured: branch, source commit, runner Git blob, command, UTC start/end, OS/PowerShell/Java/Javac versions, full stdout/stderr, exit code.
+- Delivery controls: local-only default; optional Git push validates clean starting tree, expected branch, and repository origin; stages only generated report and ledger; no force push. No email credentials or personal recipient are stored.
+- Evidence class: STATIC_REVIEW of committed script and ledger; exact GitHub fetch-back verified. PowerShell parse/runtime, test execution, actual push, and timing NOT_RUN.
+- Overhead: one wrapper and one ledger are added to the governance/test path; no new runtime product component. Actual user effort, execution time, report size, and maintenance savings NOT_MEASURED.
+- Risk: shell/PowerShell compatibility and remote divergence; Git delivery is opt-in and should fail rather than rewrite history. Report output may include compiler/test diagnostics; the collector deliberately omits raw user paths, remote URL, and credentials.
+- Disposition: retain as a bounded test-operations tool; do not call it operational until a real local run succeeds.
+- Next: obtain first local run and measure report completeness and failure handling; then continue CORE-POL-009.a.
