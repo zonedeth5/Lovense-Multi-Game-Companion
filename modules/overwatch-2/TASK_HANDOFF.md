@@ -170,3 +170,38 @@ No tests, build, CI, live provider check, account access, bridge test, or device
 - **OW2-OUT-001 parent/children:** [{"id":"OW2-OUT-001","checked":true},{"id":"OW2-OUT-001.a","checked":true},{"id":"OW2-OUT-001.b","checked":true},{"id":"OW2-OUT-001.c","checked":true}].
 - **Module completion:** NOT_COMPLETE; remaining required checklist items are open.
 - **Audit note:** Historical execution-log references are retained; stable IDs in those logs do not create duplicate checklist nodes.
+
+## Run 1 / Global Cycle 59 / Overwatch Module Cycle 47 / Turn 1 — OW2-OUT-002
+
+### Turn-open / scope
+- Active role: MODULE_BUILDER. Research steward remains responsible for synthetic/math/simulation claims on the separate research branch.
+- One bounded objective: verify Overwatch source identity, current availability, and policy gates.
+- Safety boundary: documentation and offline tooling only. No local process/client inspection, game launch, account access, live GEP subscription, screen/audio capture, bridge call, or device actuation.
+- Current official Electron Overwatch GEP page and canonical enum/sample reviewed. Current page labels the game “Overwatch”; no explicit Overwatch 2 retail executable/build mapping was found.
+
+### Findings
+- Canonical Overwolf GEP identity: `Overwatch = 10844`; distinct `OverwatchPublicTestRegion = 21438`. Official Electron page lists seven feature groups: `gep_internal`, `game_info`, `match_info`, `kill`, `assist`, `death`, `roster`.
+- Documented fields/events include GEP version, game state/mode, game type/queue, map/match outcomes, match/round lifecycle, local respawn/revive. The page documents BattleTag too; do not collect it by default.
+- Exact retail-client mapping remains UNKNOWN.
+- Direct public endpoint retrieval for `https://game-events-status.overwolf.com/10844_prod.json` returned an inaccessible/internal retrieval result. No HTTP status/body/health state obtained. Current provider health remains NOT_RETRIEVED.
+- Blizzard EULA and Overwatch 2 Defense Matrix materials reviewed. They prohibit or warn against unauthorized software that facilitates gameplay, provides unfair advantage, reads/processes game information for advantage, or acts as unapproved peripherals/software. They do not expressly decide this exact passive GEP + user-configured self-event external haptic use. Live haptics remain LIVE_DISABLED pending written clarification.
+
+### Artifacts
+- `modules/overwatch-2/sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md`
+- `modules/overwatch-2/poc/gep-status-probe/probe.py`
+- `modules/overwatch-2/poc/gep-status-probe/test_probe.py`
+- `modules/overwatch-2/poc/gep-status-probe/README.md`
+- Source register addition OW2-SRC-015.
+- Checklist OW2-OUT-002.a and .d checked; .b and .c open. Parent remains open.
+
+### Probe behavior and tests
+- Fixed public HTTPS endpoint only; no credentials/cookies; timeout 8s; body cap 1 MB; preserves raw parsed payload and retrieval timestamp.
+- No process inspection, game launch, local provider discovery, subscription, media capture, bridge, or device actions.
+- Five offline parser tests executed from exact temporary copies of committed probe/test contents: 5/5 passed. Network probe NOT_RUN.
+- A GitHub workflow lookup for the probe commit returned no push-triggered workflow runs; no CI claim.
+
+### Architecture-overhead audit
+See ARCH-AUDIT-2026-12-11-OW2-002. Static path: public provider health endpoint -> bounded read-only probe -> timestamped JSON evidence -> module status/degraded-state UI (future). No live game/client runtime path or bridge/device path added. Probe CPU/memory/latency and real endpoint response remain unmeasured. Five offline parser tests passed; no performance measurement.
+
+### Next action
+User-run public health probe; review its unedited JSON. Separately seek explicit Overwolf confirmation of 10844 retail-client mapping and written Blizzard policy response. No live client/event/bridge/device verification without specific authorization.
