@@ -230,3 +230,18 @@ Every candidate receives a stable ID and records:
 - **Technology exploration:** retain documented APIs, manual input, authorized offline screen/video/audio, deterministic rules/state machines, temporal/statistical methods, compact ML, multimodal fusion, quantized edge inference, selective prediction, formal/property-based/fuzz/mutation/fault-injection testing as candidates where relevant. No candidate is preselected or assumed superior.
 - **Evidence boundary:** acceptance standard and comparison options are DEFINITION/design records; no implementation, benchmark, live permission, or quality gain is claimed.
 - **Adoption scope:** MOD-FTN-ZB acceptance and future problem-specific research forks. Final module acceptance remains user-only.
+
+
+### PI-2026-12-10-014 — Derive benchmark test cardinality from the shared scenario contract
+
+- **Category:** TESTING_AND_EVALUATION; TOOLING_AND_AUTOMATION; RESOURCE_AND_PERFORMANCE.
+- **Origin:** Run 1 / Global Cycle 56 / Research Cycle 55 / Turn 3; exact-revision CI failure in the synthetic signal-fusion benchmark.
+- **Observed friction:** The benchmark evaluator enumerated seven scenarios across two game profiles, but a test retained a literal expected count of 12. The exact-revision CI run failed with an observed count of 14. The mismatch was a stale test oracle, not a runtime simulator defect.
+- **Change:** Centralize the scenario set as `SCENARIOS`; use it in the evaluator and derive test cardinality from `len(GAMES) * len(SCENARIOS)` and `len(GAMES) * len(SCENARIOS) * len(METHODS)`. Assert each game/scenario stratum count independently.
+- **Mechanism:** One source of truth for the finite scenario set removes duplicated cardinality literals and makes the test oracle track additions/removals to the evaluator's scenario contract.
+- **Evidence:** Initial CI run `48700079103` failed on exact commit `1c7fca1a2600d1c9fbdd4a819acf39ce4d33c808` (27 passed, 1 failed; expected 12, observed 14). Corrected revision `d5c7b1c5361e582b27e41d7e2ee1ffa3aba0761c` passed GitHub Actions run `48709008179`: 28 unit tests and the six-fixture simulator command passed. Code/test blobs: `9d8eaf92c6809a2672f7b7f9efd5db9bb580deb0` / `bc0a5fb3e90e0af9fa7bdb31ea97e9ef3dc97730`.
+- **Expected benefit / metric:** Fewer stale expected-count failures after scenario-set changes; measure future scenario-change maintenance errors and test-oracle drift. No measured development-time or runtime saving is claimed.
+- **Risks / falsifiers:** If the evaluator and test import different scenario definitions, or an evaluator loop silently skips/duplicates cases while the shared constant remains unchanged, this change alone will not detect every defect. Mutation tests that skip/duplicate a loop iteration should fail the cardinality assertions.
+- **Baseline:** Duplicated literal count 12; exact CI failure.
+- **Status:** PROPOSED_FOR_EVALUATION; exact revised CI passes, but multi-change mutation testing and repeated-cycle benefit measurement remain NOT_RUN.
+- **Adoption scope:** Research benchmark only; cross-project reuse requires review.
