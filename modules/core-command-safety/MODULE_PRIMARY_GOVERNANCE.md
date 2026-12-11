@@ -136,3 +136,6 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 | 2026-12-10 | Run 1 / Cycle 40 | Research ingestion / provenance | Added claim-ledger record SCI-2026-12-10-005 for Macaroons NDSS '14 and RFC 9449; PI-2026-12-10-006 captures user-directed batched Merkle checkpoint proposal; no Merkle implementation or empirical claim promotion | Research note, source register, claim ledger, and process ledger updates; final fetch-back pending | TASK-CORE-001-D |
 
 | 2026-12-10 | Run 1 / Cycle 40 | Final repository readback | Fetch-back VERIFIED for all 17 changed paths; code, tests, research claim ledger, process candidate, queue, and footer content checks passed; exact checkout build NOT_RUN | Validator 699fb249ec88a418703e90a287973276590f8d31; grant test b0fa075ed1252be39e50c60a4364a2801d648f07; claim ledger 4dec564cc306fe1b09ee819f39a791b90ac8b51c | TASK-CORE-001-D |
+
+
+| 2026-12-10 | Run 1 / Cycle 46 | CORE-CON-007 / TASK-CORE-001-D | User selected broader scheduler; scheduler state machine and integration design defined; implementation/tests NOT_RUN | architecture/COMMAND_SCHEDULER_DESIGN.md v1.0; queue/checklist/handoff/test plan/overview/footer updated; fetch-back pending | Implement deterministic offline scheduler and mock-adapter tests |
