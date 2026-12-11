@@ -46,3 +46,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Policy disposition:** OFFLINE_DESIGN_ONLY; live game-derived haptics remain LIVE_DISABLED. This adaptation cannot bypass publisher or bridge gates.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no Overwatch-specific evaluation and no project acceptance evidence. Preserve as candidate, not promoted claim.
 - **Review:** Awaiting user/module review; no automatic acceptance.
+
+
+## ADAPT-OW2-002 — Temporal tracklet evaluation for monthly visual-effect recognition
+
+- **Source claim ID:** OW2-SRC-016; source note: `modules/overwatch-2/sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md`.
+- **Target:** MOD-OW2; offline visual-effect catalog and chronological backtest only.
+- **Source-domain claim:** The paper models object instances across video windows as temporal tracklets, represents absent/occluded frames explicitly, and evaluates overlapping windows and temporal feature fusion. Its results are dataset- and resource-dependent and do not establish a consistent universal advantage.
+- **Project adaptation (hypothesis):** Compare static per-frame detection against temporal association/tracklet methods on identical, chronologically separated Overwatch effect fixtures; retain explicit UNKNOWN/OCCLUDED states and abstention. Preserve patch/month provenance and effect identity across snapshots.
+- **Not transferred:** No Overwatch-specific detector performance, hero/effect taxonomy, window length, frame rate, patch robustness, screenshot rights, publisher authorization, or device behavior is established by the paper.
+- **Evaluation:** EXP-OW2-001; deterministic/template baseline, static detector, and temporal tracklet candidate; expanding-window monthly walk-forward; no frame/session leakage; frozen thresholds; final chronological holdout; per-hero/per-effect/per-month raw counts and adverse tails.
+- **Falsifiers:** temporal method does not improve later-month event recall/identity continuity, or increases false positives/minute, delay, calibration error, or resource cost beyond predeclared limits; unseen-hero/patch performance collapses.
+- **Evidence:** EXTERNAL source-domain support + DEFINITION/INFERRED project hypothesis. No Overwatch media, project implementation, or test result yet.
+- **Status:** PROPOSED; NOT_PROMOTED; no project-specific result.
+- **Policy:** OFFLINE_ONLY; no live capture, hidden tactical inference, GEP integration, bridge call, or device actuation.
