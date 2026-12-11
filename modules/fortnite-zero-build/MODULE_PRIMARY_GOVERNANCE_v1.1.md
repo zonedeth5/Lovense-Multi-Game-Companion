@@ -117,14 +117,14 @@ Only append dated execution records and update checkbox states here.
 - [ ] G02 — Module source manifest and clone provenance recorded.
 - [x] G03 — Module-specific instructions and brief verified.
 - [ ] G04 — Foundation, README, changelog, compatibility, and handoff verified.
-- [ ] G05 — Three-tier feature/work checklist populated.
+- [x] G05 — Three-tier feature/work checklist populated.
 - [ ] G06 — Source register and per-source policy dispositions completed.
 - [ ] G07 — Architecture overview/contracts and test plan completed.
 - [ ] G08 — Threat model, privacy, and policy assessment completed.
 - [ ] G09 — Process adaptations and claim-ledger pointers reconciled.
 - [ ] G10 — Queue dependencies and task IDs registered.
 - [ ] G11 — One-click offline POC and acceptance checks defined where blocked.
-- [ ] G12 — Architecture-overhead audit recorded.
+- [x] G12 — Architecture-overhead audit recorded.
 - [ ] G13 — Footer updated; exact readback completed.
 
 ### Append-only execution records
@@ -133,3 +133,5 @@ Only append dated execution records and update checkbox states here.
 |---|---|---|---|---|---|
 | 2026-12-10 | Run 1 / Cycle 1 | G03 | VERIFIED: module instructions and brief fetched back; primary governance, foundation, checklist, and handoff also read back | community-development fetch-back verified | Create remaining module docs |
 | 2026-12-10 | Run 1 / Cycle 2 | G01 | VERIFIED: module scope, protected boundaries, Zero Build-only semantics, and completion boundary reviewed | Successor v1.1 created; readback pending | Complete first eligible module work item |
+| 2026-12-10 | Run 1 / Cycle 2 | G05 | VERIFIED: three-tier checklist populated; first outcome decomposed into three evidence-linked child subtasks | WORK_CHECKLIST.md and FEATURE_INVENTORY.md | Continue in checklist order |
+| 2026-12-10 | Run 1 / Cycle 2 | G12 | VERIFIED: per-turn static architecture-overhead audit recorded; runtime measures explicitly NOT_RUN | ARCH-AUDIT-2026-12-10-FTNZB-002 | Continue in checklist order |
