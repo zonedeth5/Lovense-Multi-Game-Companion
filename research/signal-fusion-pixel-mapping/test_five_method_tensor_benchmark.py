@@ -1,7 +1,7 @@
 import unittest
 
 from five_method_tensor_benchmark import (
-    METHODS, common_modalities, decide, evaluate, score_candidates,
+    GAMES, METHODS, common_modalities, decide, evaluate, score_candidates,
 )
 
 
@@ -58,17 +58,22 @@ class FiveMethodTensorBenchmarkTests(unittest.TestCase):
         changed = evaluate(salt_b, cases_per_scenario=2)
         self.assertEqual(first["raw_case_results"], repeat["raw_case_results"])
         self.assertNotEqual(first["salt_commitment_sha256"], changed["salt_commitment_sha256"])
-        self.assertEqual(2 * 7 * 2 * len(METHODS), len(first["raw_case_results"]))
+        self.assertEqual(2 * 7 * len(GAMES) * len(METHODS), len(first["raw_case_results"]))
         self.assertIn("outer_product_interaction", first["paired_vs_weighted_common"])
         self.assertIn("normal_95_ci", first["paired_vs_weighted_common"]["outer_product_interaction"]["correct_accepted_delta"])
 
     def test_per_game_and_scenario_counts_are_retained(self):
         result = evaluate("33" * 32, cases_per_scenario=1)
+        expected_cases = len(GAMES) * 7
         for method in METHODS:
             counts = result["methods"][method]
-            self.assertEqual(12, counts["cases"])
+            self.assertEqual(expected_cases, counts["cases"])
             self.assertIn("overwatch_2:nominal:cases", counts)
             self.assertIn("fortnite_zero_build:domain_shift:wrong", counts)
+            for game in GAMES:
+                for scenario in ("nominal", "correlated", "missing", "noise",
+                                 "contradiction", "stale", "domain_shift"):
+                    self.assertEqual(1, counts[f"{game}:{scenario}:cases"])
 
 
 if __name__ == "__main__":
