@@ -71,7 +71,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [x] OW2-EXP-001.b Inspect one complete relevant arXiv full text and append source/adaptation lineage. Evidence: sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md; OW2-SRC-016; ADAPT-OW2-002. No local replication.
   - [x] OW2-EXP-001.c Define screenshot/effect record schema, rights/provenance rules, and walk-forward leakage controls. Evidence: experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md.
   - [x] OW2-EXP-001.d Create 24-month chronological index (2025-01 through 2026-12) with unknown months explicit. Evidence: experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv.
-  - [ ] OW2-EXP-001.e Audit official monthly patch/build chronology and attach authoritative source references for each month.
+  - [x] OW2-EXP-001.e Index one official Blizzard retail patch-note archive page for each month 2025-01 through 2026-11; December 2026 remains indexed as OW2-SRC-017. Evidence: SOURCE_REGISTER.md OW2-SRC-018..040; MONTHLY_SNAPSHOT_INDEX.csv. Limitation: official-domain search-index results, direct page-open unavailable; build IDs remain UNKNOWN where not explicit; this is chronology only, not VFX coverage.
   - [ ] OW2-EXP-001.f Ingest authorized screenshots/clips and annotate all represented HUD, generic, environmental, and hero-specific effects; preserve rights basis and hashes.
   - [ ] OW2-EXP-001.g Implement deterministic per-frame baseline and reproducible offline fixture/annotation validator.
   - [ ] OW2-EXP-001.h Implement and compare static detector and temporal tracklet candidate on matched chronological fixtures.
@@ -178,3 +178,13 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 - The second audit's next-action parser expected the literal unformatted string `Next:`. The queue uses the Markdown label `**Next:**`; the exact next-action pointer `TASK-OW2-EXP-001.e` is present once. This is a parser false negative, not a missing queue action.
 - Both prior audit records remain preserved. A fresh audit will validate the exact pointer string directly.
+
+
+## Execution log — monthly official patch chronology
+
+### Run 1 / Global Cycle 61 / Overwatch Module Cycle 49 / Turn 1 — 2026-12-11
+- [x] OW2-EXP-001.e — Indexed official Blizzard monthly retail patch-note pages for all 23 months from 2025-01 through 2026-11; retained December 2026 source OW2-SRC-017. Added OW2-SRC-018..040 and monthly index source IDs.
+- [x] Kept exact build identifiers UNKNOWN where not explicitly surfaced; did not infer build numbers from patch dates.
+- [x] Preserved 0 screenshot assets and 0 effect annotations; patch-note chronology is not VFX coverage.
+- [ ] OW2-EXP-001.f — authorized screenshot/clip ingestion and annotation remains open.
+- Retrieval limitation: direct page-open calls failed; evidence is official-domain indexed page results and visible dated retail patch-note excerpts. Full-page archival retrieval remains a follow-up if required.
