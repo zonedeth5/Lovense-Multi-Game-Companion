@@ -101,8 +101,12 @@ public final class CommandDispatchGate {
         StopTargetValidator.TargetRef target = new StopTargetValidator.TargetRef(
                 intent.targetId(), intent.targetSnapshotId(), intent.targetGeneration());
         try {
-            if (!targetValidator.validate(target, snapshot).accepted()) {
-                return DispatchResult.reject(Rejection.TARGET_REJECTED);
+            StopTargetValidator.ValidationResult targetResult = targetValidator.validate(target, snapshot);
+            if (!targetResult.accepted()) {
+                return DispatchResult.reject(
+                        targetResult.rejection() == StopTargetValidator.Rejection.TARGET_CLOCK_UNAVAILABLE
+                                ? Rejection.CLOCK_UNAVAILABLE
+                                : Rejection.TARGET_REJECTED);
             }
         } catch (RuntimeException validationFailure) {
             return DispatchResult.reject(Rejection.TARGET_REJECTED);
