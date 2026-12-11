@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 63
+  cycle: 64
   turn: "1"
-  current_step: "Run 1 / Global Cycle 63 / Research Cycle 56 / Turn 5: sensitivity protocol predeclared; exploratory uncertainty-radius and one-to-many analysis recorded; committed runner and raw-output verification remain open"
-  status: "CYCLE63_RESEARCH_SENSITIVITY_EXPLORATORY_ONLY; PROTOCOL_AND_REPORT_COMMITTED; ARCHITECTURE_AUDIT_APPENDED; RAW_RESULTS_NOT_PERSISTED; EXACT_RUNNER_AND_CI_NOT_RUN; CORE_MODULE_WORK_HELD_PENDING_FOUNDATION_COMPATIBILITY_REVIEW; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
+  current_step: "Run 1 / Global Cycle 64 / Research Cycle 57 / Turn 6: RSCH-TSA-002.c preflight found the frozen ambiguity transform under-specified; runner implementation held pending additive protocol clarification"
+  status: "CYCLE64_RESEARCH_PREFLIGHT_BLOCKED; PROTOCOL_AND_REPORT_PRESERVED; AMBIGUITY_TRANSFORM_UNDERSPECIFIED; NO_RUNNER_IMPLEMENTED; NO_TESTS_RUN; ARCHITECTURE_AUDIT_APPENDED; NO_CLAIM_PROMOTION; CORE_MODULE_WORK_HELD_PENDING_FOUNDATION_COMPATIBILITY_REVIEW; NO_LIVE_ACCESS_OR_DEVICE_ACTION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -819,3 +819,20 @@ yaml_persistence_state_footer:
       task_id: "TASK-CORE-001-D / CORE-POL-007"
       action: "Wire typed scheduler admission to StopTargetValidator and AuthorizationGrantValidator; consume the exact-action grant once at admission; preserve fail-closed rejection and offline-only tests"
       scope: "ONE BOUNDED CORE-POL-007 SLICE; NO DISPATCH WIRING, LIVE TRANSPORT, GAME/ACCOUNT ACCESS, OR DEVICE ACTUATION"
+
+  turn_6_execution:
+    task: "RSCH-TSA-002.c preflight; exact transform cannot be implemented without adding post hoc assumptions"
+    research_branch: "research/signal-fusion-pixel-mapping"
+    research_cycle: 57
+    research_turn: "6"
+    task_claim: "Governance Queue Steward; bounded protocol reproducibility inspection; 2026-12-11"
+    evidence: "STATIC_REVIEW; protocol blob c4a28b52fe2cfee00c0dfa354d117e51ab35e89; base runner blob 70bd36d6f31de641cbe30e7c50db2a6800edaac7"
+    blocker: "Protocol omits exact deterministic displacement magnitude/sign/derivation and complete distractor corrected-time construction/order"
+    changes: "Research checklist and state updated; architecture audit ARCH-AUDIT-2026-12-11-RSCH-004 appended; no runner/code/test changes"
+    verification: "Changed paths require fetch-back verification; no test execution; no simulation; no runtime/performance measurement"
+    research_intake: "Existing source and synthetic claim ledgers reviewed; no new claim added absent new evidence"
+    process_allocation: "PLANNED_ALLOCATION; actual compute telemetry unavailable"
+    safety: "OFFLINE_REPOSITORY_REVIEW_ONLY; NO_GAME_ACCOUNT_NETWORK_CAPTURE_BRIDGE_DRIVER_OR_DEVICE_ACCESS; NO_ACTUATION"
+    next_turn:
+      step: "Add protocol clarification specifying exact duplicate and distractor transform parameters; then implement RSCH-TSA-002.c runner"
+      acceptance: "Protocol amendment committed before code; exact raw matched-pair identities retained; all methods/factors share transformed fixtures; cap rejection distinct from matching failure"
