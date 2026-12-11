@@ -294,3 +294,11 @@ Append records below. Do not replace previous records.
 - Unresolved: Blizzard sources reviewed do not decide whether Overwolf GEP is authorized for this exact Overwatch 2 retail-client use or whether the proposed personal haptic outputs are permitted. The EULA's third-party-UI exception is discretionary and no specific authorization was found.
 - New child task TASK-OW2-POLICY-002: prepare a user-submittable clarification request; no external message will be sent by the agent.
 - Sources: OW2-SRC-011..013; policy assessment updated. No game, account, provider, or device was accessed; no live test or actuation occurred.
+
+
+### TASK-OW2-POLICY-002 claim — 2026-12-10
+
+- Status: CLAIMED / IN_PROGRESS; Run 1 / Cycle 45 / Turn 1.
+- Bounded slice: draft a concise, technically precise, user-submittable publisher clarification request covering Overwolf GEP authorization for the Overwatch 2 retail client and proposed self-event haptic cues; include exact scope, data categories, safeguards, and questions that permit a written yes/no/conditions response.
+- No external outreach will be sent. Draft will be stored in the Overwatch module for user review and submission.
+- Acceptance: the draft does not assert authorization, does not request approval for prohibited tactical/hidden-information features, and distinguishes platform permission from Overwolf technical support.
