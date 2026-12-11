@@ -157,7 +157,7 @@ public final class CommandDispatchGateTest {
         CommandAdmissionQueue.QueuedCommand queued = admit(fixture, "dispatch-receipt", "toy-A");
         var receipt = queued.receipt();
         var malformed = new CommandAdmissionQueue.AdmissionReceipt(
-                receipt.commandId(), "not-a-sha256", receipt.bindingDigest(), receipt.grantId(),
+                receipt.commandId(), "not-a-sha256", receipt.grantId(),
                 receipt.targetSnapshotId(), receipt.targetGeneration(),
                 receipt.grantExpiresAtMonotonicNanos(), receipt.bridgeSessionGeneration());
         var altered = new CommandAdmissionQueue.QueuedCommand(queued.intent(), malformed, queued.enqueueSequence());
