@@ -33,6 +33,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-B | P0 | Implement Stop target validator and deterministic offline tests. | COMPLETE | TASK-CORE-001-A COMPLETE | Missing/blank/unknown/stale/wildcard/duplicate targets rejected; valid explicit target accepted; 44 offline assertions and raw results retained. |
 | TASK-CORE-001-C | P0 | Implement exact-action, single-use authorization-grant validation and finite monotonic grant lifetime. | COMPLETE | TASK-CORE-001-B COMPLETE | Exact command/target/parameter grant binding; 5-second monotonic lifetime policy; atomic shared single-use replay; expiry, replay, concurrency, cache-capacity, and clock-regression tests recorded. |
 | TASK-CORE-001-D | P0 | Implement the shared bounded command scheduler, including typed admission, dispatch-time revalidation, Stop priority/pre-emption, adapter outcome normalization, and fail-closed recovery. | CLAIMED | TASK-CORE-001-C COMPLETE | Scheduler enforces v1 target/authorization gates, queue bound 32, priority/FIFO, duplicate/cooldown policy, dispatch-time receipt/target checks, serialized adapter boundary, and uncertain-delivery latch; deterministic offline tests and raw results retained. |
+| TASK-CORE-001-D-RECOVERY | P0 | Implement explicit user recovery after uncertain delivery; offline synthetic only. | CLAIMED | CORE-POL-009.a SYNTHETICALLY_CHECKED | Require re-established session, fresh validated discovery, unresolved-outcome presentation and explicit user approval; cancel old-session pending commands; never clear on reconnect/Stop acknowledgement/timeout/retry. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
@@ -695,3 +696,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Scope:** UNCERTAIN/missing outcome/adapter exception latches; ACTIVATE denied at admission and dispatch across targets; explicit grant-gated Stop remains available; same latch survives reconnect/service reconstruction; no clear API.
 - **Remaining:** explicit recovery, queue cancellation and unresolved-outcome presentation, durable restart persistence, one-in-flight concurrency, cooldown/deadline policy, and all live validation remain open/NOT_RUN.
 - **Next bounded action:** CORE-POL-009.b — design and implement the explicit user recovery state machine in offline mocks. The latch must not clear on reconnect, Stop acknowledgement, timeout, or automatic retry.
+
+
+### TASK-CORE-001-D-RECOVERY claim — Run 1 / Global Cycle 72 / Core Turn 1
+
+- **Claimant:** ChatGPT inline continuation; 2026-12-11 (exact clock time not captured).
+- **Parent:** TASK-CORE-001-D remains CLAIMED / PARTIALLY_COMPLETE; prerequisite CORE-POL-009.a is exact-commit SYNTHETICALLY_CHECKED.
+- **Bounded slice:** implement explicit recovery coordinator with fail-closed prerequisites, a one-shot RECOVERING state, fresh snapshot validation, unresolved-outcome confirmation callback, and cancellation of pending commands from older bridge-session generations.
+- **Design/plan:** `docs/superpowers/plans/2026-12-11-session-uncertainty-recovery.md`; derived from COMMAND_INTENT_CONTRACT.md §8; no change to protected contract.
+- **Expected outputs:** Java implementation/tests, exact-commit CI run, test-ledger record, checklist/handoff/queue/process/architecture/footer updates.
+- **Safety:** offline fixtures and callbacks only; no live bridge/game/account/network/device operation. Process-restart persistence and one-in-flight serialization remain separate open tasks.
