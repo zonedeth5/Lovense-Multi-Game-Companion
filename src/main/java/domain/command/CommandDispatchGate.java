@@ -161,18 +161,24 @@ public final class CommandDispatchGate {
         try {
             CommandAdapter.Outcome outcome = adapter.dispatch(intent);
             if (outcome == null) {
-                return invokedOutcome(CommandAdapter.Outcome.uncertain("ADAPTER_OUTCOME_MISSING"));
+                return invokedOutcome(CommandAdapter.Outcome.uncertain("ADAPTER_OUTCOME_MISSING"), intent, receipt);
             }
-            return invokedOutcome(outcome);
+            return invokedOutcome(outcome, intent, receipt);
         } catch (RuntimeException ambiguousFailure) {
             // Invocation began; do not retry or claim that no bytes were sent.
             return invokedOutcome(
-                    CommandAdapter.Outcome.uncertain("ADAPTER_EXCEPTION_AFTER_INVOCATION"));
+                    CommandAdapter.Outcome.uncertain("ADAPTER_EXCEPTION_AFTER_INVOCATION"), intent, receipt);
         }
     }
 
-    private DispatchResult invokedOutcome(CommandAdapter.Outcome outcome) {
-        if (outcome.state() == CommandAdapter.DeliveryState.UNCERTAIN) uncertaintyLatch.markUncertain();
+    private DispatchResult invokedOutcome(
+            CommandAdapter.Outcome outcome,
+            CommandAdmissionQueue.Intent intent,
+            CommandAdmissionQueue.AdmissionReceipt receipt) {
+        if (outcome.state() == CommandAdapter.DeliveryState.UNCERTAIN) {
+            uncertaintyLatch.markUncertain(new SessionUncertaintyLatch.UnresolvedOutcome(
+                    intent.commandId(), intent.kind(), receipt.bridgeSessionGeneration(), outcome.code()));
+        }
         return DispatchResult.invoked(outcome);
     }
 

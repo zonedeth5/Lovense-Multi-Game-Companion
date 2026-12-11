@@ -157,6 +157,25 @@ public final class CommandAdmissionQueue {
         return pending.remove(selected);
     }
 
+    /**
+     * Cancels pending commands admitted under an older bridge session.
+     * Command IDs remain reserved so cancelled work cannot be replayed.
+     */
+    public synchronized List<String> cancelStaleSessionCommands(long currentSessionGeneration) {
+        if (currentSessionGeneration < 0) {
+            throw new IllegalArgumentException("Current bridge-session generation must be nonnegative");
+        }
+        List<String> cancelled = new ArrayList<>();
+        pending.removeIf(command -> {
+            AdmissionReceipt receipt = command.receipt();
+            boolean stale = receipt == null
+                    || receipt.bridgeSessionGeneration() != currentSessionGeneration;
+            if (stale) cancelled.add(command.intent().commandId());
+            return stale;
+        });
+        return List.copyOf(cancelled);
+    }
+
     public synchronized int size() { return pending.size(); }
 
     private static int priority(Kind kind) {

@@ -3,9 +3,11 @@ package domain.command;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.LongSupplier;
 
 /** Validates one explicit Stop target against the current discovery snapshot. */
@@ -62,6 +64,52 @@ public final class StopTargetValidator {
 
     long monotonicNow() {
         return monotonicClock.getAsLong();
+    }
+
+
+    /**
+     * Validates a complete discovery snapshot for recovery, including freshness
+     * and uniqueness of every target. Empty discovery is valid: recovery itself
+     * does not issue a command or require an available toy.
+     */
+    public ValidationResult validateDiscoverySnapshot(DiscoverySnapshot snapshot) {
+        if (snapshot == null || snapshot.toyIds() == null) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_UNAVAILABLE);
+        }
+        if (!canonicalIdentifier(snapshot.snapshotId())) {
+            return ValidationResult.reject(Rejection.TARGET_NON_CANONICAL);
+        }
+        if (snapshot.generation() < 0) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_MISMATCH);
+        }
+        Set<String> seen = new HashSet<>();
+        for (String toyId : snapshot.toyIds()) {
+            if (!canonicalIdentifier(toyId)) {
+                return ValidationResult.reject(Rejection.TARGET_NON_CANONICAL);
+            }
+            if (isWildcard(toyId)) {
+                return ValidationResult.reject(Rejection.TARGET_WILDCARD_FORBIDDEN);
+            }
+            if (!seen.add(toyId)) {
+                return ValidationResult.reject(Rejection.TARGET_DUPLICATE_IN_SNAPSHOT);
+            }
+        }
+        final long now;
+        try {
+            now = monotonicClock.getAsLong();
+        } catch (RuntimeException unavailable) {
+            return ValidationResult.reject(Rejection.TARGET_CLOCK_UNAVAILABLE);
+        }
+        long ageNanos = now - snapshot.capturedAtMonotonicNanos();
+        if (ageNanos < 0 || ageNanos >= maxSnapshotAgeNanos) {
+            return ValidationResult.reject(Rejection.TARGET_SNAPSHOT_STALE);
+        }
+        return ValidationResult.accept();
+    }
+
+    private static boolean canonicalIdentifier(String value) {
+        return value != null && !value.isBlank() && value.length() <= 128
+                && value.equals(value.strip()) && !containsControlCharacter(value);
     }
 
     public ValidationResult validate(TargetRef target, DiscoverySnapshot currentSnapshot) {

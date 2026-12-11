@@ -11,9 +11,10 @@ public final class CommandAdmissionService {
     private final AuthorizationGrantValidator grantValidator;
     private final Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier;
     private final LongSupplier bridgeSessionGenerationSupplier;
-    private final CommandAdmissionQueue queue = new CommandAdmissionQueue();
+    private final CommandAdmissionQueue queue;
     private final CommandDispatchGate dispatchGate;
     private final SessionUncertaintyLatch uncertaintyLatch;
+    private final SessionRecoveryCoordinator recoveryCoordinator;
 
     public CommandAdmissionService(
             StopTargetValidator targetValidator,
@@ -21,7 +22,7 @@ public final class CommandAdmissionService {
             Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
             LongSupplier bridgeSessionGenerationSupplier) {
         this(targetValidator, grantValidator, snapshotSupplier, bridgeSessionGenerationSupplier,
-                new SessionUncertaintyLatch());
+                new SessionUncertaintyLatch(), new CommandAdmissionQueue());
     }
 
     /** Reuse the same latch instance when reconstructing this service after reconnect. */
@@ -31,15 +32,34 @@ public final class CommandAdmissionService {
             Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
             LongSupplier bridgeSessionGenerationSupplier,
             SessionUncertaintyLatch uncertaintyLatch) {
+        this(targetValidator, grantValidator, snapshotSupplier, bridgeSessionGenerationSupplier,
+                uncertaintyLatch, new CommandAdmissionQueue());
+    }
+
+    /**
+     * Share both latch and queue with the lifecycle owner when reconstructing
+     * the facade after reconnect; recovery must still see and cancel stale work.
+     */
+    public CommandAdmissionService(
+            StopTargetValidator targetValidator,
+            AuthorizationGrantValidator grantValidator,
+            Supplier<StopTargetValidator.DiscoverySnapshot> snapshotSupplier,
+            LongSupplier bridgeSessionGenerationSupplier,
+            SessionUncertaintyLatch uncertaintyLatch,
+            CommandAdmissionQueue queue) {
         this.targetValidator = Objects.requireNonNull(targetValidator, "targetValidator");
         this.grantValidator = Objects.requireNonNull(grantValidator, "grantValidator");
         this.snapshotSupplier = Objects.requireNonNull(snapshotSupplier, "snapshotSupplier");
         this.bridgeSessionGenerationSupplier =
                 Objects.requireNonNull(bridgeSessionGenerationSupplier, "bridgeSessionGenerationSupplier");
         this.uncertaintyLatch = Objects.requireNonNull(uncertaintyLatch, "uncertaintyLatch");
+        this.queue = Objects.requireNonNull(queue, "queue");
         this.dispatchGate = new CommandDispatchGate(
                 this.targetValidator, this.snapshotSupplier, this.bridgeSessionGenerationSupplier,
                 this.targetValidator::monotonicNow, this.uncertaintyLatch);
+        this.recoveryCoordinator = new SessionRecoveryCoordinator(
+                this.uncertaintyLatch, this.queue, this.targetValidator, this.snapshotSupplier,
+                this.bridgeSessionGenerationSupplier);
     }
 
     /** Submit one intent with the grant supplied for that exact user action. */
@@ -66,6 +86,12 @@ public final class CommandAdmissionService {
 
     CommandAdmissionQueue.QueuedCommand pollNext() {
         return queue.pollNext();
+    }
+
+    /** Explicitly recover only after the trusted UI presents the unresolved outcome and confirms. */
+    public SessionRecoveryCoordinator.RecoveryResult recoverSession(
+            SessionRecoveryCoordinator.ExplicitUserConfirmation confirmation) {
+        return recoveryCoordinator.recover(confirmation);
     }
 
     public int size() {
