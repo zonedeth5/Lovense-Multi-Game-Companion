@@ -148,3 +148,6 @@ Only this section is autonomously mutable. Preserve all prior rows; update check
 The focused queue test result is a local reconstruction check only. Local source/test Git-blob hashes did not match the committed file blob IDs. Therefore CORE-TST-009 is unchecked pending exact-byte branch execution; no claim is made that the committed test file passed.
 
 | 2026-12-10 | Run 1 / Cycle 48 | CORE-TST-009 | SYNTHETICALLY_CHECKED; exact committed source/test Git blob IDs matched; 5 focused scenarios passed | `command-admission-queue-cycle48-exact-byte-green.txt`; source `51b6a5036d9d73c34b19565954250f197821b62d`; test `4ead0d04d4832e69ba72008e15f50f97d35a2669` | Full branch runner CORE-TST-010, then dispatch-time scheduler integration |
+
+
+| 2026-12-10 | Run 1 / Cycle 49 | CORE-TST-010 | BLOCKED / NOT_RUN; exact remaining files retrievable via connector but not staged into local execution filesystem; runner audit found queue test main omitted | Cycle 49 audit appended to TASK_HANDOFF.md and tests/TEST_PLAN.md | Byte-preserving stage, blob-check, run full runner and queue harness |
