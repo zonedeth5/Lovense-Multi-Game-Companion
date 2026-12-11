@@ -73,3 +73,14 @@ Actual HTTPS handshake, phone endpoint, pairing/authorization, physical Stop beh
 The scheduler design and required offline acceptance matrix are recorded in `../architecture/COMMAND_SCHEDULER_DESIGN.md`. No scheduler test has run. Implementation must cover invalid target/grant rejection, single grant consumption plus dispatch-time receipt/expiry/target revalidation, queue capacity 32, Stop priority and same-target pre-emption, FIFO, duplicate IDs, activation bounds, Stop-only sentinel mapping, cooldown/deadline boundaries after policy resolution, transport outcome normalization, uncertainty latch, no replay after reconnect, explicit recovery, and concurrency limits. Use synthetic fixtures and a mock adapter only; retain raw outputs and exact source/test identities.
 
 Current evidence: design definition only. Java implementation, compilation, tests, live adapter, bridge, and device behavior remain NOT_RUN.
+
+## Scheduler admission queue execution record — Run 1 / Cycle 47
+
+- Source: `src/main/java/domain/command/CommandAdmissionQueue.java`.
+- Test: `src/test/java/domain/command/CommandAdmissionQueueTest.java`.
+- Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; Linux x86_64 container.
+- RED command: compile test without production class; exit 1 with 33 expected missing-symbol/type errors.
+- GREEN command: `javac -Xlint:all -Werror -d /tmp/core-scheduler/out src/main/java/domain/command/CommandAdmissionQueue.java src/test/java/domain/command/CommandAdmissionQueueTest.java`, then `java -ea -cp /tmp/core-scheduler/out domain.command.CommandAdmissionQueueTest`; exit 0; 5 scenarios passed; stderr empty.
+- Mutation check: adding a positive-only check for monotonic expiry caused the signed-instant test to fail as expected; mutation removed; 5-scenario suite passed again.
+- Covered: same-target Stop pre-emption, cross-target FIFO preservation, pending queue capacity 32, 33rd-command rejection, duplicate-ID reservation after dequeue, denied admission rejection, signed monotonic timestamp representation.
+- Limits: focused pair only; exact branch-wide runner and prior validators not rerun in this container; no dispatch, adapter, bridge, device, game, or account test.
