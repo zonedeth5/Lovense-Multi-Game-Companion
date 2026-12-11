@@ -246,3 +246,8 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** retain the interface as a transport-neutral contract; do not connect it to live Lovense transport in this slice. No optimization or capability reduction justified.
 - **Measurement task:** add a bounded offline dispatch-path baseline after scheduler wiring and mock transport exist; measure p50/p95 admission-to-adapter latency, queue wait, allocation/heap proxy, and one-in-flight contention under fixed synthetic load. No baseline can be measured yet.
 - **Next:** CORE-POL-007 typed admission integration; preserve dispatch-time revalidation and adapter invocation as separate later checklist items.
+
+
+## ERRATUM — Mis-targeted Cycle 62 audit write (2026-12-11)
+
+The preceding `ARCH-AUDIT-2026-12-11-CORE-001` record was accidentally appended to the default `main` branch because the branch argument was omitted during the first write. It is not evidence that the described adapter source, test, or CI run exists on `main`. The authoritative project record and artifacts are on `community-development`; use that branch for this task's evidence. This erratum preserves the mistaken append for auditability and does not authorize merging or copying the implementation to `main`.
