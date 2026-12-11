@@ -115,8 +115,8 @@ yaml_persistence_state_footer:
     key_finding: "Separate source/adaptation/promotion ledgers add provenance steps; cost not measured; do not optimize without baseline"
 
   latest_governance_migration:
-    community_development_commit: "3ef5c1d83fdde99b7edc9727d93d1d5fa8073756"
-    research_branch_commit: "b51527eac3e97095771f1ba7ee5e1bd3aa35a50b"
+    community_development_commit: "ea9d994656baec75b0b4e65b348eaa0ea4aa446d"
+    research_branch_commit: "24d44d410737570b682f488e4ade3112514bc9ce"
     overwatch_module_docs: "AGENT_INSTRUCTIONS_WORK_CHECKLIST_MODULE_PRIMARY_GOVERNANCE_UPDATED_AND_FETCHBACK_VERIFIED"
     fortnite_module: "MODULE_PATHS_NOT_FOUND; BOOTSTRAP_QUEUED_GOV-FTN-BOOTSTRAP-001"
     exact_readback: "ALL_CHANGED_PATHS_LISTED_IN_2026-12-11_HANDOFF_FETCHED_BACK"
