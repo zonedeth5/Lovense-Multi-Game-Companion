@@ -33,6 +33,7 @@ yaml_persistence_state_footer:
     fortnite_zero_build_source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; cycle 5 supplement linked"
     fortnite_zero_build_source_inventory: "modules/fortnite-zero-build/sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md"
     fortnite_zero_build_offline_poc: "modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py"
+    atomic_proof_definition_registry: "docs/governance/ATOMIC_PROOF_DEFINITION_REGISTRY.json; schema v1.0.0; registry snapshot commit dca244e9d40f84f5c510848aee6cc069c40b4b52; blob 17a3d630f3066cb1d0a7bf30d0a24bca65156bcc; 0 imported records; canonicalization/hash rules defined; exact commit-pinned pointers required; root pending first populated snapshot"
     research_fork_backlog: "docs/governance/RESEARCH_FORK_BACKLOG.md; four candidates; queue-clear gated"
     foundations_protected_from_autonomous_improvement: true
   operating_assumption:
