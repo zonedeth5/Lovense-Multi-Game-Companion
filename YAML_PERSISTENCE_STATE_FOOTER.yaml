@@ -1069,6 +1069,7 @@ yaml_persistence_state_footer:
       requirements: "c09d8be0bc9e2d09f228fd869646e1650f2b2451"
       windows_wrapper: "a116f4433d300fd904e0d9cf67252bf7baac6418"
       runner_measurement_semantics_update: "5473dcb4234e3cbb1ee84d40ee55893640d0568b"
+      runner_hash_manifest_update: "3b4d8d511e3288e20ac7ecaa4add772c586dbbcc"
       experiment_checklist_link: "b8ec3eafe880959c34f6db8c1e7512f14a635e94"
       handoff_latency_semantics_update: "87e822a66c38ea26ceace5b4d7725a764d8442ce"
       checklist: "c14c55a0c30119247e462fab03920b8c3a0508aa"
