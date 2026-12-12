@@ -412,3 +412,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture decision:** retain late fusion as the initial control; do not implement DEL-like coupled fusion until unimodal and simple late-fusion baselines exist on matched, source-grouped data. Keep roster/identity extraction excluded and all live/provider/bridge/device paths disabled.
 - **Falsifiers:** inability to obtain reliable class labels/source groups; no held-out improvement over specialist baselines; unacceptable false events/minute or temporal error; or no trustworthy cross-modal timestamp alignment.
 - **Next bounded action:** OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family before any training or model selection.
+
+
+## ARCH-AUDIT-2026-12-11-OW2-011 — Ability/effect dataset version and split audit
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1; branch `community-development`.
+- **Scope:** public dataset metadata -> version/split interpretation -> class-name taxonomy -> duplicate/source grouping requirements -> downstream detector training gate.
+- **Artifacts:** `modules/overwatch-2/experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`; asset inventory supplement; OW2-LIT-007 / OW2-SRC-059; ADAPT-OW2-009.
+- **Evidence:** EXTERNAL Roboflow project/version pages; DERIVATION of v3/v4 augmentation split arithmetic; INFERRED related-source-family grouping. No binaries or annotations inspected.
+- **Measured/verified metadata:** merged 47-class v4 lists 14,376 images with 10,354/2,730/1,292 split; v3 lists 24,730 with 20,708/2,730/1,292 and two outputs per training example; 48-class v4 lists 14,479 with 10,140/2,200/2,139. Public page class inventories differ by the `Assists` class.
+- **Architecture/experiment risk:** treating augmented v3 as an independent dataset or holdout would inflate the apparent sample count and can invalidate evaluation. The arithmetic and page note indicate training augmentation, not additional independent source recordings. Both Roboflow projects are grouped as one related source family until file-level lineage is resolved.
+- **Unmeasured/unknown:** per-class image/instance counts, class balance, annotation semantics/geometry, exact/perceptual duplicate rates, source video/match/session IDs, split leakage, and real-data detector performance.
+- **Process overhead:** public metadata audit adds no runtime pipeline stage. It adds a pre-training data-integrity gate; exact compute/storage overhead is NOT_MEASURED. This gate is justified because it prevents training/evaluation on a potentially duplicated or augmentation-expanded split.
+- **Decision:** do not train or call the dataset a validated benchmark yet. Preserve versions and originals; stage private sample and manifests; use hashes, perceptual candidates, manual review, and source-grouped split assignment before training.
+- **Falsifiers:** file-level hashes and source provenance show the projects are independent; actual annotation manifests establish coherent visual semantics and class coverage; validated grouped splits show no relevant leakage.
+- **Next:** read-only parser/duplicate audit on a private sample. No public asset download, live game, process, bridge, or device operation.
