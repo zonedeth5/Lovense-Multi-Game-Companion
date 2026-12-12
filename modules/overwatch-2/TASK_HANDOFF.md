@@ -683,3 +683,10 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - SYNTH-OW2-018 / ADAPT-OW2-013 conditionally promoted to synthetic annotation-completeness gate only.
 - Windows PowerShell, real datasets, dHash calibration, cross-version comparison, source-group inference and CI execution remain BLOCKED/NOT_VERIFIED.
 - Training remains BLOCKED.
+
+### GitHub CI verification receipt — Global Cycle 78
+- Workflow run 48919110872 / run 7; tested commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e.
+- Job synthetic-audit-tests: SUCCESS.
+- 16 repository tests PASS; Python 3.12.16; Pillow 13.0.0; py_compile PASS.
+- This verifies the repository test suite on the GitHub-hosted Linux runner at that commit. It does not verify PowerShell/Windows or real dataset exports.
+- CI blocker cleared for the repository synthetic gate; Windows and real-data blockers remain.
