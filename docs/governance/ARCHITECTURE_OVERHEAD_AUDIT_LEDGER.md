@@ -477,3 +477,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Ubuntu / Python 3.12.16 / Pillow 13.0.0; 16/16 repository tests PASS; py_compile PASS.
 - This is a synthetic CI validation only; it measures no dataset-scale resource cost and does not validate Windows PowerShell or real data.
 - Disposition: repository synthetic gate CI-VERIFIED; runtime architecture remains unchanged; real-data/training gates remain BLOCKED.
+
+## ARCH-AUDIT-2026-12-12-OW2-016 — Input contract guard
+
+- **Change:** reject non-JSON file inputs; prevent unsupported single files from masquerading as empty YOLO datasets.
+- **Evidence:** local v0.5 19/19 tests PASS; py_compile PASS; repository source/test updated; CI run 48919292509 pending at last check.
+- **Architecture:** no runtime event-stack change; remains offline dataset preflight.
+- **Promotion:** synthetic input-contract gate only; no real dataset certification.
