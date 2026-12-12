@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory=$true)][string]$OutputPath,
     [string]$ManifestPath,
     [ValidateRange(0,64)][int]$DHashMaxDistance = 4,
-    [string]$Python = "py"
+    [string]$Python = "py",
+    [switch]$Telemetry
 )
 $ErrorActionPreference = "Stop"
 $script = Join-Path $PSScriptRoot "audit_dataset.py"
@@ -20,6 +21,7 @@ $argsList = $pythonArgs + @(
     $script, "--input", (Resolve-Path -LiteralPath $InputPath).Path,
     "--output-dir", $OutputPath, "--dhash-max-distance", "$DHashMaxDistance"
 )
+if ($Telemetry) { $argsList += "--telemetry" }
 if ($ManifestPath) {
     $argsList += @("--manifest", (Resolve-Path -LiteralPath $ManifestPath).Path)
 }
