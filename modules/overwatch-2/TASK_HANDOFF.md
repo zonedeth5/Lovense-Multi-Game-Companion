@@ -658,3 +658,14 @@ Run the packaged utility on a small, privately staged sample from both v4 export
 
 ### Next bounded action
 Continue repository-side code review and test expansion only against concrete defects. Do not wait on or imply completion of Windows/private-data steps; keep them explicitly blocked.
+
+## Run 1 / Global Cycle 77 / Overwatch Module Cycle 61 / Turn 1 — parser completeness regressions
+
+- Static review found two concrete silent-failure risks: missing YOLO labels/ was not reported, and COCO annotations with missing/unknown image references were not explicitly surfaced.
+- Added LABEL_DIRECTORY_MISSING, ORPHAN_COCO_ANNOTATION, and MALFORMED_COCO_ANNOTATION diagnostics; malformed/orphan records no longer abort this parse path.
+- Added SYNTH-OW2-016 and SYNTH-OW2-017; local v0.3 test suite 17/17 PASS; py_compile PASS.
+- Package SHA-256: 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb142a310ba517b3bfb69.
+- GitHub source and tests updated; repository test file has 15 test methods. GitHub Actions lookup returned no workflow runs; CI NOT_VERIFIED.
+- ADAPT-OW2-012 conditionally promoted to synthetic parser gate only.
+- Windows, real-data audit, dHash calibration, and cross-version comparison remain BLOCKED. Training remains BLOCKED.
+- Next bounded step: inspect repository code for remaining parser edge cases and add only tests tied to reproducible defects.
