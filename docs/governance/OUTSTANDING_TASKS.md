@@ -775,3 +775,11 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **New ledger:** OW2-TEST-LEDGER-001; adaptation ADAPT-OW2-011 conditionally promoted to SYNTHETIC_POC_GATE only.
 - **Current blockers:** Windows PowerShell not run; real 47/48-class exports not available; dHash threshold uncalibrated; cross-version comparison and source-group inference not implemented; GitHub Actions execution not observed.
 - **Next code task:** inspect and test repository copy consistency, then improve source manifest validation and report schema only if a concrete regression is found. Keep training blocked.
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f3.c — Run 1 / Global Cycle 77 / Overwatch Module Cycle 61 / Turn 1
+
+- **Defects addressed:** absence of a YOLO labels/ directory was previously silent; malformed/orphan COCO annotations could be silently ignored or abort parsing. Added explicit issue records and regression tests.
+- **Local verification:** v0.3 package 17/17 tests PASS; py_compile PASS; package SHA-256 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
+- **GitHub:** updated audit_dataset.py and tests/test_audit_dataset.py; repository test file contains 15 test methods. Actions run lookup still returns no workflow runs.
+- **Ledger:** SYNTH-OW2-016/017; ADAPT-OW2-012 conditional promotion to synthetic parser gate only.
+- **Blockers unchanged:** Windows PowerShell runtime NOT_RUN; real datasets NOT_RUN; dHash threshold uncalibrated; cross-version comparison/source-group inference not implemented; training BLOCKED.
