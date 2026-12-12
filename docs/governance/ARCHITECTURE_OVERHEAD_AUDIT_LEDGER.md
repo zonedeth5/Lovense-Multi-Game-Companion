@@ -484,3 +484,9 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** local v0.5 19/19 tests PASS; py_compile PASS; repository source/test updated; CI run 48919292509 pending at last check.
 - **Architecture:** no runtime event-stack change; remains offline dataset preflight.
 - **Promotion:** synthetic input-contract gate only; no real dataset certification.
+
+## CI receipt — cycle 79 input contract guard
+
+- GitHub Actions run 48919292509 / run 9 SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- CI validates the committed parser at the tested commit only; it does not execute PowerShell or scan real datasets.
+- No runtime event-stack change; training remains blocked.
