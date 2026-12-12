@@ -351,3 +351,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Real private 47/48-class export audit — NOT_RUN.
 - [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
 - **Promotion:** synthetic input-contract gate only; training remains BLOCKED.
+
+### Cycle 79 CI receipt
+- [x] GitHub Actions run 48919292509 / run 9: SUCCESS.
+- [x] Repository suite: 17/17 PASS; Python 3.12.16 / Pillow 13.0.0.
+- [x] py_compile: PASS.
+- [ ] Windows PowerShell and real dataset audit remain NOT_RUN.
