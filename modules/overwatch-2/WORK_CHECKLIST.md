@@ -307,3 +307,15 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Calibrate dHash on manually labelled Overwatch pairs; NOT_RUN.
 - [ ] Implement cross-version comparison only after validated manifests exist.
 - **Training status:** BLOCKED; synthetic tests do not certify real dataset integrity.
+
+## Run 1 / Global Cycle 77 / Overwatch Module Cycle 61 / Turn 1 — parser completeness regressions
+
+- [x] Emit LABEL_DIRECTORY_MISSING when YOLO images exist but labels/ is absent.
+- [x] Emit ORPHAN_COCO_ANNOTATION and MALFORMED_COCO_ANNOTATION rather than silently dropping malformed COCO records.
+- [x] Local v0.3 suite: 17/17 PASS; py_compile PASS; package SHA-256 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
+- [x] Publish GitHub source and regression tests; repository test file has 15 test methods.
+- [ ] GitHub Actions execution — no runs observed.
+- [ ] Windows PowerShell execution — NOT_RUN.
+- [ ] Real private 47/48-class v4 audit — NOT_RUN.
+- [ ] dHash calibration and cross-version/source-group analysis — BLOCKED.
+- **Promotion:** ADAPT-OW2-012 synthetic parser gate only; no dataset certification or training.
