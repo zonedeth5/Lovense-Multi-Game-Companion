@@ -461,3 +461,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Promotion:** synthetic parser gate only; real export false-positive/false-negative behavior unmeasured.
 - **Resource cost:** local synthetic tests only; dataset-scale throughput/memory/I/O not measured.
 - **Disposition:** retain offline-only, read-only design; no training or runtime integration.
+
+## ARCH-AUDIT-2026-12-12-OW2-015 — Orphan YOLO label detection
+
+- **Change:** scan labels/*.txt and report files not mapped from a discovered image as ORPHAN_LABEL_FILE.
+- **Evidence:** local v0.4 18/18 tests PASS; py_compile PASS; one RED→GREEN regression sequence; GitHub source/test updated.
+- **Architecture:** remains an offline pre-training validation utility; no live event-stack dependency or runtime hop.
+- **Risk:** nested/case-variant export layouts and Windows filesystem behavior still require real platform validation.
+- **Promotion:** synthetic annotation-completeness gate only; no real dataset integrity or training readiness claim.
+- **CI:** GitHub workflow run not observed. Windows and real-data measurements NOT_RUN.
