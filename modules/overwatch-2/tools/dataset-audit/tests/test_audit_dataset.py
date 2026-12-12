@@ -146,6 +146,30 @@ class DatasetAuditTests(unittest.TestCase):
             after={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file()}
             self.assertEqual(before,after)
 
+
+    def test_yolo_missing_label_directory_is_explicit(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"data"; (root/"images/train").mkdir(parents=True)
+            (root/"images/train/a.jpg").write_bytes(b"image")
+            out=Path(d)/"out"; a.run_audit(root,out)
+            report=json.loads((out/"audit.json").read_text())
+            self.assertIn("LABEL_DIRECTORY_MISSING",[x["kind"] for x in report["issues"]])
+
+    def test_coco_orphan_and_malformed_annotations_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); (root/"frame.bin").write_bytes(b"fixture")
+            src=root/"instances.json"
+            src.write_text(json.dumps({"images":[{"id":1,"file_name":"frame.bin","width":10,"height":10}],
+                "categories":[{"id":1,"name":"Ability"}],
+                "annotations":[
+                    {"id":1,"image_id":99,"category_id":1,"bbox":[1,1,2,2]},
+                    {"id":2,"category_id":1,"bbox":[1,1,2,2]}
+                ]}))
+            out=root/"out"; a.run_audit(src,out)
+            kinds=[x["kind"] for x in json.loads((out/"audit.json").read_text())["issues"]]
+            self.assertIn("ORPHAN_COCO_ANNOTATION",kinds)
+            self.assertIn("MALFORMED_COCO_ANNOTATION",kinds)
+
     def test_manifest_shape(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"manifest.json"; p.write_text(json.dumps({"images":{"a.jpg":{"source_group":"g1"}}}))
