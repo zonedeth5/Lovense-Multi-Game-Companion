@@ -165,3 +165,15 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL public metadata + DERIVATION of augmentation/split arithmetic + INFERRED source-family grouping. Binary/annotation audit NOT_RUN; class balance and leakage status UNKNOWN.
 - **Status:** PROPOSED / NOT_PROMOTED / TRAINING_BLOCKED.
 - **Policy:** private offline research only; source binaries remain outside public Git; no production rights or publisher permission inferred.
+
+## ADAPT-OW2-010 — Conservative exact-hash and perceptual-candidate dataset audit
+
+- Source: OW2-SRC-060 / OW2-LIT-008, arXiv:2304.02296.
+- External claim: the paper uses 64-bit DCT pHash plus rotation/flip variants to detect exact and transformed duplicates and reports substantial cross-split leakage in its own geospatial dataset.
+- Project adaptation: implement immutable SHA-256 as exact-byte baseline and a cheap dHash candidate screen; preserve candidate pairs for human review; later calibrate thresholds against manually labelled Overwatch pairs and add DCT pHash/rotation-flip variants only if measured useful.
+- Important distinction: current POC dHash is not the paper's pHash method; no paper threshold or reported leakage rate is transferred.
+- Acceptance: known positive/negative pair set; precision/recall and adverse false-match examples; source-group-aware cross-split comparison; immutable raw manifest; no automatic deletion or promotion.
+- Falsifiers: candidate retrieval has unacceptable false positives/false negatives or adds no value over exact hashes for this domain.
+- Evidence: EXTERNAL method claim + DEFINITION/INFERRED project proposal. No Overwatch dataset evaluation or local replication.
+- Status: PROPOSED / NOT_PROMOTED / PARTIALLY_IMPLEMENTED_AS_DHASH_SCREEN.
+- Policy: offline private dataset audit only; no media upload or live game/bridge/device operation.
