@@ -800,3 +800,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Job synthetic-audit-tests: 16/16 repository tests PASS on Ubuntu / Python 3.12.16 / Pillow 13.0.0.
 - py_compile for audit_dataset.py and tests/test_audit_dataset.py: PASS.
 - This clears the repository CI blocker for the tested commit only. Windows PowerShell and real dataset audit remain NOT_RUN; dHash remains uncalibrated; training remains BLOCKED.
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f3.e — Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1
+
+- **Defect addressed:** arbitrary single files were treated as YOLO roots and could produce a misleading empty report.
+- **Implementation:** accept directory input for YOLO or .json file input for COCO; reject other file types.
+- **Verification:** local v0.5 19/19 tests PASS; py_compile PASS; package SHA-256 bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- **GitHub:** audit source and regression test updated; Actions run 48919292509 / run 9 IN_PROGRESS at last check.
+- **Ledger:** SYNTH-OW2-019; ADAPT-OW2-015 conditional synthetic input-contract gate.
+- **Blockers:** Windows runtime, real datasets, dHash calibration, cross-version/source-group analysis remain NOT_RUN/BLOCKED; training BLOCKED.
