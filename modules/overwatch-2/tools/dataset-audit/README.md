@@ -47,7 +47,7 @@ The output directory must be outside the input directory. The tool does not modi
 ## Optional privacy-minimized telemetry
 
 ```powershell
-.\\run_windows.ps1 -InputPath 'D:\\datasets\\ow2-v4' -OutputPath 'D:\\audit-output\\ow2-v4' -Telemetry
+.\run_windows.ps1 -InputPath 'D:\datasets\ow2-v4' -OutputPath 'D:\audit-output\ow2-v4' -Telemetry
 ```
 
 The equivalent Python flag is `--telemetry`. No network transfer occurs. Do not publish `audit.json`, CSV files, or full reports without reviewing them; those retain dataset paths and/or exact content hashes for local audit use.
