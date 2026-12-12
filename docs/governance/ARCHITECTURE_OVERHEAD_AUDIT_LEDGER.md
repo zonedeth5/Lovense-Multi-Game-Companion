@@ -397,3 +397,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Disposition: retain as core-only implementation; do not enable live transport or promote cross-module until trusted UI, provider, admission/dispatch binding, and lifecycle concurrency gates are complete.
 - Next: CORE-POL-009.c — bind snapshot session generation at admission and dispatch.
 
+
+
+## ARCH-AUDIT-2026-12-11-OW2-010 — Local detector-stack coverage and event-surface design
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1; branch `community-development`.
+- **Scope:** local media input -> region/HUD locator -> specialist visual detectors -> optional OCR/audio -> temporal event assembler -> confidence/abstention -> normalized event envelope -> mock consumer; mapped against seven documented GEP feature groups.
+- **Artifacts:** `modules/overwatch-2/poc/LOCAL_EVENT_SURFACE_SPEC.md`; source note OW2-LIT-006 / source record OW2-SRC-058; adaptations ADAPT-OW2-007 and ADAPT-OW2-008.
+- **Evidence:** STATIC_REVIEW of repository/source documents and design; USER_REPORTED killfeed summary. No new detector code, media ingestion, multimodal runtime, or benchmark executed.
+- **Coverage finding:** game_info, match_info, kill, assist, and death are only PARTIAL local candidates; roster is UNSUPPORTED; gep_internal maps only to LOCAL_HEALTH_ONLY. No FULL_PARITY claim is supportable because local media cannot recreate hidden provider state or absent events.
+- **Structural overhead:** the design preserves independent specialist detectors and a shared event assembler; it adds no product runtime hop or bridge dependency. Three documentation/claim artifacts were added this turn. Actual memory, CPU/GPU, storage, latency of the proposed stack, and implementation effort are NOT_MEASURED.
+- **Reported baseline:** user reports 76.584 ms p50 and 80.439 ms p95 for the killfeed runner. Treat as USER_REPORTED; raw per-image results and independent timing reproduction are absent. This is not an end-to-end stack measurement.
+- **Failure and provenance risks:** correlated detector errors can masquerade as independent agreement; absent frames are not negative evidence; OCR can expose player identifiers; missing/incorrect media timestamps can misorder events; a weak detector can create cascaded false events. Preserve source hash, per-detector evidence, timestamp quality, and explicit abstention.
+- **Architecture decision:** retain late fusion as the initial control; do not implement DEL-like coupled fusion until unimodal and simple late-fusion baselines exist on matched, source-grouped data. Keep roster/identity extraction excluded and all live/provider/bridge/device paths disabled.
+- **Falsifiers:** inability to obtain reliable class labels/source groups; no held-out improvement over specialist baselines; unacceptable false events/minute or temporal error; or no trustworthy cross-modal timestamp alignment.
+- **Next bounded action:** OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family before any training or model selection.
