@@ -70,7 +70,7 @@ class PrivacyTelemetryTests(unittest.TestCase):
             (root / "labels" / "train").mkdir(parents=True)
             (root / "images" / "train" / "sample.jpg").write_bytes(b"synthetic")
             (root / "labels" / "train" / "sample.txt").write_text(
-                "0 0.5 0.5 0.2 0.2\\n", encoding="utf-8"
+                "0 0.5 0.5 0.2 0.2\n", encoding="utf-8"
             )
             default_output = Path(tmp) / "default-output"
             audit.run_audit(root, default_output)
