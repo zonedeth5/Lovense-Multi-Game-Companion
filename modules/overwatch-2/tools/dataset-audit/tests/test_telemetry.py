@@ -42,6 +42,8 @@ class PrivacyTelemetryTests(unittest.TestCase):
         self.assertFalse(payload["privacy"]["raw_paths_included"])
         self.assertFalse(payload["privacy"]["content_hashes_included"])
         self.assertFalse(payload["privacy"]["cross_run_linkability"])
+        self.assertNotIn("y" * 32, encoded)
+        self.assertRegex(payload["assets"][0]["asset_id"], r"^[0-9a-f]{24}$")
 
     def test_telemetry_reconciles_counts_and_normalizes_split(self):
         rows = [
