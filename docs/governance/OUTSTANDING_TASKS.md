@@ -793,3 +793,10 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **GitHub:** audit source and tests updated; repository test file has 16 test methods; Actions run lookup still returns no runs.
 - **Ledger:** SYNTH-OW2-018; ADAPT-OW2-013 conditional synthetic promotion only.
 - **Blockers:** Windows runtime, real datasets, dHash calibration, cross-version comparison, source-group inference and CI execution remain unverified; training BLOCKED.
+
+### CI verification receipt — OW2 dataset audit POC / Run 1 / Global Cycle 78
+
+- GitHub Actions run 48919110872 (run 7), commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e: SUCCESS.
+- Job synthetic-audit-tests: 16/16 repository tests PASS on Ubuntu / Python 3.12.16 / Pillow 13.0.0.
+- py_compile for audit_dataset.py and tests/test_audit_dataset.py: PASS.
+- This clears the repository CI blocker for the tested commit only. Windows PowerShell and real dataset audit remain NOT_RUN; dHash remains uncalibrated; training remains BLOCKED.
