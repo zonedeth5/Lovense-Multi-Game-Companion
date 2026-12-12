@@ -319,3 +319,15 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Real private 47/48-class v4 audit — NOT_RUN.
 - [ ] dHash calibration and cross-version/source-group analysis — BLOCKED.
 - **Promotion:** ADAPT-OW2-012 synthetic parser gate only; no dataset certification or training.
+
+## Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1 — orphan YOLO label detection
+
+- [x] Detect label files with no corresponding image as ORPHAN_LABEL_FILE.
+- [x] Add regression test SYNTH-OW2-018; first run RED, then corrected expected-label registration and GREEN.
+- [x] Local v0.4: 18/18 tests PASS; py_compile PASS; package SHA-256 531c7c9085c279abdf84e5997cae13b2d44b945c8fd4b13a069ec4572f85d835.
+- [x] Update GitHub audit source and tests; repository test file now has 16 test methods.
+- [ ] GitHub Actions run — no runs observed.
+- [ ] Windows PowerShell execution — NOT_RUN.
+- [ ] Real private 47/48-class export audit — NOT_RUN.
+- [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
+- **Promotion:** ADAPT-OW2-013 synthetic annotation-completeness gate only; training remains BLOCKED.
