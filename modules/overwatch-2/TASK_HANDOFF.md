@@ -509,3 +509,47 @@ TASK-OW2-POC-001 / OW2-EXP-001.f2 — stage a small private subset of the killfe
 
 ### Next bounded action
 Run the PowerShell wrapper in a network-enabled Windows checkout; inspect the exact outputs, verify hashes, and record raw TP/FP/FN and p50/p95 latency. Then continue with the 47/48-class ability/effect dataset audit.
+
+
+## Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1 — local event-surface architecture
+
+### Turn-open compliance receipt
+- Current STATE_CONSTITUTION.md v1.3 fetched first from `community-development` — PASS.
+- ATOMIC_READ_MAP.md, foundational instructions v1.1, task queue, root footer, Overwatch module governance v1.0, custom instructions, checklist, prior handoff, source register, asset inventory, adaptations ledger, process-ledger index, and architecture audit inspected — PASS.
+- Protected foundations unchanged; only append-only records and new POC documentation written — PASS.
+- Task claim recorded for TASK-OW2-POC-001 follow-on; one bounded slice selected — PASS.
+- Applicable boundary: offline design/repository work only; no game/account/process/provider/network-traffic/bridge/device operation — PASS.
+- Full-text paper intake: OW2-SRC-058 / OW2-LIT-006, complete 14-page arXiv PDF inspected; no venue, peer-review confirmation, or DOI found in the inspected arXiv record — PASS.
+- One bounded objective: map the local detector stack to the seven documented GEP feature groups and define explicit coverage/abstention boundaries — PASS.
+
+### User-reported killfeed baseline update
+- User reports successful execution of the pinned Windows runner against 45 images, dataset revision `c00fbe7`, model revision `192d5a7`.
+- Reported IoU 0.50 and 0.75: TP 60, FP 6, FN 1; precision 0.9091, recall 0.9836, F1 0.9449.
+- Reported p50 76.584 ms and p95 80.439 ms; Python 3.12.10 / Windows 11.
+- Derived counts: 61 ground-truth boxes and 66 predictions.
+- Evidence remains USER_REPORTED. The summary and SHA-256 manifest were supplied, but `raw_predictions.json` and `per_image_results.csv` were not supplied for independent recalculation. Equal counts at IoU 0.50 and 0.75 require per-box IoU/matching inspection. Do not promote this to independent verification or generalization evidence.
+
+### Architecture outcome
+- Added `poc/LOCAL_EVENT_SURFACE_SPEC.md`.
+- Seven-group coverage: game_info/match_info/kill/assist/death PARTIAL; roster UNSUPPORTED; gep_internal LOCAL_HEALTH_ONLY.
+- Proposed stack: explicit local input -> region/HUD locator -> specialist visual detectors -> optional privacy-limited OCR/audio -> temporal event assembler -> late fusion/abstention -> normalized internal envelope -> mock consumer.
+- The spec explicitly rejects full GEP/API parity. It cannot recover hidden provider state or events absent from the selected media.
+- ADAPT-OW2-007 records the local multi-detector event-surface hypothesis; ADAPT-OW2-008 records the staged audio-visual temporal-localization adaptation.
+- OW2-SRC-058 / OW2-LIT-006 records the full-text DEL paper. Its benchmarks are not Overwatch; no project performance transfer is asserted.
+- No model was downloaded or trained, no media was ingested, and no multimodal code/test was run.
+
+### Architecture-overhead audit
+- ARCH-AUDIT-2026-12-11-OW2-010 appended.
+- Design preserves detector separability and late fusion as a control; no runtime hop or bridge dependency added.
+- Actual stack CPU/GPU/memory/storage/latency and implementation effort remain NOT_MEASURED. User-reported killfeed timing is not an end-to-end measurement.
+- Correlated detector errors, timestamp misalignment, missing frames, and OCR privacy leakage remain explicit risks.
+
+### Queue/checklist state
+- TASK-OW2-POC-001 remains IN_PROGRESS.
+- OW2-EXP-001.f2b remains open: user-reported success received, but raw per-image output and independent hash/metric verification are pending.
+- OW2-EXP-001.f5a local event-surface design artifact complete as DESIGN_ONLY.
+- OW2-CLAIM-005 and OW2-ARCH-001 recorded complete for this turn; no claim promoted.
+- Module remains NOT_COMPLETE; source/policy gates, core bridge dependency, and live verification are unchanged.
+
+### Next bounded action
+OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family: inspect exact class names and semantics, per-class counts, duplicate/near-duplicate overlap, source grouping, and split quality before any training/model selection.
