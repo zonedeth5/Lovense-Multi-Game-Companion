@@ -195,3 +195,13 @@ Detailed status and acceptance matrix: `experiments/OW2-EXP-001-f3_DATASET_AUDIT
 ## Research intake supplement — OW2-LIT-008
 
 The full arXiv text for “Efficient Deduplication and Leakage Detection in Large Scale Image Datasets” (arXiv:2304.02296) was inspected. It uses DCT-based perceptual hashing plus rotation/flip variants and reports leakage in the CrowdAI geospatial dataset. The Overwatch adaptation is limited to exact SHA-256 plus an uncalibrated dHash candidate screen. No paper result or threshold is transferred. Source OW2-SRC-060; adaptation ADAPT-OW2-010; detailed note: sources/OW2-LIT-008_EFFICIENT_DATASET_DEDUPLICATION.md.
+
+## Dataset audit POC v0.2 — local verification and direct source publication
+
+- Local package: OW2_ReadOnly_Dataset_Audit_POC_v0.2.zip; SHA-256 cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69.
+- Local verification: 15/15 synthetic unit/integration tests PASS; py_compile PASS.
+- Added cases: Hamming metric properties over 2,000 seeded 64-bit triplets; dHash monotonic pattern and candidate retrieval; COCO pixel-bbox normalization with/without dimensions; COCO path traversal; exact cross-split SHA-256 duplicates; invalid YOLO class/geometry; input immutability and count reconciliation.
+- Direct GitHub files: modules/overwatch-2/tools/dataset-audit/audit_dataset.py; run_windows.ps1; README.md; tests/test_audit_dataset.py. CI workflow at .github/workflows/ow2-dataset-audit-tests.yml.
+- GitHub Actions lookup: no workflow runs returned; CI NOT_VERIFIED. PowerShell Windows runtime NOT_RUN.
+- Distinction: local extracted snapshot tests do not establish GitHub source execution; repository source is committed but separately unverified.
+- Disposition: SYNTHETIC_POC_GATE_ONLY; real dataset audit and training remain BLOCKED.
