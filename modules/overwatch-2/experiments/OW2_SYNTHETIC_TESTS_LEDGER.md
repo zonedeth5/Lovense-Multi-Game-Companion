@@ -84,3 +84,15 @@ The normalized center is `(x_n+w_n/2, y_n+h_n/2)`. The fixture uses (W=100,H=200
 ## Next bounded step
 
 Perform static/source consistency checks on the repository copy and add further synthetic regression tests only where a concrete defect or uncovered invariant is identified. Do not invent real-data results to clear the blockers.
+
+## Cycle 77 regression additions
+
+| ID | Test / invariant | Method | Result | Promotion |
+|---|---|---|---|---|
+| SYNTH-OW2-016 | Missing YOLO labels directory is explicit | Synthetic images/train tree with no labels/ directory must emit LABEL_DIRECTORY_MISSING | PASS | Conditional: annotation-completeness warning |
+| SYNTH-OW2-017 | COCO orphan and malformed annotations are explicit | Annotation referencing absent image ID and annotation missing image_id must produce distinct issue types, without aborting the audit | PASS | Conditional: COCO structural validation |
+
+- Local extracted POC v0.3: 17/17 unittest cases PASS; py_compile PASS.
+- Package SHA-256: 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
+- GitHub repository test file now contains 15 test methods; GitHub Actions run lookup still returned no runs. Repository execution remains NOT_VERIFIED.
+- **Promotion boundary unchanged:** missing-label/orphan detection is promoted only as synthetic parser behavior. No real export or annotation integrity has been verified.
