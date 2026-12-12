@@ -293,3 +293,17 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-EXP-001.f3.b — run the utility on private staged 47-class and 48-class v4 exports; inspect class counts, label geometry, exact hashes, perceptual candidates, and source-group manifest.
 - [ ] OW2-EXP-001.f3.c — add cross-version comparison and leakage-group report after the single-export parser is validated on real manifests.
 - Limits: PowerShell execution NOT_RUN; real-data audit NOT_RUN; source-group inference unsupported; dHash candidates uncalibrated; no training.
+
+## Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1 — synthetic validation and GitHub source publication
+
+- [x] Refine local POC: COCO dimensions fallback, COCO path-root guard, Hamming/dHash checks, read-only invariance and reconciliation fixtures.
+- [x] Run local extracted-package tests: 15/15 PASS; py_compile PASS; package v0.2 SHA-256 cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69.
+- [x] Publish directly discoverable source files and tests under modules/overwatch-2/tools/dataset-audit/.
+- [x] Add GitHub Actions test workflow; workflow run lookup returned no runs, so CI remains NOT_VERIFIED.
+- [x] Create OW2-TEST-LEDGER-001 and ADAPT-OW2-011; promotion restricted to synthetic POC gate.
+- [ ] Verify GitHub Actions execution; no run observed.
+- [ ] Execute PowerShell wrapper on Windows; NOT_RUN.
+- [ ] Audit real private 47-class and 48-class v4 samples; NOT_RUN.
+- [ ] Calibrate dHash on manually labelled Overwatch pairs; NOT_RUN.
+- [ ] Implement cross-version comparison only after validated manifests exist.
+- **Training status:** BLOCKED; synthetic tests do not certify real dataset integrity.
