@@ -590,3 +590,35 @@ OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family: inspect 
 - Dataset family: EXPLORATORY / NOT_READY_FOR_TRAINING / NOT_A_VALIDATED_BENCHMARK.
 - TASK-OW2-POC-001 remains IN_PROGRESS; live/provider/bridge/device gates unchanged.
 - **Next bounded action:** stage a small private, user-authorized sample of both v4 datasets with split and annotation manifests; implement/run a read-only parser for class counts, label geometry, SHA-256, and duplicate candidates. If assets are unavailable, prepare only synthetic parser fixtures and keep real-data audit BLOCKED.
+
+## Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1 — read-only dataset audit utility
+
+### Turn-open compliance receipt
+- Current constitution v1.3 fetched first; atomic read map and required governance/module/queue/checklist/handoff/footer pointers reviewed — PASS.
+- Overwatch offline-only, no-live, no-bridge/device boundaries retained — PASS.
+- Task: TASK-OW2-POC-001 / OW2-EXP-001.f3.a; one bounded tool-implementation slice — PASS.
+- Full-text paper intake: OW2-LIT-008, arXiv:2304.02296; full text inspected; venue/peer-review/DOI not established — PASS.
+- Architecture overhead review: static review of data-audit path; runtime/resource measurement unavailable — PASS.
+
+### Implementation
+- Packaged OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip (SHA-256 11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f).
+- Supports one YOLO export directory or one COCO instances JSON per invocation.
+- Reports per-split image totals; per-class image/object counts and split-stratified counts; missing labels/images; malformed annotations; unknown class IDs; invalid/out-of-bounds boxes; SHA-256 exact duplicate groups; optional Pillow decode/dimensions; dHash candidate pairs; source-group coverage from explicit manifest.
+- Emits audit.json, report.md, images.csv, objects.csv, issues.csv, and perceptual_candidates.csv.
+- Includes a PowerShell wrapper, README, synthetic tests, and OW2-LIT-008 note.
+
+### Verification and limitations
+- UNIT_VERIFICATION: 5 Python unittest cases PASS; py_compile PASS; synthetic YOLO CLI smoke PASS.
+- PowerShell runtime NOT_RUN; Windows-specific behavior NOT_VERIFIED.
+- Real dataset files/annotations NOT_RUN; no binaries downloaded; no hashes of user datasets computed.
+- v0.1 does not compare separate exports/versions in one run; source groups are not inferred; dHash is not the paper's DCT pHash and its threshold is uncalibrated; quadratic candidate scan is skipped above 5,000 decodable images.
+- No input files are modified; no automatic deletion; no training.
+
+### Architecture overhead audit
+- STATIC_REVIEW: utility is an offline preflight tool, not a runtime event-pipeline stage. It adds one explicit dataset-integrity step before model training; no Lovense bridge, provider, game, or device dependency.
+- Measured overhead: test runtime only; no dataset-scale throughput, memory, storage, or PowerShell startup measurements.
+- Risk: a dHash candidate screen can miss transformed duplicates and produce false matches; only exact hashes are definitive byte identity. Preserve unknown source groups and human review.
+- Disposition: keep the tool separate from the live event stack; add cross-version comparison only after real manifests and calibrated duplicate fixtures are available.
+
+### Next bounded action
+Run the packaged utility on a small, privately staged sample from both v4 exports on Windows; return only the consolidated report/manifest, not raw images or private clips. Then add cross-version comparison based on validated manifest keys.
