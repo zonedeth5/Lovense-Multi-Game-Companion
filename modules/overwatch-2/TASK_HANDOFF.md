@@ -706,3 +706,13 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - This confirms repository synthetic behavior at the tested commit, including unsupported input-file rejection and orphan-label diagnostics.
 - Local POC v0.5 separately passes 19/19 tests.
 - Windows PowerShell and real data remain NOT_RUN; no dHash calibration or training promotion.
+
+## Cycle 80 handoff — privacy-minimized telemetry
+
+- Current bounded task: verify the opt-in telemetry implementation and regression suite.
+- Source: modules/overwatch-2/tools/dataset-audit/.
+- Current behavior: telemetry is disabled by default; --telemetry / -Telemetry creates local telemetry.json; random 256-bit per-run HMAC key is ephemeral and never exported; IDs are 96-bit truncated HMACs; raw paths, file hashes, class names, and annotation details are omitted from telemetry.
+- Tests added: SYNTH-OW2-020..025. CI execution must be confirmed before promotion.
+- Safety: no network upload, no game/account/bridge/device operation, no training.
+- Blockers: CI result pending; Windows PowerShell not run; private 47/48-class export not supplied; full audit CSV/JSON remain identifying and must not be shared without review.
+- Next step: inspect exact Actions run and job logs; repair any reproducible defect; only then promote the synthetic telemetry contract.
