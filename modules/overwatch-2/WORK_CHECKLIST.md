@@ -357,3 +357,13 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] Repository suite: 17/17 PASS; Python 3.12.16 / Pillow 13.0.0.
 - [x] py_compile: PASS.
 - [ ] Windows PowerShell and real dataset audit remain NOT_RUN.
+
+## Cycle 80 — privacy-minimized telemetry
+
+- [x] Add opt-in telemetry generator using ephemeral per-run HMAC-SHA256 key.
+- [x] Add Python CLI --telemetry and PowerShell -Telemetry switch.
+- [x] Add synthetic privacy, count-reconciliation, weak-key, and opt-in tests.
+- [x] Update CI compilation to include every test module.
+- [ ] Verify GitHub Actions run and exact test results.
+- [ ] Inspect workflow logs and fetch back every changed source/ledger.
+- [ ] Keep Windows PowerShell and private real-export execution BLOCKED until user can run locally.
