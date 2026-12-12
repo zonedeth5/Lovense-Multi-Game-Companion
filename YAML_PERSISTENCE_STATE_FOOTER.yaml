@@ -2,9 +2,9 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 78
+  cycle: 79
   turn: "1"
-  current_step: "Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1: added orphan YOLO label-file detection; local synthetic suite 18/18 PASS"
+  current_step: "Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1: rejected unsupported single-file inputs; local 19/19 tests PASS; GitHub CI 17/17 PASS"
   status: "OW2_AUDIT_POC_SYNTHETIC_AND_GITHUB_CI_GATES_VERIFIED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
@@ -54,11 +54,11 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1: local POC v0.4 passes 18/18 tests; orphan YOLO label diagnostics added; repository source/tests updated; CI run not observed; Windows and real-data audit NOT_RUN"
-    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.4 synthetic gate 18/18 PASS; orphan label diagnostics added; repository source/tests updated but CI not verified; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
+    current_task: "Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1: local POC v0.5 passes 19/19 tests; GitHub Actions run 48919292509 passes 17/17 repository tests; Windows and real-data audit NOT_RUN"
+    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
-    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.e — repository-side source consistency review and targeted regression only; preserve CI, Windows and real-data blockers"
+    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -1275,3 +1275,32 @@ yaml_persistence_state_footer:
     scope: "Repository synthetic tests only; no PowerShell/Windows or real dataset execution"
     promotion: "ADAPT-OW2-014; REPOSITORY_CI_SYNTHETIC_GATE_VERIFIED"
     remaining_blockers: "WINDOWS_POWERSHELL_NOT_RUN; REAL_EXPORTS_NOT_RUN; DHASH_UNCALIBRATED; SOURCE_GROUPS_AND_CROSS_VERSION_LINEAGE_UNKNOWN; TRAINING_BLOCKED"
+
+
+  cycle_79_execution:
+    task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.e — explicit dataset input-type contract"
+    module: "MOD-OW2"
+    module_cycle: 63
+    turn: "1"
+    package: "OW2_ReadOnly_Dataset_Audit_POC_v0.5.zip"
+    package_sha256: "bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab"
+    local_tests: "19_OF_19_PASS; PY_COMPILE_PASS"
+    new_regression: "SYNTH-OW2-019; reject non-JSON file input; YOLO requires directory; COCO requires JSON file"
+    conditional_promotion: "ADAPT-OW2-015; SYNTHETIC_INPUT_CONTRACT_GATE; ADAPT-OW2-016 CI_VERIFIED"
+    github_source_blob: "9b80f30dea7f0770141b6bb9ca169635ad6bbadf"
+    github_test_blob: "ce5848a7391d06abf0de405946d37d81f2f41a9b"
+    github_ci:
+      run_id: 48919292509
+      run_number: 9
+      tested_commit: "6f9f36dc7ca8339c233d9fd2a791bd9670379e41"
+      conclusion: "SUCCESS"
+      repository_tests: "17_OF_17_PASS"
+      environment: "Ubuntu; Python 3.12.16; Pillow 13.0.0"
+      py_compile: "PASS"
+    windows: "NOT_RUN"
+    real_dataset: "NOT_RUN; NO_USER_DATASET_FILES_READ_OR_HASHED"
+    limitations: "DHASH_THRESHOLD_UNCALIBRATED; NO_SOURCE_GROUP_INFERENCE; NO_CROSS_VERSION_COMPARISON; TRAINING_BLOCKED"
+    architecture: "OFFLINE_PRETRAINING_GATE_ONLY; NO_RUNTIME_PIPELINE_HOP; DATASET_SCALE_RESOURCE_COST_NOT_MEASURED"
+    next_turn:
+      step: "Repository source consistency review and targeted regression"
+      acceptance: "Keep promotions conditional; Windows and real-data gates remain explicit blockers"
