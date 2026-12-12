@@ -470,3 +470,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk:** nested/case-variant export layouts and Windows filesystem behavior still require real platform validation.
 - **Promotion:** synthetic annotation-completeness gate only; no real dataset integrity or training readiness claim.
 - **CI:** GitHub workflow run not observed. Windows and real-data measurements NOT_RUN.
+
+## CI verification — OW2 dataset audit POC / Run 1 / Global Cycle 78
+
+- GitHub Actions run 48919110872 / run 7 completed SUCCESS.
+- Ubuntu / Python 3.12.16 / Pillow 13.0.0; 16/16 repository tests PASS; py_compile PASS.
+- This is a synthetic CI validation only; it measures no dataset-scale resource cost and does not validate Windows PowerShell or real data.
+- Disposition: repository synthetic gate CI-VERIFIED; runtime architecture remains unchanged; real-data/training gates remain BLOCKED.
