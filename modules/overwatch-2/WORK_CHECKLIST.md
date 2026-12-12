@@ -331,3 +331,11 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Real private 47/48-class export audit — NOT_RUN.
 - [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
 - **Promotion:** ADAPT-OW2-013 synthetic annotation-completeness gate only; training remains BLOCKED.
+
+### CI receipt — Global Cycle 78
+- [x] GitHub Actions run 48919110872 / run 7: synthetic-audit-tests SUCCESS.
+- [x] Repository tests: 16/16 PASS on Ubuntu / Python 3.12.16 / Pillow 13.0.0.
+- [x] Python compile step: PASS.
+- [ ] Windows PowerShell runtime: NOT_RUN.
+- [ ] Real private 47/48-class exports: NOT_RUN.
+- [ ] dHash calibration, source-group/cross-version validation: BLOCKED.
