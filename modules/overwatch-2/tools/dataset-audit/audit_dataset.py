@@ -277,7 +277,7 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
     write_csv("objects.csv", object_rows)
     write_csv("issues.csv", issues)
     write_csv("perceptual_candidates.csv", pairs)
-    md = ["# Dataset audit report", "", f"- Input: \`{src}\`", f"- Format: {report['format']}",
+    md = ["# Dataset audit report", "", f"- Input: `{src}`", f"- Format: {report['format']}",
           f"- Images: {len(image_rows)}", f"- Objects: {len(object_rows)}",
           f"- Exact duplicate groups: {len(duplicate_groups)}", f"- Perceptual candidate pairs: {len(pairs)}",
           f"- Issues: {len(issues)}", f"- Pillow: {'available' if Image else 'not installed'}",
