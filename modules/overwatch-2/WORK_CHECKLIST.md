@@ -339,3 +339,15 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Windows PowerShell runtime: NOT_RUN.
 - [ ] Real private 47/48-class exports: NOT_RUN.
 - [ ] dHash calibration, source-group/cross-version validation: BLOCKED.
+
+## Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1 — input contract guard
+
+- [x] Reject non-JSON single-file inputs instead of treating them as YOLO directories.
+- [x] Add SYNTH-OW2-019 regression.
+- [x] Local v0.5 suite: 19/19 PASS; py_compile PASS; package SHA-256 bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- [x] Update GitHub source/test.
+- [ ] GitHub Actions run 48919292509 / run 9 — IN_PROGRESS at last check.
+- [ ] Windows PowerShell runtime — NOT_RUN.
+- [ ] Real private 47/48-class export audit — NOT_RUN.
+- [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
+- **Promotion:** synthetic input-contract gate only; training remains BLOCKED.
