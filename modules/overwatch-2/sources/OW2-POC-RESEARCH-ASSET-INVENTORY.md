@@ -231,3 +231,11 @@ The full arXiv text for “Efficient Deduplication and Leakage Detection in Larg
 - Workflow run 48919110872 / run 7, commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e.
 - Result SUCCESS; 16/16 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
 - Repository synthetic gate is CI-VERIFIED at the tested commit. Windows wrapper and real-data audit remain NOT_RUN; dHash remains uncalibrated.
+
+## Dataset audit POC v0.5 — explicit input contract
+
+- Local package: OW2_ReadOnly_Dataset_Audit_POC_v0.5.zip; SHA-256 bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- Local verification: 19/19 synthetic tests PASS; py_compile PASS.
+- New behavior: arbitrary non-JSON file inputs rejected; YOLO directory and COCO JSON input types are explicit.
+- GitHub source/test updated; workflow run 48919292509 / run 9 IN_PROGRESS at last check.
+- Promotion: synthetic input-contract gate only; Windows and real dataset remain NOT_RUN.
