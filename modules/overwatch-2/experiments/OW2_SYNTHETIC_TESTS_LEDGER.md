@@ -108,3 +108,13 @@ Perform static/source consistency checks on the repository copy and add further 
 - The initial new test failed because the expected-label set was not populated; after correcting the path-registration step, the regression test passed. This RED→GREEN sequence is retained as evidence.
 - GitHub source/test updated; repository test file now has 16 test methods. CI execution remains NOT_VERIFIED.
 - Promotion boundary: synthetic annotation-file completeness only; no real export or training readiness claim.
+
+## GitHub CI verification receipt — Run 1 / Global Cycle 78
+
+- **Workflow run:** 48919110872; run number 7; event push; commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e.
+- **Job:** synthetic-audit-tests; completed SUCCESS.
+- **Environment:** GitHub-hosted Ubuntu runner; Python 3.12.16; Pillow 13.0.0.
+- **Tests:** 16 repository test methods executed; 16 PASS; 0 FAIL.
+- **Compilation:** audit_dataset.py and tests/test_audit_dataset.py py_compile step SUCCESS.
+- **Scope:** repository copy at the run commit only. This does not execute the Windows PowerShell wrapper or audit any real Overwatch export.
+- **Promotion:** repository synthetic/CI gate VERIFIED. Real-data detector accuracy, dHash threshold, source grouping, split independence and training readiness remain NOT_PROMOTED.
