@@ -129,3 +129,13 @@ Perform static/source consistency checks on the repository copy and add further 
 - Package SHA-256: bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
 - GitHub source and test updated; workflow run 48919292509 / run 9 was IN_PROGRESS at initial check; final status pending.
 - Promotion boundary: invalid-input contract only; no dataset validation or training readiness.
+
+## GitHub CI verification receipt — Cycle 79
+
+- Workflow run 48919292509; run number 9; commit 6f9f36dc7ca8339c233d9fd2a791bd9670379e41.
+- Job synthetic-audit-tests: SUCCESS.
+- Repository tests: 17/17 PASS; Python 3.12.16; Pillow 13.0.0.
+- py_compile: PASS for audit_dataset.py and tests/test_audit_dataset.py.
+- This CI run includes SYNTH-OW2-019 (unsupported single-file input rejection) and the earlier orphan-label regression.
+- Local POC v0.5 has 19 tests; repository suite has 17 tests. Both pass in their respective environments.
+- Promotion remains limited to repository synthetic/CI gates. No Windows PowerShell or real dataset validation.
