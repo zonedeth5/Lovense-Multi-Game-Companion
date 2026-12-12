@@ -215,3 +215,12 @@ No adaptation records created by this file initialization. Existing research cla
 - **Conditional promotion:** PROMOTED_TO_REPOSITORY_CI_SYNTHETIC_GATE. This confirms the committed parser/tests pass the configured Linux CI environment at that commit.
 - **Not established:** Windows PowerShell behavior, real Roboflow export correctness, dHash precision/recall, source-group independence, cross-version lineage, or training readiness.
 - **Status:** CI_VERIFIED / SYNTHETIC_ONLY / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
+
+## ADAPT-OW2-015 — Reject unsupported single-file inputs
+
+- **Claim:** the utility must not interpret arbitrary non-JSON files as YOLO directories and emit a misleading zero-image report.
+- **Implementation:** accept a directory for YOLO or a .json file for COCO; reject other single-file inputs with an explicit ValueError.
+- **Evidence:** SYNTH-OW2-019; local v0.5 19/19 tests PASS; py_compile PASS; repository source/test updated.
+- **Conditional promotion:** PROMOTED_TO_SYNTHETIC_INPUT_CONTRACT_GATE only.
+- **Unknowns:** Windows path behavior and nonstandard COCO extensions remain unverified.
+- **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / GITHUB_CI_PENDING / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
