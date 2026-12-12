@@ -170,6 +170,21 @@ class DatasetAuditTests(unittest.TestCase):
             self.assertIn("ORPHAN_COCO_ANNOTATION",kinds)
             self.assertIn("MALFORMED_COCO_ANNOTATION",kinds)
 
+
+    def test_yolo_orphan_label_file_is_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"data"
+            (root/"images/train").mkdir(parents=True)
+            (root/"labels/train").mkdir(parents=True)
+            (root/"images/train/present.jpg").write_bytes(b"image")
+            (root/"labels/train/present.txt").write_text("")
+            (root/"labels/train/orphan.txt").write_text("0 0.5 0.5 0.2 0.2\\n")
+            out=Path(d)/"out"; a.run_audit(root,out)
+            report=json.loads((out/"audit.json").read_text())
+            orphan=[x for x in report["issues"] if x["kind"]=="ORPHAN_LABEL_FILE"]
+            self.assertEqual(len(orphan),1)
+            self.assertEqual(orphan[0]["path"],"labels/train/orphan.txt")
+
     def test_manifest_shape(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"manifest.json"; p.write_text(json.dumps({"images":{"a.jpg":{"source_group":"g1"}}}))
