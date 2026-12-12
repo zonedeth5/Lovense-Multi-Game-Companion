@@ -97,6 +97,8 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
     src, out = input_path.resolve(), output_dir.resolve()
     if not src.exists():
         raise FileNotFoundError(f"Input does not exist: {src}")
+    if src.is_file() and src.suffix.lower() != ".json":
+        raise ValueError("Input file must be a COCO instances JSON; YOLO input must be a directory")
     if out == src or src in out.parents:
         raise ValueError("Output directory must not be inside the input tree")
     out.mkdir(parents=True, exist_ok=True)
