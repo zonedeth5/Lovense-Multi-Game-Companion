@@ -669,3 +669,6 @@ Continue repository-side code review and test expansion only against concrete de
 - ADAPT-OW2-012 conditionally promoted to synthetic parser gate only.
 - Windows, real-data audit, dHash calibration, and cross-version comparison remain BLOCKED. Training remains BLOCKED.
 - Next bounded step: inspect repository code for remaining parser edge cases and add only tests tied to reproducible defects.
+
+### Checksum correction — cycle 77
+The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b`. This value supersedes the mistyped checksum in the immediately preceding cycle-77 handoff entry.
