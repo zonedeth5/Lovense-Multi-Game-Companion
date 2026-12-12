@@ -622,3 +622,39 @@ OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family: inspect 
 
 ### Next bounded action
 Run the packaged utility on a small, privately staged sample from both v4 exports on Windows; return only the consolidated report/manifest, not raw images or private clips. Then add cross-version comparison based on validated manifest keys.
+
+## Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1 — synthetic validation and direct GitHub source
+
+### Completed
+- Refined local POC with COCO dimensions fallback when Pillow is absent, COCO path traversal rejection, dHash threshold parameter correction, and additional invariant tests.
+- Local extracted POC v0.2 package SHA-256: cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69.
+- Local verification: 15/15 unittest cases PASS; py_compile PASS.
+- Published direct source files on community-development:
+  - modules/overwatch-2/tools/dataset-audit/audit_dataset.py
+  - modules/overwatch-2/tools/dataset-audit/run_windows.ps1
+  - modules/overwatch-2/tools/dataset-audit/README.md
+  - modules/overwatch-2/tools/dataset-audit/tests/test_audit_dataset.py
+  - .github/workflows/ow2-dataset-audit-tests.yml
+- Created OW2-TEST-LEDGER-001. ADAPT-OW2-011 conditionally promoted to SYNTHETIC_POC_GATE only.
+
+### Evidence separation
+- The 15/15 result applies to the locally extracted POC v0.2 snapshot.
+- The manually committed GitHub source is separately tracked. GitHub Actions lookup returned no workflow runs; therefore the repository copy is not CI-verified.
+- The PowerShell wrapper was not executed on Windows.
+- No real Roboflow exports or private dataset files were read or hashed.
+
+### Mathematical checks
+- 64-bit Hamming distance: bounds, identity, symmetry and triangle inequality checked over 2,000 seeded random triplets; these are properties of the metric definition.
+- COCO box normalization checked on a known-dimension fixture.
+- dHash monotonic gradient and byte-different/visual-same candidate behavior checked.
+- Source file SHA-256 manifests matched before and after the local audit; synthetic count reconciliation passed.
+
+### Limits and blockers
+- dHash is candidate retrieval, not semantic duplicate proof; threshold remains uncalibrated for Overwatch.
+- No source-group inference or cross-version comparison.
+- Real annotation semantics, class counts, split leakage and recording/session independence remain UNKNOWN.
+- GitHub Actions run not observed; PowerShell/Windows runtime NOT_RUN.
+- Training remains BLOCKED.
+
+### Next bounded action
+Continue repository-side code review and test expansion only against concrete defects. Do not wait on or imply completion of Windows/private-data steps; keep them explicitly blocked.
