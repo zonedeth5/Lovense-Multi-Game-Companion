@@ -267,3 +267,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Architecture boundary:** no FULL_PARITY claim. game_info/match_info/kill/assist/death are partial candidates; roster unsupported; gep_internal maps only to local pipeline health.
 - **Safety:** design and repository documentation only; no media download, live capture, game/account/process/provider access, bridge call, or device action.
 - **Next:** OW2-EXP-001.f3 — inspect dataset metadata and a representative private sample before selecting any model or training path.
+
+
+- [x] OW2-CLAIM-005 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-058; OW2-LIT-006; ADAPT-OW2-008. Full 14-page PDF inspected; venue/peer-review/DOI status not established in inspected arXiv record; adaptation NOT_PROMOTED.
+- [x] OW2-ARCH-001 — Append this turn's end-to-end architecture-overhead audit. Evidence: ARCH-AUDIT-2026-12-11-OW2-010. Static review plus user-reported killfeed latency; no independent profiling or resource measurement.
