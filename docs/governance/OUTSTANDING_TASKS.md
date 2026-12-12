@@ -737,3 +737,23 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Design finding:** no FULL GEP parity. game_info/match_info/kill/assist/death remain PARTIAL; roster UNSUPPORTED; gep_internal is local-health-only. Detector stack is offline and source-evidence-preserving.
 - **Tests/builds:** no new code, model training, multimodal runtime, or benchmark executed. Design artifact fetch-back pending at handoff time.
 - **Next bounded action:** OW2-EXP-001.f3 — inspect 47/48-class ability/effect dataset class semantics, per-class counts, duplicate overlap, source grouping, and split quality before model selection.
+
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f3 claim — Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1
+
+- **Claimant:** ChatGPT inline continuation; 2026-12-11.
+- **Bounded slice:** inspect public Roboflow metadata for OW2-SRC-050/051, inventory 47/48 class names, version chronology, split counts, augmentation metadata, and determine which audit dimensions remain blocked pending private binaries/annotations. Ingest one complete paper on visual dataset leakage and adapt its method to this dataset family.
+- **Acceptance for this slice:** cite exact public version metadata; distinguish observed facts from derived/inferred lineage; create a durable audit note; update source/adaptation lineage and handoff; do not claim per-class balance, duplicate rates, or source-group independence without underlying files.
+- **Safety:** public metadata review only; no binary download, game/account/process/provider/bridge/device operation.
+
+### TASK-OW2-POC-001 progress — Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1
+
+- **Status:** IN_PROGRESS; metadata-audit slice complete; binary/annotation audit still blocked on source assets.
+- **Verified public metadata:** OW2-SRC-050 merged v4: 14,376 images, 47 classes, 10,354/2,730/1,292 train/val/test; v3: 24,730, 20,708/2,730/1,292, two outputs per training example, brightness +/-13%; v1: 14,479, 10,425/2,751/1,303. OW2-SRC-051 duplicate v4: 14,479 images, 48 classes, 10,140/2,200/2,139; v3: 7,854, 5,594/1,512/748; v1: 615.
+- **Class inventory:** the 47-class page lists 47 names; the 48-class page adds `Assists`. Both include `Kills`, `Deaths`, and `Headshots` alongside ability-like names. Class definitions and per-class counts are not published in inspected pages.
+- **Derivation:** merged v3 training count is exactly twice merged v4 training count while validation/test counts are identical; this matches the published two-output augmentation note. v3 is not an independent source/holdout.
+- **Unknown:** actual image/annotation semantics, per-class image/object counts, exact/perceptual duplicate overlap, source recording/match/session grouping, and split leakage safety.
+- **Artifacts:** `modules/overwatch-2/experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`; `OW2-LIT-007_DATA_LEAKAGE_IN_VISUAL_DATASETS.md`; source OW2-SRC-059; adaptation ADAPT-OW2-009; asset inventory supplement.
+- **Research intake:** complete 11-page ICCV 2025 Workshop Findings paper inspected; no arXiv version or DOI found in inspected source; adaptation is not promoted and has not been locally run.
+- **Disposition:** dataset family remains EXPLORATORY / NOT_READY_FOR_TRAINING / NOT_A_VALIDATED_BENCHMARK. Keep source versions grouped until file-level lineage is checked.
+- **Next bounded action:** obtain/stage a small private, user-authorized sample of 47-class v4 and 48-class v4 with split manifests and annotation files; run a read-only parser for class counts, annotation semantics/geometry, SHA-256 and perceptual duplicate candidates. If unavailable, build only a synthetic validator specification and retain real-data audit as BLOCKED.
