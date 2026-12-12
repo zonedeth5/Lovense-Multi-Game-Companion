@@ -809,3 +809,10 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **GitHub:** audit source and regression test updated; Actions run 48919292509 / run 9 IN_PROGRESS at last check.
 - **Ledger:** SYNTH-OW2-019; ADAPT-OW2-015 conditional synthetic input-contract gate.
 - **Blockers:** Windows runtime, real datasets, dHash calibration, cross-version/source-group analysis remain NOT_RUN/BLOCKED; training BLOCKED.
+
+### CI verification receipt — cycle 79 input contract guard
+
+- GitHub Actions run 48919292509 / run 9 / commit 6f9f36dc7ca8339c233d9fd2a791bd9670379e41: SUCCESS.
+- Repository suite: 17/17 tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- This verifies the repository copy including non-JSON input rejection and orphan-label regression. Local package v0.5 separately passes 19/19 tests.
+- Remaining blockers: Windows PowerShell and real dataset runs NOT_RUN; dHash threshold uncalibrated; source groups/cross-version lineage unknown; training BLOCKED.
