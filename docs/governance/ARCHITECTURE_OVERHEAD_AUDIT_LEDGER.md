@@ -427,3 +427,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Decision:** do not train or call the dataset a validated benchmark yet. Preserve versions and originals; stage private sample and manifests; use hashes, perceptual candidates, manual review, and source-grouped split assignment before training.
 - **Falsifiers:** file-level hashes and source provenance show the projects are independent; actual annotation manifests establish coherent visual semantics and class coverage; validated grouped splits show no relevant leakage.
 - **Next:** read-only parser/duplicate audit on a private sample. No public asset download, live game, process, bridge, or device operation.
+
+## ARCH-AUDIT-2026-12-11-OW2-012 — Read-only dataset audit utility
+
+- Run/cycle/turn: Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1; branch community-development.
+- Scope: private local dataset export -> YOLO/COCO parser -> annotation validation/class counts -> SHA-256 exact identity -> optional dHash candidate retrieval -> consolidated local reports.
+- Artifacts: OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip; SHA-256 11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f; OW2-LIT-008 / OW2-SRC-060 / ADAPT-OW2-010.
+- Evidence: STATIC_REVIEW + UNIT_VERIFICATION; 5 Python tests and one synthetic CLI smoke pass. No real dataset, PowerShell, or dataset-scale runtime measurement.
+- Structural finding: audit remains a separate offline pre-training gate and adds no runtime event, capture, provider, bridge, or device hop. No product runtime architecture change.
+- Measured: small synthetic test execution only; production dataset scan time, CPU, memory, disk I/O, and output volume NOT_MEASURED.
+- Risk: dHash is a heuristic screen, not the paper's DCT pHash; threshold uncalibrated; transformed duplicates may be missed; candidate false positives require manual review. Source groups depend entirely on explicit metadata.
+- Disposition: retain read-only behavior and exact-hash baseline; no deletion or training. Cross-version comparison deferred until real manifests are available.
+- Next: execute on a small private Windows sample and measure per-image scan time and output completeness; preserve raw inputs locally.
