@@ -181,3 +181,17 @@ The earlier discovery entries OW2-SRC-050 and OW2-SRC-051 are now cross-checked 
 - No image/annotation binaries were downloaded; no exact/perceptual hashes, embeddings, or cross-version duplicate comparisons were computed.
 
 Detailed status and acceptance matrix: `experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`. Dataset leakage research: OW2-SRC-059 / OW2-LIT-007. Overall disposition remains NOT_READY_FOR_TRAINING / NOT_A_VALIDATED_BENCHMARK.
+
+## Read-only dataset audit utility POC — 2026-12-11
+
+- Package: OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip; SHA-256 11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f.
+- Contents: Python CLI for one YOLO export directory or one COCO instances JSON; Windows PowerShell wrapper; optional source-group/split manifest; JSON, Markdown, and CSV outputs; synthetic unit/smoke tests; OW2-LIT-008 note.
+- Implemented checks: per-split image totals; per-class image/object counts (including split-stratified counts in JSON); missing labels/images; malformed lines; unknown class IDs; non-finite/degenerate/out-of-bounds boxes; SHA-256 exact duplicate groups; optional Pillow image decoding/dimensions and 64-bit dHash candidate pairs; source-group coverage from explicit manifest only.
+- Limits: each export/version is audited separately in v0.1; cross-version comparison and automatic source-group inference are NOT_IMPLEMENTED. dHash is not DCT pHash; candidate threshold is configurable but uncalibrated. Quadratic dHash pair scan is skipped above 5,000 decodable images. No auto-delete.
+- Synthetic verification: 5 Python unittest cases PASS; py_compile PASS; one synthetic YOLO CLI smoke run PASS. PowerShell execution NOT_RUN; Windows behavior NOT_VERIFIED. Real Roboflow exports NOT_RUN; no images/annotations downloaded or inspected.
+- Privacy: inputs remain local; output directory must be outside the input tree; package contains no dataset media, weights, account identifiers, or player data.
+- Disposition: TOOL_POC_BUILT / SYNTHETICALLY_CHECKED / NOT_YET_REPOSITORY_SOURCE_BACKED / REAL_DATA_AUDIT_BLOCKED.
+
+## Research intake supplement — OW2-LIT-008
+
+The full arXiv text for “Efficient Deduplication and Leakage Detection in Large Scale Image Datasets” (arXiv:2304.02296) was inspected. It uses DCT-based perceptual hashing plus rotation/flip variants and reports leakage in the CrowdAI geospatial dataset. The Overwatch adaptation is limited to exact SHA-256 plus an uncalibrated dHash candidate screen. No paper result or threshold is transferred. Source OW2-SRC-060; adaptation ADAPT-OW2-010; detailed note: sources/OW2-LIT-008_EFFICIENT_DATASET_DEDUPLICATION.md.
