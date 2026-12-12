@@ -727,3 +727,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Expected artifacts:** local event-surface specification; additive handoff and architecture-audit entries; checklist/queue status update; root-footer state update.
 - **Acceptance:** each GEP group has an explicit coverage class (PARTIAL, UNSUPPORTED, or LOCAL_HEALTH_ONLY), proposed detector/source, evidence limitations, and falsifier; no claim of full API parity; no identity scraping; no live capture, game/account/process/provider calls, bridge calls, or device actuation.
 - **Safety:** offline design and repository documentation only. Existing game, policy, privacy, and bridge gates remain unchanged.
+
+
+### TASK-OW2-POC-001 progress — Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1
+
+- **Status:** IN_PROGRESS; local event-surface design slice complete; overall POC acceptance remains open.
+- **User evidence:** successful Windows killfeed baseline summary reported by user: 45 images; TP 60 / FP 6 / FN 1 at IoU 0.50 and 0.75; p50 76.584 ms; p95 80.439 ms. Evidence class USER_REPORTED. Summary and hash manifest supplied; raw predictions/per-image CSV absent, so independent metric/hash verification remains pending.
+- **Artifacts:** `modules/overwatch-2/poc/LOCAL_EVENT_SURFACE_SPEC.md`; OW2-SRC-058 / OW2-LIT-006; ADAPT-OW2-007 and ADAPT-OW2-008; ARCH-AUDIT-2026-12-11-OW2-010.
+- **Design finding:** no FULL GEP parity. game_info/match_info/kill/assist/death remain PARTIAL; roster UNSUPPORTED; gep_internal is local-health-only. Detector stack is offline and source-evidence-preserving.
+- **Tests/builds:** no new code, model training, multimodal runtime, or benchmark executed. Design artifact fetch-back pending at handoff time.
+- **Next bounded action:** OW2-EXP-001.f3 — inspect 47/48-class ability/effect dataset class semantics, per-class counts, duplicate overlap, source grouping, and split quality before model selection.
