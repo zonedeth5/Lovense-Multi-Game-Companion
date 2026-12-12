@@ -40,8 +40,17 @@ If the Python launcher `py` is unavailable, pass an explicit interpreter path:
 - `objects.csv`: normalized object geometry.
 - `issues.csv`: missing labels/images, malformed annotations, unknown class IDs, invalid/out-of-bounds boxes and unreadable images.
 - `perceptual_candidates.csv`: dHash near-match candidates. Human review required.
+- `telemetry.json`: optional privacy-minimized summary, created only with `--telemetry`.
 
-The output directory must be outside the input directory. The tool does not modify input files, delete candidates, train models, or upload media. Each export/version is audited separately. Source groups are only read from an explicit manifest; they are never inferred.
+The output directory must be outside the input directory. The tool does not modify input files, delete candidates, train models, or upload media. Telemetry is opt-in and local-only; it contains aggregate counts plus per-run HMAC-SHA256 asset IDs. A fresh random 256-bit key is generated for each run and is not written to disk, so IDs cannot be joined across runs. The telemetry file excludes raw paths, content hashes, annotation details, and class names. This is pseudonymization/data minimization, not a guarantee that all surrounding audit outputs are anonymous; keep the full audit outputs local and review them before sharing. Each export/version is audited separately. Source groups are only read from an explicit manifest; they are never inferred.
+
+## Optional privacy-minimized telemetry
+
+```powershell
+.\\run_windows.ps1 -InputPath 'D:\\datasets\\ow2-v4' -OutputPath 'D:\\audit-output\\ow2-v4' -Telemetry
+```
+
+The equivalent Python flag is `--telemetry`. No network transfer occurs. Do not publish `audit.json`, CSV files, or full reports without reviewing them; those retain dataset paths and/or exact content hashes for local audit use.
 
 ## Optional manifest
 
