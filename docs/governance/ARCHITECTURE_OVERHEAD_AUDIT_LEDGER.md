@@ -490,3 +490,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - GitHub Actions run 48919292509 / run 9 SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
 - CI validates the committed parser at the tested commit only; it does not execute PowerShell or scan real datasets.
 - No runtime event-stack change; training remains blocked.
+
+
+## ARCH-AUDIT-2026-12-12-CORE-007 — Snapshot/session binding review
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 81 / Turn 1; branch `community-development`.
+- **Scope:** typed admission and dispatch snapshot/session boundary; source files `ValidatedAdmissionPolicy.java` and `CommandDispatchGate.java`; related admission/dispatch test fixtures.
+- **Static finding:** admission reads the current session independently but does not compare it with the discovery snapshot's session generation before consuming the grant. Dispatch compares current session with the admission receipt but does not compare the fetched snapshot's own session generation with the receipt. Both paths therefore accept a structurally fresh snapshot that may have been produced by a different bridge session, if other target fields happen to match.
+- **Required guard:** admission equality check before grant consumption; dispatch equality check before adapter invocation. Legacy four-argument snapshots carry `-1` and must fail closed.
+- **Fixture implication:** current positive test helpers use the legacy constructor; migrate positive fixtures to explicit matching session generations and add unbound/mismatched negative cases. Verify grant non-consumption and zero adapter calls.
+- **Evidence:** STATIC_REVIEW / INFERRED; no runtime test or performance measurement. Expected guard cost is one scalar comparison per boundary; no measured latency/resource claim.
+- **Disposition:** no architecture rewrite. Two sequential atomic child tasks recorded in the shared queue.
+- **Next:** TASK-CORE-001-D-SESSION-SNAPSHOT-A.
