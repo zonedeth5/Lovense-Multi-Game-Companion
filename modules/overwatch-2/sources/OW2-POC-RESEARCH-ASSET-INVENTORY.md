@@ -159,3 +159,25 @@ This is a scoped user-approved project decision recorded in this cycle, not an a
 - **Local replication:** NOT_RUN.
 - **End-to-end feasibility:** NOT_PROVEN.
 - **Next task:** OW2-EXP-001.f2 — acquire a small private subset of the killfeed dataset and ONNX model, inspect files/labels, pin hashes, and run the first offline inference baseline. Then triage the 47/48-class ability datasets.
+
+
+## Metadata audit supplement — OW2-EXP-001.f3 (2026-12-11)
+
+The earlier discovery entries OW2-SRC-050 and OW2-SRC-051 are now cross-checked against their public project/version pages. This supplement does not replace the historical entries above.
+
+### Current inspected version metadata
+
+- **OW2-SRC-050 / Overwatch2Duplicate-merged:** project page displays 14,376 images and 47 classes. v1 `K&A-merged` (2026-03-07) lists 14,479 images and split 10,425/2,751/1,303. v3 `final_dataset` (2026-03-31) lists 24,730 images and split 20,708/2,730/1,292; page says two outputs per training example with brightness augmentation +/-13%. v4 `NO AUG_640` (2026-03-31) lists 14,376 images and split 10,354/2,730/1,292; auto-orient, stretch resize to 640x640, no augmentation. v4 notes say to try this unaugmented version before `final_dataset`.
+- **OW2-SRC-051 / Overwatch2Duplicate:** project page displays 14,479 images and 48 classes. v1 (2025-10-14) lists 615 images; v3 (2025-11-13) lists 7,854 images and split 5,594/1,512/748; v4 `Abilities_UPDATED` (2025-11-18) lists 14,479 images and split 10,140/2,200/2,139. v4 notes say it contains updated images regarding all classes.
+- The visible class-list difference is `Assists`: the 48-class page lists it; the 47-class merged page does not. Both list `Deaths`, `Headshots`, and `Kills` alongside ability-like names.
+- Both pages display CC BY 4.0 and have no published dataset description. These page labels do not resolve underlying game-image rights or production reuse.
+
+### Split interpretation and unresolved questions
+
+- The merged v3 training count is exactly twice the merged v4 training count (20,708 vs 10,354), while validation and test counts remain identical (2,730 and 1,292). This matches the v3 page's two-outputs-per-training-example augmentation note. Treat v3 as an augmentation variant, not an independent 24,730-image source corpus.
+- The merged v1 and 48-class v4 both list 14,479 total images, but their split counts differ; equal totals do not prove shared image content.
+- The 103-image difference between merged v1 (14,479) and merged v4 (14,376) is unexplained by the public version metadata.
+- Per-class image/object counts, annotation protocol, image exemplars, source video/match/session IDs, and split-group methodology remain unavailable from the inspected public pages.
+- No image/annotation binaries were downloaded; no exact/perceptual hashes, embeddings, or cross-version duplicate comparisons were computed.
+
+Detailed status and acceptance matrix: `experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`. Dataset leakage research: OW2-SRC-059 / OW2-LIT-007. Overall disposition remains NOT_READY_FOR_TRAINING / NOT_A_VALIDATED_BENCHMARK.
