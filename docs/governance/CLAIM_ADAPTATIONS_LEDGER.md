@@ -198,3 +198,12 @@ No adaptation records created by this file initialization. Existing research cla
 - **Conditional promotion:** PROMOTED_TO_SYNTHETIC_PARSER_GATE only. Real export behavior and complete COCO/YOLO interoperability remain unverified.
 - **Falsifiers:** valid supported export fixtures spuriously trigger these diagnostics, or malformed records still abort the audit.
 - **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / CI_NOT_VERIFIED / REAL_DATA_BLOCKED.
+
+## ADAPT-OW2-013 — Orphan YOLO label-file detection
+
+- **Claim:** a YOLO audit should detect label files with no matching image, complementing missing-label and orphan-image checks.
+- **Implementation:** build an expected label-path set from discovered images and report any labels/*.txt file outside that set as ORPHAN_LABEL_FILE.
+- **Evidence:** SYNTH-OW2-018; local v0.4 suite 18/18 PASS; py_compile PASS; initial RED test exposed and guided correction of the expected-label set population.
+- **Conditional promotion:** PROMOTED_TO_SYNTHETIC_ANNOTATION_COMPLETENESS_GATE only.
+- **Unknowns:** real Roboflow export layouts, nested directory conventions, case-sensitive filesystem differences, and Windows path behavior not verified.
+- **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / CI_NOT_VERIFIED / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
