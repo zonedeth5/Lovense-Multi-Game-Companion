@@ -1327,9 +1327,9 @@ yaml_persistence_state_footer:
       privacy_claim: "pseudonymization/data minimization only; not anonymity or certification"
     tests:
       path: "modules/overwatch-2/tools/dataset-audit/tests/test_telemetry.py"
-      blob: "649a58c40250798739866df9eeeb0c2a2d616aef"
+      blob: "b490eec6fb102cd4e60ad3019802d9c92f4f9eb1"
       cases: "SYNTH-OW2-020..025; six tests added"
-      execution: "NOT_CONFIRMED; fetch_commit_workflow_runs returned no run records; no local execution environment used"
+      execution: "NOT_CONFIRMED; latest commit de826206a3f79caca6ee24721399b29fc746dcb6 returned no workflow runs or combined statuses; no local execution environment used"
       ci_compile: "workflow updated to compile tests/*.py; execution NOT_CONFIRMED"
     ledgers:
       synthetic_tests: "modules/overwatch-2/experiments/OW2_SYNTHETIC_TESTS_LEDGER.md; SYNTH-OW2-020..025"
