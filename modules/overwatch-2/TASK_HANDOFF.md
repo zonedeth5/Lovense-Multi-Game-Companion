@@ -699,3 +699,10 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - GitHub source/test updated. Actions run 48919292509 / run 9 was IN_PROGRESS at last check.
 - ADAPT-OW2-015 conditionally promoted to synthetic input-contract gate only.
 - Windows, real dataset, dHash calibration, source-group and cross-version blockers remain open; training remains BLOCKED.
+
+### Cycle 79 GitHub CI receipt
+- Workflow run 48919292509 / run 9; commit 6f9f36dc7ca8339c233d9fd2a791bd9670379e41.
+- synthetic-audit-tests: SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- This confirms repository synthetic behavior at the tested commit, including unsupported input-file rejection and orphan-label diagnostics.
+- Local POC v0.5 separately passes 19/19 tests.
+- Windows PowerShell and real data remain NOT_RUN; no dHash calibration or training promotion.
