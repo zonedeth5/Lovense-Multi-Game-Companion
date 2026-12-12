@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 74
+  cycle: 75
   turn: "1"
-  current_step: "Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1: ability/effect dataset metadata audit and full-text leakage paper intake committed; binary audit BLOCKED"
-  status: "OW2_ABILITY_DATASET_METADATA_AUDIT_PARTIAL; CLASS_COUNTS_DUPLICATES_SOURCE_GROUPS_UNKNOWN; TRAINING_BLOCKED; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1: read-only YOLO/COCO dataset audit utility built and synthetic tests passed; real-data and Windows validation NOT_RUN"
+  status: "OW2_DATASET_AUDIT_TOOL_POC_BUILT; SYNTHETICALLY_CHECKED; REAL_DATA_AUDIT_BLOCKED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -54,8 +54,8 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1: public 47/48-class dataset version metadata audited; augmentation variant identified; real-data annotation/duplicate/source-group audit remains blocked; TASK-OW2-POC-001 IN_PROGRESS"
-    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; public metadata inspected for 47/48-class family; v3 augmentation variant distinguished from independent data; class semantics/counts, file duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
+    current_task: "Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1: read-only YOLO/COCO dataset audit POC built; 5 synthetic tests pass; real-data audit and Windows PowerShell execution remain NOT_RUN; TASK-OW2-POC-001 IN_PROGRESS"
+    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; audit utility POC built and synthetically checked; real-data labels, duplicates, source groups, and split leakage UNKNOWN; training BLOCKED"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3 — stage a small private, user-authorized sample from both v4 projects with split manifests and annotations; run read-only class/geometry/hash/duplicate audit"
@@ -137,9 +137,9 @@ yaml_persistence_state_footer:
     measurement_task: "TASK-CORE-MEASURE-001 remains deferred until uncertainty latch and mock-adapter dispatch path stabilize; p50/p95 provider/gate/queue latency and allocations remain NOT_MEASURED"
 
   current_turn_audit:
-    classification: "EXTERNAL_METADATA_REVIEW + DERIVATION + INFERRED"
-    measured_performance: "NOT_MEASURED; NO_DATASET_BINARIES_OR_ANNOTATIONS_DOWNLOADED"
-    key_finding: "47-class merged and 48-class related Roboflow pages inspected; merged v3 train count is exactly 2x v4 with unchanged val/test, consistent with augmentation; per-class counts, annotation semantics, duplicates, source groups, and split leakage remain UNKNOWN; training blocked"
+    classification: "EXTERNAL_FULL_TEXT + UNIT_VERIFICATION + STATIC_REVIEW"
+    measured_performance: "5_SYNTHETIC_UNIT_TESTS_PASS; DATASET_SCALE_PERFORMANCE_NOT_MEASURED; WINDOWS_POWERSHELL_NOT_RUN"
+    key_finding: "Read-only YOLO/COCO audit POC packaged; SHA-256 exact duplicates, annotation geometry checks, per-class/split counts, optional Pillow decode/dimensions and dHash candidates; dHash is not DCT pHash; real data, source grouping, and cross-version comparison remain unverified; training blocked"
 
   latest_governance_migration:
     community_development_commit: "6a17ed2d005b158ba6f8e55445203a99a337831a"
@@ -1170,3 +1170,25 @@ yaml_persistence_state_footer:
     next_turn:
       step: "CORE-POL-009.c — enforce discovery session binding at admission and dispatch"
       acceptance: "Unbound or mismatched DiscoverySnapshot.bridgeSessionGeneration is rejected before single-use grant consumption at admission and before adapter invocation at dispatch; exact-commit offline suite passes"
+
+
+  cycle_75_execution:
+    task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.a — read-only dataset audit utility POC"
+    module: "MOD-OW2"
+    module_cycle: 59
+    turn: "1"
+    research_intake: "OW2-SRC-060 / OW2-LIT-008; arXiv:2304.02296 full text inspected; venue/peer-review/DOI unknown; adaptation ADAPT-OW2-010 not promoted"
+    package: "OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip"
+    package_sha256: "11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f"
+    implementation: "YOLO/COCO single-export parser; class and split counts; label geometry checks; SHA-256 exact duplicate groups; optional Pillow decode/dimensions and dHash candidate pairs; manifest-supplied source groups; JSON/CSV/Markdown output; PowerShell wrapper"
+    tests: "5_UNITTESTS_PASS; PY_COMPILE_PASS; SYNTHETIC_YOLO_CLI_SMOKE_PASS"
+    windows_execution: "NOT_RUN"
+    real_dataset_audit: "NOT_RUN; NO_USER_DATASET_FILES_READ_OR_HASHED"
+    limitations: "NO_CROSS_VERSION_COMPARISON; NO_SOURCE_GROUP_INFERENCE; DHASH_THRESHOLD_UNCALIBRATED; QUADRATIC_DHASH_SCAN_SKIPPED_ABOVE_5000_IMAGES; NO_AUTO_DELETE_OR_TRAINING"
+    repository_artifacts: "OW2-SRC-060; OW2-LIT-008; ADAPT-OW2-010; asset inventory; queue; checklist; handoff; architecture audit"
+    package_delivery: "SANDBOX_FILE_AVAILABLE; SOURCE_CODE_NOT_COMMITTED_AS_REPOSITORY_FILES"
+    safety: "OFFLINE_LOCAL_DATA_AUDIT_ONLY; NO_GAME_ACCOUNT_PROVIDER_BRIDGE_OR_DEVICE_ACCESS; NO_ACTUATION"
+    architecture_overhead: "STATIC_REVIEW; NO_RUNTIME_PIPELINE_HOP; DATASET_SCALE_RESOURCE_COST_NOT_MEASURED"
+    next_turn:
+      step: "Run the packaged audit utility on a small private Windows sample from both v4 exports"
+      acceptance: "PowerShell execution succeeds; output report and hashes verified; source groups remain UNKNOWN unless supplied; no raw media upload; then scope cross-version comparison"
