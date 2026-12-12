@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -75,10 +76,20 @@ class PrivacyTelemetryTests(unittest.TestCase):
                 "0 0.5 0.5 0.2 0.2\n", encoding="utf-8"
             )
             default_output = Path(tmp) / "default-output"
-            audit.run_audit(root, default_output)
+            script = str(Path(audit.__file__))
+            default_run = subprocess.run(
+                [sys.executable, script, "--input", str(root), "--output-dir", str(default_output)],
+                capture_output=True, text=True
+            )
+            self.assertEqual(default_run.returncode, 0, default_run.stderr)
             self.assertFalse((default_output / "telemetry.json").exists())
             output = Path(tmp) / "output"
-            audit.run_audit(root, output, telemetry=True)
+            telemetry_run = subprocess.run(
+                [sys.executable, script, "--input", str(root), "--output-dir", str(output),
+                 "--telemetry"],
+                capture_output=True, text=True
+            )
+            self.assertEqual(telemetry_run.returncode, 0, telemetry_run.stderr)
             telemetry_path = output / "telemetry.json"
             self.assertTrue(telemetry_path.is_file())
             payload = json.loads(telemetry_path.read_text(encoding="utf-8"))
