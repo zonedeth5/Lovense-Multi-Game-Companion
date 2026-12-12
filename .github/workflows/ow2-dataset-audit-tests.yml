@@ -29,4 +29,4 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Compile Python sources
         working-directory: modules/overwatch-2/tools/dataset-audit
-        run: python -m py_compile audit_dataset.py tests/test_audit_dataset.py
+        run: python -m py_compile audit_dataset.py tests/*.py
