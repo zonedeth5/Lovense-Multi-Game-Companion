@@ -189,3 +189,12 @@ No adaptation records created by this file initialization. Existing research cla
 - **Falsifiers:** failures on known fixtures, source mutation, count reconciliation errors, false classification of COCO pixel boxes, or unsafe path resolution.
 - **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / REAL_DATA_BLOCKED.
 - **Implementation:** repository source under modules/overwatch-2/tools/dataset-audit/; test ledger modules/overwatch-2/experiments/OW2_SYNTHETIC_TESTS_LEDGER.md.
+
+## ADAPT-OW2-012 — Explicit missing-label and orphan-annotation diagnostics
+
+- **Claim:** the audit should not silently treat a YOLO export without a labels/ directory as a complete zero-object dataset, and should not silently discard COCO annotations whose image references are absent or malformed.
+- **Implementation:** emit LABEL_DIRECTORY_MISSING for a YOLO root without labels/; emit ORPHAN_COCO_ANNOTATION or MALFORMED_COCO_ANNOTATION for COCO records that cannot be associated with a valid image reference.
+- **Evidence:** SYNTH-OW2-016 and SYNTH-OW2-017; local POC v0.3 tests PASS; repository source and regression tests committed.
+- **Conditional promotion:** PROMOTED_TO_SYNTHETIC_PARSER_GATE only. Real export behavior and complete COCO/YOLO interoperability remain unverified.
+- **Falsifiers:** valid supported export fixtures spuriously trigger these diagnostics, or malformed records still abort the audit.
+- **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / CI_NOT_VERIFIED / REAL_DATA_BLOCKED.
