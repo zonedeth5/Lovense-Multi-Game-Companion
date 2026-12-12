@@ -177,3 +177,15 @@ No adaptation records created by this file initialization. Existing research cla
 - Evidence: EXTERNAL method claim + DEFINITION/INFERRED project proposal. No Overwatch dataset evaluation or local replication.
 - Status: PROPOSED / NOT_PROMOTED / PARTIALLY_IMPLEMENTED_AS_DHASH_SCREEN.
 - Policy: offline private dataset audit only; no media upload or live game/bridge/device operation.
+
+## ADAPT-OW2-011 — Conditional synthetic correctness gate for offline dataset audit
+
+- **Source:** OW2-TEST-LEDGER-001 / SYNTH-OW2-001..015.
+- **Claim:** the local audit POC passes 15 synthetic unit/integration tests, including a known SHA-256 vector, 64-bit Hamming metric properties, COCO bbox normalization, exact duplicate grouping, dHash candidate retrieval, path-boundary checks, read-only source invariance, and count reconciliation.
+- **Evidence class:** DERIVATION + SYNTHETIC + UNIT_VERIFICATION.
+- **Mathematical basis:** 64-bit Hamming distance is a metric by its coordinate-wise mismatch definition; 2,000 seeded triplets test implementation conformance. COCO normalization is tested on a known-dimension fixture.
+- **Conditional promotion:** PROMOTED_TO_SYNTHETIC_POC_GATE only. This does not promote dHash as a validated duplicate detector, does not certify real dataset integrity, and does not authorize training.
+- **Non-promotion conditions:** real Overwatch precision/recall unknown; dHash threshold uncalibrated; source groups/cross-version lineage unknown; Windows PowerShell unexecuted; GitHub Actions run not observed.
+- **Falsifiers:** failures on known fixtures, source mutation, count reconciliation errors, false classification of COCO pixel boxes, or unsafe path resolution.
+- **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / REAL_DATA_BLOCKED.
+- **Implementation:** repository source under modules/overwatch-2/tools/dataset-audit/; test ledger modules/overwatch-2/experiments/OW2_SYNTHETIC_TESTS_LEDGER.md.
