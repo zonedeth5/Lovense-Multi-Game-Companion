@@ -257,3 +257,13 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - **Execution status:** runner committed; downloads and inference NOT_RUN in this session because external host resolution is unavailable. No performance result claimed.
 - **Safety:** offline files and local CPU inference only; no game process, account, provider, bridge, or device access.
 - **Next:** run `pwsh -File modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1` from a network-enabled Windows checkout.
+
+
+## Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1 — local event-surface architecture
+
+- [x] OW2-EXP-001.f5a — define the offline local multi-detector event-surface and seven-group GEP coverage matrix. Evidence: `poc/LOCAL_EVENT_SURFACE_SPEC.md`; ADAPT-OW2-007. Status is DESIGN_ONLY, not implementation or parity verification.
+- [ ] OW2-EXP-001.f2b — user-run pinned killfeed baseline execution and raw-output audit. **USER_REPORTED_SUCCESS:** summary reports 45 images, TP 60 / FP 6 / FN 1 at IoU 0.50 and 0.75, p50 76.584 ms, p95 80.439 ms; manifest supplied. Raw predictions and per-image CSV were not supplied for independent recalculation; keep this item open.
+- [ ] OW2-EXP-001.f3 — audit the related 47/48-class ability/effect dataset versions: exact class names/counts, annotation semantics, duplicates/near-duplicates, source grouping, and split quality before any training.
+- **Architecture boundary:** no FULL_PARITY claim. game_info/match_info/kill/assist/death are partial candidates; roster unsupported; gep_internal maps only to local pipeline health.
+- **Safety:** design and repository documentation only; no media download, live capture, game/account/process/provider access, bridge call, or device action.
+- **Next:** OW2-EXP-001.f3 — inspect dataset metadata and a representative private sample before selecting any model or training path.
