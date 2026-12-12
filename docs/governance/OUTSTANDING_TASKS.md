@@ -766,3 +766,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Verification: 5 unittest cases PASS; Python syntax compilation PASS; synthetic YOLO CLI smoke PASS. PowerShell and real-data runs NOT_RUN.
 - Implementation boundary: inputs read-only; no media upload, auto-delete, model training, live game/account/provider/bridge/device access. v0.1 audits one export per invocation; cross-version comparison is deferred.
 - Status: TOOL_POC_BUILT / SYNTHETICALLY_CHECKED; parent TASK-OW2-POC-001 remains IN_PROGRESS; real-data acceptance still open.
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f3.b — Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1
+
+- **Completed locally:** refined the audit POC, corrected COCO pixel-box normalization when Pillow is unavailable, rejected COCO paths escaping the input root, corrected the dHash threshold argument path, and added synthetic invariants.
+- **Local verification:** 15/15 unit tests PASS; Python syntax compilation PASS; local v0.2 package SHA-256 cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69.
+- **GitHub source:** audit_dataset.py, run_windows.ps1, README.md, tests/test_audit_dataset.py, and a CI workflow committed on community-development. Repository CI run lookup returned no workflow runs; GitHub-source execution is NOT_VERIFIED.
+- **New ledger:** OW2-TEST-LEDGER-001; adaptation ADAPT-OW2-011 conditionally promoted to SYNTHETIC_POC_GATE only.
+- **Current blockers:** Windows PowerShell not run; real 47/48-class exports not available; dHash threshold uncalibrated; cross-version comparison and source-group inference not implemented; GitHub Actions execution not observed.
+- **Next code task:** inspect and test repository copy consistency, then improve source manifest validation and report schema only if a concrete regression is found. Keep training blocked.
