@@ -1338,7 +1338,7 @@ yaml_persistence_state_footer:
       handoff: "modules/overwatch-2/TASK_HANDOFF.md"
     repository_commits:
       source: "df5df40d49bae5c2af4e6c4bc8ddcfe2b06d0ade"
-      tests: "e97524a544d9f2e20dd4a4571851cad7930cd01e"
+      tests: "bcddd258d2736726e7dff336729ad336e7e5b9b5"
       wrapper: "6c152133b1e737097a06b93bea4c3d6ccb007020"
       workflow: "23ad64b3fe043a08402bb90c67897b9abd6d16f9"
       readme: "fb76ba5a61fef4d82eddc8b171dbf9c2c034919b"
