@@ -23,6 +23,7 @@ class PrivacyTelemetryTests(unittest.TestCase):
         one = audit.build_privacy_telemetry(rows, [], 2, 0, 0, salt=b"x" * 32)
         two = audit.build_privacy_telemetry(rows, [], 2, 0, 0, salt=b"x" * 32)
         self.assertEqual(one["assets"][0]["asset_id"], two["assets"][0]["asset_id"])
+        self.assertEqual(len(one["assets"][0]["asset_id"]), 24)
 
     def test_telemetry_excludes_paths_hashes_and_issue_details(self):
         rows = [{"path": "/private/user/dataset/images/train/secret-frame.png",
@@ -71,6 +72,9 @@ class PrivacyTelemetryTests(unittest.TestCase):
             (root / "labels" / "train" / "sample.txt").write_text(
                 "0 0.5 0.5 0.2 0.2\\n", encoding="utf-8"
             )
+            default_output = Path(tmp) / "default-output"
+            audit.run_audit(root, default_output)
+            self.assertFalse((default_output / "telemetry.json").exists())
             output = Path(tmp) / "output"
             audit.run_audit(root, output, telemetry=True)
             telemetry_path = output / "telemetry.json"
