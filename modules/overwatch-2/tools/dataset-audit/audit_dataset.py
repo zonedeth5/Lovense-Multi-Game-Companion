@@ -194,6 +194,7 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
             issues.append({"path": str(root), "kind": "LABEL_DIRECTORY_MISSING",
                            "detail": "No labels/ directory found; annotation completeness cannot be assessed"})
         images = sorted(p for p in image_root.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
+        expected_labels = set()
         for path in images:
             rel = path.relative_to(root).as_posix()
             split = split_from_path(path, root)
@@ -201,6 +202,7 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
             if label_root:
                 try:
                     label = label_root / path.relative_to(image_root).with_suffix(".txt")
+                    expected_labels.add(label.resolve())
                 except ValueError:
                     pass
             anns = []
@@ -221,6 +223,12 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
             elif label_root:
                 issues.append({"path": rel, "kind": "MISSING_LABEL_FILE", "detail": str(label)})
             register_image(path, rel, split, anns)
+        if label_root:
+            for label_file in label_root.rglob("*.txt"):
+                if label_file.resolve() not in expected_labels:
+                    issues.append({"path": label_file.relative_to(root).as_posix(),
+                                   "kind": "ORPHAN_LABEL_FILE",
+                                   "detail": "Label file has no matching image file"})
 
     exact = defaultdict(list)
     for row in image_records:
