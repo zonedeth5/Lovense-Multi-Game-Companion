@@ -151,3 +151,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL paper-domain evidence + DEFINITION/INFERRED project hypothesis. Full text inspected; no local replication or Overwatch-specific evaluation.
 - **Status:** PROPOSED / NOT_PROMOTED / NOT_IMPLEMENTED.
 - **Policy:** OFFLINE_ONLY; audio branch remains conditional on purpose-specific media rights and retention review; no live capture, provider call, bridge call, or device actuation.
+
+
+## ADAPT-OW2-009 — Non-destructive duplicate and split-leakage audit before ability-detector training
+
+- **Source claims:** OW2-SRC-050 and OW2-SRC-051 public Roboflow version metadata; OW2-SRC-059 / OW2-LIT-007 full-text leakage taxonomy and retrieval method.
+- **Project observation:** the 47-class merged project exposes 14,376 current images and four versions; its v3 augmentation-expanded training count is exactly twice v4 while validation/test counts are unchanged. The related 48-class project exposes 14,479 images and four versions, with an added `Assists` class. Neither public page exposes per-class counts, annotation definitions, or source-group split methodology.
+- **Adaptation:** keep all source versions as one related candidate family until cross-version exact/perceptual/embedding comparisons establish otherwise. Parse immutable manifests, hash files, group exact duplicates, generate candidate near-duplicate pairs, inspect them, then create source-recording/match/session-grouped splits before training. Report class counts and label quality from the actual annotations, not page-level image totals.
+- **Split interpretation:** the merged v3 count is augmentation-expanded and not an independent 24,730-image source corpus. Do not compare v3 against v4 as independent data or holdout.
+- **Assumptions/counterevidence:** same owner/workspace prefix and related names imply likely source-family relationship but do not prove file overlap. Equal image totals across separate projects do not prove identical contents. pHash/dHash and embeddings produce candidates, not semantic proof; thresholds must be calibrated on known pairs.
+- **Acceptance:** actual source archives/manifests inspected; per-class image and instance counts computed; annotation class IDs and box validity checked; exact SHA-256 duplicates and reviewed near-duplicate groups recorded across versions; source IDs recovered where possible; no duplicate/source group crosses splits; a sealed source-grouped holdout created; raw audit manifest retained.
+- **Falsifiers:** source lineage is independent and verified by hashes/provenance; no duplicate leakage found after a sufficiently sensitive and validated audit; or class definitions cannot be recovered well enough to create reliable labels.
+- **Evidence:** EXTERNAL public metadata + DERIVATION of augmentation/split arithmetic + INFERRED source-family grouping. Binary/annotation audit NOT_RUN; class balance and leakage status UNKNOWN.
+- **Status:** PROPOSED / NOT_PROMOTED / TRAINING_BLOCKED.
+- **Policy:** private offline research only; source binaries remain outside public Git; no production rights or publisher permission inferred.
