@@ -139,3 +139,19 @@ Perform static/source consistency checks on the repository copy and add further 
 - This CI run includes SYNTH-OW2-019 (unsupported single-file input rejection) and the earlier orphan-label regression.
 - Local POC v0.5 has 19 tests; repository suite has 17 tests. Both pass in their respective environments.
 - Promotion remains limited to repository synthetic/CI gates. No Windows PowerShell or real dataset validation.
+
+## Cycle 80 — privacy-minimized telemetry tests
+
+| ID | Test / invariant | Method | Result | Promotion |
+|---|---|---|---|---|
+| SYNTH-OW2-020 | Fresh per-run HMAC key prevents direct cross-run asset-ID linkage | Generate telemetry twice for the same relative path with independent generated keys; require different IDs and run IDs | CI PENDING | Conditional |
+| SYNTH-OW2-021 | Fixed-key HMAC determinism and 96-bit output shape | Use a fixed test-only key; require stable 24-hex-character ID | CI PENDING | Conditional |
+| SYNTH-OW2-022 | Telemetry excludes raw paths, content hashes, and issue details | Serialize telemetry and assert forbidden source strings are absent | CI PENDING | Conditional |
+| SYNTH-OW2-023 | Aggregate counts reconcile and split/status values are normalized | Compare synthetic image/object/issue totals and reject arbitrary split/status strings | CI PENDING | Conditional |
+| SYNTH-OW2-024 | Weak salts are rejected | Require a minimum 16-byte supplied test key | CI PENDING | Conditional |
+| SYNTH-OW2-025 | Telemetry is opt-in and local-only | Default run creates no telemetry file; opt-in run writes telemetry with no input root path | CI PENDING | Conditional |
+
+- Implementation: modules/overwatch-2/tools/dataset-audit/audit_dataset.py; CLI --telemetry; PowerShell -Telemetry.
+- Privacy design: per-run random 256-bit HMAC-SHA256 key; only 96-bit pseudonymous asset IDs emitted; key is not persisted; no raw path, content hash, class name, or annotation detail in telemetry.json; no network transfer.
+- Evidence boundary: source committed; tests added; CI execution not yet confirmed at ledger append time. This does not anonymize the full local audit outputs (audit.json and CSVs), which intentionally retain exact audit identifiers. Keep those local.
+- Promotion boundary: proposal only until exact GitHub CI run succeeds; even then, promote only the synthetic telemetry contract, not privacy certification or real-world anonymity.
