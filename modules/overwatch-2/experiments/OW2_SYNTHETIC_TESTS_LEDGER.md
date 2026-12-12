@@ -118,3 +118,14 @@ Perform static/source consistency checks on the repository copy and add further 
 - **Compilation:** audit_dataset.py and tests/test_audit_dataset.py py_compile step SUCCESS.
 - **Scope:** repository copy at the run commit only. This does not execute the Windows PowerShell wrapper or audit any real Overwatch export.
 - **Promotion:** repository synthetic/CI gate VERIFIED. Real-data detector accuracy, dHash threshold, source grouping, split independence and training readiness remain NOT_PROMOTED.
+
+## Cycle 79 regression addition
+
+| ID | Test / invariant | Method | Result | Promotion |
+|---|---|---|---|---|
+| SYNTH-OW2-019 | Unsupported single-file input is rejected | Pass a non-JSON file as input and require a clear ValueError instead of a misleading empty YOLO report | PASS | Conditional: input-contract guard |
+
+- Local extracted POC v0.5: 19/19 unittest cases PASS; py_compile PASS.
+- Package SHA-256: bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- GitHub source and test updated; workflow run 48919292509 / run 9 was IN_PROGRESS at initial check; final status pending.
+- Promotion boundary: invalid-input contract only; no dataset validation or training readiness.
