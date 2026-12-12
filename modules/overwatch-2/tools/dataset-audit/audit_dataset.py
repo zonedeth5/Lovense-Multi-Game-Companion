@@ -162,8 +162,15 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
             raise ValueError("COCO JSON requires images, annotations, categories")
         classes = {int(c["id"]): str(c["name"]) for c in data["categories"]}
         by_image = defaultdict(list)
+        image_ids = {im.get("id") for im in data["images"]}
         for ann in data["annotations"]:
-            by_image[ann["image_id"]].append({"class_id": ann["category_id"], "bbox": ann["bbox"]})
+            try:
+                if ann["image_id"] not in image_ids:
+                    issues.append({"path": str(ann.get("image_id")), "kind": "ORPHAN_COCO_ANNOTATION", "detail": str(ann)})
+                    continue
+                by_image[ann["image_id"]].append({"class_id": ann["category_id"], "bbox": ann["bbox"]})
+            except Exception as exc:
+                issues.append({"path": str(ann), "kind": "MALFORMED_COCO_ANNOTATION", "detail": str(exc)})
         root = src.parent
         for im in data["images"]:
             path = (root / im["file_name"]).resolve()
@@ -183,6 +190,9 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
         classes = parse_names(root)
         image_root = root / "images" if (root / "images").is_dir() else root
         label_root = root / "labels" if (root / "labels").is_dir() else None
+        if label_root is None:
+            issues.append({"path": str(root), "kind": "LABEL_DIRECTORY_MISSING",
+                           "detail": "No labels/ directory found; annotation completeness cannot be assessed"})
         images = sorted(p for p in image_root.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
         for path in images:
             rel = path.relative_to(root).as_posix()
