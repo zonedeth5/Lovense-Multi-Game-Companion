@@ -239,3 +239,10 @@ The full arXiv text for “Efficient Deduplication and Leakage Detection in Larg
 - New behavior: arbitrary non-JSON file inputs rejected; YOLO directory and COCO JSON input types are explicit.
 - GitHub source/test updated; workflow run 48919292509 / run 9 IN_PROGRESS at last check.
 - Promotion: synthetic input-contract gate only; Windows and real dataset remain NOT_RUN.
+
+## v0.5 GitHub CI receipt
+
+- Run 48919292509 / run 9; commit 6f9f36dc7ca8339c233d9fd2a791bd9670379e41.
+- Result SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- Local v0.5 package separately passes 19/19 tests.
+- Windows and real dataset execution remain NOT_RUN; dHash threshold remains uncalibrated.
