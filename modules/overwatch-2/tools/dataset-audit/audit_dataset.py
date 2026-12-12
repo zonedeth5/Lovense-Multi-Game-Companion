@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only audit for local YOLO detection exports and COCO instances JSON."""
 from __future__ import annotations
-import argparse, csv, hashlib, json, math, re, sys
+import argparse, csv, hashlib, hmac, json, math, re, secrets, sys, uuid
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -90,8 +90,57 @@ def hamming(a: int, b: int) -> int:
     return (a ^ b).bit_count()
 
 
+def build_privacy_telemetry(image_rows: list[dict], issues: list[dict], object_count: int,
+                            duplicate_group_count: int, perceptual_candidate_count: int,
+                            salt: bytes | None = None) -> dict:
+    """Build per-run pseudonymous telemetry; never exports paths, content hashes, or the key."""
+    key = secrets.token_bytes(32) if salt is None else salt
+    if not isinstance(key, bytes) or len(key) < 16:
+        raise ValueError("telemetry salt must contain at least 16 bytes")
+    allowed_splits = {"train", "val", "test", "unknown"}
+    assets = []
+    for row in image_rows:
+        relative_path = str(row.get("path", ""))
+        asset_id = hmac.new(key, relative_path.encode("utf-8"), hashlib.sha256).hexdigest()[:24]
+        split = str(row.get("split", "unknown")).lower()
+        if split not in allowed_splits:
+            split = "unknown"
+        decode_status = row.get("decode_status", "NOT_CHECKED")
+        if decode_status not in {"OK", "ERROR", "NOT_CHECKED"}:
+            decode_status = "NOT_CHECKED"
+        assets.append({
+            "asset_id": asset_id,
+            "split": split,
+            "annotation_count": int(row.get("annotation_count", 0)),
+            "decode_status": decode_status,
+        })
+    issue_counts = dict(sorted(Counter(str(issue.get("kind", "UNKNOWN")) for issue in issues).items()))
+    split_counts = dict(sorted(Counter(asset["split"] for asset in assets).items()))
+    return {
+        "schema_version": "1.0",
+        "run_id": uuid.uuid4().hex,
+        "privacy": {
+            "asset_id_method": "HMAC-SHA256 truncated to 96 bits with a fresh per-run key",
+            "salt_persisted": False,
+            "raw_paths_included": False,
+            "content_hashes_included": False,
+            "cross_run_linkability": False,
+        },
+        "counts": {
+            "images": len(assets),
+            "objects": int(object_count),
+            "issues": sum(issue_counts.values()),
+            "issue_counts_by_kind": issue_counts,
+            "images_by_split": split_counts,
+            "exact_duplicate_groups": int(duplicate_group_count),
+            "perceptual_candidate_pairs": int(perceptual_candidate_count),
+        },
+        "assets": assets,
+    }
+
+
 def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = None,
-              dhash_max_distance: int = 4) -> dict:
+              dhash_max_distance: int = 4, telemetry: bool = False) -> dict:
     if not 0 <= dhash_max_distance <= 64:
         raise ValueError("dhash_max_distance must be 0..64")
     src, out = input_path.resolve(), output_dir.resolve()
@@ -307,6 +356,13 @@ def run_audit(input_path: Path, output_dir: Path, manifest_path: Path | None = N
     md += [f"| {c['class_id']} | {c['class_name']} | {c['images']} | {c['objects']} |" for c in class_summary]
     md += ["", "## Limitations", ""] + [f"- {item}" for item in report["limitations"]]
     (out / "report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    if telemetry:
+        safe_telemetry = build_privacy_telemetry(
+            image_rows, issues, len(object_rows), len(duplicate_groups), len(pairs)
+        )
+        (out / "telemetry.json").write_text(
+            json.dumps(safe_telemetry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     return {"status": "COMPLETE", "images": len(image_rows), "objects": len(object_rows),
             "issues": len(issues), "exact_duplicate_groups": len(duplicate_groups),
             "perceptual_candidate_pairs": len(pairs), "output_dir": str(out),
@@ -319,9 +375,10 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--manifest", type=Path, help="Optional JSON manifest for split and source-group metadata")
     parser.add_argument("--dhash-max-distance", type=int, default=4, help="Candidate threshold 0..64; human review required")
+    parser.add_argument("--telemetry", action="store_true", help="Write opt-in aggregate telemetry with per-run salted asset IDs; no upload")
     args = parser.parse_args()
     try:
-        result = run_audit(args.input, args.output_dir, args.manifest, args.dhash_max_distance)
+        result = run_audit(args.input, args.output_dir, args.manifest, args.dhash_max_distance, args.telemetry)
         print(json.dumps(result, indent=2))
         return 0
     except Exception as exc:
