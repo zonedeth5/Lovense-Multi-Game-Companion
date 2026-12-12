@@ -232,3 +232,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Conditional promotion:** PROMOTED_TO_REPOSITORY_CI_SYNTHETIC_GATE for the committed input-type guard and existing parser checks.
 - **Not established:** Windows PowerShell execution, real Roboflow export behavior, duplicate-detection precision/recall, source grouping, split independence, or training readiness.
 - **Status:** CI_VERIFIED / SYNTHETIC_ONLY / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
+
+## ADAPT-OW2-017 — Per-run pseudonymous telemetry for local dataset audit
+
+- **Source claim ID:** None; this is an implementation-derived engineering hypothesis, not an external-paper adaptation.
+- **Target:** MOD-OW2; offline dataset audit tooling and experiment telemetry.
+- **Claim/hypothesis:** Aggregate operational measurements can be exported with reduced direct-identification exposure by replacing relative asset paths with per-run HMAC identifiers under an ephemeral random key, while excluding raw content hashes and annotation details.
+- **Derivation:** HMAC-SHA256 provides keyed pseudorandom identifiers for the same path under a fixed key. A fresh random 256-bit key per run prevents deterministic cross-run linkage when the key is not persisted. Truncation to 96 bits yields 24 hexadecimal characters; collision probability is negligible at the intended small-to-medium dataset sizes but is not zero. No claim of formal anonymity is made.
+- **Proposed feature:** Opt-in --telemetry / PowerShell -Telemetry; output only aggregate counts, allow-listed split/decode states, issue-kind counts, and per-run asset IDs. No automatic upload.
+- **Assumptions:** The key is generated from a cryptographically secure random source; the telemetry file is not combined with other identifying artifacts; output handling remains local unless the user chooses otherwise.
+- **Counterevidence / limits:** Full audit outputs still contain paths, exact hashes, and detailed rows. HMAC path identifiers remain linkable within a single telemetry file. A compromised runtime could expose the ephemeral key. 96-bit truncation is not collision-free. This is data minimization/pseudonymization, not anonymization or a privacy guarantee.
+- **Falsifiers:** Any test showing raw paths, file hashes, class names, annotation details, or persisted key in telemetry.json; identical asset IDs across independently keyed runs; inconsistent aggregate reconciliation; telemetry generated without explicit opt-in.
+- **Acceptance:** Synthetic tests cover key rotation, fixed-key determinism, no raw identifiers, count reconciliation, invalid key rejection, and opt-in behavior; exact GitHub CI pass required.
+- **Evidence class/status:** DERIVATION + SYNTHETIC TEST DESIGN; implementation committed; CI PENDING at record creation; real-data and privacy review NOT_RUN.
+- **Promotion eligibility:** Conditional promotion only to a synthetic telemetry contract after CI verification. No real-data, anonymity, or security certification claim.
+- **Approval:** User approval gate remains required for any broader module adoption.
