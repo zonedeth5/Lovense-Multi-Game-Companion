@@ -783,3 +783,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **GitHub:** updated audit_dataset.py and tests/test_audit_dataset.py; repository test file contains 15 test methods. Actions run lookup still returns no workflow runs.
 - **Ledger:** SYNTH-OW2-016/017; ADAPT-OW2-012 conditional promotion to synthetic parser gate only.
 - **Blockers unchanged:** Windows PowerShell runtime NOT_RUN; real datasets NOT_RUN; dHash threshold uncalibrated; cross-version comparison/source-group inference not implemented; training BLOCKED.
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f3.d — Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1
+
+- **Defect addressed:** YOLO label files without a matching image were previously not enumerated, so orphan annotations could remain invisible.
+- **Implementation:** expected label paths are derived from image paths; unreferenced labels/*.txt emit ORPHAN_LABEL_FILE.
+- **Verification:** local POC v0.4 18/18 tests PASS; py_compile PASS; package SHA-256 531c7c9085c279abdf84e5997cae13b2d44b945c8fd4b13a069ec4572f85d835.
+- **TDD evidence:** first orphan-label test failed because expected-label paths were not populated; fixed and rerun GREEN.
+- **GitHub:** audit source and tests updated; repository test file has 16 test methods; Actions run lookup still returns no runs.
+- **Ledger:** SYNTH-OW2-018; ADAPT-OW2-013 conditional synthetic promotion only.
+- **Blockers:** Windows runtime, real datasets, dHash calibration, cross-version comparison, source-group inference and CI execution remain unverified; training BLOCKED.
