@@ -553,3 +553,40 @@ Run the PowerShell wrapper in a network-enabled Windows checkout; inspect the ex
 
 ### Next bounded action
 OW2-EXP-001.f3 — audit the 47/48-class ability/effect dataset family: inspect exact class names and semantics, per-class counts, duplicate/near-duplicate overlap, source grouping, and split quality before any training/model selection.
+
+
+## Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1 — ability/effect dataset metadata audit
+
+### Turn-open compliance receipt
+- Current `STATE_CONSTITUTION.md` v1.3 fetched first — PASS.
+- Atomic read map fetched second; foundational instructions, module primary governance, module instructions, current task queue, checklist, handoff, footer, process-ledger index/matching entries, source inventory/register, and experiment register inspected — PASS.
+- Current module governance and constitution safety boundaries retained; no protected foundation changed — PASS.
+- One bounded task claimed: OW2-EXP-001.f3 public metadata audit — PASS.
+- Full-text research intake completed: OW2-LIT-007, ICCV 2025 Workshop Findings accepted version; complete PDF inspected; no arXiv version/DOI identified in inspected source — PASS.
+- Offline/public metadata research only; no dataset binaries, game/account/process/provider, bridge, or device operation — PASS.
+
+### Findings
+- OW2-SRC-050 merged project page: 14,376 images, 47 classes, four versions. v4 `NO AUG_640`: 14,376 total; 10,354 train / 2,730 validation / 1,292 test; auto-orient and stretch to 640x640; no augmentation. v3 `final_dataset`: 24,730 total; 20,708 / 2,730 / 1,292; two outputs per training example and brightness +/-13%. v1 `K&A-merged`: 14,479 total; 10,425 / 2,751 / 1,303.
+- OW2-SRC-051 duplicate project page: 14,479 images, 48 classes, four versions. v4 `Abilities_UPDATED`: 14,479 total; 10,140 / 2,200 / 2,139. v3: 7,854 total; 5,594 / 1,512 / 748. v1: 615 total.
+- Visible class-list difference: 48-class page adds `Assists`; both pages list `Kills`, `Deaths`, and `Headshots` alongside ability-like class names.
+- **DERIVATION:** merged v3 training count is exactly 2× merged v4 training count; validation/test counts are identical. This matches the augmentation note. Do not treat v3 as an independent 24,730-image corpus or holdout.
+- **UNKNOWN:** per-class counts, annotation definitions/geometry, actual class semantics, exact/perceptual duplicate overlap, source video/match/session IDs, and split leakage. No binaries or annotations inspected. Public project descriptions are absent.
+- Both projects have the same visible owner/workspace prefix and related names; treat as one related source family until file-level provenance/hashes resolve lineage. This is conservative grouping, not a verified duplicate finding.
+
+### Research and adaptation
+- OW2-SRC-059 / OW2-LIT-007: complete “Data Leakage in Visual Datasets” ICCV 2025 Workshop Findings paper inspected.
+- Paper-derived taxonomy distinguishes image-only/full, intra-/inter-dataset, and hard/soft leakage. Its numerical thresholds and reported leakage rates are not transferred to Overwatch.
+- ADAPT-OW2-009 proposes immutable source manifests, SHA-256, perceptual/embedding candidate retrieval, manual review, and source-grouped splits before training. NOT_PROMOTED / NOT_IMPLEMENTED.
+
+### Artifacts
+- `experiments/OW2-EXP-001-f3_DATASET_AUDIT.md` created.
+- `sources/OW2-LIT-007_DATA_LEAKAGE_IN_VISUAL_DATASETS.md` created.
+- Source register OW2-SRC-059 and adaptations ledger ADAPT-OW2-009 appended.
+- Research asset inventory, work checklist, queue, and architecture-overhead ledger updated.
+- No model training, local image audit, hash calculation, or runtime test performed.
+
+### Status and next action
+- OW2-EXP-001.f3: PARTIALLY_COMPLETE; public metadata slice done; real-data annotation/duplicate/source-group audit blocked on private sample and manifests.
+- Dataset family: EXPLORATORY / NOT_READY_FOR_TRAINING / NOT_A_VALIDATED_BENCHMARK.
+- TASK-OW2-POC-001 remains IN_PROGRESS; live/provider/bridge/device gates unchanged.
+- **Next bounded action:** stage a small private, user-authorized sample of both v4 datasets with split and annotation manifests; implement/run a read-only parser for class counts, label geometry, SHA-256, and duplicate candidates. If assets are unavailable, prepare only synthetic parser fixtures and keep real-data audit BLOCKED.
