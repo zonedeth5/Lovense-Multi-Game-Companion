@@ -827,3 +827,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - GitHub Actions run lookup and commit status lookup returned no run/status records for the latest test commit; CI is NOT_CONFIRMED, not PASS.
 - Windows PowerShell, private 47/48-class exports, dHash calibration, source-group inference, cross-version lineage, and training remain BLOCKED.
 - Next: obtain/run the exact 23-test suite and py_compile, then review any reproducible failures.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT claim — Run 1 / Global Cycle 81 / Turn 1
+
+- Claimant/run: Checklist Worker 02; 2026-12-12T08:12:00-05:00.
+- Parent: TASK-CORE-001-D; selected child TASK-CORE-001-D-SESSION-SNAPSHOT (P0), previously READY; dependencies CORE-POL-009.b and CORE-POL-009.a are recorded SYNTHETICALLY_CHECKED.
+- Bounded scope: bind each discovery snapshot to the current bridge-session generation at admission and dispatch; add deterministic offline regressions for unbound/mismatched snapshots and verify rejection occurs before grant consumption or adapter invocation.
+- Expected outputs: production guard, focused tests, exact-commit CI evidence, checklist/queue/handoff/process-audit/footer updates.
+- Acceptance: admission rejects unbound or mismatched snapshots before grant consumption; dispatch rejects them before adapter entry; valid matching snapshots continue; raw results and exact source identities retained.
+- Safety: offline synthetic fixtures only; no network, live bridge, game/account, or device operation.
