@@ -96,3 +96,15 @@ Perform static/source consistency checks on the repository copy and add further 
 - Package SHA-256: 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
 - GitHub repository test file now contains 15 test methods; GitHub Actions run lookup still returned no runs. Repository execution remains NOT_VERIFIED.
 - **Promotion boundary unchanged:** missing-label/orphan detection is promoted only as synthetic parser behavior. No real export or annotation integrity has been verified.
+
+## Cycle 78 regression addition
+
+| ID | Test / invariant | Method | Result | Promotion |
+|---|---|---|---|---|
+| SYNTH-OW2-018 | Orphan YOLO label files are explicit | Image/label fixture includes one matched pair and one label without a corresponding image; require exactly one ORPHAN_LABEL_FILE | PASS after one RED test exposed an expected-label set population defect | Conditional: annotation-file completeness diagnostic |
+
+- Local extracted POC v0.4: 18/18 unittest cases PASS; py_compile PASS.
+- Package SHA-256: 531c7c9085c279abdf84e5997cae13b2d44b945c8fd4b13a069ec4572f85d835.
+- The initial new test failed because the expected-label set was not populated; after correcting the path-registration step, the regression test passed. This RED→GREEN sequence is retained as evidence.
+- GitHub source/test updated; repository test file now has 16 test methods. CI execution remains NOT_VERIFIED.
+- Promotion boundary: synthetic annotation-file completeness only; no real export or training readiness claim.
