@@ -276,3 +276,15 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - **Residuals:** one already-in-flight adapter call may remain active after another call sets the latch; this slice does not implement one-in-flight serialization. Latch persistence across process restart is not provided. Explicit recovery and unresolved-outcome UX are CORE-POL-009.b.
 - **Safety:** all tests use in-memory grants, synthetic discovery snapshots, and recording adapters. No network, bridge, game/account, or device operation.
 - **Next:** CORE-POL-009.b — explicit user recovery state machine; offline mocks only.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT progress — Run 1 / Global Cycle 81 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE; static defect localization completed; implementation and tests NOT_RUN.
+- **Verified source review:** `ValidatedAdmissionPolicy.admit` reads a bridge-session generation separately from the discovery snapshot but does not compare it with `snapshot.bridgeSessionGeneration()` before grant consumption. `CommandDispatchGate.dispatch` revalidates target and receipt and compares the current bridge session to the receipt, but does not verify that the fetched snapshot itself is bound to that receipt session.
+- **Test migration dependency:** existing admission and dispatch fixtures predominantly use the legacy four-argument `DiscoverySnapshot` constructor, which deliberately assigns session generation `-1`. Enforcing the contract without migrating fixtures would make existing positive cases fail closed; tests must separately cover legacy/unbound, mismatched, and matching snapshots.
+- **Children added:** TASK-CORE-001-D-SESSION-SNAPSHOT-A (admission guard + grant-preservation tests); TASK-CORE-001-D-SESSION-SNAPSHOT-B (dispatch guard + zero-adapter-call tests), with B dependent on A.
+- **Evidence:** STATIC_REVIEW / INFERRED defect finding; repository source reads VERIFIED. No code edit, build, test, CI run, network/bridge/game/account action, or device actuation performed.
+- **Claim intake:** no new source claim was required for this implementation-boundary review; existing contract v1.0 is the governing definition. No claim promoted.
+- **Architecture audit:** snapshot provider output and bridge-session supplier are currently separate inputs; equality must be enforced at both admission and dispatch. Runtime overhead is NOT_MEASURED; the guard is a constant-time scalar comparison.
+- **Next:** TASK-CORE-001-D-SESSION-SNAPSHOT-A.
