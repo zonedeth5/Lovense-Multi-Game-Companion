@@ -672,3 +672,14 @@ Continue repository-side code review and test expansion only against concrete de
 
 ### Checksum correction — cycle 77
 The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b`. This value supersedes the mistyped checksum in the immediately preceding cycle-77 handoff entry.
+
+## Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1 — orphan YOLO label detection
+
+- Added ORPHAN_LABEL_FILE detection by comparing discovered label paths against expected paths derived from images.
+- TDD: initial regression test failed because the expected-label set was not populated; added registration during path mapping; subsequent run passed.
+- Local POC v0.4: 18/18 tests PASS; py_compile PASS.
+- Package SHA-256: 531c7c9085c279abdf84e5997cae13b2d44b945c8fd4b13a069ec4572f85d835.
+- GitHub audit source and tests updated; repository test file now has 16 test methods. CI lookup returned no runs.
+- SYNTH-OW2-018 / ADAPT-OW2-013 conditionally promoted to synthetic annotation-completeness gate only.
+- Windows PowerShell, real datasets, dHash calibration, cross-version comparison, source-group inference and CI execution remain BLOCKED/NOT_VERIFIED.
+- Training remains BLOCKED.
