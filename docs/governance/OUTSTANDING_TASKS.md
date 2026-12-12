@@ -718,3 +718,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Limits: no actual UI callback/provider integration; no durable process restart; no one-in-flight; unresolved outcome list unbounded; final session read-to-CAS window remains; admission/dispatch snapshot-session enforcement is TASK-CORE-001-D-SESSION-SNAPSHOT.
 - Next: TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c.
 
+
+
+### TASK-OW2-POC-001 follow-on claim — Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1
+
+- **Claimant:** ChatGPT inline continuation; 2026-12-11; one bounded slice.
+- **Bounded slice:** specify an offline local multi-detector event surface that maps the seven documented Overwolf GEP feature groups to observable local-media signals, unsupported/partial parity, provenance, temporal fusion, and abstention. Incorporate the user's reported killfeed baseline as USER_REPORTED evidence without treating missing raw per-image files as independently verified.
+- **Expected artifacts:** local event-surface specification; additive handoff and architecture-audit entries; checklist/queue status update; root-footer state update.
+- **Acceptance:** each GEP group has an explicit coverage class (PARTIAL, UNSUPPORTED, or LOCAL_HEALTH_ONLY), proposed detector/source, evidence limitations, and falsifier; no claim of full API parity; no identity scraping; no live capture, game/account/process/provider calls, bridge calls, or device actuation.
+- **Safety:** offline design and repository documentation only. Existing game, policy, privacy, and bridge gates remain unchanged.
