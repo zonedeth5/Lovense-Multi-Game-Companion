@@ -451,3 +451,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture finding:** no change to live event capture, provider, bridge, or device graph. The utility remains an offline pre-training gate.
 - **Promotion:** synthetic correctness gate only; no real-data certification or training readiness.
 - **Next:** repository source consistency review; add no new runtime components absent evidence of benefit.
+
+## ARCH-AUDIT-2026-12-12-OW2-014 — Parser completeness diagnostics
+
+- **Scope:** offline parser robustness; no runtime event-stack changes.
+- **Changes:** missing YOLO labels directory becomes an explicit issue; orphan/malformed COCO annotations become explicit issue records.
+- **Evidence:** local v0.3 17/17 tests PASS; py_compile PASS; two new regression cases. GitHub source/tests committed; CI run not observed.
+- **Risk reduced:** incomplete YOLO annotation exports are less likely to be misread as valid zero-object datasets; malformed COCO references are not silently ignored.
+- **Promotion:** synthetic parser gate only; real export false-positive/false-negative behavior unmeasured.
+- **Resource cost:** local synthetic tests only; dataset-scale throughput/memory/I/O not measured.
+- **Disposition:** retain offline-only, read-only design; no training or runtime integration.
