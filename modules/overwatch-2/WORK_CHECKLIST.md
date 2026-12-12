@@ -271,3 +271,17 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 - [x] OW2-CLAIM-005 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-058; OW2-LIT-006; ADAPT-OW2-008. Full 14-page PDF inspected; venue/peer-review/DOI status not established in inspected arXiv record; adaptation NOT_PROMOTED.
 - [x] OW2-ARCH-001 — Append this turn's end-to-end architecture-overhead audit. Evidence: ARCH-AUDIT-2026-12-11-OW2-010. Static review plus user-reported killfeed latency; no independent profiling or resource measurement.
+
+
+## Execution log — OW2-EXP-001.f3 public metadata audit
+
+### Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1
+- [ ] OW2-EXP-001.f3 remains OPEN / PARTIALLY_COMPLETE. Public metadata audit completed; underlying image/annotation audit not run.
+- [x] Inspect exact 47-class and 48-class page inventories and visible version chronology/split counts. Evidence: Roboflow project/version pages, summarized in `experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`.
+- [x] Inspect augmentation metadata and distinguish augmented outputs from independent source images. Derivation: merged v3 train count 20,708 = 2 × v4 train count 10,354; validation/test counts unchanged at 2,730/1,292. Treat v3 as augmentation variant, not an independent source corpus.
+- [x] Ingest complete visual dataset leakage paper and append source/adaptation lineage. Evidence: OW2-SRC-059 / OW2-LIT-007 / ADAPT-OW2-009; not promoted.
+- [ ] Compute per-class image/object counts and inspect annotation semantics/geometry. BLOCKED: binaries and annotation manifests not staged.
+- [ ] Compute exact/perceptual duplicate groups across splits and versions. NOT_RUN: no image files staged.
+- [ ] Recover source recording/match/session grouping and create leakage-safe grouped splits. BLOCKED: public metadata does not expose source groups.
+- **Disposition:** dataset family EXPLORATORY; NOT_READY_FOR_TRAINING; NOT_A_VALIDATED_BENCHMARK. No images/weights downloaded or committed.
+- **Next:** stage a small private, user-authorized sample from both v4 projects plus split/annotation manifests; run read-only class/geometry/hash/duplicate audit. No training until the gate passes.
