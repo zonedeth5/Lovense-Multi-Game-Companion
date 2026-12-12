@@ -1,0 +1,86 @@
+# OW2 Synthetic and Mathematical Tests Ledger
+
+- **Ledger ID:** OW2-TEST-LEDGER-001
+- **Scope:** offline YOLO/COCO dataset audit utility only.
+- **Run:** 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1.
+- **Evidence rule:** synthetic tests validate implementation behavior on constructed fixtures; they do not establish real-dataset accuracy, annotation semantics, duplicate-detection precision/recall, or split independence.
+- **Promotion rule:** promote a claim only to the narrowest gate supported by its evidence. Synthetic correctness may qualify a POC component for controlled local evaluation; it cannot qualify a dataset for training.
+
+## Test records
+
+| ID | Test / invariant | Method | Result | Promotion |
+|---|---|---|---|---|
+| SYNTH-OW2-001 | SHA-256 known vector | Hash byte string `abc` and compare with published SHA-256 test vector | PASS | Conditional: exact-byte hashing implementation baseline |
+| SYNTH-OW2-002 | Hamming distance bounds | Check 0, one-bit, complementary 64-bit words and disjoint nibble | PASS | Conditional: 64-bit distance implementation baseline |
+| SYNTH-OW2-003 | Split path normalization | Synthetic `valid` directory resolves to `val` | PASS | Conditional: path convention only |
+| SYNTH-OW2-004 | YOLO CLI integration | Synthetic one-image export, labels, class names, JSON/CSV output | PASS | Conditional: parser POC |
+| SYNTH-OW2-005 | Manifest shape | Valid image-to-metadata mapping loads | PASS | Conditional: schema acceptance only |
+| SYNTH-OW2-006 | COCO pixel-box normalization | 100×200 image; bbox [10,20,30,40] yields center (0.25,0.20), size (0.30,0.20) | PASS | Conditional: normalization calculation |
+| SYNTH-OW2-007 | Missing COCO dimensions | Pillow disabled and dimensions absent; pixel bbox is not misclassified as normalized out-of-bounds | PASS | Conditional: safe unknown handling |
+| SYNTH-OW2-008 | COCO path traversal | `../outside.bin` rejected as outside input root | PASS | Conditional: path-boundary guard |
+| SYNTH-OW2-009 | Output/input separation | Output nested inside input tree raises ValueError | PASS | Conditional: read-only safety guard |
+| SYNTH-OW2-010 | dHash monotonic fixture | 9×8 increasing grayscale row yields all-zero hash; decreasing row yields all-one hash | PASS | Conditional: bit-order/gradient implementation |
+| SYNTH-OW2-011 | Exact duplicate across splits | Identical bytes in train and test form one SHA-256 duplicate group | PASS | Conditional: byte-identity detection |
+| SYNTH-OW2-012 | Invalid YOLO annotations | Negative class, out-of-bounds box, and zero-width box are reported | PASS | Conditional: annotation preflight |
+| SYNTH-OW2-013 | dHash candidate retrieval | Same pixels with different PNG metadata yield distinct SHA-256 but distance-0 dHash candidate | PASS | Conditional: candidate retrieval only; not duplicate proof |
+| SYNTH-OW2-014 | Hamming metric properties | 2,000 seeded random 64-bit triplets check identity, symmetry, bounds, and triangle inequality | PASS | Conditional: implementation conformance |
+| SYNTH-OW2-015 | Read-only and count reconciliation | Hash all source files before/after; verify unchanged; split totals and class object totals reconcile | PASS | Conditional: synthetic non-mutation and count invariants |
+
+## Mathematical basis
+
+### 64-bit Hamming distance
+
+For bit strings (a,b\in\{0,1\}^{64}):
+
+`d_H(a,b)=\sum_{i=1}^{64}\mathbf{1}[a_i\ne b_i]=\operatorname{popcount}(a\oplus b)`
+
+Consequences:
+- (0\le d_H(a,b)\le64).
+- (d_H(a,b)=0\iff a=b).
+- (d_H(a,b)=d_H(b,a)).
+- (d_H(a,c)\le d_H(a,b)+d_H(b,c)), since the per-coordinate mismatch indicator obeys the triangle inequality and summation preserves it.
+
+The metric properties follow from the definition; the 2,000-triple seeded test checks that the implementation conforms on sampled inputs. This does **not** prove dHash similarity is equivalent to semantic image duplication.
+
+### COCO box normalization
+
+For image width (W>0), height (H>0), and COCO pixel box ((x,y,w,h)):
+
+`x_n=x/W, y_n=y/H, w_n=w/W, h_n=h/H`
+
+The normalized center is `(x_n+w_n/2, y_n+h_n/2)`. The fixture uses (W=100,H=200,(x,y,w,h)=(10,20,30,40)), producing center ((0.25,0.20)) and normalized size ((0.30,0.20)). If dimensions are unavailable, normalized geometry is marked invalid/unknown rather than guessed.
+
+### Duplicate semantics
+
+- Equal SHA-256 digests are treated as exact-byte duplicate candidates (subject to the cryptographic collision assumption).
+- dHash distance below the configured threshold creates a **review candidate only**.
+- No perceptual threshold has been calibrated on Overwatch images. No semantic duplicate or source-recording identity is claimed.
+
+## Conditional promotion decisions
+
+1. **PROMOTED_TO_SYNTHETIC_POC_GATE:** SHA-256 grouping, 64-bit Hamming calculation, COCO normalization, path-boundary guards, source immutability, and count reconciliation may be used as synthetic acceptance gates for the audit POC.
+2. **CONDITIONAL / NOT_PROMOTED_AS_REAL_WORLD_DETECTOR:** dHash remains candidate retrieval only. It requires a manually labelled Overwatch positive/negative pair set and measured precision, recall, and false-match examples before any domain-level promotion.
+3. **NOT_PROMOTED_TO_TRAINING_GATE:** no real Roboflow annotation export, cross-version lineage, recording/session grouping, or split-independence evidence has been audited.
+4. **REPOSITORY CI:** source, tests, and workflow are committed, but the GitHub Actions run lookup returned no workflow runs. Repository CI execution is therefore NOT_VERIFIED.
+5. **WINDOWS:** PowerShell wrapper has not been executed on Windows. Runtime behavior remains NOT_VERIFIED.
+
+## Reproducibility snapshot
+
+- Local extracted package: `OW2_ReadOnly_Dataset_Audit_POC_v0.2.zip`
+- Package SHA-256: `cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69`
+- Local source file SHA-256: `faceedcd6e8951e3097fa86a22f0d2eced47d9c60143b292574ef5386dfd261d`
+- Local verification: **15/15 unittest cases PASS; py_compile PASS**.
+- Important: the local extracted snapshot and manually committed repository source are separate verification targets. The local 15-test result is not presented as a run of the GitHub Actions workflow.
+- Real datasets: NOT_RUN; no user dataset files read, hashed, uploaded, or modified.
+
+## Blockers
+
+- GitHub Actions workflow run not observed.
+- Windows PowerShell runtime not available in this execution environment.
+- Real 47-class and 48-class v4 exports and split manifests are not staged here.
+- dHash threshold and cross-version/source-group matching are uncalibrated/not implemented.
+- Dataset training readiness remains BLOCKED.
+
+## Next bounded step
+
+Perform static/source consistency checks on the repository copy and add further synthetic regression tests only where a concrete defect or uncovered invariant is identified. Do not invent real-data results to clear the blockers.
