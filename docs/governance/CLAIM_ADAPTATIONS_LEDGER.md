@@ -224,3 +224,11 @@ No adaptation records created by this file initialization. Existing research cla
 - **Conditional promotion:** PROMOTED_TO_SYNTHETIC_INPUT_CONTRACT_GATE only.
 - **Unknowns:** Windows path behavior and nonstandard COCO extensions remain unverified.
 - **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / GITHUB_CI_PENDING / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
+
+## ADAPT-OW2-016 — CI verification of explicit dataset input contract
+
+- **Evidence:** GitHub Actions run 48919292509 / run 9 / commit 6f9f36dc7ca8339c233d9fd2a791bd9670379e41.
+- **Result:** synthetic-audit-tests SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- **Conditional promotion:** PROMOTED_TO_REPOSITORY_CI_SYNTHETIC_GATE for the committed input-type guard and existing parser checks.
+- **Not established:** Windows PowerShell execution, real Roboflow export behavior, duplicate-detection precision/recall, source grouping, split independence, or training readiness.
+- **Status:** CI_VERIFIED / SYNTHETIC_ONLY / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
