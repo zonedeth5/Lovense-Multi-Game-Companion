@@ -690,3 +690,12 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - 16 repository tests PASS; Python 3.12.16; Pillow 13.0.0; py_compile PASS.
 - This verifies the repository test suite on the GitHub-hosted Linux runner at that commit. It does not verify PowerShell/Windows or real dataset exports.
 - CI blocker cleared for the repository synthetic gate; Windows and real-data blockers remain.
+
+## Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1 — input contract guard
+
+- Added explicit rejection for non-JSON single-file input; YOLO must be a directory and COCO must be a JSON file.
+- Added SYNTH-OW2-019; local v0.5 tests 19/19 PASS; py_compile PASS.
+- Package SHA-256: bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- GitHub source/test updated. Actions run 48919292509 / run 9 was IN_PROGRESS at last check.
+- ADAPT-OW2-015 conditionally promoted to synthetic input-contract gate only.
+- Windows, real dataset, dHash calibration, source-group and cross-version blockers remain open; training remains BLOCKED.
