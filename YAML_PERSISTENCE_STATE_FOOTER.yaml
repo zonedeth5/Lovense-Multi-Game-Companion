@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 75
+  cycle: 76
   turn: "1"
-  current_step: "Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1: read-only YOLO/COCO dataset audit utility built and synthetic tests passed; real-data and Windows validation NOT_RUN"
-  status: "OW2_DATASET_AUDIT_TOOL_POC_BUILT; SYNTHETICALLY_CHECKED; REAL_DATA_AUDIT_BLOCKED; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1: strengthened synthetic/math tests, published direct audit source files to GitHub, and conditionally promoted synthetic gates only"
+  status: "OW2_AUDIT_POC_SYNTHETIC_GATE_CONDITIONAL; GITHUB_CI_NOT_VERIFIED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -54,11 +54,11 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1: read-only YOLO/COCO dataset audit POC built; 5 synthetic tests pass; real-data audit and Windows PowerShell execution remain NOT_RUN; TASK-OW2-POC-001 IN_PROGRESS"
-    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; audit utility POC built and synthetically checked; real-data labels, duplicates, source groups, and split leakage UNKNOWN; training BLOCKED"
+    current_task: "Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1: local POC v0.2 passes 15/15 tests; direct source/tests/README/PowerShell/CI workflow committed to GitHub; CI run not observed; Windows and real-data audit NOT_RUN"
+    module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.2 synthetic gate 15/15 PASS; repository source published but CI not verified; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
     fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
-    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3 — stage a small private, user-authorized sample from both v4 projects with split manifests and annotations; run read-only class/geometry/hash/duplicate audit"
+    module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.c — repository-side source consistency and regression review; do not wait on or simulate Windows/private-data execution"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
@@ -1192,3 +1192,27 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Run the packaged audit utility on a small private Windows sample from both v4 exports"
       acceptance: "PowerShell execution succeeds; output report and hashes verified; source groups remain UNKNOWN unless supplied; no raw media upload; then scope cross-version comparison"
+
+
+  cycle_76_execution:
+    task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.b — synthetic/math validation and direct GitHub source publication"
+    module: "MOD-OW2"
+    module_cycle: 60
+    turn: "1"
+    local_package: "OW2_ReadOnly_Dataset_Audit_POC_v0.2.zip"
+    package_sha256: "cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69"
+    local_source_sha256: "faceedcd6e8951e3097fa86a22f0d2eced47d9c60143b292574ef5386dfd261d"
+    local_tests: "15_OF_15_PASS; PY_COMPILE_PASS"
+    mathematical_tests: "64_BIT_HAMMING_METRIC_PROPERTIES_OVER_2000_SEEDED_TRIPLETS; COCO_BOX_NORMALIZATION_KNOWN_FIXTURE; DHASH_MONOTONIC_PATTERN"
+    safety_tests: "COCO_PATH_TRAVERSAL_REJECTED; OUTPUT_INSIDE_INPUT_REJECTED; INPUT_SHA256_MANIFEST_UNCHANGED"
+    repository_paths: "modules/overwatch-2/tools/dataset-audit/audit_dataset.py; run_windows.ps1; README.md; tests/test_audit_dataset.py; .github/workflows/ow2-dataset-audit-tests.yml"
+    test_ledger: "modules/overwatch-2/experiments/OW2_SYNTHETIC_TESTS_LEDGER.md; SYNTH-OW2-001..015"
+    conditional_promotion: "ADAPT-OW2-011; PROMOTED_TO_SYNTHETIC_POC_GATE_ONLY"
+    github_ci: "WORKFLOW_COMMITTED; fetch_commit_workflow_runs returned no runs; NOT_VERIFIED"
+    windows: "NOT_RUN; POWERSHELL_UNAVAILABLE_IN_EXECUTION_ENVIRONMENT"
+    real_dataset: "NOT_RUN; NO_USER_DATASET_FILES_READ_OR_HASHED"
+    limits: "DHASH_THRESHOLD_UNCALIBRATED; NO_SOURCE_GROUP_INFERENCE; NO_CROSS_VERSION_COMPARISON; TRAINING_BLOCKED"
+    architecture: "OFFLINE_PRETRAINING_GATE_ONLY; NO_RUNTIME_PIPELINE_HOP; RESOURCE_COST_AT_DATASET_SCALE_NOT_MEASURED"
+    next_turn:
+      step: "Repository source consistency review and targeted regression testing"
+      acceptance: "Only promote claims supported by reproducible tests; keep Windows, real-data, dHash calibration, and CI blockers explicit"
