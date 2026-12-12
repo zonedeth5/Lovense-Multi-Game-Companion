@@ -207,3 +207,11 @@ No adaptation records created by this file initialization. Existing research cla
 - **Conditional promotion:** PROMOTED_TO_SYNTHETIC_ANNOTATION_COMPLETENESS_GATE only.
 - **Unknowns:** real Roboflow export layouts, nested directory conventions, case-sensitive filesystem differences, and Windows path behavior not verified.
 - **Status:** CONDITIONAL_PROMOTION / SYNTHETIC_ONLY / CI_NOT_VERIFIED / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
+
+## ADAPT-OW2-014 — Repository CI verification for synthetic dataset-audit gates
+
+- **Evidence:** GitHub Actions workflow run 48919110872, run 7, commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e.
+- **Observed result:** synthetic-audit-tests job SUCCESS; 16 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile SUCCESS.
+- **Conditional promotion:** PROMOTED_TO_REPOSITORY_CI_SYNTHETIC_GATE. This confirms the committed parser/tests pass the configured Linux CI environment at that commit.
+- **Not established:** Windows PowerShell behavior, real Roboflow export correctness, dHash precision/recall, source-group independence, cross-version lineage, or training readiness.
+- **Status:** CI_VERIFIED / SYNTHETIC_ONLY / WINDOWS_NOT_RUN / REAL_DATA_BLOCKED.
