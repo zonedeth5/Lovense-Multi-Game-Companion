@@ -439,3 +439,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Risk: dHash is a heuristic screen, not the paper's DCT pHash; threshold uncalibrated; transformed duplicates may be missed; candidate false positives require manual review. Source groups depend entirely on explicit metadata.
 - Disposition: retain read-only behavior and exact-hash baseline; no deletion or training. Cross-version comparison deferred until real manifests are available.
 - Next: execute on a small private Windows sample and measure per-image scan time and output completeness; preserve raw inputs locally.
+
+## ARCH-AUDIT-2026-12-12-OW2-013 — Synthetic validation and repository source publication
+
+- **Run/cycle/turn:** Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1.
+- **Scope:** offline dataset audit POC; code/test publication only. No runtime event-pipeline changes.
+- **Local evidence:** POC v0.2 package SHA-256 cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69; 15/15 local unit tests pass; py_compile passes.
+- **GitHub paths:** modules/overwatch-2/tools/dataset-audit/{audit_dataset.py,run_windows.ps1,README.md,tests/test_audit_dataset.py}; CI workflow .github/workflows/ow2-dataset-audit-tests.yml.
+- **CI status:** workflow run lookup returned no runs. Repository CI execution NOT_VERIFIED; no claim of CI pass.
+- **Resource measurement:** synthetic test runtime only; dataset-scale CPU, memory, I/O, and throughput NOT_MEASURED.
+- **Architecture finding:** no change to live event capture, provider, bridge, or device graph. The utility remains an offline pre-training gate.
+- **Promotion:** synthetic correctness gate only; no real-data certification or training readiness.
+- **Next:** repository source consistency review; add no new runtime components absent evidence of benefit.
