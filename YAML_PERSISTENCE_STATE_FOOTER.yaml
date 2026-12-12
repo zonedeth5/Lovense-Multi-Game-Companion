@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 78
   turn: "1"
   current_step: "Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1: added orphan YOLO label-file detection; local synthetic suite 18/18 PASS"
-  status: "OW2_AUDIT_POC_SYNTHETIC_ANNOTATION_COMPLETENESS_GATE; GITHUB_CI_NOT_VERIFIED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
+  status: "OW2_AUDIT_POC_SYNTHETIC_AND_GITHUB_CI_GATES_VERIFIED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1230,7 +1230,7 @@ yaml_persistence_state_footer:
     test_ledger: "OW2-TEST-LEDGER-001; SYNTH-OW2-016; SYNTH-OW2-017"
     conditional_promotion: "ADAPT-OW2-012; SYNTHETIC_PARSER_GATE_ONLY"
     github_source: "audit_dataset.py blob 66c4fac09b41dfd45e86635f9f58c0cb7653bb10; test file blob 735d4b0148a10368f1a72f07bd6acb358c686449; direct files present"
-    github_ci: "WORKFLOW_PRESENT; FETCH_COMMIT_WORKFLOW_RUNS RETURNED NO RUNS; NOT_VERIFIED"
+    github_ci: "RUN 48919110872 / RUN 7 SUCCESS; 16_OF_16_REPOSITORY_TESTS_PASS; PY_COMPILE_PASS; UBUNTU PYTHON 3.12.16 PILLOW 13.0.0"
     windows: "NOT_RUN; POWERSHELL_NOT_AVAILABLE_IN_EXECUTION_ENVIRONMENT"
     real_dataset: "NOT_RUN; NO_USER_DATASET_FILES_READ_OR_HASHED"
     limitations: "DHASH_THRESHOLD_UNCALIBRATED; NO_SOURCE_GROUP_INFERENCE; NO_CROSS_VERSION_COMPARISON; TRAINING_BLOCKED"
@@ -1251,7 +1251,7 @@ yaml_persistence_state_footer:
     new_regression: "ORPHAN_LABEL_FILE; expected label paths mapped from discovered images"
     tdd: "FIRST_RUN_RED; expected-label set population defect found; fixed; GREEN"
     test_ledger: "OW2-TEST-LEDGER-001; SYNTH-OW2-018"
-    conditional_promotion: "ADAPT-OW2-013; SYNTHETIC_ANNOTATION_COMPLETENESS_GATE_ONLY"
+    conditional_promotion: "ADAPT-OW2-013 SYNTHETIC_ANNOTATION_COMPLETENESS_GATE; ADAPT-OW2-014 REPOSITORY_CI_SYNTHETIC_GATE; REAL_DATA_NOT_PROMOTED"
     github_source: "audit_dataset.py blob da9d99de9dbcd3e63babf3d37b0c241c5bc5a9a0; test file blob 09d3da960c9ddb7f08015faa9049ea37fbe4c9a3; direct files present"
     github_ci: "WORKFLOW_PRESENT; FETCH_COMMIT_WORKFLOW_RUNS RETURNED NO RUNS; NOT_VERIFIED"
     windows: "NOT_RUN"
@@ -1261,3 +1261,17 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Repository source consistency review and targeted regression"
       acceptance: "Keep all promotions conditional on reproducible evidence; no Windows/real-data/CI claims without actual runs"
+
+
+  cycle_78_ci_receipt:
+    workflow_run_id: 48919110872
+    run_number: 7
+    tested_commit: "59e0bc657059117cae835dc8eb33e543ec2fbe4e"
+    job: "synthetic-audit-tests"
+    conclusion: "SUCCESS"
+    environment: "GitHub-hosted Ubuntu; Python 3.12.16; Pillow 13.0.0"
+    tests: "16_OF_16_PASS"
+    py_compile: "PASS"
+    scope: "Repository synthetic tests only; no PowerShell/Windows or real dataset execution"
+    promotion: "ADAPT-OW2-014; REPOSITORY_CI_SYNTHETIC_GATE_VERIFIED"
+    remaining_blockers: "WINDOWS_POWERSHELL_NOT_RUN; REAL_EXPORTS_NOT_RUN; DHASH_UNCALIBRATED; SOURCE_GROUPS_AND_CROSS_VERSION_LINEAGE_UNKNOWN; TRAINING_BLOCKED"
