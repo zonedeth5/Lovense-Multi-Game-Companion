@@ -816,3 +816,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Repository suite: 17/17 tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
 - This verifies the repository copy including non-JSON input rejection and orphan-label regression. Local package v0.5 separately passes 19/19 tests.
 - Remaining blockers: Windows PowerShell and real dataset runs NOT_RUN; dHash threshold uncalibrated; source groups/cross-version lineage unknown; training BLOCKED.
+
+### TASK-OW2-POC-001 / Cycle 80 — privacy-minimized telemetry
+
+- Added opt-in per-run HMAC-SHA256 pseudonymous telemetry to the read-only dataset audit utility.
+- Python flag: --telemetry. Windows wrapper switch: -Telemetry.
+- Telemetry excludes raw paths, content hashes, class names, annotation details, and key material; no network upload occurs. Full audit outputs remain identifying and local.
+- Added six synthetic tests, SYNTH-OW2-020..025, and updated CI to compile every test module.
+- ADAPT-OW2-017 is conditional only; promotion awaits an exact test execution result.
+- GitHub Actions run lookup and commit status lookup returned no run/status records for the latest test commit; CI is NOT_CONFIRMED, not PASS.
+- Windows PowerShell, private 47/48-class exports, dHash calibration, source-group inference, cross-version lineage, and training remain BLOCKED.
+- Next: obtain/run the exact 23-test suite and py_compile, then review any reproducible failures.
