@@ -272,3 +272,10 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Open risks: no durable process-restart persistence; no one-in-flight enforcement; unresolved-outcome list has no explicit cap while dispatch concurrency is unbounded; a narrow session transition after the final generation read and before the latch CAS still needs lifecycle synchronization/adapter epoch validation. Admission/dispatch snapshot-session binding is CORE-POL-009.c.
 - Safety: offline synthetic fixtures only; no live bridge, network, game/account, or device operation.
 
+
+
+### CORE-POL-009.c decomposition — Run 1 / Global Cycle 81
+
+- [ ] CORE-POL-009.c.a — Compare discovery snapshot bridge-session generation to the current bridge session at admission before grant consumption; add legacy/unbound and mismatch regressions proving the grant remains usable after rejection.
+- [ ] CORE-POL-009.c.b — Compare fetched snapshot bridge-session generation to the receipt/current session at dispatch before adapter invocation; add unbound/mismatch zero-adapter-call regressions and a matching-session positive case. Depends on CORE-POL-009.c.a.
+- Status: CORE-POL-009.c PARTIALLY_COMPLETE; static defect review only. Implementation and test execution NOT_RUN.
