@@ -185,6 +185,14 @@ class DatasetAuditTests(unittest.TestCase):
             self.assertEqual(len(orphan),1)
             self.assertEqual(orphan[0]["path"],"labels/train/orphan.txt")
 
+
+    def test_non_json_input_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/"not-a-coco.csv"
+            src.write_text("not a dataset")
+            with self.assertRaisesRegex(ValueError,"COCO instances JSON"):
+                a.run_audit(src,Path(d)/"out")
+
     def test_manifest_shape(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"manifest.json"; p.write_text(json.dumps({"images":{"a.jpg":{"source_group":"g1"}}}))
