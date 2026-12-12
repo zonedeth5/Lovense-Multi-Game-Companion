@@ -285,3 +285,11 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Recover source recording/match/session grouping and create leakage-safe grouped splits. BLOCKED: public metadata does not expose source groups.
 - **Disposition:** dataset family EXPLORATORY; NOT_READY_FOR_TRAINING; NOT_A_VALIDATED_BENCHMARK. No images/weights downloaded or committed.
 - **Next:** stage a small private, user-authorized sample from both v4 projects plus split/annotation manifests; run read-only class/geometry/hash/duplicate audit. No training until the gate passes.
+
+## Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1 — read-only dataset audit utility
+
+- [x] OW2-EXP-001.f3.a — build a read-only YOLO/COCO dataset audit utility, Windows wrapper, usage guide, and synthetic tests. Evidence: OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip; SHA-256 11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f; 5 unit/smoke tests PASS; Python syntax check PASS.
+- [x] OW2-CLAIM-006 — inspect complete arXiv-hosted full text on perceptual-hash deduplication and split leakage. Evidence: OW2-SRC-060 / OW2-LIT-008; adaptation ADAPT-OW2-010 remains NOT_PROMOTED.
+- [ ] OW2-EXP-001.f3.b — run the utility on private staged 47-class and 48-class v4 exports; inspect class counts, label geometry, exact hashes, perceptual candidates, and source-group manifest.
+- [ ] OW2-EXP-001.f3.c — add cross-version comparison and leakage-group report after the single-export parser is validated on real manifests.
+- Limits: PowerShell execution NOT_RUN; real-data audit NOT_RUN; source-group inference unsupported; dHash candidates uncalibrated; no training.
