@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 79
+  cycle: 80
   turn: "1"
-  current_step: "Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1: rejected unsupported single-file inputs; local 19/19 tests PASS; GitHub CI 17/17 PASS"
-  status: "OW2_AUDIT_POC_SYNTHETIC_AND_GITHUB_CI_GATES_VERIFIED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 80 / Overwatch Module Cycle 64 / Turn 1: added opt-in per-run HMAC pseudonymous telemetry and six synthetic privacy/count tests; CI NOT_CONFIRMED"
+  status: "OW2_PRIVACY_TELEMETRY_IMPLEMENTED; SYNTHETIC_TESTS_COMMITTED; CI_NOT_CONFIRMED; WINDOWS_AND_REAL_DATA_BLOCKED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1304,3 +1304,61 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Repository source consistency review and targeted regression"
       acceptance: "Keep promotions conditional; Windows and real-data gates remain explicit blockers"
+
+  cycle_80_execution:
+    task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.g — opt-in privacy-minimized telemetry"
+    module: "MOD-OW2"
+    module_cycle: 64
+    turn: "1"
+    branch: "community-development"
+    implementation:
+      source: "modules/overwatch-2/tools/dataset-audit/audit_dataset.py"
+      source_blob: "a5b4775a0dab855c029c8ebc29996b74eb1c0f65"
+      python_cli: "--telemetry"
+      powershell_switch: "-Telemetry"
+      windows_wrapper_blob: "c5de02e946c8b2974170d97005fd2d9d7e325e7c"
+      readme_blob: "cb43562d177392916c6147d716acebe42624df2d"
+    telemetry_contract:
+      key: "fresh cryptographically random 256-bit HMAC key per run; never persisted"
+      identifier: "HMAC-SHA256 truncated to 96 bits; 24 lowercase hex characters"
+      included: "aggregate image/object/issue counts; issue-kind counts; allow-listed split/decode states; per-run asset IDs"
+      excluded: "raw paths; content hashes; class names; annotation details; key material"
+      transfer: "no network upload; opt-in local file only"
+      privacy_claim: "pseudonymization/data minimization only; not anonymity or certification"
+    tests:
+      path: "modules/overwatch-2/tools/dataset-audit/tests/test_telemetry.py"
+      blob: "649a58c40250798739866df9eeeb0c2a2d616aef"
+      cases: "SYNTH-OW2-020..025; six tests added"
+      execution: "NOT_CONFIRMED; fetch_commit_workflow_runs returned no run records; no local execution environment used"
+      ci_compile: "workflow updated to compile tests/*.py; execution NOT_CONFIRMED"
+    ledgers:
+      synthetic_tests: "modules/overwatch-2/experiments/OW2_SYNTHETIC_TESTS_LEDGER.md; SYNTH-OW2-020..025"
+      adaptation: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; ADAPT-OW2-017; conditional, not promoted"
+      checklist: "modules/overwatch-2/WORK_CHECKLIST.md"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+    repository_commits:
+      source: "df5df40d49bae5c2af4e6c4bc8ddcfe2b06d0ade"
+      tests: "e97524a544d9f2e20dd4a4571851cad7930cd01e"
+      wrapper: "6c152133b1e737097a06b93bea4c3d6ccb007020"
+      workflow: "23ad64b3fe043a08402bb90c67897b9abd6d16f9"
+      readme: "fb76ba5a61fef4d82eddc8b171dbf9c2c034919b"
+      synthetic_ledger: "e4dd9fd1377516c0f053e66543907400eeb3857e"
+      adaptation_ledger: "0b263910fc13064cc8e238a888fcf850e0cd29a6"
+      checklist: "2f3c40d2877b0e6bfb7344e99ba989efe2a1faad"
+      handoff: "ce056c6c8a4fdb463fb4ae92115a55bb10058445"
+    promotion:
+      status: "PENDING_EXACT_TEST_EXECUTION"
+      eligible_scope: "synthetic telemetry contract only"
+      prohibited_inference: "no claim of anonymity, real-data privacy, training readiness, or Windows execution"
+    blockers:
+      - "GitHub Actions run not returned by connector; exact CI result unverified"
+      - "Windows PowerShell execution not run"
+      - "Private 47/48-class export unavailable; no real media read or hashed"
+      - "Full audit.json and CSVs retain paths and exact hashes; keep local and review before sharing"
+      - "dHash threshold remains uncalibrated"
+      - "Source-group inference and cross-version lineage remain unimplemented"
+    safety: "OFFLINE_SYNTHETIC_AND_REPOSITORY_ONLY; NO_UPLOAD; NO_GAME_ACCOUNT_BRIDGE_OR_DEVICE_OPERATION; NO_TRAINING"
+    next_turn:
+      step: "TASK-OW2-POC-001 / OW2-EXP-001.f3.h — exact CI/test verification and source regression"
+      acceptance: "Run or obtain exact 23-test suite result and py_compile; repair reproducible failures; fetch back source, tests, ledgers and footer; promote only passing synthetic invariants"
+
