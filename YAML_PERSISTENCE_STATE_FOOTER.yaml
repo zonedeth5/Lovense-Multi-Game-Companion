@@ -1362,3 +1362,27 @@ yaml_persistence_state_footer:
       step: "TASK-OW2-POC-001 / OW2-EXP-001.f3.h — exact CI/test verification and source regression"
       acceptance: "Run or obtain exact 23-test suite result and py_compile; repair reproducible failures; fetch back source, tests, ledgers and footer; promote only passing synthetic invariants"
 
+  cycle_81_core_execution:
+    task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — admission/dispatch discovery snapshot session binding review"
+    turn: "1"
+    status: "PARTIALLY_COMPLETE; STATIC_REVIEW_VERIFIED; IMPLEMENTATION_NOT_RUN; TESTS_NOT_RUN; NO_LIVE_OPERATION"
+    branch: "community-development"
+    task_claim_commit: "6cbc67c9d59ae7510d60758a39dc81a53b1b76d4"
+    evidence:
+      class: "STATIC_REVIEW / INFERRED"
+      finding: "Admission and dispatch do not compare the discovery snapshot's bridgeSessionGeneration with the current/receipt session; admission must reject before grant consumption and dispatch before adapter entry."
+      test_fixtures: "Legacy four-argument snapshots are unbound (-1); migrate positive fixtures and add unbound/mismatched regressions."
+      builds_tests_ci: "NOT_RUN"
+      runtime_overhead: "NOT_MEASURED; scalar equality checks expected"
+    children:
+      admission: "TASK-CORE-001-D-SESSION-SNAPSHOT-A; READY; grant-preservation regressions required"
+      dispatch: "TASK-CORE-001-D-SESSION-SNAPSHOT-B; BLOCKED_PENDING_A; zero-adapter-call regressions required"
+    artifacts:
+      queue: "docs/governance/OUTSTANDING_TASKS.md; updated and read back"
+      checklist: "modules/core-command-safety/WORK_CHECKLIST.md; updated and read back"
+      handoff: "modules/core-command-safety/TASK_HANDOFF.md; updated and read back"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; updated and read back"
+    safety: "OFFLINE_DOCUMENTATION_ONLY; NO_NETWORK_BRIDGE_GAME_ACCOUNT_OR_DEVICE_OPERATION"
+    next_turn:
+      step: "TASK-CORE-001-D-SESSION-SNAPSHOT-A — implement admission-time snapshot/session equality before grant consumption and add deterministic offline regressions"
+      acceptance: "Unbound/mismatched snapshots reject; invalid admission does not consume the grant; matching session snapshot is accepted; exact-commit offline CI passes"
