@@ -136,3 +136,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL source-domain architecture/evaluation support + DEFINITION/INFERRED project hypothesis. User-reported killfeed baseline remains USER_REPORTED and does not validate fusion. No local multimodal implementation or test.
 - **Status:** PROPOSED / NOT_PROMOTED / DESIGN_ONLY.
 - **Policy:** OFFLINE_ONLY; no live capture, provider call, process access, bridge call, or device actuation. Player identity extraction and roster reconstruction excluded.
+
+
+## ADAPT-OW2-008 — Evaluate audio-visual event localization as a staged Overwatch candidate
+
+- **Source claim:** OW2-SRC-058; full-text note `modules/overwatch-2/sources/OW2-LIT-006_DEL_DENSE_AUDIO_VISUAL_EVENT_LOCALIZATION.md`.
+- **Target:** MOD-OW2 / TASK-OW2-POC-001; offline temporal event assembly and optional audio/visual fusion.
+- **Source-domain claim:** DEL uses masked audio-visual attention, score-based inter/intra-sample contrastive learning, and multi-scale temporal path aggregation to localize overlapping events. The paper reports benchmark-specific improvements and an UnAV-100 modality ablation where audio+video outperforms audio-only and video-only.
+- **Project adaptation (hypothesis):** After specialist visual baselines and data integrity checks, compare visual-only, audio-only (if authorized media and labels exist), simple late fusion, and a temporal cross-modal fusion candidate. Evaluate on matched clips and event labels with synchronized timestamps; retain per-modality evidence and missing-modality states.
+- **Not transferred:** No Overwatch HUD/ability/killfeed performance, game-specific event taxonomy, audio cue reliability, GEP/API parity, real-time latency, publisher permission, or device behavior is established. The paper's general video benchmarks and features are not directly transferable.
+- **Acceptance:** source-grouped train/validation/holdout; exact/perceptual duplicate controls; modality ablations; event mAP/F1 at multiple tIoU thresholds; onset/offset error; false events/minute; calibration/abstention; missing/corrupt modality and timestamp-shift tests; resource/latency measurements. Compare against a simple late-fusion baseline before considering DEL-like coupling.
+- **Counterevidence/alternatives:** audio and visual streams may be asynchronous or only weakly related; game audio can be masked by music/voice; visual detectors may share correlated errors; a small labelled dataset may not support multimodal training.
+- **Falsifiers:** no stable audio/visual temporal alignment; no held-out improvement over unimodal or simple late-fusion baselines; adverse false-event/latency/resource tradeoff; or inadequate source-grouped labels.
+- **Evidence:** EXTERNAL paper-domain evidence + DEFINITION/INFERRED project hypothesis. Full text inspected; no local replication or Overwatch-specific evaluation.
+- **Status:** PROPOSED / NOT_PROMOTED / NOT_IMPLEMENTED.
+- **Policy:** OFFLINE_ONLY; audio branch remains conditional on purpose-specific media rights and retention review; no live capture, provider call, bridge call, or device actuation.
