@@ -225,3 +225,9 @@ The full arXiv text for “Efficient Deduplication and Leakage Detection in Larg
 - Regression sequence: first test RED because expected label paths were not populated; implementation corrected; test GREEN.
 - GitHub audit source and tests updated; repository test file has 16 test methods; CI run still NOT_OBSERVED.
 - Promotion: SYNTHETIC_ANNOTATION_COMPLETENESS_GATE only. Windows, real exports, source groups, cross-version comparisons and training remain blocked.
+
+## GitHub CI receipt — dataset audit POC
+
+- Workflow run 48919110872 / run 7, commit 59e0bc657059117cae835dc8eb33e543ec2fbe4e.
+- Result SUCCESS; 16/16 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
+- Repository synthetic gate is CI-VERIFIED at the tested commit. Windows wrapper and real-data audit remain NOT_RUN; dHash remains uncalibrated.
