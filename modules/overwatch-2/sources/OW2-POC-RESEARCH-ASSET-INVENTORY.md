@@ -205,3 +205,13 @@ The full arXiv text for “Efficient Deduplication and Leakage Detection in Larg
 - GitHub Actions lookup: no workflow runs returned; CI NOT_VERIFIED. PowerShell Windows runtime NOT_RUN.
 - Distinction: local extracted snapshot tests do not establish GitHub source execution; repository source is committed but separately unverified.
 - Disposition: SYNTHETIC_POC_GATE_ONLY; real dataset audit and training remain BLOCKED.
+
+## Dataset audit POC v0.3 — parser completeness regression
+
+- Local package: OW2_ReadOnly_Dataset_Audit_POC_v0.3.zip.
+- SHA-256: 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
+- Local verification: 17/17 tests PASS; py_compile PASS.
+- New checks: missing YOLO labels directory explicitly reported; orphan COCO annotations and malformed COCO annotation records explicitly reported.
+- GitHub source/test updates: audit_dataset.py blob 66c4fac09b41dfd45e86635f9f58c0cb7653bb10; tests blob 735d4b0148a10368f1a72f07bd6acb358c686449. Repository test file contains 15 test methods.
+- GitHub Actions run lookup: no workflow runs returned; CI NOT_VERIFIED. PowerShell/Windows NOT_RUN. Real exports NOT_RUN.
+- Promotion: SYNTHETIC_PARSER_GATE only; no real-data integrity certification and no training.
