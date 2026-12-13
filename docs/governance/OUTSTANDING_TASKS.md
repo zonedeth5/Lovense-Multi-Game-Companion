@@ -917,3 +917,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Expected output:** One reproducible offline test receipt with inputs, expected/actual classifications, exit status, exact source blob match, limitations, and provenance.
 - **Acceptance:** Exact Git blob identity matches the fetched branch file; all existing fixtures and supplemental unknown/malformed/ambiguous-input assertions pass; no network/game/account/bridge/device access; test receipt is fetched back.
 - **Claim state:** CLAIMED; one bounded test only. Rights review explicitly DEFERRED; rights status UNKNOWN and not inferred from technical results.
+
+
+### FTNZB-TEST-002-JUMPSTART-001 disposition — Run 1 / Global Cycle 84 / Turn 1
+
+- **Test evidence:** exact committed `run_poc.py` and `test_contract.py` blobs verified; original POC 8/8 fixtures and committed unittest suite 10/10 passed. Result artifact: `modules/fortnite-zero-build/poc/zero-build-profile-check/FTNZB-TEST-002-RESULTS-2026-12-13.md`.
+- **Governance correction:** this test was executed, but it was not the first eligible unchecked item in the module checklist's declared order. Earlier source-health/runtime and rights-related checklist items remain blocked or explicitly deferred. Therefore the FTNZB-TEST-002 checkbox remains unchecked; this run does not claim checklist progression or item acceptance.
+- **Claim disposition:** PARTIALLY_COMPLETE; CLAIM_RELEASED; no active claim remains for this run. Preserve test code and results as evidence, not as permission or live validation.
+- **Rights:** review DEFERRED per user instruction; rights status UNKNOWN.
+- **Next bounded action:** FTNZB-ARCH-001 — define the provider lifecycle and health-state contract offline, after retaining the earlier source-health/runtime and rights items as explicit blockers/deferred items.
