@@ -71,3 +71,8 @@ Command: `python -m unittest -v test_contract.py`
 ## Disposition
 
 FTNZB-TEST-002 is eligible for `SYNTHETICALLY_CHECKED` at the classifier input-contract scope. The wider module remains incomplete; source-health, local runtime, policy, architecture, remaining test, and joint-verification gates remain open.
+
+
+## Governance-order reconciliation
+
+The technical test execution passed, but the module checklist requires the first eligible unchecked item in declared order. Earlier source-health/runtime and rights-related items remain blocked or deferred, so FTNZB-TEST-002 was not accepted as checklist progression in this run. Its checklist checkbox remains unchecked; this receipt preserves the successful test evidence only. Rights status remains UNKNOWN and review DEFERRED.
