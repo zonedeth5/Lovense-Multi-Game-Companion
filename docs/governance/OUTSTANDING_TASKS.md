@@ -906,3 +906,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Result: COMPLETE; log retrieval succeeded. Failure is at CommandAdmissionServiceTest.consumesExactGrantOnceAcrossAdmissionServiceInstances, assertion line 135: “first admission consumes and accepts grant”. That test obtains its snapshot via snapshot(now, "toy-A") at line 132. The helper at line 196 constructs DiscoverySnapshot with the legacy four-argument constructor, leaving bridgeSessionGeneration unbound (-1). The admission guard correctly rejects it before grant consumption. The previous fixture migration changed the dedicated fixture path but did not migrate this helper.
 - Acceptance: exact run/job log and source lines identify a deterministic failure cause; satisfied. No source edit or test rerun performed in this diagnostic task.
 - Next implementation owner: active claimant of child A should bind the shared snapshot helper to the same session generation supplied by the service, audit all remaining positive fixture call sites, retain direct unbound/mismatched negative cases, then rerun exact-commit CI.
+
+
+### FTNZB-TEST-002-JUMPSTART-001 claim — Run 1 / Global Cycle 84 / Turn 1
+
+- **Claimant/run:** Unified Checklist Worker; one-time readiness jumpstart; run ID `JUMPSTART-2026-12-13-01`; timestamp `2026-12-13T18:22:12-05:00`.
+- **Checklist item:** FTNZB-TEST-002 — schema, unknown-field, and mode-ambiguity tests.
+- **Bounded scope:** Execute the exact committed Zero Build profile POC self-test and supplemental offline input-contract probes against the fetched source bytes; retain raw output and blob identity.
+- **Dependencies:** Existing `modules/fortnite-zero-build/poc/zero-build-profile-check/run_poc.py`; no core bridge dependency; no live provider dependency.
+- **Expected output:** One reproducible offline test receipt with inputs, expected/actual classifications, exit status, exact source blob match, limitations, and provenance.
+- **Acceptance:** Exact Git blob identity matches the fetched branch file; all existing fixtures and supplemental unknown/malformed/ambiguous-input assertions pass; no network/game/account/bridge/device access; test receipt is fetched back.
+- **Claim state:** CLAIMED; one bounded test only. Rights review explicitly DEFERRED; rights status UNKNOWN and not inferred from technical results.
