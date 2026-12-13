@@ -936,3 +936,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Dependencies: documented Overwolf GEP lifecycle/health semantics; existing module governance and source register; user approval of orthogonal four-dimension model (2026-12-13).
 - Acceptance criteria: (1) dimensions remain independent; (2) provider native health codes are preserved without conflating connection/subscription/freshness; (3) unknown/stale/missing/conflicting states fail closed; (4) reconnect does not imply successful resubscription or fresh data; (5) deterministic state/transition cases and explicit non-goals are documented; (6) no protected governance document or core safety contract is changed.
 - Claim state: CLAIMED; one bounded architecture-definition item.
+
+
+### FTNZB-ARCH-001-LIFECYCLE-001 disposition — Run 1 / Global Cycle 85 / Turn 1
+- **Status:** COMPLETE_FOR_CONTRACT_DEFINITION; implementation and transition tests remain NOT_RUN.
+- **Evidence:** `modules/fortnite-zero-build/architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md` v1.0.0; exact blob `a98d398364416789d782660ed7693f3aa872b912`; commit `683a766575d3f069217fcd1c2c68f1a94150f6ad`; exact fetch-back and section/acceptance-case checks PASS.
+- **Acceptance:** four orthogonal dimensions; native health code mapping; independent transition rules; reconnect generation and subscription invalidation; stale/unknown handling; provenance; fail-closed readiness; 15 deterministic acceptance cases; explicit live/policy/bridge boundaries. All documented.
+- **Checklist:** FTNZB-ARCH-001 checked; FTNZB-ARCH-002 is next in declared order.
+- **Safety/policy:** offline documentation only; no provider/network/game/account/bridge/device access. Rights UNKNOWN; review DEFERRED.
+- **Claim:** released as COMPLETE_FOR_CONTRACT_DEFINITION; no active claim remains for this bounded item.
