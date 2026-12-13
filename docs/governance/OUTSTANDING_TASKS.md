@@ -966,3 +966,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Procedural deviation:** initial endpoint probes preceded the claim during turn orientation; no repository writes preceded the claim. The timing is preserved in the claim record above.
 - **Rights:** UNKNOWN; review DEFERRED per user instruction. FTNZB-POL-001 remains deferred and does not authorize live use.
 - **Next eligible independent checklist work:** FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice, excluding licensing/right-clearance review; keep rights review deferred. Do not select .f or live runtime work without specific test authorization.
+
+
+### FTNZB-SRC-003-TECH-001 claim — Run 1 / Global Cycle 87 / Turn 1
+
+- **Claimant/run:** Unified Checklist Worker; manual continuation; claim date 2026-12-13 (exact wall-clock time unavailable).
+- **Parent checklist item:** FTNZB-SRC-003 — record licensing, privacy, versioning, retention, and limitations.
+- **Bounded slice:** document technical privacy/data-minimization, provider/API versioning, retention and freshness constraints, and known limitations using already inventoried official Overwolf/Epic technical sources. Licensing/right-clearance review is explicitly excluded and remains DEFERRED per user instruction.
+- **Expected output:** one source-linked technical assessment note; additive checklist child; source-register pointer; handoff and footer updates.
+- **Dependencies:** existing source register, official source inventory, and current provider lifecycle contract.
+- **Acceptance:** every technical statement is tied to an existing authoritative source or labelled as project design guidance; distinguish provider behavior from project retention policy; preserve UNKNOWN/NOT_RUN for runtime facts; no legal/rights clearance conclusion; exact changed-path readback.
+- **Safety:** documentation-only; no provider, game, account, network, bridge, or device operation.
+- **Status:** CLAIMED / IN_PROGRESS.
