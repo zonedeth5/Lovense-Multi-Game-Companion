@@ -116,3 +116,18 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 
 | FTNZB-SRC-003.a | COMPLETE_FOR_TECHNICAL_DOCUMENTATION | VERIFIED repository readback | EXTERNAL + DERIVATION | Provider privacy/lifecycle/version constraints and proposed retention/version metadata documented; runtime/storage/deletion tests NOT_RUN; rights UNKNOWN / DEFERRED | FTNZB-ARCH-002 |
+
+
+## Recursive checklist audit — Run 2 / Global Cycle 87 / Turn 1
+
+- **Audit ID:** CHK-AUDIT-2026-12-13-FTNZB-CYCLE87-001.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** entire Tier 1–3 checklist and all checkbox rows after adding FTNZB-SRC-003.a.
+- **Counts:** 62 checkbox rows; 30 checked; 32 unchecked.
+- **Stable IDs:** no duplicate checklist IDs; no orphan child IDs.
+- **Parent consistency:** no checked parent has an unchecked descendant. FTNZB-SRC-003 remains unchecked because only its technical child is complete and licensing/right-clearance review remains DEFERRED.
+- **History/order:** all pre-existing checklist rows, IDs, wording, and ordering preserved; one additive child FTNZB-SRC-003.a and one per-item evidence row added.
+- **First unchecked parent:** FTNZB-SRC-002. Child .e.b remains BLOCKED / NOT_RETRIEVED; child .f remains NOT_AUTHORIZED. FTNZB-POL-001 rights review remains DEFERRED per user instruction.
+- **New child:** FTNZB-SRC-003.a checked only for its bounded technical documentation acceptance; parent remains open.
+- **Next independent eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema offline after preserving the earlier source/rights blockers.
+- **Module state:** NOT_COMPLETE; live provider health, runtime mapping, app retention implementation/tests, bridge compatibility, policy, and joint verification remain open or deferred.
