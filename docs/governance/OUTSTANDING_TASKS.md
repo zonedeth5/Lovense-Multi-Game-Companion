@@ -945,3 +945,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Checklist:** FTNZB-ARCH-001 checked. Recursive checklist order still places FTNZB-SRC-002.e first; FTNZB-ARCH-002 is later in the checklist and is not the immediate next item.
 - **Safety/policy:** offline documentation only; no provider/network/game/account/bridge/device access. Rights UNKNOWN; review DEFERRED.
 - **Claim:** released as COMPLETE_FOR_CONTRACT_DEFINITION; no active claim remains for this bounded item.
+
+
+### FTNZB-SRC-002-E-STATUS-001 claim — Run 2 / Global Cycle 86 / Turn 1
+
+- **Claimant/run:** Unified Checklist Worker; run ID `FTNZB-HEALTH-2026-12-13-02`; claim timestamp `2026-12-13T23:37:22Z`.
+- **Parent checklist item:** FTNZB-SRC-002.e — timestamped production/per-feature health response.
+- **Bounded slice:** retry the exact Fortnite per-game production health endpoint; if inaccessible, query only the documented all-games production status endpoint as a limited aggregate fallback; retain exact retrieval timestamp, response fields, endpoint/tool errors, and evidence boundaries.
+- **Pre-claim procedural note:** initial endpoint probes occurred during turn orientation at 23:36:52Z before this claim was appended. No repository files were modified before the claim. This ordering deviation is retained rather than backdated.
+- **Safety:** public documentation/status endpoints only; no local Overwolf client, game, account, provider subscription, bridge, or device access.
