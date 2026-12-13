@@ -954,3 +954,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Bounded slice:** retry the exact Fortnite per-game production health endpoint; if inaccessible, query only the documented all-games production status endpoint as a limited aggregate fallback; retain exact retrieval timestamp, response fields, endpoint/tool errors, and evidence boundaries.
 - **Pre-claim procedural note:** initial endpoint probes occurred during turn orientation at 23:36:52Z before this claim was appended. No repository files were modified before the claim. This ordering deviation is retained rather than backdated.
 - **Safety:** public documentation/status endpoints only; no local Overwolf client, game, account, provider subscription, bridge, or device access.
+
+
+### FTNZB-SRC-002-E-STATUS-001 disposition — Run 2 / Global Cycle 86 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE / BLOCKED for exact per-feature response; claim released after bounded retrieval attempts.
+- **Exact endpoint:** `21216_prod.json` failed at `2026-12-13T23:36:52Z` with DNS resolution error; web-reader direct and cache-busting attempts were also inaccessible. No HTTP status or per-feature payload was obtained.
+- **Fallback observation:** documented all-games `gamestatus_prod.json` retrieved at `2026-12-13T23:37:31Z–23:37:33Z`. Fortnite 21216 record reports `state=1`, `issue_code=101`, `issue_reason="Partial availability"`, and Electron minimum GEP version `319.3.4`. This is aggregate only; do not call it per-feature health or fully green.
+- **Artifact:** `modules/fortnite-zero-build/sources/FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md`; source register linked; checklist child .e.a checked for aggregate fallback; child .e.b remains unchecked for exact per-feature response and issue-field semantics. Parent .e remains unchecked.
+- **Evidence:** OBSERVATION + EXTERNAL for the aggregate response; BLOCKED / NOT_RETRIEVED for per-feature health. Local runtime/client mapping, live events, game/account, bridge, and device behavior remain NOT_RUN / NOT_AUTHORIZED.
+- **Procedural deviation:** initial endpoint probes preceded the claim during turn orientation; no repository writes preceded the claim. The timing is preserved in the claim record above.
+- **Rights:** UNKNOWN; review DEFERRED per user instruction. FTNZB-POL-001 remains deferred and does not authorize live use.
+- **Next eligible independent checklist work:** FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice, excluding licensing/right-clearance review; keep rights review deferred. Do not select .f or live runtime work without specific test authorization.
