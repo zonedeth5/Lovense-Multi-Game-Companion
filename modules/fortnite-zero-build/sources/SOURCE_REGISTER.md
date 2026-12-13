@@ -113,3 +113,14 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Interpretation:** aggregate response only. Preserve the mixed state/issue fields without collapsing to “fully green”; exact precedence is undocumented in the inspected status page. No per-feature health, local runtime version, client mapping, or live event delivery is established.
 - **Checklist:** FTNZB-SRC-002.e remains unchecked. Additive children .e.a (aggregate fallback) checked; .e.b (exact per-feature payload and state/issue interpretation) remains open.
 - **Evidence:** OBSERVATION + EXTERNAL. Public endpoint retrieval only; no client/game/account/bridge/device operation.
+
+
+## 2026-12-13 — Technical privacy, versioning, retention, and limitations supplement
+
+- **Record:** [FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md](FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md).
+- **External findings:** GEP discrete events are not stored and require active listeners; game-info updates are held in a provider dictionary and may be stale; Overwolf warns against logging GEP data; feature support/availability is variable; status endpoints may lag actual health by approximately ten minutes.
+- **Version boundary:** Fortnite field minimums remain as recorded in Cycle 5 inventory; installed runtime version, current feature support, and local client mapping remain UNKNOWN / NOT_VERIFIED.
+- **Project design recommendations (DERIVATION only):** minimize required subscriptions; avoid raw payload persistence/logging; retain only allow-listed derived fields; default derived-event retention to active-session scope; attach schema, adapter, provider-version, health-time, provenance, and expiry metadata.
+- **Limitations:** provider-side dictionary lifetime is undocumented; no app storage/logging audit, deletion test, runtime test, or feature-health measurement was performed.
+- **Rights:** UNKNOWN / DEFERRED per user instruction; this technical supplement does not assess licensing, ownership, clearance, or live-use permission.
+- **Evidence:** EXTERNAL + DERIVATION; documentation-only.
