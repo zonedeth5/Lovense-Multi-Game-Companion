@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 83
-  turn: "3"
-  current_step: "Run 1 / Global Cycle 83 / Turn 3: exact CI failure localized to remaining legacy unbound positive test helper; implementation remains with active child-A claimant"
-  status: "DIAGNOSTIC_TASK_COMPLETE; CHILD_A_STILL_CLAIMED_PARTIALLY_COMPLETE; ROOT_CAUSE_VERIFIED_FROM_CI_LOG_AND_SOURCE; NO_CODE_CHANGE; NO_TEST_PASS"
+  cycle: 85
+  turn: "1"
+  current_step: "Run 1 / Global Cycle 85 / Turn 1: defined and persisted the orthogonal Fortnite provider lifecycle contract; recursive checklist audit PASS_WITH_OPEN_WORK"
+  status: "FTNZB_ARCH_001_CONTRACT_DEFINED; CHECKLIST_ADVANCED_ONE_ITEM; MODULE_NOT_COMPLETE; RUNTIME_TESTS_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -97,8 +97,8 @@ yaml_persistence_state_footer:
     core_cycle67_scope: "Admission only; no dispatch, network, bridge, game/account, or device operation; API acknowledgement/physical behavior not implicated"
     core_cycle68: "CORE-POL-008.a dispatch revalidation; RED runs 48830657075 and 48831995350; fixture correction run 48831327130; race regression run 48833059967 exposed expiry-before-refresh; run 48833245397 exposed clock-error classification; final GREEN run 48833476239 SUCCESS on aabbbbe4abeb92120816e6522a8e749c2191376d; 50 dispatch assertions/8 scenarios; exact blobs: target 8fab706237c58d6c454a245ed2c456856a1ea5c6; gate 65752b2e68eb3d5b6bd1cec27899baac84736506; service b46b7f4159d9b53e3209833774e037f58b26709a; queue e14c1e1b4dee0415755b2316b6b8cc34a86ab795; test 07599dcf315896c55d2631c486231151bdd79e5b; runner 560fce6a3250d19ea9f64629c1b715e353ddc299; workflow a1e8bbe895efff01e4dcce143408a41792940ed0; results 9caf35a35911ade41ce7b2a5520a89b9dd2de557; checklist a3cdba260926984db96fa185a1d3efae0751dbdc; test_plan 8a19967061e2340af58242db9be99aff4567ac89; handoff 8995cb5406ecd8a0a1a8401096280c0510cd72ba; queue f8d36ca6f82736be18d3f7e290bc3dc25f761b62; audit ada32d655ad18c229c17250d0a7b76cb6f404b81; process ledger 6d86ba6695fa4df25dcbe34651f2c26d6f464677; module governance b5f524f8088bea751a4e1181ed92f4cc7dbab050; scheduler design ba5b9b7ae78166e671897f98206ca3e8cd198ac7; research branch reviewed at a8c0e333097d75f9a178a0c26b4d70192f28eea9; no new claim or promotion; no live transport/device operation"
   next_turn:
-    step: "TASK-OW2-POC-001 / OW2-EXP-001.f3 — stage a small private, user-authorized sample from both v4 projects with split manifests and annotation files; run read-only class-count, annotation-geometry, SHA-256 and duplicate-candidate audit"
-    acceptance: "Inspect actual class IDs/definitions, per-class image and instance counts, annotation geometry, exact/perceptual duplicate groups, source recording/match/session metadata, and split leakage; preserve originals and raw audit outputs; no training until the data-integrity gate passes"
+    step: "FTNZB-SRC-002.e — retry timestamped public production/per-feature health response; if inaccessible, preserve NOT_RETRIEVED and proceed to the next independent eligible checklist item"
+    acceptance: "Retain timestamped response body and source provenance if retrievable; otherwise record exact retrieval failure without inferring provider health. No game/account/provider subscription, bridge call, or device operation."
   branch_write_correction:
     status: "MAIN_BRANCH_NONAUTHORITATIVE_FOOTER_CREATED_BY_BRANCH_ARGUMENT_OMISSION; ERRATUM_COMMITTED; COMMUNITY_DEVELOPMENT_FOOTER_IS_AUTHORITATIVE"
     main_erratum_commit: "afed55b7f61e2b240ccc3d3dd3962ff41d25189c"
@@ -594,6 +594,7 @@ yaml_persistence_state_footer:
       duplicate_ids: "NONE"
       orphan_subtasks: "NONE"
       checked_parents_with_open_children: "NONE"
+      FTNZB_ARCH_001_checkbox: "CHECKED; contract definition acceptance documented; runtime tests NOT_RUN"
       initial_audit_note: "Initial parser counted historical execution-log references; corrected audit scoped to active checklist tree; history retained"
     verification:
       changed_artifact_fetchback: "ALL_EIGHT_PATHS_FETCHED_AND_MARKERS_VERIFIED"
@@ -1565,8 +1566,8 @@ yaml_persistence_state_footer:
       readback: "ALL_CHANGED_PATHS_FETCHED_BACK; exact blobs recorded in run output"
     checklist_audit:
       structural_checkbox_rows: 59
-      checked: 27
-      unchecked: 32
+      checked: 28
+      unchecked: 31
       duplicate_ids: "NONE"
       orphan_children: "NONE"
       checked_parents_with_open_children: "NONE"
@@ -1581,3 +1582,60 @@ yaml_persistence_state_footer:
     next_turn:
       step: "FTNZB-ARCH-001 — define the provider lifecycle and health-state contract offline; preserve source-health/runtime and rights-related blockers/deferred items"
       acceptance: "Versioned lifecycle/state model with explicit unknown/unavailable/error/reconnect/shutdown behavior, provenance, and deterministic acceptance cases; no live provider or device operation"
+
+
+  latest_turn_execution:
+    run: 1
+    cycle: 85
+    turn: "1"
+    worker: "Unified Checklist Worker"
+    automation_run_id: "FTNZB-LIFECYCLE-2026-12-13-01"
+    task_id: "FTNZB-ARCH-001-LIFECYCLE-001"
+    task_status: "COMPLETE_FOR_CONTRACT_DEFINITION"
+    checklist_delta: "FTNZB-ARCH-001 changed from unchecked to checked; no other checklist checkbox changed"
+    contract:
+      path: "modules/fortnite-zero-build/architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md"
+      version: "1.0.0"
+      blob_sha: "a98d398364416789d782660ed7693f3aa872b912"
+      commit_sha: "683a766575d3f069217fcd1c2c68f1a94150f6ad"
+      readback: "VERIFIED"
+    changed_paths:
+      - "modules/fortnite-zero-build/architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md"
+      - "modules/fortnite-zero-build/WORK_CHECKLIST.md"
+      - "docs/governance/OUTSTANDING_TASKS.md"
+      - "modules/fortnite-zero-build/TASK_HANDOFF.md"
+      - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      - "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+      - "YAML_PERSISTENCE_STATE_FOOTER.yaml"
+    verified_commits:
+      contract: "683a766575d3f069217fcd1c2c68f1a94150f6ad"
+      checklist: "b799aee34f0669be89e6eefd38fa1c6c00fc8629"
+      queue_final: "b504200f2fbaa00d2d0fb11f9f10a3ee089e051c"
+      handoff_final: "7bff782bac4f6da8fdbdd092eb24f959015f8f6d"
+      architecture_audit_final: "f3d90103d44855a2659f5c1243e4df0dee813d96"
+      adaptations_ledger: "212833a6cdf882a9cfe8e6eeaee3f6d6aa1b2850"
+    evidence:
+      class: "DEFINITION + EXTERNAL"
+      acceptance_cases_documented: 15
+      runtime_tests: "NOT_RUN"
+      provider_health: "UNKNOWN / NOT_RETRIEVED"
+      local_runtime_mapping: "NOT_VERIFIED"
+      rights_status: "UNKNOWN"
+      rights_review: "DEFERRED_PER_USER"
+      live_game_account_network_bridge_device_access: false
+      measured_overhead: "NOT_MEASURED"
+    governance:
+      constitution_blob_unchanged: "30997c74d967e44928452b6bff6d5010cd786617"
+      module_governance_blob_unchanged: "bd781ded129676b2f892aaaa5c7920413b7a6ea7"
+      foundational_instructions_blob_unchanged: "5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      protected_governance_mutations: "NONE"
+    recursive_checklist_audit:
+      result: "PASS_WITH_OPEN_WORK"
+      checkbox_rows: 59
+      checked: 28
+      unchecked: 31
+      duplicate_ids: "NONE"
+      orphan_children: "NONE"
+      checked_parents_with_open_children: "NONE"
+      first_unchecked: "FTNZB-SRC-002"
+      next_actionable_child: "FTNZB-SRC-002.e"
