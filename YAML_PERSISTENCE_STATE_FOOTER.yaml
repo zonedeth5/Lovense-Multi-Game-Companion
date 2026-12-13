@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 82
   turn: "1"
-  current_step: "Run 1 / Global Cycle 82 / Turn 1: implemented admission discovery-snapshot bridge-session equality guard and grant-preservation regression; exact-commit CI queued"
-  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; CODE_TEST_AND_DOCS_FETCHBACK_VERIFIED; EXACT_COMMIT_CI_QUEUED; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 82 / Turn 1: admission session-binding guard implemented; initial exact-commit CI failed; synthetic fixture migration committed; final CI rerun in progress"
+  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; INITIAL_CI_FAILED; FIXTURE_MIGRATION_COMMITTED; FINAL_EXACT_COMMIT_CI_IN_PROGRESS; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1428,3 +1428,33 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Inspect GitHub Actions run 49073259272; close CORE-POL-009.c.a only on exact-commit success, otherwise preserve logs and repair the captured failure"
       acceptance: "CI run succeeds against commit 698878cc184b24e5f88e9f6a6cfa2f02aa277025 with blob checks and full core-safety suite; then unblock CORE-POL-009.c.b"
+
+
+  cycle_82_ci_correction:
+    initial_run:
+      id: "49073259272"
+      conclusion: "FAILURE"
+      steps: "Blob identity verification PASS; Java setup PASS; complete core safety suite FAIL"
+      detailed_assertion: "NOT_AVAILABLE_FROM_RETRIEVED_JOB_METADATA"
+    diagnosis:
+      finding: "Legacy positive synthetic fixtures used unbound four-argument DiscoverySnapshot constructors and were rejected by the new admission guard"
+      evidence_status: "INFERRED_FROM_SOURCE_AND_CONTRACT; exact failing assertion not retrieved"
+    correction:
+      test_commit: "851b53d0fb03107b9e42543c490b4b7d7362ff9f"
+      test_blob: "ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6"
+      workflow_commit: "0ce0537088da2dbba69dc5cc583f9f4360302f93"
+      workflow_blob: "b42525a187a1a0709217f217ab0de8add7165bff"
+      behavior: "Common fixture helper now binds snapshots to the fixture session; dedicated negative test retains unbound/mismatched snapshots and checks same-grant success after matching snapshot."
+    rerun:
+      id: "49073344907"
+      commit: "0ce0537088da2dbba69dc5cc583f9f4360302f93"
+      status: "IN_PROGRESS_AT_LAST_OBSERVATION"
+      conclusion: "NOT_YET_AVAILABLE"
+      intermediate_run: "49073339561 targets earlier commit 851b53d0fb03107b9e42543c490b4b7d7362ff9f; not final acceptance"
+    repository_updates:
+      checklist_commit: "8d3c31211c4804bd014e69fbb9ce4d60194e3f37"
+      handoff_commit: "fc45c00659360de7b15976e3f4a75f5fccbf6eb2"
+      queue_commit: "535da9fe25f1a91c5cbdd99b8ed1956033de059d"
+    next_turn:
+      step: "Inspect GitHub Actions run 49073344907 and close CORE-POL-009.c.a only if the exact workflow commit succeeds; otherwise retrieve detailed failure evidence and repair the reproduced defect"
+      acceptance: "Run 49073344907 SUCCESS against exact commit 0ce0537088da2dbba69dc5cc583f9f4360302f93 with all blob checks and complete offline core-safety suite passing"
