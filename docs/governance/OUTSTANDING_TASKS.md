@@ -879,3 +879,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Architecture:** constant-time scalar comparison added; latency/resource change NOT_MEASURED; no extra hop/copy/I/O.
 - **Safety:** offline repository code and synthetic fixtures only; no network, bridge, game/account, or device operation.
 - **Next:** inspect CI run 49073259272; close A only on exact-commit success, otherwise preserve and fix the captured failure. Child B remains blocked pending A.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT-A CI correction — Run 1 / Global Cycle 82
+
+- Initial run `49073259272` FAILED after blob checks and Java setup passed. The exact assertion/log excerpt was not available through the retrieved job metadata.
+- INFERRED cause: legacy positive test fixtures used unbound four-argument snapshots; the new equality guard correctly rejects generation `-1`.
+- Corrected the shared test fixture helper to bind synthetic snapshots to the fixture's current bridge-session generation. The dedicated regression still supplies unbound and mismatched snapshots directly and proves the same grant is accepted after a matching snapshot is restored.
+- New test blob `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow pin blob `b42525a187a1a0709217f217ab0de8add7165bff`.
+- Candidate final run `49073344907` targets workflow commit `0ce0537088da2dbba69dc5cc583f9f4360302f93`; IN_PROGRESS at last observation. Keep task CLAIMED and PARTIALLY_COMPLETE until exact-commit success.
