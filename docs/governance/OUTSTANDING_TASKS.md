@@ -978,3 +978,18 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** every technical statement is tied to an existing authoritative source or labelled as project design guidance; distinguish provider behavior from project retention policy; preserve UNKNOWN/NOT_RUN for runtime facts; no legal/rights clearance conclusion; exact changed-path readback.
 - **Safety:** documentation-only; no provider, game, account, network, bridge, or device operation.
 - **Status:** CLAIMED / IN_PROGRESS.
+
+
+### FTNZB-SRC-003-TECH-001 disposition — Run 2 / Global Cycle 87 / Turn 1
+
+- **Status:** COMPLETE_FOR_TECHNICAL_DOCUMENTATION; licensing/right-clearance portion remains DEFERRED.
+- **Claim label correction:** the preceding claim heading's “Run 1” was a clerical label; this disposition is Run 2 / Global Cycle 87 / Turn 1. No scope or evidence change.
+- **Artifact:** modules/fortnite-zero-build/sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md; exact file readback verified.
+- **External evidence:** official Overwolf GEP docs establish event/listener lifecycle, provider-side game-info dictionary, raw GEP logging warning, per-game DEV/PROD rollout, feature availability caveats, and approximate ten-minute status lag. Existing Cycle 5 source inventory supplies Fortnite field minimum versions.
+- **Adaptation:** proposed allow-listed derived data, no raw payload persistence/logging, session-only default retention, explicit schema/adapter/provider-version metadata, and timestamped health/provenance. These are DERIVATION / PROPOSED, not implemented.
+- **Research intake:** bounded arXiv search did not identify a suitable complete full-text paper for this provider-specific technical question; no paper was ingested or promoted.
+- **Tests/runtime:** NOT_RUN. No local storage audit, deletion test, provider health test, runtime mapping, bridge/device operation, or live-game/account action.
+- **Rights:** UNKNOWN / DEFERRED per user instruction. No licensing, ownership, or live-use clearance conclusion.
+- **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-003; STATIC_REVIEW; measured overhead NOT_MEASURED.
+- **Readback:** artifact, source register, adaptation ledger, and architecture audit fetched back after writes.
+- **Next eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema offline. FTNZB-SRC-002.e.b remains BLOCKED; .f remains NOT_AUTHORIZED; rights review remains DEFERRED.
