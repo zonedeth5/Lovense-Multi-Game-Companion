@@ -310,3 +310,12 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - Test blob now `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow pin blob `b42525a187a1a0709217f217ab0de8add7165bff`.
 - Final candidate exact-commit CI run `49073344907` targets commit `0ce0537088da2dbba69dc5cc583f9f4360302f93`; it was IN_PROGRESS at last observation. Intermediate run `49073339561` targets the earlier test commit and must not be used for acceptance.
 - **Next:** inspect run `49073344907`; if successful, close child A; if it fails, retrieve detailed logs if available and fix only reproduced defects. Child B remains blocked.
+
+
+### Cycle 82 final disposition — CI still failing
+
+- Final candidate run `49073344907` completed FAILURE on exact commit `0ce0537088da2dbba69dc5cc583f9f4360302f93`.
+- Job steps: checkout PASS; Git blob identity verification PASS; Java 21 setup PASS; complete core safety suite FAIL. The job endpoint exposes no logs URL or assertion details; direct logs retrieval returned no usable text.
+- The earlier fixture diagnosis was only INFERRED. The fixture-binding correction is committed, but the persistent failure means it is not yet an established root cause or sufficient fix.
+- Child `TASK-CORE-001-D-SESSION-SNAPSHOT-A` remains CLAIMED / PARTIALLY_COMPLETE; child B remains BLOCKED pending A. No further source edits were made after this failed run.
+- **Next:** retrieve exact failure output or stage the exact committed source/test bytes into an isolated runner; reproduce and identify the failing assertion before any additional fix. No local build/test or live/device action claimed.
