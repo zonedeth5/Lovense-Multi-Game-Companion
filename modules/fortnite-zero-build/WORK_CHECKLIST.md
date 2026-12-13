@@ -41,6 +41,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [ ] FTNZB-SRC-002.f Verify local provider version, retail-client mapping, and event delivery only after explicit test-specific user authorization. Evidence: NOT_RUN / NOT_AUTHORIZED; sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md §4.
 - [ ] FTNZB-POL-001 Assess each source/output pair and live-use disposition.
 - [ ] FTNZB-SRC-003 Record licensing, privacy, versioning, retention, and limitations.
+  - [x] FTNZB-SRC-003.a Document technical privacy/data minimization, provider/API versioning, retention/freshness, and limitations; licensing/right-clearance explicitly DEFERRED. Evidence: sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md; exact artifact readback verified.
 ### B. Architecture and mapping
 - [x] FTNZB-ARCH-001 Define provider lifecycle and health states. Evidence: architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md v1.0.0; exact commit 683a766575d3f069217fcd1c2c68f1a94150f6ad. Contract definition complete; runtime implementation/tests NOT_RUN.
 - [ ] FTNZB-ARCH-002 Define raw observation provenance schema.
@@ -112,3 +113,6 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 | FTNZB-ARCH-001 | COMPLETE_FOR_CONTRACT_DEFINITION | VERIFIED (repository artifact/readback) | DEFINITION + EXTERNAL | Four independent lifecycle dimensions, source-native health mapping, transition/reconnect invariants, fail-closed predicate, provenance, and 15 deterministic acceptance cases documented. Runtime implementation and execution of those cases remain NOT_RUN. | FTNZB-ARCH-002 |
 | FTNZB-SRC-002.e | PARTIALLY_COMPLETE / BLOCKED | VERIFIED aggregate response; per-feature BLOCKED | OBSERVATION + EXTERNAL | Aggregate Fortnite 21216 status retrieved; state=1 coexists with issue_code=101 / Partial availability; exact 21216_prod.json unavailable; parent remains unchecked. See sources/FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md. | Retry exact per-game endpoint; retain UNKNOWN for per-feature health |
+
+
+| FTNZB-SRC-003.a | COMPLETE_FOR_TECHNICAL_DOCUMENTATION | VERIFIED repository readback | EXTERNAL + DERIVATION | Provider privacy/lifecycle/version constraints and proposed retention/version metadata documented; runtime/storage/deletion tests NOT_RUN; rights UNKNOWN / DEFERRED | FTNZB-ARCH-002 |
