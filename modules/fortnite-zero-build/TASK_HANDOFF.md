@@ -109,3 +109,16 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Safety:** synthetic local fixtures only; no network, game, account, provider, bridge, or device operation. Rights review DEFERRED per user instruction; rights status UNKNOWN.
 - **Architecture audit:** documentation/test-only addition; no runtime component, pipeline hop, bridge call, or device path added. Runtime overhead NOT_MEASURED.
 - **Next:** FTNZB-ARCH-001 — define provider lifecycle and health states offline, while preserving source-health/runtime and rights-related blockers/deferred items.
+
+
+## Run 1 / Global Cycle 85 / Turn 1 — FTNZB-ARCH-001
+
+- **Governance/adaptation:** current constitution v1.3, atomic read map, foundational instructions v1.1, and module governance v1.1 reviewed. User approved the orthogonal four-dimension lifecycle model on 2026-12-13. No governance document, governance version, core safety rule, or protected module-governance prose changed.
+- **Turn-open compliance:** constitution PASS; atomic read map PASS; module governance/instructions PASS; checklist and queue PASS; root footer PASS; latest handoff PASS; active claim/dependencies PASS; safety/policy gates PASS; relevant skills discovered and read (using-superpowers, brainstorming, TDD, verification-before-completion); one bounded action PASS.
+- **Claim:** `FTNZB-ARCH-001-LIFECYCLE-001`, Unified Checklist Worker, run `FTNZB-LIFECYCLE-2026-12-13-01`; claim and dependencies recorded in `docs/governance/OUTSTANDING_TASKS.md` before authoring.
+- **Artifact:** `architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md` v1.0.0. Defines provider availability, feature subscription, transport connection, and observation freshness as independent dimensions; source-native health mapping; transition and reconnect invariants; fail-closed readiness; provenance; versioning; and 15 deterministic acceptance cases.
+- **Acceptance:** contract definition complete for FTNZB-ARCH-001. Exact file fetched back; blob `a98d398364416789d782660ed7693f3aa872b912`; commit `683a766575d3f069217fcd1c2c68f1a94150f6ad`. Checklist checkbox changed to checked because this item is definition-only and all definition criteria are documented.
+- **Not claimed:** runtime implementation, test execution, current provider health, local runtime mapping, live availability, policy clearance, bridge compatibility, or device behavior. All runtime/transition tests remain NOT_RUN.
+- **Rights:** UNKNOWN; review DEFERRED per user instruction. This did not block offline contract definition and does not authorize live use.
+- **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-002 appended. No new runtime hop/copy/I/O; measured overhead NOT_MEASURED.
+- **Next eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema.
