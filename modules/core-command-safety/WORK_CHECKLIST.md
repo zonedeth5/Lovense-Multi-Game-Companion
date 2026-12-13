@@ -307,3 +307,11 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Job metadata confirms blob identity verification PASS and Java 21 setup PASS; the complete core safety suite step FAILED. The connector returned no job logs or assertion detail.
 - The fixture migration is committed and read back, but its sufficiency is NOT_VERIFIED. Do not mark CORE-POL-009.c.a complete and do not unblock child B.
 - **Next bounded action:** obtain the exact failed test output for run 49073344907 or reproduce the full runner from exact committed blobs; identify the failing assertion before making another code change.
+
+
+### Cycle 83 — CORE-POL-009.c.a CI failure diagnosis
+- Supporting diagnostic task TASK-CORE-001-D-SESSION-SNAPSHOT-A-DIAG-001 completed by Checklist Worker 02; no duplicate claim on active implementation child A.
+- Exact run 49073344907, job 150951704425, failed at CommandAdmissionServiceTest.consumesExactGrantOnceAcrossAdmissionServiceInstances, line 135.
+- Cause VERIFIED from CI log plus committed source: this positive test uses snapshot(now, "toy-A"); the helper at line 196 still calls the legacy four-argument DiscoverySnapshot constructor, producing session generation -1 against service generation 11.
+- Previous fixture migration did not cover this shared helper. Minimal correction: session-bind the helper and audit all positive call sites; preserve explicit unbound/mismatch negative cases.
+- Child A remains CLAIMED / PARTIALLY_COMPLETE pending exact-commit CI success. Child B remains BLOCKED. No local reproduction or new test pass claimed.
