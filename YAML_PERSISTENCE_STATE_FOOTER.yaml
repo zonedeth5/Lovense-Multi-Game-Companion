@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 82
-  turn: "1"
-  current_step: "Run 1 / Global Cycle 82 / Turn 1: admission session-binding guard and fixture migration committed; two exact-commit CI runs failed; logs unavailable; root cause unresolved"
-  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; TWO_EXACT_COMMIT_CI_FAILURES; FAILURE_DETAILS_UNAVAILABLE; ROOT_CAUSE_UNRESOLVED; NO_LIVE_OPERATION"
+  cycle: 83
+  turn: "3"
+  current_step: "Run 1 / Global Cycle 83 / Turn 3: exact CI failure localized to remaining legacy unbound positive test helper; implementation remains with active child-A claimant"
+  status: "DIAGNOSTIC_TASK_COMPLETE; CHILD_A_STILL_CLAIMED_PARTIALLY_COMPLETE; ROOT_CAUSE_VERIFIED_FROM_CI_LOG_AND_SOURCE; NO_CODE_CHANGE; NO_TEST_PASS"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1486,3 +1486,26 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Retrieve detailed failure output for run 49073344907 or reproduce the exact committed core-safety runner from exact Git blobs; identify the failing assertion before changing code"
       acceptance: "A reproducible failure location and raw diagnostic are retained; only then make a minimal correction and rerun exact-commit CI"
+
+
+  cycle_83_failure_diagnostic:
+    task_id: "TASK-CORE-001-D-SESSION-SNAPSHOT-A-DIAG-001"
+    claimant: "Checklist Worker 02; automation run 3"
+    timestamp: "2026-12-13T08:54:40-05:00"
+    ci:
+      run_id: "49073344907"
+      job_id: "150951704425"
+      commit: "0ce0537088da2dbba69dc5cc583f9f4360302f93"
+      blob_checks: "PASS"
+      java_21_setup: "PASS"
+      core_suite: "FAIL"
+      assertion: "CommandAdmissionServiceTest.consumesExactGrantOnceAcrossAdmissionServiceInstances line 135"
+    root_cause: "Positive test still uses snapshot(now, toy-A); shared helper line 196 constructs legacy four-argument DiscoverySnapshot with bridgeSessionGeneration=-1 while service generation is 11."
+    evidence: "CI_LOG_AND_COMMITTED_SOURCE_MAPPING_VERIFIED"
+    local_reproduction: "NOT_RUN"
+    code_change: "NOT_PERFORMED; active child-A claimant retains implementation ownership"
+    child_a_status: "CLAIMED; PARTIALLY_COMPLETE; exact-commit rerun required"
+    child_b_status: "BLOCKED_PENDING_A"
+    next_turn:
+      step: "Active child-A claimant session-binds the shared positive snapshot helper, audits remaining positive fixture call sites, preserves negative unbound/mismatch cases, and reruns exact-commit CI"
+      acceptance: "Complete core safety suite and exact blob checks PASS against the corrected commit; then child A may close and child B may unblock"
