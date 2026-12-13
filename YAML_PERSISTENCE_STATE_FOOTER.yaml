@@ -1,11 +1,11 @@
 yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
-  run: 1
-  cycle: 85
+  run: 2
+  cycle: 86
   turn: "1"
-  current_step: "Run 1 / Global Cycle 85 / Turn 1: defined and persisted the orthogonal Fortnite provider lifecycle contract; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "FTNZB_ARCH_001_CONTRACT_DEFINED; CHECKLIST_ADVANCED_ONE_ITEM; MODULE_NOT_COMPLETE; RUNTIME_TESTS_NOT_RUN"
+  current_step: "Run 2 / Global Cycle 86 / Turn 1: recorded Fortnite aggregate GEP health with partial-availability qualifier; per-feature endpoint remains blocked; recursive checklist audit PASS_WITH_OPEN_WORK"
+  status: "FTNZB_SRC_002_E_PARTIAL; AGGREGATE_HEALTH_OBSERVED; PER_FEATURE_HEALTH_NOT_RETRIEVED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -54,14 +54,14 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1: local POC v0.5 passes 19/19 tests; GitHub Actions run 48919292509 passes 17/17 repository tests; Windows and real-data audit NOT_RUN"
+    current_task: "Run 2 / Global Cycle 86 / Turn 1: FTNZB-SRC-002.e exact per-feature endpoint blocked; documented aggregate status retrieved with issue_code=101 Partial availability"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
-    fortnite_next_task: "FTNZB-SRC-002.e — obtain timestamped public production/per-feature health response if endpoint accessible; .f requires explicit user authorization"
+    fortnite_next_task: "FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice; FTNZB-SRC-002.e.b remains blocked; .f NOT_AUTHORIZED; rights review DEFERRED"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
-    source_health: "10844_PROD_ENDPOINT_ATTEMPTED_2026-12-11; WEB_RETRIEVAL_INACCESSIBLE; CURRENT_STATE_NOT_RETRIEVED; SAFE_USER_RUN_PROBE_AT modules/overwatch-2/poc/gep-status-probe/; TASK-OW2-SRC-002"
+    source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
   safety:
     auto_activation: false
     autonomous_live_game_or_account_tests: false
@@ -1639,3 +1639,46 @@ yaml_persistence_state_footer:
       checked_parents_with_open_children: "NONE"
       first_unchecked: "FTNZB-SRC-002"
       next_actionable_child: "FTNZB-SRC-002.e"
+latest_run:
+    run_id: "FTNZB-HEALTH-2026-12-13-02"
+    worker: "Unified Checklist Worker"
+    task_id: "FTNZB-SRC-002-E-STATUS-001"
+    task_disposition: "PARTIALLY_COMPLETE / BLOCKED for exact per-feature endpoint; claim released"
+    claim_timestamp_utc: "2026-12-13T23:37:22Z; preliminary probes before claim are disclosed in queue"
+    retrieval:
+      per_game_endpoint: "https://game-events-status.overwolf.com/21216_prod.json"
+      per_game_result: "DNS resolution failed; web-reader direct and cache-busting attempts inaccessible; no HTTP status or feature payload"
+      aggregate_endpoint: "https://game-events-status.overwolf.com/gamestatus_prod.json"
+      aggregate_retrieval_utc: "2026-12-13T23:37:31Z–2026-12-13T23:37:33Z"
+      fortnite_21216: "state=1; issue_code=101; issue_reason=Partial availability; min_gep_version_electron=319.3.4"
+      interpretation: "Aggregate only; preserve state and issue fields independently; no per-feature or local runtime conclusion"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-13-FTNZB-CYCLE86-001"
+      result: "PASS_WITH_OPEN_WORK"
+      total: 61
+      checked: 29
+      unchecked: 32
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      first_open_parent: "FTNZB-SRC-002"
+      open_health_child: "FTNZB-SRC-002.e.b"
+    evidence: "OBSERVATION + EXTERNAL for aggregate response; BLOCKED / NOT_RETRIEVED for per-feature response"
+    safety: "No local client, game, account, provider subscription, bridge, or device operation; live validation NOT_RUN / NOT_AUTHORIZED"
+    rights: "UNKNOWN; review DEFERRED per user instruction"
+    next_action: "FTNZB-SRC-003 technical privacy/versioning/retention/limitations only; licensing review remains deferred"
+    changed_paths:
+      artifact: "modules/fortnite-zero-build/sources/FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md; blob cf96d00336179dff316aa955866459d13613c3a3"
+      source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; blob b925319bc86bdf0d2bce1219e4c075d2cf26f66b"
+      checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md; blob 59828a8fde2c9e34364c1b760ce148f33221f584"
+      queue: "docs/governance/OUTSTANDING_TASKS.md; blob 75c5fbd30c15bfeaa0f1f714b88b36c41bb2cd85"
+      handoff: "modules/fortnite-zero-build/TASK_HANDOFF.md; blob d6df1dfb1b805e0a274c66b9e8fe324523dc6dd4"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob e62b112a1ae4930483c7893a2cb57a72bfc3ac27"
+    commits:
+      claim_queue: "a6e775a94ce09dd5d887b1e183c8e657bacd0655"
+      artifact: "91a455f045ea6355a73a7e9bab6f08c017277d8e"
+      checklist_subtasks: "8c14182fce460a1d6b397fa6f7581f23c410aa61"
+      source_register: "98724ac04c086253207b3e4dba49360a6fc7474c"
+      queue_disposition: "c874e86c92a78dacea429188e9ef27f3b8a92745"
+      handoff: "a74542ee64f1d777c8b6c972b11f47f9e3156e25"
+      architecture_audit: "3c6a5a1b44ffc979ff8c3033745c093cd2cb4a2a"
