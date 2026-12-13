@@ -35,7 +35,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-D | P0 | Implement the shared bounded command scheduler, including typed admission, dispatch-time revalidation, Stop priority/pre-emption, adapter outcome normalization, and fail-closed recovery. | CLAIMED | TASK-CORE-001-C COMPLETE | Scheduler enforces v1 target/authorization gates, queue bound 32, priority/FIFO, duplicate/cooldown policy, dispatch-time receipt/target checks, serialized adapter boundary, and uncertain-delivery latch; deterministic offline tests and raw results retained. |
 | TASK-CORE-001-D-RECOVERY | P0 | Implement explicit user recovery after uncertain delivery; offline synthetic only. | SYNTHETICALLY_CHECKED | CORE-POL-009.a SYNTHETICALLY_CHECKED | Require re-established session, fresh session-bound discovery, presentation of every unresolved outcome, explicit approval, old-session queue cancellation and final session/snapshot rechecks; never clear on reconnect/Stop acknowledgement/timeout/retry. |
 | TASK-CORE-001-D-SESSION-SNAPSHOT | P0 | Bind discovery snapshot bridge-session generation at admission and dispatch; fail closed on unbound/stale snapshots. | PARTIALLY_COMPLETE | CORE-POL-009.b SYNTHETICALLY_CHECKED | Static review localized both missing comparisons; implementation/tests/CI NOT_RUN. |
-| TASK-CORE-001-D-SESSION-SNAPSHOT-A | P0 | Enforce snapshot/current-session equality at admission before grant consumption; test unbound/mismatch and grant preservation. | READY | TASK-CORE-001-D-SESSION-SNAPSHOT | Exact-commit offline tests pass; rejected snapshots do not consume grants. |
+| TASK-CORE-001-D-SESSION-SNAPSHOT-A | P0 | Enforce snapshot/current-session equality at admission before grant consumption; test unbound/mismatch and grant preservation. | CLAIMED | TASK-CORE-001-D-SESSION-SNAPSHOT | Exact-commit offline tests pass; rejected snapshots do not consume grants. |
 | TASK-CORE-001-D-SESSION-SNAPSHOT-B | P0 | Enforce snapshot/receipt/current-session equality at dispatch before adapter entry. | BLOCKED | TASK-CORE-001-D-SESSION-SNAPSHOT-A | Exact-commit offline tests pass; unbound/mismatch yields zero adapter calls; matching session dispatches once. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
@@ -854,3 +854,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 
 - **TASK-CORE-001-D-SESSION-SNAPSHOT-A** — P0; implement admission-time equality check between snapshot and current bridge session before authorization grant consumption; test unbound/mismatched rejection and prove grant remains usable with a matching snapshot. Status: READY. Dependencies: TASK-CORE-001-D-SESSION-SNAPSHOT. Acceptance: exact-commit offline tests pass; invalid snapshots do not consume grants.
 - **TASK-CORE-001-D-SESSION-SNAPSHOT-B** — P0; implement dispatch-time equality check between snapshot session and receipt/current session before adapter invocation. Status: BLOCKED pending A. Dependencies: TASK-CORE-001-D-SESSION-SNAPSHOT-A. Acceptance: unbound/mismatched snapshots reject with zero adapter calls; matching snapshot dispatches once; exact-commit offline tests pass.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT-A claim — Run 1 / Global Cycle 82 / Turn 1
+
+- **Claimant/run:** Checklist Worker 01; automation run 3; 2026-12-13T00:44:59-05:00.
+- **Parent:** TASK-CORE-001-D-SESSION-SNAPSHOT; child A was READY; child B remains blocked on A. Parent claim history is preserved; this claim is limited to child A.
+- **Bounded scope:** enforce equality between discovery snapshot bridge-session generation and current bridge-session generation during admission, before grant consumption; add deterministic offline tests for unbound and mismatched snapshots and prove the same grant remains usable with a matching snapshot.
+- **Expected output:** minimal production guard, focused regression tests, raw test output, exact-commit CI result, and additive checklist/handoff/process-audit/footer records.
+- **Dependencies:** parent static review complete; CORE-POL-009.a and CORE-POL-009.b synthetically checked.
+- **Acceptance:** unbound/mismatched snapshots reject before grant consumption; matching snapshot accepts the same grant; exact committed source/test bytes pass offline Java CI.
+- **Safety:** offline mocks only; no network, live bridge, game/account, or device operation.
+- **Claim state:** CLAIMED; no completion asserted.
