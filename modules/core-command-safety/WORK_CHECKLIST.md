@@ -299,3 +299,11 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Updated test blob: `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow blob: `b42525a187a1a0709217f217ab0de8add7165bff`.
 - Follow-up exact-commit CI run 49073344907 was IN_PROGRESS at last observation; run 49073339561 is an intermediate commit with the prior workflow pin and is not the final acceptance run.
 - Status remains PARTIALLY_COMPLETE until run 49073344907 completes successfully.
+
+
+### Cycle 82 final CI disposition
+
+- Follow-up exact-commit run `49073344907` completed **FAILURE** against `0ce0537088da2dbba69dc5cc583f9f4360302f93`.
+- Job metadata confirms blob identity verification PASS and Java 21 setup PASS; the complete core safety suite step FAILED. The connector returned no job logs or assertion detail.
+- The fixture migration is committed and read back, but its sufficiency is NOT_VERIFIED. Do not mark CORE-POL-009.c.a complete and do not unblock child B.
+- **Next bounded action:** obtain the exact failed test output for run 49073344907 or reproduce the full runner from exact committed blobs; identify the failing assertion before making another code change.
