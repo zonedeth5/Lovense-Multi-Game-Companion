@@ -533,3 +533,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. The test command completed in under one second in the available Python harness; this is not a benchmark and no p50/p95/resource claim is made.
 - **Limitations:** classifier input contract only; no production provider health, local client mapping, live event delivery, policy authorization, bridge compatibility, or physical behavior verified.
 - **Next:** FTNZB-ARCH-001 — define provider lifecycle and health-state contract offline.
+
+
+## ARCH-AUDIT-2026-12-13-FTNZB-002 — Orthogonal provider lifecycle contract
+
+- **Run:** Run 1 / Global Cycle 85 / Turn 1; branch `community-development`.
+- **Artifacts inspected:** Fortnite Zero Build module governance v1.1 §§4–8; `sources/SOURCE_REGISTER.md`; `architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md` v1.0.0; existing classifier POC and prior readiness receipt.
+- **Pipeline scope:** provider health/status → feature registration → transport connection → observation ingestion/freshness → semantic mapper → independent policy/consent/authorization gates → shared bridge boundary → recovery/diagnostics.
+- **Finding:** the contract preserves four independent lifecycle dimensions and derives readiness without collapsing or overwriting their source states. Provider health, connection, subscription, and observation age can legitimately disagree; reconnect invalidates current-generation subscription knowledge but does not refresh old observations or alter publisher policy.
+- **Structural overhead:** one documentation contract; no runtime component, new pipeline hop, data copy, network call, bridge call, or device path added. The four-field vector is explicit state, not an additional execution stage.
+- **Measured overhead:** NOT_MEASURED. No runtime implementation, benchmark, or test execution in this task.
+- **Risks/limits:** provider health endpoint currently NOT_RETRIEVED; current retail-client mapping NOT_VERIFIED; health/event freshness thresholds and retry policy remain undefined by design; connection-generation synchronization requires future deterministic implementation tests.
+- **Process adaptation:** none promoted. The design is module-specific DEFINITION derived from the existing official source inventory and user-approved state separation.
+- **Next:** FTNZB-ARCH-002 — define raw observation provenance schema, preserving source and timestamp uncertainty.
