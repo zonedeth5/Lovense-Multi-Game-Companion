@@ -545,4 +545,4 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime implementation, benchmark, or test execution in this task.
 - **Risks/limits:** provider health endpoint currently NOT_RETRIEVED; current retail-client mapping NOT_VERIFIED; health/event freshness thresholds and retry policy remain undefined by design; connection-generation synchronization requires future deterministic implementation tests.
 - **Process adaptation:** none promoted. The design is module-specific DEFINITION derived from the existing official source inventory and user-approved state separation.
-- **Next:** FTNZB-ARCH-002 — define raw observation provenance schema, preserving source and timestamp uncertainty.
+- **Next:** FTNZB-SRC-002.e — retry retrieval of the timestamped public production/per-feature health response; retain UNKNOWN/NOT_RETRIEVED if the endpoint remains inaccessible. FTNZB-ARCH-002 follows the earlier source/policy checklist items.
