@@ -888,3 +888,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Corrected the shared test fixture helper to bind synthetic snapshots to the fixture's current bridge-session generation. The dedicated regression still supplies unbound and mismatched snapshots directly and proves the same grant is accepted after a matching snapshot is restored.
 - New test blob `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow pin blob `b42525a187a1a0709217f217ab0de8add7165bff`.
 - Candidate final run `49073344907` targets workflow commit `0ce0537088da2dbba69dc5cc583f9f4360302f93`; IN_PROGRESS at last observation. Keep task CLAIMED and PARTIALLY_COMPLETE until exact-commit success.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT-A final CI disposition — Run 1 / Global Cycle 82
+
+- Exact-commit run `49073344907` completed FAILURE on `0ce0537088da2dbba69dc5cc583f9f4360302f93`.
+- Blob checks and Java setup passed; the full core safety suite step failed. Detailed assertion/log output was not exposed by the retrieved GitHub job metadata or logs endpoint.
+- The fixture migration remains committed but is not verified as sufficient. The inferred diagnosis from the first failure is not promoted to a confirmed root cause.
+- Keep child A CLAIMED / PARTIALLY_COMPLETE and child B BLOCKED. No completion or test-pass claim.
+- **Next bounded action:** retrieve exact failure logs or reproduce the exact committed runner in an isolated environment, then make only a failure-directed correction.
