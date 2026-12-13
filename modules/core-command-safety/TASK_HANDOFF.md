@@ -319,3 +319,16 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - The earlier fixture diagnosis was only INFERRED. The fixture-binding correction is committed, but the persistent failure means it is not yet an established root cause or sufficient fix.
 - Child `TASK-CORE-001-D-SESSION-SNAPSHOT-A` remains CLAIMED / PARTIALLY_COMPLETE; child B remains BLOCKED pending A. No further source edits were made after this failed run.
 - **Next:** retrieve exact failure output or stage the exact committed source/test bytes into an isolated runner; reproduce and identify the failing assertion before any additional fix. No local build/test or live/device action claimed.
+
+
+### Cycle 83 — exact CI failure diagnosis (supporting task; no duplicate implementation claim)
+
+- Claim: TASK-CORE-001-D-SESSION-SNAPSHOT-A-DIAG-001; Checklist Worker 02; automation run 3; 2026-12-13T08:54:40-05:00. The implementation child A remains actively claimed by Checklist Worker 01; this turn performed only a separate evidence-retrieval slice.
+- Run: GitHub Actions 49073344907; job 150951704425; triggering commit 0ce0537088da2dbba69dc5cc583f9f4360302f93.
+- Verified CI sequence: checkout PASS; committed Git-blob identity checks PASS; Java 21 setup PASS; canonical core-safety runner FAIL.
+- Exact failure: CommandAdmissionServiceTest.consumesExactGrantOnceAcrossAdmissionServiceInstances, line 135, assertion “first admission consumes and accepts grant”.
+- Cause localized: test setup at lines 131–134 calls snapshot(now, "toy-A"); helper at line 196 returns a four-argument DiscoverySnapshot, whose bridge-session generation is -1. The service current generation is 11, so the new admission equality guard correctly rejects the supposedly positive fixture. This is now a log-confirmed cause, not the earlier inferred fixture diagnosis.
+- Correction direction: bind the common snapshot test helper to the same session generation used by these service instances, or pass a session-aware helper argument; audit every remaining positive helper use. Keep dedicated unbound/mismatch negative tests explicit. No production code change is indicated by this failure.
+- Evidence class/status: CI log and committed source readback VERIFIED; root-cause mapping VERIFIED; local reproduction NOT_RUN; correction NOT_RUN; no test pass claimed.
+- Safety: no network/bridge/game/account/device operation.
+- Next: active child-A claimant applies the minimal test-fixture correction and reruns exact-commit CI; child B remains blocked.
