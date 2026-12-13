@@ -926,3 +926,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Claim disposition:** PARTIALLY_COMPLETE; CLAIM_RELEASED; no active claim remains for this run. Preserve test code and results as evidence, not as permission or live validation.
 - **Rights:** review DEFERRED per user instruction; rights status UNKNOWN.
 - **Next bounded action:** FTNZB-ARCH-001 — define the provider lifecycle and health-state contract offline, after retaining the earlier source-health/runtime and rights items as explicit blockers/deferred items.
+
+
+### FTNZB-ARCH-001-LIFECYCLE-001 claim — Run 1 / Global Cycle 85 / Turn 1
+- Claimant/run: Unified Checklist Worker; automation/run ID `FTNZB-LIFECYCLE-2026-12-13-01`; timestamp `2026-12-13T23:27:53.975Z`.
+- Parent checklist item: FTNZB-ARCH-001 — define provider lifecycle and health states.
+- Bounded scope: author one additive provider lifecycle contract defining independent provider availability, feature subscription, transport connection, and event freshness dimensions; define transitions, reconnect invalidation, fail-closed readiness, provenance, and deterministic acceptance cases. No runtime implementation or live provider access.
+- Expected output: `modules/fortnite-zero-build/architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md`.
+- Dependencies: documented Overwolf GEP lifecycle/health semantics; existing module governance and source register; user approval of orthogonal four-dimension model (2026-12-13).
+- Acceptance criteria: (1) dimensions remain independent; (2) provider native health codes are preserved without conflating connection/subscription/freshness; (3) unknown/stale/missing/conflicting states fail closed; (4) reconnect does not imply successful resubscription or fresh data; (5) deterministic state/transition cases and explicit non-goals are documented; (6) no protected governance document or core safety contract is changed.
+- Claim state: CLAIMED; one bounded architecture-definition item.
