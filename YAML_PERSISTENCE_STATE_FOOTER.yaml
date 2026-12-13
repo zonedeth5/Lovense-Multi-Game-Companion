@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 1
   cycle: 82
   turn: "1"
-  current_step: "Run 1 / Global Cycle 82 / Turn 1: admission session-binding guard implemented; initial exact-commit CI failed; synthetic fixture migration committed; final CI rerun in progress"
-  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; INITIAL_CI_FAILED; FIXTURE_MIGRATION_COMMITTED; FINAL_EXACT_COMMIT_CI_IN_PROGRESS; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 82 / Turn 1: admission session-binding guard and fixture migration committed; two exact-commit CI runs failed; logs unavailable; root cause unresolved"
+  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; TWO_EXACT_COMMIT_CI_FAILURES; FAILURE_DETAILS_UNAVAILABLE; ROOT_CAUSE_UNRESOLVED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1458,3 +1458,31 @@ yaml_persistence_state_footer:
     next_turn:
       step: "Inspect GitHub Actions run 49073344907 and close CORE-POL-009.c.a only if the exact workflow commit succeeds; otherwise retrieve detailed failure evidence and repair the reproduced defect"
       acceptance: "Run 49073344907 SUCCESS against exact commit 0ce0537088da2dbba69dc5cc583f9f4360302f93 with all blob checks and complete offline core-safety suite passing"
+
+
+  cycle_82_final_disposition:
+    final_ci_run:
+      id: "49073344907"
+      commit: "0ce0537088da2dbba69dc5cc583f9f4360302f93"
+      conclusion: "FAILURE"
+      steps: "Checkout PASS; blob verification PASS; Java 21 setup PASS; complete core safety suite FAIL"
+      detailed_logs: "NOT_AVAILABLE_FROM_CONNECTOR; logs endpoint returned no usable text"
+    root_cause: "UNKNOWN; earlier fixture-migration diagnosis remains INFERRED and is not confirmed"
+    task_status:
+      child_a: "CLAIMED; PARTIALLY_COMPLETE; NOT_ACCEPTED"
+      child_b: "BLOCKED_PENDING_A"
+      parent: "PARTIALLY_COMPLETE"
+    artifacts:
+      checklist_commit: "9d29181d853431359b19fa70d95023e71587f4ad"
+      handoff_commit: "98f65c94058ee66a077c944fe834184ba528673f"
+      queue_commit: "a7e73549a12d67e12f905b3ecbfa8d1729b3d511"
+    verification:
+      changed_paths: "FETCHBACK_VERIFIED; exact blobs recorded in preceding cycle_82 records"
+      yaml_top_level_key_count: 1
+      local_build: "NOT_RUN"
+      local_tests: "NOT_RUN"
+      exact_commit_ci: "FAILED; no test-pass claim"
+      live_verification: "NOT_RUN"
+    next_turn:
+      step: "Retrieve detailed failure output for run 49073344907 or reproduce the exact committed core-safety runner from exact Git blobs; identify the failing assertion before changing code"
+      acceptance: "A reproducible failure location and raw diagnostic are retained; only then make a minimal correction and rerun exact-commit CI"
