@@ -137,3 +137,6 @@ Only append dated execution records and update checkbox states here.
 | 2026-12-10 | Run 1 / Cycle 2 | G12 | VERIFIED: per-turn static architecture-overhead audit recorded; runtime measures explicitly NOT_RUN | ARCH-AUDIT-2026-12-10-FTNZB-002 | Continue in checklist order |
 
 | 2026-12-10 | Run 1 / Cycle 2 closeout replay | G13 | VERIFIED: Cycle 2 root footer was committed and fetched back; exact footer blob c940b2275bc2ea7252c7588330c452989147caf5 is recorded in the original closeout | community-development; original footer commit a97a6bbcb6eca4add06e87e1e2b6cd2c87e2e222 | Continue Cycle 3 in checklist order |
+
+
+| 2026-12-13 | Run 1 / Global Cycle 84 / Turn 1 | Jumpstart test evidence (FTNZB-TEST-002) | Exact committed classifier/test blobs verified; 8/8 existing fixtures and 10/10 contract tests passed. Checklist advancement NOT_ACCEPTED because earlier eligible work remains unresolved; rights status UNKNOWN / review DEFERRED. | Test receipt and checklist/queue/handoff fetch-back verified; no governance rule or checkbox changed here. | FTNZB-ARCH-001 after blockers/deferred items are retained |
