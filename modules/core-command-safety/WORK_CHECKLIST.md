@@ -289,3 +289,13 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Exact GitHub blobs: production `6882b903fbc52c067f6185027d15fb5899e54a9f`; test `c81a14f53bedbe3dca2b573e50fe837577d49115`; CI workflow pins both.
 - GitHub Actions run `49073259272` / run 63 was observed QUEUED against commit `698878cc184b24e5f88e9f6a6cfa2f02aa277025`; result NOT_YET_AVAILABLE. No local build/test executed.
 - No live bridge, network, game/account, or device operation. CORE-POL-009.c.b remains blocked pending this item’s exact-commit CI result.
+
+
+### Cycle 82 CI correction — fixture session binding
+
+- Initial exact-commit CI run 49073259272 FAILED in the complete core suite; blob verification and Java setup passed, suite step failed. Connector job metadata did not expose the failing assertion/log excerpt.
+- Static review identified a likely fixture migration defect: positive legacy fixtures used the four-argument unbound snapshot constructor and now correctly failed the new admission equality check. This diagnosis is INFERRED from the changed contract and fixture source, not a retrieved CI assertion.
+- Updated the shared fixture helper to bind each synthetic discovery snapshot to the fixture's current session generation. The dedicated negative regression still directly exercises unbound and mismatched snapshots, then reuses the same grant with a matching snapshot.
+- Updated test blob: `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow blob: `b42525a187a1a0709217f217ab0de8add7165bff`.
+- Follow-up exact-commit CI run 49073344907 was IN_PROGRESS at last observation; run 49073339561 is an intermediate commit with the prior workflow pin and is not the final acceptance run.
+- Status remains PARTIALLY_COMPLETE until run 49073344907 completes successfully.
