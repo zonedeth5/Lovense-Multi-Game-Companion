@@ -1639,7 +1639,7 @@ yaml_persistence_state_footer:
       checked_parents_with_open_children: "NONE"
       first_unchecked: "FTNZB-SRC-002"
       next_actionable_child: "FTNZB-SRC-002.e"
-latest_run:
+  latest_run:
     run_id: "FTNZB-HEALTH-2026-12-13-02"
     worker: "Unified Checklist Worker"
     task_id: "FTNZB-SRC-002-E-STATUS-001"
