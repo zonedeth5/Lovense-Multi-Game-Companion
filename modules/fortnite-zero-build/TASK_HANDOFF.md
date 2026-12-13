@@ -121,4 +121,4 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Not claimed:** runtime implementation, test execution, current provider health, local runtime mapping, live availability, policy clearance, bridge compatibility, or device behavior. All runtime/transition tests remain NOT_RUN.
 - **Rights:** UNKNOWN; review DEFERRED per user instruction. This did not block offline contract definition and does not authorize live use.
 - **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-002 appended. No new runtime hop/copy/I/O; measured overhead NOT_MEASURED.
-- **Next eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema.
+- **Next eligible item:** FTNZB-SRC-002.e — retry retrieval of the timestamped public production/per-feature health response. FTNZB-SRC-002.f remains NOT_AUTHORIZED pending test-specific user approval; rights review remains DEFERRED. Proceed to the next independent eligible item if .e remains inaccessible.
