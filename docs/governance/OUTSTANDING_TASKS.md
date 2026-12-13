@@ -897,3 +897,12 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - The fixture migration remains committed but is not verified as sufficient. The inferred diagnosis from the first failure is not promoted to a confirmed root cause.
 - Keep child A CLAIMED / PARTIALLY_COMPLETE and child B BLOCKED. No completion or test-pass claim.
 - **Next bounded action:** retrieve exact failure logs or reproduce the exact committed runner in an isolated environment, then make only a failure-directed correction.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT-A-DIAG-001 claim and completion — Run 1 / Global Cycle 83
+- Claimant/run: Checklist Worker 02; automation run 3; 2026-12-13T08:54:40-05:00.
+- Parent/relationship: supporting diagnostic for active child TASK-CORE-001-D-SESSION-SNAPSHOT-A; this task does not replace or take over the active implementation claim.
+- Bounded scope: retrieve exact GitHub Actions logs for run 49073344907 and map the failing assertion to committed test/helper source.
+- Result: COMPLETE; log retrieval succeeded. Failure is at CommandAdmissionServiceTest.consumesExactGrantOnceAcrossAdmissionServiceInstances, assertion line 135: “first admission consumes and accepts grant”. That test obtains its snapshot via snapshot(now, "toy-A") at line 132. The helper at line 196 constructs DiscoverySnapshot with the legacy four-argument constructor, leaving bridgeSessionGeneration unbound (-1). The admission guard correctly rejects it before grant consumption. The previous fixture migration changed the dedicated fixture path but did not migrate this helper.
+- Acceptance: exact run/job log and source lines identify a deterministic failure cause; satisfied. No source edit or test rerun performed in this diagnostic task.
+- Next implementation owner: active claimant of child A should bind the shared snapshot helper to the same session generation supplied by the service, audit all remaining positive fixture call sites, retain direct unbound/mismatched negative cases, then rerun exact-commit CI.
