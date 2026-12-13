@@ -58,6 +58,7 @@ public final class ValidatedAdmissionPolicy implements CommandAdmissionQueue.Adm
             return null;
         }
         if (snapshot == null || grant == null || bridgeSessionGeneration < 0) return null;
+        if (snapshot.bridgeSessionGeneration() != bridgeSessionGeneration) return null;
 
         StopTargetValidator.TargetRef target = new StopTargetValidator.TargetRef(
                 intent.targetId(), intent.targetSnapshotId(), intent.targetGeneration());
