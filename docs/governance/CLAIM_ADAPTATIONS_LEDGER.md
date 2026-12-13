@@ -247,3 +247,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence class/status:** DERIVATION + SYNTHETIC TEST DESIGN; implementation committed; CI PENDING at record creation; real-data and privacy review NOT_RUN.
 - **Promotion eligibility:** Conditional promotion only to a synthetic telemetry contract after CI verification. No real-data, anonymity, or security certification claim.
 - **Approval:** User approval gate remains required for any broader module adoption.
+
+
+### Run 1 / Global Cycle 85 / Turn 1 — claim/adaptation intake disposition
+
+- **Scope:** Fortnite Zero Build provider lifecycle and health-state definition.
+- **External source lineage:** official Overwolf GEP lifecycle and provider/per-feature health semantics already inventoried in `modules/fortnite-zero-build/sources/OFFICIAL_SOURCE_INVENTORY_CYCLE5.md` and `sources/SOURCE_REGISTER.md`; no new external source claim was added in this turn.
+- **Project adaptation:** the user approved keeping provider availability, feature subscription, transport connection, and observation freshness orthogonal. The module-specific definition is recorded in `modules/fortnite-zero-build/architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md` v1.0.0.
+- **Evidence class:** DEFINITION + EXTERNAL source semantics; no local runtime observation or empirical result.
+- **Limits/falsifiers:** actual provider behavior, health freshness, reconnect semantics, and local client mapping remain unverified; any future implementation must test the documented transitions against pinned provider contracts and synthetic edge cases.
+- **Promotion:** none. No new claim is submitted to the promoted-claims ledger.
