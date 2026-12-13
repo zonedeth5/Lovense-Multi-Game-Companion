@@ -523,3 +523,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Architecture impact: no production pipeline change; no additional component/hop/copy/I/O. Performance/resource measurements NOT_RUN. This is a test-fixture contract migration, not a runtime optimization.
 - Status: STATIC_SOURCE_MAPPING + CI_LOG_VERIFIED; local reproduction and corrected exact-commit rerun NOT_RUN.
 - Next: active child-A claimant performs the fixture-only correction and reruns exact-commit CI.
+
+
+## ARCH-AUDIT-2026-12-13-FTNZB-001 — Zero Build profile contract test
+
+- **Scope:** offline classifier `poc/zero-build-profile-check/run_poc.py` and new `test_contract.py` unittest harness.
+- **Evidence:** exact Git blob identities verified; original POC 8/8 fixtures and added contract suite 10/10 passed. SIMULATION / synthetic-only.
+- **Structural effect:** one colocated test module and one result receipt; no runtime pipeline hop, provider subscription, bridge call, or device transport added.
+- **Measured overhead:** NOT_MEASURED. The test command completed in under one second in the available Python harness; this is not a benchmark and no p50/p95/resource claim is made.
+- **Limitations:** classifier input contract only; no production provider health, local client mapping, live event delivery, policy authorization, bridge compatibility, or physical behavior verified.
+- **Next:** FTNZB-ARCH-001 — define provider lifecycle and health-state contract offline.
