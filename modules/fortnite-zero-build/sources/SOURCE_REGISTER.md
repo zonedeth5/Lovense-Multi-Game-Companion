@@ -103,3 +103,13 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - The Electron page lists 17 feature groups. The Zero Build-relevant field contract is `game_info.build_mode` (GEP 298.0; examples `Zero` / `Build`), `match.match_info.mode` (GEP 110.0; documented no-build examples), and `matchStart` / `matchEnd` (GEP 110.0; lifecycle only). Context-only fields and deprecated/irrelevant events are explicitly excluded from mode proof.
 - Current PROD and per-feature health remain UNKNOWN / NOT_RETRIEVED: the documented Fortnite status endpoint could not be retrieved in this session. No JSON health observation was obtained. Local provider version, retail-client mapping, and live event delivery remain NOT_RUN / NOT_AUTHORIZED.
 - See [SOURCE_IDENTITY_VERIFICATION_CYCLE5.md](SOURCE_IDENTITY_VERIFICATION_CYCLE5.md) for provenance, field semantics, source-version caveats, and acceptance boundaries.
+
+
+## 2026-12-13 — Fortnite production GEP health retrieval supplement
+
+- **Record:** [FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md](FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md).
+- **Exact per-game endpoint:** `https://game-events-status.overwolf.com/21216_prod.json`; direct retrieval failed with DNS resolution error; web-reader direct and cache-busting attempts also inaccessible. No per-feature response was obtained.
+- **Aggregate fallback:** `https://game-events-status.overwolf.com/gamestatus_prod.json`; retrieved 2026-12-13T23:37:31Z–23:37:33Z. Fortnite record: `game_id=21216`, `state=1`, `issue_code=101`, `issue_reason="Partial availability"`, Electron minimum `319.3.4`.
+- **Interpretation:** aggregate response only. Preserve the mixed state/issue fields without collapsing to “fully green”; exact precedence is undocumented in the inspected status page. No per-feature health, local runtime version, client mapping, or live event delivery is established.
+- **Checklist:** FTNZB-SRC-002.e remains unchecked. Additive children .e.a (aggregate fallback) checked; .e.b (exact per-feature payload and state/issue interpretation) remains open.
+- **Evidence:** OBSERVATION + EXTERNAL. Public endpoint retrieval only; no client/game/account/bridge/device operation.
