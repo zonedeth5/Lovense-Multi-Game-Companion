@@ -546,3 +546,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/limits:** provider health endpoint currently NOT_RETRIEVED; current retail-client mapping NOT_VERIFIED; health/event freshness thresholds and retry policy remain undefined by design; connection-generation synchronization requires future deterministic implementation tests.
 - **Process adaptation:** none promoted. The design is module-specific DEFINITION derived from the existing official source inventory and user-approved state separation.
 - **Next:** FTNZB-SRC-002.e — retry retrieval of the timestamped public production/per-feature health response; retain UNKNOWN/NOT_RETRIEVED if the endpoint remains inaccessible. FTNZB-ARCH-002 follows the earlier source/policy checklist items.
+
+
+## ARCH-AUDIT-2026-12-13-FTNZB-003 — Production health retrieval and evidence boundary
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 86 / Turn 1; branch `community-development`.
+- **Scope:** public Overwolf GEP status endpoint retrieval -> aggregate health observation -> module source register/checklist/handoff; lifecycle contract's provider-availability normalization.
+- **Classification:** STATIC_REVIEW + time-bounded public endpoint OBSERVATION. No runtime profiling or local/provider execution.
+- **Findings:** exact per-game `21216_prod.json` could not be retrieved (DNS failure; web reader inaccessible). The documented aggregate endpoint returned Fortnite `state=1` alongside `issue_code=101` / `issue_reason="Partial availability"` and minimum Electron GEP `319.3.4`. The response demonstrates why aggregate status fields must be preserved separately; mapping only `state=1` to a “fully healthy” Boolean would discard an explicit partial-availability qualifier. The exact precedence is not documented in the inspected source and requires authoritative clarification or a per-feature response.
+- **Pipeline effect:** no runtime hop, process, raw payload store, bridge call, or device path added. One compact source observation record and linked queue/checklist/handoff entries were added. This is documentation/provenance overhead; no measured cost available.
+- **Unmeasured:** endpoint latency, local client version, feature-level health, runtime subscription/connection/freshness, resource use, and audit effort.
+- **Risk/falsifier:** do not interpret `state=1` as fully healthy when issue fields signal partial availability; do not promote aggregate game state to per-feature state. Falsifier/closure evidence: authoritative endpoint schema/precedence or exact per-game response plus feature records.
+- **Disposition:** retain separate raw aggregate fields; do not change provider lifecycle contract in this turn. Create/execute a separately claimed bounded contract-reconciliation task only after the earlier checklist ordering permits it.
+- **Next:** FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice; rights/licensing review remains deferred per user instruction.
