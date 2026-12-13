@@ -866,3 +866,16 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** unbound/mismatched snapshots reject before grant consumption; matching snapshot accepts the same grant; exact committed source/test bytes pass offline Java CI.
 - **Safety:** offline mocks only; no network, live bridge, game/account, or device operation.
 - **Claim state:** CLAIMED; no completion asserted.
+
+
+### TASK-CORE-001-D-SESSION-SNAPSHOT-A progress — Run 1 / Global Cycle 82 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE; production guard and regression test committed; exact-commit CI pending.
+- **Implementation:** admission rejects when `snapshot.bridgeSessionGeneration()` differs from the current bridge-session generation, before target validation and single-use grant consumption.
+- **Regression:** one test covers legacy/unbound rejection, mismatched-session rejection, and acceptance using the same grant after a matching session snapshot is supplied.
+- **Exact blobs:** `ValidatedAdmissionPolicy.java` `6882b903fbc52c067f6185027d15fb5899e54a9f`; `CommandAdmissionServiceTest.java` `c81a14f53bedbe3dca2b573e50fe837577d49115`; workflow `3b1fd1d145c08ef931925d733444bc2664c47fd6`.
+- **CI:** run `49073259272`, run 63, queued against commit `698878cc184b24e5f88e9f6a6cfa2f02aa277025` at last observation. Exact result NOT_YET_AVAILABLE; no build/test pass claimed.
+- **Claim intake:** reviewed the existing project contract and official Lovense API context; no new external claim is directly relevant to comparing the app's own discovery/session generations. No new claim or promotion.
+- **Architecture:** constant-time scalar comparison added; latency/resource change NOT_MEASURED; no extra hop/copy/I/O.
+- **Safety:** offline repository code and synthetic fixtures only; no network, bridge, game/account, or device operation.
+- **Next:** inspect CI run 49073259272; close A only on exact-commit success, otherwise preserve and fix the captured failure. Child B remains blocked pending A.
