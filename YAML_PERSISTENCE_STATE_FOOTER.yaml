@@ -1678,6 +1678,7 @@ yaml_persistence_state_footer:
       claim_queue: "a6e775a94ce09dd5d887b1e183c8e657bacd0655"
       artifact: "91a455f045ea6355a73a7e9bab6f08c017277d8e"
       checklist_subtasks: "8c14182fce460a1d6b397fa6f7581f23c410aa61"
+      checklist_final_record: "276d95e97f04f78c2403e9f543a08869e358c5ec"
       source_register: "98724ac04c086253207b3e4dba49360a6fc7474c"
       queue_disposition: "c874e86c92a78dacea429188e9ef27f3b8a92745"
       handoff: "a74542ee64f1d777c8b6c972b11f47f9e3156e25"
