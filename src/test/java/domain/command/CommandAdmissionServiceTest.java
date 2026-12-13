@@ -175,9 +175,16 @@ public final class CommandAdmissionServiceTest {
     private static Fixture fixture(AtomicLong clock,
                                    Supplier<StopTargetValidator.DiscoverySnapshot> snapshots,
                                    LongSupplier sessionGeneration) {
+        Supplier<StopTargetValidator.DiscoverySnapshot> sessionBoundSnapshots = () -> {
+            StopTargetValidator.DiscoverySnapshot current = snapshots.get();
+            if (current == null) return null;
+            return new StopTargetValidator.DiscoverySnapshot(
+                    current.snapshotId(), current.generation(), current.capturedAtMonotonicNanos(),
+                    current.toyIds(), sessionGeneration.getAsLong());
+        };
         return new Fixture(new CommandAdmissionService(
                 new StopTargetValidator(Duration.ofSeconds(5), clock::get),
-                grantValidator(clock), snapshots, sessionGeneration));
+                grantValidator(clock), sessionBoundSnapshots, sessionGeneration));
     }
 
     private static AuthorizationGrantValidator grantValidator(AtomicLong clock) {
