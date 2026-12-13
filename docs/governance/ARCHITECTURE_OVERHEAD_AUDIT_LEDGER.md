@@ -512,3 +512,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Safety effect:** stale/unbound discovery state fails closed before grant consumption; Stop priority and authorization rules are unchanged.
 - **Counterexample/limitation:** this change covers admission only. Dispatch still requires its own snapshot-to-receipt/current-session comparison before adapter invocation (child B). A passing API-level or CI result will not establish physical device behavior.
 - **Next:** verify exact-commit CI, then complete dispatch guard independently.
+
+
+## ARCH-AUDIT-2026-12-13-CORE-004 — Exact CI failure localized to unbound positive fixture
+
+- Scope: admission snapshot/session binding regression suite; CommandAdmissionServiceTest and shared snapshot helper.
+- Evidence: GitHub Actions run 49073344907, job 150951704425, exact commit 0ce0537088da2dbba69dc5cc583f9f4360302f93; complete core runner failed at consumesExactGrantOnceAcrossAdmissionServiceInstances, line 135.
+- Root cause: that positive scenario calls snapshot(now, "toy-A"); helper line 196 still constructs the legacy unbound four-argument DiscoverySnapshot. The service current generation is 11, while snapshot generation is -1. The admission guard is correctly fail-closed; the fixture is invalid under the new contract.
+- Correction: session-bind this common test helper and audit all positive fixture call sites. Retain deliberate unbound/mismatch fixtures in the negative regression.
+- Architecture impact: no production pipeline change; no additional component/hop/copy/I/O. Performance/resource measurements NOT_RUN. This is a test-fixture contract migration, not a runtime optimization.
+- Status: STATIC_SOURCE_MAPPING + CI_LOG_VERIFIED; local reproduction and corrected exact-commit rerun NOT_RUN.
+- Next: active child-A claimant performs the fixture-only correction and reruns exact-commit CI.
