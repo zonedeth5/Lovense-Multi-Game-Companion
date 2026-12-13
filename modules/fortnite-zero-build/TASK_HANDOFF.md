@@ -122,3 +122,18 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Rights:** UNKNOWN; review DEFERRED per user instruction. This did not block offline contract definition and does not authorize live use.
 - **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-002 appended. No new runtime hop/copy/I/O; measured overhead NOT_MEASURED.
 - **Next eligible item:** FTNZB-SRC-002.e — retry retrieval of the timestamped public production/per-feature health response. FTNZB-SRC-002.f remains NOT_AUTHORIZED pending test-specific user approval; rights review remains DEFERRED. Proceed to the next independent eligible item if .e remains inaccessible.
+
+
+## Run 2 / Global Cycle 86 / Turn 1 — FTNZB-SRC-002.e retrieval retry
+
+- **Turn-open compliance:** current constitution v1.3 fetched first from `community-development`; atomic read map, foundational instructions v1.1, module governance v1.1, module instructions, exact checklist, queue, footer, and latest handoff inspected. GitHub authenticated access and branch existence PASS. Protected governance unchanged.
+- **Worker:** Unified Checklist Worker. Run ID `FTNZB-HEALTH-2026-12-13-02`.
+- **Claim:** `FTNZB-SRC-002-E-STATUS-001`; appended to shared queue before artifact authoring. Preliminary endpoint probes occurred during orientation before claim; this ordering deviation is recorded transparently in the queue.
+- **Exact endpoint result:** `https://game-events-status.overwolf.com/21216_prod.json` remained inaccessible. Execution environment DNS resolution failed at `2026-12-13T23:36:52Z`; web-reader direct and cache-busting attempts also failed. No HTTP status or per-feature payload was obtained.
+- **Aggregate fallback:** documented `gamestatus_prod.json` response retrieved at `2026-12-13T23:37:31Z–23:37:33Z`. Fortnite game ID 21216 reports `state=1`, `issue_code=101`, `issue_reason="Partial availability"`, Electron minimum GEP `319.3.4`. This is an aggregate status only. Preserve the mixed fields; exact precedence is not documented in the inspected status page.
+- **Artifact:** `sources/FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md`; source register supplement linked. Checklist child .e.a (aggregate fallback) checked; .e.b (per-feature response and state/issue semantics) remains open; parent FTNZB-SRC-002.e remains unchecked.
+- **Evidence:** OBSERVATION + EXTERNAL for the aggregate endpoint response; BLOCKED / NOT_RETRIEVED for the exact per-feature endpoint. Local runtime version/client mapping, provider subscription, game/account, bridge, and device tests remain NOT_RUN / NOT_AUTHORIZED.
+- **Policy:** rights UNKNOWN; rights review DEFERRED per user instruction. No live-use permission is inferred.
+- **Architecture-overhead audit:** public endpoint retrieval and documentation only; no runtime stage, copy, bridge hop, device path, or raw provider payload handling added. Measured latency/resource overhead NOT_MEASURED. New follow-up: ensure aggregate `state` and `issue_code/issue_reason` are preserved independently; do not collapse to a single green flag.
+- **Recursive checklist audit:** 61 items total; 29 checked; 32 unchecked. No duplicate IDs, orphan children, or checked parents with open descendants. First incomplete source parent remains FTNZB-SRC-002; .e.b is blocked; .f remains NOT_AUTHORIZED. FTNZB-POL-001 is DEFERRED per user rights-review instruction. Next independent eligible work is FTNZB-SRC-003 technical privacy/versioning/retention/limitations only; licensing review remains deferred.
+- **Next action:** claim and complete one bounded FTNZB-SRC-003 technical subtask, preserving licensing/right-clearance as DEFERRED. Do not execute .f or live runtime work without test-specific approval.
