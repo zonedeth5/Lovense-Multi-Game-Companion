@@ -559,3 +559,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk/falsifier:** do not interpret `state=1` as fully healthy when issue fields signal partial availability; do not promote aggregate game state to per-feature state. Falsifier/closure evidence: authoritative endpoint schema/precedence or exact per-game response plus feature records.
 - **Disposition:** retain separate raw aggregate fields; do not change provider lifecycle contract in this turn. Create/execute a separately claimed bounded contract-reconciliation task only after the earlier checklist ordering permits it.
 - **Next:** FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice; rights/licensing review remains deferred per user instruction.
+
+
+### ARCH-AUDIT-2026-12-13-FTNZB-003 — Run 2 / Global Cycle 87 / Turn 1
+
+- **Scope:** documentation-only technical review of the Fortnite Zero Build provider source/normalization/retention pipeline.
+- **Artifacts:** modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; modules/fortnite-zero-build/sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md; official Overwolf GEP lifecycle, Electron reference, and health-status docs.
+- **Static findings:** required-feature subscription is a deliberate upstream gate; discrete events are ephemeral and listener-dependent; provider game-info values occupy a queryable dictionary but may be stale; raw GEP logging is discouraged by the provider; health is delayed and feature-specific status may differ from aggregate status. Proposed project retention controls add no runtime stage in this documentation turn.
+- **Duplication/hops/copies:** no code, process, or runtime pipeline changed. One technical assessment artifact and one source-register pointer added. No additional runtime hop, payload copy, storage operation, or bridge/device call.
+- **Measured overhead:** NOT_MEASURED; no baseline, runtime, latency, memory, or storage profile available.
+- **Risk/falsifier:** raw event data may be missed without listeners; game-info can be stale; provider dictionary lifetime is unspecified; application-level deletion behavior remains untested. Any future implementation that logs raw payloads or fails session expiry falsifies the proposed minimization/retention requirements.
+- **Disposition:** static review only; no optimization promotion; rights review remains UNKNOWN / DEFERRED.
+- **Next:** implement/test a minimal provenance-and-retention schema only after earlier checklist items and the architecture contract ordering permit it.
