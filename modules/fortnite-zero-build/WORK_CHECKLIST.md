@@ -60,7 +60,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - [ ] FTNZB-REL-002 Concurrent event ordering, overload, cancellation, and recovery.
 ### E. Offline tests and POC
 - [ ] FTNZB-TEST-001 Synthetic Zero Build fixtures.
-- [x] FTNZB-TEST-002 Schema, unknown-field, and mode ambiguity tests. (SYNTHETICALLY_CHECKED; exact committed source/test blobs; existing POC 8/8 plus committed unittest suite 10/10; result: poc/zero-build-profile-check/FTNZB-TEST-002-RESULTS-2026-12-13.md)
+- [ ] FTNZB-TEST-002 Schema, unknown-field, and mode ambiguity tests. (SYNTHETICALLY_CHECKED; exact committed source/test blobs; existing POC 8/8 plus committed unittest suite 10/10; result: poc/zero-build-profile-check/FTNZB-TEST-002-RESULTS-2026-12-13.md) (test evidence retained; checklist advancement deferred because earlier eligible work remains unresolved)
 - [ ] FTNZB-TEST-003 Duplicate/out-of-order/stale/missing event tests.
 - [ ] FTNZB-TEST-004 Concurrent arrivals, drift, queue pressure, and recovery tests.
 - [ ] FTNZB-TEST-005 Privacy/redaction and compact-telemetry tests.
