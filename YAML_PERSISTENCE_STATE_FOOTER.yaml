@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 1
-  cycle: 81
+  cycle: 82
   turn: "1"
-  current_step: "Run 1 / Global Cycle 81 / Turn 1: reviewed core admission/dispatch discovery snapshot session binding; added two atomic implementation children; code/tests NOT_RUN"
-  status: "CORE_SNAPSHOT_SESSION_BINDING_REVIEWED; PARTIALLY_COMPLETE; IMPLEMENTATION_AND_TESTS_NOT_RUN; NO_LIVE_OPERATION"
+  current_step: "Run 1 / Global Cycle 82 / Turn 1: implemented admission discovery-snapshot bridge-session equality guard and grant-preservation regression; exact-commit CI queued"
+  status: "CORE_POL_009_C_A_PARTIALLY_COMPLETE; CODE_TEST_AND_DOCS_FETCHBACK_VERIFIED; EXACT_COMMIT_CI_QUEUED; NO_LIVE_OPERATION"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -1386,3 +1386,45 @@ yaml_persistence_state_footer:
     next_turn:
       step: "TASK-CORE-001-D-SESSION-SNAPSHOT-A — implement admission-time snapshot/session equality before grant consumption and add deterministic offline regressions"
       acceptance: "Unbound/mismatched snapshots reject; invalid admission does not consume the grant; matching session snapshot is accepted; exact-commit offline CI passes"
+
+
+  cycle_82_core_execution:
+    task: "TASK-CORE-001-D-SESSION-SNAPSHOT-A / CORE-POL-009.c.a — admission snapshot/session equality"
+    turn: "1"
+    claimant: "Checklist Worker 01; automation run 3; 2026-12-13T00:44:59-05:00"
+    status: "PARTIALLY_COMPLETE; IMPLEMENTATION_COMMITTED; TEST_ADDED; FETCHBACK_VERIFIED; CI_QUEUED; NO_LIVE_OPERATION"
+    branch: "community-development"
+    commits:
+      production: "2486d3edd2da019a431ec7b11723b9002cc7e8f9"
+      test: "a8b77d1e0c47d6e846d92e5cdc1f92253cbae5d4"
+      workflow: "698878cc184b24e5f88e9f6a6cfa2f02aa277025"
+      queue_claim: "1630f527471db2e0a9efc32533e4a21d5b189448"
+      queue_progress: "a8bc92b08e8642446731bd915cefd00df8182247"
+      checklist: "aee2e056a2ba8bfc0850a8b7b7b2d35585899f75"
+      handoff: "efdf346041a98cc4ef38cf5cf4afeb97ca95de41"
+      architecture_audit: "f09ab6f14ad040da3795e3db6149d72de1cde50e"
+    blobs:
+      production: "6882b903fbc52c067f6185027d15fb5899e54a9f"
+      test: "c81a14f53bedbe3dca2b573e50fe837577d49115"
+      workflow: "3b1fd1d145c08ef931925d733444bc2664c47fd6"
+      queue: "8ef65e404c555d0218d435c3843c6b15fd88b9df"
+      checklist: "cb6226e55068b29a9191c9d5d1596c888ae09220"
+      handoff: "85dc730eb610b5b2e8724ad1fa68ab09214d453c"
+      architecture_audit: "22d8f38433bdd3e0eaf9432570272f417f6294ae"
+    behavior:
+      admission: "Reject snapshot.bridgeSessionGeneration != current bridge-session generation before target validation and grant consumption"
+      regression: "Legacy unbound and mismatched snapshots reject; same grant succeeds after matching snapshot is supplied"
+      evidence_class: "DEFINITION + SYNTHETIC_TEST_DESIGN; execution pending CI"
+    tests:
+      github_actions_run: "49073259272; run 63; QUEUED at last observation; exact result NOT_YET_AVAILABLE"
+      local_build: "NOT_RUN"
+      local_tests: "NOT_RUN"
+      exact_commit_ci: "PENDING"
+    research_intake: "Existing core contract and official Lovense API context reviewed; no new external claim directly relevant to application-owned discovery/session generation equality; no promotion"
+    architecture_overhead: "STATIC_REVIEW; one scalar equality comparison; no additional hop/copy/I/O; latency and resource impact NOT_MEASURED"
+    safety: "OFFLINE_REPOSITORY_AND_SYNTHETIC_FIXTURES_ONLY; NO_NETWORK_BRIDGE_GAME_ACCOUNT_OR_DEVICE_OPERATION"
+    blockers:
+      - "Exact-commit GitHub Actions run 49073259272 has not completed."
+    next_turn:
+      step: "Inspect GitHub Actions run 49073259272; close CORE-POL-009.c.a only on exact-commit success, otherwise preserve logs and repair the captured failure"
+      acceptance: "CI run succeeds against commit 698878cc184b24e5f88e9f6a6cfa2f02aa277025 with blob checks and full core-safety suite; then unblock CORE-POL-009.c.b"
