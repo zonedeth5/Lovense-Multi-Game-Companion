@@ -96,3 +96,16 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Artifact:** `sources/SOURCE_IDENTITY_VERIFICATION_CYCLE5.md`; linked from SOURCE_REGISTER. Checklist parent remains open because availability and local runtime children .e/.f are unresolved. Children .a–.d are checked.
 - **Architecture-overhead review:** STATIC_REVIEW. One focused identity/field verification artifact is linked from the source register; no duplicate schema transcription across multiple ledgers. No runtime or resource measurements.
 - **Next eligible checklist item:** FTNZB-SRC-002 remains the active incomplete parent; next actionable subtask is .e (timestamped public production/per-feature health response). If endpoint remains unavailable, preserve NOT_RETRIEVED and proceed only under the governance-defined blocked/deferred path; do not simulate a health response.
+
+
+## Run 1 / Global Cycle 84 / Turn 1 — One-time jumpstart readiness test
+
+- **Worker:** Unified Checklist Worker; run ID `JUMPSTART-2026-12-13-01`.
+- **Turn-open compliance:** current constitution v1.3 fetched from `community-development` before other repository reads; atomic read map and foundational instructions fetched; module governance v1.1, instructions, checklist, queue, footer, and latest handoff inspected. Authenticated GitHub identity `zonedeth5`; repository write permission confirmed.
+- **Constitution:** `STATE_CONSTITUTION.md` fetched from the actual `community-development` branch, not the default branch. Version 1.3; effective branch community-development. Default branch `main` does not contain the constitution at repository root.
+- **Active claim:** `TASK-CORE-001-D-SESSION-SNAPSHOT-A` remains CLAIMED by Checklist Worker 01, automation run 3, timestamp 2026-12-13T00:44:59-05:00. Its durable handoff confirms active ownership. Child B remains BLOCKED pending A. No duplicate claim was taken.
+- **Test performed:** exact committed Zero Build classifier source and newly committed offline unittest harness; source/test blob identities matched; existing POC fixtures 8/8 and added contract tests 10/10 passed. Raw test evidence: `poc/zero-build-profile-check/FTNZB-TEST-002-RESULTS-2026-12-13.md`.
+- **Important disposition:** the test passed technically, but FTNZB-TEST-002 was not the first eligible unchecked item in the module checklist order. Its checkbox was restored to unchecked; the test and results are retained. Claim is released as PARTIALLY_COMPLETE / NOT_ACCEPTED_AS_CHECKLIST_ADVANCEMENT. This selection-order deviation is recorded rather than concealed.
+- **Safety:** synthetic local fixtures only; no network, game, account, provider, bridge, or device operation. Rights review DEFERRED per user instruction; rights status UNKNOWN.
+- **Architecture audit:** documentation/test-only addition; no runtime component, pipeline hop, bridge call, or device path added. Runtime overhead NOT_MEASURED.
+- **Next:** FTNZB-ARCH-001 — define provider lifecycle and health states offline, while preserving source-health/runtime and rights-related blockers/deferred items.
