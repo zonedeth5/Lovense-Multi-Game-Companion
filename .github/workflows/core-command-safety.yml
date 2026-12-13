@@ -37,7 +37,7 @@ jobs:
           699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
           6189e6eee4bfa35115f2a64e18e17f47055cc66d src/main/java/domain/command/CommandAdmissionQueue.java
           3ec1ae5f073c9b7160ba7e074b6af0892a7f5d7f src/main/java/domain/command/CommandAdmissionService.java
-          848c8b1b8e15bc23ca8191ebd479175db4c392c1 src/main/java/domain/command/ValidatedAdmissionPolicy.java
+          6882b903fbc52c067f6185027d15fb5899e54a9f src/main/java/domain/command/ValidatedAdmissionPolicy.java
           da79a2d1e4623639f09b54d1bf78c07501c2babd src/main/java/domain/command/CommandDispatchGate.java
           18d6b00274cc461d6d3b4877269ae3bbb4770c53 src/main/java/domain/command/SessionUncertaintyLatch.java
           066407aa574c4d2a238e95001f15348ebec47a57 src/main/java/domain/command/SessionRecoveryCoordinator.java
@@ -45,7 +45,7 @@ jobs:
           8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
           b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
           ae696fb304464277361f0b04fa08fee204101226 src/test/java/domain/command/CommandAdmissionQueueTest.java
-          23d6551b3bd0f24736a4275db7445c0feec3e051 src/test/java/domain/command/CommandAdmissionServiceTest.java
+          c81a14f53bedbe3dca2b573e50fe837577d49115 src/test/java/domain/command/CommandAdmissionServiceTest.java
           07599dcf315896c55d2631c486231151bdd79e5b src/test/java/domain/command/CommandDispatchGateTest.java
           f0c3065d7461c8f93fd9c3e48f52acb079895536 src/test/java/domain/command/SessionRecoveryCoordinatorTest.java
           7c8f0c28ef1c0ee6f4cb1a3186a0eca26c7991d4 src/test/java/domain/command/SessionUncertaintyLatchTest.java
