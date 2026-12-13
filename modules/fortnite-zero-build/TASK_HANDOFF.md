@@ -137,3 +137,18 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Architecture-overhead audit:** public endpoint retrieval and documentation only; no runtime stage, copy, bridge hop, device path, or raw provider payload handling added. Measured latency/resource overhead NOT_MEASURED. New follow-up: ensure aggregate `state` and `issue_code/issue_reason` are preserved independently; do not collapse to a single green flag.
 - **Recursive checklist audit:** 61 items total; 29 checked; 32 unchecked. No duplicate IDs, orphan children, or checked parents with open descendants. First incomplete source parent remains FTNZB-SRC-002; .e.b is blocked; .f remains NOT_AUTHORIZED. FTNZB-POL-001 is DEFERRED per user rights-review instruction. Next independent eligible work is FTNZB-SRC-003 technical privacy/versioning/retention/limitations only; licensing review remains deferred.
 - **Next action:** claim and complete one bounded FTNZB-SRC-003 technical subtask, preserving licensing/right-clearance as DEFERRED. Do not execute .f or live runtime work without test-specific approval.
+
+
+## Run 2 / Global Cycle 87 / Turn 1 — FTNZB-SRC-003 technical privacy/versioning/retention slice
+
+- **Turn-open compliance:** constitution v1.3 fetched first from community-development; atomic read map, foundational instructions v1.1, module governance v1.1, module instructions, exact checklist, queue, footer, and latest module handoff inspected. All required reads PASS. Protected governance unchanged.
+- **Claim:** FTNZB-SRC-003-TECH-001; claimed in the shared queue before authoring; bounded to technical privacy/data minimization, provider/API versioning, retention/freshness, and limitations. Rights/licensing review excluded and remains DEFERRED per user instruction.
+- **Artifact:** sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md; complete content fetched back exactly.
+- **External findings:** Overwolf documents ephemeral listener-dependent discrete events, a queryable provider game-info dictionary with possible stale values, a warning not to log GEP data, per-game DEV/PROD rollout, feature availability variation, and health-status delay of approximately ten minutes. Fortnite field minimum versions are inherited from the inspected Cycle 5 source inventory; installed runtime version remains UNKNOWN.
+- **Adaptation:** proposed no-raw-payload logging/persistence, allow-listed derived records, session-only default retention, and explicit schema/adapter/provider-version plus source/health timestamps. These are DERIVATION / PROPOSED; no code or runtime behavior changed.
+- **Research intake:** official Overwolf docs opened and inspected. Bounded arXiv search did not identify a qualifying full-text paper directly applicable to this provider-specific question; no paper was represented as reviewed.
+- **Evidence:** EXTERNAL + DERIVATION. No synthetic tests, app storage audit, deletion tests, provider/runtime checks, live game/account access, bridge calls, or device actuation.
+- **Rights:** UNKNOWN / DEFERRED; no rights clearance or live-use permission inferred.
+- **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-003 appended; STATIC_REVIEW; measured latency/resource/storage overhead NOT_MEASURED.
+- **Protected documents:** constitution, foundational instructions, and module governance prose unchanged.
+- **Next eligible checklist item:** FTNZB-ARCH-002 — define raw observation provenance schema offline. Keep FTNZB-SRC-002.e.b blocked, .f unauthorized, and rights review deferred.
