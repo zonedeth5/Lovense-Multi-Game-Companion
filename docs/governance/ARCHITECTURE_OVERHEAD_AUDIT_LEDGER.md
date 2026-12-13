@@ -502,3 +502,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW / INFERRED; no runtime test or performance measurement. Expected guard cost is one scalar comparison per boundary; no measured latency/resource claim.
 - **Disposition:** no architecture rewrite. Two sequential atomic child tasks recorded in the shared queue.
 - **Next:** TASK-CORE-001-D-SESSION-SNAPSHOT-A.
+
+
+## ARCH-AUDIT-2026-12-13-CORE-003 — Admission snapshot/session equality
+
+- **Scope:** `ValidatedAdmissionPolicy.admit`, discovery snapshot supplier, current bridge-session generation supplier, single-use grant validation boundary.
+- **Evidence:** STATIC_REVIEW + committed source change; no runtime measurement. Snapshot/session equality is now checked before target validation and before `validateAndConsume` can consume a grant.
+- **Structural effect:** one scalar equality comparison; no added component, copy, pipeline hop, I/O, or transport. Expected computational overhead is constant-time; actual latency/resource impact NOT_MEASURED.
+- **Safety effect:** stale/unbound discovery state fails closed before grant consumption; Stop priority and authorization rules are unchanged.
+- **Counterexample/limitation:** this change covers admission only. Dispatch still requires its own snapshot-to-receipt/current-session comparison before adapter invocation (child B). A passing API-level or CI result will not establish physical device behavior.
+- **Next:** verify exact-commit CI, then complete dispatch guard independently.
