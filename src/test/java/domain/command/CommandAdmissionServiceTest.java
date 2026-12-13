@@ -14,6 +14,7 @@ public final class CommandAdmissionServiceTest {
         mapsActivationKindAndRejectsMismatchedGrant();
         rejectsStaleAndUnknownTargetsWithoutConsumingGrant();
         rejectsUnavailableSnapshotAndInvalidSessionBeforeGrantConsumption();
+        rejectsUnboundAndMismatchedSnapshotsWithoutConsumingGrant();
         consumesExactGrantOnceAcrossAdmissionServiceInstances();
         rejectsMissingAndExpiredGrants();
         queueCapacityRejectionDoesNotConsumeGrant();
@@ -96,6 +97,29 @@ public final class CommandAdmissionServiceTest {
         var recovered = fixture(clock, () -> snapshot(now, "toy-A"), () -> 10L);
         check(recovered.service().submit(intent, grant).accepted(),
                 "pre-grant provider failures must not consume the grant");
+    }
+
+    private static void rejectsUnboundAndMismatchedSnapshotsWithoutConsumingGrant() {
+        long now = 45_000_000_000L;
+        AtomicLong clock = new AtomicLong(now);
+        var intent = intent("stop-session-binding", CommandAdmissionQueue.Kind.FUNCTION_STOP, "toy-A");
+        var grant = grant(intent, "grant-session-binding", clock);
+        var snapshot = new java.util.concurrent.atomic.AtomicReference<>(
+                new StopTargetValidator.DiscoverySnapshot("snapshot-1", 3L, now, List.of("toy-A")));
+        var service = new CommandAdmissionService(
+                new StopTargetValidator(Duration.ofSeconds(5), clock::get), grantValidator(clock),
+                snapshot::get, () -> 14L);
+
+        check(!service.submit(intent, grant).accepted(),
+                "legacy unbound snapshot must reject before grant consumption");
+        snapshot.set(new StopTargetValidator.DiscoverySnapshot(
+                "snapshot-1", 3L, now, List.of("toy-A"), 13L));
+        check(!service.submit(intent, grant).accepted(),
+                "snapshot from another bridge session must reject before grant consumption");
+        snapshot.set(new StopTargetValidator.DiscoverySnapshot(
+                "snapshot-1", 3L, now, List.of("toy-A"), 14L));
+        check(service.submit(intent, grant).accepted(),
+                "same grant remains usable after unbound and mismatched snapshot rejection");
     }
 
     private static void consumesExactGrantOnceAcrossAdmissionServiceInstances() {
