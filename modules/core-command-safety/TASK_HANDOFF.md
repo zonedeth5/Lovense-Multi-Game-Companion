@@ -300,3 +300,13 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - **Safety:** repository-only changes; no local build, test, bridge, network, game/account, or device operation.
 - **Architecture audit:** one constant-time scalar equality comparison added at admission; no measured latency/resource delta; no extra runtime hop or transport.
 - **Next:** inspect exact CI run 49073259272; if successful, close child A and unblock child B; if failed, preserve logs and fix only the reproduced failure.
+
+
+### Cycle 82 CI correction and rerun
+
+- Initial CI run `49073259272` completed FAILURE. Blob identity and Java setup steps passed; core suite failed. Detailed logs/assertion were not available from the job metadata.
+- Likely cause, classified INFERRED: pre-existing positive test fixtures were built with the legacy four-argument `DiscoverySnapshot` constructor (bridge session `-1`), so the new fail-closed admission guard rejected them. The dedicated negative test intentionally retains direct unbound/mismatched fixtures.
+- Corrected the common synthetic fixture helper to construct session-bound snapshots from the same fixture session supplier. The explicit negative scenario continues to prove unbound/mismatch rejection and same-grant preservation.
+- Test blob now `ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6`; workflow pin blob `b42525a187a1a0709217f217ab0de8add7165bff`.
+- Final candidate exact-commit CI run `49073344907` targets commit `0ce0537088da2dbba69dc5cc583f9f4360302f93`; it was IN_PROGRESS at last observation. Intermediate run `49073339561` targets the earlier test commit and must not be used for acceptance.
+- **Next:** inspect run `49073344907`; if successful, close child A; if it fails, retrieve detailed logs if available and fix only reproduced defects. Child B remains blocked.
