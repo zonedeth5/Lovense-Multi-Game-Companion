@@ -288,3 +288,15 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - **Claim intake:** no new source claim was required for this implementation-boundary review; existing contract v1.0 is the governing definition. No claim promoted.
 - **Architecture audit:** snapshot provider output and bridge-session supplier are currently separate inputs; equality must be enforced at both admission and dispatch. Runtime overhead is NOT_MEASURED; the guard is a constant-time scalar comparison.
 - **Next:** TASK-CORE-001-D-SESSION-SNAPSHOT-A.
+
+
+### Cycle 82 handoff — admission snapshot/session binding
+
+- **Claim:** TASK-CORE-001-D-SESSION-SNAPSHOT-A; Checklist Worker 01; automation run 3; 2026-12-13T00:44:59-05:00.
+- **Status:** PARTIALLY_COMPLETE; code/test changes committed and fetched back; exact-commit CI run 49073259272 is QUEUED, so acceptance is not yet met.
+- **Implementation:** `ValidatedAdmissionPolicy.admit` compares `snapshot.bridgeSessionGeneration()` with the current bridge-session generation before target validation and grant consumption. A null snapshot and negative current generation remain fail-closed.
+- **Regression:** unbound legacy snapshot and mismatched session both reject; same grant then succeeds with a matching session snapshot. Exact blobs: source `6882b903fbc52c067f6185027d15fb5899e54a9f`; test `c81a14f53bedbe3dca2b573e50fe837577d49115`.
+- **CI:** workflow blob `3b1fd1d145c08ef931925d733444bc2664c47fd6`; commit `698878cc184b24e5f88e9f6a6cfa2f02aa277025`; run `49073259272`, run 63, QUEUED at last observation. No pass claim.
+- **Safety:** repository-only changes; no local build, test, bridge, network, game/account, or device operation.
+- **Architecture audit:** one constant-time scalar equality comparison added at admission; no measured latency/resource delta; no extra runtime hop or transport.
+- **Next:** inspect exact CI run 49073259272; if successful, close child A and unblock child B; if failed, preserve logs and fix only the reproduced failure.
