@@ -279,3 +279,13 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - [ ] CORE-POL-009.c.a — Compare discovery snapshot bridge-session generation to the current bridge session at admission before grant consumption; add legacy/unbound and mismatch regressions proving the grant remains usable after rejection.
 - [ ] CORE-POL-009.c.b — Compare fetched snapshot bridge-session generation to the receipt/current session at dispatch before adapter invocation; add unbound/mismatch zero-adapter-call regressions and a matching-session positive case. Depends on CORE-POL-009.c.a.
 - Status: CORE-POL-009.c PARTIALLY_COMPLETE; static defect review only. Implementation and test execution NOT_RUN.
+
+
+### Cycle 82 — CORE-POL-009.c.a
+
+- [ ] CORE-POL-009.c.a — admission-time snapshot/session equality guard and grant-preservation regressions. **PARTIALLY_COMPLETE; CI_PENDING.**
+- Production change: `ValidatedAdmissionPolicy.admit` now rejects a discovery snapshot whose `bridgeSessionGeneration` differs from the current bridge-session generation, before target authorization and single-use grant consumption.
+- Regression: added a single scenario covering legacy/unbound snapshot rejection, mismatched-session rejection, and successful use of the same grant after both rejections with a matching snapshot.
+- Exact GitHub blobs: production `6882b903fbc52c067f6185027d15fb5899e54a9f`; test `c81a14f53bedbe3dca2b573e50fe837577d49115`; CI workflow pins both.
+- GitHub Actions run `49073259272` / run 63 was observed QUEUED against commit `698878cc184b24e5f88e9f6a6cfa2f02aa277025`; result NOT_YET_AVAILABLE. No local build/test executed.
+- No live bridge, network, game/account, or device operation. CORE-POL-009.c.b remains blocked pending this item’s exact-commit CI result.
