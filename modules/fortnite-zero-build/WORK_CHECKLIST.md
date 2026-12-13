@@ -40,7 +40,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - [ ] FTNZB-POL-001 Assess each source/output pair and live-use disposition.
 - [ ] FTNZB-SRC-003 Record licensing, privacy, versioning, retention, and limitations.
 ### B. Architecture and mapping
-- [ ] FTNZB-ARCH-001 Define provider lifecycle and health states.
+- [x] FTNZB-ARCH-001 Define provider lifecycle and health states. Evidence: architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md v1.0.0; exact commit 683a766575d3f069217fcd1c2c68f1a94150f6ad. Contract definition complete; runtime implementation/tests NOT_RUN.
 - [ ] FTNZB-ARCH-002 Define raw observation provenance schema.
 - [ ] FTNZB-ARCH-003 Define normalized event envelope and version.
 - [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
@@ -106,3 +106,6 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Module state:** NOT_COMPLETE; user acceptance remains reserved to the user, and implementation/source/policy/reliability/UX/test work remains open.
 - **Next eligible checklist item:** FTNZB-SRC-001.
 - **Readback set:** acceptance document, work checklist, module governance, handoff, research fork backlog, process ledger, queue, and architecture audit fetched from community-development; all current blobs recorded in this turn's fetch-back audit.
+
+
+| FTNZB-ARCH-001 | COMPLETE_FOR_CONTRACT_DEFINITION | VERIFIED (repository artifact/readback) | DEFINITION + EXTERNAL | Four independent lifecycle dimensions, source-native health mapping, transition/reconnect invariants, fail-closed predicate, provenance, and 15 deterministic acceptance cases documented. Runtime implementation and execution of those cases remain NOT_RUN. | FTNZB-ARCH-002 |
