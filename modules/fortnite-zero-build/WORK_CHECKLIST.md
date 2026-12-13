@@ -111,3 +111,4 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 
 | FTNZB-ARCH-001 | COMPLETE_FOR_CONTRACT_DEFINITION | VERIFIED (repository artifact/readback) | DEFINITION + EXTERNAL | Four independent lifecycle dimensions, source-native health mapping, transition/reconnect invariants, fail-closed predicate, provenance, and 15 deterministic acceptance cases documented. Runtime implementation and execution of those cases remain NOT_RUN. | FTNZB-ARCH-002 |
+| FTNZB-SRC-002.e | PARTIALLY_COMPLETE / BLOCKED | VERIFIED aggregate response; per-feature BLOCKED | OBSERVATION + EXTERNAL | Aggregate Fortnite 21216 status retrieved; state=1 coexists with issue_code=101 / Partial availability; exact 21216_prod.json unavailable; parent remains unchecked. See sources/FTNZB-SRC-002-E-STATUS-RETRIEVAL-2026-12-13.md. | Retry exact per-game endpoint; retain UNKNOWN for per-feature health |
