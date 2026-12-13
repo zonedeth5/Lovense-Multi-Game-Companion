@@ -257,3 +257,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence class:** DEFINITION + EXTERNAL source semantics; no local runtime observation or empirical result.
 - **Limits/falsifiers:** actual provider behavior, health freshness, reconnect semantics, and local client mapping remain unverified; any future implementation must test the documented transitions against pinned provider contracts and synthetic edge cases.
 - **Promotion:** none. No new claim is submitted to the promoted-claims ledger.
+
+
+### FTNZB-ADAPT-2026-12-13-001 — Provider data minimization and version/retention boundaries
+
+- **Source claim IDs:** Existing Fortnite official-source inventory Cycle 5 entries SRC-FTNZB-001 through SRC-FTNZB-003; current official Overwolf GEP lifecycle, Electron reference, and health-status documentation inspected 2026-12-13.
+- **Target:** MOD-FTN-ZB; source adapter, event normalization, local diagnostics, and retention boundary.
+- **External claims:** discrete GEP events are not stored and require an active listener; game-info values are held in a provider-side dictionary and may become stale; Overwolf warns against logging GEP data; per-game DEV/PROD and feature availability vary; health status may lag actual status by about ten minutes.
+- **Adaptation:** propose minimal required-feature subscription, no raw GEP payload logging/persistence, allow-listed derived fields, session-only default retention, and explicit schema/adapter/provider-version plus source/health timestamps on derived records.
+- **Derivation status:** DERIVATION / PROPOSED; recommendations are not current implementation facts. Provider dictionary lifetime is unspecified. Installed runtime version, local client mapping, app storage behavior, and deletion semantics remain UNKNOWN / NOT_RUN.
+- **Falsifiers:** raw payload or direct identifiers appear in persistent output; session data survives declared expiry; schema meaning changes without version mismatch rejection; stale/aggregate health is treated as current feature-level health.
+- **Artifact:** modules/fortnite-zero-build/sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md.
+- **Evidence:** EXTERNAL + DERIVATION; no empirical or synthetic test performed; no promotion submitted.
+- **Rights:** UNKNOWN / DEFERRED per user instruction; no rights clearance inferred.
