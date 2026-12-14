@@ -322,3 +322,16 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Not claimed:** test execution, runtime provider ordering/delivery semantics, numeric buffer limits, queue load/latency/memory measurements, persistence/replay, bridge compatibility, or live behavior.
 - **Rights/policy:** UNKNOWN / DEFERRED; no clearance or permission inferred.
 - **Next:** FTNZB-ARCH-006 — verify shared bridge adapter compatibility.
+
+
+## Recursive checklist audit — Run 2 / Global Cycle 88 / Turn 7
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN7-005.
+- **Timing:** second-to-last action; full Tier 1–3 checklist tree, execution matrix, and current task evidence inspected after all other task artifacts and linked records were updated.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 63 checkbox rows; 35 checked; 28 unchecked.
+- **Structural checks:** duplicate IDs 0; orphan subtasks 0; checked parents with open descendants 0; child-before-parent ordering violations 0.
+- **Current item:** FTNZB-ARCH-005 checked for offline contract-definition acceptance only. Versioned contract, literature note, adaptation, source-register, queue, handoff, and architecture-audit records fetched back. The 25 acceptance/falsifier cases are specifications, not executed tests.
+- **Open work preserved:** FTNZB-TEST-003/004, runtime collector, provider delivery semantics, numeric buffer configuration, load/latency/memory measurement, FTNZB-ARCH-006 bridge compatibility, source-health/policy blockers, and joint live verification remain open or deferred as applicable.
+- **Evidence:** repository readback VERIFIED; EXTERNAL + DEFINITION/DERIVATION. Runtime and synthetic validator execution NOT_RUN. Rights UNKNOWN / DEFERRED.
+- **Next eligible item:** FTNZB-ARCH-006 — verify shared bridge adapter compatibility, subject to next turn's queue/dependency check.
