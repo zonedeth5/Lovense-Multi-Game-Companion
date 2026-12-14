@@ -158,3 +158,13 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Readback set:** queue, checklist, handoff, process-improvement ledger, and architecture-overhead ledger fetched after writes; all exact appended records verified. The queue claim commit and all changed-path blobs are recorded in the turn handoff.
 - **Module state:** NOT_COMPLETE. No runtime implementation, provider/game/account/bridge/device test, rights clearance, or measured overhead is claimed.
 - **Next bounded action:** obtain user confirmation of the nested metadata-only provenance envelope; then author one versioned schema/design artifact and deterministic acceptance cases.
+
+
+## FTNZB-ARCH-002 — Run 2 / Global Cycle 88 / Turn 2 progress
+
+- **Status:** design artifact authored and exact readback VERIFIED; checklist checkbox remains unchecked because schema/fixture execution and implementation acceptance are NOT_RUN.
+- **Artifact:** architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md v1.0.0.
+- **Design:** nested metadata-only provenance; immutable after creation; corrections append linked records. Normalized event, lifecycle authority, and retention/policy handling remain separate.
+- **Coverage:** 15 deterministic acceptance/falsifier cases P01–P15; privacy exclusions; source/adapter version distinction; source/monotonic time separation; clock-domain and generation checks; explicit unknown/fail-closed behavior.
+- **Evidence:** DEFINITION + DERIVATION; exact GitHub fetch-back verified. Tests NOT_RUN; no runtime or live verification.
+- **Next:** add executable offline schema/fixture validation as a bounded follow-up or continue with FTNZB-ARCH-003 only after this checklist item's acceptance gate is satisfied.
