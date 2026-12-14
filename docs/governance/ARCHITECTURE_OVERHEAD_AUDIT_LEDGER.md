@@ -695,3 +695,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Counterexamples/falsifiers:** a provider-backed stable match identity/replay contract could support stronger cross-reconnect correlation; absent that evidence, local epoch invalidation remains conservative. Any route across matchEnd without event-time/correlation proof falsifies this contract.
 - **Disposition:** retain separate lifecycle layers; no optimization or merge justified. Rights UNKNOWN/DEFERRED.
 - **Next:** implement/execute deterministic lifecycle fixtures only after the next eligible task/dependency check.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN1 — Offline lifecycle model and test harness
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 90 / Turn 1; branch `community-development`.
+- **Task:** FTNZB-FEAT-001-LIFECYCLE-TEST-001; bounded child FTNZB-FEAT-001.b.
+- **Scope reviewed:** official/provider source boundary -> provenance and normalized event contracts -> Zero Build taxonomy -> ordering/gap semantics -> session/match lifecycle model -> test harness -> queue/handoff/persistence.
+- **Structural change:** added one pure-Python reference model and one standard-library test module (approximately 13.8 KB combined), plus one test receipt and one full-text research note. The model consumes only minimized synthetic event dictionaries; it does not subscribe to providers, store raw payloads, call the bridge, select targets, authorize commands, or actuate devices.
+- **Measured evidence:** 23 deterministic unit tests passed; reported test-run time 0.001 s in Python 3.13.5. This is not a benchmark and does not measure provider latency, CPU/memory under load, I/O, or end-to-end overhead.
+- **STATIC_REVIEW findings:** no new runtime stage, provider subscription, network call, queue service, persistence store, payload copy, bridge hop, device path, or permission was introduced. State remains local to the in-memory reference model. Test coverage is example-based and is not a formal exhaustive state/transition coverage proof.
+- **Risks/open gaps:** the model is a contract-oriented synthetic oracle, not an adapter/runtime implementation. The lifecycle parent remains open for UI/reliability integration and expanded transition/interaction coverage. Numeric buffer limits and live provider semantics remain unverified. A future prioritized transition-coverage matrix and mutation campaign are proposed, not executed.
+- **Evidence:** repository code/test/result fetch-back VERIFIED; synthetic test execution VERIFIED; architecture-wide overhead STATIC_REVIEW; performance overhead NOT_MEASURED; provider/game/account/network/bridge/device/live validation NOT_RUN.
+- **Safety/policy:** offline only. Rights UNKNOWN / review DEFERRED per user instruction; no legal clearance or live-use permission inferred.
+- **Next measurement:** after a real offline collector/mock pipeline exists, measure p50/p95 lifecycle admission latency, memory under bounded event bursts, and gap-recovery behavior. No performance improvement is claimed.
