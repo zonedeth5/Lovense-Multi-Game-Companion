@@ -286,3 +286,19 @@ No adaptation records created by this file initialization. Existing research cla
 - **Policy/safety:** offline design only; rights UNKNOWN/DEFERRED; no live-use or bridge/device permission inferred.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic or empirical acceptance test executed. No promoted-claims ledger entry created.
 - **Review:** proposed adaptation retained for future offline validation.
+
+
+### FTNZB-ADAPT-2026-12-14-002 — Partial-order semantics and bounded transient buffering
+
+- **Source claim ID:** FTNZB-LIT-002; full-text intake: `modules/fortnite-zero-build/sources/FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md`.
+- **External source:** Fragkoulis, Carbone, Kalavri, et al. (2024), “A survey on the evolution of stream processing systems,” *The VLDB Journal* 33, 507–541; DOI 10.1007/s00778-023-00819-8. Peer-reviewed journal survey; version of record 2023-11-22; full text inspected.
+- **Source-domain findings:** streaming systems distinguish event, ingestion, and processing time; network and multi-source interleaving create out-of-order arrivals; watermarks/heartbeats require a progress assertion; reordering/buffering trades completeness against latency and memory; replay/revision adds state and processing cost.
+- **Project source constraint:** retrieved Overwolf Fortnite GEP event documentation describes transient listener-delivered events but does not document a source sequence number, event timestamp, unique source event ID, watermark, or delivery guarantee in the examples inspected.
+- **Project adaptation (DERIVATION / PROPOSED):** preserve collector admission order only as local ingestion order; retain event-time UNKNOWN absent source timestamp and uncertainty; compare monotonic receive time only within the same clock domain/generation; preserve partial order when source-time uncertainty intervals overlap; make observation-ID processing idempotent; do not suppress content-identical events; keep taxonomy aliases non-routable absent proven correlation; use only bounded in-memory FIFO buffering with configured count/byte/age limits; overflow/stale/clock failure latches a gap and abstention; no watermark, event-time reorder, disk queue, replay, or exactly-once claim in v1.0.0.
+- **Expected benefit:** avoid false causal ordering and false deduplication; bound memory and stale-event exposure; make event loss/degraded states explicit.
+- **Risks/counterexamples:** conservative abstention may lose valid actions; local callback order may differ from source occurrence order; no numeric queue thresholds are set; the survey's distributed systems are not a direct performance model for this local provider adapter.
+- **Acceptance/falsifiers:** future synthetic fixtures must prove time-domain separation, cross-clock incomparability, overlap abstention, idempotency only on stable observation identity, repeated legitimate events retained, alias non-double-routing, bounded queue overflow latch, and recovery gating. Any content-only suppression, false event-time claim, unbounded queue, or route after overflow falsifies the adaptation.
+- **Artifact:** `modules/fortnite-zero-build/architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md`.
+- **Evidence:** EXTERNAL source-domain evidence + DERIVATION; contract/readback VERIFIED. Offline validator execution, project-specific behavior, and runtime/performance NOT_RUN.
+- **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic or empirical acceptance tests executed. No promoted-claims ledger entry created.
+- **Policy/safety:** offline documentation only; rights UNKNOWN/DEFERRED; no live-use or bridge/device permission inferred.
