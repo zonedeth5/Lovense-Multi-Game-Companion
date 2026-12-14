@@ -47,7 +47,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - [x] FTNZB-ARCH-002 Define raw observation provenance schema. Evidence: architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md v1.0.0 plus offline validator/fixture results P01–P15; synthetic test evidence only, runtime/live behavior NOT_RUN.
 
   - [x] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact. Evidence: poc/provenance-validation/; 15/15 deterministic tests PASS; raw result and SHA-256 manifest retained; exact GitHub fetch-back verified.
-- [ ] FTNZB-ARCH-003 Define normalized event envelope and version.
+- [x] FTNZB-ARCH-003 Define normalized event envelope and version. Evidence: architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md v1.0.0; 20 deterministic acceptance/falsifier specifications NEE-01–NEE-20; full-text research intake FTNZB-LIT-001 and adaptation FTNZB-ADAPT-2026-12-14-001; exact GitHub fetch-back verified. Runtime validator/integration NOT_RUN.
 - [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
 - [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
 - [ ] FTNZB-ARCH-006 Verify shared bridge adapter compatibility.
@@ -212,3 +212,15 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - Historical integrity: no existing item ID, wording, ordering, or evidence was deleted or rewritten; child item and completion/audit records were additive; only the two eligible checkbox states transitioned unchecked-to-checked.
 - Module status: NOT_COMPLETE. Earlier blocked/deferred checklist items remain open.
 - Next candidate: FTNZB-ARCH-003 normalized event envelope and version; dependency/priority eligibility must be checked at next turn opening.
+
+
+## FTNZB-ARCH-003 — Run 2 / Global Cycle 88 / Turn 4
+
+- **Claim:** FTNZB-ARCH-003-EVENT-ENVELOPE-001 claimed before contract authoring; no pre-claim repository mutations for this task.
+- **Selection:** first independent eligible item after earlier source-health/runtime and rights blockers/deferred work; ARCH-001 and ARCH-002 are checked. No active ARCH-003 claim was present at claim time.
+- **Contract:** `architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md`, v1.0.0, blob `0724ea6601cf4e5e82ae93cc3cd5fbe4a2810fa4`, commit `a5416beb4cb7a75b76fa9961887a93cb5ce14e23`; exact fetch-back verified.
+- **Coverage:** explicit event identity/type/schema version; Zero Build confirmation; source/adapter/provider version separation; immutable observation provenance; conditional lifecycle reference; event-time uncertainty; confidence/evidence unknowns; minimized payload; independent policy/consent/authorization; append-only correction link; compatibility and opaque abstention; NEE-01..NEE-20 acceptance/falsifier cases.
+- **Research:** complete 20-page arXiv 2104.01146v1 full text inspected; published journal status independently checked; intake note and separate adaptation appended. No promoted claim.
+- **Evidence:** DEFINITION + DERIVATION + EXTERNAL; contract and readback VERIFIED. Acceptance cases NOT_RUN; runtime, provider, game/account, bridge/device, live behavior, and performance NOT_RUN.
+- **Rights/policy:** UNKNOWN / DEFERRED per user instruction; no clearance or live-use permission inferred.
+- **Next:** FTNZB-ARCH-004 event taxonomy and unknown handling, after next turn's ordering/dependency check.
