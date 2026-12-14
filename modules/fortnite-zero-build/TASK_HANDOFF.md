@@ -330,3 +330,6 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Architecture audit:** `ARCH-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN2` appended. Static review: no network/polling/provider subscription, event copy, persistence, bridge hop, or device/command path added. Unit test runtime 0.002 s is not a performance benchmark; runtime/UI overhead NOT_MEASURED.
 - **Evidence:** exact GitHub readbacks VERIFIED; 15 synthetic unit tests VERIFIED; external full-text research EXTERNAL; project adaptation DERIVATION/PROPOSED. UI/runtime/provider/game/account/network/bridge/device/live validation NOT_RUN. Rights UNKNOWN / review DEFERRED; no clearance or live-use permission inferred.
 - **Next:** recheck shared queue and dependencies, then select the first independent eligible unchecked checklist item. Actual UI integration child .c.b remains blocked until TASK-APP-001/UI contract is available.
+
+
+- **Recursive checklist audit:** CHK-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN2-001; 70 rows, 39 checked, 31 unchecked; duplicate IDs 0; orphan children 0; checked parents with open descendants 0; child-before-parent violations 0. Result PASS_WITH_OPEN_WORK. FTNZB-FEAT-001.c remains open; .c.a is complete for offline projection only; .c.b remains blocked pending UI shell/contract.
