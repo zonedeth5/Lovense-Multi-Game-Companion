@@ -239,3 +239,17 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - Status: CLAIMED / AWAITING APPROACH SELECTION. No taxonomy artifact or runtime code authored; no checklist checkbox advanced.
 - Safety/policy: documentation only. No provider/client/game/account/network/bridge/device operation. Rights UNKNOWN / DEFERRED; no live permission inferred.
 - Next: obtain approach selection/approval, then write the versioned taxonomy contract. If user requests autonomous choice, proceed with recommended layered allowlist as an explicitly documented design choice.
+
+
+## Run 2 / Global Cycle 88 / Turn 6 — FTNZB-ARCH-004 catalog mirror and layered audit
+
+- **Turn-open compliance:** current constitution v1.3 read first; atomic read map, foundational instructions, active module governance v1.1, module instructions, queue, checklist, handoff, normalized event envelope, lifecycle/provenance contracts, source register, process ledger, and root footer reviewed. Official Overwolf Fortnite GEP documentation and GEP lifecycle/API overview retrieved.
+- **User direction:** perform A then audit with C. A = provider-wide catalog mirror; C = layered allowlist audit. The A catalog is preserved separately from the C normalized taxonomy.
+- **Artifacts:** `sources/PROVIDER_CATALOG_MIRROR_v1.0.md` v1.0.0; 18 documented feature groups; groups with incomplete field detail explicitly marked SCHEMA_UNEXPANDED. `architecture/contracts/ZERO_BUILD_EVENT_TAXONOMY_v1.0.0.md` v1.0.0; identity/lifecycle, local-player outcomes, optional context, exclusions, unknown/conflict/freshness matrix, envelope mapping, and 22 acceptance/falsifier specifications.
+- **Readback:** catalog blob `436416bc8418c0f452ef942f7284789b06b740fc`; taxonomy blob `720b688ca1b4607775a518a3170ccf962eda6f52`; exact fetch-back confirmed.
+- **Audit result:** provider-wide mirror is not treated as permission to ingest or route every feature. The C audit keeps mode identity and match lifecycle as the core; permits only documented local-player semantics as bounded event candidates with counterpart names stripped; keeps context non-routable; excludes identifiers, roster, message-feed text, location, bus-line, skirmish, Creative map metadata, and mode-inapplicable Ballistic-only fields. Unknown or conflicting values abstain.
+- **Architecture overhead:** static review only. Two documentation artifacts; no runtime stage, event subscription, payload copy/store, network call, bridge hop, or device path added. Validation/maintenance cost is structurally plausible; measured latency/CPU/memory/storage overhead NOT_MEASURED.
+- **Evidence:** EXTERNAL source review + DEFINITION/DERIVATION. The 22 cases are specifications, not executed tests. Runtime provider/client/game/account/bridge/device validation NOT_RUN.
+- **Safety/policy:** documentation-only; no provider/client/game/account/network/bridge/device operation. Rights UNKNOWN / DEFERRED per user instruction; no legal clearance or live-use permission inferred.
+- **Checklist:** FTNZB-ARCH-004 documentation acceptance recorded; checkbox transition is unchecked→checked only after recursive audit confirms evidence/readback. Other checklist work remains open.
+- **Next bounded action:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering.
