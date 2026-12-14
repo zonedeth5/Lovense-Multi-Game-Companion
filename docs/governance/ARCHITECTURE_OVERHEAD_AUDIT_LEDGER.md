@@ -709,3 +709,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** repository code/test/result fetch-back VERIFIED; synthetic test execution VERIFIED; architecture-wide overhead STATIC_REVIEW; performance overhead NOT_MEASURED; provider/game/account/network/bridge/device/live validation NOT_RUN.
 - **Safety/policy:** offline only. Rights UNKNOWN / review DEFERRED per user instruction; no legal clearance or live-use permission inferred.
 - **Next measurement:** after a real offline collector/mock pipeline exists, measure p50/p95 lifecycle admission latency, memory under bounded event bursts, and gap-recovery behavior. No performance improvement is claimed.
+
+## ARCH-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN2 — Lifecycle status projection
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 90 / Turn 2; branch `community-development`.
+- **Task:** FTNZB-FEAT-001-STATUS-PROJECTION-001; bounded child FTNZB-FEAT-001.c.a.
+- **Pipeline inspected:** provider lifecycle -> normalized event/provenance -> lifecycle model -> status projection -> eventual UI; downstream core bridge/authorization boundary remains separate and was not modified.
+- **Structural change:** one pure read-only projection function maps the existing lifecycle model to a frozen view object containing status code, severity, title, concise detail, recovery hint, match-active flag, and observation-eligibility flag. It adds no event processing, state store, polling, provider subscription, network request, payload copy, or bridge hop.
+- **Measured evidence:** 15 standard-library tests pass in Python 3.13.5; reported test runtime 0.002 s. This is unit-test duration only, not runtime overhead or a benchmark.
+- **STATIC_REVIEW:** projection recomputes a small fixed predicate chain when called; no caching or extra state is introduced. Source faults/gaps/mode ambiguity mask match-active display. No actual UI framework/widget exists in the inspected module scope, so visual rendering, accessibility, localization, notification rate, and end-user comprehension remain unimplemented/unmeasured.
+- **Risks:** status precedence could conceal simultaneous secondary faults; current view returns one primary state. Future UI may need secondary diagnostics, but must not overwhelm the primary status or store raw provider payloads. A UI could incorrectly treat informational recovery hints as commands; keep them plain text and preserve core authority.
+- **Evidence:** exact committed projection/test blob readbacks VERIFIED; synthetic unit tests VERIFIED; architecture review STATIC_REVIEW; UI/runtime/performance overhead NOT_MEASURED; live/provider/game/account/bridge/device validation NOT_RUN.
+- **Next measurement:** when a real UI exists, measure status propagation delay and update frequency under synthetic event bursts, plus comprehension/accessibility with task-based user evaluation.
