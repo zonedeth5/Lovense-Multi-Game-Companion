@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 88
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 88 / Turn 2: user-approved immutable nested provenance schema v1.0.0 authored and fetched back; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "FTNZB_ARCH_002_DESIGN_DEFINED; OFFLINE_SCHEMA_TESTS_NOT_RUN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
+  turn: "3"
+  current_step: "Run 2 / Global Cycle 88 / Turn 3: offline provenance validator and deterministic fixtures P01-P15 executed 15/15 PASS; artifacts fetched back; recursive checklist audit PASS_WITH_OPEN_WORK"
+  status: "FTNZB_ARCH_002_AND_CHILD_SYNTHETICALLY_CHECKED; OFFLINE_TESTS_15_OF_15_PASS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -54,9 +54,9 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 2 / Global Cycle 88 / Turn 2: FTNZB-ARCH-002 nested immutable raw-observation provenance schema v1.0.0 authored; exact readback verified; offline tests NOT_RUN"
+    current_task: "Run 2 / Global Cycle 88 / Turn 3: FTNZB-ARCH-002.a offline validator and P01-P15 fixtures executed 15/15 PASS; exact GitHub blobs and raw results verified"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
-    fortnite_next_task: "FTNZB-ARCH-002 offline schema validator and deterministic fixtures P01-P15; design artifact v1.0.0 complete; checklist unchecked pending test execution; earlier source/rights blockers preserved"
+    fortnite_next_task: "FTNZB-ARCH-003 normalized event envelope and version; verify dependency/priority eligibility at next turn; earlier source/rights blockers preserved"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
@@ -199,7 +199,7 @@ yaml_persistence_state_footer:
     verification:
       changed_files_fetchback: "VERIFIED_BEFORE_FINAL_FOOTER_ACTION"
       footer_fetchback: "VERIFIED_IN_FINAL_ACTION"
-      tests: "NOT_RUN"
+      tests: "SYNTHETICALLY_CHECKED; 15/15 PASS; raw output retained"
       ci: "NOT_RUN"
       live_game: "NOT_RUN"
       account: "NOT_ACCESSED"
@@ -1657,7 +1657,7 @@ yaml_persistence_state_footer:
       result: "PASS_WITH_OPEN_WORK"
       total: 61
       checked: 29
-      unchecked: 32
+      unchecked: 31
       duplicate_ids: 0
       orphan_children: 0
       checked_parents_with_open_descendants: 0
@@ -1715,7 +1715,7 @@ yaml_persistence_state_footer:
       recursive_audit_id: "CHK-AUDIT-2026-12-13-FTNZB-CYCLE87-001"
       recursive_audit: "PASS_WITH_OPEN_WORK"
       checkbox_rows: 62
-      checked: 30
+      checked: 32
       unchecked: 32
       duplicate_ids: 0
       orphan_children: 0
@@ -1807,7 +1807,7 @@ yaml_persistence_state_footer:
       claim_timestamp: "2026-12-14T10:05-05:00"
       claim_commit: "e3a7c6d3ed50be5a31a0625f6cef158739165104"
       claim_status: "RELEASED_FOR_DESIGN_SLICE; USER_APPROVED"
-      task_status: "DESIGN_COMPLETE; OFFLINE_TESTS_NOT_RUN"
+      task_status: "DESIGN_AND_OFFLINE_VALIDATION_COMPLETE; 15_OF_15_SYNTHETIC_TESTS_PASS"
       checkbox: "UNCHECKED"
       scope: "Define a versioned, privacy-minimizing raw-observation provenance envelope as metadata only; no raw payload persistence and no runtime implementation."
       dependencies: "FTNZB-ARCH-001 lifecycle contract v1.0.0; module governance v1.1 sections 4-7; FTNZB-SRC-003 technical privacy/retention assessment."
@@ -1822,7 +1822,7 @@ yaml_persistence_state_footer:
       schema_artifact: "modules/fortnite-zero-build/architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md; v1.0.0; blob f584efe32da6cd31bc879146856a42acb5bd8893"
     evidence:
       class: "DEFINITION + DERIVATION"
-      state: "DESIGN_ARTIFACT_AUTHORED_AND_FETCHBACK_VERIFIED"
+      state: "DESIGN_ARTIFACT_AND_OFFLINE_VALIDATOR_FETCHBACK_VERIFIED; 15_OF_15_SYNTHETIC_TESTS_PASS"
       tests: "NOT_RUN"
       runtime_or_provider_access: "NOT_RUN"
       game_account_bridge_device_access: false
@@ -1831,13 +1831,13 @@ yaml_persistence_state_footer:
       candidate_id: "PI-2026-12-14-001"
       status: "PROPOSED; NOT_PROMOTED"
     architecture_audit:
-      id: "ARCH-AUDIT-2026-12-14-FTNZB-005"
+      id: "ARCH-AUDIT-2026-12-14-FTNZB-006"
       status: "STATIC_REVIEW"
       readback: "VERIFIED"
     checklist_audit:
-      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN2-001"
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN3-001"
       status: "PASS_WITH_OPEN_WORK"
-      rows: 62
+      rows: 63
       checked: 30
       unchecked: 32
       duplicate_ids: 0
@@ -1855,9 +1855,9 @@ yaml_persistence_state_footer:
       - "modules/fortnite-zero-build/TASK_HANDOFF.md; commit 057195cf3dd23c6f8261273309380cf27c3bba9e; blob 71462d38cc81ff4951558ab3db9fa1df2b8dee45; readback VERIFIED"
       - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; commit 24cd3d32036f40363f0173057b6a6b344a010526; blob 0c69820535c8a6424498aac9a2da436fcd31eca9; readback VERIFIED"
     next_action:
-      step: "Build and execute isolated offline schema validation and deterministic fixtures for provenance cases P01-P15; retain raw results and keep FTNZB-ARCH-002 unchecked until its acceptance gate passes."
+      step: "Verify FTNZB-ARCH-003 dependencies and priority; if eligible, define the normalized event envelope while preserving the provenance and lifecycle boundaries."
       status: "READY"
-    next_turn: "Run 2 / Global Cycle 88 / Turn 3 — implement and execute offline provenance schema validator and fixtures"
+    next_turn: "Run 2 / Global Cycle 88 / Turn 4 — inspect FTNZB-ARCH-003 eligibility and define normalized event envelope"
 
     turn_2_closeout:
       user_approval: "Nested metadata-only provenance envelope; immutable after creation; corrections are new linked records."
@@ -1872,3 +1872,28 @@ yaml_persistence_state_footer:
       recursive_audit: "PASS_WITH_OPEN_WORK; 62 rows; 30 checked; 32 unchecked; 0 duplicate IDs; 0 orphan children; 0 checked parents with open descendants."
       evidence: "Design definition and exact readback VERIFIED; P01-P15 documented but NOT_RUN; runtime/provider/live checks NOT_RUN."
       rights: "UNKNOWN; review DEFERRED per user; no clearance claimed."
+
+    turn_3_closeout:
+      task_id: "FTNZB-ARCH-002.a"
+      task_status: "COMPLETE; CLAIM RELEASED"
+      run_cycle_turn: "Run 2 / Global Cycle 88 / Turn 3"
+      validator_path: "modules/fortnite-zero-build/poc/provenance-validation/provenance_validator.py"
+      validator_blob: "a11e6ba9f1830c506d0c1686483dc56fd9ff42b9"
+      tests_path: "modules/fortnite-zero-build/poc/provenance-validation/test_provenance_validator.py"
+      tests_blob: "69ea2b4bd0ec8986a94aba3a6f8f38c67cf5a547"
+      runner_blob: "2b07d937d53312f5d70a7b34d189ae1e5cf30b00"
+      raw_results_blob: "6bd30206760eac5eb41e6e1ccb0d0ac57e5124d4"
+      readme_blob: "0dfb01c3fa0c8fb214c3842922d45be41d40ef97"
+      sha256_manifest_blob: "f611ba4ffbf167386798198fe44e9caa309678ab"
+      test_result: "15/15 PASS; 0 failures; deterministic synthetic unit tests"
+      test_evidence_class: "SYNTHETICALLY_CHECKED; not empirical/live"
+      checklist: "FTNZB-ARCH-002 and FTNZB-ARCH-002.a checked; module remains NOT_COMPLETE"
+      recursive_audit: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN3-001; PASS_WITH_OPEN_WORK; 63 rows; 32 checked; 31 unchecked; no duplicates/orphans/checked parents with open descendants"
+      queue_commit: "67372293f85a9ca9cc6104effeeb2f2ee6ccb96d"
+      checklist_progress_commit: "0d2af9ee5f052fabddbefdf4d3170e76a3ab37b2"
+      handoff_commit: "6ee54ac48b85157d515a702f836ee1e0bc81f349"
+      handoff_audit_receipt_commit: "b13f74eec98f93fd587231c2d0efe4fa4c2ffa42"
+      architecture_audit_commit: "afa69b0d744901cfc9eb97fc8706abb92ef0c1d6"
+      recursive_audit_commit: "885a17d08aebcb2a88d4901bcff15e9695dbe4c3"
+      rights: "UNKNOWN; review DEFERRED per user; no clearance claimed"
+      runtime_persistence_retention_provider_live_validation: "NOT_RUN"
