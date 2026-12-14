@@ -625,3 +625,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED; no baseline, runtime, latency, CPU, memory, storage, or end-to-end measurement.
 - **Disposition:** STATIC_REVIEW; contract definition accepted; no optimization promotion and no runtime/performance claim. Rights UNKNOWN / DEFERRED.
 - **Next:** define Zero Build-specific event taxonomy and unknown handling (FTNZB-ARCH-004), subject to next-turn eligibility.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-008 — Taxonomy approach and source-data minimization
+
+- Run/cycle/turn: Run 2 / Global Cycle 88 / Turn 5; branch community-development.
+- Scope: official Fortnite GEP feature catalog -> mode identity/lifecycle/local-player signal candidates -> normalized event taxonomy boundary. Design/recon only; no contract or code authored.
+- Classification: STATIC_REVIEW + EXTERNAL source inspection; no runtime profiling, provider subscription, or test execution.
+- Finding: provider catalog contains a mix of local-player events, match/game context, identifiers, roster/message-feed data, and spatial signals. Treating the entire provider catalog as the normalized event domain would widen data exposure and couple the module to rotating mode/playlist values. A minimal fixed taxonomy reduces collection but can omit useful user-directed events. A layered allowlist offers a middle path: mandatory mode identity and match lifecycle, a bounded local-player event set, and separately gated non-routable context.
+- Mode risk: documented game_info.build_mode is the strongest explicit Build/Zero Build field (GEP 298.0+). Playlist values are seasonal/patch-sensitive; only exact documented no-build values may be accepted as an alternate signal, with conflicts/unknown values abstaining. title_mnemonic and generic solo/duo/squad labels are not independent mode proof.
+- Privacy boundary: exclude player/party/session IDs, roster, message-feed text, location, skirmish, and other unrelated fields from the first taxonomy. Do not log raw GEP payloads.
+- Overhead: no runtime stage, payload copy, store, network call, bridge hop, or device path added. Potential future costs are taxonomy validation and version-specific mapping; measured overhead NOT_MEASURED.
+- Disposition: approach recommendation only; no taxonomy implementation/contract acceptance yet. Await user approval before authoring.
+- Next: after approval, define a versioned allowlist and deterministic unknown/conflict/freshness cases.
