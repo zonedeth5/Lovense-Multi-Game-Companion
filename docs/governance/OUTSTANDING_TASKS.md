@@ -1007,3 +1007,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Current claim check:** no active queue claim for FTNZB-ARCH-002 was found; prior FTNZB-ARCH-001 claim is released. Earlier checklist blockers remain recorded: FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 rights review DEFERRED; FTNZB-SRC-003 parent remains open for deferred rights review.
 - **Safety:** offline design/documentation only; no provider/network/game/account/bridge/device operation.
 - **Claim state:** CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION before schema artifact authoring.
+
+
+### FTNZB-ARCH-002-PROVENANCE-001 progress — Run 2 / Global Cycle 88 / Turn 1
+
+- **Selection:** FTNZB-ARCH-002 is the first independent eligible checklist item after the earlier ordered blockers/deferred items: FTNZB-SRC-002.e.b remains BLOCKED / NOT_RETRIEVED; .f remains NOT_AUTHORIZED; FTNZB-POL-001 remains DEFERRED; FTNZB-SRC-003 parent remains open because rights review is deferred.
+- **Jumpstart:** one-time readiness/smoke-test record JUMPSTART-2026-12-13-01 already exists in the module handoff; not repeated.
+- **Orientation:** authenticated user login zonedeth5; repository push permission true; requested branch community-development; constitution v1.3 and module governance v1.1 verified.
+- **Current contract basis:** PROVIDER_LIFECYCLE_CONTRACT.md v1.0.0 §5 already carries provenance fields for provider/game/feature, provider/schema version, connection generation, source/API version, source and monotonic receive timestamps, uncertainty, result/error class, evidence reference, and evidence status. Module governance v1.1 §6 separately requires event identity, game/profile/mode, source class/version, observation time/uncertainty, event-time estimate, confidence/unknown, evidence reference, policy disposition, and schema version.
+- **Gap:** no standalone versioned raw-observation provenance envelope has yet been defined. Keep observation provenance separate from normalized event semantics; avoid duplicating lifecycle-state authority or persisting raw provider payloads.
+- **Status:** CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION; no schema artifact authored and no checklist checkbox advanced in this progress update.
+- **Next:** user confirms the recommended nested, metadata-only provenance envelope; then author one versioned schema/design artifact and deterministic acceptance cases.
