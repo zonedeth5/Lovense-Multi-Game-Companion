@@ -638,3 +638,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Overhead: no runtime stage, payload copy, store, network call, bridge hop, or device path added. Potential future costs are taxonomy validation and version-specific mapping; measured overhead NOT_MEASURED.
 - Disposition: approach recommendation only; no taxonomy implementation/contract acceptance yet. Await user approval before authoring.
 - Next: after approval, define a versioned allowlist and deterministic unknown/conflict/freshness cases.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-009 — Provider catalog mirror followed by layered taxonomy audit
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 88 / Turn 6; branch `community-development`.
+- **Scope:** official Fortnite GEP catalog -> dated provider-wide feature inventory (Approach A) -> separate Zero Build layered taxonomy/privacy audit (Approach C) -> normalized event envelope boundary.
+- **Artifacts:** `modules/fortnite-zero-build/sources/PROVIDER_CATALOG_MIRROR_v1.0.md` v1.0.0; `modules/fortnite-zero-build/architecture/contracts/ZERO_BUILD_EVENT_TAXONOMY_v1.0.0.md` v1.0.0. Official page listed 18 feature groups; unresolved schema detail is marked SCHEMA_UNEXPANDED.
+- **Finding:** the broad mirror is useful as a discovery/provenance baseline but is unsafe as a direct ingestion/routing policy. The separate C audit partitions mode/lifecycle identity, bounded local-player events, optional non-routable context, and excluded/unresolved data. Explicit mode confirmation, freshness, current lifecycle generation, provenance, and independent policy/consent/authorization gates remain required.
+- **Structural overhead:** two documentation artifacts and their references; no new runtime component, stage, data copy, store, subscription, network call, bridge hop, or device path. Future validation and catalog-diff maintenance are added documentation/test obligations.
+- **Measured overhead:** NOT_MEASURED. No runtime, latency, CPU, memory, storage, or end-to-end benchmark was run.
+- **Risks/falsifiers:** dynamic provider documentation may change; some catalog groups have incomplete field detail; playlist values may rotate; a provider revision or fixture contradicting local-player semantics falsifies the affected mapping; any leakage of excluded fields or routing without positive mode/lifecycle/provenance/policy gates falsifies the contract.
+- **Evidence:** STATIC_REVIEW + EXTERNAL + DEFINITION/DERIVATION. Acceptance/falsifier cases are specified but NOT_RUN.
+- **Disposition:** documentation contract definition complete for FTNZB-ARCH-004; no runtime implementation or policy approval. Rights UNKNOWN / DEFERRED.
+- **Next:** FTNZB-ARCH-005 — ordering, deduplication, timestamp uncertainty, and buffering.
