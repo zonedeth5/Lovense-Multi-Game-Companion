@@ -152,3 +152,12 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Scope:** complete arXiv full text inspected; FSM test-path model, six reduction variants, Basic/Extended coverage, 180 problem instances, metrics, results, and limits recorded.
 - **Use:** informs a proposed prioritized state/transition path-coverage matrix and bounded test sequences. The source study's results are not transferred to this module; no project-specific generator or coverage experiment was run.
 - **Evidence:** EXTERNAL full-text intake; adaptation FTNZB-ADAPT-2026-12-14-004 is DERIVATION/PROPOSED. No promotion or replication.
+
+## 2026-12-14 — Full-text research intake for human trust/workload and transparency
+
+- **Record:** [FTNZB-LIT-004-HUMAN-TRUST-TRANSPARENCY-2026-12-14.md](FTNZB-LIT-004-HUMAN-TRUST-TRANSPARENCY-2026-12-14.md).
+- **Source:** Akash, McMahon, Reid, and Jain, “Human Trust-based Feedback Control: Dynamically varying automation transparency to optimize human-machine interactions,” arXiv:2006.16353v1, 2020-06-29. The preprint states accepted for IEEE Control Systems Magazine; final issue/DOI not independently confirmed.
+- **Inspection:** complete 1016-line extracted PDF text, including POMDP model, 221-participant simulated study, estimation, control design, results, caveats, and appendices.
+- **Finding:** more information is not universally better; transparency trades decision quality against workload and depends on context. Authors identify model-independence assumptions and ecological-validity limits.
+- **Use:** informs concise, explicit status/reason/recovery text. No trust/workload inference or adaptive transparency controller is transferred to this module.
+- **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION/PROPOSED. No promotion.
