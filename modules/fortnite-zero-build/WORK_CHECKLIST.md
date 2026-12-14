@@ -140,3 +140,21 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Selection order:** first independent eligible item after recorded blockers/deferred items FTNZB-SRC-002.e.b, FTNZB-SRC-002.f, FTNZB-POL-001, and the incomplete FTNZB-SRC-003 parent.
 - **Existing design basis:** lifecycle contract §5 and module governance §6 already define overlapping provenance requirements; the new schema must be additive and must not create a second lifecycle authority or collapse provenance into normalized event meaning.
 - **Jumpstart:** JUMPSTART-2026-12-13-01 already recorded; not repeated.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-001
+
+- **Timing:** second-to-last action, Run 2 / Global Cycle 88 / Turn 1.
+- **Result:** PASS_WITH_OPEN_WORK; this turn's checklist item remains in progress pending design approval.
+- **Scope:** full Tier 1–3 WORK_CHECKLIST.md checkbox tree, stable IDs, parent/child consistency, and queue claim for FTNZB-ARCH-002-PROVENANCE-001.
+- **Counts:** 62 checkbox rows; 30 checked; 32 unchecked.
+- **Duplicate checklist IDs:** none.
+- **Orphan child IDs:** none.
+- **Checked parents with unchecked descendants:** none.
+- **Claim integrity:** FTNZB-ARCH-002-PROVENANCE-001 appears 2 times in the shared queue; claim is active/awaiting design approval; no other active claim for FTNZB-ARCH-002 was found.
+- **Selection order:** first unchecked checklist parent remains FTNZB-SRC-002. Its .e.b child is BLOCKED / NOT_RETRIEVED; .f is NOT_AUTHORIZED. FTNZB-POL-001 and FTNZB-SRC-003 rights portion remain DEFERRED per user instruction. FTNZB-ARCH-002 is the next independent eligible item and is claimed; its checkbox remains unchecked until its schema/design acceptance criteria are met.
+- **Jumpstart:** JUMPSTART-2026-12-13-01 already recorded; no repeat.
+- **Historical integrity:** no existing checklist ID, checkbox, wording, or ordering changed in this turn; only additive progress notes were appended.
+- **Readback set:** queue, checklist, handoff, process-improvement ledger, and architecture-overhead ledger fetched after writes; all exact appended records verified. The queue claim commit and all changed-path blobs are recorded in the turn handoff.
+- **Module state:** NOT_COMPLETE. No runtime implementation, provider/game/account/bridge/device test, rights clearance, or measured overhead is claimed.
+- **Next bounded action:** obtain user confirmation of the nested metadata-only provenance envelope; then author one versioned schema/design artifact and deterministic acceptance cases.
