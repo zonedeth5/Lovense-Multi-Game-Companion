@@ -666,3 +666,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** EXTERNAL + DEFINITION/DERIVATION; full-text literature intake recorded; 25 acceptance/falsifier cases are specifications only and NOT_RUN.
 - **Disposition:** FTNZB-ARCH-005 complete for offline contract definition; implementation/validation remain open. Rights UNKNOWN / DEFERRED.
 - **Next:** FTNZB-ARCH-006 — shared bridge adapter compatibility, after queue/dependency check.
+
+## ARCH-AUDIT-2026-12-14-FTNZB-011 — Shared bridge adapter compatibility gap
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 89 / Turn 1; branch community-development.
+- **Scope:** Fortnite source/provider adapter -> lifecycle/provenance -> normalized event/taxonomy -> ordering/buffer -> application-service boundary -> core command intent/policy -> bounded scheduler -> shared adapter -> phone bridge -> physical observation.
+- **Artifacts reviewed:** provider lifecycle v1.0.0; raw observation provenance v1.0.0; normalized event envelope v1.0.0; Zero Build taxonomy v1.0.0; event ordering/buffer contract v1.0.0; core command intent v1.0; core architecture overview; TASK-CORE-002 queue/handoff state.
+- **Static finding:** the observation pipeline and command/transport pipeline have distinct responsibilities and must remain separate. No module event is itself a command or authorization; provider lifecycle generation is not bridge session generation; game data cannot select a Lovense target. Core retains explicit target, exact-action grant, policy admission, scheduler, Stop, transport result, and uncertain-delivery authority.
+- **Missing integration boundary:** TASK-CORE-002 remains READY and depends on TASK-CORE-001-D COMPLETE. A completed shared adapter interface, mock, normalized error model, capability/session contract, and compatibility suite were not found in the inspected baseline. Full compatibility is therefore BLOCKED, not inferred from the core command-intent contract.
+- **Structural overhead:** one cross-contract compatibility matrix and one linked checklist subtask add documentation/review work. No runtime stage, queue, payload copy, polling, network call, bridge hop, or device path was added. Cross-references avoid duplicating contract definitions.
+- **Measured overhead:** NOT_MEASURED. No latency, CPU, memory, storage, or end-to-end measurement was run.
+- **Risks/falsifiers:** future adapter interface may reveal incompatible types or lifecycle assumptions; any mapping of provider generation to bridge session generation, event to authorization, game data to target selection, module-owned transport, or API acknowledgement to physical completion falsifies the separation. A completed TASK-CORE-002 contract/mock may change this assessment and requires a versioned recheck.
+- **Evidence:** STATIC_REVIEW + DEFINITION/DERIVATION + repository OBSERVATION. Exact readbacks verified; adapter tests and runtime/live operations NOT_RUN.
+- **Disposition:** FTNZB-ARCH-006.a complete for gap assessment; parent FTNZB-ARCH-006 remains OPEN / BLOCKED pending TASK-CORE-002. Rights UNKNOWN / DEFERRED.
+- **Next:** FTNZB-FEAT-001 — define session/match lifecycle behavior offline, subject to dependency check.
