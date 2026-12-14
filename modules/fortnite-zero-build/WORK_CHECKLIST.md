@@ -268,3 +268,17 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - No taxonomy contract, source-field allowlist, implementation, or tests authored. No checklist checkbox advanced.
 - Evidence: EXTERNAL source inspection + DEFINITION/DERIVATION proposal only. Rights UNKNOWN/DEFERRED; live operation NOT_RUN/NOT_AUTHORIZED.
 - Next: await user selection/approval; then write one versioned taxonomy contract with deterministic unknown/conflict/staleness cases.
+
+
+## Recursive checklist audit — Run 2 / Global Cycle 88 / Turn 5
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN5-003.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** full Tier 1–3 checkbox tree; stable IDs, duplicate/orphan checks, parent-child consistency, checked-state consistency, and current FTNZB-ARCH-004 queue/checklist/handoff/architecture-audit linkage.
+- **Counts:** 63 checkbox rows; 33 checked; 30 unchecked.
+- **Structural checks:** duplicate IDs 0; orphan subtasks 0; checked parents with open descendants 0.
+- **Current item:** FTNZB-ARCH-004 remains unchecked; claim FTNZB-ARCH-004-TAXONOMY-001 is recorded once and awaits approach approval. No contract artifact or test is claimed.
+- **Readback/linkage checks:** {"claim_once":true,"claim_status":true,"checklist_row":true,"handoff":true,"architecture_audit":true}.
+- **Earlier blockers:** FTNZB-SRC-002.e.b BLOCKED / NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 and SRC-003 rights portion UNKNOWN / DEFERRED.
+- **Module status:** NOT_COMPLETE. Runtime/provider/game/account/bridge/device validation NOT_RUN.
+- **Next:** user selects/approves taxonomy approach; then define one versioned taxonomy contract with unknown/conflict/staleness rules.
