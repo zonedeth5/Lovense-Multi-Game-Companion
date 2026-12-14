@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 88
-  turn: "5"
-  current_step: "Run 2 / Global Cycle 88 / Turn 5: FTNZB-ARCH-004 approach gate recorded; layered privacy-minimizing taxonomy recommended; awaiting user approval; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "FTNZB_ARCH_004_CLAIMED_AWAITING_APPROACH_SELECTION; NO_TAXONOMY_CONTRACT_AUTHORED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
+  turn: "6"
+  current_step: "Run 2 / Global Cycle 88 / Turn 6: FTNZB-ARCH-004 provider catalog mirror (A) and layered taxonomy audit (C) authored, fetched back, and recursively audited; module remains NOT_COMPLETE"
+  status: "FTNZB_ARCH_004_COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION; CATALOG_AND_TAXONOMY_READBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -54,9 +54,9 @@ yaml_persistence_state_footer:
     completed_task: "TASK-CORE-001-D-RECOVERY / CORE-POL-009.b core recovery API DONE_LOCALLY / SYNTHETICALLY_CHECKED; 48 assertions / 12 scenarios; exact-commit CI 48882775860 SUCCESS; parent TASK-CORE-001-D remains PARTIALLY_COMPLETE; UI/provider integration deferred"
     research_ingestion: "Overwatch Cycle 58: complete 11-page ICCV 2025 Workshop Findings paper Data Leakage in Visual Datasets inspected; OW2-SRC-059 / OW2-LIT-007 and ADAPT-OW2-009 appended; accepted workshop version stated; review process/DOI not explicit; no arXiv version identified; no claim promoted; no local replication"
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 2 / Global Cycle 88 / Turn 5: FTNZB-ARCH-004 Zero Build taxonomy approach gate; claim recorded; awaiting user approval before contract authoring"
+    current_task: "Run 2 / Global Cycle 88 / Turn 6: FTNZB-ARCH-004 provider catalog mirror A plus layered taxonomy audit C; contract definition complete; runtime validation NOT_RUN"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
-    fortnite_next_task: "FTNZB-ARCH-004-TAXONOMY-001; user selects/approves layered privacy-minimizing taxonomy; then define versioned event allowlist and unknown handling; rights review DEFERRED"
+    fortnite_next_task: "FTNZB-ARCH-005; define ordering, deduplication, timestamp uncertainty, and buffering; check queue/dependencies; rights review DEFERRED"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
@@ -1977,3 +1977,44 @@ yaml_persistence_state_footer:
       architecture_audit: "5119e93faef8b2f81ab4dc9204386587b5cb0748"
       checklist_and_recursive_audit: "2b2f753bfa4cb9890991a8bbacfe54c89632daff"
     next_action: "Await user approval of layered allowlist approach; then author one versioned Zero Build taxonomy contract. Do not change protected governance or perform live validation."
+
+  turn_6_closeout:
+    run: 2
+    cycle: 88
+    turn: "6"
+    task_id: "FTNZB-ARCH-004-TAXONOMY-001"
+    task_status: "COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION"
+    user_selection: "Approach A provider-wide catalog mirror, followed by Approach C layered allowlist audit"
+    catalog_artifact: "modules/fortnite-zero-build/sources/PROVIDER_CATALOG_MIRROR_v1.0.md; version 1.0.0; 18 feature groups; blob 436416bc8418c0f452ef942f7284789b06b740fc"
+    taxonomy_artifact: "modules/fortnite-zero-build/architecture/contracts/ZERO_BUILD_EVENT_TAXONOMY_v1.0.0.md; version 1.0.0; 22 acceptance/falsifier specifications; blob 720b688ca1b4607775a518a3170ccf962eda6f52"
+    source: "Official Overwolf Fortnite supported-game GEP page and GEP lifecycle/API overview; retrieved 2026-12-14; dynamic documentation"
+    evidence: "EXTERNAL source inventory; DEFINITION/DERIVATION taxonomy; exact repository readback VERIFIED; acceptance specifications NOT_RUN"
+    safety: "Documentation only; no provider subscription, payload capture, game/account/network/bridge/device operation"
+    rights: "UNKNOWN; review DEFERRED per user instruction; no clearance or live-use permission inferred"
+    measured_overhead: "NOT_MEASURED; no runtime stage, subscription, payload copy/store, network call, bridge hop, or device path added"
+    runtime_validation: "NOT_RUN"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN6-004"
+      result: "PASS_WITH_OPEN_WORK"
+      total: 63
+      checked: 34
+      unchecked: 29
+      duplicate_ids: 0
+      orphan_subtasks: 0
+      checked_parents_with_open_descendants: 0
+      arch004_checkbox: "CHECKED_FOR_DOCUMENTATION_ACCEPTANCE_ONLY"
+      module_status: "NOT_COMPLETE"
+    changed_paths:
+      queue: "docs/governance/OUTSTANDING_TASKS.md; blob 5ad8549391031b264e7b5fefc9af99e68c6493af"
+      handoff: "modules/fortnite-zero-build/TASK_HANDOFF.md; blob d630f990dc7737a062e439b0fc3808b0fc0883be"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 21755c094d750693dbadab417c6c8da8f4bfa72b"
+      checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md; blob d2c71f3d6d0f40d327ae17163d2b0f173f30e406"
+    commits:
+      catalog: "08d05535db8a08aa5d33bf39abaea1a1d8c196be"
+      taxonomy: "5e95339ecd278fe25d6e28f593d6cc1d63f3a623"
+      queue: "4fdd97706d9dd6be7077e55a6b4bbb4e469b725a"
+      handoff: "ba79ac4d5b49bca89244cee82e011b69771eb59e"
+      architecture_audit: "71a555cda6fb18893373db9551ced4deb03e8d8a"
+      checklist_completion: "a445f26624454dcc01b064d45abe8d73a0c3b357"
+      checklist_recursive_audit: "861eb65acfe31b2f58485dee8e986a7133d0c2ac"
+    next_action: "FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering; check queue/dependencies at next turn opening."
