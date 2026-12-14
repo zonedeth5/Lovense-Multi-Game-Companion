@@ -1186,3 +1186,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Acceptance:** versioned contract distinguishes app/provider connection generation from match epoch; defines mode confirmation/expiry, start/end transitions, duplicate/late/stale events, reconnect, unknown/conflicting evidence, and fail-closed routing eligibility; includes deterministic acceptance/falsifier specifications and exact repository readback.
 - **Orientation:** turn-open repository and source review preceded this claim and is disclosed; no work is backdated.
 - **Status at claim:** CLAIMED for the bounded offline definition slice only; no implementation or test execution claimed.
+
+
+### FTNZB-FEAT-001-LIFECYCLE-001 disposition — Run 2 / Global Cycle 89 / Turn 2
+
+- **Status:** COMPLETE_FOR_OFFLINE_LIFECYCLE_DEFINITION; claim released. Parent FTNZB-FEAT-001 remains OPEN pending implementation, offline transition tests, and UI/reliability integration.
+- **Artifact:** `modules/fortnite-zero-build/architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md` v0.1.0; commit `da3ab649e6d7b9b9d65bc5580ca5592caf19d3f3`; exact readback blob `046e7a025874e83185c65cdd8a94f7cf50f455bc`.
+- **Design:** separates app instance, provider connection generation, feature subscription generation, mode evidence generation, and local match epoch. Defines Zero Build-gated matchStart admission, matchEnd closure barrier, late-start ambiguity, reconnect invalidation, old-generation rejection, gap latch/recovery, and no command/authorization/target mapping.
+- **Research:** official Overwolf Fortnite and GEP docs retrieved 2026-12-14; discrete game events are listener-delivered/not stored; late registration can cause missing/unreliable events; Fortnite exposes matchStart/matchEnd and documented Zero Build mode/playlist values. No suitable full-text arXiv paper specific to this provider lifecycle contract was identified in the bounded source pass; no new paper claim promoted.
+- **Acceptance:** 24 deterministic acceptance/falsifier specifications documented; NOT_RUN. No runtime code, provider/game/account/network/bridge/device operation, or live verification.
+- **Evidence:** repository artifact readback VERIFIED; design DEFINITION/DERIVATION; official documentation EXTERNAL; implementation/validator NOT_RUN; rights UNKNOWN/DEFERRED.
+- **Next:** continue with the next eligible unchecked module item after dependency/queue check; parent FEAT-001 remains unchecked until implementation and required tests are complete.
