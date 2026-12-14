@@ -241,3 +241,18 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Historical integrity:** no existing checklist IDs, wording, ordering, or prior evidence records deleted or rewritten; only FTNZB-ARCH-003 checkbox transitioned unchecked-to-checked and a dated audit receipt was appended.
 - **Module state:** NOT_COMPLETE; 30 checklist rows remain unchecked; policy, implementation, runtime, provider, bridge, retention, and joint-verification work remains open/deferred/NOT_RUN.
 - **Next eligible candidate:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's priority/dependency check.
+
+
+## Corrected recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN4-002
+
+- **Correction to prior receipt:** the preceding audit parser excluded lowercase child suffixes and falsely truncated IDs ending in `.a` to their parent plus a trailing period. The reported duplicates were parser artifacts, not duplicate checklist IDs. The prior receipt is retained as history; this corrected full-tree audit supersedes its structural counts.
+- **Timing:** corrected recursive audit; second-to-last action before final YAML persistence, Run 2 / Global Cycle 88 / Turn 4.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** all checkbox rows; lowercase and uppercase stable-ID suffixes; hierarchy, duplicates, orphans, checked-parent consistency, and FTNZB-ARCH-003 evidence/queue/handoff linkage.
+- **Counts:** 63 checkbox rows; 33 checked; 30 unchecked.
+- **Duplicate IDs:** 0.
+- **Orphan child IDs:** 0.
+- **Checked parents with open descendants:** 0.
+- **FTNZB-ARCH-003:** checked; contract v1.0.0, NEE-01..NEE-20 design cases, research intake and adaptation records, and exact fetch-back receipts linked in handoff.
+- **Module state:** NOT_COMPLETE; 30 unchecked rows remain. Runtime, provider, bridge, policy, retention, and joint-verification work remains open/deferred/NOT_RUN.
+- **Next candidate:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's dependency/priority check.
