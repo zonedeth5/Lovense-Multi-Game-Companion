@@ -1174,3 +1174,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Next child:** FTNZB-ARCH-006.b BLOCKED until TASK-CORE-002 and TASK-CORE-001-D are complete; then rerun the matrix against exact interface/mock and add offline compatibility tests.
 - **Evidence:** DEFINITION + DERIVATION + repository OBSERVATION; exact source/artifact readbacks VERIFIED. Adapter invocation/tests and live provider/game/account/network/bridge/device operations NOT_RUN. Rights UNKNOWN / DEFERRED; no clearance inferred.
 - **Architecture overhead:** documentation-only; no runtime stage, payload copy, queue, network call, bridge hop, or device path added; measured overhead NOT_MEASURED.
+
+
+### FTNZB-FEAT-001-LIFECYCLE-001 claim — Run 2 / Global Cycle 89 / Turn 2
+
+- **Claimant/run:** Unified Checklist Worker; ChatGPT inline/manual continuation; authenticated GitHub identity `zonedeth5`; no scheduled automation ID asserted.
+- **Timestamp:** 2026-12-14; exact local time not available from the repository context.
+- **Parent checklist item:** FTNZB-FEAT-001 — session/match lifecycle.
+- **Bounded slice:** define an offline session/match lifecycle state machine and transition rules against provider lifecycle v1.0.0, Zero Build taxonomy v1.0.0, normalized event envelope v1.0.0, and ARCH-005 ordering/gap semantics. No runtime collector, live provider/game/account/network/bridge/device operation.
+- **Dependencies:** ARCH-001 through ARCH-005 contract definitions. Shared adapter TASK-CORE-002 is not needed for the lifecycle definition itself; any command mapping remains prohibited/undefined and bridge compatibility remains blocked.
+- **Acceptance:** versioned contract distinguishes app/provider connection generation from match epoch; defines mode confirmation/expiry, start/end transitions, duplicate/late/stale events, reconnect, unknown/conflicting evidence, and fail-closed routing eligibility; includes deterministic acceptance/falsifier specifications and exact repository readback.
+- **Orientation:** turn-open repository and source review preceded this claim and is disclosed; no work is backdated.
+- **Status at claim:** CLAIMED for the bounded offline definition slice only; no implementation or test execution claimed.
