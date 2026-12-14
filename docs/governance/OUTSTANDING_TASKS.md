@@ -1085,3 +1085,17 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Evidence:** DEFINITION + DERIVATION + EXTERNAL. Contract definition/readback VERIFIED; acceptance cases are specifications only; validator execution NOT_RUN; runtime/provider/game/account/bridge/device/live checks NOT_RUN.
 - **Limitations:** no event taxonomy (FTNZB-ARCH-004), ordering/dedup/buffering (FTNZB-ARCH-005), bridge compatibility (FTNZB-ARCH-006), runtime mapper, persistence, retention enforcement, or performance measurement. Rights/policy UNKNOWN / DEFERRED.
 - **Next:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's eligibility/dependency check.
+
+
+### FTNZB-ARCH-004-TAXONOMY-001 claim — Run 2 / Global Cycle 88 / Turn 5
+
+- **Claimant/run:** Unified Checklist Worker; ChatGPT inline/manual continuation; authenticated GitHub identity `zonedeth5`; no scheduled automation ID asserted.
+- **Timestamp:** 2026-12-14T10:47-05:00 (user-local minute precision).
+- **Checklist item:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling.
+- **Bounded scope:** choose and define a source-backed, privacy-minimizing taxonomy for Zero Build mode confirmation, match lifecycle/context, and any included local-player event signals; specify exact accepted source fields, semantic scope, version prerequisites, non-routable/excluded data, and fail-closed unknown/conflict/staleness behavior. Contract definition only; no runtime code, event subscription, storage, bridge mapping, or live operation.
+- **Expected output after approach approval:** one versioned event-taxonomy contract with source-to-domain mappings, allowlist/exclusion table, unknown-handling matrix, and deterministic acceptance/falsifier cases; checklist child/parent evidence as justified.
+- **Dependencies:** FTNZB-ARCH-001 lifecycle contract v1.0.0; FTNZB-ARCH-002 provenance schema and offline validator; FTNZB-ARCH-003 normalized event envelope v1.0.0; official Fortnite GEP supported-game documentation and current source register.
+- **Acceptance:** (1) every included signal is tied to an exact documented Fortnite GEP field/event and minimum version; (2) Zero Build identity is positively established before routable events; (3) generic/rotating/unknown playlists and conflicting/stale/missing signals abstain; (4) local-player semantics are distinguished from other-player or aggregate context; (5) identifiers, roster, message-feed text, location, party/session IDs, and unrelated personal data are excluded unless separately approved; (6) event type and payload map to FTNZB-ARCH-003; (7) lifecycle/provenance/policy/consent/authorization remain separate authorities; (8) deterministic acceptance/falsifier cases; (9) exact GitHub readback.
+- **Orientation note:** current branch, checklist, queue, footer, handoff, feature inventory, normalized-event envelope, provenance/lifecycle contracts, source inventory, and technical privacy assessment were inspected before claim; official Overwolf Fortnite documentation was also searched. This preliminary orientation preceded the queue claim and is disclosed rather than backdated.
+- **Safety:** documentation only; no provider/client/game/account/network/bridge/device operation. Rights remain UNKNOWN / DEFERRED; no live-use permission inferred.
+- **Status:** CLAIMED / AWAITING APPROACH SELECTION; no taxonomy contract authored.
