@@ -196,3 +196,19 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - Execution: Python standard library only; 15/15 tests passed, 0 failures. All P01–P15 represented. Raw output retained.
 - Exactness: local Git blob hashes for validator, tests, runner, and raw output match fetched GitHub blob identities. All artifacts fetched back from community-development.
 - Limitations: actual persistence/retention, provider integration, and live verification NOT_RUN. Rights/policy UNKNOWN / DEFERRED. Parent checkbox only certifies schema definition and offline acceptance, not module/live completion.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN3-001
+
+- Timing: second-to-last action, Run 2 / Global Cycle 88 / Turn 3.
+- Result: PASS_WITH_OPEN_WORK.
+- Scope: full Tier 1–3 module checklist; stable IDs, hierarchy, checked states, parent/child consistency, and artifact/queue/handoff linkage after FTNZB-ARCH-002.a completion.
+- Counts: 63 checkbox rows; 32 checked; 31 unchecked.
+- Duplicate checklist IDs: 0.
+- Orphan child IDs: 0.
+- Checked parents with open descendants: 0.
+- FTNZB-ARCH-002 and FTNZB-ARCH-002.a: checked; schema v1.0.0, offline validator, 15/15 synthetic cases, raw output, and exact fetch-back evidence recorded.
+- Test evidence: SYNTHETICALLY_CHECKED only. Runtime persistence/retention enforcement, provider integration, policy clearance, and live game/account/bridge/device validation remain NOT_RUN or DEFERRED.
+- Historical integrity: no existing item ID, wording, ordering, or evidence was deleted or rewritten; child item and completion/audit records were additive; only the two eligible checkbox states transitioned unchecked-to-checked.
+- Module status: NOT_COMPLETE. Earlier blocked/deferred checklist items remain open.
+- Next candidate: FTNZB-ARCH-003 normalized event envelope and version; dependency/priority eligibility must be checked at next turn opening.
