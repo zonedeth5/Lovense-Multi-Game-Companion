@@ -44,9 +44,9 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-SRC-003.a Document technical privacy/data minimization, provider/API versioning, retention/freshness, and limitations; licensing/right-clearance explicitly DEFERRED. Evidence: sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md; exact artifact readback verified.
 ### B. Architecture and mapping
 - [x] FTNZB-ARCH-001 Define provider lifecycle and health states. Evidence: architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md v1.0.0; exact commit 683a766575d3f069217fcd1c2c68f1a94150f6ad. Contract definition complete; runtime implementation/tests NOT_RUN.
-- [ ] FTNZB-ARCH-002 Define raw observation provenance schema.
+- [x] FTNZB-ARCH-002 Define raw observation provenance schema. Evidence: architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md v1.0.0 plus offline validator/fixture results P01–P15; synthetic test evidence only, runtime/live behavior NOT_RUN.
 
-  - [ ] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact.
+  - [x] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact. Evidence: poc/provenance-validation/; 15/15 deterministic tests PASS; raw result and SHA-256 manifest retained; exact GitHub fetch-back verified.
 - [ ] FTNZB-ARCH-003 Define normalized event envelope and version.
 - [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
 - [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
@@ -187,3 +187,12 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Historical integrity:** no checklist checkbox, ID, wording, or ordering changed; only additive progress and audit records appended.
 - **Module state:** NOT_COMPLETE. Policy/rights review remains UNKNOWN/DEFERRED; live provider/game/account/bridge/device validation NOT_RUN.
 - **Next bounded action:** implement and execute isolated offline schema validation/fixtures for P01–P15; only then reassess FTNZB-ARCH-002 acceptance.
+
+
+## FTNZB-ARCH-002.a completion — Run 2 / Global Cycle 88 / Turn 3
+
+- Result: DONE_LOCALLY / SYNTHETICALLY_CHECKED for the offline schema-validation scope.
+- Artifacts: poc/provenance-validation/provenance_validator.py; test_provenance_validator.py; run_tests.py; TEST_RESULTS_P01-P15.txt; SHA256SUMS.txt; README.md.
+- Execution: Python standard library only; 15/15 tests passed, 0 failures. All P01–P15 represented. Raw output retained.
+- Exactness: local Git blob hashes for validator, tests, runner, and raw output match fetched GitHub blob identities. All artifacts fetched back from community-development.
+- Limitations: actual persistence/retention, provider integration, and live verification NOT_RUN. Rights/policy UNKNOWN / DEFERRED. Parent checkbox only certifies schema definition and offline acceptance, not module/live completion.
