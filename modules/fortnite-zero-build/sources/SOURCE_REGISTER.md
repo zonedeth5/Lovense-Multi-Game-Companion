@@ -143,3 +143,12 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Scope:** full article text inspected; time domains, disorder sources, in-order/out-of-order architectures, slack/heartbeats/watermarks/low-watermarks, revision/replay, state and load-management tradeoffs, open problems, and source limitations recorded.
 - **Use:** informs explicit separation of event/ingestion/processing time, partial ordering, and bounded buffering. No source watermark, event-time reorder, replay, exactly-once, or numeric queue threshold is imported into the GEP contract.
 - **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION in ../../docs/governance/CLAIM_ADAPTATIONS_LEDGER.md (FTNZB-ADAPT-2026-12-14-002). No promotion.
+
+
+## 2026-12-14 — Full-text research intake for prioritized FSM test paths
+
+- **Record:** [FTNZB-LIT-003-FSM-TEST-PATHS-2026-12-14.md](FTNZB-LIT-003-FSM-TEST-PATHS-2026-12-14.md).
+- **Source:** Rechtberger, Bures, Ahmed, Belkhier, Nema, and Schvach, “Prioritized Variable-length Test Cases Generation for Finite State Machines,” arXiv:2203.09596v1; submitted 2022-03-17. The paper states acceptance at the 6th ITEQS workshop associated with IEEE ICST 2022; exact peer-review status/proceedings metadata was not independently confirmed.
+- **Scope:** complete arXiv full text inspected; FSM test-path model, six reduction variants, Basic/Extended coverage, 180 problem instances, metrics, results, and limits recorded.
+- **Use:** informs a proposed prioritized state/transition path-coverage matrix and bounded test sequences. The source study's results are not transferred to this module; no project-specific generator or coverage experiment was run.
+- **Evidence:** EXTERNAL full-text intake; adaptation FTNZB-ADAPT-2026-12-14-004 is DERIVATION/PROPOSED. No promotion or replication.
