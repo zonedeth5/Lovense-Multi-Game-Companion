@@ -1939,7 +1939,7 @@ yaml_persistence_state_footer:
       source_claim_ledger_gap: "FTNZB-CLAIM-LEDGER-BOOTSTRAP-001 queued and unclaimed"
       module_status: "NOT_COMPLETE"
       next_action: "Inspect FTNZB-ARCH-004 eligibility and define Zero Build event taxonomy/unknown handling if dependencies and priority remain satisfied."
-turn_5_closeout:
+  turn_5_closeout:
     run: 2
     cycle: 88
     turn: "5"
