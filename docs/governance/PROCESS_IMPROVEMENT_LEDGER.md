@@ -322,3 +322,17 @@ Every candidate receives a stable ID and records:
 - Status: PROPOSED_FOR_EVALUATION; core-only synthetic evidence. Repeated concurrency stress, mutation testing, durable restart, live integration, and measured overhead NOT_RUN.
 - Adoption scope: core command-safety recovery only; no cross-module adoption until UI/lifecycle ownership and concurrency controls are validated.
 
+
+
+### PI-2026-12-14-001 — Separate observation provenance from normalized event meaning
+
+- **Category:** ARCHITECTURE_AND_DESIGN_PATTERNS; SAFETY_PRIVACY_AND_POLICY; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 88 / Turn 1; FTNZB-ARCH-002-PROVENANCE-001.
+- **Observed gap:** provider lifecycle contract §5 and module governance §6 define overlapping provenance metadata, but no standalone raw-observation provenance schema exists. A flat combined record risks conflating source facts, lifecycle state, and normalized event semantics; a sidecar registry introduces joins and orphan-reference risk.
+- **Proposal:** define a versioned, nested, metadata-only provenance envelope attached to each observation record. Keep source/adapter/schema versions, connection generation, source and monotonic receive timestamps, uncertainty, evidence lineage/status, retention, and policy disposition explicit. Raw provider payload remains transient and excluded from logs/artifacts.
+- **Expected benefit:** one traceable observation-to-derived-event lineage without creating a second lifecycle authority or storing raw telemetry.
+- **Metrics:** schema validation pass rate, required provenance completeness, unresolved/unknown-field abstention correctness, orphan/missing evidence references, and metadata size; baseline NOT_MEASURED.
+- **Risks/falsifiers:** duplicate lifecycle state authority; missing source/adapter version distinction; clock-domain confusion; raw payload/identifiers persisted; unknown fields silently accepted; evidence refs orphaned; metadata grows beyond bounded needs.
+- **Evaluation:** deterministic schema cases for valid, missing, unknown, stale, malformed, and privacy-violating records; no runtime implementation or performance test in this turn.
+- **Status:** PROPOSED; no promotion or adoption claim. User confirmation required before schema authoring.
+- **Evidence:** DEFINITION / DERIVATION from existing module governance and lifecycle contract; no empirical result.
