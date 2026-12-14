@@ -270,3 +270,19 @@ No adaptation records created by this file initialization. Existing research cla
 - **Artifact:** modules/fortnite-zero-build/sources/FTNZB-SRC-003-TECHNICAL-PRIVACY-VERSIONING-RETENTION-2026-12-13.md.
 - **Evidence:** EXTERNAL + DERIVATION; no empirical or synthetic test performed; no promotion submitted.
 - **Rights:** UNKNOWN / DEFERRED per user instruction; no rights clearance inferred.
+
+
+### FTNZB-ADAPT-2026-12-14-001 — Explicit normalized event contract versioning and immutable source lineage
+
+- **Source claim ID:** FTNZB-LIT-001; full-text intake: `modules/fortnite-zero-build/sources/FTNZB-LIT-001-EVENT-SCHEMA-EVOLUTION-2026-12-14.md`.
+- **External source:** Overeem, Spoor, Jansen, and Brinkkemper (2021), *An Empirical Characterization of Event Sourced Systems and Their Schema Evolution — Lessons from Industry*, arXiv:2104.01146v1; Journal of Systems and Software 178, article 110970; DOI 10.1016/j.jss.2021.110970.
+- **Target:** MOD-FTN-ZB; normalized event interchange contract.
+- **Source-domain findings:** the qualitative study of 19 event-sourced systems and 25 engineers identifies explicit schema evolution approaches, including versioned events, and reports tradeoffs such as application-logic pollution, transformation cost, and immutability risks. The study does not define game-provider envelopes and does not establish a best technique for this module.
+- **Project adaptation (DERIVATION / PROPOSED):** require each normalized event to carry an explicit schema version and stable event type; keep immutable observation provenance and lifecycle references separate; use a new major version/new event type for incompatible semantic changes; preserve unsupported versions/types opaquely and abstain; represent corrections as new linked records rather than mutating prior observations/events.
+- **Not transferred:** event sourcing, durable event stores, replay, CQRS, upcasting, data migration, or any performance claim. The module's envelope is an interchange/normalization contract, not an event-sourcing implementation.
+- **Acceptance/falsifiers:** future offline fixtures must prove unsupported versions/types abstain, old records remain unchanged, corrections use new IDs/links, and breaking semantic changes require explicit major-version handling. Any silent reinterpretation or historical mutation falsifies the adaptation.
+- **Counterevidence/limits:** versioned events may increase application-logic complexity; the study's volunteer qualitative sample does not statistically rank techniques and does not generalize directly to real-time game-provider systems.
+- **Evidence:** EXTERNAL source-domain evidence + DERIVATION. Contract design artifact readback VERIFIED; validator execution and project-specific behavior NOT_RUN.
+- **Policy/safety:** offline design only; rights UNKNOWN/DEFERRED; no live-use or bridge/device permission inferred.
+- **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic or empirical acceptance test executed. No promoted-claims ledger entry created.
+- **Review:** proposed adaptation retained for future offline validation.
