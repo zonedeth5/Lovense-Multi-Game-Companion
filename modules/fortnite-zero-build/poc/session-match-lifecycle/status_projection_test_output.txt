@@ -1,0 +1,20 @@
+test_active_match_requires_full_admission_predicate (test_status_projection.StatusProjectionTests.test_active_match_requires_full_admission_predicate) ... ok
+test_active_state_without_epoch_is_not_reported_active (test_status_projection.StatusProjectionTests.test_active_state_without_epoch_is_not_reported_active) ... ok
+test_ambiguous_match_epoch_is_visible (test_status_projection.StatusProjectionTests.test_ambiguous_match_epoch_is_visible) ... ok
+test_conflicting_mode_is_explicitly_ambiguous (test_status_projection.StatusProjectionTests.test_conflicting_mode_is_explicitly_ambiguous) ... ok
+test_disconnected_source_masks_old_match (test_status_projection.StatusProjectionTests.test_disconnected_source_masks_old_match) ... ok
+test_epoch_with_degraded_provider_is_not_reported_active (test_status_projection.StatusProjectionTests.test_epoch_with_degraded_provider_is_not_reported_active) ... ok
+test_every_projection_is_non_actionable (test_status_projection.StatusProjectionTests.test_every_projection_is_non_actionable) ... ok
+test_gap_latch_is_visible_and_masks_active_epoch (test_status_projection.StatusProjectionTests.test_gap_latch_is_visible_and_masks_active_epoch) ... ok
+test_match_end_is_visible (test_status_projection.StatusProjectionTests.test_match_end_is_visible) ... ok
+test_missing_subscription_is_unavailable (test_status_projection.StatusProjectionTests.test_missing_subscription_is_unavailable) ... ok
+test_no_command_target_authorization_or_device_output (test_status_projection.StatusProjectionTests.test_no_command_target_authorization_or_device_output) ... ok
+test_non_zero_build_mode_is_not_confirmed (test_status_projection.StatusProjectionTests.test_non_zero_build_mode_is_not_confirmed) ... ok
+test_stale_or_missing_mode_is_unconfirmed (test_status_projection.StatusProjectionTests.test_stale_or_missing_mode_is_unconfirmed) ... ok
+test_unhealthy_provider_is_degraded (test_status_projection.StatusProjectionTests.test_unhealthy_provider_is_degraded) ... ok
+test_uninitialized_source_is_connecting (test_status_projection.StatusProjectionTests.test_uninitialized_source_is_connecting) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+OK
