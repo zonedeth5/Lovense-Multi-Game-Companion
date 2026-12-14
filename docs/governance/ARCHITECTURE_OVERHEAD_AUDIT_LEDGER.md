@@ -571,3 +571,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk/falsifier:** raw event data may be missed without listeners; game-info can be stale; provider dictionary lifetime is unspecified; application-level deletion behavior remains untested. Any future implementation that logs raw payloads or fails session expiry falsifies the proposed minimization/retention requirements.
 - **Disposition:** static review only; no optimization promotion; rights review remains UNKNOWN / DEFERRED.
 - **Next:** implement/test a minimal provenance-and-retention schema only after earlier checklist items and the architecture contract ordering permit it.
+
+
+### ARCH-AUDIT-2026-12-14-FTNZB-004 — Run 2 / Global Cycle 88 / Turn 1
+
+- **Scope:** static architecture review for FTNZB-ARCH-002 provenance schema selection; no schema implementation or runtime change in this turn.
+- **Inspected path:** provider source → lifecycle state contract → raw observation boundary → normalized event envelope → Zero Build mapper → shared bridge adapter. Only the lifecycle contract and governance definitions are currently authoritative; the new observation schema remains uncreated.
+- **Existing metadata:** lifecycle contract §5 already records provider/game/feature/provider version, schema version, connection generation, dimension/state transition, evidence source/API version, provider and monotonic receive timestamps, uncertainty, freshness/health age limit, result/error category, evidence ref/status. Module governance §6 additionally requires stable event ID, game/profile/mode, source class/version, event-time estimate, confidence/unknown, and policy disposition.
+- **Static risk:** merging all fields into one undifferentiated event object could conflate observation provenance, lifecycle state, and normalized event meaning; duplicating lifecycle state fields could create competing authorities. A separate sidecar would introduce lookup/join and orphan-reference failure modes.
+- **Recommended candidate:** versioned nested metadata-only provenance envelope attached to an observation record; raw provider payload remains transient and is never embedded in logs/artifacts. This is a design proposal pending user confirmation.
+- **Hops/copies:** no runtime stage, payload copy, storage write, bridge call, or device path added.
+- **Measured overhead:** NOT_MEASURED; no runtime baseline exists.
+- **Disposition:** STATIC_REVIEW; no optimization promotion; no claim of runtime behavior or performance.
