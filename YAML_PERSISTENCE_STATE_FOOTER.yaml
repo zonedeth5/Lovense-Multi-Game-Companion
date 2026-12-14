@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 88
-  turn: "7"
-  current_step: "Run 2 / Global Cycle 88 / Turn 7: FTNZB-ARCH-005 event ordering, deduplication, timestamp uncertainty, and buffering contract v1.0.0 authored; literature adaptation and repository readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK; runtime tests NOT_RUN"
-  status: "FTNZB_ARCH_005_COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION; CONTRACT_AND_RESEARCH_READBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; RUNTIME_VALIDATION_NOT_RUN"
+  cycle: 89
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 89 / Turn 1: FTNZB-ARCH-006.a offline bridge-adapter compatibility gap assessment v0.1.0; exact readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK; full adapter compatibility BLOCKED pending TASK-CORE-002"
+  status: "ARCH006_A_GAP_ASSESSMENT_COMPLETE; ARCH006_PARENT_OPEN_BLOCKED_PENDING_TASK_CORE_002; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; RUNTIME_AND_LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -97,8 +97,14 @@ yaml_persistence_state_footer:
     core_cycle67_scope: "Admission only; no dispatch, network, bridge, game/account, or device operation; API acknowledgement/physical behavior not implicated"
     core_cycle68: "CORE-POL-008.a dispatch revalidation; RED runs 48830657075 and 48831995350; fixture correction run 48831327130; race regression run 48833059967 exposed expiry-before-refresh; run 48833245397 exposed clock-error classification; final GREEN run 48833476239 SUCCESS on aabbbbe4abeb92120816e6522a8e749c2191376d; 50 dispatch assertions/8 scenarios; exact blobs: target 8fab706237c58d6c454a245ed2c456856a1ea5c6; gate 65752b2e68eb3d5b6bd1cec27899baac84736506; service b46b7f4159d9b53e3209833774e037f58b26709a; queue e14c1e1b4dee0415755b2316b6b8cc34a86ab795; test 07599dcf315896c55d2631c486231151bdd79e5b; runner 560fce6a3250d19ea9f64629c1b715e353ddc299; workflow a1e8bbe895efff01e4dcce143408a41792940ed0; results 9caf35a35911ade41ce7b2a5520a89b9dd2de557; checklist a3cdba260926984db96fa185a1d3efae0751dbdc; test_plan 8a19967061e2340af58242db9be99aff4567ac89; handoff 8995cb5406ecd8a0a1a8401096280c0510cd72ba; queue f8d36ca6f82736be18d3f7e290bc3dc25f761b62; audit ada32d655ad18c229c17250d0a7b76cb6f404b81; process ledger 6d86ba6695fa4df25dcbe34651f2c26d6f464677; module governance b5f524f8088bea751a4e1181ed92f4cc7dbab050; scheduler design ba5b9b7ae78166e671897f98206ca3e8cd198ac7; research branch reviewed at a8c0e333097d75f9a178a0c26b4d70192f28eea9; no new claim or promotion; no live transport/device operation"
   next_turn:
-    step: "FTNZB-ARCH-004-TAXONOMY-001 — select/approve layered privacy-minimizing taxonomy approach; then define versioned Zero Build event taxonomy and unknown handling"
-    acceptance: "User-approved approach; exact documented source fields and minimum versions; positive Zero Build identity; local-player semantics; privacy exclusions; fail-closed unknown/conflict/stale/version handling; separate lifecycle/provenance/policy gates; deterministic acceptance cases; exact repository readback. Documentation only; no live operation."
+    run: 2
+    cycle: 89
+    turn: "2"
+    task_id: "FTNZB-FEAT-001"
+    title: "Define session/match lifecycle behavior offline against the established provider lifecycle and Zero Build taxonomy contracts"
+    status: "READY_FOR_DEPENDENCY_CHECK"
+    constraint: "No provider runtime, game/account/network/bridge/device operation; preserve rights UNKNOWN / DEFERRED."
+
   branch_write_correction:
     status: "MAIN_BRANCH_NONAUTHORITATIVE_FOOTER_CREATED_BY_BRANCH_ARGUMENT_OMISSION; ERRATUM_COMMITTED; COMMUNITY_DEVELOPMENT_FOOTER_IS_AUTHORITATIVE"
     main_erratum_commit: "afed55b7f61e2b240ccc3d3dd3962ff41d25189c"
@@ -2066,3 +2072,47 @@ yaml_persistence_state_footer:
       checklist_completion: "13a44aebca281d75f519d107ee82e311ff70bd8a"
       checklist_recursive_audit: "09867baed3da04f5ed8920e58618202699078a20"
     next_action: "FTNZB-ARCH-006 — verify shared bridge adapter compatibility; inspect exact bridge contract and module dependencies at next turn opening."
+
+  turn_8_closeout:
+    run: 2
+    cycle: 89
+    turn: "1"
+    task_id: "FTNZB-ARCH-006-COMPAT-001"
+    task_status: "COMPLETE_FOR_GAP_ASSESSMENT; CLAIM_RELEASED; PARENT_OPEN_BLOCKED"
+    artifact: "modules/fortnite-zero-build/architecture/contracts/BRIDGE_ADAPTER_COMPATIBILITY_ASSESSMENT_v0.1.0.md; v0.1.0; blob ff06eab6b534f976adfaf458f7004093331e2b94"
+    finding: "Observation contracts and core command-intent contract are compatible by separation only; shared adapter interface/mock/error model/compatibility suite unavailable; TASK-CORE-002 remains READY and depends on TASK-CORE-001-D COMPLETE."
+    follow_up: "FTNZB-ARCH-006.b BLOCKED pending TASK-CORE-002 and TASK-CORE-001-D; parent FTNZB-ARCH-006 remains unchecked."
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE89-TURN1-001"
+      result: "PASS_WITH_OPEN_WORK"
+      total: 65
+      checked: 36
+      unchecked: 29
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      child_before_parent_violations: 0
+      arch006_parent: "UNCHECKED"
+      arch006_a: "CHECKED_FOR_GAP_ASSESSMENT_ONLY"
+      arch006_b: "UNCHECKED_BLOCKED"
+      module_status: "NOT_COMPLETE"
+    changed_paths:
+      queue: "docs/governance/OUTSTANDING_TASKS.md; blob 2686965ec85dc66fc470780e8a76ebfee0ddbb34"
+      checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md; blob 27471c1fd9ab74a577760abb815c8c769f1e6b3b"
+      compatibility_assessment: "modules/fortnite-zero-build/architecture/contracts/BRIDGE_ADAPTER_COMPATIBILITY_ASSESSMENT_v0.1.0.md; blob ff06eab6b534f976adfaf458f7004093331e2b94"
+      handoff: "modules/fortnite-zero-build/TASK_HANDOFF.md; blob d66ee1461839c8033daa4754fcd9351e16c049c5"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 62d26c2dc2fabac6c58fa0257f7175c241580f30"
+      module_governance: "modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE_v1.1.md; blob a554c4b1f787f5d538c82cb0054aa091f4e69e62"
+    commits:
+      queue_claim: "50ca712686fe1b806296c7ae4e830f3d813f57bd"
+      artifact: "5bec86913723f2c13bebbe7d5589aa7b0c4dbfcb"
+      checklist: "1232162be703effca9e64615fa0f1f11990ec6d7"
+      queue_disposition: "3f1e2f9aaa8c156950a1ba00c5b5ce4d4897de9a"
+      handoff: "e2a5515e1152f355cc5c981391c73f4e5d1205e3"
+      architecture_audit: "a81318859e644863c52657a70b81bb235e32fe73"
+      module_governance: "d7cb6341466f5b2bab8b5a7b261654b7e39fcca6"
+    evidence: "DEFINITION + DERIVATION + repository OBSERVATION; exact GitHub readbacks VERIFIED; adapter invocation/tests and runtime/live operations NOT_RUN."
+    rights: "UNKNOWN; review DEFERRED per user instruction; no clearance or live-use permission inferred."
+    measured_overhead: "NOT_MEASURED; documentation-only change; no runtime stage, queue, payload copy, network call, bridge hop, or device path added."
+    yaml_validation: "STRUCTURAL_TEXT_CHECK_ONLY; independent YAML parser NOT_RUN."
+    next_action: "FTNZB-FEAT-001 — define session/match lifecycle behavior offline, subject to next turn dependency check."
