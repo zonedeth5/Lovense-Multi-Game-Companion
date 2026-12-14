@@ -315,3 +315,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Artifact:** modules/fortnite-zero-build/architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md.
 - **Evidence:** EXTERNAL official documentation + DERIVATION; repository readback VERIFIED; implementation and offline transition tests NOT_RUN.
 - **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic/empirical acceptance tests executed. No promoted-claims ledger entry.
+
+
+### FTNZB-ADAPT-2026-12-14-004 — Prioritized lifecycle transition coverage
+
+- **Origin:** Run 2 / Global Cycle 90 / Turn 1; FTNZB-FEAT-001-LIFECYCLE-TEST-001.
+- **Source claim:** FTNZB-LIT-003; full-text intake `modules/fortnite-zero-build/sources/FTNZB-LIT-003-FSM-TEST-PATHS-2026-12-14.md`.
+- **External source:** Rechtberger et al., “Prioritized Variable-length Test Cases Generation for Finite State Machines,” arXiv:2203.09596v1 (2022); accepted at the 6th ITEQS workshop associated with IEEE ICST 2022 per paper text; peer-review status not independently confirmed.
+- **Source-domain finding:** FSM test suites can be generated under explicit start/end-state, prioritized-state/transition, and bounded-path-length constraints. Across the authors' 180 study instances, no method was universally best; classical FSM path coverage detected two-transition consistency defects less effectively than single-transition defects in the reported configurations.
+- **Project adaptation (DERIVATION / PROPOSED):** maintain an explicit transition-coverage matrix for the Zero Build lifecycle model. Prioritize qualifying matchStart, matchEnd, reconnect invalidation, mode ambiguity, gap latch/recovery, and stale-generation rejection. Bound synthetic path length and require declared initial/terminal states. Retain separate multi-event consistency cases for epoch leakage, duplicate identity, and stale callbacks rather than assuming edge coverage is sufficient.
+- **Expected benefit:** expose missing lifecycle transitions and test-path omissions without relying on an informal list of examples.
+- **Risks/counterevidence:** test-path minimization can omit interaction defects; the paper's results depend on its models, priorities, path lengths, and fictional defect distribution. A compact suite must not be described as exhaustive without a formal coverage proof.
+- **Acceptance/falsifiers:** a future coverage report must enumerate all modeled states/transitions and generated paths; any safety-priority transition absent from the suite, or any multi-event consistency defect missed by a claimed complete criterion, falsifies the coverage claim.
+- **Current implementation:** 23 deterministic tests pass for the current pure reference model. No PSMT generator, transition coverage matrix, mutation campaign, or project-specific defect experiment was implemented in this turn.
+- **Evidence:** EXTERNAL + DERIVATION/PROPOSED; no empirical transfer or promotion.
+- **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION.
