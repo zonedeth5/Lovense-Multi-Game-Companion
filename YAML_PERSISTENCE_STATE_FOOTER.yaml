@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 87
+  cycle: 88
   turn: "1"
-  current_step: "Run 2 / Global Cycle 87 / Turn 1: completed Fortnite technical privacy, versioning, retention, and limitations documentation; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "FTNZB_SRC_003_TECHNICAL_SLICE_COMPLETE; RIGHTS_REVIEW_DEFERRED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
+  current_step: "Run 2 / Global Cycle 88 / Turn 1: claimed FTNZB-ARCH-002 provenance schema; awaiting design approach confirmation; recursive checklist audit PASS_WITH_OPEN_WORK"
+  status: "FTNZB_ARCH_002_CLAIMED_AWAITING_DESIGN_CONFIRMATION; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -56,7 +56,7 @@ yaml_persistence_state_footer:
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Run 2 / Global Cycle 86 / Turn 1: FTNZB-SRC-002.e exact per-feature endpoint blocked; documented aggregate status retrieved with issue_code=101 Partial availability"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
-    fortnite_next_task: "FTNZB-SRC-003 technical privacy/versioning/retention/limitations slice; FTNZB-SRC-002.e.b remains blocked; .f NOT_AUTHORIZED; rights review DEFERRED"
+    fortnite_next_task: "FTNZB-ARCH-002 provenance schema; active claim FTNZB-ARCH-002-PROVENANCE-001 awaiting user confirmation; earlier source/rights blockers preserved"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
@@ -1751,3 +1751,110 @@ yaml_persistence_state_footer:
     next_action:
       step: "FTNZB-ARCH-002 — define raw observation provenance schema offline"
       acceptance: "Versioned provenance fields, source/adapter/runtime version boundaries, timestamps/uncertainty, evidence references, privacy minimization, and deterministic acceptance cases; no provider/game/account/bridge/device operation"
+
+
+  cycle_88:
+    run: 2
+    cycle: 88
+    turn: "1"
+    worker_identity: "Unified Checklist Worker; ChatGPT inline/manual continuation"
+    automation_run_id: "NONE_ASSERTED"
+    authenticated_github_identity: "zonedeth5"
+    repository: "zonedeth5/Lovense-Multi-Game-Companion"
+    branch: "community-development"
+    constitution:
+      version: "1.3"
+      status: "User-approved durable project governance baseline"
+      effective_branch: "community-development"
+      blob_sha: "30997c74d967e44928452b6bff6d5010cd786617"
+    governance:
+      atomic_read_map_blob: "f16ed3285b8e52473ce6b5d7e3994c0106204326"
+      foundational_instructions_version: "1.1"
+      foundational_instructions_blob: "5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      module_governance_version: "1.1"
+      module_governance_blob: "bd781ded129676b2f892aaaa5c7920413b7a6ea7"
+      module_instructions_blob: "206e3fff5d27fd6195e34242b2c677446c9f39df"
+      checklist_pre_audit_blob: "fca2377ea927ccbe00d25303b39625a7322a99ff"
+      checklist_audit_blob: "1c361bd90f8533c6595c3f53ce06b8bef78aab68"
+      queue_claim_blob: "974ee750823145cf727c9c9d7a0e7e15d051ffe2"
+      queue_latest_blob: "fdbf9fd9c6241a26189e6c70f17cc564b018387d"
+      handoff_blob: "71462d38cc81ff4951558ab3db9fa1df2b8dee45"
+      process_ledger_blob: "0c69820535c8a6424498aac9a2da436fcd31eca9"
+      architecture_audit_blob: "2518f6f64a4479bbfaa8c32a2d121095ce93f3a9"
+      lifecycle_contract_blob: "a98d398364416789d782660ed7693f3aa872b912"
+    turn_open:
+      constitution: "PASS"
+      atomic_read_map: "PASS"
+      foundational_instructions: "PASS"
+      module_governance: "PASS"
+      module_instructions: "PASS"
+      checklist: "PASS"
+      outstanding_queue: "PASS"
+      yaml_footer: "PASS"
+      latest_handoff: "PASS"
+      lifecycle_contract: "PASS"
+      relevant_process_ledgers: "PASS"
+      authenticated_repository_write_permission: true
+    jumpstart:
+      id: "JUMPSTART-2026-12-13-01"
+      status: "ALREADY_COMPLETED_AND_RECORDED"
+      repeated: false
+      evidence: "Existing handoff records exact source/test blob verification and offline POC 8/8 plus contract tests 10/10; checklist advancement was explicitly not accepted due ordering."
+    task:
+      id: "FTNZB-ARCH-002-PROVENANCE-001"
+      parent_checklist_item: "FTNZB-ARCH-002"
+      run_id: "FTNZB-PROVENANCE-2026-12-14-01"
+      claim_timestamp: "2026-12-14T10:05-05:00"
+      claim_commit: "e3a7c6d3ed50be5a31a0625f6cef158739165104"
+      claim_status: "CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION"
+      task_status: "IN_PROGRESS"
+      checkbox: "UNCHECKED"
+      scope: "Define a versioned, privacy-minimizing raw-observation provenance envelope as metadata only; no raw payload persistence and no runtime implementation."
+      dependencies: "FTNZB-ARCH-001 lifecycle contract v1.0.0; module governance v1.1 sections 4-7; FTNZB-SRC-003 technical privacy/retention assessment."
+    selection:
+      prior_blockers: "FTNZB-SRC-002.e.b BLOCKED / NOT_RETRIEVED; FTNZB-SRC-002.f NOT_AUTHORIZED; FTNZB-POL-001 rights review DEFERRED; FTNZB-SRC-003 parent open for deferred rights review."
+      first_independent_eligible: "FTNZB-ARCH-002"
+      active_claim_collision: false
+    design:
+      recommendation: "Nested, metadata-only provenance envelope attached to each observation record."
+      alternatives: "Flat fields risk conflating source facts with normalized semantics; sidecar registry adds joins and orphan-reference risk."
+      approval: "PENDING_USER_CONFIRMATION"
+      schema_artifact: "NOT_AUTHORED"
+    evidence:
+      class: "DEFINITION + DERIVATION"
+      state: "DOCUMENTATION_AND_DESIGN_SELECTION_ONLY"
+      tests: "NOT_RUN"
+      runtime_or_provider_access: "NOT_RUN"
+      game_account_bridge_device_access: false
+      measured_overhead: "NOT_MEASURED"
+    process_improvement:
+      candidate_id: "PI-2026-12-14-001"
+      status: "PROPOSED; NOT_PROMOTED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-14-FTNZB-004"
+      status: "STATIC_REVIEW"
+      readback: "VERIFIED"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-001"
+      status: "PASS_WITH_OPEN_WORK"
+      rows: 62
+      checked: 30
+      unchecked: 32
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      first_unchecked_parent: "FTNZB-SRC-002"
+    rights:
+      status: "UNKNOWN"
+      review: "DEFERRED_PER_USER"
+      clearance_claimed: false
+    changed_paths:
+      - "docs/governance/OUTSTANDING_TASKS.md; claim commit e3a7c6d3ed50be5a31a0625f6cef158739165104; latest blob fdbf9fd9c6241a26189e6c70f17cc564b018387d; readback VERIFIED"
+      - "modules/fortnite-zero-build/WORK_CHECKLIST.md; progress commit a18243c468a70d2961aa185c8430505006a50204; audit commit d7405aaf8b72f9e99d755cabaa1aebc8f750458c; latest blob 1c361bd90f8533c6595c3f53ce06b8bef78aab68; readback VERIFIED"
+      - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; commit fc6ad3ec92c39cde84c9762729b9fcdd05ecfa6f; blob 2518f6f64a4479bbfaa8c32a2d121095ce93f3a9; readback VERIFIED"
+      - "modules/fortnite-zero-build/TASK_HANDOFF.md; commit 057195cf3dd23c6f8261273309380cf27c3bba9e; blob 71462d38cc81ff4951558ab3db9fa1df2b8dee45; readback VERIFIED"
+      - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; commit 24cd3d32036f40363f0173057b6a6b344a010526; blob 0c69820535c8a6424498aac9a2da436fcd31eca9; readback VERIFIED"
+    next_action:
+      step: "User confirms nested metadata-only provenance envelope; then author FTNZB-ARCH-002 schema/design artifact and deterministic acceptance cases."
+      status: "PENDING_USER_CONFIRMATION"
+    next_turn: "Run 2 / Global Cycle 88 / Turn 2 — author versioned provenance schema after design confirmation"
