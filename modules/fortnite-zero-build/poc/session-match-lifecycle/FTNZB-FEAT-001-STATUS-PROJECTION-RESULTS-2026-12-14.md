@@ -9,7 +9,7 @@
 - **Existing lifecycle dependency:** local `lifecycle_model.py` Git blob `fe1069478b8b6390baaecafbb26a4a37e5a63e4e`, exactly matching the current committed GitHub blob.
 - **Projection model blob:** `6a78fff838048f1ef56dca07f841432a5f44a42e`.
 - **Test file blob:** `c19a7d86b26e88489e467418a6b283b0393287e7`.
-- **Raw output blob:** `a4509fdfb642c3e20a7c6a6bc0903c43c2a70f53`.
+- **Raw output:** `status_projection_test_output.txt`; local Git blob `a4509fdfb642c3e20a7c6a6bc0903c43c2a70f53`; repository readback recorded separately.
 
 ## Cases passed
 
