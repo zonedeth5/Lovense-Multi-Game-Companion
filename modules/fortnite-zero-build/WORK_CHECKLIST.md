@@ -51,6 +51,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - [x] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
 - [x] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering. Evidence: architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md; 25 deterministic acceptance/falsifier specifications; FTNZB-LIT-002 full-text research intake and FTNZB-ADAPT-2026-12-14-002; exact GitHub fetch-back verified. Validator/runtime/load tests NOT_RUN.
 - [ ] FTNZB-ARCH-006 Verify shared bridge adapter compatibility.
+  - [x] FTNZB-ARCH-006.a Assess current Fortnite contracts against the available core command-intent boundary; record compatibility and missing shared-adapter prerequisites. Evidence: architecture/contracts/BRIDGE_ADAPTER_COMPATIBILITY_ASSESSMENT_v0.1.0.md; blob ff06eab6b534f976adfaf458f7004093331e2b94; exact GitHub readback verified. This completes the gap-assessment slice only; no adapter compatibility is claimed.
+  - [ ] FTNZB-ARCH-006.b Verify actual interface, mock-adapter, error-model, and compatibility-test alignment after TASK-CORE-002 is complete. Dependency: shared adapter contract and mock; no live bridge/device operation without separate joint approval.
 ### C. Features and UX
 - [ ] FTNZB-FEAT-001 Session/match lifecycle.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
