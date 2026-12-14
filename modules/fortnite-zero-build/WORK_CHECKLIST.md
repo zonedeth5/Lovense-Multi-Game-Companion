@@ -48,7 +48,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
   - [x] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact. Evidence: poc/provenance-validation/; 15/15 deterministic tests PASS; raw result and SHA-256 manifest retained; exact GitHub fetch-back verified.
 - [x] FTNZB-ARCH-003 Define normalized event envelope and version. Evidence: architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md v1.0.0; 20 deterministic acceptance/falsifier specifications NEE-01–NEE-20; full-text research intake FTNZB-LIT-001 and adaptation FTNZB-ADAPT-2026-12-14-001; exact GitHub fetch-back verified. Runtime validator/integration NOT_RUN.
-- [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
+- [x] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
 - [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
 - [ ] FTNZB-ARCH-006 Verify shared bridge adapter compatibility.
 ### C. Features and UX
@@ -282,3 +282,15 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Earlier blockers:** FTNZB-SRC-002.e.b BLOCKED / NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 and SRC-003 rights portion UNKNOWN / DEFERRED.
 - **Module status:** NOT_COMPLETE. Runtime/provider/game/account/bridge/device validation NOT_RUN.
 - **Next:** user selects/approves taxonomy approach; then define one versioned taxonomy contract with unknown/conflict/staleness rules.
+
+
+## FTNZB-ARCH-004 completion record — Run 2 / Global Cycle 88 / Turn 6
+
+- **Status:** DONE_LOCALLY — documentation contract definition only.
+- **Approach A:** provider-wide catalog mirror v1.0.0; 18 documented feature groups; unresolved field contracts retained as SCHEMA_UNEXPANDED.
+- **Approach C:** separate layered audit in Zero Build taxonomy v1.0.0; mode/lifecycle core, bounded local-player outcome candidates, optional non-routable context, explicit exclusions, unknown/conflict/freshness handling.
+- **Acceptance evidence:** exact source/event/version mapping; positive Zero Build confirmation before normalized events; explicit local-player semantics and counterpart-name stripping; independent lifecycle/provenance/policy/consent/authorization boundaries; 22 deterministic acceptance/falsifier specifications; exact GitHub fetch-back.
+- **Artifacts:** `sources/PROVIDER_CATALOG_MIRROR_v1.0.md` blob `436416bc8418c0f452ef942f7284789b06b740fc`; `architecture/contracts/ZERO_BUILD_EVENT_TAXONOMY_v1.0.0.md` blob `720b688ca1b4607775a518a3170ccf962eda6f52`.
+- **Not claimed:** validator execution, runtime subscription, current provider health, local client mapping, event delivery, performance, retention enforcement, bridge compatibility, live use, or device behavior.
+- **Rights/policy:** UNKNOWN / DEFERRED; no clearance or permission inferred.
+- **Next:** FTNZB-ARCH-005.
