@@ -134,3 +134,12 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Use:** informs explicit schema/type versioning and immutable historical lineage only. Event-sourcing implementation, replay, upcasting, and performance transfer are not adopted.
 - **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION in ../../docs/governance/CLAIM_ADAPTATIONS_LEDGER.md (FTNZB-ADAPT-2026-12-14-001). No promoted claim or local replication.
 - **Source/intake ledger gap:** a dedicated module source-claim intake ledger is not present; bootstrap is queued as FTNZB-CLAIM-LEDGER-BOOTSTRAP-001. This note is a source-intake artifact, not a claim that the consolidated ledger already exists.
+
+
+## 2026-12-14 — Full-text research intake for event ordering and buffering
+
+- **Record:** [FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md](FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md).
+- **Source:** Fragkoulis, Carbone, Kalavri, et al. (2024), *A survey on the evolution of stream processing systems*, The VLDB Journal 33, 507–541; DOI 10.1007/s00778-023-00819-8; version of record 2023-11-22.
+- **Scope:** full article text inspected; time domains, disorder sources, in-order/out-of-order architectures, slack/heartbeats/watermarks/low-watermarks, revision/replay, state and load-management tradeoffs, open problems, and source limitations recorded.
+- **Use:** informs explicit separation of event/ingestion/processing time, partial ordering, and bounded buffering. No source watermark, event-time reorder, replay, exactly-once, or numeric queue threshold is imported into the GEP contract.
+- **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION in ../../docs/governance/CLAIM_ADAPTATIONS_LEDGER.md (FTNZB-ADAPT-2026-12-14-002). No promotion.
