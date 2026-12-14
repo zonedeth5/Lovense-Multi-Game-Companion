@@ -313,3 +313,6 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Checklist:** child `FTNZB-FEAT-001.b` checked for offline model/test acceptance only; new child `.c` remains unchecked for user-visible lifecycle status and reliability integration. Parent FTNZB-FEAT-001 remains OPEN; module NOT_COMPLETE.
 - **Evidence:** DEFINITION + DERIVATION + SIMULATION/SYNTHETIC + EXTERNAL. Repository readbacks and exact code/test blobs VERIFIED; 23 offline tests VERIFIED. Provider/client/game/account/network/bridge/device/live operations NOT_RUN. Rights UNKNOWN / review DEFERRED; no legal clearance or live-use permission inferred.
 - **Next:** FTNZB-FEAT-001.c — define/integrate user-visible lifecycle degraded/unknown states and reliability handling, subject to next queue/dependency check. Keep command/target/authorization and bridge authority in core.
+
+
+- **Recursive checklist audit:** `CHK-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN1-001`; 68 rows, 38 checked, 30 unchecked; duplicate IDs 0; orphan children 0; checked parents with open descendants 0; child-before-parent violations 0. Result PASS_WITH_OPEN_WORK. The lifecycle parent remains open because .c UI/reliability integration is unchecked.
