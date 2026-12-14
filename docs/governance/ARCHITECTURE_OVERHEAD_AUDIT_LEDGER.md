@@ -680,3 +680,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + DEFINITION/DERIVATION + repository OBSERVATION. Exact readbacks verified; adapter tests and runtime/live operations NOT_RUN.
 - **Disposition:** FTNZB-ARCH-006.a complete for gap assessment; parent FTNZB-ARCH-006 remains OPEN / BLOCKED pending TASK-CORE-002. Rights UNKNOWN / DEFERRED.
 - **Next:** FTNZB-FEAT-001 — define session/match lifecycle behavior offline, subject to dependency check.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-CYCLE89-TURN2 — Session/match lifecycle definition
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 89 / Turn 2; branch community-development.
+- **Scope:** provider lifecycle -> feature subscription -> Zero Build mode evidence -> matchStart/matchEnd -> normalized event epoch binding -> ARCH-005 ordering/gap handling -> future core command boundary.
+- **Classification:** STATIC_REVIEW + DEFINITION/DERIVATION; no runtime profiling or test execution.
+- **Finding:** separate identifiers/epochs are necessary to prevent provider reconnect, feature re-registration, mode-evidence freshness, and match boundaries from collapsing into one state. The new contract adds a local match-epoch state and terminal barrier but no runtime hop or data copy.
+- **Duplication/coupling:** provider lifecycle owns transport and subscription; this contract references rather than duplicates it. ARCH-004 owns mode semantics; ARCH-005 owns order/gap semantics. Cross-links are preferred over copied state definitions.
+- **Failure risks:** late startup can miss discrete events; current persistent Game Info cannot prove a missed matchStart; reconnect/old-generation callback, stale mode, or buffer gap must invalidate routing eligibility. No event may become authorization or a command.
+- **Structural overhead:** one versioned contract, one linked adaptation record, and one checklist child add documentation and future test burden. No runtime stage, queue, polling, payload copy, network call, bridge hop, or device path added.
+- **Measured overhead:** NOT_MEASURED (latency, CPU, memory, storage, context, and authoring time unavailable).
+- **Counterexamples/falsifiers:** a provider-backed stable match identity/replay contract could support stronger cross-reconnect correlation; absent that evidence, local epoch invalidation remains conservative. Any route across matchEnd without event-time/correlation proof falsifies this contract.
+- **Disposition:** retain separate lifecycle layers; no optimization or merge justified. Rights UNKNOWN/DEFERRED.
+- **Next:** implement/execute deterministic lifecycle fixtures only after the next eligible task/dependency check.
