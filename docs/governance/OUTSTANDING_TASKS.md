@@ -993,3 +993,17 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-003; STATIC_REVIEW; measured overhead NOT_MEASURED.
 - **Readback:** artifact, source register, adaptation ledger, and architecture audit fetched back after writes.
 - **Next eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema offline. FTNZB-SRC-002.e.b remains BLOCKED; .f remains NOT_AUTHORIZED; rights review remains DEFERRED.
+
+
+### FTNZB-ARCH-002-PROVENANCE-001 claim — Run 2 / Global Cycle 88 / Turn 1
+
+- **Claimant/run:** Unified Checklist Worker; ChatGPT inline/manual continuation; run ID `FTNZB-PROVENANCE-2026-12-14-01`; authenticated GitHub identity `zonedeth5`; no scheduled automation run ID asserted.
+- **Timestamp:** 2026-12-14T10:05-05:00 (user-local minute precision).
+- **Parent checklist item:** FTNZB-ARCH-002 — define raw observation provenance schema.
+- **Bounded scope:** produce a versioned, privacy-minimizing provenance envelope for raw observations as metadata only; define source/provider/game/feature and adapter/schema versions, connection generation, source and monotonic receive timestamps, uncertainty, stable observation identity, evidence lineage/status, retention/disposition, and fail-closed unknown handling. Do not persist raw provider payloads or implement runtime code.
+- **Expected output:** one schema/design artifact with field definitions, constraints, example metadata-only record, deterministic acceptance/falsifier cases, and explicit boundaries to the normalized event envelope and provider lifecycle contract.
+- **Dependencies:** FTNZB-ARCH-001 lifecycle contract v1.0.0; module governance v1.1 §§4–7; existing FTNZB-SRC-003 privacy/retention assessment; no live provider dependency.
+- **Acceptance criteria:** (1) provenance is separable from normalized event meaning; (2) source and adapter/schema versions are distinct; (3) source event time and monotonic receive time are distinct and uncertainty is explicit; (4) connection generation is retained; (5) evidence status and reference are required or explicitly UNKNOWN; (6) raw payload, credentials, player identifiers, rosters, and unrelated personal data are excluded; (7) unknown/future values fail closed without losing provenance; (8) retention and policy disposition remain explicit and independently gated; (9) deterministic acceptance/falsifier cases are documented; (10) exact repository readback verified.
+- **Current claim check:** no active queue claim for FTNZB-ARCH-002 was found; prior FTNZB-ARCH-001 claim is released. Earlier checklist blockers remain recorded: FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 rights review DEFERRED; FTNZB-SRC-003 parent remains open for deferred rights review.
+- **Safety:** offline design/documentation only; no provider/network/game/account/bridge/device operation.
+- **Claim state:** CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION before schema artifact authoring.
