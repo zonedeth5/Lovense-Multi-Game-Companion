@@ -610,3 +610,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Measured overhead unavailable: memory, CPU, storage, adapter latency, serialization, and end-to-end processing remain NOT_MEASURED.
 - Disposition: accept synthetic validator evidence for FTNZB-ARCH-002 offline design acceptance; do not infer provider, live, policy, or retention behavior.
 - Next: FTNZB-ARCH-003 normalized event envelope; preserve separation from provenance and lifecycle authority.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-007 — Normalized event envelope definition
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 88 / Turn 4; branch community-development.
+- **Scope:** source adapter and immutable observation provenance -> normalized event envelope -> lifecycle reference and policy/authorization boundary -> downstream mapper/bridge interface; contract design only.
+- **Classification:** STATIC_REVIEW + DEFINITION / DERIVATION. Full-text external research intake informs versioning rationale. No runtime profiling or schema execution.
+- **Finding:** an explicit, versioned normalized event record can link to immutable observation provenance and authoritative lifecycle state without copying or becoming either authority. The contract keeps policy/consent/authorization references independent from event validity.
+- **Structural overhead:** adds one envelope schema, event-type/payload-schema validation, and stable references. Potential serialization, validation, and cross-reference costs are structurally plausible but NOT_MEASURED. No runtime hop, data copy, persistent store, provider call, bridge call, or device operation was added.
+- **Failure risks:** schema/type drift; mode ambiguity; orphaned provenance/lifecycle references; source/provider/adapter version conflation; timestamp uncertainty loss; unknown values coerced into known semantics; policy/consent/authorization conflation; sensitive payload leakage; correction mutation.
+- **Research-informed tradeoff:** explicit event versioning supports controlled evolution but can increase application logic; source paper does not establish a best method for game-provider event interchange. Adaptation remains PROPOSED and unpromoted.
+- **Architecture boundaries:** event taxonomy FTNZB-ARCH-004; ordering/dedup/buffering FTNZB-ARCH-005; bridge compatibility FTNZB-ARCH-006. No implementation claim.
+- **Measured overhead:** NOT_MEASURED; no baseline, runtime, latency, CPU, memory, storage, or end-to-end measurement.
+- **Disposition:** STATIC_REVIEW; contract definition accepted; no optimization promotion and no runtime/performance claim. Rights UNKNOWN / DEFERRED.
+- **Next:** define Zero Build-specific event taxonomy and unknown handling (FTNZB-ARCH-004), subject to next-turn eligibility.
