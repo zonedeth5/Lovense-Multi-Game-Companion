@@ -152,3 +152,18 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Architecture audit:** ARCH-AUDIT-2026-12-13-FTNZB-003 appended; STATIC_REVIEW; measured latency/resource/storage overhead NOT_MEASURED.
 - **Protected documents:** constitution, foundational instructions, and module governance prose unchanged.
 - **Next eligible checklist item:** FTNZB-ARCH-002 — define raw observation provenance schema offline. Keep FTNZB-SRC-002.e.b blocked, .f unauthorized, and rights review deferred.
+
+
+## Run 2 / Global Cycle 88 / Turn 1 — FTNZB-ARCH-002 provenance schema selection
+
+- **Turn-open receipt:** constitution v1.3 fetched first from community-development, effective branch/status verified, blob 30997c74d967e44928452b6bff6d5010cd786617. Atomic read map, foundational instructions v1.1, module primary governance v1.1, module instructions, checklist, queue, footer, latest handoff, lifecycle contract, and matching process/architecture ledgers read. All required access checks PASS.
+- **Identity:** authenticated GitHub login zonedeth5; repository zonedeth5/Lovense-Multi-Game-Companion; push permission true. Worker identity is ChatGPT inline/manual continuation; no scheduled automation run ID is asserted.
+- **Jumpstart:** one-time jumpstart JUMPSTART-2026-12-13-01 is already recorded in this handoff, including its readiness checks and offline test evidence. It was not repeated.
+- **Selection:** FTNZB-ARCH-002 is the first independent eligible item after earlier checklist blockers/deferred work: .e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; POL-001 DEFERRED; SRC-003 parent remains unchecked for deferred rights review.
+- **Claim:** FTNZB-ARCH-002-PROVENANCE-001, run FTNZB-PROVENANCE-2026-12-14-01, timestamp 2026-12-14T10:05-05:00. Queue claim commit e3a7c6d3ed50be5a31a0625f6cef158739165104; queue blob 974ee750823145cf727c9c9d7a0e7e15d051ffe2; exact readback PASS.
+- **Design basis:** lifecycle contract v1.0.0 §5 and module governance v1.1 §6 already specify provenance fields. The missing deliverable is a standalone versioned raw-observation provenance envelope with clear boundaries from lifecycle-state and normalized-event contracts.
+- **Approach recommendation:** nested, metadata-only provenance envelope attached to an observation record. Flat fields risk mixing source facts and normalized meaning; a separate sidecar adds joins/orphan risk. Do not embed raw provider payload, credentials, player identifiers, rosters, or unrelated personal data.
+- **Status:** CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION. No schema artifact authored and no checklist checkbox advanced pending approval.
+- **Architecture audit:** ARCH-AUDIT-2026-12-14-FTNZB-004; STATIC_REVIEW; no runtime stage/copy/I/O/bridge/device action added; measured overhead NOT_MEASURED.
+- **Rights:** UNKNOWN / DEFERRED per user instruction. Safety boundaries unchanged.
+- **Next:** confirm the recommended nested metadata-only approach; then author one versioned schema/design artifact with deterministic acceptance and falsifier cases.
