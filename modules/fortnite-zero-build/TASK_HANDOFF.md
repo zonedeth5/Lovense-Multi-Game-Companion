@@ -253,3 +253,19 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Safety/policy:** documentation-only; no provider/client/game/account/network/bridge/device operation. Rights UNKNOWN / DEFERRED per user instruction; no legal clearance or live-use permission inferred.
 - **Checklist:** FTNZB-ARCH-004 documentation acceptance recorded; checkbox transition is unchecked→checked only after recursive audit confirms evidence/readback. Other checklist work remains open.
 - **Next bounded action:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering.
+
+
+## Run 2 / Global Cycle 88 / Turn 7 — FTNZB-ARCH-005 ordering/deduplication/buffering contract
+
+- **Turn-open receipt:** constitution v1.3 fetched first; atomic read map, foundational instructions v1.1, module governance v1.1, module instructions, queue, checklist, handoff, footer, ARCH-004 taxonomy, ARCH-003 envelope, ARCH-002 provenance schema, ARCH-001 provider lifecycle contract, source register, and process/adaptation/architecture ledgers inspected. All four architecture dependencies checked.
+- **Claim:** FTNZB-ARCH-005-ORDER-001 claimed in shared queue before contract authoring. Preliminary orientation preceded claim and was disclosed. Claim released after bounded definition slice.
+- **Official source:** current Overwolf GEP/ Fortnite docs retrieved 2026-12-14. Discrete events are listener-delivered and not stored; info updates are stored separately. Retrieved Fortnite event examples do not document source event timestamps, sequence IDs, watermarks, or delivery guarantees.
+- **Research intake:** FTNZB-LIT-002 full-text survey note created for Fragkoulis et al. (2024), *The VLDB Journal* 33, 507–541, DOI 10.1007/s00778-023-00819-8. Time-domain separation, disorder causes, partial order, watermarks/progress signals, buffering latency/memory tradeoffs, revision/replay overhead, and limits recorded.
+- **Artifacts:** `architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md` v1.0.0; `sources/FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md` v1.0.0; adaptation `FTNZB-ADAPT-2026-12-14-002` appended to shared ledger.
+- **Contract outcome:** callback/collector ordinal is local ingestion order only; event time remains UNKNOWN without documented source time and uncertainty; monotonic receive times are comparable only within same clock ID/generation; wall time is diagnostic; no invented watermark or event-time reorder. Observation identity gives idempotency; content-only suppression prohibited; taxonomy aliases are non-routable absent proven correlation. Buffer is bounded in-memory FIFO with required but unconfigured count/byte/age limits; overflow/stale/clock mismatch latches gap and abstention; no disk queue, replay, or exactly-once claim.
+- **Acceptance:** 25 deterministic acceptance/falsifier specifications included; NOT_RUN. No numeric buffer limits set without project-specific load/latency/memory measurements.
+- **Readback:** contract blob `7e4de555a356d6432443b6af791ab66e203956ab`; literature note blob `9f9e82d99af8ba8b982f13036ee57e9816cfe7ee`; adaptation blob `3f36a7da4bbeee6ef1c72ef618500acb9627653f`; source register blob `c3677cbe8224df43a3ae2ad7633577afd90dcd94`.
+- **Architecture overhead:** static review only; no runtime queue, provider subscription, disk store, network call, bridge hop, or device path added. Measured latency/CPU/memory/storage overhead NOT_MEASURED.
+- **Status:** FTNZB-ARCH-005 complete for offline contract definition only; checklist tests FTNZB-TEST-003/004, runtime collector, load testing, provider delivery behavior, and bridge compatibility remain open.
+- **Safety/policy:** no provider/client/game/account/network/bridge/device operation. Rights UNKNOWN / DEFERRED; no clearance or live-use permission inferred.
+- **Next bounded action:** FTNZB-ARCH-006 — verify shared bridge adapter compatibility; check queue/dependencies first.
