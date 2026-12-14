@@ -357,3 +357,13 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Acceptance:** 23/23 deterministic standard-library tests passed. GitHub fetch-back blob IDs match local `git hash-object` identities for both code files. No provider/runtime/bridge/device integration or live validation.
 - **Evidence:** VERIFIED repository bytes and synthetic test execution; DEFINITION/DERIVATION model; EXTERNAL full-text FSM testing source. Rights UNKNOWN / DEFERRED.
 - **Disposition:** child .b checked for offline reference-model/test scope only. Parent FTNZB-FEAT-001 remains unchecked because .c UI/reliability integration and any further required descendants remain open.
+
+
+### Recursive checklist audit receipt — CHK-AUDIT-2026-12-14-FTNZB-CYCLE90-TURN1-001
+
+- **Scope:** complete Tier 1–3 Fortnite Zero Build checklist, including the new FTNZB-FEAT-001.b and .c children; all checkbox rows, stable IDs, dotted parent links, ordering, completion consistency, and task evidence pointers inspected.
+- **Counts:** 68 rows; 38 checked; 30 unchecked.
+- **Structural checks:** duplicate IDs 0; orphan children 0; checked parents with open descendants 0; child-before-parent ordering violations 0.
+- **Feature lifecycle:** FTNZB-FEAT-001.a checked (contract definition only); .b checked (23 offline tests pass); .c unchecked (UI/reliability integration open); parent FTNZB-FEAT-001 unchecked. Module remains NOT_COMPLETE.
+- **Other blockers preserved:** FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights sub-scope FTNZB-SRC-003 UNKNOWN/DEFERRED; FTNZB-ARCH-006.b BLOCKED on TASK-CORE-002 and TASK-CORE-001-D.
+- **Result:** PASS_WITH_OPEN_WORK. This is a structural repository audit; it is not runtime, provider, bridge, or live verification.
