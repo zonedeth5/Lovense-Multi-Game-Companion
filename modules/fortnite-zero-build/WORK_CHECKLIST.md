@@ -58,6 +58,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-FEAT-001.a Define offline session/match lifecycle state machine and transition contract. Evidence: architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md v0.1.0; blob 046e7a025874e83185c65cdd8a94f7cf50f455bc; exact fetch-back verified. 24 deterministic acceptance/falsifier specifications documented; NOT_RUN. Runtime implementation, provider/game/account/bridge/device validation NOT_RUN.
   - [x] FTNZB-FEAT-001.b Implement pure offline lifecycle reference model and deterministic tests. Evidence: poc/session-match-lifecycle/lifecycle_model.py (blob fe1069478b8b6390baaecafbb26a4a37e5a63e4e); test_lifecycle_model.py (blob c0a4047bb72ce43c369427997cea018408f1b2f0); 23/23 standard-library tests PASS; exact Git blob IDs match local test-run files.
   - [ ] FTNZB-FEAT-001.c Integrate lifecycle state into user-visible degraded/unknown status and reliability handling; keep all bridge/command authority in core. Dependency: offline lifecycle model and future UI/reliability contracts; no live provider/game/account/bridge/device operation.
+    - [x] FTNZB-FEAT-001.c.a Implement a pure offline status projection from lifecycle/provider state to explicit status, reason, and recovery hint; add deterministic tests. Evidence: poc/session-match-lifecycle/status_projection.py (blob 6a78fff838048f1ef56dca07f841432a5f44a42e); test_status_projection.py (blob c19a7d86b26e88489e467418a6b283b0393287e7); 15/15 tests PASS; exact GitHub readback verified. This is a view-model only, not a graphical UI or live reliability monitor.
+    - [ ] FTNZB-FEAT-001.c.b Integrate the tested status projection into the actual module UI and source-reliability lifecycle when the shared UI shell/contract is available; include accessible, non-misleading degraded/unknown presentation and offline UI tests. Dependency: TASK-APP-001 and an approved UI integration contract; no live provider/game/account/bridge/device operation.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
@@ -367,3 +369,13 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Feature lifecycle:** FTNZB-FEAT-001.a checked (contract definition only); .b checked (23 offline tests pass); .c unchecked (UI/reliability integration open); parent FTNZB-FEAT-001 unchecked. Module remains NOT_COMPLETE.
 - **Other blockers preserved:** FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights sub-scope FTNZB-SRC-003 UNKNOWN/DEFERRED; FTNZB-ARCH-006.b BLOCKED on TASK-CORE-002 and TASK-CORE-001-D.
 - **Result:** PASS_WITH_OPEN_WORK. This is a structural repository audit; it is not runtime, provider, bridge, or live verification.
+
+
+## Run 2 / Global Cycle 90 / Turn 2 — FTNZB-FEAT-001.c.a status projection
+
+- **Claim:** FTNZB-FEAT-001-STATUS-PROJECTION-001 claimed before implementation; claim released after acceptance.
+- **Artifacts:** `poc/session-match-lifecycle/status_projection.py`, `test_status_projection.py`, `FTNZB-FEAT-001-STATUS-PROJECTION-RESULTS-2026-12-14.md`; research intake `sources/FTNZB-LIT-004-HUMAN-TRUST-TRANSPARENCY-2026-12-14.md`.
+- **Acceptance:** 15/15 deterministic tests PASS; local lifecycle dependency blob exactly matches committed lifecycle model; projection and test files fetched back with matching Git blob IDs.
+- **Disposition:** child .c.a checked for pure offline projection/test scope. Child .c.b added for actual UI integration and remains unchecked pending TASK-APP-001 and UI contract. Parent .c and FTNZB-FEAT-001 remain unchecked.
+- **Evidence:** VERIFIED synthetic test execution and repository readbacks; EXTERNAL full-text research + DERIVATION/PROPOSED adaptation. UI, accessibility, usability, runtime reliability, and live validation NOT_RUN.
+- **Rights:** UNKNOWN / review DEFERRED; no clearance or live-use permission inferred.
