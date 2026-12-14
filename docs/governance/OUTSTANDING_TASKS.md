@@ -1051,3 +1051,25 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - Evidence: SYNTHETICALLY_CHECKED. Tests ran offline in isolated local Python environment; no external dependency/network/provider/game/account/bridge/device operations. GitHub fetch-back verified every artifact; local Git blob hashes match GitHub blob IDs for validator, suite, runner, and raw result.
 - Limits: no runtime persistence implementation, retention enforcement, provider adapter integration, or live behavior was tested. Correction helper checks new-ID/linkage semantics but cannot prove storage immutability. Rights/policy remains UNKNOWN / DEFERRED.
 - Parent: FTNZB-ARCH-002 may be checked for its schema-definition + deterministic-fixture scope; module remains NOT_COMPLETE.
+
+
+### FTNZB-ARCH-003-EVENT-ENVELOPE-001 claim — Run 2 / Global Cycle 88 / Turn 4
+
+- **Claimant/run:** ChatGPT inline/manual continuation; authenticated GitHub identity `zonedeth5`; no scheduled automation ID asserted.
+- **Timestamp:** 2026-12-14T10:34-05:00 (user-local minute precision).
+- **Checklist item:** FTNZB-ARCH-003 — define normalized event envelope and version.
+- **Bounded scope:** define one versioned, normalized domain-event envelope for Fortnite Battle Royale Zero Build. Preserve strict separation among immutable raw-observation provenance, normalized event meaning, provider lifecycle authority, and independent policy/consent/authorization gates. Define identity, source references, event-time uncertainty, confidence/unknown behavior, minimal normalized payload, compatibility/version rules, and acceptance/falsifier cases. Documentation only; no runtime integration or taxonomy expansion.
+- **Expected output:** `modules/fortnite-zero-build/architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md` plus one complete full-text research-intake note and one linked adaptation record.
+- **Dependencies:** FTNZB-ARCH-001 provider lifecycle contract v1.0.0; FTNZB-ARCH-002 raw-observation provenance schema v1.0.0 and offline validator; module governance v1.1 §§4–8; source register and technical privacy/retention assessment.
+- **Eligibility check:** earlier ordered items remain explicitly blocked/deferred: FTNZB-SRC-002.e.b BLOCKED/NOT_RETRIEVED; FTNZB-SRC-002.f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; FTNZB-SRC-003 rights sub-scope DEFERRED. FTNZB-ARCH-001 and FTNZB-ARCH-002 are checked with bounded contract/synthetic evidence. No active FTNZB-ARCH-003 claim was present in the current queue at claim time.
+- **Acceptance:** (1) normalized event meaning is separate from provenance and lifecycle state; (2) schema version and event type are explicit; (3) source/observation references are stable; (4) event time and uncertainty do not overwrite source or monotonic receive times; (5) unknown event types, major versions, ambiguous mode, missing evidence, and invalid lifecycle references abstain; (6) payload is allow-listed/minimized and contains no raw provider payload or identifiers; (7) policy/consent/authorization remain independent gates and are not inferred from event validity; (8) version evolution is additive/immutable with explicit breaking-change behavior; (9) deterministic acceptance/falsifier cases documented; (10) full-text source intake and adaptation recorded; (11) exact repository readback verified.
+- **Safety:** offline architecture/documentation only; no provider/network/game/account/bridge/device operation or actuation. Rights remain UNKNOWN/DEFERRED.
+- **Status:** CLAIMED; one bounded contract-definition task.
+
+### Source-ledger bootstrap gap — additive queue item
+
+- **Task:** FTNZB-CLAIM-LEDGER-BOOTSTRAP-001.
+- **Reason:** atomic read map requires a module source/intake ledger, but no Fortnite module source-claim intake ledger exists at the expected source-ledger location; existing SOURCE_REGISTER.md is a source inventory and does not satisfy the separate source-claim/adaptation/promotion ledger model.
+- **Bounded outcome:** create a dedicated append-only source/intake ledger with stable claim IDs and required provenance fields; migrate no historical content destructively; link source register, source notes, adaptations, and promoted claims; define a one-time index/reconciliation plan.
+- **Dependency:** complete FTNZB-ARCH-003 turn without expanding its scope; then claim this bootstrap as a separate bounded task.
+- **Status:** READY_AFTER_CURRENT_TURN; not claimed in this turn.
