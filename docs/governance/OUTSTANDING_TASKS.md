@@ -1109,3 +1109,16 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Default exclusions:** player/account/session/party identifiers, roster, message-feed text, location, skirmish, bus-line data, and unrelated fields. Raw GEP payload logging/persistence remains prohibited by project design and Overwolf guidance.
 - **Recommendation:** approach C. Await user approval before authoring the taxonomy contract; no event list or semantic routing behavior has been committed.
 - **Status:** CLAIMED / AWAITING APPROACH SELECTION. No tests or runtime operations.
+
+
+### FTNZB-ARCH-004-TAXONOMY-001 outcome — Run 2 / Global Cycle 88 / Turn 6
+
+- **User selection:** A followed by C — create the broad provider-wide catalog mirror first, then audit it using the layered allowlist. This supersedes the prior recommendation-only state; the earlier deliberation is retained as history.
+- **Approach A artifact:** `modules/fortnite-zero-build/sources/PROVIDER_CATALOG_MIRROR_v1.0.md`, catalog mirror v1.0.0. The retrieved official Fortnite GEP page listed 18 feature groups. Known fields/events are inventoried; schema-unexpanded groups remain explicitly unresolved.
+- **Approach C artifact:** `modules/fortnite-zero-build/architecture/contracts/ZERO_BUILD_EVENT_TAXONOMY_v1.0.0.md`, taxonomy v1.0.0. The audit partitions signals into identity/lifecycle, bounded local-player outcomes, optional non-routable context, and excluded/unresolved data. Includes 22 deterministic acceptance/falsifier specifications.
+- **Decision:** A is preserved as the broad external catalog baseline, not as an ingestion or routing allowlist. C defines the narrower normalized event surface. Unknown, conflicting, stale, unsupported-version, unexpanded-schema, and privacy-violating inputs abstain.
+- **Exact repository readback:** catalog blob `436416bc8418c0f452ef942f7284789b06b740fc`; taxonomy blob `720b688ca1b4607775a518a3170ccf962eda6f52`. Both fetched from `community-development` after creation.
+- **Evidence:** EXTERNAL documentation inventory + DEFINITION/DERIVATION. Contract cases are specifications only; offline validator execution NOT_RUN.
+- **Status:** COMPLETE_FOR_CONTRACT_DEFINITION; FTNZB-ARCH-004 checklist item may be checked for its bounded documentation acceptance. No runtime mapper, provider subscription, payload storage, bridge mapping, or live operation.
+- **Limitations:** current provider runtime/version, feature health, local client mapping, event delivery, performance, retention enforcement, and bridge/device behavior remain NOT_RUN/UNKNOWN. Rights UNKNOWN / DEFERRED per user instruction; no rights clearance or live permission inferred.
+- **Next:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering; check queue dependencies at next turn opening.
