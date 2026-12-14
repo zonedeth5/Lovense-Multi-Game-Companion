@@ -118,6 +118,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 
 | FTNZB-SRC-003.a | COMPLETE_FOR_TECHNICAL_DOCUMENTATION | VERIFIED repository readback | EXTERNAL + DERIVATION | Provider privacy/lifecycle/version constraints and proposed retention/version metadata documented; runtime/storage/deletion tests NOT_RUN; rights UNKNOWN / DEFERRED | FTNZB-ARCH-002 |
+| FTNZB-ARCH-004 | CLAIMED / AWAITING APPROACH SELECTION | VERIFIED repository orientation; contract NOT_AUTHORED | EXTERNAL + DEFINITION (approach pending) | Official Fortnite GEP catalog inspected; taxonomy design alternatives recorded in Run 2 / Global Cycle 88 / Turn 5 handoff and ARCH-AUDIT-2026-12-14-FTNZB-008. No event allowlist accepted, no contract artifact, no runtime/test evidence. | User selects/approves layered privacy-minimizing approach, then define versioned taxonomy and unknown handling |
 
 
 ## Recursive checklist audit — Run 2 / Global Cycle 87 / Turn 1
@@ -256,3 +257,14 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **FTNZB-ARCH-003:** checked; contract v1.0.0, NEE-01..NEE-20 design cases, research intake and adaptation records, and exact fetch-back receipts linked in handoff.
 - **Module state:** NOT_COMPLETE; 30 unchecked rows remain. Runtime, provider, bridge, policy, retention, and joint-verification work remains open/deferred/NOT_RUN.
 - **Next candidate:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's dependency/priority check.
+
+
+## Run 2 / Global Cycle 88 / Turn 5 — FTNZB-ARCH-004 approach selection pending
+
+- Claim FTNZB-ARCH-004-TAXONOMY-001 recorded in shared queue before taxonomy authoring; preliminary orientation before claim disclosed.
+- First eligible checklist item confirmed: FTNZB-ARCH-004. ARCH-001/002/003 checked; prior source-health and rights blockers remain blocked/deferred and are not bypassed.
+- Official Fortnite GEP feature catalog inspected. Current source documents build_mode values Zero/Build since GEP 298.0, matchStart/matchEnd, local-player event definitions, and rotating playlist values. Provider catalog also exposes identifiers, roster, message-feed, location, and other fields excluded from default normalized taxonomy on minimization grounds.
+- Three approaches considered: (A) mirror the provider catalog; (B) narrow fixed core event set; (C) layered allowlist with mode/lifecycle core, bounded local-player outcomes, and separately gated non-routable context. Recommend C; no user approval yet.
+- No taxonomy contract, source-field allowlist, implementation, or tests authored. No checklist checkbox advanced.
+- Evidence: EXTERNAL source inspection + DEFINITION/DERIVATION proposal only. Rights UNKNOWN/DEFERRED; live operation NOT_RUN/NOT_AUTHORIZED.
+- Next: await user selection/approval; then write one versioned taxonomy contract with deterministic unknown/conflict/staleness cases.
