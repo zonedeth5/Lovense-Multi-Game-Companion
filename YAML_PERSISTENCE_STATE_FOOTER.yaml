@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 89
-  turn: "1"
-  current_step: "Run 2 / Global Cycle 89 / Turn 1: FTNZB-ARCH-006.a offline bridge-adapter compatibility gap assessment v0.1.0; exact readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK; full adapter compatibility BLOCKED pending TASK-CORE-002"
-  status: "ARCH006_A_GAP_ASSESSMENT_COMPLETE; ARCH006_PARENT_OPEN_BLOCKED_PENDING_TASK_CORE_002; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; RUNTIME_AND_LIVE_VALIDATION_NOT_RUN"
+  turn: "2"
+  current_step: "Run 2 / Global Cycle 89 / Turn 2: FTNZB-FEAT-001.a offline session/match lifecycle contract v0.1.0; exact readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK; parent feature implementation/tests remain open"
+  status: "FEAT001_A_CONTRACT_DEFINITION_COMPLETE; FEAT001_PARENT_OPEN; ARCH006_B_BLOCKED_PENDING_TASK_CORE_002_AND_TASK_CORE_001_D; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; RUNTIME_AND_LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -2116,3 +2116,52 @@ yaml_persistence_state_footer:
     measured_overhead: "NOT_MEASURED; documentation-only change; no runtime stage, queue, payload copy, network call, bridge hop, or device path added."
     yaml_validation: "STRUCTURAL_TEXT_CHECK_ONLY; independent YAML parser NOT_RUN."
     next_action: "FTNZB-FEAT-001 — define session/match lifecycle behavior offline, subject to next turn dependency check."
+
+  turn_9_closeout:
+    run: 2
+    cycle: 89
+    turn: "2"
+    task_id: "FTNZB-FEAT-001-LIFECYCLE-001"
+    task_status: "COMPLETE_FOR_OFFLINE_LIFECYCLE_DEFINITION; CLAIM_RELEASED; PARENT_OPEN"
+    artifact: "modules/fortnite-zero-build/architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md; v0.1.0; blob 046e7a025874e83185c65cdd8a94f7cf50f455bc"
+    design: "Separates app instance, provider connection generation, feature subscription generation, mode evidence generation, and local match epoch; defines mode-gated matchStart, matchEnd barrier, late-start ambiguity, reconnect invalidation, old-generation rejection, gap latch/recovery, and no command/authorization/target mapping."
+    acceptance: "24 deterministic acceptance/falsifier specifications documented; NOT_RUN."
+    research: "Official Overwolf Fortnite and GEP docs retrieved 2026-12-14; discrete events not stored, listener required, late registration can cause missing/unreliable events; no suitable full-text arXiv paper identified for this provider-specific lifecycle task."
+    adaptation: "FTNZB-ADAPT-2026-12-14-003; DERIVATION / PROPOSED; not promoted; ledger blob d0669244abf1261f4af6e7a1ae7049a9b838c263"
+    architecture_audit: "ARCH-AUDIT-2026-12-14-FTNZB-CYCLE89-TURN2; STATIC_REVIEW; measured overhead NOT_MEASURED; ledger blob 3b1f1642130b79f41baa97e1777181121404cd6d"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE89-TURN2-001"
+      result: "PASS_WITH_OPEN_WORK"
+      total: 66
+      checked: 37
+      unchecked: 29
+      duplicate_ids: 0
+      orphan_subtasks: 0
+      checked_parents_with_open_descendants: 0
+      child_before_parent_order_violations: 0
+      feature001_parent: "UNCHECKED"
+      feature001_a: "CHECKED_FOR_OFFLINE_CONTRACT_DEFINITION_ONLY"
+      arch006_b: "UNCHECKED_BLOCKED"
+      module_status: "NOT_COMPLETE"
+    changed_paths:
+      contract: "modules/fortnite-zero-build/architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md; blob 046e7a025874e83185c65cdd8a94f7cf50f455bc"
+      queue: "docs/governance/OUTSTANDING_TASKS.md; blob cce69d15c0b7b3917238e43892c7923a2a88b0e1"
+      adaptation_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; blob d0669244abf1261f4af6e7a1ae7049a9b838c263"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 3b1f1642130b79f41baa97e1777181121404cd6d"
+      checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md; blob b2c8697a7f3058b96129d7d080ba46b7d94b15b2"
+      handoff: "modules/fortnite-zero-build/TASK_HANDOFF.md; blob 6d3e23ee46555ca18eb92cf43e2bc4c945b60271"
+    commits:
+      queue_claim: "38c898d070310acea7f1b6be5c347e28320e9d9c"
+      contract: "da3ab649e6d7b9b9d65bc5580ca5592caf19d3f3"
+      queue_disposition: "cce05d8e51f83b0ff15d1de37b09f6f2b4884921"
+      adaptation: "ad88b1aaa62e2f5a8d9e7fa0752a590b1aef6702"
+      architecture_audit: "e0cd8f3ec0dcac75b2a47a21cde3e25490e05a33"
+      checklist_child: "774666ba4f7a5721db8daf5922a23f27429eb8ee"
+      handoff: "33176963956602dd85325606ab9f4c3c5d933b57"
+      checklist_recursive_audit: "26708d713bd60c8dbccd91921c5a1b01cd47e7bb"
+    evidence: "DEFINITION + DERIVATION + EXTERNAL; exact repository readbacks VERIFIED; runtime implementation, validator/fixtures, provider/game/account/network/bridge/device operations NOT_RUN."
+    safety: "Offline documentation only; no live provider/game/account/network/bridge/device operation; no device actuation."
+    rights: "UNKNOWN; review DEFERRED per user instruction; no clearance or live-use permission inferred."
+    measured_overhead: "NOT_MEASURED; documentation-only contract and ledger changes; no runtime stage, queue, polling, payload copy, network call, bridge hop, or device path added."
+    yaml_validation: "STRUCTURAL_TEXT_CHECK_ONLY; independent YAML parser NOT_RUN."
+    next_action: "Check shared queue and dependencies; proceed with the next highest-priority eligible unchecked item. FTNZB-ARCH-006.b remains blocked until TASK-CORE-002 and TASK-CORE-001-D are complete."
