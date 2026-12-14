@@ -1018,3 +1018,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Gap:** no standalone versioned raw-observation provenance envelope has yet been defined. Keep observation provenance separate from normalized event semantics; avoid duplicating lifecycle-state authority or persisting raw provider payloads.
 - **Status:** CLAIMED / AWAITING DESIGN APPROACH CONFIRMATION; no schema artifact authored and no checklist checkbox advanced in this progress update.
 - **Next:** user confirms the recommended nested, metadata-only provenance envelope; then author one versioned schema/design artifact and deterministic acceptance cases.
+
+
+### FTNZB-ARCH-002-PROVENANCE-001 completion — Run 2 / Global Cycle 88 / Turn 2
+
+- **Decision:** user approved the nested metadata-only envelope and immutable provenance rule; corrections are new linked records, not in-place edits.
+- **Artifact:** `modules/fortnite-zero-build/architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md`, contract v1.0.0; 15 deterministic acceptance/falsifier cases documented.
+- **Design boundaries:** immutable `provenance`; optional normalized `event`; authoritative `lifecycle_ref`; independent retention/policy `handling`. Source and adapter versions, source and monotonic receive times, clock domains, generation, evidence status, and explicit unknown states are separated.
+- **Privacy:** metadata only; raw provider payloads, credentials/tokens, player identifiers, rosters, unrelated personal data, and unredacted provider messages excluded.
+- **Evidence:** artifact creation and exact GitHub fetch-back VERIFIED. Acceptance cases are definitions only; execution NOT_RUN. No runtime implementation, provider/game/account access, bridge/device operation, or live validation.
+- **Claim disposition:** bounded design deliverable complete; release this claim. FTNZB-ARCH-002 checklist parent remains unchecked pending the remaining schema validation/fixture acceptance requirements if separately required by the checklist. No runtime completion implied.
+- **Rights/policy:** UNKNOWN / DEFERRED; no clearance inferred.
