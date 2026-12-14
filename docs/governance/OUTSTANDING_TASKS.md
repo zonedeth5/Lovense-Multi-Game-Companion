@@ -1073,3 +1073,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Bounded outcome:** create a dedicated append-only source/intake ledger with stable claim IDs and required provenance fields; migrate no historical content destructively; link source register, source notes, adaptations, and promoted claims; define a one-time index/reconciliation plan.
 - **Dependency:** complete FTNZB-ARCH-003 turn without expanding its scope; then claim this bootstrap as a separate bounded task.
 - **Status:** READY_AFTER_CURRENT_TURN; not claimed in this turn.
+
+
+### FTNZB-ARCH-003-EVENT-ENVELOPE-001 disposition — Run 2 / Global Cycle 88 / Turn 4
+
+- **Status:** COMPLETE_FOR_CONTRACT_DEFINITION; claim released. This is not runtime implementation or module completion.
+- **Artifact:** `modules/fortnite-zero-build/architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md`, contract v1.0.0; 20 deterministic acceptance/falsifier specifications NEE-01..NEE-20.
+- **Research intake:** complete full-text arXiv PDF 2104.01146v1 inspected (20 pages); published Journal of Systems and Software 178 (2021), article 110970, DOI 10.1016/j.jss.2021.110970. Intake note FTNZB-LIT-001 created; source register pointer added; adaptation FTNZB-ADAPT-2026-12-14-001 appended. No promotion.
+- **Contract decisions:** explicit semantic version and event type; immutable observation reference; conditional provider lifecycle reference; Zero Build confirmation required; event time uncertainty distinct from source/monotonic receive time; confidence/evidence unknowns explicit; minimized allow-listed payload; independent policy/consent/authorization references; append-only correction linkage; opaque abstention for unsupported major versions/types.
+- **Readback:** envelope artifact and research note exact fetch-back verified; queue claim and source/adaptation/architecture artifacts are being recorded with exact readbacks in this turn.
+- **Evidence:** DEFINITION + DERIVATION + EXTERNAL. Contract definition/readback VERIFIED; acceptance cases are specifications only; validator execution NOT_RUN; runtime/provider/game/account/bridge/device/live checks NOT_RUN.
+- **Limitations:** no event taxonomy (FTNZB-ARCH-004), ordering/dedup/buffering (FTNZB-ARCH-005), bridge compatibility (FTNZB-ARCH-006), runtime mapper, persistence, retention enforcement, or performance measurement. Rights/policy UNKNOWN / DEFERRED.
+- **Next:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's eligibility/dependency check.
