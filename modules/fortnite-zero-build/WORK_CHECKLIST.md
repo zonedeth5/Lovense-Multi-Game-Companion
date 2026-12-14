@@ -294,3 +294,18 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Not claimed:** validator execution, runtime subscription, current provider health, local client mapping, event delivery, performance, retention enforcement, bridge compatibility, live use, or device behavior.
 - **Rights/policy:** UNKNOWN / DEFERRED; no clearance or permission inferred.
 - **Next:** FTNZB-ARCH-005.
+
+
+## Recursive checklist audit — Run 2 / Global Cycle 88 / Turn 6
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN6-004.
+- **Timing:** second-to-last action of this turn; full checklist tree inspected after all task artifacts and linked records were updated.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** all Tier 1–3 checklist rows; stable IDs/order; parent-child links; duplicate/orphan detection; checkbox consistency; FTNZB-ARCH-004 acceptance evidence and artifact readbacks; queue/handoff/architecture-audit linkage; remaining blockers and next eligible item.
+- **Counts:** 63 checkbox rows; 34 checked; 29 unchecked.
+- **Structural checks:** duplicate IDs 0; orphan subtasks 0; checked parents with open descendants 0. Three incomplete parents (FTNZB-SRC-002, FTNZB-SRC-002.e, FTNZB-SRC-003) have completed children alongside remaining open work; they correctly remain unchecked.
+- **Current item:** FTNZB-ARCH-004 checked only for the bounded offline taxonomy-contract definition; both v1.0.0 artifacts fetched back exactly. Contract cases are specifications, not executed tests.
+- **Readback/linkage:** catalog mirror blob `436416bc8418c0f452ef942f7284789b06b740fc`; taxonomy blob `720b688ca1b4607775a518a3170ccf962eda6f52`; queue, handoff, architecture audit, and checklist updates fetched back from `community-development`.
+- **Earlier blockers retained:** FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights portion of SRC-003 UNKNOWN / DEFERRED.
+- **Module status:** NOT_COMPLETE. Provider/runtime/game/account/bridge/device validation NOT_RUN; rights UNKNOWN / DEFERRED.
+- **Next eligible independent item:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering, subject to next turn's queue/dependency check.
