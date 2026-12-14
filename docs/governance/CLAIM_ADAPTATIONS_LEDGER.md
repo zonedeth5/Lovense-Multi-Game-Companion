@@ -330,3 +330,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Current implementation:** 23 deterministic tests pass for the current pure reference model. No PSMT generator, transition coverage matrix, mutation campaign, or project-specific defect experiment was implemented in this turn.
 - **Evidence:** EXTERNAL + DERIVATION/PROPOSED; no empirical transfer or promotion.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION.
+
+### FTNZB-ADAPT-2026-12-14-005 — Concise lifecycle status projection
+
+- **Origin:** Run 2 / Global Cycle 90 / Turn 2; FTNZB-FEAT-001-STATUS-PROJECTION-001.
+- **Source claim:** FTNZB-LIT-004; full-text intake `modules/fortnite-zero-build/sources/FTNZB-LIT-004-HUMAN-TRUST-TRANSPARENCY-2026-12-14.md`.
+- **External source:** Akash et al., “Human Trust-based Feedback Control,” arXiv:2006.16353v1 (2020). Preprint says accepted for IEEE Control Systems Magazine; final bibliographic details not independently confirmed.
+- **Source-domain finding:** transparency can help users make informed decisions but can also increase workload; best level depends on context and modeled trust/workload. Study was a simulated reconnaissance decision-aid with 221 participants, 25 removed as response-time outliers, and fixed transparency conditions used for model parameterization.
+- **Project adaptation (DERIVATION / PROPOSED, partially implemented offline):** provide one explicit lifecycle/source state, short reason, and recovery hint. Fail closed: source faults, missing subscription, event gaps, stale/conflicting mode, or ambiguous epoch mask active status. Only the existing lifecycle admission predicate can project MATCH_ACTIVE. No adaptive disclosure, inferred user trust/workload, or extra telemetry.
+- **Expected benefit:** users are less likely to interpret silence, stale events, or partial connectivity as a confirmed active match; status remains low-volume and actionable only as information.
+- **Risks/counterevidence:** warnings may be overlooked or over-notify; excessive detail may increase workload; a status projection cannot ensure that users understand it. No UI usability/accessibility study was run.
+- **Acceptance/falsifiers:** deterministic state matrix; active display must imply `observation_eligible=True`; every degraded/unknown state must show a reason and non-executable recovery hint; no command/target/authorization/bridge/device fields. User study and actual UI integration remain future work.
+- **Implementation evidence:** `poc/session-match-lifecycle/status_projection.py` and `test_status_projection.py`; 15/15 offline tests pass. Exact committed file blobs read back. This validates only the projection function, not a graphical UI or user comprehension.
+- **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; product transfer remains unvalidated.
