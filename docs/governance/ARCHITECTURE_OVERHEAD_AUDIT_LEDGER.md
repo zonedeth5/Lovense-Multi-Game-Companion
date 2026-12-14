@@ -652,3 +652,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + EXTERNAL + DEFINITION/DERIVATION. Acceptance/falsifier cases are specified but NOT_RUN.
 - **Disposition:** documentation contract definition complete for FTNZB-ARCH-004; no runtime implementation or policy approval. Rights UNKNOWN / DEFERRED.
 - **Next:** FTNZB-ARCH-005 — ordering, deduplication, timestamp uncertainty, and buffering.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-010 — Event ordering, deduplication, timestamp uncertainty, and buffering
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 88 / Turn 7; branch `community-development`.
+- **Scope:** ARCH-001 lifecycle + ARCH-002 provenance + ARCH-003 normalized envelope + ARCH-004 taxonomy -> ARCH-005 event order/identity/time/buffer contract.
+- **Artifacts:** `EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md`; `FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md`; adaptation `FTNZB-ADAPT-2026-12-14-002`.
+- **Finding:** current retrieved GEP docs do not establish source event sequence/time, watermark, unique event ID, or delivery guarantee. Local collector ordinals and monotonic receive clocks can establish ingestion order only. Source event time remains UNKNOWN; cross-clock and overlapping-uncertainty order remains partial/unknown. Stable observation identity supports local idempotency; content-only dedup is unsafe. Bounded transient FIFO plus a latched overflow gap is the conservative contract.
+- **Structural overhead:** documentation/research/adaptation artifacts only; no runtime queue, event store, disk persistence, subscription, network call, bridge hop, or device path. Future offline fixtures and measured buffer configuration add test/benchmark work.
+- **Measured overhead:** NOT_MEASURED. No runtime latency, CPU, memory, storage, queue-depth, or event-loss benchmark executed.
+- **Risks/falsifiers:** conservative abstention may suppress valid actions; local arrival order can differ from source occurrence order; buffer limits remain intentionally unconfigured; any provider revision exposing source timestamps/sequence/delivery guarantees requires contract review; any duplicate legitimate event suppressed by content, unbounded queue, or route after overflow falsifies the design.
+- **Evidence:** EXTERNAL + DEFINITION/DERIVATION; full-text literature intake recorded; 25 acceptance/falsifier cases are specifications only and NOT_RUN.
+- **Disposition:** FTNZB-ARCH-005 complete for offline contract definition; implementation/validation remain open. Rights UNKNOWN / DEFERRED.
+- **Next:** FTNZB-ARCH-006 — shared bridge adapter compatibility, after queue/dependency check.
