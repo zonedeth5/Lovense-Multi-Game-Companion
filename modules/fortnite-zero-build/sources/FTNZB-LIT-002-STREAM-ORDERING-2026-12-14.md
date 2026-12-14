@@ -1,6 +1,7 @@
 # FTNZB-LIT-002 — Stream Ordering, Timeliness, and Buffering
 
 **Intake ID:** FTNZB-LIT-002  
+**Record version:** 1.0.0  
 **Retrieved:** 2026-12-14  
 **Source type:** Peer-reviewed journal survey; full text inspected  
 **Evidence class:** EXTERNAL  
