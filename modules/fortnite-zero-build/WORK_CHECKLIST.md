@@ -56,6 +56,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 ### C. Features and UX
 - [ ] FTNZB-FEAT-001 Session/match lifecycle.
   - [x] FTNZB-FEAT-001.a Define offline session/match lifecycle state machine and transition contract. Evidence: architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md v0.1.0; blob 046e7a025874e83185c65cdd8a94f7cf50f455bc; exact fetch-back verified. 24 deterministic acceptance/falsifier specifications documented; NOT_RUN. Runtime implementation, provider/game/account/bridge/device validation NOT_RUN.
+  - [x] FTNZB-FEAT-001.b Implement pure offline lifecycle reference model and deterministic tests. Evidence: poc/session-match-lifecycle/lifecycle_model.py (blob fe1069478b8b6390baaecafbb26a4a37e5a63e4e); test_lifecycle_model.py (blob c0a4047bb72ce43c369427997cea018408f1b2f0); 23/23 standard-library tests PASS; exact Git blob IDs match local test-run files.
+  - [ ] FTNZB-FEAT-001.c Integrate lifecycle state into user-visible degraded/unknown status and reliability handling; keep all bridge/command authority in core. Dependency: offline lifecycle model and future UI/reliability contracts; no live provider/game/account/bridge/device operation.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
@@ -346,3 +348,12 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Observed:** 66 checkbox rows; 37 checked; 29 unchecked; duplicate IDs 0; orphan children 0; checked parents with open descendants 0; child-before-parent ordering violations 0.
 - **Result:** PASS_WITH_OPEN_WORK. FTNZB-FEAT-001.a is checked for offline contract-definition acceptance only. Parent FTNZB-FEAT-001 remains unchecked; runtime implementation, offline transition tests, and UI/reliability work remain open. FTNZB-ARCH-006.b remains blocked on TASK-CORE-002 and TASK-CORE-001-D.
 - **Evidence:** full checklist parsed from current `community-development` branch; audit is structural repository inspection, not runtime/test evidence.
+
+
+## Run 2 / Global Cycle 90 / Turn 1 — FTNZB-FEAT-001.b offline lifecycle model/tests
+
+- **Claim:** FTNZB-FEAT-001-LIFECYCLE-TEST-001 was appended to the shared queue before implementation; claim released after exact-commit test acceptance.
+- **Artifacts:** `poc/session-match-lifecycle/lifecycle_model.py`, `test_lifecycle_model.py`, and `FTNZB-FEAT-001-LIFECYCLE-TEST-RESULTS-2026-12-14.md`; full-text intake `sources/FTNZB-LIT-003-FSM-TEST-PATHS-2026-12-14.md`.
+- **Acceptance:** 23/23 deterministic standard-library tests passed. GitHub fetch-back blob IDs match local `git hash-object` identities for both code files. No provider/runtime/bridge/device integration or live validation.
+- **Evidence:** VERIFIED repository bytes and synthetic test execution; DEFINITION/DERIVATION model; EXTERNAL full-text FSM testing source. Rights UNKNOWN / DEFERRED.
+- **Disposition:** child .b checked for offline reference-model/test scope only. Parent FTNZB-FEAT-001 remains unchecked because .c UI/reliability integration and any further required descendants remain open.
