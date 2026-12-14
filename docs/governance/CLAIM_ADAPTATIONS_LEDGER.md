@@ -302,3 +302,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL source-domain evidence + DERIVATION; contract/readback VERIFIED. Offline validator execution, project-specific behavior, and runtime/performance NOT_RUN.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic or empirical acceptance tests executed. No promoted-claims ledger entry created.
 - **Policy/safety:** offline documentation only; rights UNKNOWN/DEFERRED; no live-use or bridge/device permission inferred.
+
+
+### FTNZB-ADAPT-2026-12-14-003 — Separate provider generation from match epoch
+- **Origin:** FTNZB-FEAT-001-LIFECYCLE-001; Run 2 / Global Cycle 89 / Turn 2.
+- **Source claims:** Overwolf GEP documents transient listener-delivered game events, persistent/queryable Game Info, required-feature registration, and increased missing/unreliable event risk when registration occurs late; Fortnite catalog documents matchStart/matchEnd and Zero Build mode evidence. Sources retrieved 2026-12-14: https://dev.overwolf.com/ow-native/live-game-data-gep/live-game-data-gep-intro/ and https://dev.overwolf.com/ow-native/live-game-data-gep/supported-games/fortnite/.
+- **Observed design problem:** a single generic session identifier can conflate application lifetime, provider transport reconnect, feature registration, mode evidence, and actual match lifecycle; late registration means a current state snapshot cannot recreate lost discrete events.
+- **Adaptation (DERIVATION / PROPOSED):** maintain independent app-instance, provider-connection-generation, feature-subscription-generation, mode-evidence-generation, and local match-epoch identities. Require current-generation subscription and fresh positive Zero Build evidence before accepting matchStart; close the epoch at matchEnd; invalidate it on reconnect, stale/conflicting mode evidence, or event-gap detection; never infer a missed matchStart or backfill transient events from persistent Game Info.
+- **Expected benefit:** prevent stale callbacks and late-start uncertainty from being mistaken for current match evidence; avoid cross-match event leakage.
+- **Risks/counterexamples:** conservative epoch invalidation can discard valid late events; provider may later document stable match identity/replay features that permit stronger correlation, but none are adopted here.
+- **Falsifiers:** stale-generation callback changes current match state; event is routed without fresh mode/subscription/provenance; match epoch survives reconnect; missing matchStart is inferred from a current snapshot; or a lifecycle transition creates command/authorization/target state.
+- **Artifact:** modules/fortnite-zero-build/architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md.
+- **Evidence:** EXTERNAL official documentation + DERIVATION; repository readback VERIFIED; implementation and offline transition tests NOT_RUN.
+- **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; no project-specific synthetic/empirical acceptance tests executed. No promoted-claims ledger entry.
