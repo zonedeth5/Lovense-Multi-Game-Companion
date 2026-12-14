@@ -224,3 +224,20 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Evidence:** DEFINITION + DERIVATION + EXTERNAL; contract and readback VERIFIED. Acceptance cases NOT_RUN; runtime, provider, game/account, bridge/device, live behavior, and performance NOT_RUN.
 - **Rights/policy:** UNKNOWN / DEFERRED per user instruction; no clearance or live-use permission inferred.
 - **Next:** FTNZB-ARCH-004 event taxonomy and unknown handling, after next turn's ordering/dependency check.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN4-001
+
+- **Timing:** second-to-last action, Run 2 / Global Cycle 88 / Turn 4.
+- **Result:** FAIL_REQUIRES_REVIEW.
+- **Scope:** full Tier 1–3 module checklist; all checkbox rows, stable IDs, ordering, hierarchy, parent/child consistency, and this turn's FTNZB-ARCH-003 evidence/queue/handoff linkage.
+- **Counts:** 63 checkbox rows; 33 checked; 30 unchecked.
+- **Duplicate IDs:** [{"id":"FTNZB-OUT-001.","n":3},{"id":"FTNZB-OUT-002.","n":5},{"id":"FTNZB-OUT-003.","n":4},{"id":"FTNZB-SRC-001.","n":6},{"id":"FTNZB-SRC-002.","n":8}].
+- **Orphan child IDs:** 0.
+- **Checked parents with open descendants:** 0.
+- **FTNZB-ARCH-003:** checked; v1.0.0 contract, NEE-01..NEE-20 specifications, full-text research note, adaptation record, and exact fetch-back receipts linked in the turn handoff. Runtime/validator execution NOT_RUN.
+- **Queue integrity:** FTNZB-ARCH-003-EVENT-ENVELOPE-001 claim released after bounded contract definition; FTNZB-CLAIM-LEDGER-BOOTSTRAP-001 remains queued and unclaimed.
+- **Earlier blockers/deferred work:** FTNZB-SRC-002.e.b remains BLOCKED/NOT_RETRIEVED; .f remains NOT_AUTHORIZED; FTNZB-POL-001 and rights portion of FTNZB-SRC-003 remain DEFERRED/UNKNOWN.
+- **Historical integrity:** no existing checklist IDs, wording, ordering, or prior evidence records deleted or rewritten; only FTNZB-ARCH-003 checkbox transitioned unchecked-to-checked and a dated audit receipt was appended.
+- **Module state:** NOT_COMPLETE; 30 checklist rows remain unchecked; policy, implementation, runtime, provider, bridge, retention, and joint-verification work remains open/deferred/NOT_RUN.
+- **Next eligible candidate:** FTNZB-ARCH-004 — define Zero Build-specific event taxonomy and unknown handling, subject to next turn's priority/dependency check.
