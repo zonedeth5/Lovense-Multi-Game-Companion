@@ -168,3 +168,20 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Coverage:** 15 deterministic acceptance/falsifier cases P01–P15; privacy exclusions; source/adapter version distinction; source/monotonic time separation; clock-domain and generation checks; explicit unknown/fail-closed behavior.
 - **Evidence:** DEFINITION + DERIVATION; exact GitHub fetch-back verified. Tests NOT_RUN; no runtime or live verification.
 - **Next:** add executable offline schema/fixture validation as a bounded follow-up or continue with FTNZB-ARCH-003 only after this checklist item's acceptance gate is satisfied.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN2-001
+
+- **Timing:** second-to-last action, Run 2 / Global Cycle 88 / Turn 2.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** full Tier 1–3 checklist tree after adding FTNZB-ARCH-002 design progress; stable IDs, hierarchy, checked states, parent/child consistency, and artifact/queue linkage.
+- **Counts:** 62 checkbox rows; 30 checked; 32 unchecked.
+- **Duplicate checklist IDs:** none.
+- **Orphan child IDs:** none.
+- **Checked parents with open descendants:** none.
+- **FTNZB-ARCH-002:** remains unchecked; design artifact exists and is fetched back, but schema/fixture execution and remaining acceptance are NOT_RUN.
+- **Claim:** FTNZB-ARCH-002-PROVENANCE-001 design slice recorded complete/released in the queue; no runtime completion implied.
+- **Artifact integrity:** schema v1.0.0, queue completion, checklist progress, handoff, and architecture audit all fetched from community-development after their writes; exact blobs recorded in handoff/audit entries.
+- **Historical integrity:** no checklist checkbox, ID, wording, or ordering changed; only additive progress and audit records appended.
+- **Module state:** NOT_COMPLETE. Policy/rights review remains UNKNOWN/DEFERRED; live provider/game/account/bridge/device validation NOT_RUN.
+- **Next bounded action:** implement and execute isolated offline schema validation/fixtures for P01–P15; only then reassess FTNZB-ARCH-002 acceptance.
