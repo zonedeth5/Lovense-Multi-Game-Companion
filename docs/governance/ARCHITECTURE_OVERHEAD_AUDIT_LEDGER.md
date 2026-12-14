@@ -596,3 +596,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Privacy:** metadata-only schema explicitly excludes raw payload, credentials/tokens, player identifiers, rosters, unrelated personal data, and unredacted provider messages.
 - **Disposition:** retain design as v1.0.0 definition; do not claim runtime efficiency or acceptance. Next measurement/verification is deterministic offline schema and fixture execution.
 - **Follow-up:** FTNZB-ARCH-002 offline validator/fixtures; checklist remains unchecked pending its full acceptance gate.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-006 — Offline provenance validator and fixtures
+
+- Run/cycle/turn: Run 2 / Global Cycle 88 / Turn 3; branch community-development.
+- Scope: provenance schema v1.0.0 -> standard-library validator -> deterministic fixtures P01–P15 -> raw result and hash manifest -> checklist/queue/handoff.
+- Classification: STATIC_REVIEW + SYNTHETIC_EXECUTION. No runtime provider integration or live operation.
+- Measured result: 15/15 deterministic unit tests passed, 0 failed. Execution time shown in raw output is a local test-run duration, not an end-to-end performance benchmark.
+- Architecture findings: one validator module plus unittest suite and runner creates three code artifacts plus evidence/README. This is a modest additional maintenance surface but avoids a runtime dependency and keeps provider integration outside the offline validation loop. No comparative benchmark exists.
+- Failure coverage: required fields, provider/adapter version separation, source/receive time separation, uncertainty, lifecycle generation equality, monotonic clock domains, unknown evidence/policy, unsupported major version, sensitive field rejection, correction linkage, duplicate IDs, and invalid numeric fields. P09 additionally checks that unsupported schema handling cannot bypass privacy rejection.
+- Residual gaps: helper-level correction validation does not prove immutable storage; SESSION_ONLY retention is metadata, not runtime-enforced deletion; no persistence adapter or provider integration is present. These are not claimed as passed.
+- Measured overhead unavailable: memory, CPU, storage, adapter latency, serialization, and end-to-end processing remain NOT_MEASURED.
+- Disposition: accept synthetic validator evidence for FTNZB-ARCH-002 offline design acceptance; do not infer provider, live, policy, or retention behavior.
+- Next: FTNZB-ARCH-003 normalized event envelope; preserve separation from provenance and lifecycle authority.
