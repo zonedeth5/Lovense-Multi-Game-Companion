@@ -1029,3 +1029,15 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Evidence:** artifact creation and exact GitHub fetch-back VERIFIED. Acceptance cases are definitions only; execution NOT_RUN. No runtime implementation, provider/game/account access, bridge/device operation, or live validation.
 - **Claim disposition:** bounded design deliverable complete; release this claim. FTNZB-ARCH-002 checklist parent remains unchecked pending the remaining schema validation/fixture acceptance requirements if separately required by the checklist. No runtime completion implied.
 - **Rights/policy:** UNKNOWN / DEFERRED; no clearance inferred.
+
+
+### FTNZB-ARCH-002.a — offline provenance validator and deterministic fixtures — CLAIMED
+
+- **Run:** Run 2 / Global Cycle 88 / Turn 3; manual inline continuation; authenticated GitHub identity zonedeth5; no scheduled automation ID asserted.
+- **Parent:** FTNZB-ARCH-002.
+- **Scope:** implement a standard-library-only Python validator for the v1.0.0 metadata envelope; create deterministic synthetic fixtures/tests for P01–P15; execute the suite offline; preserve raw test output and exact source/test blobs. No provider, game, account, bridge, network, or device access.
+- **Expected artifacts:** validator module, unittest suite, runner/fixture data, raw execution result.
+- **Acceptance:** all 15 cases represented; valid record accepted; malformed/mismatched/sensitive/unknown cases fail closed as specified; source/adapter and source/receive time distinctions enforced; generation equality; monotonic clock-domain comparisons; correction lineage and duplicate ID protection; no external dependencies; deterministic repeatable execution; exact GitHub fetch-back.
+- **Dependencies:** FTNZB-ARCH-002 provenance schema v1.0.0; provider lifecycle contract v1.0.0; module governance v1.1 §§5–8.
+- **Evidence target:** SYNTHETICALLY_CHECKED only; no empirical/live claim.
+- **Status:** CLAIMED; implementation not yet executed.
