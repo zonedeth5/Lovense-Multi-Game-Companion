@@ -1099,3 +1099,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Orientation note:** current branch, checklist, queue, footer, handoff, feature inventory, normalized-event envelope, provenance/lifecycle contracts, source inventory, and technical privacy assessment were inspected before claim; official Overwolf Fortnite documentation was also searched. This preliminary orientation preceded the queue claim and is disclosed rather than backdated.
 - **Safety:** documentation only; no provider/client/game/account/network/bridge/device operation. Rights remain UNKNOWN / DEFERRED; no live-use permission inferred.
 - **Status:** CLAIMED / AWAITING APPROACH SELECTION; no taxonomy contract authored.
+
+
+### FTNZB-ARCH-004-TAXONOMY-001 progress — Run 2 / Global Cycle 88 / Turn 5
+
+- **Current source:** Overwolf Developers, Fortnite supported-game GEP page, https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/fortnite/; dynamic documentation retrieved 2026-12-14; no immutable page revision exposed. It lists game_info.build_mode values Zero/Build since GEP 298.0, matchStart/matchEnd, local-player event semantics, and mode/playlist examples. Playlist values may rotate with patches/seasons.
+- **Approaches considered:** A) mirror the provider's broad feature catalog (rejected as default due to excess fields, privacy surface, and mode-semantic drift); B) narrow fixed core (low exposure but may omit useful user-directed events); C) layered allowlist (recommended): mandatory Zero Build identity and match lifecycle; bounded local-player outcomes; optional context separately gated and non-routable until justified.
+- **Proposed unknown rules:** missing/stale/conflicting mode evidence, unsupported feature version, unknown playlist, unknown event type, or invalid lifecycle/provenance reference => preserve safe provenance and abstain; never infer Zero Build from generic solo/duo/squad, title_mnemonic, Creative, map, kills, or roster.
+- **Default exclusions:** player/account/session/party identifiers, roster, message-feed text, location, skirmish, bus-line data, and unrelated fields. Raw GEP payload logging/persistence remains prohibited by project design and Overwolf guidance.
+- **Recommendation:** approach C. Await user approval before authoring the taxonomy contract; no event list or semantic routing behavior has been committed.
+- **Status:** CLAIMED / AWAITING APPROACH SELECTION. No tests or runtime operations.
