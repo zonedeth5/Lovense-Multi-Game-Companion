@@ -131,3 +131,12 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **New child:** FTNZB-SRC-003.a checked only for its bounded technical documentation acceptance; parent remains open.
 - **Next independent eligible item:** FTNZB-ARCH-002 — define raw observation provenance schema offline after preserving the earlier source/rights blockers.
 - **Module state:** NOT_COMPLETE; live provider health, runtime mapping, app retention implementation/tests, bridge compatibility, policy, and joint verification remain open or deferred.
+
+
+## Run 2 / Global Cycle 88 / Turn 1 — FTNZB-ARCH-002 claim/progress
+
+- **Claim:** FTNZB-ARCH-002-PROVENANCE-001; queue claim fetched back exactly before schema authoring.
+- **Status:** IN_PROGRESS / AWAITING DESIGN APPROACH CONFIRMATION. The checklist checkbox remains unchecked.
+- **Selection order:** first independent eligible item after recorded blockers/deferred items FTNZB-SRC-002.e.b, FTNZB-SRC-002.f, FTNZB-POL-001, and the incomplete FTNZB-SRC-003 parent.
+- **Existing design basis:** lifecycle contract §5 and module governance §6 already define overlapping provenance requirements; the new schema must be additive and must not create a second lifecycle authority or collapse provenance into normalized event meaning.
+- **Jumpstart:** JUMPSTART-2026-12-13-01 already recorded; not repeated.
