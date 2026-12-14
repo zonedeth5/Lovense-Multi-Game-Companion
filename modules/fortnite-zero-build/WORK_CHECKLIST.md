@@ -49,7 +49,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [x] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact. Evidence: poc/provenance-validation/; 15/15 deterministic tests PASS; raw result and SHA-256 manifest retained; exact GitHub fetch-back verified.
 - [x] FTNZB-ARCH-003 Define normalized event envelope and version. Evidence: architecture/contracts/NORMALIZED_EVENT_ENVELOPE_v1.0.md v1.0.0; 20 deterministic acceptance/falsifier specifications NEE-01–NEE-20; full-text research intake FTNZB-LIT-001 and adaptation FTNZB-ADAPT-2026-12-14-001; exact GitHub fetch-back verified. Runtime validator/integration NOT_RUN.
 - [x] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
-- [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
+- [x] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering. Evidence: architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md; 25 deterministic acceptance/falsifier specifications; FTNZB-LIT-002 full-text research intake and FTNZB-ADAPT-2026-12-14-002; exact GitHub fetch-back verified. Validator/runtime/load tests NOT_RUN.
 - [ ] FTNZB-ARCH-006 Verify shared bridge adapter compatibility.
 ### C. Features and UX
 - [ ] FTNZB-FEAT-001 Session/match lifecycle.
@@ -118,7 +118,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 
 
 | FTNZB-SRC-003.a | COMPLETE_FOR_TECHNICAL_DOCUMENTATION | VERIFIED repository readback | EXTERNAL + DERIVATION | Provider privacy/lifecycle/version constraints and proposed retention/version metadata documented; runtime/storage/deletion tests NOT_RUN; rights UNKNOWN / DEFERRED | FTNZB-ARCH-002 |
-| FTNZB-ARCH-004 | CLAIMED / AWAITING APPROACH SELECTION | VERIFIED repository orientation; contract NOT_AUTHORED | EXTERNAL + DEFINITION (approach pending) | Official Fortnite GEP catalog inspected; taxonomy design alternatives recorded in Run 2 / Global Cycle 88 / Turn 5 handoff and ARCH-AUDIT-2026-12-14-FTNZB-008. No event allowlist accepted, no contract artifact, no runtime/test evidence. | User selects/approves layered privacy-minimizing approach, then define versioned taxonomy and unknown handling |
+| FTNZB-ARCH-004 | COMPLETE_FOR_CONTRACT_DEFINITION | VERIFIED repository readback | EXTERNAL + DEFINITION/DERIVATION | Provider catalog mirror and Zero Build layered taxonomy v1.0.0; 22 acceptance/falsifier specifications; runtime/validator NOT_RUN. | FTNZB-ARCH-005 |
+| FTNZB-ARCH-005 | COMPLETE_FOR_CONTRACT_DEFINITION | VERIFIED repository readback | EXTERNAL + DEFINITION/DERIVATION | Event ordering/dedup/time/buffer contract v1.0.0; 25 acceptance/falsifier specifications; validator/runtime/load tests NOT_RUN. | FTNZB-ARCH-006 |
 
 
 ## Recursive checklist audit — Run 2 / Global Cycle 87 / Turn 1
@@ -309,3 +310,15 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Earlier blockers retained:** FTNZB-SRC-002.e.b NOT_RETRIEVED; .f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights portion of SRC-003 UNKNOWN / DEFERRED.
 - **Module status:** NOT_COMPLETE. Provider/runtime/game/account/bridge/device validation NOT_RUN; rights UNKNOWN / DEFERRED.
 - **Next eligible independent item:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering, subject to next turn's queue/dependency check.
+
+
+## FTNZB-ARCH-005 completion record — Run 2 / Global Cycle 88 / Turn 7
+
+- **Status:** DONE_LOCALLY — offline contract definition only.
+- **Claim:** FTNZB-ARCH-005-ORDER-001 recorded before authoring and released after this bounded slice.
+- **Contract:** `architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md` v1.0.0; 25 deterministic acceptance/falsifier specifications.
+- **Research:** `sources/FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md` full-text survey intake; `FTNZB-ADAPT-2026-12-14-002` recorded as DERIVATION / PROPOSED, not promoted.
+- **Readback:** contract blob `7e4de555a356d6432443b6af791ab66e203956ab`; literature note blob `9f9e82d99af8ba8b982f13036ee57e9816cfe7ee`; source register blob `c3677cbe8224df43a3ae2ad7633577afd90dcd94`; adaptation blob `3f36a7da4bbeee6ef1c72ef618500acb9627653f`.
+- **Not claimed:** test execution, runtime provider ordering/delivery semantics, numeric buffer limits, queue load/latency/memory measurements, persistence/replay, bridge compatibility, or live behavior.
+- **Rights/policy:** UNKNOWN / DEFERRED; no clearance or permission inferred.
+- **Next:** FTNZB-ARCH-006 — verify shared bridge adapter compatibility.
