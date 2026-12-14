@@ -181,3 +181,21 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Rights/policy:** UNKNOWN / DEFERRED. No clearance inferred.
 - **Safety:** offline documentation only; no provider/network/game/account/bridge/device operation.
 - **Next bounded action:** create an isolated deterministic schema validator/fixture set and execute P01–P15 offline, or record exact implementation blockers before any checklist advancement.
+
+
+## Run 2 / Global Cycle 88 / Turn 3 — FTNZB-ARCH-002.a offline validation
+
+- Turn-open receipt: constitution v1.3 fetched first; branch community-development and blob verified. Atomic read map, foundational instructions v1.1, module governance v1.1, module instructions, checklist, queue, root YAML footer, lifecycle contract, provenance schema, matching process/architecture ledgers inspected. Required turn-open checks PASS.
+- Claim: FTNZB-ARCH-002.a claimed in shared queue; one bounded offline validator/fixture task. No scheduled automation ID asserted.
+- Artifacts:
+  - poc/provenance-validation/provenance_validator.py — blob a11e6ba9f1830c506d0c1686483dc56fd9ff42b9.
+  - poc/provenance-validation/test_provenance_validator.py — blob 69ea2b4bd0ec8986a94aba3a6f8f38c67cf5a547.
+  - poc/provenance-validation/run_tests.py — blob 2b07d937d53312f5d70a7b34d189ae1e5cf30b00.
+  - poc/provenance-validation/TEST_RESULTS_P01-P15.txt — blob 6bd30206760eac5eb41e6e1ccb0d0ac57e5124d4.
+  - README.md and SHA256SUMS.txt also created.
+- Execution: python run_tests.py; 15/15 deterministic tests PASS, 0 failures. Final output retained. Python standard library only. P09 includes regression check that a sensitive token is rejected even if schema major version is unsupported.
+- Integrity: exact fetch-back verified for all artifacts plus hash manifest. Local Git blob hashes matched GitHub blob IDs for validator, test suite, runner, and raw result.
+- Checklist: FTNZB-ARCH-002.a checked; FTNZB-ARCH-002 parent checked because its schema-definition and deterministic offline acceptance criteria are now evidenced. Parent does not imply runtime persistence, provider, policy, or live acceptance.
+- Architecture audit: ARCH-AUDIT-2026-12-14-FTNZB-006; STATIC_REVIEW + SYNTHETIC_EXECUTION. No performance measurement or runtime integration.
+- Unresolved: retention enforcement and immutable storage behavior are not implemented/tested; correction helper validates append-link shape only. Provider/game/account/bridge/device behavior NOT_RUN. Rights/policy UNKNOWN / DEFERRED.
+- Next eligible checklist item: FTNZB-ARCH-003 — define normalized event envelope and version, subject to dependency/ordering check.
