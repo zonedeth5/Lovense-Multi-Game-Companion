@@ -1041,3 +1041,13 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Dependencies:** FTNZB-ARCH-002 provenance schema v1.0.0; provider lifecycle contract v1.0.0; module governance v1.1 §§5–8.
 - **Evidence target:** SYNTHETICALLY_CHECKED only; no empirical/live claim.
 - **Status:** CLAIMED; implementation not yet executed.
+
+
+### FTNZB-ARCH-002.a completion — Run 2 / Global Cycle 88 / Turn 3
+
+- Status: COMPLETE for offline validator/fixture scope; claim released. Parent FTNZB-ARCH-002 acceptance now has design artifact plus executed deterministic cases.
+- Implementation: standard-library-only Python validator, unittest suite, runner, README, raw test output, and SHA-256 manifest under modules/fortnite-zero-build/poc/provenance-validation/.
+- Execution: final run python run_tests.py; 15 tests / 15 passed / 0 failed. Cases P01–P15 all represented. P09 includes a privacy-regression subcase proving an unsupported future schema cannot bypass sensitive-field rejection.
+- Evidence: SYNTHETICALLY_CHECKED. Tests ran offline in isolated local Python environment; no external dependency/network/provider/game/account/bridge/device operations. GitHub fetch-back verified every artifact; local Git blob hashes match GitHub blob IDs for validator, suite, runner, and raw result.
+- Limits: no runtime persistence implementation, retention enforcement, provider adapter integration, or live behavior was tested. Correction helper checks new-ID/linkage semantics but cannot prove storage immutability. Rights/policy remains UNKNOWN / DEFERRED.
+- Parent: FTNZB-ARCH-002 may be checked for its schema-definition + deterministic-fixture scope; module remains NOT_COMPLETE.
