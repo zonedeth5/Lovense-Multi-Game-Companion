@@ -1122,3 +1122,16 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Status:** COMPLETE_FOR_CONTRACT_DEFINITION; FTNZB-ARCH-004 checklist item may be checked for its bounded documentation acceptance. No runtime mapper, provider subscription, payload storage, bridge mapping, or live operation.
 - **Limitations:** current provider runtime/version, feature health, local client mapping, event delivery, performance, retention enforcement, and bridge/device behavior remain NOT_RUN/UNKNOWN. Rights UNKNOWN / DEFERRED per user instruction; no rights clearance or live permission inferred.
 - **Next:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering; check queue dependencies at next turn opening.
+
+
+### FTNZB-ARCH-005-ORDER-001 claim — Run 2 / Global Cycle 88 / Turn 7
+
+- **Claimant/run:** Unified Checklist Worker; ChatGPT inline/manual continuation; authenticated GitHub identity `zonedeth5`; no scheduled automation ID asserted.
+- **Timestamp:** 2026-12-14; exact local time not recorded.
+- **Checklist item:** FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering.
+- **Bounded scope:** versioned offline contract defining source/receive/processing time domains; same-stream and cross-stream ordering guarantees; duplicate identity and conservative alias handling; timestamp uncertainty and abstention; bounded in-memory buffering, overflow, stale queue, and recovery behavior. No runtime code, live provider subscription, persistence engine, bridge mapping, or live operation.
+- **Dependencies:** FTNZB-ARCH-001 provider lifecycle contract; FTNZB-ARCH-002 raw observation provenance schema and offline validator; FTNZB-ARCH-003 normalized event envelope; FTNZB-ARCH-004 Zero Build taxonomy; official Overwolf GEP event/lifecycle documentation.
+- **Acceptance:** (1) never treat callback arrival order as source occurrence order; (2) distinguish source event time, monotonic receive time, and wall-clock diagnostic time; (3) compare monotonic values only within the same clock domain and connection generation; (4) unknown or overlapping event-time uncertainty intervals produce partial/unknown order; (5) dedup is idempotent on stable observation/source identity only and never collapses repeated legitimate events by content alone; (6) taxonomy aliases are not double-routed absent proven correlation; (7) buffers are bounded by configured count/bytes/age, with no unbounded or disk-backed queue; (8) overflow, stale backlog, generation change, and clock mismatch fail closed and expose loss/degraded state; (9) specify deterministic synthetic acceptance/falsifier cases without claiming execution; (10) exact repository readback.
+- **Orientation note:** constitution, atomic read map, foundational instructions, module governance/instructions, queue, checklist, handoff, footer, taxonomy, envelope, provenance, and lifecycle contracts were inspected before claim; official Overwolf docs and peer-reviewed stream-processing survey were reviewed. This preliminary orientation preceded the queue claim and is disclosed rather than backdated.
+- **Status:** CLAIMED / IN_PROGRESS; contract definition only.
+- **Safety/policy:** offline documentation only. Rights UNKNOWN / DEFERRED; no live-use permission inferred.
