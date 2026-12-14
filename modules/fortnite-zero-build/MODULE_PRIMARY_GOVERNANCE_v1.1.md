@@ -140,3 +140,5 @@ Only append dated execution records and update checkbox states here.
 
 
 | 2026-12-13 | Run 1 / Global Cycle 84 / Turn 1 | Jumpstart test evidence (FTNZB-TEST-002) | Exact committed classifier/test blobs verified; 8/8 existing fixtures and 10/10 contract tests passed. Checklist advancement NOT_ACCEPTED because earlier eligible work remains unresolved; rights status UNKNOWN / review DEFERRED. | Test receipt and checklist/queue/handoff fetch-back verified; no governance rule or checkbox changed here. | FTNZB-ARCH-001 after blockers/deferred items are retained |
+
+| 2026-12-14 | Run 2 / Global Cycle 89 / Turn 1 | FTNZB-ARCH-006.a | VERIFIED: offline bridge compatibility gap matrix v0.1.0; compatible separation and missing TASK-CORE-002 adapter interface documented. Parent ARCH-006 remains OPEN/BLOCKED; no adapter/live compatibility claim. | architecture/contracts/BRIDGE_ADAPTER_COMPATIBILITY_ASSESSMENT_v0.1.0.md; blob ff06eab6b534f976adfaf458f7004093331e2b94; exact fetch-back verified | FTNZB-FEAT-001 after dependency check |
