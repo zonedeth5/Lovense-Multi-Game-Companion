@@ -583,3 +583,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Hops/copies:** no runtime stage, payload copy, storage write, bridge call, or device path added.
 - **Measured overhead:** NOT_MEASURED; no runtime baseline exists.
 - **Disposition:** STATIC_REVIEW; no optimization promotion; no claim of runtime behavior or performance.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-005 — Provenance envelope design
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 88 / Turn 2; branch community-development.
+- **Scope:** provider lifecycle contract §5 -> immutable nested provenance design -> normalized event/lifecycle/handling boundaries -> 15 deterministic design cases.
+- **Classification:** STATIC_REVIEW + DEFINITION / DERIVATION. No runtime profiling or execution of schema cases.
+- **Finding:** a nested provenance object avoids per-observation sidecar joins while keeping source facts separate from normalized event meaning. Explicit lifecycle reference avoids a second mutable connection-state authority. Separate handling metadata avoids treating provenance as permission or retention approval.
+- **Potential overhead:** nested serialization/validation and repeated provider/adapter identity fields; correction lineage adds record growth. These costs are structurally plausible but NOT_MEASURED.
+- **Failure risks:** generation mismatch, monotonic clock-domain confusion, timestamp uncertainty loss, unknown schema coercion, correction mutation, evidence-reference leakage, and retention/policy conflation. P01–P15 define falsifiers; tests NOT_RUN.
+- **Privacy:** metadata-only schema explicitly excludes raw payload, credentials/tokens, player identifiers, rosters, unrelated personal data, and unredacted provider messages.
+- **Disposition:** retain design as v1.0.0 definition; do not claim runtime efficiency or acceptance. Next measurement/verification is deterministic offline schema and fixture execution.
+- **Follow-up:** FTNZB-ARCH-002 offline validator/fixtures; checklist remains unchecked pending its full acceptance gate.
