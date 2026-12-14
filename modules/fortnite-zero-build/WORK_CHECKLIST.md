@@ -45,6 +45,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 ### B. Architecture and mapping
 - [x] FTNZB-ARCH-001 Define provider lifecycle and health states. Evidence: architecture/contracts/PROVIDER_LIFECYCLE_CONTRACT.md v1.0.0; exact commit 683a766575d3f069217fcd1c2c68f1a94150f6ad. Contract definition complete; runtime implementation/tests NOT_RUN.
 - [ ] FTNZB-ARCH-002 Define raw observation provenance schema.
+
+  - [ ] FTNZB-ARCH-002.a Implement and execute an offline validator and deterministic synthetic fixtures for provenance schema P01–P15; retain raw outputs and exact source/test blobs. Depends on FTNZB-ARCH-002 design artifact.
 - [ ] FTNZB-ARCH-003 Define normalized event envelope and version.
 - [ ] FTNZB-ARCH-004 Define Zero Build-specific event taxonomy and unknown handling.
 - [ ] FTNZB-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and buffering.
