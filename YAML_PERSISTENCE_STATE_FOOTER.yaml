@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 88
-  turn: "6"
-  current_step: "Run 2 / Global Cycle 88 / Turn 6: FTNZB-ARCH-004 provider catalog mirror (A) and layered taxonomy audit (C) authored, fetched back, and recursively audited; module remains NOT_COMPLETE"
-  status: "FTNZB_ARCH_004_COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION; CATALOG_AND_TAXONOMY_READBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; LIVE_VALIDATION_NOT_RUN"
+  turn: "7"
+  current_step: "Run 2 / Global Cycle 88 / Turn 7: FTNZB-ARCH-005 event ordering, deduplication, timestamp uncertainty, and buffering contract v1.0.0 authored; literature adaptation and repository readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK; runtime tests NOT_RUN"
+  status: "FTNZB_ARCH_005_COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION; CONTRACT_AND_RESEARCH_READBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; RUNTIME_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -56,7 +56,7 @@ yaml_persistence_state_footer:
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     current_task: "Run 2 / Global Cycle 88 / Turn 6: FTNZB-ARCH-004 provider catalog mirror A plus layered taxonomy audit C; contract definition complete; runtime validation NOT_RUN"
     module_current_task: "MOD-OW2: TASK-OW2-POC-001 / OW2-EXP-001.f3 PARTIALLY_COMPLETE; local v0.5 19/19 PASS; GitHub CI 17/17 PASS; real-data labels, duplicates, source groups, split leakage UNKNOWN; training BLOCKED"
-    fortnite_next_task: "FTNZB-ARCH-005; define ordering, deduplication, timestamp uncertainty, and buffering; check queue/dependencies; rights review DEFERRED"
+    fortnite_next_task: "FTNZB-ARCH-006; verify shared bridge adapter compatibility; inspect exact bridge contract and module dependencies; offline only; rights review DEFERRED"
     next_queue_task: "TASK-CORE-001-D-SESSION-SNAPSHOT / CORE-POL-009.c — enforce session-bound discovery at admission and dispatch; offline mocks only"
     module_next_task: "TASK-OW2-POC-001 / OW2-EXP-001.f3.f — repository-side source consistency review and targeted regression only; preserve Windows and real-data blockers"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
@@ -2017,4 +2017,52 @@ yaml_persistence_state_footer:
       architecture_audit: "71a555cda6fb18893373db9551ced4deb03e8d8a"
       checklist_completion: "a445f26624454dcc01b064d45abe8d73a0c3b357"
       checklist_recursive_audit: "861eb65acfe31b2f58485dee8e986a7133d0c2ac"
-    next_action: "FTNZB-ARCH-005 — define ordering, deduplication, timestamp uncertainty, and buffering; check queue/dependencies at next turn opening."
+    next_action: "FTNZB-ARCH-006 — verify shared bridge adapter compatibility; inspect exact bridge contract and module dependencies at next turn opening; offline only."
+
+  turn_7_closeout:
+    run: 2
+    cycle: 88
+    turn: "7"
+    task_id: "FTNZB-ARCH-005-ORDER-001"
+    task_status: "COMPLETE_FOR_OFFLINE_CONTRACT_DEFINITION"
+    contract_artifact: "modules/fortnite-zero-build/architecture/contracts/EVENT_ORDERING_DEDUP_BUFFER_CONTRACT_v1.0.0.md; version 1.0.0; 25 acceptance/falsifier specifications; blob 7e4de555a356d6432443b6af791ab66e203956ab"
+    literature_artifact: "modules/fortnite-zero-build/sources/FTNZB-LIT-002-STREAM-ORDERING-2026-12-14.md; version 1.0.0; blob d4afdb641027e9d6c4fc01726298c59363a19c42"
+    research_adaptation: "FTNZB-ADAPT-2026-12-14-002; DERIVATION / PROPOSED; not promoted; ledger blob 3f36a7da4bbeee6ef1c72ef618500acb9627653f"
+    source_register_blob: "c3677cbe8224df43a3ae2ad7633577afd90dcd94"
+    source: "Official Overwolf Fortnite GEP and GEP lifecycle documentation; Fragkoulis et al., The VLDB Journal 33 (2024), DOI 10.1007/s00778-023-00819-8; full-text survey intake"
+    evidence: "EXTERNAL + DEFINITION/DERIVATION; exact repository readbacks VERIFIED; 25 acceptance/falsifier cases NOT_RUN"
+    safety: "Documentation only; no provider subscription, runtime queue, persistence, game/account/network/bridge/device operation"
+    rights: "UNKNOWN; review DEFERRED per user instruction; no clearance or live-use permission inferred"
+    measured_overhead: "NOT_MEASURED; no runtime queue, store, subscription, network call, bridge hop, or device path added"
+    runtime_validation: "NOT_RUN"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE88-TURN7-005"
+      result: "PASS_WITH_OPEN_WORK"
+      total: 63
+      checked: 35
+      unchecked: 28
+      duplicate_ids: 0
+      orphan_subtasks: 0
+      checked_parents_with_open_descendants: 0
+      child_before_parent_order_violations: 0
+      arch005_checkbox: "CHECKED_FOR_OFFLINE_CONTRACT_DEFINITION_ONLY"
+      module_status: "NOT_COMPLETE"
+    changed_paths:
+      queue: "docs/governance/OUTSTANDING_TASKS.md; blob 1b6e02d8296f426776c3049d2dcff82607cbea0b"
+      handoff: "modules/fortnite-zero-build/TASK_HANDOFF.md; blob bfe01d95be9af9c24d9d125eda68cbbe7cfda738"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 58a03c1370655456ceefae823dccef901e9015ef"
+      checklist: "modules/fortnite-zero-build/WORK_CHECKLIST.md; blob e639b4a7165bc535b7cfbd7ca47c2ced6676f181"
+      source_register: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md; blob c3677cbe8224df43a3ae2ad7633577afd90dcd94"
+      adaptation_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; blob 3f36a7da4bbeee6ef1c72ef618500acb9627653f"
+    commits:
+      claim: "b230373ff0f848c9adb479448ae8eb6ce7ac4b6c"
+      contract: "d41cf037c7372ac850a014e7ae3f497f42a3b6b9"
+      literature_intake: "1c6d71caf206be4239d0c5ecea394b9e46884577"
+      adaptation: "bb1b38bc6bbb3a213e7875f94f53cdb6a5d19962"
+      source_register: "0c3156eabb010f17388a5fd32d315f8ff8a40c5e"
+      queue_disposition: "53bdb74b4e75662ccd72b70ea5e39c0d99e68d3d"
+      handoff: "51a8b785d84203cd9ec85afb876289ec69e12cf9"
+      architecture_audit: "9e421785e584a7d6039945983e00bf5fe70cfd47"
+      checklist_completion: "13a44aebca281d75f519d107ee82e311ff70bd8a"
+      checklist_recursive_audit: "09867baed3da04f5ed8920e58618202699078a20"
+    next_action: "FTNZB-ARCH-006 — verify shared bridge adapter compatibility; inspect exact bridge contract and module dependencies at next turn opening."
