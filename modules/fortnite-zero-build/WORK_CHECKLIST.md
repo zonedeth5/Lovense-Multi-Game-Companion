@@ -55,6 +55,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
   - [ ] FTNZB-ARCH-006.b Verify actual interface, mock-adapter, error-model, and compatibility-test alignment after TASK-CORE-002 is complete. Dependency: shared adapter contract and mock; no live bridge/device operation without separate joint approval.
 ### C. Features and UX
 - [ ] FTNZB-FEAT-001 Session/match lifecycle.
+  - [x] FTNZB-FEAT-001.a Define offline session/match lifecycle state machine and transition contract. Evidence: architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md v0.1.0; blob 046e7a025874e83185c65cdd8a94f7cf50f455bc; exact fetch-back verified. 24 deterministic acceptance/falsifier specifications documented; NOT_RUN. Runtime implementation, provider/game/account/bridge/device validation NOT_RUN.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
