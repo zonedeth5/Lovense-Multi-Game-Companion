@@ -1222,3 +1222,16 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Evidence:** VERIFIED repository bytes and synthetic test execution; DEFINITION/DERIVATION model; EXTERNAL full-text FSM testing paper. Runtime/provider/game/account/network/bridge/device/live validation NOT_RUN.
 - **Safety/policy:** offline only; rights UNKNOWN / review DEFERRED per user instruction; no clearance or live-use permission inferred.
 - **Architecture overhead:** static review only; no runtime stage, provider subscription, payload store, network call, bridge hop, or device path added. Unit-test runtime 0.001 s is not a performance benchmark; overall overhead NOT_MEASURED.
+
+
+### FTNZB-FEAT-001-STATUS-PROJECTION-001 claim — Run 2 / Global Cycle 90 / Turn 2
+
+- **Claimant/run:** Unified Checklist Worker; manual continuation; authenticated GitHub identity `zonedeth5`; no scheduled automation ID asserted.
+- **Timestamp:** 2026-12-14T13:53:00-05:00.
+- **Parent checklist item:** FTNZB-FEAT-001 — session/match lifecycle.
+- **Bounded child:** FTNZB-FEAT-001.c.a — implement and test a pure offline presentation projection from the existing lifecycle/provider state into explicit user-visible source/match status, reason, and recovery guidance. This is a view-model boundary only; it does not implement a graphical UI or reliability transport.
+- **Dependencies:** FTNZB-FEAT-001.a lifecycle contract v0.1.0; .b reference model and 23 deterministic tests; provider lifecycle, provenance, taxonomy, normalized envelope, and ordering/gap contracts; module governance v1.1.
+- **Acceptance:** deterministic tests cover disconnected, connecting, provider degraded, feature unavailable, unknown/conflicting mode, unconfirmed match, active match, ended match, gap/reconnect, and invalid/contradictory snapshots. Active status may appear only when the model's admission predicate is true. Unknown/degraded states must be explicit and non-actionable; no confidence invention, command/target/authorization/bridge/device output, hidden-state inference, or raw provider payload. Exact-commit test execution and raw results retained.
+- **Eligibility:** P0 scheduler and snapshot-A work remain actively claimed; snapshot-B and shared adapter TASK-CORE-002 remain blocked/dependent. Earlier source-health, authorization, and rights items remain NOT_RETRIEVED / NOT_AUTHORIZED / DEFERRED / UNKNOWN. This is the next independent eligible child under FEAT-001 after .b; it is deliberately scoped to a testable presentation projection because no graphical UI implementation/framework is present in this module.
+- **Safety:** offline synthetic only; no provider/client/game/account/network/bridge/device operations; rights UNKNOWN / review DEFERRED; no clearance inferred.
+- **Status:** CLAIMED for child .c.a only; parent .c and FEAT-001 remain open pending actual UI/reliability integration.
