@@ -167,3 +167,17 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Architecture audit:** ARCH-AUDIT-2026-12-14-FTNZB-004; STATIC_REVIEW; no runtime stage/copy/I/O/bridge/device action added; measured overhead NOT_MEASURED.
 - **Rights:** UNKNOWN / DEFERRED per user instruction. Safety boundaries unchanged.
 - **Next:** confirm the recommended nested metadata-only approach; then author one versioned schema/design artifact with deterministic acceptance and falsifier cases.
+
+
+## Run 2 / Global Cycle 88 / Turn 2 — FTNZB-ARCH-002 provenance design
+
+- **Turn-open receipt:** constitution v1.3 fetched first; effective branch community-development, status and blob verified. Atomic read map, foundational instructions, module primary governance v1.1, module instructions, work checklist, queue, root YAML footer, latest handoff, lifecycle contract, and architecture/process ledgers inspected. Required access checks PASS.
+- **User decision:** approved nested metadata-only provenance envelope and strict immutability; corrections are new linked records.
+- **Artifact:** `architecture/contracts/RAW_OBSERVATION_PROVENANCE_SCHEMA_v1.0.md`, contract v1.0.0, commit `54c19d16fa02696d0c7c4211b020f2adf0b6e359`, blob `f584efe32da6cd31bc879146856a42acb5bd8893`; exact fetch-back verified (11,531 characters; required sections and P15 present).
+- **Architecture:** `provenance` immutable; `event` optional normalized meaning; `lifecycle_ref` points to authoritative lifecycle generation; `handling` carries independent retention/policy disposition. Provider and adapter versions are distinct; source and monotonic receive times and clock domains are distinct; unknowns fail closed; sensitive payload/identity classes excluded.
+- **Acceptance coverage:** 15 deterministic design cases P01–P15 documented. They have NOT been executed; schema validation, fixtures, runtime storage, provider integration, and live checks remain NOT_RUN.
+- **Queue:** completion/progress appended to OUTSTANDING_TASKS; the bounded design claim is released. FTNZB-ARCH-002 checklist checkbox remains unchecked until its full acceptance gate is met.
+- **Checklist:** progress appended; no checkbox advanced. Module remains NOT_COMPLETE.
+- **Rights/policy:** UNKNOWN / DEFERRED. No clearance inferred.
+- **Safety:** offline documentation only; no provider/network/game/account/bridge/device operation.
+- **Next bounded action:** create an isolated deterministic schema validator/fixture set and execute P01–P15 offline, or record exact implementation blockers before any checklist advancement.
