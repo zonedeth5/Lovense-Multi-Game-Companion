@@ -124,3 +124,13 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Limitations:** provider-side dictionary lifetime is undocumented; no app storage/logging audit, deletion test, runtime test, or feature-health measurement was performed.
 - **Rights:** UNKNOWN / DEFERRED per user instruction; this technical supplement does not assess licensing, ownership, clearance, or live-use permission.
 - **Evidence:** EXTERNAL + DERIVATION; documentation-only.
+
+
+## 2026-12-14 — Full-text research intake for normalized event schema evolution
+
+- **Record:** [FTNZB-LIT-001-EVENT-SCHEMA-EVOLUTION-2026-12-14.md](FTNZB-LIT-001-EVENT-SCHEMA-EVOLUTION-2026-12-14.md).
+- **Source:** Overeem et al. (2021), arXiv:2104.01146v1; subsequently published in *Journal of Systems and Software*, 178, article 110970; DOI 10.1016/j.jss.2021.110970.
+- **Scope:** complete 20-page PDF inspected; methods, 19 systems, 25 interviewed engineers, five schema-evolution techniques, tradeoffs, privacy discussion, and validity limits captured.
+- **Use:** informs explicit schema/type versioning and immutable historical lineage only. Event-sourcing implementation, replay, upcasting, and performance transfer are not adopted.
+- **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION in ../../docs/governance/CLAIM_ADAPTATIONS_LEDGER.md (FTNZB-ADAPT-2026-12-14-001). No promoted claim or local replication.
+- **Source/intake ledger gap:** a dedicated module source-claim intake ledger is not present; bootstrap is queued as FTNZB-CLAIM-LEDGER-BOOTSTRAP-001. This note is a source-intake artifact, not a claim that the consolidated ledger already exists.
