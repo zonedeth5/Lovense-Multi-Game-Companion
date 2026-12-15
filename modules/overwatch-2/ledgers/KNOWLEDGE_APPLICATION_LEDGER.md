@@ -184,3 +184,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Preserve maximum-cardinality as the declared current baseline and keep maximum-total-IoU as a separate comparator. A lexicographic max-cardinality-then-total-IoU objective is a third candidate and must be specified independently. Do not equate Hungarian algorithm choice with objective semantics.
 - **Adaptation tests:** No code or test changed in Stage 3. Exact-arithmetic and adversarial matching tests are a next-stage verification task.
 - **Status:** DERIVED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+
+
+### OW2-KNOW-011 — Matching objectives require matched fixtures and exact arithmetic
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; OW2-PAIR-001.f, Stage 4 objective-comparison test design.
+- **Claim:** Comparing maximum-cardinality, maximum-total-IoU, and lexicographic maximum-cardinality-then-IoU objectives requires identical admissible-edge construction, one-to-one constraints, partition keys, threshold, and unmatched-event policy. Exact-rational exhaustive enumeration on small synthetic graphs can reveal objective differences without relying on floating-point tolerances.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION (synthetic fixture execution).
+- **Method:** Added an isolated standard-library oracle using fractions.Fraction and exhaustive matching enumeration. Five tests cover (1) the 2x2 counterexample at tau=1/10, (2) a cardinality tie where lexicographic IoU selects the higher-sum maximum-cardinality solution, (3) inclusive threshold equality at exactly 1/10, (4) exact partition isolation, and (5) one-to-one constraints for all enumerated matchings.
+- **Results:** Locally executed an independently transcribed equivalent oracle: 5/5 tests passed in 0.008 seconds. The committed Python artifact was fetched back and key fixture content confirmed; exact execution of the fetched repository file was NOT_RUN in this environment. No production evaluator test or CI run was performed.
+- **Counterevidence / limitations:** Exhaustive enumeration is exponential and intended only for small fixtures. It does not prove production implementation equivalence, real annotation validity, threshold calibration, or performance at dataset scale. The maximum-cardinality objective itself does not select a unique pairing when multiple optima exist.
+- **Falsifiers:** Exact rational outputs disagree with the stated fixture matrices; a selected matching violates one-to-one/partition/threshold constraints; or objective maxima differ from exhaustive enumeration.
+- **Provenance note:** The ledger currently contains two historical entries with the identifier OW2-KNOW-010. Both were preserved; this new entry uses OW2-KNOW-011. The collision is recorded for later human review and is not silently repaired.
+- **Artifacts:** modules/overwatch-2/experiments/verify_matching_objectives.py; commit 44f0234b9f454addd2a5d3217a920b4dc3910181; fetched-back blob 2ad16cb9260ecb20db1be24fc0673c407841046d.
+- **Status:** DERIVED / SYNTHETIC_ORACLE_PARTIALLY_VERIFIED / UNPROMOTED.
