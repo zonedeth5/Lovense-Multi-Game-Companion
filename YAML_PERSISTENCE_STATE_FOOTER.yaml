@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 96
   turn: "8"
   current_step: "Run 2 / Global Cycle 96 / Turn 8 — Stage 1 of 9: state extraction and governance initialization; OW2-PAIR-001.f claimed for next bounded evaluation task"
-  status: "STAGE_1_STATE_EXTRACTION_COMPLETE; OW2_PAIR_001_F_CLAIMED; QUEUE_AND_CLAIM_INDEX_RECONCILED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; FINAL_FOOTER_FETCHBACK_PENDING; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
+  status: "STAGE_1_STATE_EXTRACTION_COMPLETE; OW2_PAIR_001_F_CLAIMED; QUEUE_AND_CLAIM_INDEX_RECONCILED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; FINAL_FOOTER_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
@@ -2954,10 +2954,13 @@ multiturn_protocol:
   status: "ACTIVE_USER_AUTHORIZED"
   sequence_length: 9
   execution_rule: "Exactly one numbered stage per turn; one bounded task slice; no skipping or combining stages."
-  current_turn_class: "GOVERNANCE_SETUP_NOT_NUMBERED"
-  current_stage: "NOT_STARTED"
-  next_stage: 1
-  next_stage_title: "State extraction and governance initialization"
+  current_turn_class: "NUMBERED_STAGE_TURN"
+  current_stage: 1
+  current_stage_title: "State extraction and governance initialization"
+  stage_status: "COMPLETE"
+  stage_position: "1 of 9"
+  next_stage: 2
+  next_stage_title: "Orthogonal concept research"
   governance_document: "docs/governance/ATOMIC_READ_MAP.md; commit 6d28080c811c52ced4762f2b707870db56e2365d; exact commit fetchback verified"
   scheduled_tasks:
     checklist_worker_01: "UPDATED; prompt readback verified"
@@ -2965,7 +2968,7 @@ multiturn_protocol:
     checklist_worker_03: "UPDATED; prompt readback verified"
   footer_requirement: "Render the complete current root YAML_PERSISTENCE_STATE_FOOTER.yaml in every user-visible project turn and every scheduled-run report; never omit."
   stage_9_closeout: "Exact fetchback of changed artifacts; recursive checklist audit second-to-last; root YAML footer update and exact fetchback last."
-  next_bounded_action: "Begin numbered Stage 1 on the next project turn: verify current constitution, governance, module state, dependencies, and select one eligible bounded task."
+  next_bounded_action: "Execute numbered Stage 2 only: research one orthogonal concept relevant to OW2-PAIR-001.f event-level synthetic interval evaluation; map the concept, state limits and falsifiers, and do not implement the evaluator."
 
 parallel_manual_module_continuation:
   source_context: "Run 2 / Global Cycle 96 / Turn 6 next_action pointed to OW2-PAIR-001.e; this manual module continuation was performed alongside the active multiturn governance setup and is not counted as numbered multiturn Stage 1."
