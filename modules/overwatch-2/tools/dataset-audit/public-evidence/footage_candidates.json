@@ -1,0 +1,69 @@
+{
+  "manifest_version": "0.1.0",
+  "status": "DISCOVERY_ONLY_NO_MEDIA_DOWNLOADED",
+  "candidates": [
+    {
+      "source_id": "SRC-OW2-PUB-005",
+      "title": "Official Overwatch Esports YouTube channel",
+      "url": "https://www.youtube.com/@ow_esports",
+      "source_type": "OFFICIAL_BROADCAST_CHANNEL",
+      "video_id": null,
+      "game": "Overwatch 2 / OWCS",
+      "viewpoint": "SPECTATOR_BROADCAST",
+      "map_segments": [],
+      "event_identity_reference": "NOT_LINKED",
+      "reuse_permission": "PUBLIC_VIEWING_ONLY_UNLESS_VIDEO_SPECIFIC_TERMS_SAY_MORE",
+      "collection_status": "CHANNEL_LOCATED_VIDEO_SELECTION_PENDING"
+    },
+    {
+      "source_id": "SRC-OW2-PUB-007",
+      "title": "Weibo Gaming vs Team Falcons — OWCS 2026 Midseason Championship",
+      "url": "https://dontspoil.tv/esports/ow2/watch/1404451817",
+      "source_type": "THIRD_PARTY_VOD_INDEX",
+      "video_id": null,
+      "match_date": "2026-07-30",
+      "group": "A",
+      "format": "BEST_OF_3",
+      "map_segments": [
+        "Nepal"
+      ],
+      "viewpoint": "BROADCAST_VOD_EMBED_REFERENCE",
+      "event_identity_reference": "NOT_LINKED",
+      "reuse_permission": "INDEX_PAGE_IS_NOT_A_MEDIA_LICENSE",
+      "collection_status": "MATCH_PAGE_LOCATED_VIDEO_ID_NOT_EXTRACTED"
+    },
+    {
+      "source_id": "SRC-OW2-PUB-008",
+      "title": "Leave POV / Weibo Gaming vs Team Falcons — OWCS Midseason Championship",
+      "url": "https://www.youtube.com/watch?v=xN0W05hOtao",
+      "source_type": "PUBLIC_CREATOR_UPLOADED_POV_OR_SPOTLIGHT",
+      "video_id": "xN0W05hOtao",
+      "match_date": "2026-07-30",
+      "map_segments": [
+        {
+          "map": "Nepal",
+          "video_start_s": 0
+        },
+        {
+          "map": "Neon Junction",
+          "video_start_s": 570
+        },
+        {
+          "map": "Colosseo",
+          "video_start_s": 1530
+        }
+      ],
+      "viewpoint": "PLAYER_POV_CANDIDATE",
+      "event_identity_reference": "NOT_LINKED",
+      "reuse_permission": "PUBLIC_VIEWING_ONLY_UNLESS_VIDEO_SPECIFIC_TERMS_SAY_MORE",
+      "collection_status": "VIDEO_ID_AND_CHAPTERS_RECORDED_NOT_FRAME_EXTRACTED",
+      "notes": "Description lists heroes played and match date; selected POV content is not a full independently annotated reference timeline."
+    }
+  ],
+  "collection_rules": [
+    "Never download or commit video frames until asset-specific reuse terms are verified.",
+    "Retain exact source URL and video ID; do not use a third-party VOD index URL as a substitute for the media URL.",
+    "Record map starts as source-reported chapters, not independently verified game event boundaries.",
+    "A public video link is not a verified crosswalk to Parsertime match IDs."
+  ]
+}
