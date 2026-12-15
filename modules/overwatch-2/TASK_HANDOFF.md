@@ -1218,3 +1218,21 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Colab:** BLOCKED_NO_CONNECTED_CONTROLLER.
 - **Architecture overhead:** Static review only; four conceptual boundaries do not imply four runtime services/copies. No runtime hop added; all resource costs NOT_MEASURED.
 - **Next bounded action:** Stage 4 adversarially challenge target noninterference, transitive group leakage, manifest/record disagreement, lossy type/unit mapping, missing dependency identity, and nondeterministic result metadata. No implementation or tests.
+
+
+## Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 5 — Stage 4 technical verification
+
+- **Task:** CANONICAL-FEATURE-IO-001; one feature at a time.
+- **Stage:** 4 of 9 — Technical verification; COMPLETE for the test-only synthetic reference oracle.
+- **Sequence reconciliation:** Turn 4's handoff described “Stage 4 adversarial review.” The controlling nine-stage sequence in docs/governance/ATOMIC_READ_MAP.md defines Stage 4 as technical verification and Stage 5 as adversarial review. This turn follows the controlling sequence; no prior history was rewritten. Stage 5 adversarial review is next.
+- **Claim:** OW2-KNOW-021 — SIMULATION + DERIVATION; UNPROMOTED. Adaptation ADAPT-OW2-026 PROPOSED.
+- **Task claim:** CLAIM-CANONICAL-FEATURE-IO-001-R2-C103-T5; claimed before work. Queue row remains PARTIALLY_COMPLETE because later stages and actual schema/adapter work remain open.
+- **Artifacts:** research/stage4_oracle.py; research/test_stage4_oracle.py; research/CANONICAL-FEATURE-IO-STAGE4-TECHNICAL-VERIFICATION-2026-12-15.md; research/CANONICAL-FEATURE-IO-STAGE4-RAW-RESULTS-2026-12-15.txt.
+- **Test evidence:** Python 3.13.5, isolated tool container. RED: 14/14 failures against stub (exit 1). GREEN: 14/14 passed against test-only reference oracle (exit 0). Mutation check: target leakage and all-split fitting mutants both detected (2/2 targeted tests failed as expected, exit 1). Raw outputs are retained in the RAW-RESULTS artifact.
+- **What is verified:** The reference oracle matches the literal synthetic expectations for selected target isolation, transitive group closure, train-only fitting, stable Field-ID mapping, explicit unit conversion, epistemic label-state preservation, canonical digest ordering, and result binding cases.
+- **What is not verified:** Project schema/adapter correctness, actual data leakage safety, dependency identity completeness, source provenance authenticity, model quality, runtime reproducibility, performance, Overwatch transfer, rights, or live compatibility.
+- **Preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001 reviewed; BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 continues to constrain real/private data, training, empirical transfer and production claims but does not block this synthetic test-only stage. PROCEED_WITH_LIMITS.
+- **Execution:** Test-only code and synthetic values. No production code, machine schema, dataset, model, training, CI, Colab, GPU, Windows, live game/provider/account/network, Lovense bridge, device, or actuation. Rights UNKNOWN / DEFERRED. Production code unchanged.
+- **Architecture overhead:** No runtime path or production hop changed. 0.001-second single test-run duration is not a benchmark; all runtime/resource overhead remains NOT_MEASURED.
+- **Footer reconciliation:** The prior root footer represented Turn 4 in its main state fields but lacked a dedicated Turn 4 run-history record. This turn's final footer update will record the gap and preserve Turn 4 state as reconstructed from this verified handoff, without inventing artifact hashes.
+- **Next bounded action:** Stage 5 of 9 — adversarially challenge the canonical feature I/O contract and Stage 4 oracle with nested target metadata, manifest/record disagreement, incomplete/transitive dependency edges, conflicting/unknown splits, lossy dtype/unit/shape mappings, train/test contamination, serializer ambiguity, and incomplete result metadata. No production implementation.
