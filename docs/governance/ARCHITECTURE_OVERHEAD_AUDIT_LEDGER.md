@@ -1204,3 +1204,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/limits:** Static composition does not prove that every malformed cross-layer state is handled correctly. Real-data semantics, perceptual duplicates, clock calibration, frame-rate conversion, and annotation truth remain unverified.
 - **Safety:** Synthetic-only scope; no private data, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Stage 2 research for OW2-PAIR-001.e; no implementation or test execution in this setup stage.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C99-T2 — orthogonal visual leakage research
+
+- **Scope:** OW2-PAIR-001.e; conceptual interface between f3 source-group/annotation integrity and f4 temporal grouping.
+- **Finding:** Visual dataset leakage has separable modality, coverage, and similarity-degree dimensions. Near-duplicate similarity is not equivalent to exact asset identity, source/capture group, event identity, or annotation truth.
+- **Minimal adaptation:** If introduced later, retain perceptual neighbors as provenance-bearing candidate relations; never auto-merge source groups, alter split membership, upgrade labels, or define event identity from similarity alone.
+- **Evidence:** EXTERNAL full-text review of Ramos et al., ICCV 2025 Workshop Findings, §§3–4 and 6–7; plus DERIVATION for the proposed OW2 interface. Research note: modules/overwatch-2/research/OW2-PAIR-001-E-STAGE2-VISUAL-LEAKAGE.md. Knowledge claim OW2-KNOW-015; ADAPT-OW2-020 PROPOSED.
+- **Limits:** No OW2 data, code, tests, CI, model, threshold, or benchmark was run. Transfer to OW2 imagery remains unvalidated. Runtime, memory, latency, and review overhead NOT_MEASURED.
+- **Safety:** No private dataset, Windows runtime, live game/provider/account/network, bridge, device, or actuation used.
+- **Next:** Stage 3 formal decomposition of the f3 similarity-candidate relation and its non-authoritative constraints at the .e boundary; no implementation.
