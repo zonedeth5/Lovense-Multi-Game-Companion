@@ -832,3 +832,12 @@ Pair-level acceptance is conjunctive:
 - **Task state:** CANONICAL-FEATURE-IO-001 remains the only active feature; no checkbox state changed. Historical focus-pair records remain preserved.
 - **Result:** PASS_WITH_OPEN_WORK for unchanged checkbox state and parsed counts; structural audit only. No implementation acceptance, test, empirical validation, or feature-completion claim.
 - **Next:** Stage 4 adversarial review of formal invariants.
+
+
+### Audit parser clarification — CHK-AUDIT-2026-12-15-OW2-C103-T4
+
+- The first audit receipt's 22 repeated ID-token occurrences counted references inside checkbox descriptions/evidence pointers, not duplicate checkbox-row IDs. That screening statistic is not a duplicate-ID result.
+- Re-parsed the active checkbox rows by extracting only the leading stable ID from each of the 75 checkbox rows before `## Per-item record`.
+- **Stable checkbox-row IDs:** 75 extracted; 21 duplicate row IDs: OW2-OUT-001., OW2-OUT-001., OW2-OUT-002., OW2-OUT-002., OW2-OUT-002., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-GOV-009., OW2-GOV-010., OW2-GOV-011..
+- **Counts:** 75 total; 23 checked; 52 open.
+- **Corrected result:** FAIL_REQUIRES_REVIEW; zero checkbox state changes. The earlier broad-token count is preserved above as a parser note, not treated as an ID-integrity failure.
