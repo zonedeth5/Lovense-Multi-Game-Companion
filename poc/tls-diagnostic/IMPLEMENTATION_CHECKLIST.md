@@ -58,4 +58,4 @@
 
 ## Recursive audit rule
 
-Before closing a future implementation slice, count every primary and child item, verify unique stable IDs, confirm no missing/orphan child IDs, and ensure no checked parent has open descendants. A parent can be marked complete only when its child acceptance conditions are satisfied. Current audit at creation: 35 primary items, 0 checked, 35 open, 0 dotted-child rows, 0 duplicate IDs, 0 missing IDs, 0 orphan children, 0 checked parents with open descendants. These counts describe the checklist structure only, not implementation completion.
+Before closing a future implementation slice, count every primary and child item, verify unique stable IDs, confirm no missing/orphan child IDs, and ensure no checked parent has open descendants. A parent can be marked complete only when its child acceptance conditions are satisfied. Current audit at creation: 26 primary items, 0 checked, 26 open, 0 dotted-child rows, 0 duplicate IDs, 0 missing IDs, 0 orphan children, 0 checked parents with open descendants. These counts describe the checklist structure only, not implementation completion.
