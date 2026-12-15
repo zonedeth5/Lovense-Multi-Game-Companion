@@ -135,3 +135,27 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — assess one candidate for the synthetic-model-only scope; no promotion while BLK-005 and certification gaps remain.
 - **Constraints:** No product/production inference, no objective selection, no empirical claim, no code/test execution, and no production evaluator changes.
 - **Reviewed before assessment:** YES.
+
+
+## TASK-POC-TLS-001 — Lovense PC TLS diagnostic preflight pointer
+
+| Canonical issue ID | Pointer ID | Scope | Required blocker IDs | Read targets |
+|---|---|---|---|---|
+| TASK-POC-TLS-001 | OW2-PTR-TASK-POC-TLS-001 | Standalone, offline-first Windows TLS identity diagnostic; Task 1 result model and strict certificate policy | OW2-BLK-001 through OW2-BLK-006 (fallback scan only; no OW2 blocker presumed applicable) | BLOCKER_REGISTER.md; poc/tls-diagnostic/TASK_HANDOFF.md; IMPLEMENTATION_CHECKLIST.md; approved implementation plan |
+
+### Preflight receipt — TASK-POC-TLS-001 / Run 2 Global Cycle 98 Turn 29
+
+- **Pointer:** OW2-PTR-TASK-POC-TLS-001 (new mapping; prior lookup found no exact task mapping).
+- **Branch head:** `0c14809f1a1da0044b7b57b0dc08308374c26cf3` (verified by fetching the commit recorded as the previous final footer write).
+- **Fallback scan:** Reviewed all six active blocker rows in `modules/overwatch-2/ledgers/BLOCKER_REGISTER.md` against the TLS task's scope and acceptance criteria.
+- **Blocker dispositions:**
+  - OW2-BLK-001 — USER_DECISION_PENDING; NOT_RELEVANT. It concerns approval of the unrelated MatchingGraphInputBoundary plan.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT. It concerns an unrelated matching-search cap.
+  - OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT. It concerns OW2 dataset prerequisite lineage.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT. It concerns a separate user-reported read-only script result.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT. It concerns matching-oracle execution evidence.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT. It concerns annotation truth and real-data transfer.
+- **Task-local gates:** User approval of the TLS design and plan is recorded in the task handoff; the plan and checklist are present. No task-local unresolved blocker was identified for the Stage 1 state/governance action.
+- **Decision:** PROCEED_WITH_LIMITS — complete state extraction and register the pointer/preflight only. The nine-stage protocol states Stage 1 is setup and does not itself authorize product implementation; test creation/execution is deferred to the next authorized stage/turn after state initialization.
+- **Constraints:** offline-only; no endpoint handshake; no account/game/device access; strict TLS policy remains immutable.
+- **Reviewed before work:** YES.
