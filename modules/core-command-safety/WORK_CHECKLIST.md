@@ -315,3 +315,26 @@ The Cycle 47 qualification is superseded for CORE-TST-009: in Cycle 48, the exac
 - Cause VERIFIED from CI log plus committed source: this positive test uses snapshot(now, "toy-A"); the helper at line 196 still calls the legacy four-argument DiscoverySnapshot constructor, producing session generation -1 against service generation 11.
 - Previous fixture migration did not cover this shared helper. Minimal correction: session-bind the helper and audit all positive call sites; preserve explicit unbound/mismatch negative cases.
 - Child A remains CLAIMED / PARTIALLY_COMPLETE pending exact-commit CI success. Child B remains BLOCKED. No local reproduction or new test pass claimed.
+
+
+## User-authorized focus-pair execution plan — 2026-12-14
+
+This section is additive. Existing checklist IDs, ordering, checked states, and evidence records remain unchanged.
+
+**Assigned worker:** Checklist Worker 01 — shared core app/command safety only.
+
+**Pair A — session-bound snapshot admission (TASK-CORE-001-D-SESSION-SNAPSHOT-A)**
+**Pair B — dispatch-time session/snapshot revalidation (TASK-CORE-001-D-SESSION-SNAPSHOT-B)**
+
+Pair-level acceptance is conjunctive:
+- [ ] CORE-PAIR-SESSION-001.a A's exact-commit CI failure is reproduced/diagnosed and the minimal test-fixture correction is verified; do not speculate.
+- [ ] CORE-PAIR-SESSION-001.b Admission rejects unbound/stale/mismatched snapshots before consuming an authorization grant.
+- [ ] CORE-PAIR-SESSION-001.c Dispatch rejects snapshot/receipt/current-session mismatch before adapter entry, with zero adapter calls.
+- [ ] CORE-PAIR-SESSION-001.d Matching session dispatches once with the same valid grant and explicit target.
+- [ ] CORE-PAIR-SESSION-001.e Cross-feature tests cover generation rollover, reconnect, concurrency, replay, and service reconstruction.
+- [ ] CORE-PAIR-SESSION-001.f Full core regression suite and exact-commit CI pass; retain raw diagnostics and commit identities.
+- [ ] CORE-PAIR-SESSION-001.g Complete pair-level recursive audit; live bridge/device behavior remains deferred to joint user-approved verification.
+
+**One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. No promotion from synthetic tests alone.
+
+**One bounded slice per turn:** A turn may advance A, B, or their interface, but must record the impact on the paired invariant.
