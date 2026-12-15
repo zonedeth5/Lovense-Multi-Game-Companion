@@ -780,3 +780,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Queue note:** The large shared queue remains unreconciled from the earlier failed write. This claim is preserved in the append-only claims register; no queue status update is claimed.
 - **User instruction persisted:** Checklist Worker 03's saved automation prompt was successfully amended on 2026-12-15 to explore multiple passive/active approaches, preserve competing candidates, seek testable novelty, and include the complete YAML footer every turn/report. Existing protected instruction foundations were not edited.
 - **Next bounded task:** `OW2-FEAT-EXP-001` — create a versioned design-only register comparing distinct passive/active observation approaches and alternative temporal grouping methods before implementing .d. Preserve all candidates, assumptions, safety/policy status, falsifiers, and synthetic acceptance tests.
+
+
+## Run 2 / Global Cycle 96 / Turn 5 — OW2-FEAT-EXP-001 design register
+
+- **Claim:** CLAIM-OW2-FEAT-EXP-001-R2-C96-T5; manual inline continuation, not a scheduled Worker03 run.
+- **Artifact:** feature-exploration/OW2-FEAT-EXP-001-v0.1.md (commit 847a0e1bf98e7d24ab64042db8bf72cf2723c7af).
+- **Observation approaches:** authorized local media (offline), explicit user-marked timeline, documented provider self-event/context only if separately authorized, and rejected hidden/tactical/process/traffic collection.
+- **Temporal methods compared:** fixed-gap connected components (simple baseline), sliding-window density, tracklet/state-machine with hysteresis; fixed-duration bucketing rejected as canonical grouper.
+- **Key invariant:** partition by verified source-group and compatible source-clock/timebase before grouping; frame index is not milliseconds without verified mapping; preserve onset/offset basis, uncertainty, lineage, and abstention.
+- **Knowledge:** OW2-KNOW-005; DEFINITION + DERIVATION + SIMULATION_DESIGN; UNPROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-005; overhead NOT_MEASURED.
+- **Verification:** exact file writes acknowledged by GitHub; fetch-back pending. No code/tests/CI run this turn.
+- **Limits:** no temporal method selected; no implementation; no real/private data, Windows, provider/game, training, live validation, bridge, or device operation.
+- **Next bounded task:** define the canonical temporal unit/clock contract and implement TEMP-A as a deterministic synthetic-only baseline under a new task claim. Compare TEMP-B/C only after baseline tests pass.
