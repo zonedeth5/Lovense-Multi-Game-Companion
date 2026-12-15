@@ -169,3 +169,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Task-local dependency:** Design/plan approved; Stage 2 is research-only and expressly forbids tests or production code. No task-local blocker constrains this research.
 - **Decision:** PROCEED_WITH_LIMITS — external-source research and additive research note only. No tests, endpoint request, account/game/device access, or implementation.
 - **Research source:** Saltzer & Schroeder (1975), full-text paper; Microsoft Learn `SslPolicyErrors` reference. Mapping and limitations recorded in `poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md`.
+
+
+### Preflight receipt — TASK-POC-TLS-001 / Run 2 Global Cycle 98 Turn 34
+
+- **Pointer:** OW2-PTR-TASK-POC-TLS-001; exact task mapping confirmed.
+- **Source freshness:** Current blocker register fetched from community-development immediately before the bounded task slice.
+- **Blocker snapshot:** OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT; OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; OW2-BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — NOT_RELEVANT. No source blocker status changed.
+- **Task-local dependency:** Approved design/plan and Stage 3 state model are present. This bounded Stage 4 action is limited to synthetic model verification and documenting offline acceptance seams; no endpoint or production dependency is required.
+- **Decision:** PROCEED_WITH_LIMITS — synthetic decision-table verification and additive documentation only.
+- **Constraints:** No PowerShell runtime claim, Windows execution, endpoint handshake, account/game/device access, HTTP, or implementation.
+- **Reviewed before substantive work:** YES.
