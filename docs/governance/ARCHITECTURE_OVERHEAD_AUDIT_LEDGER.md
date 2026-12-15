@@ -1024,3 +1024,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** Static review only. No runtime layers, copies, polling, or transformations added. CPU, memory, p50/p95, latency, context, audit time, and solver scaling NOT_MEASURED.
 - **Risk / open evidence:** Invalid or differently partitioned input may change the graph; objective selection without annotation policy changes TP/FP/FN semantics. Exact committed oracle execution, canonical tie behavior, full fixture suite, real annotations, and production float behavior remain NOT_RUN.
 - **Next:** Stage 8 — one smallest defensible additive architecture adaptation; no objective selection or production evaluator change.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T15 — Stage 8 adaptation options
+
+- **Scope:** OW2-PAIR-001.f matching-objective comparison boundary; Stage 5 adversarial findings and Stage 6/7 synthesis/certification.
+- **Static findings:** A shared validated-graph boundary would reduce the risk of objective-specific graph divergence, but applying it to production now would exceed the synthetic-only task boundary. A harness-local validation/canonicalization boundary is the smallest isolated adaptation. Solver-local validation is simpler to stage but risks inconsistent graph construction.
+- **Disposition:** Recommend oracle-local validation/canonicalization only; awaiting user selection before writing a design specification or implementing. No production evaluator or runtime path changed.
+- **Measured overhead:** NONE. CPU, memory, latency, solver scaling, context, and maintenance-time effects remain NOT_MEASURED.
+- **Evidence class:** STATIC_REVIEW + ARCHITECTURE_PROPOSAL; no tests or runtime measurements.
+- **Next:** After user selection, write the approved bounded design; retain the exact committed-oracle execution gap and all real-data/live gates.
