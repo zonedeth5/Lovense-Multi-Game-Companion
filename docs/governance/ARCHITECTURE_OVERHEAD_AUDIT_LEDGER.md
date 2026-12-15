@@ -733,3 +733,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + EXTERNAL documentation + repository OBSERVATION + DERIVATION. Runtime/provider/UI/live checks NOT_RUN.
 - **Disposition:** FEAT-002.a DONE_LOCALLY for source inventory only; parent FEAT-002 remains OPEN. Rights UNKNOWN / DEFERRED.
 - **Next:** establish and approve the minimal context contract before implementing a parser or collecting fields.
+
+
+## ARCH-AUDIT-2026-12-14-FTNZB-013 — Minimal mode/context contract design
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 92 / Turn 1; branch community-development.
+- **Scope:** provider source -> lifecycle/provenance -> mode identity -> optional context projection -> normalized event envelope -> policy/consent -> application -> core scheduler/shared adapter -> bridge/device; UI/logging boundary reviewed.
+- **Finding:** design keeps ARCH-004 as sole mode authority, references existing lifecycle/provenance rather than duplicating them, and limits context to mode status/evidence kind, allowlisted playlist class, optional phase, and optional ranked Boolean. Map fields and broad catalog metadata are omitted.
+- **Structural overhead:** one design note, one full-text research intake note, and source-register/checklist/queue/handoff pointers. No executable transform, state copy, queue/polling, provider subscription, network call, bridge hop, or device path added.
+- **Measured overhead:** NOT_MEASURED; no runtime code or performance test.
+- **Risks/falsifiers:** playlist rotation or provider semantic change; conflict/stale evidence mishandled; optional context treated as mode proof; implementation duplicates lifecycle/provenance state; map fields later reintroduced without user approval.
+- **Evidence:** STATIC_REVIEW + EXTERNAL + repository OBSERVATION + DERIVATION. Implementation, tests, runtime, UI, provider, and live checks NOT_RUN.
+- **Disposition:** FTNZB-FEAT-002.b DONE_LOCALLY for draft only; full design approval pending; FTNZB-FEAT-002.c BLOCKED pending approval; parent FEAT-002 OPEN. Rights UNKNOWN / DEFERRED.
+- **Next:** user review/approval of the complete design draft.
