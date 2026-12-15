@@ -12,3 +12,18 @@
 ## Claim register
 
 No claim ingested in this initialization turn. First claim is due on the next completed Worker 03 turn.
+
+### OW2-KNOW-001 — Structural validity is not temporal-event eligibility
+
+- **Origin:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 1; OW2-PAIR-001.a.
+- **Claim:** A canonical annotation record can be structurally valid while remaining ineligible for temporal grouping. A conservative eligibility predicate must independently require verified provenance, explicit source-group identity, confirmed semantic review, and a valid evidence-bearing temporal reference.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Method:** Implemented the draft validator and tested synthetic confirmed, unknown, unreviewed, missing-time, malformed-time, duplicate-ID, duplicate-parent, invalid-hash, and out-of-bounds cases. GitHub Actions workflow run 49458457193 / job 152248849190 completed SUCCESS on commit 0f8082d3665af6f25d2be6543ea45b20eedca275; the workflow runs unittest discovery and Python compilation.
+- **Internal provenance:** `tools/dataset-audit/validate_provenance_contract.py`; `tools/dataset-audit/tests/test_provenance_contract.py`; `tools/dataset-audit/tests/fixtures/provenance_contract_smoke.json`.
+- **Assumptions:** Draft v0.1.0 enum and field names are provisional; source-group truth and semantic-review truth must be established by upstream evidence, not by this validator.
+- **Counterevidence / limitations:** Synthetic tests cannot establish real dataset provenance, annotation correctness, timestamp accuracy, f4 event semantics, production integration, or device/bridge behavior. A malicious or mistaken source can provide internally consistent but false metadata.
+- **Falsifiers:** Any malformed or unknown state accepted as eligible; any record eligible without source-group identity, confirmed semantics, or explicit valid temporal evidence; duplicate IDs not rejected at document scope.
+- **I/P/V/E:** Not numerically scored; no empirical evidence or external literature used.
+- **Module implication:** f3 should emit auditable canonical records; f4 should consume only explicit eligible records and produce separate derived groups without mutating annotations.
+- **Adaptation tests:** Synthetic suite and CI pass; no process-level adaptation proposed.
+- **Status:** UNPROMOTED; draft POC only.
