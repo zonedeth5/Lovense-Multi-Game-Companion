@@ -3,7 +3,7 @@
 **Design ID:** FTNZB-MODE-PLAYLIST-CONTEXT-DESIGN  
 **Design version:** 0.1.0  
 **Date:** 2026-12-14  
-**Status:** DRAFT_FOR_USER_APPROVAL; NOT_IMPLEMENTED  
+**Status:** POC_IMPLEMENTED; SYNTHETIC_TESTED; RUNTIME_NOT_IMPLEMENTED  
 **Parent checklist:** FTNZB-FEAT-002  
 **Design evidence:** DEFINITION + DERIVATION + EXTERNAL  
 **Scope:** Read-only, minimal context projection for Fortnite Battle Royale Zero Build.
@@ -12,7 +12,7 @@
 
 Define the smallest source-backed context projection that can identify Zero Build mode and optionally describe coarse phase and ranked status. The purpose is to prevent descriptive provider fields from becoming accidental mode authority, while avoiding unnecessary map, player, roster, spatial, or raw-payload collection.
 
-The user explicitly selected **Approach 1 — strict minimal context** on 2026-12-14. This document records the design for review; it is not runtime authorization or an implementation.
+The user selected **Approach 1 — strict minimal context** on 2026-12-14 and subsequently changed the workflow to prototype-first development using synthetic tests, simulations, and code checks with flexible user intervention. This document remains the source contract for the offline POC; it is not runtime authorization.
 
 ## 2. Goals and non-goals
 
@@ -40,11 +40,12 @@ The user explicitly selected **Approach 1 — strict minimal context** on 2026-1
 
 ## 4. Proposed logical projection
 
-This is a logical design shape, not an approved executable schema. Exact field names and serialization remain subject to review.
+This is the logical projection shape implemented by the offline POC. It is not a production wire schema or runtime integration.
 
 ```json
 {
-  "mode_status": "CONFIRMED_ZERO_BUILD | REJECTED_BUILD_MODE | UNKNOWN | CONFLICT",
+  "mode_status": "CONFIRMED_ZERO_BUILD | REJECTED_BUILD_MODE | UNKNOWN",
+  "diagnostic": "CONFLICTING_SIGNALS | ... | null",
   "mode_evidence_kind": "BUILD_MODE | ALLOWLISTED_PLAYLIST | NONE",
   "playlist_class": "ZERO_BUILD_SOLO | ZERO_BUILD_SQUAD | UNKNOWN",
   "phase": "LOBBY | LOADING_SCREEN | AIRFIELD | AIRCRAFT | FREEFLY | LANDED | REPLAY | UNKNOWN",
@@ -58,14 +59,14 @@ For an absent or invalid ranked value, `ranked` is represented as an explicit un
 
 | Provider field | Accepted source values | Projection rule |
 |---|---|---|
-| `game_info.build_mode` | Exact `Zero` or `Build`; provider docs list since GEP 298.0 | Primary discriminator. `Zero` confirms; `Build` rejects unless contradicted by an exact allowlisted no-build playlist, which yields CONFLICT/ABSTAIN. |
+| `game_info.build_mode` | Exact `Zero` or `Build`; provider docs list since GEP 298.0 | Primary discriminator. `Zero` confirms; `Build` rejects unless contradicted by an exact allowlisted no-build playlist, which yields `mode_status=UNKNOWN` and `diagnostic=CONFLICTING_SIGNALS` (ABSTAIN). |
 | `match.match_info.mode` | Exact `playlist_nobuildbr_solo`, `playlist_nobuildbr_squad`; field documented since GEP 110.0 | Fallback only when build mode is absent. Map exact values to stable project classes. Generic `solo`, `duo`, `squad`, unknown/new values, and unreviewed strings never confirm Zero Build. |
 | `game_info.phase` | `lobby`, `loading_screen`, `airfield`, `aircraft`, `freefly`, `landed`, `replay` | Optional enum only; unknown/malformed values become UNKNOWN. Never mode proof or an independently routable event. |
 | `game_info.is_ranked` | Boolean | Optional Boolean; missing or malformed becomes UNKNOWN. Never mode proof or a trigger. |
 
 Additional rules:
 - Require the existing provider identity and lifecycle admission checks; do not duplicate the provider game ID in this context projection.
-- If current-generation `build_mode` is present and exact, it is primary. An exact no-build playlist contradicting `Build` yields CONFLICT. A generic or unknown playlist does not override explicit build mode.
+- If current-generation `build_mode` is present and exact, it is primary. An exact no-build playlist contradicting `Build` yields `mode_status=UNKNOWN` plus `diagnostic=CONFLICTING_SIGNALS`; no separate CONFLICT mode state is introduced. A generic or unknown playlist does not override explicit build mode.
 - If `build_mode` is absent, only the exact current ARCH-004 allowlist can confirm Zero Build.
 - If both signals are absent, stale, malformed, prior-generation, or timestamp-uncertain, return UNKNOWN/ABSTAIN.
 - If `build_mode=Zero` and the playlist is generic or unrecognized, mode remains confirmed by build mode; playlist class remains UNKNOWN. No raw unknown string is retained.
@@ -86,7 +87,7 @@ Additional rules:
 |---|---|
 | Exact current-generation `build_mode=Zero` | CONFIRMED_ZERO_BUILD |
 | Exact current-generation `build_mode=Build`, no contradictory no-build playlist | REJECTED_BUILD_MODE |
-| `build_mode=Build` plus exact allowlisted no-build playlist | CONFLICT; abstain |
+| `build_mode=Build` plus exact allowlisted no-build playlist | `mode_status=UNKNOWN`, `diagnostic=CONFLICTING_SIGNALS`; abstain |
 | Missing build mode plus exact current allowlisted no-build playlist | CONFIRMED_ZERO_BUILD |
 | Missing build mode plus generic team-size playlist | UNKNOWN |
 | Unknown/new playlist value without build mode | UNKNOWN |
@@ -113,7 +114,7 @@ No confidence score, majority vote, mnemonic inference, title inference, map inf
 13. No event, command, target, authorization, bridge request, or device action is produced by any context case.
 14. Projection references existing provenance/lifecycle records and does not create duplicate generation, timestamp, freshness, or lifecycle state.
 
-All cases remain NOT_RUN until a separately approved implementation/test task.
+**POC execution record:** the separate `poc/mode-playlist-context/` implementation was exercised with 17 deterministic synthetic unit tests; 17/17 passed in the local Python test run. The tests cover exact primary/fallback signals, conflict abstention, unknown and malformed values, strict game identity, lifecycle/freshness admission flags, phase/ranked isolation, and projection minimization. The complete acceptance plan above is not yet fully covered by this POC suite; event-envelope integration, schema validation, and all downstream non-routability gates remain NOT_RUN.
 
 ## 9. Versioning and change control
 
@@ -128,14 +129,17 @@ All cases remain NOT_RUN until a separately approved implementation/test task.
 
 **Use boundary:** the paper concerns persisted event-sourced systems, not a transient provider context projection. It supports only the general caution that schema evolution and privacy deserve explicit design treatment. Its event-store, append-only, projection, or schema-migration tactics are not transferred into this feature. It does not establish Fortnite/Overwolf field semantics, policy permission, or runtime behavior.
 
-## 11. Open decisions and approval gate
+## 11. Prototype status and remaining boundaries
 
-The following are intentionally left for user review:
-- Approve or revise the exact logical field names and enum spellings in §4.
-- Confirm that omitting map fields entirely is acceptable for v0.1.
-- Confirm that phase and ranked should remain optional context-only fields.
+The user has authorized broad offline/synthetic implementation without requiring approval for each reversible engineering choice. The POC therefore implements the minimal projection and records conflict as `UNKNOWN` with a separate diagnostic, consistent with ARCH-004.
 
-**No implementation, parser, collection, runtime subscription, UI, or tests may begin from this draft until the user approves this design document.**
+- Implemented: pure context projection, exact mode/playlist allowlists, phase normalization, nullable ranked state, lifecycle/freshness admission flags, and conflict diagnostics.
+- Synthetic test status: 17/17 unit tests passed in the local Python run; exact repository readback was verified for the three POC files.
+- Not implemented: provider subscription/collection, live runtime adapter, UI, production schema integration, event creation, bridge integration, device behavior, and policy/rights clearance.
+- No test or context projection creates events, commands, targets, authorization, bridge requests, or device actions.
+- Rights remain UNKNOWN / DEFERRED. Synthetic success is not live compatibility, permission, or final module acceptance.
+
+The user remains the final acceptance authority for the completed module. Continue implementing reversible offline components and ask only when a material scope, policy, external-side-effect, or safety decision requires it.
 
 ## 12. Provenance
 
@@ -145,3 +149,4 @@ The following are intentionally left for user review:
 - Official provider source: Overwolf Developers, “Fortnite — Supported Game Events,” https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/fortnite/ (retrieved 2026-12-14; dynamic page).
 - Official lifecycle source: Overwolf Developers, “Overview — Electron APIs / GEP,” https://dev.overwolf.com/ow-electron/reference/Overwolf-electron-APIs/gep/Overview/ (retrieved 2026-12-14).
 - Research source: https://arxiv.org/abs/2104.01146 (full-text PDF inspected 2026-12-14).
+- Offline POC: `poc/mode-playlist-context/README.md`, `context_projection.py`, and `test_context_projection.py`.
