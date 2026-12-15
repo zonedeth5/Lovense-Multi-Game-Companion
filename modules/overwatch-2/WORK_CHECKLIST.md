@@ -482,3 +482,14 @@ Pair-level acceptance is conjunctive:
 - **Limits:** synthetic-only; real-data boundary accuracy, clock calibration, frame-rate mapping, Windows, performance, training, live/provider, bridge/device and production integration NOT_RUN/BLOCKED.
 - **Queue:** shared OUTSTANDING_TASKS.md remains unreconciled after earlier large-file write failure; task claim is preserved in dedicated append-only claims register.
 - **Next:** review false-merge/fragment adversarial cases and compare TEMP-B/C with matched source-group-separated fixtures; retain TEMP-A as unpromoted baseline.
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001
+
+- **Scope:** Tier 1–3 primary checklist only (lines 1–94 at audit time); historical execution logs, prior audit records, and appended turn checkpoints excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 checkbox rows; 23 checked; 43 open.
+- **Integrity:** 0 rows without stable IDs; 0 duplicate IDs; 0 checked parents with open descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair. .d TEMP-A synthetic POC is implemented and CI-checked; canonical .d remains unchecked until combined f3/f4 pair acceptance.
+- **Evidence:** GitHub Actions run 49463393004 / job 152265797762 SUCCESS; 85/85 tests PASS; py_compile PASS.
+- **Open gates:** shared queue reconciliation, private/real-data validation, Windows execution, clock calibration, frame-rate mapping, event-boundary accuracy, performance, training, publisher authorization, live provider/game, bridge/device and production integration remain NOT_RUN/BLOCKED.
+- **Next:** OW2-PAIR-001.e combined-pipeline adversarial integration tests; test TEMP-A false-merge/fragment boundaries while preserving source-group, label, clock, uncertainty, lineage and abstention invariants.
