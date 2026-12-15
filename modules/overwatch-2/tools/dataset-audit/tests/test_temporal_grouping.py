@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import subprocess
 import sys
@@ -17,7 +18,7 @@ def make_record(record_id, frame, *, group="GROUP-A", clock="CLOCK-A",
     item = copy.deepcopy(base)
     item["record_id"] = record_id
     item["provenance"]["asset_id"] = "ASSET-" + record_id
-    item["provenance"]["asset_sha256"] = (("a" if record_id[-1:].isdigit() else "b") * 64)
+    item["provenance"]["asset_sha256"] = hashlib.sha256(record_id.encode("utf-8")).hexdigest()
     item["provenance"]["source_group_id"] = group
     item["annotation"]["annotation_id"] = "ANN-" + record_id
     item["annotation"]["normalized_label"] = label
