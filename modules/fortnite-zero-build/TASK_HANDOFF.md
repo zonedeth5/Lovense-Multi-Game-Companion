@@ -374,3 +374,15 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - Architecture overhead audit blob: `83d56491e7e0451d0dded44f7651a895cf79b9a7`.
 - Module governance append-only execution log blob: `bf14431b0db019bcac8ab2a082825d15b1bbb9c7`.
 - All listed paths fetched from `community-development` after writes; fetched blob IDs match this manifest. Design approval remains pending; no implementation authorized.
+
+
+## User-authorized focus-pair handoff — 2026-12-14
+
+- **Worker assignment:** Checklist Worker 02 / Automation_a6d70bf1d90481918b88cba4fc2eac48 owns Fortnite Zero Build only for this focus period.
+- **Workflow change:** prototype-first offline development is authorized; do not wait for approval on routine reversible implementation choices. Rights remain UNKNOWN / DEFERRED. Existing no-live-game/account/provider, no-device-actuation, no-direct-transport, and user-only final acceptance boundaries remain unchanged.
+- **Active pair:** FTNZB-FEAT-001 session/match lifecycle and FTNZB-FEAT-002 mode/playlist/context projection.
+- **Pair relationship:** lifecycle controls current match/session epoch and provenance/freshness admission; context must bind to that epoch and abstain on stale, orphaned, late, conflicting, or ambiguous evidence. Context cannot create events or command/bridge/device authority.
+- **Current context implementation:** offline projection POC exists at poc/mode-playlist-context/ with 18 synthetic tests; earlier test report recorded 18/18 and 86,240 exhaustive synthetic combinations. This handoff does not claim lifecycle/context integration is complete.
+- **Knowledge ledger:** ledgers/KNOWLEDGE_APPLICATION_LEDGER.md initialized with one source claim, FTNZB-KNOW-001, from Overeem et al. arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970. Adaptation remains PROPOSED; no promotion.
+- **Next bounded task:** FTNZB-PAIR-001.a — implement a pure context-binding gate that requires the lifecycle-admitted match/session epoch and preserves provenance; add focused synthetic tests. Keep integration to the existing offline models; do not add provider subscription or bridge behavior.
+- **Persistence:** Checklist, instructions, ledger, and handoff changes are additive; exact fetch-back and recursive checklist audit are recorded in the current root footer.
