@@ -1061,3 +1061,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Turn allocation:** Turn 22 initialized and triaged the blocker register. Next dedicated blocker step: OW2-BLK-003 prerequisite traceability. Next separate promotion step: OW2-PROMO-CAND-001 / OW2-KNOW-013, after the blocker-processing turn.
 - **Limits:** No blocker resolved, no claim promoted, no implementation/test/CI/benchmark performed, no production evaluator change, no live game/provider/account/bridge/device operation. User-reported script mode remains READ_ONLY; no write operation inferred.
 - **Next bounded action:** Process OW2-BLK-003 only; reconcile .c/.d/.e prerequisite traceability and update the blocker register, checklist, and handoff. Do not assess a promotion candidate in the same turn.
+
+
+## Run 2 / Global Cycle 96 / Turn 23 — mandatory issue-to-blocker atomic pointers
+
+- **User instruction:** Assign atomic pointers to specific issues and require a quick review of relevant blockers before any issue is worked, regardless of the work's origin or direction.
+- **Pointer registry:** `modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md`; commit 186e290aaa3b061b25b342af99a058625691fdf7. Maps the active matching-oracle issue, prerequisite .c/.d/.e items, f3/f4 work, implementation-plan gate, read-only result intake, annotation/metrics work, and blocker/promotion queue items to specific blocker IDs and read targets.
+- **Universal gate:** Resolve stable issue ID → atomic pointer → current blocker rows/evidence → compact preflight receipt → proceed/limited proceed/hold. Applies to user requests, queues, checklists, scheduled and parallel workers, handoffs, discovered work, research, planning, implementation, and testing. Unmapped issues use a mandatory fallback scan; missing mappings never imply no blockers.
+- **Revalidation triggers:** New issue scope, owner/worker change, handoff, stale branch head, and transition from research/planning to implementation/testing.
+- **Safety boundary:** Preflight is not blocker closure, approval, rights clearance, or live-use authorization. Independent work may proceed only with a documented relevance assessment and preserved constraints.
+- **Governance pointer:** `docs/governance/ATOMIC_READ_MAP.md` updated to require this preflight before every work-entry path.
+- **Status:** Process control and mappings added; no blocker resolved, no promotion performed, no code implementation or tests performed. Pointer mappings are routing controls and must be refined if exact issue scope or dependencies change.
+- **Next bounded action:** Before any further OW2 issue work, execute the preflight for that exact issue. Current queued work remains OW2-BLK-003 unless the user changes the bounded objective; promotion candidate processing remains a separate turn.
