@@ -12,7 +12,7 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "BLOCKER_003_TRACEABILITY_RESOLVED_ONLY; CANDIDATE_001_REVIEWED_DEFERRED; CANDIDATE_002_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
+    stage_status: "TASK-POC-TLS-001_DESIGN_AND_PLAN_COMMITTED; PLAN_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -21,8 +21,8 @@ yaml_persistence_state_footer:
     next_stage_title: "Persistence and recursive audit — validate TASK-POC-TLS-001 artifacts and state; await user plan review before implementation"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-POC-TLS-001 design and plan ready; user plan review pending; no implementation claim"
-    claim_status: "CLAIMED"
-    claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md"
+    claim_status: "NO_NEW_CLAIM"
+    claim_record: "NONE; no claim promoted or created in this turn"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
