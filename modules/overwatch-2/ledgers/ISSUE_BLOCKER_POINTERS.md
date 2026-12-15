@@ -101,3 +101,19 @@ The initial Turn 24 receipt labelled the target as OW2-PAIR-001.f using the lega
 - **Blockers:** BLK-003 BLOCKS traceability completion; BLK-006 CONSTRAINS truth/real-data claims; BLK-001/002 NOT_RELEVANT to static dependency reconciliation; BLK-004 NOT_RELEVANT; BLK-005 RELATED_NOT_BLOCKING because only historical synthetic CI evidence is being recorded, not oracle execution.
 - **Decision:** PROCEED_WITH_LIMITS — static repository artifact and dependency reconciliation only.
 - **Reviewed before investigation:** YES. This corrected receipt supersedes the earlier issue label without deleting it.
+
+
+## Canonical checklist namespace correction — Turn 24 addendum
+
+Inspection of the Tier 2 checklist establishes that the dataset-family and temporal-grouping work items are `OW2-EXP-001.f3` and `OW2-EXP-001.f4`, not `OW2-PAIR-001.f3/.f4`. The old F3/F4 pointer labels are retained as deprecated aliases only; do not use them for new preflights.
+
+| Canonical issue ID | Pointer ID | Scope | Relevant blockers | Required read targets |
+|---|---|---|---|---|
+| OW2-EXP-001.f3 | OW2-PTR-EXP-001-F3 | Dataset-family audit: label semantics, class balance, exact/perceptual duplicates, source grouping, usable splits | OW2-BLK-003, OW2-BLK-006 | WORK_CHECKLIST.md Tier 2 OW2-EXP-001.f3; source/label/provenance records; .a-.e pipeline artifacts |
+| OW2-EXP-001.f4 | OW2-PTR-EXP-001-F4 | Temporal event grouping and event-level evaluation | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | WORK_CHECKLIST.md Tier 2 OW2-EXP-001.f4; temporal_grouping.py; evaluate_temporal_events.py; synthetic fixtures and metric contract |
+| OW2-PAIR-001.f | OW2-PTR-PAIR-001-F-METRICS | Canonical pair-level event metrics task, distinct from matching-objective oracle | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | WORK_CHECKLIST.md canonical pair .f row; event evaluator and acceptance criteria |
+| OW2-MATCHING-ORACLE-001 | OW2-PTR-MATCHING-ORACLE-001 | Isolated MC/MT/LC matching-objective oracle | OW2-BLK-001, OW2-BLK-002, OW2-BLK-005 | Matching-objective design/implementation plan and its exact tests |
+
+- `OW2-PTR-PAIR-001-F3` and `OW2-PTR-PAIR-001-F4` are deprecated aliases; they previously conflated the experiment namespace with the pair namespace.
+- The dependency relation established by Turn 24 is: `OW2-PAIR-001.a → .b → .c → .d → .e` supplies the synthetic provenance/semantic/temporal integration foundation exercised by `OW2-EXP-001.f3/.f4`. This is a traceability relation, not evidence that either Tier 2 experiment task is complete.
+- The corrected Turn 24 blocker-processing scope remains `OW2-PAIR-001-PREREQ-TRACE`; this addendum corrects only the downstream issue names and pointers. Historical receipts remain intact.
