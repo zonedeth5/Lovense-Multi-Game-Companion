@@ -4,4 +4,4 @@ Append-only index of manual continuation claims where the large shared task queu
 
 | Claim ID | Task | Run / cycle / turn | Status | Record |
 |---|---|---|---|---|
-| CLAIM-OW2-PAIR-001-C-R2-C96-T3 | OW2-PAIR-001.c semantic-state and lineage consistency audit | Run 2 / Global Cycle 96 / Turn 3 | CLAIMED | [Claim record](CLAIM-OW2-PAIR-001-C-R2-C96-T3.md) |
+| CLAIM-OW2-PAIR-001-C-R2-C96-T3 | OW2-PAIR-001.c semantic-state and lineage consistency audit | Run 2 / Global Cycle 96 / Turn 3 | PARTIALLY_COMPLETE | [Claim record](CLAIM-OW2-PAIR-001-C-R2-C96-T3.md) |
