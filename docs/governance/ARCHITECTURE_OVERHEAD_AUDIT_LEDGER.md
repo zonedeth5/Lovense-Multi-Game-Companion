@@ -1302,3 +1302,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/falsifiers:** Generic schema loses feature semantics; dependency edges are incomplete; canonical serialization changes digest; target metadata leaks into projection; manifest and record metadata conflict.
 - **Disposition:** Retain design only; adversarially challenge before selecting a representative feature or implementing. No optimization/performance claim.
 - **Next:** Stage 4 counterexample review of I-1 through I-7.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C103-T5 — Canonical feature I/O Stage 4 synthetic verification
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 5; branch community-development.
+- **Scope:** Test-only reference oracle for allowlisted projection, target isolation, dependency split closure, train-only fitting, explicit Field-ID/unit mapping, unknown-state preservation, canonical digest and result binding.
+- **Classification:** SIMULATION + DERIVATION; local test execution. No external source or production implementation added this turn.
+- **Finding:** The 14-case synthetic suite passed after a 14/14 RED run against an unimplemented oracle stub. Two injected mutants—target leakage and all-split fitting—were detected. This demonstrates only the reference oracle/test cases, not the future production schema or adapter.
+- **Architecture:** No production runtime hop, bridge call, device path, or production data copy was added. The oracle is explicitly test-only and isolated from runtime code.
+- **Overhead:** Test command reported 0.001 seconds on one Python 3.13.5 container run; this is not a benchmark. Parsing, memory, runtime integration, and review costs remain NOT_MEASURED.
+- **Risks/falsifiers:** Actual schema may differ; dependency edges may be incomplete; metadata/nested targets may leak; serializer may be noncanonical; type/unit/shape transforms may be lossy; runtime nondeterminism may be hidden.
+- **Disposition:** Keep the reference oracle as a design-level test seed only. No optimization or production-performance claim.
+- **Next:** Stage 5 adversarial review; no production implementation in that stage.
