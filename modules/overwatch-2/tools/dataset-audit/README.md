@@ -65,11 +65,21 @@ The equivalent Python flag is `--telemetry`. No network transfer occurs. Do not 
 
 Paths are relative to the YOLO input directory or the COCO JSON's parent directory.
 
+## Draft provenance/label contract prototype
+
+An isolated synthetic-only prototype is available at `validate_provenance_contract.py`. It validates the draft v0.1.0 nested envelope and emits a machine-readable report; it does not replace the dataset audit or perform temporal grouping. Run from this directory:
+
+```powershell
+py -3 validate_provenance_contract.py --offline --synthetic-only --report-json artifacts/provenance-report.json
+```
+
+The prototype is not a production schema. Its CI run does not verify Windows execution, real data, game/provider access, bridge behavior, or device operation.
+
 ## Tests
 
 ```powershell
 py -3 -m unittest discover -s tests -v
-py -3 -m py_compile audit_dataset.py
+py -3 -m py_compile audit_dataset.py validate_provenance_contract.py
 ```
 
 ## Known limits
