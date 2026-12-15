@@ -171,3 +171,13 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Evidence:** EXTERNAL provider documentation + OBSERVATION of the dated project catalog mirror + DERIVATION of source authority/privacy boundaries. No runtime subscription, payload capture, or BR map availability observation.
 - **Literature:** bounded arXiv search found no relevant full-text paper that can establish these provider-specific API field semantics; no literature claim or adaptation was added.
 - **Status:** source inventory complete; implementation, UI, provider/runtime, policy, and live validation NOT_RUN. Rights UNKNOWN / DEFERRED.
+
+
+## FTNZB-LIT-005 — Event-sourced schema evolution and privacy
+
+- **Source:** Overeem, Spoor, Jansen, Brinkkemper, “An Empirical Characterization of Event Sourced Systems and Their Schema Evolution — Lessons from Industry,” arXiv:2104.01146v1 (2021-04-02); *Journal of Systems and Software* 178 (2021); DOI 10.1016/j.jss.2021.110970.
+- **Full text:** https://arxiv.org/pdf/2104.01146; metadata: https://arxiv.org/abs/2104.01146; inspected 2026-12-14.
+- **Method/data:** constructivist grounded theory; 22 interviews with 25 engineers; 19 event-sourced systems discussed in detail; qualitative, no quantitative benchmark metrics.
+- **Claim used:** schema evolution and privacy are recurring engineering challenges; authors report versioned events and weak schemas among schema-evolution tactics.
+- **Limits:** voluntary/pragmatic sample; saturation not reached; mainly enterprise event-sourced systems; no Fortnite/Overwolf/provider metadata study; not direct evidence for transient context projections.
+- **Disposition:** EXTERNAL source intake only; no project-specific adaptation or promotion. See `sources/FTNZB-LIT-005-EVENT-SCHEMA-EVOLUTION-2026-12-14.md`.
