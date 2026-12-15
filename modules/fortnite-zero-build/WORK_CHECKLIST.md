@@ -439,4 +439,17 @@ Pair-level acceptance is conjunctive:
 
 **One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or one explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. Do not promote project transfer without the shared gate.
 
-**One bounded slice per turn:** A turn may implement or test one feature or the pair interface, but must evaluate its effect on the other feature. Routine reversible decisions do not require approval.
+**One bounded slice per turn:** A turn may implement or test one feature or the pair interface, but must evaluate its effect on the other feature. Routine reversible decisions do not require approval. 
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 93 / Turn 1
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-FTNZB-CYCLE93-TURN1-001.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Primary checklist tree through Tier 3, including the newly appended focus-pair acceptance rows; execution-history references after the Per-item record section are excluded from stable-ID uniqueness counting.
+- **Primary tree counts:** 73 checkbox rows; 41 checked; 32 unchecked.
+- **Stable IDs:** no duplicate IDs in the primary tree; no checkbox row without a stable ID.
+- **Parent consistency:** no checked parent has an unchecked descendant; no orphan child detected in the primary tree.
+- **New focus-pair children:** FTNZB-PAIR-001.a–.g all intentionally unchecked; parent module/features remain open.
+- **Knowledge ledger:** FTNZB-KNOW-001 imported; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED and not promoted.
+- **Module status:** NOT_COMPLETE; live provider, policy/rights, UI, bridge, device, and user acceptance remain separately gated.
+- **Next bounded task:** FTNZB-PAIR-001.a — implement pure context-to-current-lifecycle-epoch binding with deterministic synthetic tests.
