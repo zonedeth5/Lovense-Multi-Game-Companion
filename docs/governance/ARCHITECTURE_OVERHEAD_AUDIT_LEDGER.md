@@ -1276,3 +1276,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Colab:** No connected browser/PC environment exposed in this chat; Browser reported no originating browser context. Worker automation environment bindings were null. COLAB_EXECUTION=BLOCKED_NO_CONNECTED_CONTROLLER. No notebook execution, GPU query, Drive write, or training performed.
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No code, tests, CI, benchmark, model, real/private dataset, Windows, live game/provider/account/network, bridge, device, or actuation used.
 - **Next:** Stage 2 orthogonal research for the single active feature CANONICAL-FEATURE-IO-001; inspect a relevant full-text source on schema interoperability/feature representation or training-data leakage and derive only testable requirements. Do not start unrelated feature implementations.
+
+## ARCH-AUDIT-2026-12-15-OW2-C101-T3 — Stage 2 canonical feature I/O interoperability research
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 102 / Overwatch Module Cycle 101 / Turn 3; branch community-development.
+- **Scope:** CANONICAL-FEATURE-IO-001 only; one enabling feature and one future representative adapter. No pair-convergence requirement.
+- **Research:** Full NeurIPS 2024 Croissant paper and current Croissant 1.1 specification inspected. Derived a two-level boundary: Croissant dataset manifest (metadata/resources/RecordSets/Fields/semantics/provenance/usage references) outside the project-owned canonical per-record feature/result contract and algorithm-specific input projection.
+- **Architecture recommendation:** Keep Croissant optional and at the dataset import/export boundary. Map fields by explicit IDs/semantic types. Keep targets separate from inference input; keep group IDs separate from split labels; preserve source and transform provenance. Prefer a direct/offline adapter; do not add a runtime middleware hop without evidence.
+- **Artifacts:** modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE2-CROISSANT-INTEROPERABILITY-2026-12-15.md; OW2-SRC-061; OW2-KNOW-019; ADAPT-OW2-024 PROPOSED.
+- **Overhead:** Documentation and ledger changes only. No runtime path changed. Runtime, memory, validation latency, manifest parsing cost, storage, and review burden NOT_MEASURED.
+- **Colab:** BLOCKED_NO_CONNECTED_CONTROLLER; no browser/PC binding, runtime, GPU, notebook, Drive, or training access verified.
+- **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW. No project schema/adapter implementation, tests, CI, dataset ingestion, model inference, training, or empirical Overwatch transfer.
+- **Safety/policy:** No real/private dataset or media acquired; no Windows/live game/provider/account/network/bridge/device/actuation operation. Rights/usage permission not inferred from metadata.
+- **Next:** Stage 3 formal decomposition of the dataset-manifest / canonical-record / algorithm-input / result boundary, including target noninterference, group-split constraints, and typed mapping rules. No implementation in Stage 3.
