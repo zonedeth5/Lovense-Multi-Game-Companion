@@ -850,3 +850,13 @@ Pair-level acceptance is conjunctive:
 - **Stable checkbox-row IDs:** 75 extracted; duplicate row IDs: none.
 - **Counts:** 75 total; 23 checked; 52 open.
 - **Corrected structural result:** PASS_WITH_OPEN_WORK; zero checkbox changes. Earlier parser outputs remain historical and are explicitly superseded by this correction.
+
+
+### Execution checkpoint — CANONICAL-FEATURE-IO-001 / Run 2 / Global Cycle 103 / Turn 5
+
+- **Stage:** 4 of 9 — Technical verification; completed as test-only synthetic reference-oracle checks.
+- **Artifacts:** research/stage4_oracle.py; research/test_stage4_oracle.py; research/CANONICAL-FEATURE-IO-STAGE4-TECHNICAL-VERIFICATION-2026-12-15.md; research/CANONICAL-FEATURE-IO-STAGE4-RAW-RESULTS-2026-12-15.txt.
+- **Evidence:** 14/14 RED against stub; 14/14 GREEN against test-only reference oracle; two targeted mutations detected. SIMULATION + DERIVATION only.
+- **Checklist effect:** No active checkbox was changed; the active checkbox tree remains structurally unchanged. This record is outside the active checkbox tree.
+- **Limitations:** No project schema/adapter implementation, real/private data, training, CI, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 5 adversarial review of manifest/record disagreement, nested target leakage, missing/transitive dependency edges, conflicting splits, lossy type/unit/shape mapping, and result metadata.
