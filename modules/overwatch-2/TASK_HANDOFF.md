@@ -800,3 +800,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Scope: Tier 1–3 primary checklist only; per-item records and historical execution logs excluded.
 - Result: PASS_WITH_OPEN_WORK; 66 rows / 23 checked / 43 unchecked; no missing stable IDs, duplicate IDs, or checked parents with open descendants.
 - Pair acceptance remains open. The .b CLI repair is a synthetic launcher-compatibility subtask, not pair closure.
+
+
+## Run 2 / Global Cycle 96 / Turn 6 — OW2-PAIR-001.d TEMP-A baseline
+
+- **Claim:** CLAIM-OW2-PAIR-001-D-R2-C96-T6; manual inline continuation, not scheduled Worker03.
+- **Implementation:** `tools/dataset-audit/temporal_grouping.py`; test suite `tests/test_temporal_grouping.py`; dataset-audit README and CI compile manifest updated.
+- **Temporal contract:** v0.1 uses nonnegative integer frame_index only. Partition by (source_group_id, timebase, source_clock, normalized_label). Sort by (frame_index, record_id). Join adjacent observations when frame delta <= max_gap_frames (default 1). Emit half-open observed-support envelope [first_frame, last_frame+1); not ground-truth onset/offset. No timestamp_ms conversion or frame-rate inference.
+- **Admission:** composed .a provenance + .b source-group + .c semantic/lineage validation. Unknown/ambiguous/unreviewed/rejected or otherwise ineligible records abstain. Timestamp-only and mixed frame/timestamp records abstain. Member uncertainty, evidence refs, parent lineage and record IDs retained.
+- **CI:** first run 49463255497 failed one fixture test because two source groups reused an asset digest; upstream validator correctly failed closed. Corrected fixture to deterministic unique SHA-256(record_id). Run 49463393004 / job 152265797762 SUCCESS: 85/85 tests PASS; explicit py_compile includes TEMP-A and tests.
+- **Commits:** TEMP-A source d1eeda2e6e779a8a4f20bb2cd7785d6eca06302d; test helper correction 60ebd3af2bd971dffaeda2a0e0f9336508fd41df; CI compile manifest 8ca4b513cbd3526fbabf136c9fa9e66d81d7cbcf; README 30917f36b26f379d7edc7a4a51eb970091d271d9.
+- **Knowledge/process/audit:** OW2-KNOW-006; PI-2026-12-15-OW2-002; ARCH-AUDIT-2026-12-15-OW2-006. All unpromoted/proposed; overhead and 2% allocation NOT_MEASURED.
+- **Limitations:** no real/private data, event-boundary ground truth, source clock calibration, frame-rate mapping, Windows, performance, training, live game/provider/account/network, bridge, device, or production integration. TEMP-A can merge nearby independent same-label events or fragment one event; compare TEMP-B/C before selection.
+- **Queue:** OUTSTANDING_TASKS.md remains unreconciled from earlier large-file update failure; claim is preserved in dedicated append-only claims register. Do not claim queue row changed.
+- **Next bounded task:** adversarially evaluate TEMP-A false-merge/fragment cases and compare TEMP-B/C using matched synthetic fixtures; retain abstention, uncertainty and lineage.
