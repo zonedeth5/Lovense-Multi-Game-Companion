@@ -1185,3 +1185,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Integrity:** 0 missing IDs; 0 duplicate IDs; 0 orphan children; 0 checked parents with open descendants.
 - **Result:** PASS_WITH_OPEN_WORK. Structural integrity only; no semantic acceptance or feature-completion claim.
 - **Next:** Stage 2 orthogonal research for CANONICAL-FEATURE-IO-001.
+
+## Run 2 / Global Cycle 102 / Overwatch Module Cycle 101 / Turn 3 — Stage 2 orthogonal research
+
+- **Task:** CANONICAL-FEATURE-IO-001; one feature at a time.
+- **Stage:** 2 of 9 — Orthogonal concept research; COMPLETE for the selected source and bounded derivation.
+- **Source:** Akhtar et al., “Croissant: A Metadata Format for ML-Ready Datasets,” arXiv:2403.19546 (2024-03-28), NeurIPS 2024 Datasets and Benchmarks Track, DOI 10.52202/079017-2610; full text inspected. Current Croissant 1.1 specification (published 2026-01-29) and MLCommons 2026-02-12 overview inspected.
+- **Finding:** Dataset-level interoperability metadata and algorithm-facing per-record feature/result I/O are separate contracts. Croissant 1.1 is a candidate outer dataset-manifest/interchange layer; it should not replace the project-owned canonical feature record, allowlisted inference-input projection, separate target channel, or canonical result record.
+- **New source:** OW2-SRC-061.
+- **New claim:** OW2-KNOW-019 — UNPROMOTED; EXTERNAL + DERIVATION; STATIC_REVIEW.
+- **Adaptation:** ADAPT-OW2-024 — PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Research artifact:** modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE2-CROISSANT-INTEROPERABILITY-2026-12-15.md.
+- **Key testable constraints for Stage 3+:** explicit Field-ID/semantic mapping; separate targets from inference inputs; target noninterference; distinct group and split lineage; explicit versioned unit/time transforms; unknown-field abstention; deterministic adapter; result-to-input digest linkage.
+- **Preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001 added. BLK-001/002/004/005 NOT_RELEVANT to research; BLK-003 RESOLVED; BLK-006 constrains future real/private data, training, empirical transfer, and production claims. Decision PROCEED_WITH_LIMITS. Initial external source discovery preceded pointer registration; deviation disclosed in the pointer receipt. Pointer and blocker review completed before project-specific adaptation and repository writes.
+- **Execution:** Research and documentation only. No schema implementation, tests, CI, benchmark, Colab, GPU, notebook, Drive write, dataset download/ingestion, training, Windows, live game/provider/account/network, bridge, device, or actuation. Production code unchanged. Rights/usage permission not inferred.
+- **Architecture overhead:** Static review only; no runtime path changed; runtime, memory, parsing, validation, and review costs NOT_MEASURED.
+- **Colab:** BLOCKED_NO_CONNECTED_CONTROLLER; no connected PC/browser/Colab context, GPU, or notebook access.
+- **Next bounded action:** Stage 3 — formally decompose the two-level dataset-manifest / canonical-record / algorithm-input / result contract, with explicit target noninterference and group-split invariants. No implementation.
