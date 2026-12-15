@@ -1368,3 +1368,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence limits:** exact committed oracle execution NOT_RUN; input/tie/fixture gaps remain; no real annotation truth, metric policy, objective winner, or production transfer.
 - **Next:** Stage 8 of 9 — one smallest defensible additive architecture adaptation; no objective selection or production evaluator change.
 
+### OW2-PAIR-001.f — Run 2 / Global Cycle 96 / Turn 19 — Stage 8 implementation planning
+
+- **Status:** CLAIMED; implementation remains NOT_STARTED pending plan review/approval.
+- **Plan:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 32f1d410a18f5da485c4f79ff15d3e766f7ffc70; exact blob b08e9df810adddb0102205391df91a8615fa799d.
+- **Approved design:** Oracle-local MatchingGraphInputBoundary; immutable normalized graph shared by MC/MT/LC; solver-specific objectives/ties; objective optimum separated from canonical representative; unmatched IDs explicit; production evaluator untouched.
+- **Review item:** Proposed 6x6 exhaustive-search cap (maximum 13,327 partial matchings) is unmeasured and awaits user approval.
+- **Next:** User review/approval of plan. No implementation before explicit approval.
