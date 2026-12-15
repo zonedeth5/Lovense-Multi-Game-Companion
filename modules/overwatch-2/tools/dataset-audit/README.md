@@ -87,6 +87,16 @@ py -3 validate_semantic_status.py --offline --synthetic-only --report-json artif
 
 This is a draft structural/synthetic gate, not evidence that labels are factually correct. It does not infer semantic meaning or establish external evidence-reference truth.
 
+## Source-group audit CLI
+
+The .b source-group validator now implements the shared offline launcher contract. It loads only the committed synthetic smoke fixture by default, so it can be run from any working directory without relying on the caller's current path.
+
+```powershell
+py -3 validate_source_groups.py --offline --synthetic-only --report-json artifacts/source-group-report.json
+```
+
+The report preserves the validator's group/split conflicts, exact-byte duplicate conflicts, cross-version observations, warnings, and explicit non-claims about semantic duplicates and source independence. Exit code 0 means the synthetic fixture passed; 1 means the audit reported invalid data; 2 means the report could not be written. This CLI does not ingest private datasets or establish real-data validity.
+
 ## Tests
 
 ```powershell
