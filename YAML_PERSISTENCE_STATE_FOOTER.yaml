@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 96 / Turn 2 — OW2-PAIR-001.b synthetic source-group, exact-duplicate, and cross-version leakage validator; 50-test GitHub Actions suite PASS; production f3/f4 integration remains open"
-  status: "OW2_PAIR_001_B_SYNTHETICALLY_CHECKED; 12_FOCUSED_TESTS_INCLUDED_IN_50_TEST_SUITE; EXACT_COMMIT_CI_SUCCESS; SOURCE_GROUP_AND_SPLIT_LEAKAGE_GATES_ADDED; REAL_DATA_WINDOWS_PERCEPTUAL_DUPLICATE_AND_F3_F4_INTEGRATION_NOT_RUN; CLAIM_ORDER_DEVIATION_RECORDED"
+  turn: "3"
+  current_step: "Run 2 / Global Cycle 96 / Turn 3 — OW2-PAIR-001.c semantic-state and lineage consistency validator; 16 focused tests; exact-commit GitHub Actions test and compile steps PASS; production f3/f4 integration remains open"
+  status: "OW2_PAIR_001_C_SYNTHETICALLY_CHECKED; UNKNOWN_AMBIGUOUS_UNREVIEWED_REJECTED_STATES_ABSTAIN; LINEAGE_DANGLING_SELF_CYCLE_AND_PROVENANCE_CONFLICTS_FAIL_CLOSED; CI_TEST_AND_COMPILE_PASS; CLAIM_REGISTERED_SEPARATELY; SHARED_QUEUE_RECONCILIATION_OPEN; REAL_DATA_WINDOWS_F3_F4_LIVE_BRIDGE_DEVICE_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -56,11 +56,11 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 2: OW2-PAIR-001.b synthetic source-group/duplicate/cross-version leakage validator; no production f3/f4 integration."
-    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; OW2-PAIR-001.a draft POC and OW2-PAIR-001.b synthetic source-group validator checked; production schema and f3/f4 integration open; real data/Windows/training/live operation blocked"
+    current_task: "Run 2 / Global Cycle 96 / Turn 3: OW2-PAIR-001.c semantic-state and lineage consistency validator; synthetic-only; no production f3/f4 integration."
+    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; OW2-PAIR-001.a draft POC, .b source-group validator, and .c semantic/lineage validator synthetically checked; production schema and f3/f4 integration open; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Worker03 OW2-PAIR-001.c — adversarial semantic-state and lineage consistency checks between provenance envelope and source-group audit; preserve real-data and live-operation blockers"
+    module_next_task: "Worker03 OW2-PAIR-001.d — implement deterministic temporal event grouping with explicit onset/offset and grouping-window semantics; first repair .b CLI compatibility required by shared PowerShell batch runner"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -102,11 +102,12 @@ yaml_persistence_state_footer:
   next_turn:
     run: 2
     cycle: 96
-    turn: "3"
-    task_id: "OW2-PAIR-001.c"
-    title: "Add adversarial semantic-state and lineage consistency checks between the draft provenance envelope and source-group audit using synthetic fixtures only."
+    turn: "4"
+    task_id: "OW2-PAIR-001.d"
+    title: "Implement deterministic temporal event grouping with explicit onset/offset and grouping-window semantics; repair .b CLI compatibility for the batch runner."
     status: "READY"
-    constraint: "Use synthetic fixtures only; preserve unknown and conflicting provenance; never infer source independence from path or hashes alone; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+    constraint: "Synthetic fixtures only; preserve abstentions and source-group lineage; no inferred timestamps; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+
 
 
   branch_write_correction:
@@ -2698,3 +2699,57 @@ yaml_persistence_state_footer:
       task_id: "OW2-PAIR-001.c"
       status: "READY"
       action: "Adversarial semantic-state and lineage consistency checks."
+
+  run_2_global_cycle_96_turn_3:
+    task_id: "OW2-PAIR-001.c"
+    module_cycle: 64
+    turn: 3
+    claimant: "ChatGPT inline continuation; manual, not scheduled Worker03"
+    claim_id: "CLAIM-OW2-PAIR-001-C-R2-C96-T3"
+    claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-C-R2-C96-T3.md"
+    knowledge_claim: "OW2-KNOW-003; DEFINITION+DERIVATION+SIMULATION; UNPROMOTED"
+    artifacts:
+      validator: "modules/overwatch-2/tools/dataset-audit/validate_semantic_status.py"
+      validator_blob: "d14449c1e1ad9d9e0999f67ebd7cef1aba29079a"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_semantic_status.py"
+      tests_blob: "42187816841bc4dd47d653af14acae1212254e7d"
+      fixture: "modules/overwatch-2/tools/dataset-audit/tests/fixtures/provenance_contract_smoke.json"
+      fixture_blob: "438089bb9df0ca86d732a28f23865d887fbfdc73"
+      powershell_launcher: "home-governance/powershell/Run-OW2-PAIR-001-c.ps1"
+      version: "draft synthetic-only validator; not production integrated"
+      focused_test_methods: 16
+      scope: "compose .a record validator and .b source-group audit; retain semantic abstention; validate document-local parent lineage and provenance consistency"
+    ci:
+      workflow_run: 49460047674
+      job: 152254579331
+      commit: "bc61f5ad7efc083886f684a6cd0edc2f35a4179b"
+      result: "SUCCESS"
+      checks: "unittest discovery SUCCESS; explicit py_compile SUCCESS including validate_semantic_status.py and validate_source_groups.py"
+    governance:
+      claim: "CLAIM-OW2-PAIR-001-C-R2-C96-T3; claimed before implementation"
+      task_queue: "SHARED QUEUE UPDATE FAILED; claim preserved in docs/governance/claims/; queue reconciliation remains open"
+      checklist: "OW2-PAIR-001.c checkpoint appended; canonical checkbox remains open pending pair closure"
+      knowledge_ledger: "OW2-KNOW-003 appended; UNPROMOTED"
+      architecture_audit: "ARCH-AUDIT-2026-12-14-OW2-003 appended; overhead NOT_MEASURED"
+      process_improvement: "NONE; no new process-improvement claim made"
+      batch_runner: ".c launcher implemented; .b validator lacks CLI expected by shared runner; repair queued with next temporal grouping task"
+    verification:
+      exact_github_fetchback: "PASS for validator, tests, workflow, dataset README, PowerShell README, launcher, handoff, checklist, knowledge ledger, architecture audit, claim record, and claim index"
+      checklist_recursive_audit: "NOT_RUN_THIS_TURN"
+      powershell_windows_execution: "NOT_RUN"
+      real_private_dataset: "NOT_USED"
+      semantic_ground_truth: "NOT_ESTABLISHED"
+      evidence_reference_authenticity: "NOT_CHECKED; refs are opaque"
+      parent_reference_scope: "DOCUMENT_LOCAL"
+      game_client_provider_account_network: "NOT_ACCESSED"
+      lovense_bridge_device_actuation: "NOT_ACCESSED"
+      performance: "NOT_MEASURED"
+      production_schema: "DRAFT_NOT_PROMOTED"
+      runtime_integration: "OPEN"
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 4
+      task_id: "OW2-PAIR-001.d"
+      status: "READY"
+      action: "Implement deterministic temporal grouping and repair .b CLI compatibility for batch execution."
