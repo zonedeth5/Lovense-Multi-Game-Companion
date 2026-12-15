@@ -89,3 +89,18 @@ Stage 3 of 9 — mathematically decompose the strict policy predicate and negati
 - Allocation is a planned target; actual compute/time split is UNMEASURED.
 - Canonical PHFRL 6.5 source has not yet been located and byte-verified. The fork artifact is a proposal, not a claim of PHFRL 6.5 conformance.
 - Module development remains governed by the approved TLS diagnostic plan and safety restrictions. No account/game/device access, live endpoint request, HTTP, or TLS bypass is authorized by this routing change.
+
+
+## Run 2 / Global Cycle 98 / Turn 32 — Stage 3 of 9: mathematical decomposition
+
+- **Turn-open orientation:** Current-branch STATE_CONSTITUTION.md v1.3, FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1, process ledger, task handoff, approved design/plan, implementation checklist, claim-adaptation ledger, and root state footer were fetched. Stage 2 handoff identified Stage 3 as the next bounded action.
+- **Task:** TASK-POC-TLS-001; Stage 3 only. No tests or production code authorized/created in this stage.
+- **Formal result:** `AcceptCertificate(E) := (E == SslPolicyErrors.None)`. Every non-zero defined flag, combination, and unknown non-zero value is rejected. Missing callback evidence is not treated as zero.
+- **Outcome separation:** Raw transport/TLS observations are distinct from positive/negative control expectations. Positive PASS requires successful handshake plus callback/certificate evidence and zero policy errors. Negative-control PASS requires observed rejection with captured hostname-mismatch evidence. Pre-validation failures are INCONCLUSIVE/BLOCKED, not hostname-validation evidence.
+- **Adaptation:** ADAPT-TLS-001 appended to the adaptations ledger; linked to TLS-ORTHO-001. Proposed only; no interface change approved, no implementation/test/promotion.
+- **Process allocation:** User-directed operational target set to 1% per turn for one-file review/adaptation screening. Actual compute/time NOT_MEASURED. The separate constitutional approximately 10%-per-run/cycle planning language remains unchanged.
+- **Claim intake:** Reused existing TLS-ORTHO-001; NO_NEW_EXTERNAL_CLAIM. New project derivation recorded as ADAPT-TLS-001; not a new empirical claim.
+- **Architecture audit:** Static review only. No runtime path changed; no new runtime hops, copies, polling, synchronization, or resource cost. Runtime overhead NOT_MEASURED.
+- **Execution:** No code changes, tests, Windows execution, DNS/TCP/TLS request, HTTP/API request, account/game/provider/bridge/device access, or actuation.
+- **Evidence:** DERIVATION + STATIC_REVIEW. Research mapping remains external-domain analogy plus project derivation; target runtime remains unverified.
+- **Next:** Stage 4 of 9 — adversarial challenge of the state model; no production code or endpoint request.
