@@ -92,6 +92,15 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [x] OW2-BOOT-007 Process-adoption map and shared queue child tasks created.
 - [ ] OW2-BOOT-008 Handoff/footer updated; exact readback complete.
 
+## Governance queue processing — explicit per-turn work allocation
+
+- [ ] OW2-GOV-009 Process blockers through evidence-based closure or explicit deferral.
+  - [ ] OW2-GOV-009.a Maintain the stable-ID blocker register with priority, owner, dependency, required evidence, and next action.
+  - [ ] OW2-GOV-009.b Process exactly one blocker per dedicated bounded turn; preserve unresolved blockers and verify closure evidence.
+- [ ] OW2-GOV-010 Process promotion candidates independently against the canonical promotion gate.
+  - [ ] OW2-GOV-010.a Maintain the stable-ID promotion-candidate register with lineage, scope, evidence gaps, counterevidence, and disposition.
+  - [ ] OW2-GOV-010.b Assess exactly one candidate per dedicated bounded turn; promote only after every applicable gate passes and the explicit scope is recorded.
+
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
