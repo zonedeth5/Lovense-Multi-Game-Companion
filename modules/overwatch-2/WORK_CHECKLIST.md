@@ -713,3 +713,17 @@ Pair-level acceptance is conjunctive:
 - **Stable-ID integrity:** PASS by checklist-ID scan; no IDs intentionally reused. Exact duplicate/missing/orphan/parent-descendant machine validation: NOT_RUN in this connector-only turn.
 - **Result:** PASS_WITH_OPEN_WORK for additive structure and allocation; module remains NOT_COMPLETE. This is a static checklist review, not proof that future workers obey the gate or that mappings are empirically complete.
 - **Next:** Resolve the issue pointer and complete a blocker preflight before the next substantive OW2 work item.
+
+
+## OW2-BLK-003 prerequisite traceability checkpoint — Run 2 / Global Cycle 96 / Turn 24
+
+- **Status:** RESOLVED for prerequisite traceability only.
+- **Preflight:** All six active blockers reviewed using corrected pointer OW2-PTR-PAIR-001-PREREQ-TRACE before investigation; decision PROCEED_WITH_LIMITS.
+- **Canonical scope:** OW2-PAIR-001.c preserves unknown/ambiguous labels and semantic abstention; .d implements deterministic frame-index TEMP-A grouping; .e tests the composed f3/f4 path and adversarial leakage/abstention/false-merge/fragmentation cases.
+- **Lineage:** .a provenance contract → .b source-group audit → .c semantic/lineage validation → .d TEMP-A → .e integration suite. Exact current source/test blob IDs and CI run references are recorded in ledgers/BLOCKER_REGISTER.md.
+- **CI:** Runs 49460047674 (.c), 49463393004 (.d), and 49467123752 (.e) independently re-fetched as completed SUCCESS; synthetic-test and compile steps successful.
+- **Checkbox state:** .c, .d, and .e remain unchecked because the complete pair acceptance gate is conjunctive. This checkpoint does not close those tasks or certify real-data behavior.
+- **Identifier correction:** Canonical .f is event-level metric evaluation; matching-objective oracle is a distinct ID. See ledgers/ISSUE_BLOCKER_POINTERS.md.
+- **Limits:** Synthetic/static only; no real annotation truth, real-data transfer, Windows, frame-rate conversion, performance, training, live/provider/game, bridge/device, or production verification.
+- **Knowledge:** NO_NEW_CLAIM.
+- **Next:** Assess one promotion candidate in its own turn after the mandatory candidate-pointer preflight. Governance timebox then ends with a brief POC handoff.
