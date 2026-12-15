@@ -114,7 +114,7 @@ No confidence score, majority vote, mnemonic inference, title inference, map inf
 13. No event, command, target, authorization, bridge request, or device action is produced by any context case.
 14. Projection references existing provenance/lifecycle records and does not create duplicate generation, timestamp, freshness, or lifecycle state.
 
-**POC execution record:** the separate `poc/mode-playlist-context/` implementation was exercised with 17 deterministic synthetic unit tests; 17/17 passed in the local Python test run. The tests cover exact primary/fallback signals, conflict abstention, unknown and malformed values, strict game identity, lifecycle/freshness admission flags, phase/ranked isolation, and projection minimization. The complete acceptance plan above is not yet fully covered by this POC suite; event-envelope integration, schema validation, and all downstream non-routability gates remain NOT_RUN.
+**POC execution record:** the separate `poc/mode-playlist-context/` implementation was exercised with 18 deterministic synthetic unit tests; 18/18 passed in the local Python test run. The tests cover exact primary/fallback signals, conflict abstention, unknown and malformed values, strict game identity, required explicit lifecycle/freshness admission flags (no implicit fresh/current defaults), phase/ranked isolation, and projection minimization. The complete acceptance plan above is not yet fully covered by this POC suite; event-envelope integration, schema validation, and all downstream non-routability gates remain NOT_RUN.
 
 ## 9. Versioning and change control
 
@@ -134,7 +134,7 @@ No confidence score, majority vote, mnemonic inference, title inference, map inf
 The user has authorized broad offline/synthetic implementation without requiring approval for each reversible engineering choice. The POC therefore implements the minimal projection and records conflict as `UNKNOWN` with a separate diagnostic, consistent with ARCH-004.
 
 - Implemented: pure context projection, exact mode/playlist allowlists, phase normalization, nullable ranked state, lifecycle/freshness admission flags, and conflict diagnostics.
-- Synthetic test status: 17/17 unit tests passed in the local Python run; exact repository readback was verified for the three POC files.
+- Synthetic test status: 18/18 unit tests passed in the local Python run; exact repository readback was verified for the three POC files.
 - Not implemented: provider subscription/collection, live runtime adapter, UI, production schema integration, event creation, bridge integration, device behavior, and policy/rights clearance.
 - No test or context projection creates events, commands, targets, authorization, bridge requests, or device actions.
 - Rights remain UNKNOWN / DEFERRED. Synthetic success is not live compatibility, permission, or final module acceptance.
