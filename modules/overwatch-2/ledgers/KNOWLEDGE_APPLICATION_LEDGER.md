@@ -49,12 +49,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Origin:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 3; OW2-PAIR-001.c.
 - **Claim:** A normalized annotation label must not become positive event ground truth merely because the field exists. Positive eligibility requires explicit REVIEWED_CONFIRMED status, a normalized label, a lineage evidence reference, valid .a provenance/temporal checks, and a passing .b source-group audit. Parent lineage must be document-resolvable, acyclic, and consistent with source-group/split identity.
 - **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
-- **Method:** Composed the draft .a record validator and .b source-group audit with document-level semantic and lineage checks. Added 15 focused adversarial tests. GitHub Actions run 49460047674 / job 152254579331 passed test discovery and explicit Python compilation on commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`.
+- **Method:** Composed the draft .a record validator and .b source-group audit with document-level semantic and lineage checks. Added 16 focused adversarial tests. GitHub Actions run 49460047674 / job 152254579331 passed test discovery and explicit Python compilation on commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`.
 - **Internal provenance:** `tools/dataset-audit/validate_semantic_status.py`; `tests/test_semantic_status.py`; reused synthetic fixture `tests/fixtures/provenance_contract_smoke.json`.
 - **Assumptions:** Parent references are document-local for this prototype; evidence references are opaque identifiers and not resolved against an external evidence store.
 - **Counterevidence / limitations:** Synthetic structure cannot prove annotation semantics, evidence authenticity, source provenance truth, or event correctness. Legitimate cross-document lineage would require a separately versioned resolver contract rather than weakening the fail-closed check.
 - **Falsifiers:** Any UNKNOWN/AMBIGUOUS/UNREVIEWED/REJECTED label admitted as positive; dangling/self/cyclic parents accepted; parent/child source-group or split conflict accepted; source-group audit failure ignored.
 - **I/P/V/E:** No numeric score; no empirical or external evidence.
 - **Module implication:** f4 must consume only admitted positive records and retain abstentions/uncertainty as explicit coverage, not silently discard them.
-- **Adaptation tests:** 15 focused tests and exact-commit CI pass; no Windows/real-data tests.
+- **Adaptation tests:** 16 focused tests and exact-commit CI pass; no Windows/real-data tests.
 - **Status:** UNPROMOTED; synthetic validator only.
