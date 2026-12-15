@@ -1289,3 +1289,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW. No project schema/adapter implementation, tests, CI, dataset ingestion, model inference, training, or empirical Overwatch transfer.
 - **Safety/policy:** No real/private dataset or media acquired; no Windows/live game/provider/account/network/bridge/device/actuation operation. Rights/usage permission not inferred from metadata.
 - **Next:** Stage 3 formal decomposition of the dataset-manifest / canonical-record / algorithm-input / result boundary, including target noninterference, group-split constraints, and typed mapping rules. No implementation in Stage 3.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C103-T4 — Canonical I/O formal boundary decomposition
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 4; branch `community-development`.
+- **Scope:** optional dataset manifest → manifest mapping → canonical per-record feature instance → algorithm input projection/training target channel → canonical result; plus split/provenance lineage.
+- **Classification:** STATIC_REVIEW + DERIVATION; no runtime measurement.
+- **Finding:** Four typed contracts make data ownership and leakage boundaries explicit. This is documentation-level separation, not a requirement for four runtime services or copies. Keep manifest parsing/mapping offline where possible and pass a minimal allowlisted projection to the algorithm. Avoid serializing the full canonical record into model input.
+- **Safety/integrity:** Target noninterference and dependency-graph split closure are separate invariants; neither can be inferred from schema conformance alone. Unknown dependency identity prevents a leakage-safe claim. Train-only learned transforms must be frozen for validation/test.
+- **Overhead:** One more conceptual boundary is documented; no additional production runtime hop or data copy is proposed. Parsing, hashing, validation, memory, latency, context, and review costs remain NOT_MEASURED.
+- **Risks/falsifiers:** Generic schema loses feature semantics; dependency edges are incomplete; canonical serialization changes digest; target metadata leaks into projection; manifest and record metadata conflict.
+- **Disposition:** Retain design only; adversarially challenge before selecting a representative feature or implementing. No optimization/performance claim.
+- **Next:** Stage 4 counterexample review of I-1 through I-7.
