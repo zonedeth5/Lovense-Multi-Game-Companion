@@ -27,3 +27,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** f3 should emit auditable canonical records; f4 should consume only explicit eligible records and produce separate derived groups without mutating annotations.
 - **Adaptation tests:** Synthetic suite and CI pass; no process-level adaptation proposed.
 - **Status:** UNPROMOTED; draft POC only.
+
+
+### OW2-KNOW-002 — Source-group identity must be split-stable across exact duplicates and dataset versions
+
+- **Origin:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 2; OW2-PAIR-001.b.
+- **Claim:** An offline dataset audit should treat exact SHA-256 matches as byte-identical assets and require those assets to retain one source-group identity and one split assignment. Repeated dataset versions for the same dataset/asset identity should retain the source-group ID; changed bytes across versions require lineage review rather than automatic equivalence.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Method:** Added a separate source-group audit and 12 synthetic adversarial tests. GitHub Actions run 49459207663 / job 152251790078 completed SUCCESS on commit ffd7906b3d5c2d32f294bd8421eb8f155fc5fa4b; full repository audit suite ran 50 tests successfully.
+- **Internal provenance:** tools/dataset-audit/validate_source_groups.py; tools/dataset-audit/tests/test_source_groups.py.
+- **Assumptions:** Dataset/asset identifiers are supplied by an upstream manifest and are not independently authenticated by this checker. SHA-256 equality identifies identical bytes, not semantic duplicates or independent capture provenance.
+- **Counterevidence / limitations:** Two independent exports may legitimately contain byte-identical assets; they still must be treated as the same leakage group for split safety. Changed bytes may be a harmless re-encode or a materially changed asset; this checker cannot decide. No private or real dataset was examined.
+- **Falsifiers:** Any exact duplicate permitted across distinct source groups or splits; any verified source group permitted across splits; or a cross-version asset identity permitted to change group identity without a diagnostic.
+- **I/P/V/E:** No numeric score; no empirical evidence. Twelve tests are synthetic simulation, not real-world validation.
+- **Module implication:** f3 should provide verified asset identity/group/split metadata; f4 should only consume validated records and retain group lineage in derived event groups.
+- **Adaptation tests:** 12 focused tests and 50-test repository suite passed on GitHub Actions; no real-data or Windows tests.
+- **Status:** UNPROMOTED; synthetic validator only.
