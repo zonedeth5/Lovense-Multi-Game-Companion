@@ -2539,4 +2539,4 @@ yaml_persistence_state_footer:
       run: 2
       cycle: 95
       turn: 2
-      task: "Inspect the exact Epic developer repository URL supplied by the user; inventory license, revision, source tree, API schemas, tests, and lifecycle/mode/playlist references before transferring any semantics."
+      task: "Build an official-source crosswalk for lifecycle state, phase, mode, playlist, and match identity against the existing Overwolf Fortnite provider contract; keep licensed Epic repository inspection as an open dependency if access becomes discoverable."
