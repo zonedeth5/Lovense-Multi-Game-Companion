@@ -287,3 +287,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Correction:** Exact threshold domain is 0 < tau <= 1 with Fraction-only input; canonical representative ties use stable IDs only and must not add hidden cardinality to MT. Objective optimum, optimal matching multiplicity, selected representative, and unmatched IDs remain distinct outputs.
 - **Artifact:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; exact fetchback blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8.
 - **Existing claim:** OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION. No objective winner or production transfer.
+
+
+### OW2-KNOW-014 — Exhaustive partial-matching enumeration has a rapidly growing worst-case search space
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 21; OW2-PAIR-001.f Stage 8 adjacent mathematical review.
+- **Claim:** For a complete bipartite graph with p prediction vertices and t truth vertices, the number of possible one-to-one partial matchings, including the empty matching, is M(p,t)=Σ[k=0..min(p,t)] C(p,k)C(t,k)k!. For balanced n×n graphs, this gives 13,327 matchings at 6×6, 130,922 at 7×7, and 1,441,729 at 8×8. Thus a 6×6 vertex cap bounds the exhaustive oracle's output set for dense worst-case fixtures, but the count is not a runtime or memory guarantee.
+- **Evidence class:** DERIVATION + STATIC_REVIEW; not empirical.
+- **Method:** Count a size-k matching by choosing k prediction vertices, choosing k truth vertices, and choosing one of k! bijections. Independently evaluated the finite sums using arbitrary-precision integer arithmetic. Inspected the fetched oracle implementation: its all_matchings routine enumerates every one-to-one partial matching, including the empty matching, and materializes the complete result list.
+- **Exact results:** M(6,6)=13,327; M(7,7)=130,922; M(8,8)=1,441,729. The 6×6 count includes the empty matching. A sparse graph may have fewer feasible matchings; these values are complete-graph upper bounds for the stated vertex counts.
+- **Assumptions:** Each prediction and truth may be unmatched or appear in at most one pair; no extra solver pruning, branch bound, or memoization changes the enumeration path. Counts describe completed matching candidates, not recursive-call count or measured memory.
+- **Counterevidence / limitations:** The 6×6 cutoff is a design choice, not a mathematically unique threshold. A sparse graph larger than 6×6 may still be easy, while a dense 6×6 graph still incurs Python allocation and traversal overhead. No runtime, peak-memory, latency, or scaling benchmark was run. The formula does not establish that 13,327 candidates are safe on every target environment.
+- **Falsifiers:** The oracle's matching semantics differ from the stated partial one-to-one definition; an implementation path prunes or duplicates candidate matchings; or independent exact enumeration contradicts the formula/counts.
+- **I/P/V/E:** I=fetched modules/overwatch-2/experiments/verify_matching_objectives.py blob 2ad16cb9260ecb20db1be24fc0673c407841046d; P=closed-form combinatorial derivation; V=arbitrary-precision exact integer evaluation of the finite sums; E=no new external source.
+- **Module implication:** A pre-enumeration size guard is justified for this exhaustive synthetic oracle. Treat 6×6 only as a provisional oracle-input cap; fail closed rather than truncate. Keep it separate from production matcher limits. If broader fixtures are later required, evaluate a separately bounded search budget or a polynomial-time assignment implementation rather than silently raising the cap.
+- **Adaptation tests:** No code or tests changed or run. The exact-count derivation is reproducible from the displayed finite-sum formula; runtime suitability remains NOT_MEASURED.
+- **Status:** DERIVED / STATICALLY_REVIEWED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
