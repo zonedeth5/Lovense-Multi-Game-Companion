@@ -3,24 +3,24 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "22"
-  current_step: "Run 2 / Global Cycle 96 / Turn 22 — Stage 8 of 9: blocker register and promotion-candidate processing steps added; blocker intake complete"
-  status: "STAGE_8_QUEUE_CONTROLS_ADDED; BLOCKER_PROCESSING_AND_PROMOTION_REVIEW_ALLOCATED_AS_SEPARATE_TURNS; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+  turn: "25"
+  current_step: "Run 2 / Global Cycle 96 / Turn 25 — Stage 8 of 9: OW2-KNOW-013 promotion candidate assessed; deferred with gaps; unpromoted"
+  status: "STAGE_8_GOVERNANCE_QUEUE_ACTIVE; CANDIDATE_001_ASSESSED_DEFERRED_UNPROMOTED; CANDIDATE_002_PENDING; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED; POC_HANDOFF_PENDING"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "QUEUE_CONTROLS_ADDED; NEXT_BLOCKER_PROCESSING_STEP_ASSIGNED; IMPLEMENTATION_NOT_STARTED"
+    stage_status: "BLOCKER_003_TRACEABILITY_RESOLVED_ONLY; CANDIDATE_001_REVIEWED_DEFERRED; CANDIDATE_002_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation — supplemental blocker and promotion-candidate processing turns"
+    next_stage_title: "Architecture adaptation — finish candidate 002 review, close governance, then hand off to Lovense local diagnostic POC"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "OW2-PAIR-001.f"
+    current_task_claim: "OW2-KNOW-013 promotion review complete; next OW2-KNOW-014 candidate review"
     claim_status: "CLAIMED"
     claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md"
   governance:
@@ -72,7 +72,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 20: user selected Option 1; corrected the MatchingGraphInputBoundary implementation plan to enforce 0 < tau <= 1 and explicit stable-ID tie semantics; awaiting plan approval; no implementation or production change."
+    current_task: "Run 2 / Global Cycle 96 / Turn 25: completed OW2-PROMO-CAND-001 / OW2-KNOW-013 review after mandatory OW2-PTR-GOV-010 preflight; disposition DEFERRED_WITH_GAPS / UNPROMOTED; no implementation, tests, or production change."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -86,7 +86,7 @@ yaml_persistence_state_footer:
     module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.e synthetic checkpoints remain open for pair acceptance; .f evaluator implementation and objective comparison remain synthetic-only; Stage 6 synthesis complete; no objective winner; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 8 of 9 — user review and approval of the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6x6 exhaustive-search cap; no implementation before explicit approval"
+    module_next_task: "Stage 8 of 9 — Turn 26 independently preflight and assess OW2-PROMO-CAND-002 / OW2-KNOW-014; then short governance closeout and return to Lovense local diagnostic POC"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -96,6 +96,81 @@ yaml_persistence_state_footer:
     device_actuation_without_explicit_per_command_authorization: false
     explicit_target_required: true
     tls_validation_bypass: false
+  current_turn_state:
+    run: 2
+    cycle: 96
+    turn: 25
+    stage: "8 of 9 — Architecture adaptation / governance queue overlay"
+    issue: "OW2-PROMO-CAND-001"
+    source_claim: "OW2-KNOW-013"
+    pointer: "OW2-PTR-GOV-010"
+    preflight: "COMPLETED_BEFORE_ASSESSMENT; PROCEED_WITH_LIMITS; all six blockers reviewed and receipt committed"
+    blocker_snapshot:
+      OW2-BLK-001: "USER_DECISION_PENDING; implementation constraint; not a blocker to synthetic-only claim review"
+      OW2-BLK-002: "USER_DECISION_PENDING; proposed cap decision pending; not a blocker to synthetic-only claim review"
+      OW2-BLK-003: "RESOLVED_FOR_TRACEABILITY_ONLY; prerequisite acceptance checkboxes remain open"
+      OW2-BLK-004: "EVIDENCE_PENDING; read-only script evidence not supplied"
+      OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED; exact committed oracle run/raw results missing; blocks promotion"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; constrains real-data, annotation-truth, empirical, and product-transfer claims"
+    claim_scope: "SYNTHETIC_MODEL_ONLY; objective non-equivalence on the documented thresholded fixture"
+    evidence_class: "DERIVATION + SYNTHESIS; independent equivalent oracle 5/5 is synthetic corroboration only; exact committed oracle NOT_RUN"
+    promotion_disposition: "DEFERRED_WITH_GAPS; UNPROMOTED; promoted claims ledger unchanged"
+    unresolved_gaps:
+      - "Execute exact committed oracle blob 2ad16cb9260ecb20db1be24fc0673c407841046d and retain raw results"
+      - "Complete adversarial, tie, threshold, partition, and fixture-family coverage"
+      - "Establish exact-revision reproducibility"
+      - "Resolve duplicate OW2-KNOW-010/011 attribution only through explicit human-approved aliasing; preserve history"
+    artifacts:
+      pointer_registry_commit: "2711fd494eb9f89270a644a3621dd12381b67828"
+      promotion_register_commit: "cb14bff15d5728675e7523bd755e3b4650327329"
+      knowledge_ledger_commit: "a3d3efd99cda0f79834f652e502ac01aa88b368c"
+      handoff_commit: "3c79dc19207c59a8a551b4e6a7015511f90ce2f8"
+      architecture_audit_commit: "2cb54344da8418950170909705ae39320343dc62"
+      checklist_checkpoint_commit: "cb95723739f549962f30438ae66cee8c34cde55b"
+      checklist_audit_correction_commit: "d771e4625626ac7cafc64a149e5acb8dbf4fe0c1"
+      footer_commit_before_this_repair: "5254d84897d6df0a03925294d76d38a859e63223"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-15-OW2-C96-T25-PROMO001"
+      result: "PASS_WITH_OPEN_WORK"
+      primary_rows: 48
+      primary_checked: 12
+      primary_open: 36
+      dotted_children: 27
+      total_rows: 75
+      total_checked: 23
+      total_open: 52
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    execution:
+      code_changes: "NONE"
+      new_tests_or_ci: "NONE"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      empirical_validation: "NONE"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_USED_OR_ACCESSED"
+      new_claim: "NO_NEW_CLAIM"
+    governance_timebox:
+      remaining_candidate: "OW2-PROMO-CAND-002 / OW2-KNOW-014"
+      after_candidate: "One short closeout; resume separate Lovense local diagnostic POC"
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 26
+      stage: "8 of 9 — Promotion candidate processing"
+      issue: "OW2-PROMO-CAND-002 / OW2-KNOW-014"
+      pointer: "OW2-PTR-GOV-010"
+      action: "Run independent current blocker preflight; assess candidate 002 only; then close governance and hand off to the Lovense POC"
+  persistence_integrity:
+    rule: "Preserve the complete original footer and all prior turn records; append new turn state; update only current-state summary fields when the active turn advances."
+    original_footer_preserved: true
+    historical_turn_records_preserved: true
+    full_footer_required_every_turn: true
+    abbreviated_excerpt_is_not_a_replacement: true
+    deletion_or_compaction_without_user_approval: false
+    canonical_file: "YAML_PERSISTENCE_STATE_FOOTER.yaml"
+    canonical_branch: "community-development"
   automations:
     morning: "Companion Task Loop — Morning; id=6b1a6a71ca8c8191a82b452a5f72f40e; enabled; daily"
     afternoon: "Companion Task Loop — Afternoon; id=6b1a6a7276288191830b0758ff38c252; enabled; daily"
