@@ -1238,3 +1238,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** No implementation; runtime, storage, latency, and review overhead NOT_MEASURED. The relation is additive metadata only in this proposal; no runtime hop is asserted.
 - **Evidence:** DERIVATION informed by Stage 2 EXTERNAL source and static OBSERVATION of current composition. No empirical OW2 validation.
 - **Next:** Stage 4 verification planning and adversarial acceptance matrix; do not implement until the existing .e task's scope and tests are reconciled.
+
+
+## CHK-AUDIT-2026-12-15-OW2-C100-T1 — Stage 3 recursive checklist audit
+
+- **Timing:** Second-to-last repository action; final footer persistence follows.
+- **Checklist:** modules/overwatch-2/WORK_CHECKLIST.md; exact fetched blob 182baafccfefb94f21a89366380785431c7cbd62.
+- **Scope:** Active checkbox tree before `## Per-item record`; historical execution-log snapshots excluded.
+- **Result:** PASS_WITH_OPEN_WORK — structural only.
+- **Counts:** 75 active rows; 23 checked; 52 open; 75 parsed stable IDs; 0 duplicate IDs; 0 orphan open children; 0 checked parents with open descendants.
+- **Task state:** OW2-PAIR-001.e remains CLAIMED/OPEN; Stage 3 formal decomposition does not satisfy integration-test acceptance criteria. No checkboxes changed.
+- **Limits:** No semantic checklist acceptance, implementation, tests, CI, real-data validation, or production-readiness claim.
+- **Next:** Stage 4 verification planning and adversarial acceptance matrix; reconcile existing .e scope before implementation.
