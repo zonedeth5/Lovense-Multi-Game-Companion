@@ -254,3 +254,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **I/P/V/E:** I=Stage 2–5 artifacts and exact fetched oracle/design; P=objective comparison and synthesis; V=logic derived from the exact counterexample only, committed oracle execution NOT_RUN; E=Stage 2 Mounir et al. (2023), relevant only to one-to-one event/boundary evaluation.
 - **Protocol note:** Governing ATOMIC_READ_MAP defines Stage 6 as Dialectic synthesis; the previous Turn 12 handoff's “Technical verification” next-stage label conflicts. The governing sequence was followed; the verification gap remains open.
 - **Status:** SYNTHESIS_COMPLETE / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+
+### OW2-KNOW-013 certification addendum — Run 2 / Global Cycle 96 / Turn 14
+
+- **Certification artifact:** `modules/overwatch-2/experiments/OW2-KNOW-013-CERTIFICATION-2026-12-15.md` (commit 80f1e962936e486add7b2a5e83b5cc78df1b52d7).
+- **Disposition:** QUALIFIED / DERIVATION + SYNTHESIS / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Scope:** Objective divergence on the shared synthetic thresholded graph only. No conclusion about human event identity, metric policy, product utility, or OW2 production behavior.
+- **Lineage:** OW2-KNOW-009 external analogy; OW2-KNOW-010/011 duplicate historical identifiers retained with ambiguous attribution; OW2-KNOW-012 supplemental exact-rational oracle; OW2-KNOW-013 synthesis.
+- **Evidence boundary:** Equivalent transcribed oracle 5/5 PASS; exact committed oracle execution NOT_RUN. Real OW2 annotation truth and independent metric policy NOT_AVAILABLE.
+- **Falsifiers / uncertainty:** Recompute graph and exact arithmetic; validate threshold/IDs/partition arrays/tie semantics; independently establish annotation policy. Stage 4 gaps remain open.
+- **Promotion:** NOT_ELIGIBLE; no project transfer or objective winner.
