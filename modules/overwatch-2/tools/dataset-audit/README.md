@@ -155,5 +155,5 @@ Example:
 py -3 evaluate_temporal_events.py --offline --synthetic-only --input-json .\fixtures\evaluation-case.json --min-iou 0.5 --report-json .\evaluation-report.json
 ```
 
-The input JSON contains `grouping_report` and `ground_truth_events`. Each truth event uses `event_id`, `source_group_id`, `timebase`, `source_clock`, `normalized_label`, `start_frame`, and `end_frame_exclusive`. This is a synthetic evaluator contract, not a real-data performance result or production acceptance.
+The input JSON file is a caller-supplied synthetic fixture containing `grouping_report` and `ground_truth_events`. Each truth event uses `event_id`, `source_group_id`, `timebase`, `source_clock`, `normalized_label`, `start_frame`, and `end_frame_exclusive`. This is a synthetic evaluator contract, not a real-data performance result or production acceptance.
 
