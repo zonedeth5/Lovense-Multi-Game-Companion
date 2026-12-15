@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 103
-  turn: "4"
-  current_step: "Run 2 / Global Cycle 103 / Turn 4 — Stage 3 formal decomposition of dataset manifest, canonical feature record, algorithm projection, and canonical result"
-  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_3_FORMAL_DECOMPOSITION_COMPLETE; OW2_SRC_062_REGISTERED; OW2_KNOW_020_RECORDED; ADAPT_OW2_025_PROPOSED; STAGE3_PREFLIGHT_RECORDED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER; NO_IMPLEMENTATION_OR_TESTS"
+  turn: "5"
+  current_step: "Run 2 / Global Cycle 103 / Turn 5 — Stage 4 technical verification of canonical feature I/O invariants using a test-only synthetic reference oracle"
+  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_4_TECHNICAL_VERIFICATION_COMPLETE; OW2_KNOW_021_RECORDED; ADAPT_OW2_026_PROPOSED; 14_OF_14_SYNTHETIC_REFERENCE_TESTS_PASS; 2_TARGETED_MUTANTS_DETECTED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; PRODUCTION_SCHEMA_UNIMPLEMENTED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Mathematical decomposition of dataset-manifest, canonical-record, algorithm-input, and result contracts"
-    stage_status: "STAGE_3_COMPLETE; FOUR_TYPED_CONTRACT_BOUNDARIES_DERIVED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_SPECIFIED; OW2_KNOW_020_RECORDED; ADAPT_OW2_025_PROPOSED; NO_IMPLEMENTATION_OR_TESTS"
-    stage_position: "3 of 9"
+    current_stage: 4
+    current_stage_title: "Technical verification of canonical feature I/O invariants"
+    stage_status: "STAGE_4_COMPLETE; TEST_ONLY_SYNTHETIC_REFERENCE_ORACLE; 14_OF_14_GREEN_AFTER_14_OF_14_RED; 2_TARGETED_MUTANTS_DETECTED; OW2_KNOW_021_RECORDED; ADAPT_OW2_026_PROPOSED; NO_PRODUCTION_SCHEMA_OR_ADAPTER"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Adversarial review of target noninterference, transitive group leakage, manifest/record disagreement, lossy mappings, missing dependency identity, and nondeterministic result metadata"
+    next_stage: 5
+    next_stage_title: "Adversarial review of manifest/record disagreement, nested target leakage, dependency graph incompleteness, split contradictions, lossy mappings, transform leakage, serializer ambiguity and result metadata"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "CANONICAL-FEATURE-IO-001; first active feature is the canonical feature I/O contract and one representative translation adapter"
-    claim_status: "OW2-KNOW-020_RECORDED; ADAPT-OW2-025_PROPOSED; NOT_PROMOTED"
-    claim_record: "OW2-KNOW-020; four typed contracts plus target noninterference and dependency-component split-closure invariants"
+    current_task_claim: "CANONICAL-FEATURE-IO-001; one feature at a time; test-only Stage 4 oracle complete; production schema/adapter remains unimplemented"
+    claim_status: "OW2-KNOW-021_RECORDED; ADAPT-OW2-026_PROPOSED; SIMULATION_PLUS_DERIVATION; UNPROMOTED"
+    claim_record: "OW2-KNOW-021; selected canonical I/O invariants exercised by 14 deterministic synthetic reference checks; production implementation unverified"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -87,7 +87,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 101 / Turn 2: user-directed shift to one feature at a time; CANONICAL-FEATURE-IO-001 selected; standard v0.1 and three worker instruction/automation amendments recorded; no code/tests."
+    current_task: "Run 2 / Global Cycle 103 / Turn 5: CANONICAL-FEATURE-IO-001 Stage 4 technical verification; test-only synthetic reference oracle; 14/14 GREEN after RED; 2 targeted mutants detected; no production schema/adapter."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -99,10 +99,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: CANONICAL-FEATURE-IO-001; Stage 3 formal decomposition complete; manifest, canonical record, algorithm projection/training-target channel, and canonical result are distinct typed contracts; target noninterference and dependency-component split closure specified; no implementation/tests"
+    module_current_task: "MOD-OW2 / Worker03: CANONICAL-FEATURE-IO-001; Stage 4 technical verification complete for test-only synthetic reference oracle; 14/14 tests pass after RED; 2 targeted mutants detected; production schema/adapter not implemented"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 4 of 9 — Adversarial review of target noninterference, transitive group leakage, manifest/record disagreement, lossy type/unit mapping, missing dependency identity, and nondeterministic result metadata; no implementation/tests"
+    module_next_task: "Stage 5 of 9 — Adversarial review of nested target leakage, manifest/record disagreement, dependency graph incompleteness, conflicting/unknown splits, lossy dtype/unit/shape mappings, train/test contamination, serializer ambiguity and result metadata; no production implementation"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -4792,3 +4792,133 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
     next_turn:
       stage: 3
       action: "Formally decompose the dataset-manifest, canonical feature record, allowlisted algorithm-input projection, and canonical result contracts; define target noninterference and group/split invariants; no implementation."
+
+
+
+run_2_global_cycle_103_turn_4_recovered_from_handoff:
+  task_id: "CANONICAL-FEATURE-IO-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "3 of 9 — Mathematical decomposition"
+  status: "RECOVERED_FROM_VERIFIED_HANDOFF; DEDICATED_ROOT_FOOTER_TURN_RECORD_MISSING_AT_TURN_OPEN"
+  branch: "community-development"
+  recovery_basis:
+    handoff_path: "modules/overwatch-2/TASK_HANDOFF.md"
+    handoff_blob: "373db26e6e3cac5ae0b97e8b5cc747c21d1d41d0"
+    formal_artifact_path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE3-FORMAL-DECOMPOSITION-2026-12-15.md"
+    formal_artifact_blob: "4a655a2ba7a110e8c89437c190c23e4fefc4ff7f"
+    note: "Turn 4 state reconstructed from the verified handoff; no missing commit identities inferred."
+  claim:
+    id: "OW2-KNOW-020"
+    adaptation: "ADAPT-OW2-025"
+    evidence: "EXTERNAL + DERIVATION + STATIC_REVIEW"
+    status: "UNPROMOTED"
+  execution:
+    schema_implementation: "NOT_RUN"
+    tests: "NOT_RUN"
+    production_code: "UNCHANGED"
+    real_private_data_training_colab_gpu_windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+  next_turn:
+    stage: 4
+    action: "Technical verification per the controlling nine-stage protocol; reserve adversarial review for Stage 5."
+
+run_2_global_cycle_103_turn_5:
+  task_id: "CANONICAL-FEATURE-IO-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  claim_id: "CLAIM-CANONICAL-FEATURE-IO-001-R2-C103-T5"
+  stage: "4 of 9 — Technical verification"
+  status: "COMPLETE_FOR_TEST_ONLY_SYNTHETIC_REFERENCE_ORACLE; OVERALL_FEATURE_PARTIALLY_COMPLETE"
+  branch: "community-development"
+  preflight:
+    pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+    blockers: "BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 remains hard gate for real/private data, training, empirical transfer and production claims"
+    decision: "PROCEED_WITH_LIMITS; synthetic reference oracle only"
+    sequence_reconciliation: "ATOMIC_READ_MAP Stage 4 is technical verification; Stage 5 is adversarial review. Turn 4 handoff misnumbering retained as history and corrected here."
+  claim:
+    id: "OW2-KNOW-021"
+    adaptation: "ADAPT-OW2-026"
+    evidence: "SIMULATION + DERIVATION"
+    status: "UNPROMOTED"
+    result: "14_OF_14_GREEN_AFTER_14_OF_14_RED; 2_TARGETED_MUTANTS_DETECTED"
+  artifacts:
+    queue_claim:
+      path: "docs/governance/OUTSTANDING_TASKS.md"
+      commit: "b08177eb1ece579ed3ec40d10795f281d5d72c24"
+      blob: "1e82c1ba37fb1bf89506c3adf5a36f5ae0e45469"
+    reference_oracle:
+      path: "modules/overwatch-2/research/stage4_oracle.py"
+      commit: "e62057a2e624dc34e4cdc4c601209ab0dda466de"
+      blob: "2e38f5513e916e544c5b1b42d27ec557e38d435b"
+    tests:
+      path: "modules/overwatch-2/research/test_stage4_oracle.py"
+      commit: "570255efa9f6ed16393feb60f02ab2623e2d05c7"
+      blob: "a4008a9427b817ccd05d8535711bbd972cbde596"
+    verification_note:
+      path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE4-TECHNICAL-VERIFICATION-2026-12-15.md"
+      commit: "e8c388d4073bf80a42d6c1b5dce2a563b8a6dfd8"
+      blob: "dde4a3b22a38c5aef126ad1369337bfbe3a0e9d1"
+    raw_results:
+      path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE4-RAW-RESULTS-2026-12-15.txt"
+      commit: "5b70d9e03fa3b5251928ec96fb34e884a9917ac4"
+      blob: "488d99e87771aa095b98c9dbf98aafe735f77fa4"
+    knowledge_ledger:
+      path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+      commit: "60b1b775be999a337b327155c713f5d5b8d8ee7e"
+      blob: "1461523555ef92258ea5281df26f8d3bd2540167"
+    adaptation_ledger:
+      path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+      commit: "9a0750bbdde4a2777eac087dc2e51241c5e42124"
+      blob: "31c9dc3705f85ef2ad8aec23e1c1496e1bffaeca"
+    blocker_preflight:
+      path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+      commit: "3c6933cc526b4619509e4e5c347709deaba47f5d"
+      blob: "d6fa989cc4714b56a215beadc323072c0da5e225"
+    architecture_audit:
+      path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      commit: "263231527d841f8c29e60f7204ac042813d10b6e"
+      blob: "05799be9b1ca79ec7470e8e9205291a5208e20aa"
+    checklist_checkpoint:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "81a949f1d9901830e12fe3b19eedd2b3c1e5d8b1"
+      blob: "3c739449e7f7162749f9d8846b44e5b48b8947fe"
+    handoff:
+      path: "modules/overwatch-2/TASK_HANDOFF.md"
+      commit: "05f6fa705c505fc558a0e6cfd0927df3b940bb1a"
+      blob: "373db26e6e3cac5ae0b97e8b5cc747c21d1d41d0"
+    queue_progress:
+      path: "docs/governance/OUTSTANDING_TASKS.md"
+      commit: "648207fdf06470e43987b396e5efb87d7a6cedb7"
+      blob: "ac44378a42febc176a90aabc51dfd1c27fece0b2"
+    checklist_audit:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      id: "CHK-AUDIT-2026-12-15-OW2-C103-T5"
+      commit: "23b071e0225137ac4e3e682b1981283e1b0fe020"
+      blob: "00c1e3febf2eb439fd859f3ed03d1cc21c2c51db"
+      result: "PASS_WITH_OPEN_WORK"
+      rows: 75
+      checked: 23
+      open: 52
+      child_rows: 27
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+  execution:
+    environment: "Python 3.13.5; isolated ChatGPT tool container"
+    red: "14/14 expected failures against unimplemented reference stub; exit 1"
+    green: "14/14 passed against test-only reference oracle; exit 0"
+    mutation: "2/2 targeted tests detected target-leakage and all-split-fit mutants; exit 1"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN; 0.001-second single test duration is not a benchmark"
+    production_schema_adapter: "NOT_IMPLEMENTED"
+    production_code: "UNCHANGED"
+    colab_gpu_training_dataset_ingestion: "NOT_RUN"
+    windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+    measured_overhead: "NOT_MEASURED"
+    evidence: "SIMULATION + DERIVATION + REPOSITORY_FETCHBACK"
+  safety:
+    rights_usage: "UNKNOWN / DEFERRED"
+    live_validation: "NOT_RUN"
+    user_device_or_account_operation: "NOT_USED"
+  next_turn:
+    stage: 5
+    action: "Adversarially challenge nested target metadata, manifest/record disagreement, incomplete/transitive dependency edges, conflicting/unknown splits, lossy dtype/unit/shape mappings, train/test contamination, serializer ambiguity and incomplete result metadata; no production implementation."
