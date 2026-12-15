@@ -951,3 +951,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Evidence boundary:** Static source inspection and contract reasoning only. The exact fetched oracle was not executed in Stage 5; no CI, real data, threshold calibration, Windows, live game/provider/account/network, bridge, device, training, or production validation.
 - **Next numbered stage:** Stage 6 of 9 — technical verification. Claim a bounded isolated-oracle repair/test task; first resolve threshold, identity, partition-shape/defaulting, and canonical tie issues. Execute only tiny synthetic fixtures with exact rational weights. Keep the production evaluator unchanged and preserve raw results.
 
+
+
+## Run 2 / Global Cycle 96 / Turn 13 — Numbered Stage 6 of 9: dialectic synthesis
+
+- **Stage result:** SYNTHESIS_COMPLETE; DERIVATION + SYNTHESIS only. No code, tests, benchmark, or production evaluator change.
+- **Turn-open state:** Turn 12 / Stage 5 was complete in the handoff, adversarial review artifact, knowledge ledger, process ledger, architecture audit, checklist, and root footer. Constitution v1.3 and nine-stage Atomic Read Map were rechecked. OW2-PAIR-001.f remains CLAIMED; no duplicate claim created.
+- **Stage-order reconciliation:** The governing docs/governance/ATOMIC_READ_MAP.md defines Stage 6 as Dialectic synthesis. The prior Turn 12 handoff/root nested next_turn suggested “Technical verification.” This turn follows the governing sequence and records that suggestion as a sequencing inconsistency, not a governance amendment. Exact committed oracle execution remains NOT_RUN; Stage 4 verification is partial and the gap remains open.
+- **Artifact:** experiments/OW2-PAIR-001-F-DIALECTIC-SYNTHESIS-2026-12-15.md; commit e0b814044c454a3cf7eaa2158f94e9a28f056f5f; exact readback blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e.
+- **Synthesis:** MC maximizes admissible event count; MT maximizes total IoU and can sacrifice event count; LC maximizes count first and IoU second. The shared counterexample yields MC/LC 2 matches (16/63 total IoU) versus MT 1 match (19/21). This proves objective divergence, not which objective best represents human event identity or product utility.
+- **Decision:** Preserve MC as current implementation baseline solely because it is the existing contract. Retain MT and LC as unselected alternatives. No winner, promotion, or production change.
+- **Output contract:** Report objective optimum separately from the canonical representative; keep unmatched IDs explicit; boundary errors apply only to matched pairs; coverage/abstention separate from event correctness; false-events/minute remains NOT_COMPUTED without verified frame-rate/duration mapping.
+- **Knowledge:** OW2-KNOW-013 appended; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION. Ledger commit 3738af3ae70d0d5f1ebaf0fc7ae29b4a36657f19; blob b5820d440af1e5d4018b360f1b12d977265ccd44; exact suffix readback verified.
+- **Process:** PI-2026-12-15-OW2-008 appended; separate metric policy from solver selection; PROPOSED / NOT_PROMOTED. Commit 528ef4e70f0986b11e2242218535d36dabc261e5; blob 96e35ad2cd010e59f94d715c1b33feee4a994605; exact suffix readback verified.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T13; static synthesis only, no runtime changes. Commit 33b31b855a9087966be05e96bbc2d585b2b76fb1; blob 805aa55aead15d11befb2febdca132a7b46c28a6; exact suffix readback verified.
+- **Limits:** Synthetic counterexample only; no real annotation truth, threshold calibration, production objective validation, committed oracle execution, CI, benchmark, Windows, training, live game/provider/account/network, bridge, or device testing.
+- **Next numbered stage:** Stage 7 of 9 — Claim certification. Certify provenance, evidence class, uncertainty, falsifiers, and promotion status for OW2-KNOW-013 and linked objective-comparison claims. Do not select an objective or implement the isolated oracle in Stage 7.
