@@ -367,3 +367,26 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] Verify GitHub Actions run and exact test results.
 - [ ] Inspect workflow logs and fetch back every changed source/ledger.
 - [ ] Keep Windows PowerShell and private real-export execution BLOCKED until user can run locally.
+
+
+## User-authorized focus-pair execution plan — 2026-12-14
+
+This section is additive. Existing checklist IDs, ordering, checked states, and evidence records remain unchanged.
+
+**Assigned worker:** Checklist Worker 03 — Overwatch 2 only.
+
+**Pair A — OW2-EXP-001.f3 dataset/annotation integrity**
+**Pair B — OW2-EXP-001.f4 temporal event grouping/evaluation**
+
+Pair-level acceptance is conjunctive:
+- [ ] OW2-PAIR-001.a Define one canonical provenance/label record contract consumed by both audit and grouping stages.
+- [ ] OW2-PAIR-001.b Validate source-group and duplicate/cross-version boundaries before any split or temporal grouping.
+- [ ] OW2-PAIR-001.c Preserve unknown/ambiguous labels and prevent them from becoming positive event ground truth.
+- [ ] OW2-PAIR-001.d Implement deterministic temporal grouping with explicit onset/offset and grouping-window semantics.
+- [ ] OW2-PAIR-001.e Test leakage, duplicates, missing labels, ordering, boundary cases, and abstention across the combined pipeline.
+- [ ] OW2-PAIR-001.f Evaluate event-level precision/recall/F1, onset/offset error, false events/minute, and uncertainty on synthetic fixtures; preserve raw outputs and baselines.
+- [ ] OW2-PAIR-001.g Complete pair-level recursive audit; keep private real data, Windows, training, publisher permission, and live verification as separate gates.
+
+**One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. No project promotion from synthetic results alone.
+
+**One bounded slice per turn:** A turn may advance one feature or their interface, but must record how it affects the other feature.
