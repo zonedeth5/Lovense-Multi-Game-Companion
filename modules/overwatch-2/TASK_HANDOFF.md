@@ -901,3 +901,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** Static review only; no runtime stage added. CPU, memory, latency, context, and audit-time overhead remain NOT_MEASURED.
 - **Limits:** Mathematical/synthetic construction only. No real data, real annotation truth, threshold calibration, frame-rate mapping, false-events/minute, performance benchmark, Windows execution, training, live game/provider/account/network, bridge, device, or production validation.
 - **Next numbered stage:** Stage 4 of 9 — construct an explicit objective-comparison test design for maximum-cardinality, maximum-total-IoU, and lexicographic matching using matched synthetic fixtures; verify the declared counterexample independently. Do not change the production evaluator or select a winner in Stage 4.
+
+
+## Run 2 / Global Cycle 96 / Turn 11 — Numbered Stage 4 of 9: objective-comparison test design
+
+- **Stage result:** DESIGN COMPLETE; NOT EXECUTED. The three candidate objectives and shared paired-fixture protocol are explicit. No evaluator code, tests, benchmark, or production behavior changed.
+- **Task:** OW2-PAIR-001.f remains CLAIMED; focus pair f3/f4 remains open and unaccepted.
+- **Design artifact:** `experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md`; commit af17e0ba4d7793659894a4702c2aff368cfc9ea7.
+- **Objectives:** MC=maximize admissible match count; MT=maximize total temporal IoU with unmatched vertices allowed; LC=maximize cardinality then total IoU. All use identical half-open intervals, exact source-group/timebase/source-clock/normalized-label partitions, inclusive IoU threshold, and one-to-one matching. A separate canonical pair-list tie rule is specified.
+- **Counterexample recheck:** Fixture A at tau=1/10 has exact IoUs 19/21, 1/9, 1/7, and 0. MC/LC select two matches with total 16/63; MT selects one match with total 19/21. Exact rational arithmetic independently checked; no executable matcher test run.
+- **Paired fixture plan:** objective separation; equal-objective deterministic tie; inclusive threshold; duplicate predictions; partition isolation; fragmentation/merge; empty/unmatched cases; input-order invariance; matched-only boundary reporting.
+- **Knowledge/process/audit:** OW2-KNOW-011 appended UNPROMOTED / NOT_EXECUTED; PI-2026-12-15-OW2-006 PROPOSED; ARCH-AUDIT-2026-12-15-OW2-C96-T11 STATIC_REVIEW. Actual 2% process allocation NOT_MEASURED; runtime overhead NOT_MEASURED.
+- **Limits:** No real event labels, footage, private dataset, clock calibration, frame-rate mapping, performance benchmark, Windows execution, training, live game/provider/account/network, bridge, device, or production validation.
+- **Next numbered stage:** Stage 5 of 9 — adversarial challenge of the comparison design. Identify hidden assumptions, tie/unmatched loopholes, threshold sensitivity, and missing fixtures. Do not implement or select an objective in Stage 5.
