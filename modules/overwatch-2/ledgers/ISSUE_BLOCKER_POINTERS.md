@@ -213,3 +213,11 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — inspect external standards and derive testable requirements only. No schema implementation, tests, CI, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Timing disclosure:** Initial external source discovery began before the new issue pointer was registered. The pointer and this full blocker review were added before project-specific adaptation and repository mutation; this is a recorded process deviation, not represented as a pre-search receipt.
 - **Reviewed before project-specific adaptation:** YES. **Reviewed before initial external source discovery:** NO.
+
+
+### Preflight receipt — CANONICAL-FEATURE-IO-001 / Stage 3 / Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 4
+
+- **Pointer:** OW2-PTR-CANONICAL-FEATURE-IO-001; mapping unchanged.
+- **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-boundary approval); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script result); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution evidence); BLK-006 EXTERNAL_EVIDENCE_GATE — constrains real/private data, annotation truth, training, empirical transfer, and production claims; not blocking this design-only decomposition.
+- **Decision:** PROCEED_WITH_LIMITS — formal derivation and documentation only. No schema implementation, tests, CI, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Preflight timing:** pointer and blocker review completed before Stage 3 project-specific derivation and repository writes.
