@@ -2470,6 +2470,24 @@ yaml_persistence_state_footer:
 
   cycle95_turn1:
     objective: "Inspect official Epic documentation for the active Fortnite lifecycle/context focus pair; preserve source limits and add one knowledge claim."
+    cycle_plan:
+      architecture: "NINE_TURN_CYCLE"
+      turns:
+        turn_1: "Official source intake, source discovery, one module knowledge claim, one process-knowledge entry, and persistence."
+        turn_2: "Crosswalk official Epic lifecycle/state/phase/mode/playlist semantics against the existing Overwolf Fortnite provider contract; retain unknown mappings."
+        turn_3: "Strengthen Fortnite session/match lifecycle identity, generation, epoch, freshness, and reconnect semantics."
+        turn_4: "Strengthen Fortnite mode/playlist/context projection and bind every context value to an admitted current lifecycle epoch."
+        turn_5: "Advance Overwatch lifecycle and match-context contracts using verified Overwolf GEP semantics; preserve provider-specific differences."
+        turn_6: "Define shared cross-game lifecycle/context interfaces without flattening provider-specific semantics."
+        turn_7: "Integrate both modules against shared contracts with deterministic offline regression and property-style tests."
+        turn_8: "Adversarially test stale, reordered, duplicated, conflicting, missing, reconnect, and authorization-boundary cases; compare against baselines."
+        turn_9: "Run recursive checklist and artifact audit; reconcile claims, blockers, test evidence, overhead, and next-cycle handoff."
+      workers:
+        worker_01: "Core command safety and shared cross-game contracts."
+        worker_02: "Fortnite Zero Build lifecycle and mode/context pair."
+        worker_03: "Overwatch 2 lifecycle and match-context pair."
+      convergence_rule: "Independent provider adapters; shared contracts only where semantics and evidence justify equivalence."
+      acceptance_rule: "One bounded objective and one knowledge claim per turn; one explicit NO_NEW_CLAIM if no suitable claim exists."
     focus_pair:
       feature_a: "Session/match lifecycle"
       feature_b: "Mode/playlist/context projection"
