@@ -979,3 +979,18 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Promotion:** Not eligible. Production evaluator unchanged. Rights/live-use and all runtime/game/account/provider/bridge/device gates unchanged.
 - **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T14 appended; STATIC_REVIEW only; overhead NOT_MEASURED.
 - **Next numbered stage:** Stage 8 of 9 — Architecture adaptation. Identify one smallest defensible additive adaptation; preserve the open Stage 4 verification gap and do not select an objective or change production behavior.
+
+
+## Run 2 / Global Cycle 96 / Turn 15 — Numbered Stage 8 of 9: architecture adaptation
+
+- **Stage status:** IN_PROGRESS / USER_SELECTION_PENDING. No design specification or implementation written; brainstorming approval gate remains open.
+- **Task:** OW2-PAIR-001.f remains CLAIMED; canonical checklist item and OW2 f3/f4 focus pair remain open.
+- **Turn-open compliance:** Constitution v1.3 read first; branch `community-development` and starting head `c572f2d56e3d596fa7777d0784ab48a20b360da7` verified. Atomic Read Map nine-stage protocol checked. Module governance, instructions, task claim, queue row, checklist, current footer, Stage 7 certification, handoff, knowledge/process/architecture ledgers reviewed.
+- **Compliance receipt:** Foundation PASS; module governance version unchanged PASS; task/acceptance criteria resolved PASS; claim/dependency state checked PASS; safety/policy gates checked PASS; applicable brainstorming skill loaded PASS; one bounded next action identified PASS. Protected foundation unchanged.
+- **Architecture alternatives:** (1) shared validated-graph boundary across objective solvers; (2) oracle-local validation/canonicalization boundary; (3) solver-local validation. Recommend (2) as the smallest additive adaptation because the present work is an isolated synthetic comparison and production remains untouched. Option (1) is a possible later evolution only after explicit scope review; option (3) risks graph divergence.
+- **Approval gate:** Await user selection. No design document, code, tests, objective selection, production change, or live operation this turn.
+- **Claim intake:** NO_NEW_CLAIM; existing OW2-KNOW-013 and Stage 4–7 artifacts reused. No new source or evidence added.
+- **Architecture audit:** ARCH-AUDIT-2026-12-15-OW2-C96-T15 appended; STATIC_REVIEW only; runtime/resource overhead NOT_MEASURED.
+- **Unresolved verification:** Exact committed `verify_matching_objectives.py` execution NOT_RUN; threshold, stable-ID/canonical-tie, partition shape/defaulting, fixture-coverage, numeric-semantics, and size-guard requirements remain open. No objective winner; MC remains baseline only as current contract; MT/LC remain alternatives.
+- **Safety and policy:** Production evaluator unchanged. No private/real data, Windows, training, live game/provider/account/network, bridge, device, or actuation operation. Rights/live-use and per-game policy gates unchanged.
+- **Next bounded action:** After user selects the Stage 8 approach, write only its bounded design specification; do not implement until the design is approved.
