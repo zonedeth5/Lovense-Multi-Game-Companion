@@ -79,3 +79,25 @@ Update this registry additively when issues or blocker relationships change. Pre
 - **Permitted scope:** Static artifact/lineage reconciliation only; one blocker, OW2-BLK-003.
 - **Prohibited inference:** No canonical checkbox closure, no empirical/real-data acceptance, no implementation or test claims beyond cited records.
 - **Reviewed before work:** YES.
+
+
+## Identifier collision correction — Turn 24
+
+The original row `OW2-PTR-PAIR-001-F` used the label `OW2-PAIR-001.f` for the separate matching-objective oracle. The canonical module checklist uses `OW2-PAIR-001.f` for event-level metrics. These are distinct work items; the old mapping is retained as a historical alias and must not be used for new work.
+
+| Current canonical work ID | Pointer ID | Scope | Relevant blockers | Read targets |
+|---|---|---|---|---|
+| OW2-MATCHING-ORACLE-001 | OW2-PTR-MATCHING-ORACLE-001 | Isolated MC/MT/LC matching-objective oracle and MatchingGraphInputBoundary plan | OW2-BLK-001, OW2-BLK-002, OW2-BLK-005 | Corrected matching-boundary plan; matching-objective experiment/test files; blocker register |
+| OW2-PAIR-001.f | OW2-PTR-PAIR-001-F-METRICS | Canonical event-level precision/recall/F1, onset/offset error, uncertainty, and synthetic evaluation | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | WORK_CHECKLIST.md canonical .f row; evaluate_temporal_events.py; tests/fixtures and evaluation protocol |
+| OW2-PAIR-001-PREREQ-TRACE | OW2-PTR-PAIR-001-PREREQ-TRACE | Reconcile .c/.d/.e prerequisite chain into active f3/f4 pipeline | OW2-BLK-003, OW2-BLK-006 | WORK_CHECKLIST.md .c/.d/.e rows and historical checkpoint records; .c/.d/.e source/tests; f3/f4 integration CI records |
+
+### Superseding Turn 24 preflight receipt
+
+The initial Turn 24 receipt labelled the target as OW2-PAIR-001.f using the legacy matching-oracle pointer. That label is superseded because the canonical checklist assigns .f to event-level metrics. Preserve the original receipt as history; use this corrected receipt for the actual Turn 24 blocker-processing scope:
+
+- **Issue:** OW2-PAIR-001-PREREQ-TRACE.
+- **Pointer:** OW2-PTR-PAIR-001-PREREQ-TRACE.
+- **Branch head reviewed:** 4d22f0f8a0f237a082ff9252a6d0db4003bf51c6; blocker register and mapping were re-fetched before work.
+- **Blockers:** BLK-003 BLOCKS traceability completion; BLK-006 CONSTRAINS truth/real-data claims; BLK-001/002 NOT_RELEVANT to static dependency reconciliation; BLK-004 NOT_RELEVANT; BLK-005 RELATED_NOT_BLOCKING because only historical synthetic CI evidence is being recorded, not oracle execution.
+- **Decision:** PROCEED_WITH_LIMITS — static repository artifact and dependency reconciliation only.
+- **Reviewed before investigation:** YES. This corrected receipt supersedes the earlier issue label without deleting it.
