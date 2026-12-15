@@ -1215,3 +1215,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Limits:** No OW2 data, code, tests, CI, model, threshold, or benchmark was run. Transfer to OW2 imagery remains unvalidated. Runtime, memory, latency, and review overhead NOT_MEASURED.
 - **Safety:** No private dataset, Windows runtime, live game/provider/account/network, bridge, device, or actuation used.
 - **Next:** Stage 3 formal decomposition of the f3 similarity-candidate relation and its non-authoritative constraints at the .e boundary; no implementation.
+
+
+## CHK-AUDIT-2026-12-15-OW2-C99-T2 — Stage 2 recursive checklist audit
+
+- **Timing:** Final structural audit before root YAML footer persistence.
+- **Checklist:** `modules/overwatch-2/WORK_CHECKLIST.md`; exact fetched blob `182baafccfefb94f21a89366380785431c7cbd62`.
+- **Scope:** Active checkbox tree before `## Per-item record`; historical execution-log snapshots excluded to avoid counting repeated historical IDs as current tasks.
+- **Result:** PASS_WITH_OPEN_WORK — structural only.
+- **Rows:** 75; checked 23; open 52; parsed IDs 75; duplicate IDs 0; orphan open children 0; checked parents with open descendants 0.
+- **Status effect:** No checklist checkbox changed. OW2-PAIR-001.e remains CLAIMED/OPEN; Stage 2 research does not satisfy its integration-test acceptance criteria.
+- **Limits:** This audit checks structure and ID relationships, not semantic correctness, code, tests, CI, real data, or production readiness.
+- **Next:** Stage 3 formal decomposition of the proposed perceptual-neighbor candidate relation and its non-authoritative constraints at the f3→f4 integration boundary.
