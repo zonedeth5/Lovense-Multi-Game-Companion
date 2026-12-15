@@ -1,0 +1,503 @@
+# Overwatch 2 Module Work Checklist
+
+Status vocabulary: NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE_LOCALLY, SYNTHETICALLY_CHECKED, DEFERRED_TO_JOINT_VERIFICATION, ACCEPTED, REJECTED.
+
+Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTERNAL.
+
+## Tier 1 — Module outcome
+- [x] OW2-OUT-001 Define supported user workflows and full feature inventory.
+  - [x] OW2-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §2.
+  - [x] OW2-OUT-001.b Enumerate candidate features, source provenance, risk disposition, and explicit exclusions. Evidence: FEATURE_INVENTORY.md §§3–4; SOURCE_REGISTER.md OW2-SRC-001..014.
+  - [x] OW2-OUT-001.c Record dependencies, completion boundaries, and acceptance criteria. Evidence: FEATURE_INVENTORY.md §§1, 5–6.
+- [ ] OW2-OUT-002 Confirm exact Overwatch 2 game identity/provider compatibility and source gates.
+  - [x] OW2-OUT-002.a Verify current Electron GEP page, canonical game ID, separate PTR ID, and documented field/event surface. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §§1–2; OW2-SRC-008..010, OW2-SRC-015.
+  - [ ] OW2-OUT-002.b Obtain timestamped current production health JSON for ID 10844 and feature/key states. Probe prepared; user-run result NOT_RECEIVED.
+  - [ ] OW2-OUT-002.c Verify exact mapping to current Overwatch 2 retail client. Official page labels game “Overwatch”; exact retail-client mapping UNKNOWN.
+  - [x] OW2-OUT-002.d Review current Blizzard EULA and Overwatch 2 third-party-software guidance; record exact proposed-output disposition. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §4; live authorization remains BLOCKED/UNKNOWN.
+- [ ] OW2-OUT-003 Define acceptance criteria and live-verification deferrals.
+
+## Tier 2 — Workstreams
+### A. Source and policy
+- [x] OW2-SRC-001 Inventory official Overwolf GEP documentation and exact supported-game identity.
+- [ ] OW2-SRC-002 Query current GEP event-status data for each required feature; preserve response and timestamp.
+- [x] OW2-SRC-003 Review current Blizzard EULA, Overwatch-specific third-party software guidance, and precise proposed outputs. (Desk review complete; live-use authorization unresolved.)
+- [x] OW2-SRC-004 Investigate official/manual user-directed fallback and offline recording permissions. Evidence: sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md; OW2-SRC-043..047; ADAPT-OW2-005. Live use remains unauthorized.
+- [ ] OW2-SRC-005 Record licensing, version, privacy, and data-retention constraints.
+
+### A. Policy clarification
+- [x] OW2-POL-001 Draft a user-submittable Blizzard request covering documented GEP authorization, exact client identity, event/output classes, game modes, accessibility, and distribution. (Draft created; not sent.)
+- [ ] OW2-POL-002 Record and assess Blizzard's written response after user submission; live haptics remain disabled pending review.
+
+### B. Architecture and contracts
+- [ ] OW2-ARCH-001 Define provider lifecycle and health states.
+- [ ] OW2-ARCH-002 Define raw observation schema and provenance.
+- [ ] OW2-ARCH-003 Define normalized event envelope and schema version.
+- [ ] OW2-ARCH-004 Define Overwatch event mapping, unknown handling, and source attribution.
+- [ ] OW2-ARCH-005 Define ordering, deduplication, timestamp uncertainty, and bounded buffering.
+- [ ] OW2-ARCH-006 Define shared bridge adapter boundary and capability mapping.
+
+### C. Features and user experience
+- [ ] OW2-FEAT-001 Match/session lifecycle.
+- [ ] OW2-FEAT-002 Map/mode/queue metadata.
+- [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
+- [ ] OW2-FEAT-004 Roster handling and identifier minimization.
+- [ ] OW2-UI-001 Source status and degraded/unavailable states.
+- [ ] OW2-UI-002 User mapping controls, enable/disable, consent and emergency stop.
+
+### D. Safety, privacy, reliability
+- [ ] OW2-SAFE-001 Threat model and fail-closed rules.
+- [ ] OW2-SAFE-002 Data minimization, redaction, retention and logging rules.
+- [ ] OW2-REL-001 Startup, late subscription, reconnect, shutdown, timeout and retry behavior.
+- [ ] OW2-REL-002 Error classification, source health and degraded-mode behavior.
+
+### E. Offline tests
+- [ ] OW2-TEST-001 Synthetic GEP event/info fixtures.
+- [ ] OW2-TEST-002 Schema validation and unknown-field compatibility tests.
+- [ ] OW2-TEST-003 Duplicate/out-of-order/stale/missing event tests.
+- [ ] OW2-TEST-004 Provider unavailable, partial features, late startup and reconnect tests.
+- [ ] OW2-TEST-005 Privacy/redaction and no-raw-log tests.
+- [ ] OW2-TEST-006 Bridge rejection/authorization contract tests.
+- [ ] OW2-TEST-007 Performance baseline plan (latency, memory, CPU) with no invented measurements.
+
+### F. Packaging and maintenance
+- [ ] OW2-PKG-001 Configuration, installation, versioning and rollback plan.
+- [ ] OW2-DOC-001 User guide, troubleshooting and compatibility documentation.
+- [ ] OW2-HANDOFF-001 Final bootstrap handoff and later joint-verification register.
+
+### G. Offline visual-effects research experiment
+
+- [ ] OW2-EXP-001 Register the monthly visual-effects atlas and chronological walk-forward backtest experiment. Parent remains open until all children are complete or explicitly deferred.
+  - [x] OW2-EXP-001.a Add experiment register entry, scope, coverage taxonomy, policy boundary, and acceptance criteria. Evidence: experiments/EXPERIMENT_REGISTER.md §EXP-OW2-001.
+  - [x] OW2-EXP-001.b Inspect one complete relevant arXiv full text and append source/adaptation lineage. Evidence: sources/OW2-LIT-002_VIDEO_OBJECT_DETECTION.md; OW2-SRC-016; ADAPT-OW2-002. No local replication.
+  - [x] OW2-EXP-001.c Define screenshot/effect record schema, rights/provenance rules, and walk-forward leakage controls. Evidence: experiments/visual-effect-backtest/DATA_DICTIONARY_AND_PROTOCOL.md.
+  - [x] OW2-EXP-001.d Create 24-month chronological index (2025-01 through 2026-12) with unknown months explicit. Evidence: experiments/visual-effect-backtest/MONTHLY_SNAPSHOT_INDEX.csv.
+  - [x] OW2-EXP-001.e Index one official Blizzard retail patch-note archive page for each month 2025-01 through 2026-11; December 2026 remains indexed as OW2-SRC-017. Evidence: SOURCE_REGISTER.md OW2-SRC-018..040; MONTHLY_SNAPSHOT_INDEX.csv. Limitation: official-domain search-index results, direct page-open unavailable; build IDs remain UNKNOWN where not explicit; this is chronology only, not VFX coverage.
+  - [ ] OW2-EXP-001.f Ingest authorized screenshots/clips and annotate all represented HUD, generic, environmental, and hero-specific effects; preserve rights basis and hashes.
+  - [x] OW2-EXP-001.f1 Inventory publicly accessible OW2 datasets/models and set the user-directed research-only asset disposition; mark unresolved rights UNREVIEWED_RESEARCH_ONLY and keep binaries private. Evidence: sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md; OW2-SRC-048..057. No assets downloaded or inference run.
+  - [ ] OW2-EXP-001.f2 Download a small private subset of the killfeed dataset and ONNX model; inspect metadata/labels, compute hashes, and run first offline inference baseline with raw TP/FP/FN and latency.
+  - [ ] OW2-EXP-001.f3 Audit the 47/48-class ability/effect dataset family for label semantics, class balance, exact/perceptual duplicates, source grouping, and usable train/validation/test splits.
+  - [ ] OW2-EXP-001.f4 Build temporal event grouping and evaluate event-level tIoU/F1, onset/offset error, false events/minute, duplicates, and abstention.
+  - [ ] OW2-EXP-001.g Implement deterministic per-frame baseline and reproducible offline fixture/annotation validator.
+  - [ ] OW2-EXP-001.h Implement and compare static detector and temporal tracklet candidate on matched chronological fixtures.
+  - [ ] OW2-EXP-001.i Run expanding-window walk-forward backtest and sealed chronological holdout; retain raw outputs, uncertainty, and adverse tails.
+  - [ ] OW2-EXP-001.j Produce coverage, drift, reliability, resource, and limitations report; submit for user review.
+
+## Tier 3 — First-run governance/bootstrap
+- [x] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
+- [x] OW2-BOOT-002 Custom agent instructions created.
+- [x] OW2-BOOT-003 Module brief and protected foundation created.
+- [x] OW2-BOOT-004 Source register and policy dossier created.
+- [x] OW2-BOOT-005 Architecture overview and event contract outline created.
+- [x] OW2-BOOT-006 Threat model and synthetic test plan created.
+- [x] OW2-BOOT-007 Process-adoption map and shared queue child tasks created.
+- [ ] OW2-BOOT-008 Handoff/footer updated; exact readback complete.
+
+## Per-item record
+| Item ID | Status | Evidence | Claim class | Output / limitation | Next |
+|---|---|---|---|---|---|
+| OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
+
+
+- [x] OW2-CLAIM-004 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-042; OW2-LIT-004; ADAPT-OW2-004. Venue and peer-review status recorded separately from arXiv version facts. Adaptation remains PROPOSED / NOT_PROMOTED.
+
+## Execution log — source identity verification
+
+### Run 1 / Cycle 43 / Turn 1 — 2026-12-11
+- [x] Official Overwolf GEP supported-game type definition fetched from `overwolf/ow-electron-packages-types`, path `gep-supported-games.d.ts`, ref `main`, blob `40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff`; it defines `Overwatch = 10844`.
+- [x] Official Overwolf game-list type definition fetched from `overwolf/ow-electron-packages-types`, path `game-list.d.ts`, ref `main`, blob `c1d8414b4dbe6446659a42e7ad10659f41e30faf`; it separately defines `OverwatchPublicTestRegion = 21438`.
+- [x] Official Overwolf sample manifest fetched from `overwolf/events-sample-apps`, commit `d9b94954289a7d629502675a70d63f12bcc8e912`, blob `43183b20d9edd91af3fd41bf6a035f94b02ee89c`; the Overwatch consumer sample declares `game_targeting`, `game_events`, and launch events for ID 10844.
+- [ ] Current production status endpoint `https://game-events-status.overwolf.com/10844_prod.json` read and timestamped. BLOCKED: direct endpoint retrieval returned an access/internal error in the available web retrieval channel; no current state is asserted. Documentation's example JSON is illustrative, not a current observation.
+- Result: GEP identity/ID is VERIFIED as Overwolf's canonical `Overwatch` GEP ID 10844. The official sources inspected do not explicitly state that this ID maps to the current Overwatch 2 retail client rather than a legacy/other client variant; keep exact retail-client mapping UNKNOWN pending current client game-list evidence or Overwolf confirmation.
+- No game, account, Overwolf client, live provider, or device was accessed.
+
+
+### Run 1 / Cycle 44 / Turn 1 — 2026-12-10
+- [x] OW2-SRC-003 — Retrieved current official Blizzard EULA and Overwatch 2 Defense Matrix policy material; reviewed the Blizzard Overwatch third-party-software statement; mapped each candidate source/output to explicit text, interpretation, counterevidence, risk, and disposition.
+- Result: dossier updated in safety/POLICY_ASSESSMENT.md; all live game-derived haptics remain LIVE_DISABLED; hidden/tactical enemy information remains REJECTED_LIVE.
+- Outstanding: authoritative Blizzard answer on exact GEP authorization and self-event haptic outputs. Tracked as TASK-OW2-POLICY-002; no external contact sent.
+
+
+### Run 1 / Cycle 45 / Turn 1 — 2026-12-10
+- [x] OW2-POL-001 — Prepared user-submittable Blizzard policy clarification request; stored at safety/BLIZZARD_POLICY_CLARIFICATION_REQUEST_DRAFT.md.
+- Draft covers GEP third-party authorization, ID 10844 client mapping, session/context and self-event cues, mode distinctions, accessibility, approval conditions, and distribution. It excludes hidden/tactical enemy data and automation.
+- No message sent. Written response tracking is TASK-OW2-POLICY-003 and remains blocked pending user submission/response. Live haptics remain disabled.
+
+
+### Recurring claim and architecture work — 2026-12-11
+
+- [x] OW2-CLAIM-001 — Inspect one complete full-text arXiv-hosted paper relevant to an eligible Overwatch 2 task; record exact version and peer-review/publication status.
+- [x] OW2-CLAIM-002 — Append source claims to the module source ledger and separate adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`; link stable IDs and preserve original records.
+- [x] OW2-CLAIM-003 — Evaluate promotion eligibility against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not promote without all gate evidence.
+- [ ] OW2-ARCH-001 — Complete a per-turn end-to-end architecture-overhead audit; record measured versus static findings and one next action.
+
+## Execution log — workflow and feature inventory
+
+### Run 1 / Global Cycle 58 / Overwatch Module Cycle 46 / Turn 1 — OW2-OUT-001
+
+- [x] OW2-OUT-001.a Enumerate supported user workflows and user-facing boundaries. Evidence: FEATURE_INVENTORY.md §2.
+- [x] OW2-OUT-001.b Enumerate candidate features, source provenance, risk disposition, and explicit exclusions. Evidence: FEATURE_INVENTORY.md §§3–4; SOURCE_REGISTER.md OW2-SRC-001..014.
+- [x] OW2-OUT-001.c Record dependencies, completion boundaries, and acceptance criteria. Evidence: FEATURE_INVENTORY.md §§1, 5–6.
+- Result: COMPLETE_FOR_SCOPE_INVENTORY_ONLY. The module remains NOT_COMPLETE. Exact Overwatch 2 retail-client mapping, current provider health, publisher clarification, shared core bridge contract, implementation, tests, and live verification remain open or blocked.
+- Full-text external paper intake: OW2-SRC-014; detailed note sources/OW2-LIT-001_LEVEL_UP_ACCESSIBILITY.md. Adaptation ADAPT-OW2-001 appended; not promoted.
+- No application code, runtime, test, CI, game, account, provider, bridge, or device operation was performed.
+
+## Execution log — source identity and policy gate review
+
+### Run 1 / Global Cycle 59 / Overwatch Module Cycle 47 / Turn 1 — OW2-OUT-002
+
+- [x] OW2-OUT-002.a Current official Overwolf Electron Overwatch GEP page inspected; canonical Overwatch ID 10844 cross-checked against enum and pinned sample; PTR ID 21438 kept separate; seven documented feature groups and field/event surface recorded. Evidence: sources/SOURCE_IDENTITY_AND_AVAILABILITY_CYCLE47.md §§1–2; OW2-SRC-015.
+- [ ] OW2-OUT-002.b Current production health endpoint retrieval attempted but inaccessible through available web retrieval channel; no HTTP status/body/state observed. Safe fixed-endpoint read-only probe prepared at poc/gep-status-probe/. User-run result still required.
+- [ ] OW2-OUT-002.c Exact Overwatch 2 retail-client mapping remains UNKNOWN; current official page uses “Overwatch” label and does not name retail executable/build.
+- [x] OW2-OUT-002.d Current accessible Blizzard EULA and Overwatch 2 Defense Matrix materials reviewed. Exact passive GEP-to-self-event haptic use remains unresolved; live game-derived haptics remain LIVE_DISABLED.
+- Probe parser offline tests: 5/5 passed from exact temporary copies of the committed probe/test contents. No network request was run by the tests.
+- Result: PARTIAL. Parent OW2-OUT-002 remains open because .b and .c are unresolved.
+- No local client/process inspection, game launch, account access, GEP subscription, screen/audio capture, bridge call, or device actuation.
+
+
+### Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1 — EXP-OW2-001 registration
+
+- [x] OW2-EXP-001.a–.d completed as documentation/design artifacts only: experiment register, full-text source note, adaptation record, data dictionary, and 24-month index.
+- [ ] OW2-EXP-001.e–.j remain open: monthly source chronology, authorized image intake, annotation, baseline/model implementation, backtest, and report.
+- No screenshots were captured; no effect records were annotated; no model or backtest was executed. Current GEP identity/policy gates remain unresolved and are not changed by this offline experiment.
+
+
+## Recursive checklist and artifact audit — CHK-AUDIT-2026-12-11-OW2-CYCLE48-001
+
+- **Timing:** second-to-last project action, Run 1 / Global Cycle 60 / Overwatch Module Cycle 48 / Turn 1.
+- **Result:** FAIL_REQUIRES_CORRECTION.
+- **Active checklist tree:** 62 checkbox rows; 20 checked; 42 open.
+- **EXP-OW2-001:** parent remains unchecked; children .a–.d checked; .e–.j open. This is correct because monthly source audit, authorized screenshots, annotation, model implementation, backtest, and final report are not complete.
+- **Integrity checks:** no duplicate active IDs; all ten experiment children present; no checked experiment parent with open descendants.
+- **Monthly index:** 24 rows; 2025-01 through 2026-12; exact chronological sequence PASS. December 2026 source link present; 0 screenshots and 0 effect annotations recorded, with coverage NOT_ASSESSED.
+- **Artifact checks:** experiment register, data dictionary, full-text source note, source IDs OW2-SRC-016/017, adaptation ADAPT-OW2-002, queue entry, and architecture audit review required.
+- **Failed checks:** queue_entry_present.
+- **Scope:** static repository/document audit only; no screenshots inspected, no image labels verified, no test suite/model/backtest/CI/live game/provider/account/bridge/device operation.
+
+
+### Audit-count correction — CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-01
+
+- The first audit's queue-reference assertion incorrectly expected two mentions. The queue correctly contains three intentional references: one active task row, one progress-history heading, and one next-action pointer. This is not a duplicate task registration.
+- The initial FAIL audit record is preserved unchanged. A fresh recursive audit will recheck queue row uniqueness and all artifact pointers.
+
+
+### Audit-parser correction — CHK-AUDIT-2026-12-11-OW2-CYCLE48-CORR-02
+
+- The second audit's next-action parser expected the literal unformatted string `Next:`. The queue uses the Markdown label `**Next:**`; the exact next-action pointer `TASK-OW2-EXP-001.e` is present once. This is a parser false negative, not a missing queue action.
+- Both prior audit records remain preserved. A fresh audit will validate the exact pointer string directly.
+
+
+## Execution log — monthly official patch chronology
+
+### Run 1 / Global Cycle 61 / Overwatch Module Cycle 49 / Turn 1 — 2026-12-11
+- [x] OW2-EXP-001.e — Indexed official Blizzard monthly retail patch-note pages for all 23 months from 2025-01 through 2026-11; retained December 2026 source OW2-SRC-017. Added OW2-SRC-018..040 and monthly index source IDs.
+- [x] Kept exact build identifiers UNKNOWN where not explicitly surfaced; did not infer build numbers from patch dates.
+- [x] Preserved 0 screenshot assets and 0 effect annotations; patch-note chronology is not VFX coverage.
+- [ ] OW2-EXP-001.f — authorized screenshot/clip ingestion and annotation remains open.
+- Retrieval limitation: direct page-open calls failed; evidence is official-domain indexed page results and visible dated retail patch-note excerpts. Full-page archival retrieval remains a follow-up if required.
+
+
+### Run 1 / Global Cycle 62 / Overwatch Module Cycle 50 / Turn 1 — claim intake and media blocker
+- [x] OW2-CLAIM-001 — Inspected the complete 15-page arXiv:2610.14510v1 PDF (2026-10-10) and recorded version, venue/peer-review status as NOT_ESTABLISHED, methods, datasets, metrics, findings, limitations, and project relevance in sources/OW2-LIT-003_EVISTA_MULTIMODAL_TEMPORAL_RETRIEVAL.md.
+- [x] OW2-CLAIM-002 — Appended OW2-SRC-041 to SOURCE_REGISTER.md and ADAPT-OW2-003 to the separate shared adaptations ledger; lineage and non-transferability preserved.
+- [x] OW2-CLAIM-003 — Checked the promoted-claims gate. ADAPT-OW2-003 is NOT_ELIGIBLE because no Overwatch-specific media, implementation, or project evaluation exists; no claim was promoted.
+- [x] OW2-ARCH-001 — Per-turn architecture-overhead audit appended as ARCH-AUDIT-2026-12-11-OW2-005; all runtime/resource overhead remains NOT_MEASURED.
+- [ ] OW2-EXP-001.f — BLOCKED: no user-provided or independently verified rights-cleared screenshot/clip is available in the current workspace. No asset was downloaded, stored, or annotated. Continue only after authorized media and its rights basis are available; no live capture.
+- **Result:** claim intake/adaptation/promotion review complete; experiment media ingestion remains open; parent OW2-EXP-001 remains unchecked.
+- **Safety:** no game launch, account access, local process inspection, screen/audio capture, provider request, bridge call, or device actuation.
+
+
+## Recursive checklist and artifact audit — CHK-AUDIT-2026-12-11-OW2-CYCLE50-001
+
+- **Scope:** active Tier 1–3 checklist tree, recurring claim checklist, Cycle 62 source/adaptation/audit artifacts, queue progress, and handoff.
+- **Active checklist tree:** 62 rows; 21 checked; 41 open. No duplicate active IDs, no orphan subtasks, and no checked parent with open descendants. OW2-EXP-001 remains unchecked with .f–.j open; OW2-OUT-002 remains open with .b/.c unresolved.
+- **Recurring claim/audit slice:** OW2-CLAIM-001..003 and OW2-ARCH-001 checked only after source note, source/adaptation records, promotion review, and architecture audit were written. The promotion result is NOT_ELIGIBLE, not a promoted claim.
+- **Media gate:** OW2-EXP-001.f remains unchecked/BLOCKED; zero authorized assets and zero annotations. No parent was marked complete.
+- **Artifact cross-check:** OW2-LIT-003, OW2-SRC-041, ADAPT-OW2-003, ARCH-AUDIT-2026-12-11-OW2-005, queue progress, and Cycle 62 handoff are present. Exact final fetch-back is recorded in the root YAML footer.
+- **Result:** PASS_WITH_OPEN_WORK. Static repository/document audit only; no code, test, build, CI, model, backtest, live-game, account, provider, bridge, or device operation.
+
+
+## Execution log — full-text external claim intake
+
+### Run 1 / Global Cycle 65 / Overwatch Module Cycle 53 / Turn 1 — OW2-CLAIM-004
+
+- [x] Inspected complete arXiv v1 full text for Sanders and Van Durme, arXiv:2406.09646v1 (submitted 2024-06-14); CVPRW 2024 workshop venue corroborated through the authors' institutional publication listing.
+- [x] Appended source record OW2-SRC-042 and detailed note OW2-LIT-004.
+- [x] Appended separate adaptation candidate ADAPT-OW2-004; no product schema or runtime code changed.
+- [x] Promotion gate reviewed: NOT_ELIGIBLE because no rights-cleared Overwatch media, project implementation, or project evaluation exists.
+- **Finding:** Current flat effect records already preserve per-effect frame intervals and track identity, but do not explicitly encode parent/child event hierarchy. This is a possible future annotation-sidecar gap, not evidence that a schema change is necessary.
+- **No transfer:** The paper is a 105-dataset survey/taxonomy, not a detector benchmark. No numerical performance claim or Overwatch transfer is made.
+- **Safety:** documentation-only; no media acquired, no game/account/provider access, no live capture, no bridge/device operation.
+
+## Run 1 / Global Cycle 66 / Overwatch Module Cycle 54 / Turn 1 — OW2-SRC-004
+
+- [x] OW2-SRC-004 — Investigate official/manual user-directed fallback and offline recording permissions.
+- **Result:** COMPLETE_FOR_SOURCE_AND_DISPOSITION_REVIEW. Microsoft documents user-triggered Windows Game Bar recording and local capture storage. Blizzard's video policy permits qualifying community video productions under conditions but does not expressly clear automated companion analysis, model training, or live game-derived haptics. Historical Replay/Highlight feature notes are not current capability guarantees.
+- **Artifacts:** sources/OW2-SRC-004_MANUAL_CAPTURE_AND_OFFLINE_RECORDING.md; sources/OW2-LIT-005_MULTIMODAL_DATA_PROVENANCE.md; SOURCE_REGISTER.md OW2-SRC-043..047; ADAPT-OW2-005.
+- **Rights gate:** user-provided/local capture is not by itself a sufficient rights basis. Existing rights/provenance fields retained; no schema change. Retention duration/deletion procedure remain undefined, so EXP-OW2-001.f remains BLOCKED pending purpose-specific rights and a bounded retention rule.
+- **Promotion:** NOT_ELIGIBLE; no media ingested or project evaluation.
+- **Verification:** repository writes require exact fetch-back; tests/build/CI/runtime NOT_RUN. No live game/account/provider/capture/bridge/device access or actuation.
+- **Architecture:** ARCH-AUDIT-2026-12-11-OW2-007 appended; static review only.
+- **Next:** OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints; do not ingest media until retention and rights gates are explicit.
+## Run 1 / Global Cycle 67 / Overwatch Module Cycle 55 / Turn 1 — research-only POC source discovery
+
+- [x] OW2-EXP-001.f1 — inventory publicly accessible Overwatch 2 datasets/models and set the user-directed research-only asset disposition.
+- **Source inventory:** OW2-SRC-048..057; detailed note sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md.
+- **Key discovery:** existing killfeed dataset (453 images/626 boxes/103 negatives) and YOLOv8s model with author-reported held-out metrics; separate ~14.4k-image 47/48-class ability/event label dataset family; legacy ORA timeline analyzer; anonymized Parsertime event records; generic temporal gameplay detector prototype.
+- **User-directed phase change:** licensing review does not block internal offline POC. Rights/terms remain UNREVIEWED_RESEARCH_ONLY; no permission or production clearance inferred. Raw assets/weights stay private and out of public Git. This does not change protected constitution or live/device safety boundaries.
+- **New adaptation:** ADAPT-OW2-006 — detector-to-event pipeline and event-centric evaluation; PROPOSED / NOT_PROMOTED.
+- **Research status:** source inventory complete; 0 assets downloaded; 0 local inferences; 0 local replications; no accuracy/latency result established.
+- **Next:** OW2-EXP-001.f2 — privately stage a small killfeed dataset/model subset, inspect labels/metadata, pin hashes, and run first offline inference baseline.
+
+## Run 1 / Global Cycle 71 / Overwatch Module Cycle 56 / Turn 1 — killfeed baseline runner
+
+- [x] OW2-EXP-001.f2a — add a pinned, reproducible offline test-split runner and Windows one-command bootstrap.
+- **Artifacts:** `poc/killfeed-baseline/run_killfeed_baseline.py`; `requirements.txt`; `run_windows.ps1`.
+- **Runner contract:** downloads the pinned 45-image test split and `killfeed.onnx`; hashes staged files; runs CPU inference; writes per-image predictions, raw TP/FP/FN at IoU 0.50/0.75, p50/p95 latency excluding first-call warm-up, environment metadata, and SHA-256 manifest.
+- [ ] OW2-EXP-001.f2b — execute on a network-enabled local environment; inspect downloaded labels/images; retain raw output and verify hashes.
+- **Execution status:** runner committed; downloads and inference NOT_RUN in this session because external host resolution is unavailable. No performance result claimed.
+- **Safety:** offline files and local CPU inference only; no game process, account, provider, bridge, or device access.
+- **Next:** run `pwsh -File modules/overwatch-2/poc/killfeed-baseline/run_windows.ps1` from a network-enabled Windows checkout.
+
+
+## Run 1 / Global Cycle 73 / Overwatch Module Cycle 57 / Turn 1 — local event-surface architecture
+
+- [x] OW2-EXP-001.f5a — define the offline local multi-detector event-surface and seven-group GEP coverage matrix. Evidence: `poc/LOCAL_EVENT_SURFACE_SPEC.md`; ADAPT-OW2-007. Status is DESIGN_ONLY, not implementation or parity verification.
+- [ ] OW2-EXP-001.f2b — user-run pinned killfeed baseline execution and raw-output audit. **USER_REPORTED_SUCCESS:** summary reports 45 images, TP 60 / FP 6 / FN 1 at IoU 0.50 and 0.75, p50 76.584 ms, p95 80.439 ms; manifest supplied. Raw predictions and per-image CSV were not supplied for independent recalculation; keep this item open.
+- [ ] OW2-EXP-001.f3 — audit the related 47/48-class ability/effect dataset versions: exact class names/counts, annotation semantics, duplicates/near-duplicates, source grouping, and split quality before any training.
+- **Architecture boundary:** no FULL_PARITY claim. game_info/match_info/kill/assist/death are partial candidates; roster unsupported; gep_internal maps only to local pipeline health.
+- **Safety:** design and repository documentation only; no media download, live capture, game/account/process/provider access, bridge call, or device action.
+- **Next:** OW2-EXP-001.f3 — inspect dataset metadata and a representative private sample before selecting any model or training path.
+
+
+- [x] OW2-CLAIM-005 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-058; OW2-LIT-006; ADAPT-OW2-008. Full 14-page PDF inspected; venue/peer-review/DOI status not established in inspected arXiv record; adaptation NOT_PROMOTED.
+- [x] OW2-ARCH-001 — Append this turn's end-to-end architecture-overhead audit. Evidence: ARCH-AUDIT-2026-12-11-OW2-010. Static review plus user-reported killfeed latency; no independent profiling or resource measurement.
+
+
+## Execution log — OW2-EXP-001.f3 public metadata audit
+
+### Run 1 / Global Cycle 74 / Overwatch Module Cycle 58 / Turn 1
+- [ ] OW2-EXP-001.f3 remains OPEN / PARTIALLY_COMPLETE. Public metadata audit completed; underlying image/annotation audit not run.
+- [x] Inspect exact 47-class and 48-class page inventories and visible version chronology/split counts. Evidence: Roboflow project/version pages, summarized in `experiments/OW2-EXP-001-f3_DATASET_AUDIT.md`.
+- [x] Inspect augmentation metadata and distinguish augmented outputs from independent source images. Derivation: merged v3 train count 20,708 = 2 × v4 train count 10,354; validation/test counts unchanged at 2,730/1,292. Treat v3 as augmentation variant, not an independent source corpus.
+- [x] Ingest complete visual dataset leakage paper and append source/adaptation lineage. Evidence: OW2-SRC-059 / OW2-LIT-007 / ADAPT-OW2-009; not promoted.
+- [ ] Compute per-class image/object counts and inspect annotation semantics/geometry. BLOCKED: binaries and annotation manifests not staged.
+- [ ] Compute exact/perceptual duplicate groups across splits and versions. NOT_RUN: no image files staged.
+- [ ] Recover source recording/match/session grouping and create leakage-safe grouped splits. BLOCKED: public metadata does not expose source groups.
+- **Disposition:** dataset family EXPLORATORY; NOT_READY_FOR_TRAINING; NOT_A_VALIDATED_BENCHMARK. No images/weights downloaded or committed.
+- **Next:** stage a small private, user-authorized sample from both v4 projects plus split/annotation manifests; run read-only class/geometry/hash/duplicate audit. No training until the gate passes.
+
+## Run 1 / Global Cycle 75 / Overwatch Module Cycle 59 / Turn 1 — read-only dataset audit utility
+
+- [x] OW2-EXP-001.f3.a — build a read-only YOLO/COCO dataset audit utility, Windows wrapper, usage guide, and synthetic tests. Evidence: OW2_ReadOnly_Dataset_Audit_POC_v0.1.zip; SHA-256 11933abaf946574f6a443af999fd33f0a8cdec7ab3dea2e49af989ffee93ec9f; 5 unit/smoke tests PASS; Python syntax check PASS.
+- [x] OW2-CLAIM-006 — inspect complete arXiv-hosted full text on perceptual-hash deduplication and split leakage. Evidence: OW2-SRC-060 / OW2-LIT-008; adaptation ADAPT-OW2-010 remains NOT_PROMOTED.
+- [ ] OW2-EXP-001.f3.b — run the utility on private staged 47-class and 48-class v4 exports; inspect class counts, label geometry, exact hashes, perceptual candidates, and source-group manifest.
+- [ ] OW2-EXP-001.f3.c — add cross-version comparison and leakage-group report after the single-export parser is validated on real manifests.
+- Limits: PowerShell execution NOT_RUN; real-data audit NOT_RUN; source-group inference unsupported; dHash candidates uncalibrated; no training.
+
+## Run 1 / Global Cycle 76 / Overwatch Module Cycle 60 / Turn 1 — synthetic validation and GitHub source publication
+
+- [x] Refine local POC: COCO dimensions fallback, COCO path-root guard, Hamming/dHash checks, read-only invariance and reconciliation fixtures.
+- [x] Run local extracted-package tests: 15/15 PASS; py_compile PASS; package v0.2 SHA-256 cc9b05e5c85790f275560e69e62530f584d009de7b183542a310ba517b3bfb69.
+- [x] Publish directly discoverable source files and tests under modules/overwatch-2/tools/dataset-audit/.
+- [x] Add GitHub Actions test workflow; workflow run lookup returned no runs, so CI remains NOT_VERIFIED.
+- [x] Create OW2-TEST-LEDGER-001 and ADAPT-OW2-011; promotion restricted to synthetic POC gate.
+- [ ] Verify GitHub Actions execution; no run observed.
+- [ ] Execute PowerShell wrapper on Windows; NOT_RUN.
+- [ ] Audit real private 47-class and 48-class v4 samples; NOT_RUN.
+- [ ] Calibrate dHash on manually labelled Overwatch pairs; NOT_RUN.
+- [ ] Implement cross-version comparison only after validated manifests exist.
+- **Training status:** BLOCKED; synthetic tests do not certify real dataset integrity.
+
+## Run 1 / Global Cycle 77 / Overwatch Module Cycle 61 / Turn 1 — parser completeness regressions
+
+- [x] Emit LABEL_DIRECTORY_MISSING when YOLO images exist but labels/ is absent.
+- [x] Emit ORPHAN_COCO_ANNOTATION and MALFORMED_COCO_ANNOTATION rather than silently dropping malformed COCO records.
+- [x] Local v0.3 suite: 17/17 PASS; py_compile PASS; package SHA-256 2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231b24ccf29a9f9b.
+- [x] Publish GitHub source and regression tests; repository test file has 15 test methods.
+- [ ] GitHub Actions execution — no runs observed.
+- [ ] Windows PowerShell execution — NOT_RUN.
+- [ ] Real private 47/48-class v4 audit — NOT_RUN.
+- [ ] dHash calibration and cross-version/source-group analysis — BLOCKED.
+- **Promotion:** ADAPT-OW2-012 synthetic parser gate only; no dataset certification or training.
+
+## Run 1 / Global Cycle 78 / Overwatch Module Cycle 62 / Turn 1 — orphan YOLO label detection
+
+- [x] Detect label files with no corresponding image as ORPHAN_LABEL_FILE.
+- [x] Add regression test SYNTH-OW2-018; first run RED, then corrected expected-label registration and GREEN.
+- [x] Local v0.4: 18/18 tests PASS; py_compile PASS; package SHA-256 531c7c9085c279abdf84e5997cae13b2d44b945c8fd4b13a069ec4572f85d835.
+- [x] Update GitHub audit source and tests; repository test file now has 16 test methods.
+- [ ] GitHub Actions run — no runs observed.
+- [ ] Windows PowerShell execution — NOT_RUN.
+- [ ] Real private 47/48-class export audit — NOT_RUN.
+- [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
+- **Promotion:** ADAPT-OW2-013 synthetic annotation-completeness gate only; training remains BLOCKED.
+
+### CI receipt — Global Cycle 78
+- [x] GitHub Actions run 48919110872 / run 7: synthetic-audit-tests SUCCESS.
+- [x] Repository tests: 16/16 PASS on Ubuntu / Python 3.12.16 / Pillow 13.0.0.
+- [x] Python compile step: PASS.
+- [ ] Windows PowerShell runtime: NOT_RUN.
+- [ ] Real private 47/48-class exports: NOT_RUN.
+- [ ] dHash calibration, source-group/cross-version validation: BLOCKED.
+
+## Run 1 / Global Cycle 79 / Overwatch Module Cycle 63 / Turn 1 — input contract guard
+
+- [x] Reject non-JSON single-file inputs instead of treating them as YOLO directories.
+- [x] Add SYNTH-OW2-019 regression.
+- [x] Local v0.5 suite: 19/19 PASS; py_compile PASS; package SHA-256 bd6f65c18676a150321a8aee61a6bf0c6b4c7c3ddc60c5a67d9b7fd71d61afab.
+- [x] Update GitHub source/test.
+- [ ] GitHub Actions run 48919292509 / run 9 — IN_PROGRESS at last check.
+- [ ] Windows PowerShell runtime — NOT_RUN.
+- [ ] Real private 47/48-class export audit — NOT_RUN.
+- [ ] dHash calibration and source-group/cross-version integrity — BLOCKED.
+- **Promotion:** synthetic input-contract gate only; training remains BLOCKED.
+
+### Cycle 79 CI receipt
+- [x] GitHub Actions run 48919292509 / run 9: SUCCESS.
+- [x] Repository suite: 17/17 PASS; Python 3.12.16 / Pillow 13.0.0.
+- [x] py_compile: PASS.
+- [ ] Windows PowerShell and real dataset audit remain NOT_RUN.
+
+## Cycle 80 — privacy-minimized telemetry
+
+- [x] Add opt-in telemetry generator using ephemeral per-run HMAC-SHA256 key.
+- [x] Add Python CLI --telemetry and PowerShell -Telemetry switch.
+- [x] Add synthetic privacy, count-reconciliation, weak-key, and opt-in tests.
+- [x] Update CI compilation to include every test module.
+- [ ] Verify GitHub Actions run and exact test results.
+- [ ] Inspect workflow logs and fetch back every changed source/ledger.
+- [ ] Keep Windows PowerShell and private real-export execution BLOCKED until user can run locally.
+
+
+## User-authorized focus-pair execution plan — 2026-12-14
+
+This section is additive. Existing checklist IDs, ordering, checked states, and evidence records remain unchanged.
+
+**Assigned worker:** Checklist Worker 03 — Overwatch 2 only.
+
+**Pair A — OW2-EXP-001.f3 dataset/annotation integrity**
+**Pair B — OW2-EXP-001.f4 temporal event grouping/evaluation**
+
+Pair-level acceptance is conjunctive:
+- [ ] OW2-PAIR-001.a Define one canonical provenance/label record contract consumed by both audit and grouping stages.
+- [ ] OW2-PAIR-001.b Validate source-group and duplicate/cross-version boundaries before any split or temporal grouping.
+- [ ] OW2-PAIR-001.c Preserve unknown/ambiguous labels and prevent them from becoming positive event ground truth.
+- [ ] OW2-PAIR-001.d Implement deterministic temporal grouping with explicit onset/offset and grouping-window semantics.
+- [ ] OW2-PAIR-001.e Test leakage, duplicates, missing labels, ordering, boundary cases, and abstention across the combined pipeline.
+- [ ] OW2-PAIR-001.f Evaluate event-level precision/recall/F1, onset/offset error, false events/minute, and uncertainty on synthetic fixtures; preserve raw outputs and baselines.
+- [ ] OW2-PAIR-001.g Complete pair-level recursive audit; keep private real data, Windows, training, publisher permission, and live verification as separate gates.
+
+**One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. No project promotion from synthetic results alone.
+
+**One bounded slice per turn:** A turn may advance one feature or their interface, but must record how it affects the other feature.
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 93 / Turn 1
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-OW2-CYCLE93-TURN1-001.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Primary Tier 1–3 checklist tree including new focus-pair acceptance rows; historical execution records excluded from stable-ID uniqueness counting.
+- **Primary tree counts:** 58 checkbox rows; 16 checked; 42 unchecked.
+- **Stable IDs:** no duplicate IDs in the primary tree; no checkbox row without a stable ID.
+- **Parent consistency:** no checked parent has an unchecked descendant; no orphan child detected in the primary tree.
+- **New focus-pair children:** OW2-PAIR-001.a–.g all intentionally unchecked; f3/f4 remain open.
+- **Knowledge ledger:** initialized; no claim imported this turn; Worker 03 must append one claim or explicit NO_NEW_CLAIM per completed turn.
+- **Module status:** NOT_COMPLETE; Windows, private real-data, training, exact retail mapping, publisher policy, and live verification remain separate blockers/gates.
+- **Next bounded task:** OW2-PAIR-001.a — define the shared provenance/label record contract for f3 audit and f4 temporal grouping using synthetic records only.
+
+## OW2-PAIR-001.a synthetic prototype checkpoint — Run 2 / Global Cycle 96 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE; keep the .a checkbox open because the complete field contract remains a draft and f3/f4 production integration is not implemented.
+- **Implemented:** `tools/dataset-audit/validate_provenance_contract.py`, synthetic fixture, focused unit tests, CLI JSON report, and CI compile/test wiring.
+- **CI:** GitHub Actions run 49458457193 / job 152248849190 SUCCESS on exact commit 0f8082d3665af6f25d2be6543ea45b20eedca275.
+- **Boundary:** Structural validity and temporal eligibility are separate. POC admits only VERIFIED provenance with source-group identity, REVIEWED_CONFIRMED label status, and explicit valid temporal reference. No temporal grouping algorithm is included.
+- **Still open:** Full design approval, integration with f3 audit outputs, source-group leakage checks (.b), semantic-state policy (.c), f4 grouping (.d), adversarial pair suite (.e), event metrics (.f), recursive audit (.g), Windows, real/private data, training, policy, and live verification.
+
+
+## OW2-PAIR-001.b synthetic source-group validator checkpoint — Run 2 / Global Cycle 96 / Turn 2
+
+- **Status:** SYNTHETICALLY_CHECKED for isolated validator behavior; do not close parent focus-pair or claim real-data acceptance.
+- **Implemented:** tools/dataset-audit/validate_source_groups.py and tests/test_source_groups.py.
+- **Coverage:** group split consistency; exact-byte duplicate across groups/splits; stable group identity across versions; changed-hash lineage warning; unknown provenance; missing group; duplicate record IDs; malformed document shape; explicit non-claim of semantic duplicate detection.
+- **CI:** GitHub Actions run 49459207663 / job 152251790078 SUCCESS on exact commit ffd7906b3d5c2d32f294bd8421eb8f155fc5fa4b; 50 repository tests PASS; Python 3.12.16; py_compile step PASS. The new module was imported by unittest discovery; the workflow's explicit py_compile list has not yet been expanded to name it.
+- **Limits:** synthetic-only; real/private dataset, Windows/PowerShell, perceptual duplicate calibration, f3 integration, f4 temporal grouping, training and live operation remain NOT_RUN/BLOCKED.
+- **Next:** OW2-PAIR-001.c — adversarial semantic-state and lineage consistency checks between provenance envelope and source-group audit.
+
+## OW2-PAIR-001.c synthetic semantic/lineage checkpoint — Run 2 / Global Cycle 96 / Turn 3
+
+- **Status:** SYNTHETICALLY_CHECKED prototype; keep the canonical checkbox open until the complete pair contract and integration gates are satisfied.
+- **Implemented:** `tools/dataset-audit/validate_semantic_status.py`; `tests/test_semantic_status.py`; reused `tests/fixtures/provenance_contract_smoke.json`; machine-readable CLI report; CI compile coverage.
+- **Coverage:** 16 focused cases for unknown/ambiguous/unreviewed/rejected abstention; missing normalized label/evidence; dangling/self/cyclic parents; source-group/split lineage conflicts; duplicate annotation/evidence IDs; composed .a/.b gates; CLI report.
+- **CI:** run 49460047674 / job 152254579331 SUCCESS on commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`; test and compile steps SUCCESS.
+- **Limits:** structural consistency is not semantic truth; evidence references are opaque; parent lineage is document-local; no real data, Windows, training, f3/f4 integration, or live validation.
+
+## Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 4 — .b launcher contract repair
+
+- **Task claim:** CLAIM-OW2-PAIR-001-B-CLI-R2-C96-T4; manual inline continuation, not a scheduled Worker03 run.
+- [x] Add a subprocess regression test proving the .b CLI creates its JSON report when invoked from an unrelated working directory.
+- [x] Implement `--offline --synthetic-only --report-json` CLI flags, self-located bundled fixture, synthetic-only mode label, parent-directory creation, JSON report, concise stdout, and meaningful exit codes.
+- [x] Verify RED: run 49461609123 / job 152259779966 failed because the report file was absent on the original function-only implementation.
+- [x] Verify GREEN: run 49461823478 / job 152260494595 SUCCESS on code commit `e4349579eff6ab4198d50ea9dce661595f47014d`; 67/67 tests PASS; explicit py_compile PASS.
+- [x] Update dataset-audit and PowerShell runner READMEs; workflow already explicitly compiles `validate_source_groups.py`.
+- [x] Append OW2-KNOW-004, PI-2026-12-15-OW2-001, and ARCH-AUDIT-2026-12-15-OW2-004; all synthetic/static only, no promotion.
+- [ ] Canonical OW2-PAIR-001.b checkbox remains open until the combined f3/f4 pair acceptance gate is satisfied; this subtask does not certify real data or Windows execution.
+- **Outstanding:** Windows PowerShell execution, batch runner execution, real/private dataset validation, f3 production integration, f4 temporal grouping, training, live/provider/bridge/device checks remain NOT_RUN/BLOCKED.
+
+## Next design task — OW2-FEAT-EXP-001
+
+- [ ] Create a versioned Overwatch feature-exploration register comparing multiple passive and active/user-directed input approaches and materially different temporal grouping/detection methods. For each candidate record inputs, outputs, source assumptions, provenance, uncertainty/abstention, failure modes, compute/latency/data needs, privacy footprint, policy disposition, alternatives, novelty mechanism, falsifier, and synthetic acceptance test. Preserve competing and rejected approaches; do not implement live/high-risk behavior. This is a design-only prerequisite to selecting the .d baseline.
+
+
+## OW2-FEAT-EXP-001 design register checkpoint — Run 2 / Global Cycle 96 / Turn 5
+
+- **Status:** DESIGN_ARTIFACT_CREATED; acceptance tests NOT_RUN; implementation NOT_STARTED.
+- **Claim:** CLAIM-OW2-FEAT-EXP-001-R2-C96-T5; detailed claim record in docs/governance/claims/.
+- **Artifact:** feature-exploration/OW2-FEAT-EXP-001-v0.1.md.
+- **Coverage:** four observation paths (three candidates, one rejected); four temporal methods (three candidates, one rejected); source-group/timebase partitioning; uncertainty and abstention invariants; synthetic acceptance matrix; evaluation plan; falsifiers.
+- **Knowledge:** OW2-KNOW-005, DEFINITION + DERIVATION + SIMULATION_DESIGN, UNPROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-005; resource/performance overhead NOT_MEASURED.
+- **Limits:** no method selected; no implementation, tests, real/private data, Windows, provider/game, training, live validation, bridge or device operation.
+- **Next:** define temporal unit/clock contract and claim a synthetic-only TEMP-A fixed-gap baseline implementation; compare TEMP-B/C after baseline acceptance.
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 96 / Turn 4
+
+- **Audit ID:** CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN4-001.
+- **Scope:** Tier 1–3 primary checklist only; per-item records and historical execution logs excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 checkbox rows; 23 checked; 43 unchecked.
+- **Integrity:** 0 rows without stable IDs; 0 duplicate IDs; 0 checked parents with unchecked descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair; this turn's .b CLI subtask is complete for synthetic CLI POC only and does not close .b or the pair.
+- **Next:** OW2-FEAT-EXP-001 design-only feature exploration register, then return to .d temporal grouping.
+
+
+## OW2-PAIR-001.d TEMP-A synthetic checkpoint — Run 2 / Global Cycle 96 / Turn 6
+
+- **Claim:** CLAIM-OW2-PAIR-001-D-R2-C96-T6; manual inline continuation, not scheduled Worker03.
+- **Status:** TEMP-A_IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; canonical .d checkbox remains open until the combined f3/f4 pair acceptance gate is satisfied.
+- **Artifacts:** tools/dataset-audit/temporal_grouping.py; tests/test_temporal_grouping.py; dataset-audit README updated; CI workflow compile list updated.
+- **Contract:** frame_index-only; partition by source_group_id/timebase/source_clock/normalized_label; stable sort; join adjacent frame delta <= max_gap_frames; half-open observed-support interval [first_frame, last_frame+1); stable group IDs; preserve record IDs, member uncertainty, evidence refs and parent lineage; timestamp-only/mixed coordinates abstain; no millisecond conversion or semantic-truth inference.
+- **Tests:** 18 focused adversarial tests. Initial CI run 49463255497 failed one source-group test because the fixture reused an identical asset hash across two groups; upstream leakage guard correctly rejected it. Fixture helper changed to SHA-256(record_id). Follow-up run 49463393004 / job 152265797762 SUCCESS: 85/85 repository tests PASS; py_compile PASS including temporal_grouping.py.
+- **Knowledge:** OW2-KNOW-006, DEFINITION + DERIVATION + SIMULATION, UNPROMOTED.
+- **Process improvement:** PI-2026-12-15-OW2-002 records identity-valid fixture construction; actual 2% compute allocation NOT_MEASURED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-006; analytical O(n log n) sort + O(n) scan; runtime overhead NOT_MEASURED.
+- **Limits:** synthetic-only; real-data boundary accuracy, clock calibration, frame-rate mapping, Windows, performance, training, live/provider, bridge/device and production integration NOT_RUN/BLOCKED.
+- **Queue:** shared OUTSTANDING_TASKS.md remains unreconciled after earlier large-file write failure; task claim is preserved in dedicated append-only claims register.
+- **Next:** review false-merge/fragment adversarial cases and compare TEMP-B/C with matched source-group-separated fixtures; retain TEMP-A as unpromoted baseline.
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001
+
+- **Scope:** Tier 1–3 primary checklist only (lines 1–94 at audit time); historical execution logs, prior audit records, and appended turn checkpoints excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 checkbox rows; 23 checked; 43 open.
+- **Integrity:** 0 rows without stable IDs; 0 duplicate IDs; 0 checked parents with open descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair. .d TEMP-A synthetic POC is implemented and CI-checked; canonical .d remains unchecked until combined f3/f4 pair acceptance.
+- **Evidence:** GitHub Actions run 49463393004 / job 152265797762 SUCCESS; 85/85 tests PASS; py_compile PASS.
+- **Open gates:** shared queue reconciliation, private/real-data validation, Windows execution, clock calibration, frame-rate mapping, event-boundary accuracy, performance, training, publisher authorization, live provider/game, bridge/device and production integration remain NOT_RUN/BLOCKED.
+- **Next:** OW2-PAIR-001.e combined-pipeline adversarial integration tests; test TEMP-A false-merge/fragment boundaries while preserving source-group, label, clock, uncertainty, lineage and abstention invariants.
+
+### Audit supplement — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001 — claim-index reconciliation
+
+- **Trigger:** dedicated claim index was updated after the primary recursive audit entry; this supplement preserves the original audit and records the final governance reconciliation.
+- **Primary checklist result:** PASS_WITH_OPEN_WORK; 66 rows / 23 checked / 43 open; missing IDs 0; duplicate IDs 0; checked parents with open descendants 0.
+- **Claim record/index:** CLAIM-OW2-PAIR-001-D-R2-C96-T6 and docs/governance/claims/README.md both updated; fetch-back verification follows.
+- **Shared task queue:** NOT_UPDATED; prior large-file write failure remains explicit.
+- **Pair state:** OW2-PAIR-001.a–.g remain open; .d TEMP-A remains a synthetic implementation checkpoint only.
