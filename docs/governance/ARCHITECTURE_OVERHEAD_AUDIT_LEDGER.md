@@ -909,3 +909,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Governance sequencing:** implementation was performed as a manual parallel contribution while the current nine-stage Turn 8 process had .f claimed in Stage 1. This artifact does not complete the separate Stage 2 orthogonal-concept research requirement; retain as an unpromoted prototype.
 - **Disposition:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; no production approval or TEMP-A selection. Preserve Stage 2 review and later matched TEMP-A/B/C comparison.
 
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T10 — Matching objective decomposition
+
+- **Timing:** Run 2 / Global Cycle 96 / Turn 10; architecture-overhead audit before recursive checklist audit.
+- **Pipeline reviewed:** source-group and annotation admission (.a–.c) → TEMP-A grouping (.d) → adversarial composition (.e) → event-level evaluator (.f) → downstream metric/report interpretation.
+- **Static finding:** The pipeline has separate admission and evaluation stages. The evaluator's exact partition and threshold constraints are explicit. Stage 2 literature uses an IoU-maximizing Hungarian objective, while the committed evaluator uses maximum-cardinality augmenting-path matching. Treating them as equivalent would silently change event counts and TP/FP/FN.
+- **Change this turn:** Added a mathematical design note and one knowledge claim; no runtime component, data copy, dependency, or test path added. Added one proposed reusable process method requiring objective, tie rule, and unmatched policy to be stated independently.
+- **Measured versus inferred:** Static repository inspection only. CPU, memory, p50/p95 latency, storage, network, and wall-clock audit overhead NOT_MEASURED. No runtime overhead claim.
+- **Risks:** The evaluator's traversal order is not proven to implement a globally optimal secondary IoU tie-break; threshold and unmatched-vertex conventions materially affect assignment results.
+- **Disposition:** No architecture change. Keep maximum-cardinality baseline explicit; compare distinct objectives in isolated synthetic tests before any design decision.
+- **Evidence class:** DEFINITION / DERIVATION; no empirical evidence.
