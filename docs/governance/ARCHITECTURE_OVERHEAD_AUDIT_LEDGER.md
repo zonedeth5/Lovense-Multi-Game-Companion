@@ -1124,3 +1124,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Minimal adaptation:** Keep the diagnostic single-purpose and user-launched; isolate DNS/TCP/TLS logic from the Windows Forms presentation; keep the certificate acceptance predicate strict and shared by positive and negative-control paths.
 - **Risk/limitation:** PowerShell 5.1/.NET Framework TLS overload behavior and UI-thread cancellation still require Windows execution. No measured overhead or TLS success is claimed.
 - **Evidence class:** STATIC_REVIEW + DEFINITION; no new scientific claim.
+
+
+## ARCH-AUDIT-2026-12-15-CORE-C97-T28 — TLS diagnostic Stage 9 persistence and recursive audit
+
+- **Scope:** Approval-state reconciliation, dedicated checklist creation, queue/handoff synchronization, and recursive structural audit for TASK-POC-TLS-001.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, UI responsiveness, or endpoint benchmark performed.
+- **Static observation:** The design/plan alone did not provide a task-specific stable checklist, which made it difficult to audit acceptance coverage and implementation status independently. The new checklist decomposes the approved plan into 26 stable primary items and separates local implementation from user-run Windows endpoint acceptance.
+- **Minimal adaptation:** Keep the implementation checklist as the task-level execution index; retain the design and plan as governing detail, and use the handoff/queue only for concise state and next action. No duplicated full specification was introduced.
+- **Risk/limitation:** More checklist structure creates a small maintenance burden and can drift from the plan; reconcile IDs and acceptance items at each stage closeout. No code, tests, Windows execution, or network handshake was performed.
+- **Safety boundary:** User approved lawful local/repository development and expressly prohibited signing into or operating the user's Lovense/game account. No account, game session, device, bridge, or command was accessed.
+- **Evidence class:** STATIC_REVIEW + USER_AUTHORIZATION; no new scientific claim. Checklist audit is structural, not implementation verification.
+- **Next:** Task 1 test-first implementation of result model and strict certificate policy; no live endpoint handshake.
