@@ -329,3 +329,20 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** OBSERVATION / STATIC_REVIEW.
 - **Status:** Existing OW2-KNOW-013 and OW2-KNOW-014 remain unchanged and unpromoted. No promoted-claims ledger change.
 - **Next:** Stage 2 orthogonal concept research for the f3/f4 combined integration boundary.
+
+
+### OW2-KNOW-015 — Visual similarity leakage is a distinct relation from source identity and annotation truth
+
+- **Origin:** Run 2 / Global Cycle 99 / Overwatch Module Cycle 97 / Turn 2; OW2-PAIR-001.e; Stage 2 orthogonal concept research.
+- **Claim:** For visual datasets, leakage assessment should distinguish exact identity from near-duplicate similarity, and should record similarity as a provenance-bearing candidate relation rather than silently equating it with source-group identity, event identity, or label truth. This follows from the source's separate hard/soft leakage definitions and its finding that image overlap can affect evaluation in different directions depending on label agreement.
+- **Source:** Patrick Ramos, Ryan Ramos, and Noa Garcia, “Data Leakage in Visual Datasets,” ICCV 2025 Workshop Findings; CVF open-access accepted-version PDF, https://openaccess.thecvf.com/content/ICCV2025W/Findings/papers/Ramos_Data_Leakage_in_Visual_Datasets_ICCVW_2025_paper.pdf. Full text inspected; see §§3–4, 6–7. Evidence class EXTERNAL.
+- **Method:** Full-text conceptual review; mapped modality/coverage/degree taxonomy to f3 source-group and annotation admission, then to f4 temporal grouping. No local replication or OW2 dataset access.
+- **Scope:** Structural design guidance for future visual near-duplicate candidate metadata; not an OW2 empirical result and not part of current f3/f4 implementation.
+- **Assumptions:** A future visual similarity detector can produce reproducible method/revision/score metadata. It is not assumed to be accurate on OW2 imagery.
+- **Uncertainty / counterevidence:** Similar-looking frames may be separate events or repeated frames from one event; similarity can be false positive or false negative. Encoder and thresholds are domain-dependent. The source does not establish OW2 event identity or label truth.
+- **Falsifiers:** Any implementation allows an unreviewed similarity candidate to change source-group/split membership, semantic admission, or event identity; or loses the similarity evidence/provenance when passing through f4.
+- **I/P/V/E:** I=source §§3–4, 6–7; P=separation of identity, similarity, source lineage, and label semantics; V=NOT_RUN; E=full-text external paper.
+- **Module implication:** Preserve exact-hash/group/semantic checks as distinct gates. If adopted later, perceptual similarity should be advisory and auditable, never an automatic merge or label upgrade.
+- **Adaptation:** ADAPT-OW2-020; PROPOSED, NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED. Candidate schema and synthetic boundary tests require a separate task.
+- **Acceptance tests (future):** candidate relation survives f3→f4 composition; cannot alter source-group/split IDs or positive label status; carries method revision/score/threshold/evidence; uncertain/unknown candidate abstains; input permutation does not change relation identity.
+- **Status:** UNPROMOTED; literature-derived design claim only; no empirical OW2 validation.
