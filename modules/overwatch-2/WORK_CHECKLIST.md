@@ -650,3 +650,14 @@ Pair-level acceptance is conjunctive:
 - **Evidence boundary:** Static checklist-structure audit only; does not establish plan approval, implementation, tests, runtime behavior, source authorization, or production readiness.
 - **Next:** User review of docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. No implementation until explicit approval.
 
+
+
+## OW2-PAIR-001.f — Run 2 / Global Cycle 96 / Turn 20 — Stage 8 plan-review correction
+
+- **Status:** PLAN_CORRECTED / USER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED.
+- **User selection:** Option 1 — shared validated graph across MC/MT/LC within the isolated oracle only; production evaluator unchanged.
+- **Correction:** Plan now enforces exact Fraction threshold 0 < tau <= 1; adds zero/negative/>1 rejection cases; stable-ID-only final tie rule; no hidden cardinality tie-break for MT; and explicit optimal-matching multiplicity.
+- **Artifact:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 6b7f7f8dda6372ab5a423793a4e21acd1ddec0a7; blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8; exact fetchback PASS.
+- **Open review:** Proposed 6x6 exhaustive-search cap awaits user approval; 13,327 is a combinatorial count, not measured runtime.
+- **Evidence:** plan/static review only; no implementation, tests, CI, benchmark, or production changes.
+- **Next:** User review and approval of the corrected plan before implementation.
