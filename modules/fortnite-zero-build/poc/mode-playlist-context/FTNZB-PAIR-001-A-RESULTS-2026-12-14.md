@@ -30,3 +30,7 @@ Synthetic/offline only. No provider, game, account, network, bridge, UI, or devi
 ## Disposition
 
 Implementation slice is DONE_LOCALLY and SYNTHETICALLY_CHECKED. Pair-level integration is PARTIAL: this is a tested boundary function, not yet wired into the production/runtime context projection path. Checklist parent remains open.
+
+## Dependency integrity recheck
+
+The lifecycle reference model used for the integration run was copied from the repository source and its computed Git blob SHA-1 matched the fetched repository blob exactly: `fe1069478b8b6390baaecafbb26a4a37e5a63e4e`. The 12/12 test suite was rerun after this exact-source check; all tests passed.
