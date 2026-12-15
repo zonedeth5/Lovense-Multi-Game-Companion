@@ -502,3 +502,13 @@ Every candidate receives a stable ID and records:
 - **Status:** PROPOSED; module-local; not promoted.
 - **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
 
+
+### PI-2026-12-15-OW2-007 — Keep an exact-rational oracle isolated from the production matcher
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; supplemental Stage 4 oracle implementation.
+- **Method:** Use Fraction-based exhaustive enumeration only on small synthetic bipartite graphs to compute maximum-cardinality, maximum-total-IoU, and lexicographic optima against the same admissible edge set. Keep the script outside production imports and runtime paths.
+- **Expected benefit:** Exact, inspectable objective checks without float tolerance or production code coupling. No measured productivity or accuracy improvement claimed.
+- **Verification boundary:** Equivalent local oracle 5/5 PASS; exact committed script execution and CI NOT_RUN. Exponential complexity prohibits production-scale use.
+- **Concurrency note:** PI-2026-12-15-OW2-006 was concurrently appended twice by separate Worker 03 processes; both records preserved. This distinct PI-007 documents the supplemental oracle specifically.
+- **Status:** PROPOSED / MODULE_LOCAL / NOT_PROMOTED.
+- **Allocation:** 2% target; actual compute/time NOT_MEASURED.
