@@ -782,3 +782,14 @@ Pair-level acceptance is conjunctive:
 - **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
 - **Result:** PASS_WITH_OPEN_WORK. OW2-GOV-010 remains open; candidate 002 and governance closeout remain. Module remains NOT_COMPLETE.
 - **Next:** Turn 26 — preflight and assess OW2-PROMO-CAND-002 independently.
+
+
+### Run 2 / Global Cycle 99 / Overwatch Module Cycle 97 / Turn 1 — OW2-PAIR-001.e task claim
+
+- **Pointer/preflight:** OW2-PTR-PAIR-001-E-INTEGRATION; PROCEED_WITH_LIMITS for offline/synthetic integration-test work only.
+- **Claim:** Checklist Worker 03 claimed OW2-PAIR-001.e on 2026-12-15 16:47 -05:00.
+- **Scope:** Exercise the composed f3 admission boundary and f4 TEMP-A grouping interface. No event-level matching/evaluation (.f) scope.
+- **State:** SETUP_COMPLETE; IMPLEMENTATION_NOT_STARTED; TESTS_NOT_RUN; CI_NOT_RUN. Existing .a–.d checkboxes remain unchanged and the .e checkbox remains open.
+- **Blockers:** BLK-003 traceability resolved; BLK-006 remains an external truth/real-data gate. BLK-001/002/004/005 are not relevant to this synthetic integration-test setup.
+- **Evidence:** Static code/test inspection only. Historical CI evidence remains historical and was not rerun.
+- **Next:** Stage 2 orthogonal concept research; then proceed through the numbered protocol one stage per turn.
