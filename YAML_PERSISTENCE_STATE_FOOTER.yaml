@@ -3896,3 +3896,115 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       substep: "PROMOTION_CANDIDATE_PROCESSING"
       item: "OW2-PROMO-CAND-001 / OW2-KNOW-013"
       action: "Run its own issue-pointer preflight, then assess one candidate independently."
+
+
+  run_2_global_cycle_96_turn_24:
+    task_id: "OW2-PAIR-001-PREREQ-TRACE"
+    stage: "8 of 9 — blocker processing and prerequisite traceability"
+    status: "OW2-BLK-003_RESOLVED_TRACEABILITY_ONLY; ISSUE_POINTERS_DISAMBIGUATED"
+    branch: "community-development"
+    branch_head_before_footer: "c39286e52f9245de12b615e2acfd18070163f891"
+    preflight:
+      issue_id: "OW2-PAIR-001-PREREQ-TRACE"
+      pointer_id: "OW2-PTR-PAIR-001-PREREQ-TRACE"
+      decision: "PROCEED_WITH_LIMITS"
+      reviewed_before_work: true
+      blockers_reviewed:
+        - id: "OW2-BLK-001"
+          status: "USER_DECISION_PENDING"
+          relevance: "NOT_RELEVANT_TO_STATIC_TRACEABILITY; implementation constrained"
+        - id: "OW2-BLK-002"
+          status: "USER_DECISION_PENDING"
+          relevance: "NOT_RELEVANT_TO_STATIC_TRACEABILITY; implementation constrained"
+        - id: "OW2-BLK-003"
+          status: "OPEN_AT_PREFLIGHT"
+          relevance: "BLOCKS_TRACEABILITY_COMPLETION"
+        - id: "OW2-BLK-004"
+          status: "EVIDENCE_PENDING"
+          relevance: "NOT_RELEVANT"
+        - id: "OW2-BLK-005"
+          status: "NOT_RUN_OR_NOT_RECORDED"
+          relevance: "RELATED_NOT_BLOCKING; no oracle test claim made"
+        - id: "OW2-BLK-006"
+          status: "EXTERNAL_EVIDENCE_GATE"
+          relevance: "CONSTRAINS_REAL_DATA_AND_TRUTH_CLAIMS"
+    blocker_register:
+      path: "modules/overwatch-2/ledgers/BLOCKER_REGISTER.md"
+      commit: "bf7ee9f1038c9f57522a8ec728e6df9e5f013ee5"
+      blob: "022a6fd9abe208e6c75dd4dc9b5e84ec17819d5a"
+      resolved: ["OW2-BLK-003"]
+      remaining_active: ["OW2-BLK-001", "OW2-BLK-002", "OW2-BLK-004", "OW2-BLK-005", "OW2-BLK-006"]
+      closure_scope: "Traceability only; canonical .c/.d/.e tasks remain open."
+    issue_pointer_registry:
+      path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+      commit: "c20e0a361e294c1b4601f123653aafab462a4977"
+      blob: "4f1550a34da16138bb9a0d0eab22a4b4b6e32ea4"
+      corrections:
+        - "OW2-EXP-001.f3 = dataset-family audit"
+        - "OW2-EXP-001.f4 = temporal grouping/evaluation"
+        - "OW2-PAIR-001.f = event-level metrics"
+        - "OW2-MATCHING-ORACLE-001 = separate matching-objective oracle"
+        - "OW2-PAIR-001.c/.d/.e = prerequisite integration chain"
+      historical_aliases: "Preserved and deprecated; not reused for new preflights."
+    dependency_chain:
+      sequence: ".a provenance contract -> .b source-group audit -> .c semantic/lineage gate -> .d TEMP-A -> .e f3/f4 integration tests"
+      ci_runs:
+        - id: "49460047674"
+          conclusion: "SUCCESS"
+          scope: ".c synthetic test and compile"
+        - id: "49463393004"
+          conclusion: "SUCCESS"
+          scope: ".d synthetic test and compile; 85/85 repository tests recorded"
+        - id: "49467123752"
+          conclusion: "SUCCESS"
+          scope: ".e integration tests and compile; 95/95 repository tests recorded"
+      evidence_class: "SYNTHETIC_AND_STATIC_ONLY"
+      acceptance: "Canonical .c/.d/.e checkboxes remain open under conjunctive pair gate."
+    knowledge:
+      disposition: "NO_NEW_CLAIM"
+      ledger_commit: "ac2b627c52f105f37f5acd41b76af9c85555d819"
+      ledger_blob: "d2e442f679540dc13a2c7955aa7106a0c4dc19d0"
+      existing_candidates: "OW2-KNOW-013 and OW2-KNOW-014 remain unpromoted."
+    governance:
+      handoff_commit: "12075f89ead43db53a8736982b4b8ba50c648a47"
+      handoff_blob: "875c63f31a07af6a30d9ed3daff08f8c64ec7bad"
+      architecture_audit_commit: "b1ac08f11088ffaa2e32601f9023fcc9ec288b07"
+      architecture_audit_blob: "f6321af06905f7377d6042a4d80ede5eeb991fe9"
+      checklist_commit: "c39286e52f9245de12b615e2acfd18070163f891"
+      checklist_blob: "4a89e73cfc56d9f3676a67ae33ed528058c11162"
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T24-BLK003"
+      audit_result: "PASS_WITH_OPEN_WORK"
+      primary_rows: 48
+      primary_checked: 12
+      primary_open: 36
+      dotted_children: 27
+      total_rows: 75
+      total_checked: 23
+      total_open: 52
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    execution:
+      new_code_changes: "NONE"
+      new_tests_run: "NONE"
+      ci_runs_investigated: "HISTORICAL_GITHUB_RUNS_REFETCHED; no new run initiated"
+      real_private_data: "NOT_USED"
+      windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED_OR_ACCESSED"
+      production_evaluator: "UNCHANGED"
+    governance_timebox:
+      remaining_candidate_turns:
+        - "OW2-PROMO-CAND-001"
+        - "OW2-PROMO-CAND-002"
+      after_candidates: "Short governance closeout, then refocus on the separate Lovense local diagnostic POC."
+    post_governance_poc:
+      project: "Lovense local diagnostic POC; separate from Overwatch dataset/temporal experiments and matching-objective oracle."
+      selected_architecture: "Quiet one-shot Windows GUI; direct local LAN HTTPS; no cloud or proxy; explicit Get Toys/Test/Emergency Stop; no polling loops or automatic activation."
+      next_known_step: "Non-invasive Windows TLS identity verification before any Get Toys request; no HTTP, device commands, file writes, report transmission, or listening bridge in that diagnostic step."
+      status: "Windows execution and TLS behavior remain unverified."
+    next_turn:
+      stage: 8
+      substep: "PROMOTION_CANDIDATE_PROCESSING"
+      issue: "OW2-PROMO-CAND-001 / OW2-KNOW-013"
+      pointer: "OW2-PTR-GOV-010"
+      action: "Run mandatory preflight for this candidate and assess only OW2-PROMO-CAND-001 against the canonical promotion gate."
