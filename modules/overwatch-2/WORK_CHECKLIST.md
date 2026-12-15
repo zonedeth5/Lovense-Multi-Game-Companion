@@ -579,3 +579,28 @@ Pair-level acceptance is conjunctive:
 - **Stage state:** Stage 5 adversarial review is complete as static analysis only. Stage 6 technical verification is next; the isolated oracle still needs bounded input-contract repairs and exact artifact execution. Production evaluator unchanged.
 - **Limitations:** Static checklist structure audit only; does not validate artifact semantics, code execution, external evidence, game/provider authorization, or production behavior.
 
+
+
+## OW2-PAIR-001.f — Turn 13 dialectic synthesis checkpoint
+
+- **Stage:** Run 2 / Global Cycle 96 / Turn 13 / Stage 6 of 9.
+- **Status:** SYNTHESIS_COMPLETE; DERIVATION + SYNTHESIS only; no code, tests, benchmark, or production evaluator change.
+- **Artifact:** experiments/OW2-PAIR-001-F-DIALECTIC-SYNTHESIS-2026-12-15.md; commit e0b814044c454a3cf7eaa2158f94e9a28f056f5f; exact readback blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e.
+- **Synthesis:** MC prioritizes event count; MT prioritizes total IoU and can sacrifice event count; LC maximizes count then IoU. No winner selected. MC remains baseline only because it is the existing contract.
+- **Knowledge:** OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Process:** PI-2026-12-15-OW2-008; PROPOSED / NOT_PROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T13; STATIC_REVIEW; no runtime changes.
+- **Protocol reconciliation:** Atomic Read Map defines Stage 6 as Dialectic synthesis. Turn 12 handoff's “Technical verification” label is preserved as a sequencing inconsistency. Stage 4 verification remains partial; exact committed oracle execution NOT_RUN.
+- **Next:** Stage 7 of 9 — Claim certification. Certify evidence class, provenance, uncertainty, falsifiers, and promotion status. No objective selection or implementation.
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T13
+
+- **Timing:** Second-to-last repository action before root YAML footer update and exact fetchback.
+- **Scope:** Active Tier 1–3 checkbox tree, lines 1–94 of modules/overwatch-2/WORK_CHECKLIST.md; excludes per-item history and appended execution/audit records.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 active checkbox rows; 23 checked; 43 open.
+- **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair. Existing synthetic checkpoints do not close pair acceptance.
+- **Disposition:** Module remains NOT_COMPLETE. No checkbox state changed.
+- **Evidence boundary:** Static checklist structure audit only; does not establish artifact execution, real event truth, runtime behavior, source authorization, or production readiness.
+- **Next:** Stage 7 of 9 — Claim certification; preserve the open Stage 4 exact committed oracle execution and all real-data/live gates.
