@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 95
-  turn: "1"
-  current_step: "Run 2 / Global Cycle 95 / Turn 1 — official Epic game-state/phase documentation ingested; FTNZB-KNOW-003 appended; focus-pair remains open"
-  status: "OFFICIAL_EPIC_DOCS_INGESTED; FTNZB_KNOWLEDGE_CLAIM_003_RECORDED; SOURCE_REGISTER_UPDATED; EXACT_FETCHBACK_PASS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; EPIC_PRIVATE_REPO_ACCESS_NOT_YET_VERIFIED; RIGHTS_UNKNOWN_DEFERRED; LIVE_VALIDATION_NOT_RUN"
+  turn: "2"
+  current_step: "Run 2 / Global Cycle 95 / Turn 2 — Epic/Overwolf lifecycle-context crosswalk; direct context binding through authoritative LifecycleModel; offline tests and fetch-back verified"
+  status: "CROSSWALK_RECORDED; FTNZB_KNOWLEDGE_CLAIM_004_RECORDED; DIRECT_LIFECYCLE_MODEL_BINDING_POC_UPDATED; 7_OF_7_SYNTHETIC_TESTS_PASS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; EXACT_FETCHBACK_PASS; RUNTIME_INTEGRATION_OPEN; RIGHTS_UNKNOWN_DEFERRED; LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -42,11 +42,11 @@ yaml_persistence_state_footer:
   execution:
     scheduled_agents: "three coordinated checklist workers: Worker01 core app, Worker02 Fortnite Zero Build, Worker03 Overwatch 2; schedules and bindings unchanged"
     task_policy: "one bounded slice and one knowledge claim per completed turn; sustain one assigned two-feature focus pair until pair-level closure"
-    planning_allocation: "2 percent target"
-    process_improvement_allocation: "9.5 percent target"
+    planning_allocation: "INCLUDED_IN_PRODUCT_TASK_ALLOCATION; no separate compute claim"
+    process_improvement_allocation: "2 percent target per turn per user instruction"
     housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
-    task_product_allocation: "87.5 percent target"
-    allocation_measurement: "PLANNED_ALLOCATION; runtime telemetry unavailable"
+    task_product_allocation: "97.5 percent target"
+    allocation_measurement: "PLANNED_TARGETS_ONLY; actual runtime compute/time NOT_MEASURED"
     decomposition: "three tiers, expandable as needed"
     module_specific_instructions: "MANDATORY per module or large programming objective"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
@@ -54,9 +54,10 @@ yaml_persistence_state_footer:
     completed_task: "FOCUS-PAIR-METHOD-SETUP-001; assignments, checklists, module instructions, handoffs, and per-module knowledge ledgers updated; one source claim ingested for Fortnite."
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
-    current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
+    prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
+    current_task: "Run 2 / Global Cycle 95 / Turn 2: Epic/Overwolf lifecycle-context crosswalk and direct context binding through the authoritative Fortnite LifecycleModel."
     module_current_task: "MOD-OW2 / Worker03: OW2-EXP-001.f3 dataset/annotation source-group integrity + OW2-EXP-001.f4 temporal event grouping/evaluation; pair setup complete; next OW2-PAIR-001.a; real data/Windows/training BLOCKED"
-    fortnite_next_task: "FTNZB-PAIR-001.a — bind mode/context projection to the lifecycle-admitted current match/session epoch; deterministic offline tests; prototype-first workflow authorized."
+    fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
     module_next_task: "Worker03 OW2-PAIR-001.a — define canonical provenance/label record contract consumed by f3 audit and f4 temporal grouping; synthetic records only"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
@@ -2553,8 +2554,46 @@ yaml_persistence_state_footer:
       independent_yaml_parser: "NOT_RUN"
       rights: "UNKNOWN / DEFERRED"
     prior_footer_reconciliation: "Repository footer previously stated cycle 93 while prior chat turn reported cycle 94; cycle 94 artifacts were not re-executed in this turn. Current footer advanced to cycle 95 without altering prior history."
+  turn_2_record:
+    task_id: "FTNZB-PAIR-001-B"
+    focus_pair: "Session/match lifecycle + mode/playlist/context projection"
+    crosswalk:
+      path: "modules/fortnite-zero-build/sources/FTNZB-PAIR-001-B-EPIC-OVERWOLF-CROSSWALK-2026-12-14.md"
+      blob: "c30eee2366f4f0ed3853f20a9ed70e31783d2dc6"
+      mapping_status: "GEP_FIELDS_AND_EVENTS_VERIFIED; PHASE_CONCEPT_PARTIAL; EPIC_TO_GEP_EQUIVALENCE_UNKNOWN"
+    code:
+      path: "modules/fortnite-zero-build/poc/mode-playlist-context/epoch_binding.py"
+      blob: "f524f0254a6978be2cbed7d7d59d7029f259cfc3"
+      test_path: "modules/fortnite-zero-build/poc/mode-playlist-context/test_lifecycle_model_binding.py"
+      test_blob: "78c6f0e419b42839402785c83359fd9cfbcd9054"
+      commit: "ef41dbd8822b539d286bf7d8a178492989ffe302"
+      test_commit: "e5ccd97d6eca1c4a14ccbb30a8d1025ac6fa87fe"
+    knowledge_claim: "FTNZB-KNOW-004; direct lifecycle-model binding; DEFINITION+DERIVATION+SIMULATION; not promoted"
+    process_improvement:
+      id: "PI-2026-12-14-003"
+      ledger_blob: "222b107f6a0985c3e60056b2f1644d77a8280660"
+      allocation_target: "2 percent per turn"
+      evidence_boundary: "GitHub repository information available at turn start only"
+      actual_compute: "NOT_MEASURED"
+    artifacts:
+      source_register_blob: "0e051f1ef7cbc4b76398343d27d6b7e67888fb5d"
+      knowledge_ledger_blob: "1093d8cff611e9a4906ce2c99ee37e2a5debc4e2"
+      task_queue_blob: "d19f9b51aa4819d51a68fe3cd85c95ad2e0dcde5"
+      architecture_audit_blob: "da6b5893d31934bfbf0532a036a81275c2537115"
+      handoff_blob: "ed8a3f36ae14751219161953aedbef7fbc16d4ca"
+      turn_pointer_blob: "0ff4678e9c7273e2f59d4cd8ead815994ba08e3b"
+      checklist_blob: "24ca0cec4c19aaff37ca3039fdfd3332eb6a8125"
+    verification:
+      local_tests: "7_OF_7_SYNTHETIC_TESTS_PASS"
+      python_compilation: "PASS"
+      github_exact_fetchback: "PASS_FOR_CODE_TEST_AND_DOCUMENTED_ARTIFACTS"
+      checklist_audit: "83_TOTAL; 43_CHECKED; 40_OPEN; ZERO_DUPLICATE_IDS; ZERO_ORPHAN_CHILDREN; ZERO_CHECKED_PARENTS_WITH_OPEN_CHILDREN"
+      runtime_integration: "OPEN"
+      live_provider_game_account_bridge_device: "NOT_RUN"
+      rights: "UNKNOWN / DEFERRED"
+      performance: "NOT_MEASURED"
     next_turn:
       run: 2
       cycle: 95
-      turn: 2
-      task: "Build an official-source crosswalk for lifecycle state, phase, mode, playlist, and match identity against the existing Overwolf Fortnite provider contract; keep licensed Epic repository inspection as an open dependency if access becomes discoverable."
+      turn: 3
+      task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — design and test runtime-safe lifecycle/context composition, including atomicity and adversarial generation/epoch cases; no live collection or output."
