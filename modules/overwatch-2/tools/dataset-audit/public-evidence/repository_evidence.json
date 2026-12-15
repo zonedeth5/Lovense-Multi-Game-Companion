@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "status": "SOURCE_METADATA_VERIFIED_FROM_PUBLIC_REPOSITORIES; DATA_PAYLOADS_NOT_INGESTED",
+  "repositories": [
+    {
+      "source_id": "SRC-OW2-PUB-001",
+      "repository": "https://github.com/luxdotdev/dataset",
+      "default_branch": "main",
+      "latest_commit": "dfe674df2f1f3a6a5ae993ce6c66452b78c094bb",
+      "latest_commit_message": "Add Scrim_anon table for date references",
+      "latest_commit_date": "2025-12-01T20:53:52Z",
+      "readme_blob": "5de64fcdd27b1fb1bd0542e8aafa2f3e26ff65bb",
+      "license_blob": "d9d0fc961ae0ebd0f3ed0625e7e46a12d906f0cd",
+      "declared_license": "MIT",
+      "declared_data": "Anonymized match/event database; 23 event tables; ~92,000 events; ~1,900 matches",
+      "relevant_events": [
+        "Kill",
+        "DefensiveAssist",
+        "OffensiveAssist",
+        "HeroSwap",
+        "UltimateStart",
+        "UltimateEnd",
+        "MercyRez",
+        "EchoDuplicateStart",
+        "EchoDuplicateEnd"
+      ],
+      "temporal_warning": "README demonstrates match_time ordering but also states original timestamps and sensitive metadata were removed. The semantics and synchronization suitability of match_time remain unverified.",
+      "raw_data_access": "Public repository points to a public Google Drive folder containing SQL/CSV exports. No SQL or CSV payload downloaded or inspected in this turn."
+    },
+    {
+      "source_id": "SRC-OW2-PUB-003",
+      "repository": "https://github.com/appcell/OverwatchDataAnalysis",
+      "default_branch": "master",
+      "latest_commit": "abb68c75daa9933974a045848c8c161845dc79b8",
+      "latest_commit_message": "edit donation barcode",
+      "latest_commit_date": "2018-07-30T23:45:13Z",
+      "readme_blob": "e510c2d3ce2878d74f1db7dde817850ba2f08269",
+      "declared_license": "GPL-3.0",
+      "documented_output": [
+        "elimination killer/victim/ability/assists/critical shot",
+        "resurrection",
+        "ultimate charged/used",
+        "ultimate charge percentage",
+        "hero switching"
+      ],
+      "documented_constraints": [
+        "non-Asian custom games and OWL videos",
+        "full-screen no watermark",
+        "minimum 720p",
+        "one match per analysis run"
+      ],
+      "applicability": "Legacy Overwatch/OWL prior art; current OW2 patch and UI compatibility not established."
+    },
+    {
+      "source_id": "SRC-OW2-PUB-004",
+      "repository": "https://github.com/AntonioCheca/killfeedOW",
+      "default_branch": "master",
+      "latest_commit": "3bdba694c5c1331246a5b7d5ac3f02e2821b3446",
+      "latest_commit_message": "Error checking on Readme",
+      "latest_commit_date": "2017-06-30T21:40:48Z",
+      "readme_blob": "fe2da2d8cd46eb6364ef0170e7f329f8cf02cc4c",
+      "declared_license": "NOT_VERIFIED_IN_THIS_PASS",
+      "documented_output": "Killfeed tuple with killer-side hero, victim-side hero, and frame index; example distinguishes Mercy resurrection from preceding elimination.",
+      "documented_constraints": [
+        "Python 2.7.6 era",
+        "self-reported tests on one self-recorded video and two streamer videos",
+        "not validated on current OW2"
+      ],
+      "applicability": "Historical conceptual reference only."
+    },
+    {
+      "source_id": "SRC-OW2-PUB-002",
+      "repository": "https://huggingface.co/datasets/tnguyen2002/overwatch2-killfeed-rows",
+      "revision": "79efedb",
+      "readme_revision": "79efedb",
+      "declared_license": "CC-BY-4.0 for annotations according to dataset card",
+      "declared_contents": {
+        "images": 453,
+        "boxes": 626,
+        "empty_negative_images": 103,
+        "sample_rate_fps": 0.5
+      },
+      "labels": [
+        "kill_row"
+      ],
+      "media_rights": "Underlying Overwatch UI and hero art are identified by publisher as Blizzard copyrighted material; CC BY annotation license does not grant rights to the underlying imagery.",
+      "privacy": "Visible player display names are not redacted; do not retain or process handles as identity."
+    }
+  ],
+  "provenance_notes": [
+    "Commit SHAs and blob SHAs identify the public repository state inspected; they do not prove the data payload was downloaded.",
+    "All repository source text was read through GitHub connector fetches. No repository code was copied into the Overwatch module.",
+    "License claims are source-reported and still require asset-specific rights review before reuse."
+  ]
+}
