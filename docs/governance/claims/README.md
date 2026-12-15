@@ -1,0 +1,7 @@
+# Bounded Task Claims
+
+Append-only index of manual continuation claims where the large shared task queue cannot be updated in place. The detailed claim record is authoritative for the stated bounded slice; queue reconciliation remains required.
+
+| Claim ID | Task | Run / cycle / turn | Status | Record |
+|---|---|---|---|---|
+| CLAIM-OW2-PAIR-001-C-R2-C96-T3 | OW2-PAIR-001.c semantic-state and lineage consistency audit | Run 2 / Global Cycle 96 / Turn 3 | CLAIMED | [Claim record](CLAIM-OW2-PAIR-001-C-R2-C96-T3.md) |
