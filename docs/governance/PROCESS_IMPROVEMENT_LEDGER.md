@@ -512,3 +512,16 @@ Every candidate receives a stable ID and records:
 - **Concurrency note:** PI-2026-12-15-OW2-006 was concurrently appended twice by separate Worker 03 processes; both records preserved. This distinct PI-007 documents the supplemental oracle specifically.
 - **Status:** PROPOSED / MODULE_LOCAL / NOT_PROMOTED.
 - **Allocation:** 2% target; actual compute/time NOT_MEASURED.
+
+
+### PI-2026-12-15-OW2-008 — Separate metric policy from assignment solver selection
+
+- **Category:** EVALUATION_DESIGN; REPRODUCIBILITY; DECISION_GOVERNANCE.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 13; OW2-PAIR-001.f Stage 6.
+- **Problem:** Solver names and deterministic output can conceal different evaluation priorities. MC, MT, and LC can report different TP/FP/FN from the same admissible interval graph.
+- **Method:** Freeze the validated graph first; state the primary objective, unmatched policy, secondary objective (if any), and final representative tie rule separately. Compare event count, aggregate IoU, matched-only boundary error, and unmatched IDs without conflating them. Require independently justified annotation semantics and metric priorities before selecting an objective.
+- **Mechanism / expected benefit:** Prevents a technical solver substitution from silently changing the meaning of event-level metrics. No measured accuracy, time, or runtime benefit claimed.
+- **Risks / falsifiers:** A validated domain policy may explicitly prioritize one metric; in that case, the policy should determine the objective rather than a generic preference. Synthetic fixtures alone cannot justify a production objective.
+- **Evaluation:** Dialectic synthesis only. No tests, benchmarks, code, or production behavior changed.
+- **Status:** PROPOSED; module-local; not promoted.
+- **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
