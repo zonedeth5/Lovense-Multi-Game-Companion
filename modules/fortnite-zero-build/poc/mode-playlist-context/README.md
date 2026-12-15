@@ -22,6 +22,6 @@ python -m unittest -v test_epoch_binding_integration.py
 
 ## Lifecycle binding
 
-`epoch_binding.py` returns the context only when the lifecycle eligibility predicate is true and both provider generation and local match epoch match exactly. It does not create epochs, infer identity, mutate context, or grant command/bridge/device authority. See `FTNZB-PAIR-001-A-RESULTS-2026-12-14.md` and `../FOCUS_PAIR_CHECKLIST.md` for current synthetic evidence and open pair work.
+`epoch_binding.py` returns the context only when the lifecycle eligibility predicate is true and both provider generation and local match epoch match exactly. It does not create epochs, infer identity, mutate context, or grant command/bridge/device authority. See `FTNZB-PAIR-001-A-RESULTS-2026-12-14.md` and `../../FOCUS_PAIR_CHECKLIST.md` for current synthetic evidence and open pair work.
 
 All tests are synthetic. No game, account, provider, network, bridge, UI, or device access occurs. This POC does not establish policy clearance or live compatibility.
