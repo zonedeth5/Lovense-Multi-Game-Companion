@@ -411,3 +411,13 @@ Pair-level acceptance is conjunctive:
 - **CI:** GitHub Actions run 49458457193 / job 152248849190 SUCCESS on exact commit 0f8082d3665af6f25d2be6543ea45b20eedca275.
 - **Boundary:** Structural validity and temporal eligibility are separate. POC admits only VERIFIED provenance with source-group identity, REVIEWED_CONFIRMED label status, and explicit valid temporal reference. No temporal grouping algorithm is included.
 - **Still open:** Full design approval, integration with f3 audit outputs, source-group leakage checks (.b), semantic-state policy (.c), f4 grouping (.d), adversarial pair suite (.e), event metrics (.f), recursive audit (.g), Windows, real/private data, training, policy, and live verification.
+
+
+## OW2-PAIR-001.b synthetic source-group validator checkpoint — Run 2 / Global Cycle 96 / Turn 2
+
+- **Status:** SYNTHETICALLY_CHECKED for isolated validator behavior; do not close parent focus-pair or claim real-data acceptance.
+- **Implemented:** tools/dataset-audit/validate_source_groups.py and tests/test_source_groups.py.
+- **Coverage:** group split consistency; exact-byte duplicate across groups/splits; stable group identity across versions; changed-hash lineage warning; unknown provenance; missing group; duplicate record IDs; malformed document shape; explicit non-claim of semantic duplicate detection.
+- **CI:** GitHub Actions run 49459207663 / job 152251790078 SUCCESS on exact commit ffd7906b3d5c2d32f294bd8421eb8f155fc5fa4b; 50 repository tests PASS; Python 3.12.16; py_compile step PASS. The new module was imported by unittest discovery; the workflow's explicit py_compile list has not yet been expanded to name it.
+- **Limits:** synthetic-only; real/private dataset, Windows/PowerShell, perceptual duplicate calibration, f3 integration, f4 temporal grouping, training and live operation remain NOT_RUN/BLOCKED.
+- **Next:** OW2-PAIR-001.c — adversarial semantic-state and lineage consistency checks between provenance envelope and source-group audit.
