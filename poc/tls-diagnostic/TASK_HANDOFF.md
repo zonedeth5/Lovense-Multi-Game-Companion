@@ -77,3 +77,15 @@ Stage 2 of 9 — orthogonal concept research: assess whether a well-established 
 
 ## Next bounded action
 Stage 3 of 9 — mathematically decompose the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures. No tests or production code in Stage 3.
+
+
+## Two-lane development and promotion routing — 2026-12-15
+
+- User-directed planned allocation: 50% direct module development outside the review process; 50% independent candidate review and promotion through `zonedeth5/scientific-claims-ledger-maximizer`, branch `phfrl-6.5-two-lane-review-gate`.
+- Both PROGRAMMATIC and LEDGER ideas must enter the review gate. CROSS_CUTTING ideas split into linked candidates with separate acceptance gates.
+- Gate proposal: `governance/TWO_LANE_MODULE_DEVELOPMENT_AND_PROMOTION_GATE_v0.1.md`.
+- Candidate intake template: `governance/CANDIDATE_INTAKE_TEMPLATE.md`.
+- This module's current candidate: `TLS-ORTHO-001`, registered at `candidates/TLS-ORTHO-001.md`; Stage 1 intake only; NOT_TESTED and NOT_PROMOTED.
+- Allocation is a planned target; actual compute/time split is UNMEASURED.
+- Canonical PHFRL 6.5 source has not yet been located and byte-verified. The fork artifact is a proposal, not a claim of PHFRL 6.5 conformance.
+- Module development remains governed by the approved TLS diagnostic plan and safety restrictions. No account/game/device access, live endpoint request, HTTP, or TLS bypass is authorized by this routing change.
