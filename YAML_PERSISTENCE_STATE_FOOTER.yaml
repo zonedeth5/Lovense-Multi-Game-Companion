@@ -2544,7 +2544,7 @@ yaml_persistence_state_footer:
       source_register_blob: "bb73396c1c15f0d36194de04a40aa7dd133945bf"
       handoff_blob: "d62d0796a8368724ec0bf2b91f85434149d33c49"
       branch: "community-development"
-      fetchback: "PENDING"
+      fetchback: "PASS; THREE_APPENDED_ARTIFACTS_FETCHED_BACK_AND_MARKERS_VERIFIED"
     verification:
       code_changes: "NONE"
       tests: "NOT_RUN"
