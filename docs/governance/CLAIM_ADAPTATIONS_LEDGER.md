@@ -354,3 +354,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance/falsifiers:** Golden v1/v2 fixtures; deterministic and idempotent upcasts; no input mutation; unknown-version abstention; epoch/provenance preservation; no raw identifier/payload leakage; compare runtime and complexity against strict-version rejection baseline. Reject the adaptation if it adds material overhead without compatibility benefit or weakens abstention/privacy.
 - **Evidence:** EXTERNAL source claim; project adaptation is DERIVATION / PROPOSED. No implementation, benchmark, or project-specific validation claimed.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; external-domain result does not establish Fortnite transfer.
+
+## ADAPT-OW2-018 — Oracle-local immutable matching graph input boundary
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 19; OW2-PAIR-001.f; Stage 8 architecture adaptation.
+- **Source claim ID:** None. This is a user-approved architecture adaptation, not an external-literature claim or a new scientific claim.
+- **Approved design authority:** User-approved MatchingGraphInputBoundary design recorded in modules/overwatch-2/TASK_HANDOFF.md, Run 2 / Global Cycle 96 / Turn 18, and YAML_PERSISTENCE_STATE_FOOTER.yaml, run_2_global_cycle_96_turn_18.approved_design.
+- **Adaptation:** Add an oracle-local validation/canonicalization boundary that preserves the immutable raw input snapshot and produces one immutable normalized matching graph. Pass the same graph object to MC, MT, and LC. Keep each objective function and tie-policy implementation solver-specific; report objective optimum separately from the canonical representative; preserve unmatched prediction/truth identities.
+- **Required invariants:** Never silently deduplicate conflicting edges; reject duplicate edge identities absent an approved aggregation policy; distinguish omitted partition metadata from explicitly empty metadata; deterministic machine-readable validation errors; canonicalization must not alter edge weights or matching eligibility; production evaluator remains untouched.
+- **Plan:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 32f1d410a18f5da485c4f79ff15d3e766f7ffc70; exact readback blob b08e9df810adddb0102205391df91a8615fa799d.
+- **Status:** USER_APPROVED_DESIGN / PLAN_WRITTEN / IMPLEMENTATION_NOT_STARTED / TESTS_NOT_RUN / NOT_EMPIRICALLY_VALIDATED.
+- **Open review item:** Proposed 6x6 exhaustive-search cap is a plan-level bound only; user review required before implementation. No runtime/performance claim.
+- **Risks/falsifiers:** Any solver receiving a different graph instance; canonicalization changing an edge, weight, or eligibility; non-deterministic errors/output under input permutation; raw snapshot mutation; production evaluator path modified; or exhaustive search exceeding the declared cap without fail-closed rejection.
+- **Acceptance:** Reviewed/approved plan; exact boundary and solver tests pass on synthetic fixtures; raw outputs retained; exact GitHub fetchback and any applicable exact-commit CI verified. No objective winner or production transfer.
+- **Promotion:** NOT_APPLICABLE; no new claim submitted or promoted.
