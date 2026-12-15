@@ -73,3 +73,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Apply the same CLI/report contract to future .d–.g implementations and add one subprocess test per launcher before declaring the batch runner ready.
 - **Adaptation tests:** One new subprocess CLI regression; exact-commit CI pass. Windows execution and batch run remain NOT_RUN.
 - **Status:** UNPROMOTED; CLI POC only.
+
+
+### OW2-KNOW-005 — Temporal grouping must preserve source-clock and source-group partitions
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 5; OW2-FEAT-EXP-001 design-only register.
+- **Claim:** Deterministic temporal grouping must partition observations by verified source-group identity and compatible timebase before applying any gap/window/state rule; it must retain onset/offset basis and uncertainty and never upgrade label or provenance truth.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION_DESIGN.
+- **Provenance:** Repository fixture schema uses temporal_reference.timebase, source_clock, frame_index, validity_state and uncertainty_ms; module handoff already separates detector, temporal grouper, source adapters and event mapper.
+- **Assumptions:** Stable source-group IDs and source-clock IDs exist and have meaningful provenance; real clock calibration and frame-rate mapping are not established.
+- **Counterevidence / limitations:** Partitioning may fragment observations where source-group metadata is missing or incorrect; gap-based grouping may merge adjacent distinct events or split one event. The register does not demonstrate which method performs best.
+- **Falsifiers:** Any implementation joins across source-group/timebase boundaries, is input-order-dependent, fabricates missing observations, loses uncertainty/lineage, or upgrades abstentions to positive events.
+- **I/P/V/E:** No numeric score; no empirical evidence; design-level derivation only.
+- **Module implication:** Implement a simple fixed-gap baseline only after explicit clock/time-unit contract and deterministic fixture tests; compare sliding-window and tracklet/state-machine alternatives without selecting a winner prematurely.
+- **Adaptation tests:** Acceptance matrix specified in OW2-FEAT-EXP-001-v0.1; tests NOT_RUN this turn.
+- **Status:** UNPROMOTED; design-only.
