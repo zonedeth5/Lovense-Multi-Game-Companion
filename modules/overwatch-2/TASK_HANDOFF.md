@@ -1005,3 +1005,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Approval boundary:** Design approval is VERIFIED as a user instruction in this conversation. Repository implementation planning has not yet been written. No implementation, code changes, tests, objective selection, production evaluator changes, or live operations occurred in this turn.
 - **Evidence:** USER_APPROVED design decision; design constraints are design-level requirements, not empirically validated behavior. New claim: NO_NEW_CLAIM.
 - **Next bounded action:** Create a task-sized implementation plan for the approved oracle-local boundary. Keep implementation unstarted until the plan is reviewed/authorized; do not alter the immutable module goal.
+
+## Run 2 / Global Cycle 96 / Turn 19 — Stage 8 of 9: bounded implementation planning
+
+- **Stage result:** PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED.
+- **Turn-open reconciliation:** Latest repository state was Run 2 / Global Cycle 96 / Turn 18, Stage 8 design approval. Constitution v1.3 fetched first and branch/version verified. Stage 8 sequence, module governance/instructions, queue, checklist, footer, current handoff, Stage 7 certification, objective-comparison design, exact-rational oracle, knowledge/adaptation/architecture ledgers were inspected.
+- **Compliance receipt:** Foundation PASS; module governance v1.0 unchanged PASS; task/acceptance criteria resolved PASS; claim/dependency state checked PASS; safety/policy gates checked PASS; writing-plans skill loaded PASS; one bounded next action identified PASS.
+- **Approved architecture preserved:** Oracle-local MatchingGraphInputBoundary; immutable raw snapshot and one immutable normalized graph shared identically by MC/MT/LC; solver-specific objective/tie logic; objective optimum separate from canonical representative; unmatched identities explicit. Production evaluator untouched.
+- **Plan artifact:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 32f1d410a18f5da485c4f79ff15d3e766f7ffc70; exact fetchback blob b08e9df810adddb0102205391df91a8615fa799d; 15,121 characters.
+- **Plan decomposition:** Task 1 immutable graph types and deterministic validation boundary; Task 2 route MC/MT/LC through the same graph object; Task 3 exhaustive-search guard, adversarial determinism tests, and raw result retention. No code or tests were written/run.
+- **Review item:** Proposed 6 predictions × 6 truths exhaustive-search cap; theoretical maximum 13,327 partial matchings at that size. This is a plan-level proposal, not measured performance or user-approved product requirement. User review required before implementation.
+- **Adaptation ledger:** ADAPT-OW2-018 appended; commit aaa9687425fb3959c02622fbc0a628766c5b4f39; blob 569c7ea204c7ac64a7eeb89f396c27bf715eecd8. Status USER_APPROVED_DESIGN / PLAN_WRITTEN / IMPLEMENTATION_NOT_STARTED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-15-OW2-C96-T19 appended; commit af843f61697b33e43dcf0ebacd71d20cf4d3dc5e; blob 3e67fe19eae607d3760319bc7ecee259ae428e37. STATIC_REVIEW only; overhead NOT_MEASURED.
+- **Claim intake:** NO_NEW_CLAIM. No new external paper was needed for this user-approved implementation-planning stage; prior OW2-KNOW-013 remains QUALIFIED / UNPROMOTED.
+- **Limits:** No implementation, tests, CI, benchmark, real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation operation. Rights/live-use and annotation truth gates remain unchanged.
+- **Goal lock:** Module/task goal, scope, objective candidates, and acceptance criteria remain IMMUTABLE until MOD-OW2 completion; at completion ask the user whether to retain or revise.
+- **Next bounded action:** User reviews the plan, especially the proposed 6x6 cap, and explicitly approves or requests revisions. Do not implement before that review.
