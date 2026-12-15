@@ -746,3 +746,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + EXTERNAL + repository OBSERVATION + DERIVATION. Implementation, tests, runtime, UI, provider, and live checks NOT_RUN.
 - **Disposition:** FTNZB-FEAT-002.b DONE_LOCALLY for draft only; full design approval pending; FTNZB-FEAT-002.c BLOCKED pending approval; parent FEAT-002 OPEN. Rights UNKNOWN / DEFERRED.
 - **Next:** user review/approval of the complete design draft.
+
+### ARCH-AUDIT-2026-12-14-FTNZB-008 — Lifecycle/context composition boundary
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 95 / Turn 2.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_EXECUTION.
+- **Path reviewed:** provider lifecycle model -> session/match lifecycle eligibility -> strict mode/context projection -> exact generation/epoch binding -> non-routable context result.
+- **Change:** Added a convenience composition wrapper that reads generation, active epoch, and eligibility directly from the authoritative lifecycle model and requires confirmed Zero Build mode context. Existing exact-identity gate remains the single comparison implementation.
+- **Overhead:** One additional function call and attribute reads in the offline composition boundary; no provider/network hop, raw-payload copy, new persistence layer, bridge call, or device path. CPU, memory, latency, and allocation overhead NOT_MEASURED.
+- **Evidence:** 7/7 synthetic tests PASS; Python compilation PASS; code/test exact fetch-back PASS.
+- **Risks:** Runtime thread safety/atomicity is not established; caller must pass the actual authoritative model and validated observation references. Direct model access may require a lock or immutable snapshot in a future concurrent runtime.
+- **No claim:** No measured speedup or performance improvement. No live behavior or policy clearance.
