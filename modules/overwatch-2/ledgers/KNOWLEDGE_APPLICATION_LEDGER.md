@@ -377,3 +377,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Preserve the historical .e scope; add only missing candidate-specific noninterference cases after exact current test-artifact reconciliation. Do not mark .e or the .a–.g pair complete from this plan.
 - **Adaptation:** ADAPT-OW2-022; proposed test-only noninterference oracle and minimal additive candidate-relation coverage; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Status:** UNPROMOTED; design/verification planning only; no empirical OW2 validation.
+
+
+### OW2-KNOW-018 — Canonical feature records should separate source evidence, model inputs, targets, and algorithm results
+
+- **Origin:** Run 2 / Global Cycle 101 / Turn 2; user-directed shift to one feature at a time and a common algorithm-facing I/O layer.
+- **Claim:** A reusable feature translation layer should represent source observations, normalized feature inputs, supervised targets/labels, and algorithm outputs as distinct versioned records. Keeping targets separate from inference inputs and preserving source/group/split provenance makes the interface reusable across algorithms while providing explicit controls against label leakage and unsupported semantic coercion.
+- **Evidence class:** DEFINITION + DERIVATION; STATIC_REVIEW.
+- **Basis:** Existing module contracts require source adapters to remain separate from normalized domain models, preserve provenance, distinguish unknown values, and avoid fabricated fields. The new shared operating standard formalizes these constraints as a cross-module feature I/O contract.
+- **Method:** Reconciled current module instructions and existing normalized event/command boundaries; drafted canonical feature/result envelopes, translation pipeline, train/evaluation separation, schema evolution, and Colab evidence requirements. No code/schema validator or training run executed.
+- **Assumptions:** Feature-specific semantics can be mapped to a shared envelope without erasing domain distinctions; stable opaque record IDs and immutable evidence references can be provided by each module.
+- **Uncertainty / counterevidence:** A generic envelope can become over-generalized or create unnecessary runtime transformations. Some features may be better represented by a smaller typed schema or direct compile-time adapter. The proposal is not yet a machine-validated JSON Schema.
+- **Falsifiers:** The shared record requires lossy or ambiguous mappings for a representative feature; the envelope forces meaningless null fields or runtime overhead; or separate target/provenance channels cannot be maintained without changing existing feature semantics.
+- **I/P/V/E:** I=current module architecture requirements and user instruction; P=canonical input/result envelope and adapter boundary; V=NOT_RUN; E=definition/derivation/static review.
+- **Module implication:** First active feature becomes the Canonical Feature I/O Contract and one representative translation adapter. Apply it to other modules only after validating that representative adapter.
+- **Adaptation:** ADAPT-OW2-023 PROPOSED; implement a minimal machine-validatable schema and one representative adapter, then validate round-trip semantics and target/input isolation.
+- **Status:** UNPROMOTED; design only; no empirical, model, Colab, or runtime validation.
