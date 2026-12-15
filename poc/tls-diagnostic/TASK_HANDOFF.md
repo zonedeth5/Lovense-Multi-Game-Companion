@@ -118,3 +118,18 @@ Stage 3 of 9 — mathematically decompose the strict policy predicate and negati
 - **Architecture:** Static only; no runtime path changed; runtime overhead NOT_MEASURED.
 - **Execution/safety:** No code/tests/Windows execution, DNS/TCP/TLS endpoint request, HTTP/API request, account/game/bridge/device access, or actuation.
 - **Next:** Stage 5 of 9 — define test-first acceptance matrix and injectable seams. No production code or endpoint request.
+
+
+## Run 2 / Global Cycle 98 / Turn 34 — Stage 4 of 9: technical verification
+
+- **Turn-open foundations:** STATE_CONSTITUTION.md v1.3, FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1, and ATOMIC_READ_MAP.md reviewed; task handoff, approved design/plan, implementation checklist, queue, process ledger, claim/adaptation lineage, issue pointer, blocker register, architecture audit, and canonical footer inspected.
+- **Governance sequencing reconciliation:** ATOMIC_READ_MAP.md defines Stage 4 as Technical verification and Stage 5 as Adversarial review. Turn 33's handoff labels its adversarial challenge as Stage 4. That historical record is preserved unchanged; it is not retroactively renamed. This turn completes the missing Stage 4 technical-verification slice, and Stage 5 remains next.
+- **Issue preflight:** OW2-PTR-TASK-POC-TLS-001 resolved. All six registered OW2 blockers were checked against this standalone TLS matrix task and remain NOT_RELEVANT; no blocker status changed. Decision PROCEED_WITH_LIMITS for offline model verification and documentation only.
+- **Artifact:** poc/tls-diagnostic/research/TLS-TEST-FIRST-ACCEPTANCE-MATRIX-2026-12-15.md; defines strict policy cases, independent observation/expectation fields, positive/negative control expectations, and minimal injected dependencies.
+- **Synthetic verification:** Ephemeral Python model check: 12/12 policy values and 11/11 control-classification scenarios matched expected results. This verifies only the formal decision table; no repository code was imported or executed.
+- **Knowledge claim:** TLS-TEST-001 appended to poc/tls-diagnostic/research/CLAIM_LEDGER.md. DERIVATION + SIMULATION; SUPPORTED_WITHIN_MODEL; NOT_EMPIRICAL; NOT_PROMOTED.
+- **Process review:** Inspected TLS-STRICT-POLICY-STATE-MODEL-2026-12-15.md. No distinct non-duplicate process adaptation justified; NO_NEW_ADAPTATION. 1% is a planning target; actual compute/time NOT_MEASURED.
+- **Architecture audit:** Static review only; dependency seams are per-invocation test injections and do not alter production runtime architecture. Runtime, memory, latency, and governance overhead NOT_MEASURED.
+- **Execution/safety:** No PowerShell/Pester test, production code, Windows execution, DNS/TCP/TLS request, HTTP/API request, account/game/provider/bridge/device access, or actuation.
+- **Checklist audit:** 26 stable primary checklist IDs; 0 duplicate IDs; 0 missing IDs; 0 dotted-child rows; 0 orphan children; 0 checked parents with open descendants. Structural audit only; implementation/test items remain open.
+- **Next:** Stage 5 of 9 — adversarially challenge the matrix and seams for false positives, hidden state, missing evidence, stage-order violations, and test/production divergence. No production implementation or endpoint request.
