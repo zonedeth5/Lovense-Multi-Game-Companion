@@ -753,3 +753,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Claim-order deviation:** code commits were made before a queue claim was recorded. The queue now records this deviation explicitly; no timestamp was backdated. Future turns must claim before any write.
 - **Limitations:** no real/private dataset, Windows/PowerShell, perceptual/semantic duplicate detection, production f3 integration, f4 temporal grouping, training, live provider, bridge, or device operation.
 - **Next bounded task:** OW2-PAIR-001.c — adversarial semantic-state and lineage consistency checks. Keep f3/f4 production integration open.
+
+## Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 3 — OW2-PAIR-001.c semantic-state and lineage audit
+
+- **Claim:** CLAIM-OW2-PAIR-001-C-R2-C96-T3; recorded before implementation in `docs/governance/claims/`.
+- **Claimant:** ChatGPT inline continuation; manual, not scheduled Worker03.
+- **Artifacts:** `tools/dataset-audit/validate_semantic_status.py`; `tests/test_semantic_status.py`; existing synthetic fixture reused; .c PowerShell launcher already routes through shared offline runner.
+- **Behavior:** Unknown, ambiguous, unreviewed, and rejected states are retained but never promoted to positive event ground truth. Positive eligibility additionally requires a normalized label, evidence reference, .a record eligibility, and passing .b source-group audit. Dangling, self, cyclic, duplicate, or source-group/split-conflicting lineage fails closed.
+- **Lineage scope:** Parent references are document-local in this prototype; unresolved external parent IDs fail closed. Evidence refs are treated as opaque references; their external truth/availability is not established.
+- **CI:** GitHub Actions run 49460047674 / job 152254579331 SUCCESS on exact commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`; synthetic test step and explicit compile step SUCCESS. Fifteen focused test methods added; total repository test count not independently extracted.
+- **Knowledge:** OW2-KNOW-003; DEFINITION + DERIVATION + SIMULATION; UNPROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-14-OW2-003 appended; resource overhead NOT_MEASURED.
+- **Governance:** Large task queue update was rejected by the GitHub write action; claim is preserved in the dedicated append-only claims register. Queue reconciliation remains open; no queue status is represented as updated.
+- **Limits:** synthetic-only; no label truth adjudication, real/private dataset, Windows/PowerShell execution, training, production f3/f4 integration, live game/provider/account/network, bridge, or device operation.
+- **Next bounded task:** OW2-PAIR-001.d — deterministic temporal grouping with explicit onset/offset and grouping-window semantics. Before batch use, repair the .b launcher/entrypoint mismatch: `validate_source_groups.py` currently has no CLI although the shared PowerShell runner passes CLI flags.
