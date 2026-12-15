@@ -2,25 +2,25 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 97
-  turn: "27"
-  current_step: "Run 2 / Global Cycle 97 / Turn 28 — Stage 9 of 9: TASK-POC-TLS-001 persistence and recursive audit complete"
-  status: "STAGE_9_PERSISTENCE_AND_RECURSIVE_AUDIT_COMPLETE; TLS_PLAN_USER_APPROVED; TASK_CLAIMED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+  cycle: 98
+  turn: "28"
+  current_step: "Run 2 / Global Cycle 98 / Turn 29 — Stage 1 of 9: TASK-POC-TLS-001 state extraction and governance initialization complete"
+  status: "STAGE_1_STATE_AND_GOVERNANCE_INITIALIZATION_COMPLETE; TLS_PLAN_USER_APPROVED; TASK_CLAIMED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 9
-    current_stage_title: "Persistence and recursive audit"
-    stage_status: "TASK-POC-TLS-001_PLAN_USER_APPROVED; CHECKLIST_AND_QUEUE_RECONCILED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; IMPLEMENTATION_NOT_STARTED"
-    stage_position: "9 of 9"
+    current_stage: 1
+    current_stage_title: "State extraction and governance initialization"
+    stage_status: "TASK-POC-TLS-001_PREFLIGHT_RECORDED; ISSUE_POINTER_REGISTERED; STAGE_1_SETUP_COMPLETE; NO_IMPLEMENTATION"
+    stage_position: "1 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 1
-    next_stage_title: "State extraction and governance initialization — verify Task 1 dependencies and begin test-first result-model work"
+    next_stage: 2
+    next_stage_title: "Orthogonal concept research — evaluate a testable fail-closed classification pattern; no implementation"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-POC-TLS-001 CLAIMED; user approved design/plan; next bounded slice is Task 1 result-model and strict-certificate-policy tests"
+    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 1 preflight complete; next bounded slice is Stage 2 orthogonal concept research"
     claim_status: "NO_NEW_CLAIM"
     claim_record: "NONE; no claim promoted or created in this turn"
   governance:
@@ -72,7 +72,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 97 / Turn 27: TASK-POC-TLS-001 design and implementation plan committed and read back; implementation/tests/Windows execution NOT_RUN."
+    current_task: "Run 2 / Global Cycle 98 / Turn 29: TASK-POC-TLS-001 Stage 1 state/preflight completed; issue pointer and handoff updated; implementation/tests/Windows execution NOT_RUN."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -98,15 +98,15 @@ yaml_persistence_state_footer:
     tls_validation_bypass: false
   current_turn_state:
     run: 2
-    cycle: 97
-    turn: 27
-    stage: "9 of 9 — Persistence and recursive audit"
+    cycle: 98
+    turn: 29
+    stage: "1 of 9 — State extraction and governance initialization"
     issue: "TASK-POC-TLS-001"
     source_claim: "NO_NEW_CLAIM"
-    pointer: "poc/tls-diagnostic/TASK_HANDOFF.md"
-    preflight: "CONSTITUTION_V1.3_AND_ATOMIC_READ_MAP_REVIEWED; USER_PLAN_APPROVAL_VERIFIED; QUEUE_CLAIMED; HANDOFF_AND_CHECKLIST_RECONCILED; EXACT_FETCHBACK_VERIFIED"
+    pointer: "OW2-PTR-TASK-POC-TLS-001"
+    preflight: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_PASS; TASK_POINTER_REGISTERED; ALL_SIX_OW2_BLOCKERS_NOT_RELEVANT; PROCEED_WITH_LIMITS; NO_IMPLEMENTATION"
     blocker_snapshot:
-      TASK-POC-TLS-001: "USER_APPROVED; TASK_CLAIMED; implementation Task 1 is next; no code or tests yet"
+      TASK-POC-TLS-001: "USER_APPROVED; TASK_CLAIMED; ISSUE_PREFLIGHT_CLEAR_FOR_SETUP; no code or tests"
     claim_scope: "STANDALONE_WINDOWS_TLS_DIAGNOSTIC_DESIGN; documented PC endpoint only; no HTTP or device operation"
     evidence_class: "EXTERNAL (official Lovense endpoint documentation) + DEFINITION; DNS/TCP/TLS outcome NOT_RUN"
     promotion_disposition: "NOT_APPLICABLE"
@@ -4223,5 +4223,68 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       run: 2
       cycle: 98
       turn: 29
-      stage: "1 of 9 — State extraction and governance initialization"
-      action: "Verify Task 1 dependencies and write offline tests for result model and strict certificate policy; no game/account access and no endpoint handshake."
+      stage: "2 of 9 — Orthogonal concept research"
+      action: "Research one distinct-domain fail-closed classification pattern and record its mapping, limits, and falsifiers; no tests or production code."
+
+
+  run_2_global_cycle_98_turn_29:
+    task_id: "TASK-POC-TLS-001"
+    claim_id: "NO_NEW_SCIENTIFIC_CLAIM"
+    stage: "1 of 9 — State extraction and governance initialization"
+    status: "COMPLETE; ISSUE_PREFLIGHT_RECORDED; IMPLEMENTATION_NOT_STARTED"
+    branch: "community-development"
+    branch_head_before_footer: "1f2ca69d3bcc2eb1e5cc2bfecc09e202dcc02be3"
+    user_authorization:
+      design_and_plan_approval: "VERIFIED"
+      repository_commits_and_pushes: "AUTHORIZED"
+      explicit_restriction: "NO_SIGN_IN_OR_OPERATION_OF_USER_LOVENSE_OR_GAME_ACCOUNT; NO_GAME_LAUNCH_OR_SESSION; NO_DEVICE_COMMANDS"
+      scope: "Offline state/governance initialization only; no endpoint handshake"
+    compliance:
+      constitution: "STATE_CONSTITUTION.md v1.3 fetched"
+      foundational_instructions: "FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 fetched"
+      atomic_read_map: "Fetched; Stage 1 setup does not itself authorize product implementation"
+      skills_read: ["using-superpowers", "executing-plans", "test-driven-development"]
+      issue_preflight: "OW2-PTR-TASK-POC-TLS-001 registered; all six OW2 blockers scanned and NOT_RELEVANT; PROCEED_WITH_LIMITS"
+    artifacts:
+      issue_pointer_registry:
+        path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+        commit: "b024db60a3cc0d0779878f7c09623bd82ed47445"
+        blob: "d6952338fffdabea3b4f609dfa61deb8ebabc106"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      task_handoff:
+        path: "poc/tls-diagnostic/TASK_HANDOFF.md"
+        commit: "46bc3e985ba133ebaa2ba74c4596522b57899ad0"
+        blob: "e42f990f118124678608db71c9ff6f2be05f9824"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      architecture_audit_and_recursive_checklist_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        stage_audit_id: "ARCH-AUDIT-2026-12-15-TLS-C98-T29"
+        recursive_audit_id: "CHK-AUDIT-2026-12-15-TLS-C98-T29"
+        commit: "1f2ca69d3bcc2eb1e5cc2bfecc09e202dcc02be3"
+        blob: "4b82288b811f5511942f79805e0926c426a065ef"
+        status: "EXACT_COMMIT_FETCHBACK_VERIFIED"
+    recursive_checklist_audit:
+      result: "PASS_WITH_OPEN_WORK; structural only"
+      primary_rows: 26
+      primary_checked: 0
+      primary_open: 26
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    execution:
+      source_code_changes: "NONE"
+      tests_created_or_run: "NOT_RUN"
+      windows_execution: "NOT_RUN"
+      endpoint_dns_tcp_tls: "NOT_RUN"
+      account_game_device_access: "NOT_USED"
+      production_code: "UNCHANGED"
+      measured_overhead: "NOT_MEASURED"
+      scientific_claim: "NO_NEW_CLAIM"
+    evidence:
+      class: "STATIC_REVIEW + USER_AUTHORIZATION"
+      verified: "Foundations, task documents, issue preflight, pointer/handoff fetchbacks, checklist structure, audit commit exact fetchback"
+      not_run: "Implementation, tests, Windows GUI, live endpoint handshake"
+    next_turn:
+      stage: 2
+      action: "Orthogonal concept research on a distinct-domain fail-closed classification pattern; no tests or production code."
