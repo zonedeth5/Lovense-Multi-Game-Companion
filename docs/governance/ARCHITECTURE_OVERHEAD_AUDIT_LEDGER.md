@@ -1070,3 +1070,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Checklist audit:** Current active checklist has 45 primary rows (12 checked, 33 open) and 66 total rows including dotted children (23 checked, 43 open). Structural integrity checks were not recomputed in this turn; prior recorded audit remains authoritative. No status changed.
 - **Overhead:** STATIC_REVIEW + DERIVATION only. CPU, memory, latency, search-node count, wall time, and maintenance overhead NOT_MEASURED.
 - **Next:** Reconcile dependency traceability for OW2-PAIR-001.f prerequisites .c, .d, and .e without changing their completion status; continue the f3/f4 connected path. Do not implement the matching boundary before plan approval.
+
+
+## Run 2 / Global Cycle 96 / Turn 23 — issue-scoped blocker preflight architecture audit
+
+- **Change:** Added a stable issue-to-blocker pointer registry and made its preflight mandatory for every work-entry path, independent of origin/direction.
+- **Static architecture finding:** The previous blocker register supported dedicated blocker turns but did not guarantee that ordinary issue work, parallel assignments, handoffs, or newly discovered tasks consulted relevant blockers first. The new gate closes this documented process-path gap at the governance-contract level.
+- **Mechanism:** Stable issue ID → atomic pointer → blocker/evidence quick review → explicit relevance and proceed/hold receipt → bounded work. Unmapped IDs require a fallback blocker scan; scope/owner/handoff/phase transitions trigger re-review.
+- **Expected benefit:** Reduced risk of beginning work that silently conflicts with a pending approval, dependency, test-evidence, or annotation-truth gate. Benefit is a process hypothesis; no operational error-rate or time-saving measurement exists.
+- **Trade-offs:** Adds a small review cost to every work item; stale or overbroad mappings can create false holds or missed dependencies. Mitigations: latest-head verification, explicit relevance categories, fallback scan, scope-change revalidation, and additive pointer maintenance.
+- **Measured overhead:** NOT_MEASURED. No CPU, memory, latency, or cycle-time benchmark was run.
+- **Execution boundary:** No application code, production evaluator, live game/provider/account/network, bridge, device, or actuation path changed. No tests or CI were run.
+- **Evidence class:** DESIGN / STATIC_REVIEW; process efficacy not empirically validated.
+- **Next:** Apply the preflight to the next exact issue before any substantive work and collect receipts to assess usability and missed/false blocker matches.
