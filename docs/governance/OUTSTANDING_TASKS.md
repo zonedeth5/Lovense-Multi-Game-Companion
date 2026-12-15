@@ -1333,7 +1333,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 ### OW2-PAIR-001.a claim — Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 1 — 2026-12-15
 
 - **Claimant:** ChatGPT inline continuation (manual continuation; not a scheduled Worker03 process).
-- **Claim status:** CLAIMED; bounded to canonical provenance/label contract design and governance/script scaffolding requested by the user. Contract implementation remains gated on approval of the complete design document.
+- **Claim status:** PARTIALLY_COMPLETE; draft design and governance/scripts exist; an offline synthetic validator prototype is implemented, but production schema approval/integration remain gated.
 - **User authorization:** User explicitly approved approach B (versioned canonical nested record contract) and requested a user-verified requirements register, a home governance folder with the persistence footer, and one-click PowerShell scripts for each pair checklist item, batchable when the user is available.
-- **Acceptance for this turn:** append a unique claim; create the design document for review; create the home governance index and user-verified requirements register; create offline-only per-item PowerShell launchers and a batch runner; preserve the root footer history; fetch back every changed artifact; do not claim Windows execution.
+- **Acceptance for this turn:** draft contract, home governance, user requirements register, and per-item offline launchers were present at turn start; added the .a synthetic validator/fixtures/tests and CI compilation coverage; retained production-integration gate; Windows execution not claimed.
 - **Safety:** synthetic/offline only; no private dataset, game/client/account/provider/process, bridge, or device operation; no hidden/tactical information; no live-test authorization inferred.
+
+### OW2-PAIR-001.a synthetic prototype outcome — Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE. The offline draft-envelope validator and synthetic fixture suite are implemented; production f3/f4 integration and complete contract approval remain open.
+- **Files:** `modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py`; `tests/test_provenance_contract.py`; `tests/fixtures/provenance_contract_smoke.json`; `.github/workflows/ow2-dataset-audit-tests.yml`.
+- **CI:** run 49458457193 / job 152248849190 SUCCESS on commit `0f8082d3665af6f25d2be6543ea45b20eedca275`; compile step includes the new validator and test files.
+- **Next:** OW2-PAIR-001.b synthetic source-group/duplicate/cross-version validator. Do not join by path alone or infer source independence.
+- **Limits:** no Windows, real/private dataset, game/client/provider/account/network, bridge, device, training, live test, or performance measurement.
