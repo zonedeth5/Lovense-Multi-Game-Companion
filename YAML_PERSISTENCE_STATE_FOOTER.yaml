@@ -3673,19 +3673,26 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       claim_id: "OW2-KNOW-014"
       evidence: "DERIVATION + STATIC_REVIEW"
       status: "INGESTED; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
-      ledger_blob: "PENDING_FETCHBACK"
+      ledger_commit: "0b35c5a82b1c67ba26fa78cdfff5768eefd25f62"
+      ledger_blob: "971b0993d0ea1bae4a27c176d6acd157281b6c37"
     adaptation:
       id: "ADAPT-OW2-019"
       status: "PROPOSED; USER_REVIEW_PENDING; NOT_IMPLEMENTED"
-      ledger_blob: "PENDING_FETCHBACK"
+      ledger_commit: "4f87d2487a855fddc2d9b83f8ce1d127ec37f57d"
+      ledger_blob: "7dc8746e98d4397ad11cff8918f0d0516d948e08"
     process_improvement:
       id: "PI-2026-12-15-OW2-009"
       status: "PROPOSED; NOT_YET_EVALUATED"
-      ledger_blob: "PENDING_FETCHBACK"
+      ledger_commit: "69126dc7841b40cc564b0158b88881f0d547342a"
+      ledger_blob: "932228d45bf38976f9e4115ce2afd4b3983ac75f"
     architecture_audit:
       id: "ARCH-AUDIT-2026-12-15-OW2-C96-T21"
       status: "STATIC_REVIEW + DERIVATION; OVERHEAD_NOT_MEASURED"
-      ledger_blob: "PENDING_FETCHBACK"
+      ledger_commit: "48bc274f4394cd9c4dc60853d5e727fd9a0bde80"
+      ledger_blob: "671766312f799838f8adfe59994a13efdc569e90"
+    handoff:
+      commit: "d690fcec119cc266e6f18fb028c632b6a457897b"
+      blob: "f8baa22e01f03718a62d871353fa6c03ff807804"
     checklist:
       primary_rows: 45
       primary_checked: 12
