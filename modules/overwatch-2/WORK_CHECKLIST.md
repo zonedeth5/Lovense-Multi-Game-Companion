@@ -535,3 +535,14 @@ Pair-level acceptance is conjunctive:
 - **Limits:** synthetic-only; real annotation truth, real-data metrics, Windows, clock calibration, frame-rate mapping, performance, training, live/provider/game/account/network, bridge, device, and production integration NOT_RUN/BLOCKED.
 - **Next:** preserve the current nine-stage protocol's Stage 2 orthogonal-concept research requirement; then compare TEMP-A with materially distinct methods on matched synthetic fixtures. Do not select a winner from synthetic results alone.
 
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN8-MANUAL-001
+
+- **Timing:** Final recursive checklist audit before persistence-footer reconciliation.
+- **Scope:** Tier 1 through Tier 3 primary checklist only; historical execution records and prior audit records excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 primary checklist rows; 23 checked; 43 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan subtasks; 0 checked parents with open descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair. .d TEMP-A, .e combined adversarial tests, and .f synthetic event evaluator are implemented/tested checkpoints only; no pair acceptance or production approval.
+- **Turn 8 parallel-work qualification:** .f evaluator CI run 49467984039 / job 152281010929 SUCCESS; 107/107 tests PASS; explicit py_compile PASS. The separate nine-stage process still requires Stage 2 orthogonal-concept research; this manual implementation does not complete or bypass that stage.
+- **Open gates:** shared queue reconciliation, real/private-data validation, Windows execution, clock calibration, verified frame-rate mapping, real event-boundary accuracy, performance, training, publisher authorization, live provider/game/account/network, bridge/device, and production integration remain NOT_RUN/BLOCKED.
+
