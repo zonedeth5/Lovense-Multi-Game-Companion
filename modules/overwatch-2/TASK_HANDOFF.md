@@ -825,3 +825,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Footer:** root persistence footer is the final repository write for this turn; exact fetch-back required.
 
 - **Claim index:** `docs/governance/claims/README.md` updated with CLAIM-OW2-PAIR-001-D-R2-C96-T6; exact fetch-back pending.
+
+
+## Run 2 / Global Cycle 96 / Turn 7 — OW2-PAIR-001.e f3/f4 integration tests
+
+- **Claim:** CLAIM-OW2-PAIR-001-E-R2-C96-T7; manual inline continuation, not scheduled Worker03.
+- **Artifact:** `tools/dataset-audit/tests/test_f3_f4_integration.py` (10 new integration tests); commit `b009a1186341a441ac6ad4ad798727005befc793`.
+- **Composition:** the test path calls TEMP-A, which composes semantic/lineage audit and its upstream provenance/source-group checks. The integration tests do not manually bypass these gates.
+- **Coverage:** source-group/split leakage and exact-byte cross-group leakage fail closed; source-group/timebase/source-clock/label partitions stay separate; unknown/ambiguous/unreviewed/rejected states abstain; timestamp-only/mixed coordinates abstain; ordering is deterministic; uncertainty, evidence refs, parent IDs and record IDs survive.
+- **Counterexamples:** G=1 merges two constructed adjacent independent same-label events; G=1 fragments a constructed sparse single event. These demonstrate input-information limits, not real error rates. Output intervals remain observed-support envelopes, never asserted ground truth.
+- **CI:** run 49467123752 / job 152278192652 SUCCESS; 95/95 repository tests PASS; Python compilation PASS on Ubuntu / Python 3.12. Unit-test discovery duration was 0.505 s in this one CI execution; not a benchmark.
+- **Knowledge:** OW2-KNOW-007, DERIVATION + SIMULATION; UNPROMOTED.
+- **Process:** PI-2026-12-15-OW2-003 proposes counterexample-driven test design; 2% compute target actual NOT_MEASURED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-007; no measured CPU/memory/per-stage overhead; no simplification justified.
+- **Governance:** claim record and index updated; checklist recursive audit CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN7-001 PASS_WITH_OPEN_WORK (66 rows / 23 checked / 43 open; no missing or duplicate checkbox IDs; no checked parent with open child).
+- **Queue:** OUTSTANDING_TASKS.md remains unreconciled from earlier failed large-file write; no shared queue update is claimed.
+- **Limits:** no real/private data, event-boundary truth, Windows, clock calibration, frame-rate mapping, performance benchmark, training, live game/provider/account/network, bridge, device, or production validation.
+- **Next bounded task:** define the independent event-identity evidence contract and event-level reference/metric fixture before comparing TEMP-B/C; keep TEMP-A unpromoted.
