@@ -279,3 +279,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Existing claim:** OW2-KNOW-013 remains QUALIFIED for synthetic objective divergence only; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
 - **Adaptation:** ADAPT-OW2-018 records the user-approved oracle-local MatchingGraphInputBoundary; plan-only, implementation not started.
 - **Artifact:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; exact readback blob b08e9df810adddb0102205391df91a8615fa799d.
+
+
+### Run 2 / Global Cycle 96 / Turn 20 — Stage 8 plan-review disposition
+
+- **Disposition:** NO_NEW_CLAIM. This turn corrected implementation-plan inconsistencies against existing adversarial finding A1 and the already certified objective/tie contract; no new scientific, mathematical, external, or empirical claim was introduced.
+- **Correction:** Exact threshold domain is 0 < tau <= 1 with Fraction-only input; canonical representative ties use stable IDs only and must not add hidden cardinality to MT. Objective optimum, optimal matching multiplicity, selected representative, and unmatched IDs remain distinct outputs.
+- **Artifact:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; exact fetchback blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8.
+- **Existing claim:** OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION. No objective winner or production transfer.
