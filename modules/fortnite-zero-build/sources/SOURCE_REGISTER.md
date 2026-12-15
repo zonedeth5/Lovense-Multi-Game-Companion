@@ -181,3 +181,11 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Claim used:** schema evolution and privacy are recurring engineering challenges; authors report versioned events and weak schemas among schema-evolution tactics.
 - **Limits:** voluntary/pragmatic sample; saturation not reached; mainly enterprise event-sourced systems; no Fortnite/Overwolf/provider metadata study; not direct evidence for transient context projections.
 - **Disposition:** EXTERNAL source intake only; no project-specific adaptation or promotion. See `sources/FTNZB-LIT-005-EVENT-SCHEMA-EVOLUTION-2026-12-14.md`.
+
+
+## 2026-12-14 — Epic game-state and game-phase semantics
+- **Record:** [FTNZB-LIT-006-EPIC-GAME-STATE-AND-PHASE-SEMANTICS-2026-12-14.md](FTNZB-LIT-006-EPIC-GAME-STATE-AND-PHASE-SEMANTICS-2026-12-14.md).
+- **Sources:** Epic Games Fortnite Documentation, game states and game phase pages; retrieved 2026-12-14.
+- **Finding:** Epic documents phases as a subset of broader game states; pre-game, warm-up, and gameplay are named phases. The game-states page search excerpt provides a wider state vocabulary, but its opened page body was not readable in this retrieval.
+- **Scope limit:** UEFN/Fortnite documentation semantics only; no direct provider/BR field equivalence inferred.
+- **Disposition:** EXTERNAL source intake and FTNZB-KNOW-003 recorded. No code adaptation or promotion.
