@@ -967,3 +967,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T13; static synthesis only, no runtime changes. Commit 33b31b855a9087966be05e96bbc2d585b2b76fb1; blob 805aa55aead15d11befb2febdca132a7b46c28a6; exact suffix readback verified.
 - **Limits:** Synthetic counterexample only; no real annotation truth, threshold calibration, production objective validation, committed oracle execution, CI, benchmark, Windows, training, live game/provider/account/network, bridge, or device testing.
 - **Next numbered stage:** Stage 7 of 9 — Claim certification. Certify provenance, evidence class, uncertainty, falsifiers, and promotion status for OW2-KNOW-013 and linked objective-comparison claims. Do not select an objective or implement the isolated oracle in Stage 7.
+
+## Run 2 / Global Cycle 96 / Turn 14 — Numbered Stage 7 of 9: claim certification
+
+- **Stage result:** CERTIFIED_WITH_LIMITATIONS; no implementation, tests, objective selection, or production change.
+- **Turn-open:** Constitution v1.3 fetched first; branch/version/SHA verified. Stage 6 handoff, exact synthesis artifact, knowledge ledger, promotion gate, module governance/instructions/checklist, queue and footer inspected. OW2-PAIR-001.f remains CLAIMED.
+- **Artifact:** `experiments/OW2-KNOW-013-CERTIFICATION-2026-12-15.md`; commit 80f1e962936e486add7b2a5e83b5cc78df1b52d7.
+- **Claim disposition:** OW2-KNOW-013 QUALIFIED for synthetic objective divergence only; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION. No objective winner or product transfer.
+- **Lineage:** OW2-KNOW-009 external wildlife-event analogy; duplicate historical OW2-KNOW-010/011 entries retained with attribution ambiguity; OW2-KNOW-012 supplemental oracle; OW2-KNOW-013 synthesis. No silent ID repair.
+- **Verification boundary:** Equivalent transcribed oracle 5/5 PASS; exact committed script execution NOT_RUN. Threshold/ID/partition/tie/fixture gaps remain. No real OW2 annotations or independent event-identity policy.
+- **Promotion:** Not eligible. Production evaluator unchanged. Rights/live-use and all runtime/game/account/provider/bridge/device gates unchanged.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T14 appended; STATIC_REVIEW only; overhead NOT_MEASURED.
+- **Next numbered stage:** Stage 8 of 9 — Architecture adaptation. Identify one smallest defensible additive adaptation; preserve the open Stage 4 verification gap and do not select an objective or change production behavior.
