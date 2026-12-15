@@ -628,3 +628,11 @@ Pair-level acceptance is conjunctive:
 - **Evidence boundary:** Static checklist structure audit only; does not establish artifact execution, real event truth, runtime behavior, source authorization, or production readiness.
 - **Next:** Stage 8 of 9 — one smallest defensible additive architecture adaptation; no objective selection or production evaluator change.
 
+## OW2-PAIR-001.f — Run 2 / Global Cycle 96 / Turn 19 — Stage 8 plan checkpoint
+
+- **Status:** PLAN_WRITTEN / USER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED.
+- **Artifact:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 32f1d410a18f5da485c4f79ff15d3e766f7ffc70; exact blob b08e9df810adddb0102205391df91a8615fa799d.
+- **Design:** Oracle-local immutable matching graph input boundary; same graph instance supplied to MC, MT, LC; solver-specific objectives/tie policies; separate optimum and canonical representative; unmatched IDs preserved.
+- **Review:** Proposed 6x6 exhaustive-search cap awaits user approval; no performance measurement.
+- **Evidence:** USER_APPROVED_DESIGN + PLAN; NO_NEW_CLAIM; no implementation/tests/CI/benchmark.
+- **Next:** User review/approval; implementation remains prohibited until explicit plan approval.
