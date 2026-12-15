@@ -58,3 +58,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** f4 must consume only admitted positive records and retain abstentions/uncertainty as explicit coverage, not silently discard them.
 - **Adaptation tests:** 16 focused tests and exact-commit CI pass; no Windows/real-data tests.
 - **Status:** UNPROMOTED; synthetic validator only.
+
+### OW2-KNOW-004 — Checklist validators need an executable interface, not only an importable function
+
+- **Origin:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 4; OW2-PAIR-001.b CLI compatibility repair.
+- **Claim:** A validator used as a one-click checklist item must satisfy the launcher's executable contract: accept the declared offline/synthetic flags, resolve its own bundled fixture independently of the caller's working directory, and write the requested machine-readable report. Function-level unit tests alone do not establish that the launcher can execute the validator.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Method:** Added a subprocess regression test. The test failed on the original function-only .b implementation because no report was created. Added argparse CLI support and reran the repository's GitHub Actions suite: 67/67 tests PASS; explicit py_compile PASS on exact code commit e4349579eff6ab4198d50ea9dce661595f47014d.
+- **Internal provenance:** `tools/dataset-audit/validate_source_groups.py`; `tests/test_source_groups.py`; shared runner `home-governance/powershell/Invoke-OfflineItem.ps1`; workflow run 49461823478 / job 152260494595.
+- **Assumptions:** The committed smoke fixture remains the intended safe default for a no-input launcher. Future arbitrary dataset ingestion requires a separately reviewed input contract and must not be smuggled into this synthetic CLI.
+- **Counterevidence / limitations:** CI ran on Ubuntu/Python 3.12; Windows PowerShell was not executed. The validator's structural results do not prove source truth or semantic duplicate detection.
+- **Falsifiers:** The launcher cannot invoke the CLI from a different working directory; the report path is not created; the report mislabels the bundled fixture; or the CLI passes invalid records without nonzero status.
+- **I/P/V/E:** I=repository code and launcher contract; P=not applicable; V=67 synthetic tests plus compile pass; E=no external source used.
+- **Module implication:** Apply the same CLI/report contract to future .d–.g implementations and add one subprocess test per launcher before declaring the batch runner ready.
+- **Adaptation tests:** One new subprocess CLI regression; exact-commit CI pass. Windows execution and batch run remain NOT_RUN.
+- **Status:** UNPROMOTED; CLI POC only.
