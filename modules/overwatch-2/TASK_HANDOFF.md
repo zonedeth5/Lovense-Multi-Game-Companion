@@ -1132,3 +1132,14 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Evidence:** EXTERNAL + DERIVATION; no local validation. Code/tests/CI/benchmark/model/private dataset NOT_RUN. No Windows/live game/provider/account/network/bridge/device/actuation.
 - **Rights:** UNKNOWN / DEFERRED.
 - **Next bounded action:** Stage 3 formal decomposition of the candidate relation and its non-authoritative constraints at the f3→f4 integration boundary; no implementation.
+
+
+## Run 2 / Global Cycle 100 / Overwatch Module Cycle 98 / Turn 1 — Stage 3 formal decomposition
+
+- **Task:** OW2-PAIR-001.e; stage 3 of 9.
+- **Result:** Defined proposed `PerceptualNeighborCandidate` record, semantic separation, nine invariants, f3→f4 interface constraints, acceptance cases, and falsifiers.
+- **New claim:** OW2-KNOW-016; candidate similarity remains a non-authoritative relation and cannot mutate source groups, splits, annotation admission, temporal coordinates, or event identity.
+- **Adaptation:** ADAPT-OW2-021 PROPOSED; design only, not implemented or promoted.
+- **Artifact:** modules/overwatch-2/research/OW2-PAIR-001-E-STAGE3-RELATION-CONTRACT.md.
+- **Evidence:** DERIVATION + EXTERNAL + static OBSERVATION. No empirical OW2 evidence; code/tests/CI/benchmark NOT_RUN.
+- **Next bounded action:** Stage 4 verification planning and adversarial acceptance matrix; reconcile existing .e scope before any implementation.
