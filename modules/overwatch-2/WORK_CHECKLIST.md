@@ -734,3 +734,17 @@ Pair-level acceptance is conjunctive:
 - The downstream experiment rows are `OW2-EXP-001.f3` and `OW2-EXP-001.f4`; pair prerequisites are `OW2-PAIR-001.c/.d/.e`.
 - `OW2-PAIR-001.f` is the canonical event-metric row; matching-objective oracle is a separate issue.
 - Atomic pointers were corrected to preserve these namespaces. No checkbox state changed.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T24-BLK003
+
+- **Timing:** Second-to-last repository action for Turn 24. All pointer, blocker-register, knowledge, architecture-audit, handoff, and checkpoint writes were completed and fetched back before this audit. Root YAML footer update and exact fetchback are the final repository action.
+- **Scope:** Active checkbox tree before the Per-item record section; historical execution logs and non-checkbox checkpoint text excluded.
+- **Source blob:** 312edbef20ec35da1cfa40341ba05b997524a85a.
+- **Counts:** 48 primary rows (12 checked, 36 open); 27 dotted children; 75 total rows (23 checked, 52 open).
+- **Stable-ID integrity:** PASS; 0 duplicate IDs; 0 missing IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Governance allocations:** OW2-GOV-009 blocker processing, OW2-GOV-010 promotion-candidate processing, and OW2-GOV-011 mandatory issue preflight remain open work allocations; no parent was marked complete.
+- **Prerequisite state:** OW2-BLK-003 resolved for traceability only. Canonical OW2-PAIR-001.c/.d/.e checkboxes remain open. Canonical experiment IDs OW2-EXP-001.f3/.f4 and matching-oracle ID OW2-MATCHING-ORACLE-001 are now disambiguated in the pointer registry.
+- **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE. Static structural audit only; does not establish POC readiness, real-data validity, production readiness, or future preflight compliance.
+- **Next:** Run mandatory preflight for OW2-PROMO-CAND-001, assess that single candidate, then process OW2-PROMO-CAND-002 separately before the governance closeout/POC handoff.
