@@ -182,7 +182,7 @@ def main() -> int:
     output = Path(args.report_json)
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     except OSError as exc:
         print(f"unable to write JSON report: {exc}", file=sys.stderr)
         return 2
