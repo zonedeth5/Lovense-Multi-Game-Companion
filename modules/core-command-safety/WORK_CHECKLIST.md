@@ -338,3 +338,16 @@ Pair-level acceptance is conjunctive:
 **One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. No promotion from synthetic tests alone.
 
 **One bounded slice per turn:** A turn may advance A, B, or their interface, but must record the impact on the paired invariant.
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 93 / Turn 1
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-CORE-CYCLE93-TURN1-001.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Primary checklist tree through Tier 3, including new focus-pair acceptance rows; execution-history references after the Execution record section are excluded from stable-ID uniqueness counting.
+- **Primary tree counts:** 32 checkbox rows; 12 checked; 20 unchecked.
+- **Stable IDs:** no duplicate IDs in the primary tree; no checkbox row without a stable ID.
+- **Parent consistency:** no checked parent has an unchecked descendant; no orphan child detected in the primary tree.
+- **New focus-pair children:** CORE-PAIR-SESSION-001.a–.g all intentionally unchecked; core outcome/scheduler work remains open.
+- **Knowledge ledger:** initialized; no claim imported this turn; Worker 01 must append one claim or explicit NO_NEW_CLAIM per completed turn.
+- **Module status:** NOT_COMPLETE; current CI correction, dispatch integration, UI issuance, durable persistence, and joint live/device verification remain open as recorded.
+- **Next bounded task:** continue Worker 01's active TASK-CORE-001-D-SESSION-SNAPSHOT-A claim; diagnose/correct the exact positive-fixture failure and rerun exact-commit CI before child B.
