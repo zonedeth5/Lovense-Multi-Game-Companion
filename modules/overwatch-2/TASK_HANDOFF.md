@@ -794,3 +794,9 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Verification:** exact file writes acknowledged by GitHub; fetch-back pending. No code/tests/CI run this turn.
 - **Limits:** no temporal method selected; no implementation; no real/private data, Windows, provider/game, training, live validation, bridge, or device operation.
 - **Next bounded task:** define the canonical temporal unit/clock contract and implement TEMP-A as a deterministic synthetic-only baseline under a new task claim. Compare TEMP-B/C only after baseline tests pass.
+
+### Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN4-001
+
+- Scope: Tier 1–3 primary checklist only; per-item records and historical execution logs excluded.
+- Result: PASS_WITH_OPEN_WORK; 66 rows / 23 checked / 43 unchecked; no missing stable IDs, duplicate IDs, or checked parents with open descendants.
+- Pair acceptance remains open. The .b CLI repair is a synthetic launcher-compatibility subtask, not pair closure.
