@@ -213,3 +213,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **I/P/V/E:** I=committed evaluator, Stage 3 derivation, and Stage 2 literature summary; P=exact rational interval arithmetic and paired-fixture protocol; V=design review only, execution NOT_RUN; E=no new external source.
 - **Module implication:** Preserve MC as current baseline; compare MT and LC only as isolated alternatives on the same fixtures. Do not select or replace the baseline based on the design alone.
 - **Status:** DESIGN_COMPLETE / UNPROMOTED / NOT_EXECUTED / NO_EMPIRICAL_VALIDATION.
+
+### OW2-KNOW-012 — Objective comparison requires validated identities, partition shapes, and threshold domain
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 12; OW2-PAIR-001.f Stage 5 adversarial design review.
+- **Claim:** A matched-graph comparison is not reproducible merely because three objective functions share the same nominal intervals and threshold. The graph contract must also reject invalid threshold domains, duplicate/missing stable identities, and partition arrays whose cardinality or field schema does not match the vertex sets. Otherwise malformed inputs can silently change partition assignment or canonical tie results.
+- **Evidence class:** STATIC_REVIEW + DERIVATION.
+- **Method:** Reviewed the Stage 4 test design and fetched-back exact-rational oracle. Identified that the oracle's `pred_partitions or defaults` / `truth_partitions or defaults` expressions treat explicit empty lists as omitted defaults; vertex identity is represented by positional indices, so canonical ID tie behavior is not tested; and the fixture suite's nine planned families exceed the five cases in the oracle.
+- **Required invariants:** finite 0 < tau <= 1; unique nonempty IDs on each side; exact one-partition-per-vertex cardinality; four nonempty typed partition fields; canonical ID-based tie resolution after the primary objective; explicit unmatched IDs; a small-graph guard for exhaustive enumeration.
+- **Counterevidence / limitations:** An upstream validated caller could enforce some invariants, but no such contract is visible in the isolated helper or Stage 4 artifact. The findings are static; the committed oracle was not executed in this stage. No claim is made that the current production evaluator has the same defaulting defect.
+- **Falsifiers:** Exact fetched source differs from the reviewed expressions; a documented and tested upstream contract rejects malformed partition inputs before this helper; or an independent execution contradicts the stated Python truthiness behavior.
+- **I/P/V/E:** I=Stage 4 design and fetched-back oracle blob 2ad16cb9260ecb20db1be24fc0673c407841046d; P=static inspection and contract analysis; V=NOT_RUN; E=no new external source.
+- **Module implication:** Resolve input validation and canonical identity semantics in an isolated oracle before executing the full objective comparison. Keep production evaluator unchanged and MC baseline unpromoted.
+- **Status:** QUALIFIED / STATIC_REVIEW_ONLY / UNPROMOTED.
+
