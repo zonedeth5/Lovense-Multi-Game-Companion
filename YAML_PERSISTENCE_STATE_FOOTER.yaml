@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "15"
-  current_step: "Run 2 / Global Cycle 96 / Turn 15 — Stage 8 of 9: architecture adaptation; OW2-PAIR-001.f; awaiting user selection"
-  status: "STAGE_8_ARCHITECTURE_ADAPTATION_IN_PROGRESS; RECOMMEND_ORACLE_LOCAL_VALIDATION; AWAITING_USER_SELECTION; NO_IMPLEMENTATION; PRODUCTION_UNCHANGED; FOOTER_FETCHBACK_VERIFIED"
+  turn: "18"
+  current_step: "Run 2 / Global Cycle 96 / Turn 18 — Stage 8 of 9: revised architecture design approved; module goal locked"
+  status: "STAGE_8_DESIGN_APPROVED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; IMPLEMENTATION_PLAN_PENDING; NO_IMPLEMENTATION; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "IN_PROGRESS_AWAITING_USER_SELECTION"
+    stage_status: "DESIGN_APPROVED; IMPLEMENTATION_PLANNING_PENDING"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation — finalize the selected design"
+    next_stage_title: "Architecture adaptation — write and review the bounded implementation plan"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -3469,3 +3469,51 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation — finalize selected design"
       action: "After user selects one approach, write only its bounded design specification; do not implement until the design is approved."
+
+
+  run_2_global_cycle_96_turn_18:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation"
+    status: "DESIGN_APPROVED; GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; IMPLEMENTATION_PLAN_PENDING"
+    user_decision:
+      design_approval: "EXPLICIT_USER_APPROVAL_IN_CHAT; revised MatchingGraphInputBoundary design accepted as-is"
+      goal_lock: "Current module/task goal, scope, objective candidates, and acceptance criteria remain immutable until MOD-OW2 is complete"
+      review_checkpoint: "Ask user whether to retain or revise the goal at module completion"
+    approved_design:
+      component: "MatchingGraphInputBoundary"
+      boundary: "Oracle-local validation and canonicalization; production evaluator untouched"
+      shared_input: "One immutable normalized graph representation passed identically to MC, MT, and LC"
+      solver_separation: "Objective functions and tie policies remain solver-specific"
+      output_separation: "Report objective optima separately from canonical representatives; preserve unmatched identities"
+      constraints:
+        - "Never silently deduplicate conflicting edges."
+        - "Reject duplicate edge identities unless an aggregation policy is explicitly approved."
+        - "Distinguish omitted partition metadata from explicitly empty metadata."
+        - "Preserve raw input alongside normalized output."
+        - "Use deterministic machine-readable validation errors."
+        - "Canonicalization must not alter edge weights or matching eligibility."
+    persistence:
+      handoff_path: "modules/overwatch-2/TASK_HANDOFF.md"
+      handoff_commit: "d8011130265bbc04389d779b5699aede08861fbd"
+      handoff_blob_fetchback: "c459ea322a5c3c20bbd7aa5c0cbcfe87724ee835; exact turn-18 record verified"
+    evidence:
+      class: "USER_INSTRUCTION / DESIGN"
+      empirical_validation: "NOT_ESTABLISHED"
+      new_claim: "NO_NEW_CLAIM"
+    execution:
+      implementation_plan: "NOT_WRITTEN"
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      objective_winner: "NONE_SELECTED"
+      live_game_provider_account_network_bridge_device: "NOT_ACCESSED"
+      runtime_overhead: "NOT_MEASURED"
+    goal_immutability:
+      status: "ACTIVE"
+      expires: "MOD-OW2 module completion"
+      changes_before_expiry: "PROHIBITED absent new explicit user authorization"
+      user_prompt_at_expiry: "Ask whether to retain or revise the goal"
+    next_turn:
+      stage: 8
+      title: "Architecture adaptation — bounded implementation planning"
+      action: "Create a task-sized implementation plan for the approved oracle-local boundary; do not implement until the plan is reviewed and authorized."
