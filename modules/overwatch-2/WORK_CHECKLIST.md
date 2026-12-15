@@ -426,6 +426,6 @@ Pair-level acceptance is conjunctive:
 
 - **Status:** SYNTHETICALLY_CHECKED prototype; keep the canonical checkbox open until the complete pair contract and integration gates are satisfied.
 - **Implemented:** `tools/dataset-audit/validate_semantic_status.py`; `tests/test_semantic_status.py`; reused `tests/fixtures/provenance_contract_smoke.json`; machine-readable CLI report; CI compile coverage.
-- **Coverage:** 15 focused cases for unknown/ambiguous/unreviewed/rejected abstention; missing normalized label/evidence; dangling/self/cyclic parents; source-group/split lineage conflicts; duplicate annotation/evidence IDs; composed .a/.b gates; CLI report.
+- **Coverage:** 16 focused cases for unknown/ambiguous/unreviewed/rejected abstention; missing normalized label/evidence; dangling/self/cyclic parents; source-group/split lineage conflicts; duplicate annotation/evidence IDs; composed .a/.b gates; CLI report.
 - **CI:** run 49460047674 / job 152254579331 SUCCESS on commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`; test and compile steps SUCCESS.
 - **Limits:** structural consistency is not semantic truth; evidence references are opaque; parent lineage is document-local; no real data, Windows, training, f3/f4 integration, or live validation.
