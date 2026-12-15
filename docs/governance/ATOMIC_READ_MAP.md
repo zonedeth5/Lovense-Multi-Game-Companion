@@ -102,3 +102,16 @@ This overlay preserves the nine top-level stages and their order. It adds two ma
 - Current allocation: Turn 22 = blocker register initialization and triage; next blocker turn = OW2-BLK-003 prerequisite traceability. Next promotion turn = OW2-PROMO-CAND-001 (OW2-KNOW-013), after the assigned blocker-processing turn.
 - Root YAML footer must expose active blocker IDs, candidate IDs, current processing lane, and the next exact item.
 - Recursive checklist audit remains second-to-last repository action; root YAML footer update and exact fetchback remain the final repository action.
+
+
+## Mandatory issue-scoped blocker preflight — additive 2026-12-15
+
+Before any issue/task work begins, resolve its atomic pointer in `modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md` and record a compact blocker-preflight receipt. This is direction- and origin-independent: user request, queue, checklist, scheduled/parallel worker, handoff, discovered bug, research, planning, implementation, or testing all trigger the same gate.
+
+- Resolve the stable issue ID to its exact pointer; if unmapped, use the registry fallback scan. A missing pointer never means no blockers.
+- Review linked blocker rows and referenced evidence against the latest branch head; record each status, relevance, evidence freshness, and PROCEED / PROCEED_WITH_LIMITS / HOLD decision before substantive work.
+- Re-run after scope changes, handoffs, owner/worker changes, and before moving from planning/research into implementation/testing.
+- A quick review does not close blockers or grant approvals. Preserve independent safe work only when its preflight receipt explicitly documents why the blocker does not constrain that bounded action.
+- Add a stable pointer for recurring/new issue IDs before substantive work; never silently repurpose an existing pointer.
+- This preflight supplements, and does not replace, the existing turn-open compliance check, one-bounded-item discipline, blocker-processing turns, promotion gates, or Stage 9 recursive audit.
+
