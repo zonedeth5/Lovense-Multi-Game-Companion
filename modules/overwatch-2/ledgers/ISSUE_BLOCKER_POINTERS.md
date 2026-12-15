@@ -180,3 +180,21 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — synthetic decision-table verification and additive documentation only.
 - **Constraints:** No PowerShell runtime claim, Windows execution, endpoint handshake, account/game/device access, HTTP, or implementation.
 - **Reviewed before substantive work:** YES.
+
+
+## Canonical pointer — OW2-PAIR-001.e combined-pipeline adversarial integration
+
+- **Pointer ID:** OW2-PTR-PAIR-001-E-INTEGRATION.
+- **Scope:** Test the composed f3/f4 data-to-event path: provenance contract → source-group/duplicate audit → semantic/lineage eligibility → TEMP-A grouping. This is not the event-level evaluator (.f).
+- **Required blockers:** OW2-BLK-001 through OW2-BLK-006 reviewed; relevance must be assessed per bounded action.
+- **Read targets:** `BLOCKER_REGISTER.md`; `WORK_CHECKLIST.md` OW2-PAIR-001.e and OW2-EXP-001.f3/.f4; `validate_provenance_contract.py`; `validate_source_groups.py`; `validate_semantic_status.py`; `temporal_grouping.py`; their focused tests and synthetic fixture.
+- **Default gate:** PROCEED_WITH_LIMITS for offline/synthetic integration-test design and execution only. No private dataset, real annotation truth, Windows, training, live provider/game, bridge, device, or production claims.
+- **Non-goal:** Do not change event-matching objective or implement OW2-PAIR-001.f under this pointer.
+
+### Preflight receipt — OW2-PAIR-001.e / Run 2 Global Cycle 99 Turn 1
+
+- **Worker/task claim:** Checklist Worker 03; OW2-PAIR-001.e; claimed 2026-12-15 16:47 -05:00; one bounded slice: establish current state and blocker relevance before test-first work.
+- **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (matching-boundary plan); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT to this integration-test setup (it concerns the matching-objective oracle); BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS claims about annotation truth/real-data transfer, but does not block synthetic structural tests.
+- **Decision:** PROCEED_WITH_LIMITS — state extraction and task claim only. No code, tests, CI, or real-data operation in this stage.
+- **Evidence basis:** Current blocker register and canonical checklist/pointer records fetched from `community-development`; source/semantic/grouping implementations and focused tests inspected.
+- **Reviewed before work:** YES.
