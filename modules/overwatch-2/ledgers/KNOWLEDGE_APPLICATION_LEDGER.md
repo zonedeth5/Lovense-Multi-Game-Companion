@@ -264,3 +264,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence boundary:** Equivalent transcribed oracle 5/5 PASS; exact committed oracle execution NOT_RUN. Real OW2 annotation truth and independent metric policy NOT_AVAILABLE.
 - **Falsifiers / uncertainty:** Recompute graph and exact arithmetic; validate threshold/IDs/partition arrays/tie semantics; independently establish annotation policy. Stage 4 gaps remain open.
 - **Promotion:** NOT_ELIGIBLE; no project transfer or objective winner.
+
+
+### Run 2 / Global Cycle 96 / Turn 15 — Stage 8 claim intake disposition
+
+- **Disposition:** NO_NEW_CLAIM. This bounded architecture-adaptation turn reuses the already certified OW2-KNOW-013 and the existing Stage 4–7 artifacts; no new external source or independent evidence was ingested.
+- **Scope checked:** OW2-PAIR-001.f matching-objective comparison boundary, adversarial findings A1–A8, dialectic synthesis, and claim certification.
+- **Status:** Existing claims remain DERIVATION / SYNTHESIS / STATIC_REVIEW as previously recorded; UNPROMOTED. No new evidence, objective selection, production transfer, or empirical claim is asserted.
+- **Next:** Await user selection of the Stage 8 architecture-adaptation approach before drafting its design specification.
