@@ -463,3 +463,14 @@ Every candidate receives a stable ID and records:
 - **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
 - **Status:** PROPOSED; module-local method, not promoted or cross-module adopted.
 - **Adoption scope:** OW2 temporal-event evaluator objective specification only.
+
+
+### PI-2026-12-15-OW2-006 — Use exact-rational exhaustive oracles for small assignment fixtures
+
+- **Category:** TESTING_AND_EVALUATION; REPRODUCIBILITY; MATHEMATICAL_TRANSFORMS.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; OW2-PAIR-001.f Stage 4.
+- **Method:** For small synthetic bipartite graphs, enumerate all admissible one-to-one matchings with exact rational weights, then compute the maximum-cardinality, maximum-total-weight, and lexicographic optima separately. Keep partition filtering and inclusive thresholding in the edge-construction layer.
+- **Expected benefit:** Makes objective semantics inspectable and avoids floating-point ambiguity in minimal counterexamples. No measured engineering-time or accuracy gain claimed.
+- **Limits:** Exponential in graph size; use only as a small-fixture oracle, not as the production matcher. A locally run equivalent implementation passed five cases; exact committed-file execution and CI were not performed.
+- **Status:** PROPOSED; module-local; not promoted across the project.
+- **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
