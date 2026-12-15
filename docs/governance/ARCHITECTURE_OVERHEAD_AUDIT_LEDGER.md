@@ -1250,3 +1250,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Task state:** OW2-PAIR-001.e remains CLAIMED/OPEN; Stage 3 formal decomposition does not satisfy integration-test acceptance criteria. No checkboxes changed.
 - **Limits:** No semantic checklist acceptance, implementation, tests, CI, real-data validation, or production-readiness claim.
 - **Next:** Stage 4 verification planning and adversarial acceptance matrix; reconcile existing .e scope before implementation.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C101-T1 — Stage 4 adversarial verification planning
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 101 / Turn 1; branch `community-development`.
+- **Scope:** OW2-PAIR-001.e scope reconciliation and proposed perceptual-neighbor candidate relation verification.
+- **Finding:** Canonical .e is the combined f3/f4 adversarial integration-test task; historical checkpoint records ten tests and CI run 49467123752 / job 152278192652 SUCCESS (95/95 repository tests). The .a–.g focus pair remains conjunctively open. OW2-EXP-001.f3 and .f4 are distinct experiment tasks, not aliases for .e.
+- **Verification plan:** 14 candidate-specific adversarial cases; nine pair-level invariants; one composed fixture; pre/post noninterference snapshots for admission, source groups, splits, labels, temporal coordinates, TEMP-A membership, and event identity. Existing .e coverage is preserved and not blindly duplicated.
+- **Artifact:** `modules/overwatch-2/research/OW2-PAIR-001-E-STAGE4-ADVERSARIAL-VERIFICATION-PLAN.md`; OW2-KNOW-017; ADAPT-OW2-022 PROPOSED.
+- **Repository limitation:** Exact historical .e test artifact was not available at checked current branch paths; historical test count/CI result are checklist/handoff records, not re-executed evidence. No current-branch test artifact identity asserted.
+- **Overhead:** Documentation and ledger additions only; runtime, memory, latency, test runtime, and review burden NOT_MEASURED. Proposed tests reuse the existing composed fixture where feasible; no additional production runtime hop is proposed.
+- **Evidence:** STATIC_REVIEW + DERIVATION; no external source ingested, no fixture execution, no code/tests/CI/benchmark.
+- **Safety:** No real/private data, media acquisition, model inference, Windows, training, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 5 adversarial review of the matrix and test seams; preserve .e scope and do not implement until the existing artifact and API boundary are reconciled.
