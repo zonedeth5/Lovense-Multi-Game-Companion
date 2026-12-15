@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "9"
-  current_step: "Run 2 / Global Cycle 96 / Turn 9 — Stage 2 of 9: orthogonal concept research; OW2-PAIR-001.f"
-  status: "STAGE_2_ORTHOGONAL_CONCEPT_RESEARCH_COMPLETE; OW2_KNOW_009_APPENDED_AND_FETCHBACK_VERIFIED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
+  turn: "12"
+  current_step: "Run 2 / Global Cycle 96 / Turn 12 — Stage 5 of 9: adversarial challenge of the comparison design; OW2-PAIR-001.f"
+  status: "STAGE_4_DESIGN_COMPLETE; SUPPLEMENTAL_EXACT_RATIONAL_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; PRODUCTION_EVALUATOR_UNCHANGED; CONCURRENT_LEDGER_ID_COLLISIONS_RECORDED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "Orthogonal concept research"
+    current_stage: 5
+    current_stage_title: "Adversarial challenge of the comparison design"
     stage_status: "COMPLETE"
-    stage_position: "2 of 9"
+    stage_position: "5 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Mathematical decomposition"
+    next_stage: 6
+    next_stage_title: "Technical verification"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -72,16 +72,17 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 9: numbered Stage 2 orthogonal concept research complete for OW2-PAIR-001.f; external literature claim OW2-KNOW-009 appended; no implementation or tests this turn."
+    current_task: "Run 2 / Global Cycle 96 / Turn 11: Stage 4 objective comparison design completed by parallel Worker03 contribution; supplemental isolated exact-rational oracle added by this process; equivalent oracle 5/5 PASS; committed script exact execution NOT_RUN; production evaluator unchanged."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
-    current_knowledge_claim: "OW2-KNOW-009; SOURCE_REVIEWED; UNPROMOTED; PROJECT_TRANSFER_UNVERIFIED"
+    stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
+    current_knowledge_claim: "OW2-KNOW-012; supplemental exact-rational oracle; equivalent run 5/5 PASS; exact committed file NOT_RUN; UNPROMOTED"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
     module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.d draft validators/TEMP-A and .e combined adversarial integration suite synthetically checked; .f event-level evaluator remains CLAIMED; Stage 2 literature review completed; pair acceptance and production integration remain open; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 3 of 9 — mathematical decomposition for OW2-PAIR-001.f: formalize one-to-one interval matching constraints and construct a counterexample separating maximum-cardinality-then-IoU from pure IoU maximization; no implementation or tests"
+    module_next_task: "Stage 5 of 9 — adversarial test review for OW2-PAIR-001.f: challenge unmatched policy, tie semantics, duplicate/ambiguous IDs, partition keys, empty cases, threshold sensitivity, and fixture sufficiency; no production evaluator changes or objective winner selection"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -3135,3 +3136,208 @@ parallel_manual_public_evidence_continuation:
     sequencing_reconciliation: "This was a manual parallel implementation while OW2-PAIR-001.f was claimed in the nine-stage Turn 8 workflow. Stage 2 orthogonal-concept research has since completed as OW2-KNOW-009. The current numbered workflow remains Turn 9 / Stage 2 complete; Stage 3 mathematical decomposition is next. This implementation does not complete or bypass Stage 3."
     governance_readback: "Claim, index, knowledge ledger, process ledger, architecture audit, checklist, handoff, code, tests, workflow, and README fetched back and content-checked before footer synchronization."
     local_or_live_execution: "NOT_PERFORMED; no private data, Windows, game/client/provider/account/network/process, bridge, device, training, or production validation"
+
+
+  run_2_global_cycle_96_turn_10:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-010"
+    status: "STAGE_3_MATHEMATICAL_DECOMPOSITION_COMPLETE; UNPROMOTED"
+    artifacts:
+      matching_objective_note: "modules/overwatch-2/experiments/OW2-PAIR-001-F-MATCHING-OBJECTIVES-2026-12-15.md"
+      knowledge_ledger: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md; OW2-KNOW-010"
+      process_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; PI-2026-12-15-OW2-005"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; ARCH-AUDIT-2026-12-15-OW2-C96-T10"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-C96-T10; PASS_WITH_OPEN_WORK; 45 active rows, 12 checked, 33 open; zero duplicate IDs, orphan children, or checked parents with open descendants"
+    mathematical_result:
+      current_baseline: "maximum-cardinality matching over threshold-qualified edges"
+      comparator: "maximum-total-IoU matching with unmatched vertices permitted"
+      third_objective: "lexicographic maximum-cardinality then maximum total IoU"
+      counterexample: "tau=0.10; P1=[100,200), P2=[30,130), T1=[105,205), T2=[180,280); cardinality objective yields 2 matches; total-IoU objective yields 1"
+    verification:
+      derivation: "HAND_DERIVED_RATIONAL_INTERVALS; NOT_EXECUTABLE_TEST"
+      implementation: "NOT_CHANGED"
+      tests: "NOT_RUN"
+      real_data: "NOT_USED"
+      windows: "NOT_RUN"
+      live_game_provider_account_network: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+      runtime_performance: "NOT_MEASURED"
+    process_improvement:
+      candidate: "PI-2026-12-15-OW2-005; explicit objective/constraints/unmatched policy separation"
+      status: "PROPOSED_NOT_PROMOTED"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    next_turn:
+      stage: 4
+      title: "Objective-comparison test design"
+      action: "Construct matched synthetic fixtures for maximum-cardinality, maximum-total-IoU, and lexicographic matching; independently verify the counterexample; do not modify evaluator or select a winner."
+
+
+  run_2_global_cycle_96_turn_11:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-011"
+    stage: "4 of 9"
+    stage_title: "Objective-comparison test design"
+    status: "DESIGN_COMPLETE; NOT_EXECUTED; UNPROMOTED"
+    design_artifact:
+      path: "modules/overwatch-2/experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md"
+      blob: "1779b818d80ff4e33fd4e22a2a32befbd47d9f3b"
+      commit: "af17e0ba4d7793659894a4702c2aff368cfc9ea7"
+    objective_definitions:
+      maximum_cardinality: "Maximize number of admissible one-to-one matches."
+      maximum_total_iou: "Maximize sum of temporal IoU over admissible matches; unmatched vertices permitted."
+      lexicographic: "Maximize cardinality first, then total IoU among maximum-cardinality matchings."
+      common_constraints: "Same thresholded graph; half-open integer frame intervals; exact source_group_id/timebase/source_clock/normalized_label partition; inclusive IoU threshold; unmatched IDs explicit."
+      tie_rule: "Separate final tie rule: lexicographically smallest sorted prediction_id/truth_id pair list."
+    exact_counterexample_recheck:
+      threshold: "1/10"
+      overlaps: "P1-T1=19/21; P1-T2=1/9; P2-T1=1/7; P2-T2=0/ineligible"
+      maximum_cardinality: "2 matches; P1-T2 and P2-T1; total IoU=16/63"
+      maximum_total_iou: "1 match; P1-T1; total IoU=19/21"
+      lexicographic: "2 matches; P1-T2 and P2-T1; total IoU=16/63"
+      method: "Independent exact rational arithmetic; not an executable matcher test."
+    paired_fixture_plan:
+      cases: "Objective separation; equal-objective deterministic tie; inclusive threshold; duplicate predictions; partition isolation; fragmentation/merge; empty/unmatched cases; input-order invariance; matched-only boundary reporting."
+      execution_status: "NOT_RUN"
+      selection_status: "NO_WINNER_SELECTED"
+    claims_and_ledgers:
+      knowledge: "OW2-KNOW-011; UNPROMOTED; NOT_EXECUTED"
+      knowledge_ledger_blob: "2fb385ca89b4acb0fc29ccc3592cfdcf864a60a3"
+      process_improvement: "PI-2026-12-15-OW2-006; PROPOSED"
+      process_ledger_blob: "831d6880fbd3cb65d8136cf8c4aec3015ccf35fb"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-C96-T11; STATIC_REVIEW"
+      architecture_ledger_blob: "a533586b25c879dc24f6d5dddcc65ba2cf49d9e2"
+      claim_index_blob: "bb74f9f44c06ab14406d31c175014cd23a921cb2"
+      handoff_blob: "db571e6281ce07a69b107aa3980ed302dbb05f43"
+    exact_fetchback:
+      design: "PASS; blob 1779b818d80ff4e33fd4e22a2a32befbd47d9f3b"
+      knowledge_ledger: "PASS; blob 2fb385ca89b4acb0fc29ccc3592cfdcf864a60a3"
+      process_ledger: "PASS; blob 831d6880fbd3cb65d8136cf8c4aec3015ccf35fb"
+      architecture_audit: "PASS; blob a533586b25c879dc24f6d5dddcc65ba2cf49d9e2"
+      handoff: "PASS; blob db571e6281ce07a69b107aa3980ed302dbb05f43"
+      claim_index: "PASS; blob bb74f9f44c06ab14406d31c175014cd23a921cb2"
+      checklist: "PASS; blob 968c6993f1bd9988ee3520d7e8b29fdd3e0c4a65"
+    recursive_checklist_audit:
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T11-001"
+      scope: "Active checkbox tree only; history/per-item records excluded."
+      result: "PASS_WITH_OPEN_WORK"
+      active_rows: 66
+      checked: 23
+      open: 43
+      missing_ids: 0
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    architecture_overhead:
+      evidence: "STATIC_REVIEW"
+      finding: "No runtime layer, data copy, dependency, polling, or transformation added; alternatives can share one canonical admissible graph."
+      cpu_memory_latency_storage_io_wall_clock: "NOT_MEASURED"
+      disposition: "No architecture change; preserve MC baseline; no objective selected."
+    process_improvement:
+      candidate: "PI-2026-12-15-OW2-006; paired objective comparison on identical thresholded graphs"
+      status: "PROPOSED_NOT_PROMOTED"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    execution_limits:
+      code_changes: "NONE"
+      tests: "NOT_RUN"
+      benchmarks: "NOT_RUN"
+      real_data_or_footage: "NOT_USED"
+      frame_rate_mapping: "UNKNOWN; false-events-per-minute remains NOT_COMPUTED"
+      windows: "NOT_RUN"
+      live_game_provider_account_network: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+    next_turn:
+      stage: 6
+      title: "Technical verification"
+      action: "Repair and execute the isolated exact-rational oracle with validated threshold, IDs, partition shape/defaulting, and canonical tie behavior; add bounded tiny-graph adversarial fixtures. Keep production evaluator unchanged and preserve raw results."
+
+
+run_2_global_cycle_96_turn_11_supplemental_oracle:
+  worker: "Worker03 supplemental concurrent contribution"
+  task_id: "OW2-PAIR-001.f"
+  stage: "4 of 9; supplemental to the parallel design-only artifact"
+  claim_id: "OW2-KNOW-012"
+  process_improvement_id: "PI-2026-12-15-OW2-007"
+  artifact:
+    path: "modules/overwatch-2/experiments/verify_matching_objectives.py"
+    commit: "44f0234b9f454addd2a5d3217a920b4dc3910181"
+    blob: "2ad16cb9260ecb20db1be24fc0673c407841046d"
+  equivalent_local_oracle:
+    result: "5/5 PASS"
+    arithmetic: "fractions.Fraction exact rational arithmetic"
+    elapsed_seconds: 0.008
+    exact_committed_artifact_execution: "NOT_RUN"
+    ci: "NOT_RUN"
+  fixture_results:
+    objective_separation: "MC 2 matches / 16/63; MT 1 match / 19/21; lexicographic 2 matches / 16/63"
+    secondary_iou_tie: "two cardinality optima with sums 1 and 2; lexicographic selects sum 2"
+    inclusive_threshold: "exact 1/10 accepted at tau=1/10"
+    partition_isolation: "mismatched source group removes otherwise valid edge"
+    one_to_one: "all enumerated selected matchings preserve unique prediction/truth indices"
+  concurrency_reconciliation:
+    duplicate_knowledge_ids: "two OW2-KNOW-010 and two OW2-KNOW-011 records preserved"
+    duplicate_process_id: "two PI-2026-12-15-OW2-006 records preserved"
+    supplemental_unique_ids: "OW2-KNOW-012 and PI-2026-12-15-OW2-007"
+    audit_commit: "15df55c43804e26dba7e6c7e756091e1b93150a3"
+    checklist_audit: "PASS_WITH_OPEN_WORK; primary region 45 rows, 12 checked, 33 open; 0 duplicate IDs, 0 orphan children, 0 checked parents with open descendants"
+    other_worker_footer_record: "Preserved; design artifact execution remains NOT_RUN"
+  limitations:
+    production_evaluator: "UNCHANGED"
+    real_data: "NOT_USED"
+    windows: "NOT_RUN"
+    live_game_provider_account_network: "NOT_ACCESSED"
+    bridge_device_actuation: "NOT_ACCESSED"
+    performance: "NOT_MEASURED"
+  next_turn:
+    stage: 5
+    title: "Adversarial challenge of the comparison design"
+    action: "Challenge hidden assumptions, tie and unmatched-policy loopholes, threshold sensitivity, and fixture sufficiency. No production implementation or objective winner selection."
+
+  run_2_global_cycle_96_turn_12:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-012"
+    stage: "5 of 9 — Adversarial challenge of the comparison design"
+    status: "REVIEW_COMPLETE; STATIC_REVIEW_ONLY; NO_IMPLEMENTATION_OR_TESTS"
+    artifact: "modules/overwatch-2/experiments/OW2-PAIR-001-F-ADVERSARIAL-DESIGN-REVIEW-2026-12-15.md; commit 0d88401565e945b13720ec215af251064d2e77b1; fetched-back blob e6628604b97236eef85a3b49ee2517b1235bcc5f"
+    findings:
+      threshold_domain: "Require finite 0 < tau <= 1; tau=0 admits zero-IoU edges; invalid values require rejection"
+      identity: "Require unique nonempty stable IDs and ID-based canonical tie ordering; current oracle uses positional indices"
+      partition_contract: "The oracle's partitions-or-defaults expression masks explicitly empty lists; require None-only defaults and exact per-vertex cardinality/four-field schema"
+      tie_contract: "Canonical tie rule is described but not implemented/tested by the oracle"
+      fixture_coverage: "Nine planned fixture families; five oracle cases; order invariance, unmatched/empty states, fragmentation/merge, boundary reporting and invalid inputs remain untested"
+      numeric_contract: "Exact rational fixtures do not validate production float threshold/tie stability"
+      oracle_complexity: "Exhaustive enumeration needs a hard tiny-graph size guard"
+    knowledge:
+      id: "OW2-KNOW-012"
+      status: "QUALIFIED; STATIC_REVIEW_ONLY; UNPROMOTED"
+      ledger_blob: "6306b5c06897bd2e920c75eba0712d1e83168769"
+    process_improvement:
+      id: "PI-2026-12-15-OW2-007"
+      status: "PROPOSED_NOT_PROMOTED"
+      ledger_blob: "74112dd7ea419ba850ab7d5753ee21b7744a50b0"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T12"
+      status: "STATIC_REVIEW"
+      ledger_blob: "e28906b625e65152ae50b9f7b96e2c93ac40d8f8"
+    claim_index:
+      artifact_id: "CLAIM-OW2-PAIR-001-F-ADVERSARIAL-R2-C96-T12"
+      blob: "5b88e492e6bf9b9f264ef9be997a7b5256f4db5f"
+    handoff:
+      blob: "1933dc0c83544fa33790f4f8cde08aba3c34b8a2"
+    checklist:
+      checkpoint_blob: "adee59bb1218b9455ec063214d14bfa21bc268fd"
+      final_audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T12"
+      final_audit_blob: "07e523fc241cb8fa63d184e7251c81d542da4be0"
+      result: "PASS_WITH_OPEN_WORK; 66 active rows; 23 checked; 43 open; zero duplicate IDs, orphan children, or checked parents with open descendants"
+    execution:
+      production_evaluator: "UNCHANGED"
+      exact_oracle_execution: "NOT_RUN"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      real_data_windows_live_game_provider_account_network_bridge_device_training: "NOT_USED_OR_ACCESSED"
+    next_turn:
+      stage: 6
+      title: "Technical verification"
+      action: "Repair and execute the isolated exact-rational oracle with validated threshold, IDs, partition shape/defaulting, and canonical tie behavior; add bounded tiny-graph adversarial fixtures. Keep production evaluator unchanged and preserve raw results."
+
