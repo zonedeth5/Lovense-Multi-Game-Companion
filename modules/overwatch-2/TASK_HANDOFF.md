@@ -886,3 +886,18 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Limits:** synthetic truth only; no real data, real annotation truth, Windows, clock calibration, frame-rate mapping, performance benchmark, training, live game/provider/account/network, bridge, device, or production integration.
 - **Sequencing:** Stage 2 orthogonal-concept research has since completed as recorded above; Stage 3 mathematical decomposition is next. Formalize the difference between maximum-cardinality matching and pure IoU maximization, including a minimal counterexample, before selecting or changing the matching objective. Preserve all candidates and do not infer a winner from synthetic results.
 
+
+
+## Run 2 / Global Cycle 96 / Turn 10 — Numbered Stage 3 of 9: mathematical decomposition
+
+- **Stage result:** COMPLETE for objective formalization and one hand-derived counterexample. No implementation or tests were run.
+- **Turn-open compliance:** Current constitution v1.3 was fetched first from community-development (SHA 30997c74d967e44928452b6bff6d5010cd786617). Root footer identifies Run 2 / Global Cycle 96 / Turn 9, Stage 2 complete, and Stage 3 as next. Module governance, instructions, queue, checklist, claim file, evaluator source, knowledge ledger, and prior handoff were inspected.
+- **Formalization:** Candidate and truth intervals are half-open integer-frame intervals. An admissible edge requires exact equality of source_group_id, timebase, source_clock, and normalized_label, plus tIoU >= tau. A matching is one-to-one over this thresholded graph.
+- **Objective distinction:** Maximum-cardinality maximizes number of selected admissible edges. Maximum-total-IoU maximizes sum of tIoU with unmatched vertices permitted. A third option is lexicographic: maximize cardinality first, then total tIoU among maximum-cardinality solutions. These objectives are not interchangeable; “Hungarian” alone does not specify objective or unmatched policy.
+- **Counterexample:** At tau=0.10, P1=[100,200), P2=[30,130), T1=[105,205), T2=[180,280), all in one partition. tIoUs: P1-T1=95/105=0.904762; P1-T2=20/180=0.111111; P2-T1=25/175=0.142857; P2-T2=0. Maximum-cardinality chooses P1-T2 and P2-T1 (2 matches, total about 0.253968). Maximum-total-IoU chooses P1-T1 (1 match, 0.904762). This changes event counts/TP-FP-FN.
+- **Code review finding:** The committed evaluator implements deterministic augmenting-path maximum-cardinality matching, not maximum-total-IoU. Sorting adjacency by IoU is not proof of a globally optimal secondary IoU objective. Its tie_break output is treated as traversal-order metadata pending a dedicated proof/test. No code change was made.
+- **Knowledge:** Exactly one claim, OW2-KNOW-010, appended to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. Status DERIVED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Process improvement:** PI-2026-12-15-OW2-005 appended; proposed method only, no measured benefit or cross-module adoption.
+- **Architecture overhead:** Static review only; no runtime stage added. CPU, memory, latency, context, and audit-time overhead remain NOT_MEASURED.
+- **Limits:** Mathematical/synthetic construction only. No real data, real annotation truth, threshold calibration, frame-rate mapping, false-events/minute, performance benchmark, Windows execution, training, live game/provider/account/network, bridge, device, or production validation.
+- **Next numbered stage:** Stage 4 of 9 — construct an explicit objective-comparison test design for maximum-cardinality, maximum-total-IoU, and lexicographic matching using matched synthetic fixtures; verify the declared counterexample independently. Do not change the production evaluator or select a winner in Stage 4.
