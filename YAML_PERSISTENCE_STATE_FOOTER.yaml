@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 2
   cycle: 96
   turn: "8"
-  current_step: "Run 2 / Global Cycle 96 / Turn 8 — Stage 1 of 9: state extraction and governance initialization; OW2-PAIR-001.f claimed for next bounded evaluation task"
-  status: "STAGE_1_STATE_EXTRACTION_COMPLETE; OW2_PAIR_001_F_CLAIMED; QUEUE_AND_CLAIM_INDEX_RECONCILED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; FINAL_FOOTER_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
+  current_step: "Run 2 / Global Cycle 96 / Turn 8 — Stage 1 of 9: state extraction and governance initialization; OW2-PAIR-001.f claimed; parallel manual public-evidence source collection documented without changing numbered stage progression"
+  status: "STAGE_1_STATE_EXTRACTION_COMPLETE; OW2_PAIR_001_F_CLAIMED; PARALLEL_PUBLIC_EVIDENCE_SOURCE_DISCOVERY_AND_SCHEMA_COMPLETE; QUEUE_AND_CLAIM_INDEX_RECONCILED; GOVERNANCE_AND_EVIDENCE_ARTIFACTS_FETCHBACK_VERIFIED; NO_EXECUTABLE_CODE_OR_TESTS_THIS_TURN"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
@@ -3023,3 +3023,83 @@ parallel_manual_module_continuation:
     active_root_protocol: "multiturn_protocol remains unchanged; governance setup is not overwritten by this module contribution."
     current_numbered_stage: "NOT_STARTED"
     next_stage: 1
+
+parallel_manual_public_evidence_continuation:
+  run: 2
+  cycle: 96
+  turn: 8
+  task_id: "OW2-PUBLIC-EVIDENCE-001"
+  claim_id: "CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8"
+  worker_scope: "Manual Overwatch 2 module continuation; not a scheduled Worker03 run and not a numbered multiturn stage."
+  status: "SOURCE_DISCOVERY_AND_SCHEMA_DESIGN_COMPLETE; RAW_PAYLOADS_NOT_INGESTED"
+  branch: "community-development"
+  artifacts:
+    source_register: "modules/overwatch-2/tools/dataset-audit/public-evidence/README.md"
+    source_register_blob: "bc795a0ddb965abc21695ebd63a73605f68548e2"
+    event_annotation_schema: "modules/overwatch-2/tools/dataset-audit/public-evidence/event_annotation_schema.json"
+    event_annotation_schema_blob: "4d754f620fa2176fff4fd620b8f7c21e2cac1be3"
+    footage_candidates: "modules/overwatch-2/tools/dataset-audit/public-evidence/footage_candidates.json"
+    footage_candidates_blob: "4a5825d29418b5d401f12f5557b3ca93e545696e"
+    repository_evidence: "modules/overwatch-2/tools/dataset-audit/public-evidence/repository_evidence.json"
+    repository_evidence_blob: "0ef6af62f2dbb09899e2a19436afb4ba263cba68"
+    claim_record: "docs/governance/claims/CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8.md"
+    claim_record_blob: "18bbf0583f58def949288c2fc107e6a25ee2043e"
+    claim_index_blob: "d3438675139691585393610a92d83d89e1ca5b2f"
+    knowledge_claim: "OW2-KNOW-008; EXTERNAL + DERIVATION; UNPROMOTED"
+    knowledge_ledger_blob: "e49881fb9d94f6828772e4ad56189a87bcb8ad53"
+  public_sources:
+    parsertime:
+      repository: "luxdotdev/dataset"
+      commit: "dfe674df2f1f3a6a5ae993ce6c66452b78c094bb"
+      license: "MIT; repository LICENSE fetched"
+      contents: "README reports 23 event tables and ~92,000 events across ~1,900 matches; Kill, assists, hero swaps, ultimate, MercyRez and other event types."
+      temporal_conflict: "README examples use match_time, while privacy notes say original timestamps were removed; match_time semantics and VOD synchronization UNKNOWN."
+      payload_status: "SQL/CSV NOT_DOWNLOADED; public Google Drive folder URL inaccessible to available web reader."
+    killfeed_rows:
+      dataset: "tnguyen2002/overwatch2-killfeed-rows"
+      revision: "79efedb"
+      declared_license: "CC BY 4.0 for annotations; not underlying Blizzard game imagery"
+      contents: "453 images; 626 boxes; 103 empty negatives; 0.5 fps sampling; single kill_row class only."
+      limitations: "No attacker/victim identity, event IDs, event boundaries or cross-video synchronization; visible handles not to be retained."
+    ora:
+      repository: "appcell/OverwatchDataAnalysis"
+      commit: "abb68c75daa9933974a045848c8c161845dc79b8"
+      license: "GPL-3.0; LICENSE blob 94a9ed024d3859793618152ea559a168bbcbb5e2"
+      contents: "Legacy replay/spectator analyzer documents eliminations, resurrection, ultimate and hero-switch timeline extraction."
+      limitation: "Legacy OW/OWL compatibility only; current OW2 patch support not established."
+    killfeedow:
+      repository: "AntonioCheca/killfeedOW"
+      commit: "3bdba694c5c1331246a5b7d5ac3f02e2821b3446"
+      contents: "Historical killfeed detector emits killer/victim-side hero classes and frame index; example treats resurrection as separate event."
+      limitation: "Python 2.7-era; license not verified; no current OW2 validation."
+    public_footage:
+      official_channel: "https://www.youtube.com/@ow_esports"
+      vod_index: "https://dontspoil.tv/esports/ow2"
+      candidate_video: "https://www.youtube.com/watch?v=xN0W05hOtao"
+      candidate_video_id: "xN0W05hOtao"
+      map_chapters: "Nepal 0s; Neon Junction 570s; Colosseo 1530s; source-reported chapters, not independently verified."
+      frame_extraction: "NOT_PERFORMED"
+  validation:
+    json_parse:
+      event_annotation_schema: "PASS"
+      footage_candidates: "PASS"
+      repository_evidence: "PASS"
+    exact_fetchback: "PASS for source register, both JSON schemas/manifests, repository evidence, claim record, claim index, and knowledge ledger before root footer write."
+    ci: "NOT_RUN; documentation/metadata only; no executable code changed."
+    raw_video_or_images: "NOT_DOWNLOADED_OR_COPIED"
+    structured_event_rows: "NOT_DOWNLOADED_OR_INSPECTED"
+    human_event_labels: "NONE_CREATED"
+  evidence_class: "EXTERNAL + DERIVATION + DEFINITION; no EMPIRICAL event labels"
+  limitations:
+    - "Public viewing does not imply redistribution rights; no third-party footage or images copied."
+    - "No exact Parsertime-to-VOD match crosswalk or synchronized timebase established."
+    - "Parsertime temporal field semantics remain unresolved."
+    - "Killfeed dataset does not label event identity or event boundaries."
+    - "No video frame extraction or visual annotation tool available in this pass."
+  next_bounded_action: "Obtain/inspect an authorized Parsertime sample and verify match_time semantics; select an exact official VOD ID; establish a match/timebase crosswalk; then independently annotate a small event sample with two annotators and preserve disagreements."
+  multiturn_concurrency:
+    numbered_stage: 1
+    stage_status: "COMPLETE"
+    next_stage: 2
+    next_stage_title: "Orthogonal concept research"
+    stage_2_task: "OW2-PAIR-001.f research only; this parallel source collection does not replace or reorder the numbered stage."
