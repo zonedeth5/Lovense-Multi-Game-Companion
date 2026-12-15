@@ -661,3 +661,17 @@ Pair-level acceptance is conjunctive:
 - **Open review:** Proposed 6x6 exhaustive-search cap awaits user approval; 13,327 is a combinatorial count, not measured runtime.
 - **Evidence:** plan/static review only; no implementation, tests, CI, benchmark, or production changes.
 - **Next:** User review and approval of the corrected plan before implementation.
+
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T20-PLAN-REVIEW
+
+- **Timing:** Second-to-last repository action; performed after the plan correction, handoff, knowledge disposition, and architecture audit. Root YAML footer update and exact fetchback are the final repository action.
+- **Scope:** Active Tier 1–3 primary checkbox rows before `## Per-item record`; dotted child rows included in identity/parent-child integrity checks but excluded from primary-row counts; execution logs and audit receipts excluded.
+- **Source blob:** d628a7ede9ae684a8870218c7749ab01f1d04118.
+- **Counts:** 45 primary rows; 12 checked; 33 open; 66 total rows including dotted children.
+- **Stable-ID integrity:** PASS; 0 duplicate IDs; 0 rows missing IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Current item:** OW2-PAIR-001.f remains CLAIMED/open. Stage 8 plan writing/review does not complete the evaluator or close the f3/f4 focus pair.
+- **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE.
+- **Evidence boundary:** Static checklist-structure audit only; does not establish plan approval, implementation, tests, runtime behavior, source authorization, or production readiness.
+- **Next:** User review and approval of the corrected implementation plan, especially the proposed 6x6 exhaustive-search cap. No implementation until explicit plan approval.
