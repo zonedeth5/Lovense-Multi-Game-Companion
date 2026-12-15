@@ -727,3 +727,10 @@ Pair-level acceptance is conjunctive:
 - **Limits:** Synthetic/static only; no real annotation truth, real-data transfer, Windows, frame-rate conversion, performance, training, live/provider/game, bridge/device, or production verification.
 - **Knowledge:** NO_NEW_CLAIM.
 - **Next:** Assess one promotion candidate in its own turn after the mandatory candidate-pointer preflight. Governance timebox then ends with a brief POC handoff.
+
+
+### Turn 24 canonical issue-ID addendum
+
+- The downstream experiment rows are `OW2-EXP-001.f3` and `OW2-EXP-001.f4`; pair prerequisites are `OW2-PAIR-001.c/.d/.e`.
+- `OW2-PAIR-001.f` is the canonical event-metric row; matching-objective oracle is a separate issue.
+- Atomic pointers were corrected to preserve these namespaces. No checkbox state changed.
