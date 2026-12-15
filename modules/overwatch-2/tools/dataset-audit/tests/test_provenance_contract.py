@@ -1,4 +1,7 @@
 import copy
+import subprocess
+import sys
+import tempfile
 import json
 import tempfile
 import unittest
@@ -14,6 +17,26 @@ class ProvenanceContractPrototypeTests(unittest.TestCase):
     def setUp(self):
         self.document = json.loads(FIXTURE.read_text(encoding="utf-8"))
         self.valid = copy.deepcopy(self.document["records"][0])
+
+    def test_cli_writes_machine_readable_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / 'report.json'
+            script = Path(__file__).resolve().parents[1] / 'validate_provenance_contract.py'
+            completed = subprocess.run([sys.executable, str(script), '--offline', '--synthetic-only', '--report-json', str(report)], capture_output=True, text=True)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(report.read_text(encoding='utf-8'))
+            self.assertEqual(payload['records_checked'], 2)
+            self.assertEqual(payload['eligible_records'], 1)
+            self.assertEqual(payload['mode'], 'OFFLINE_SYNTHETIC_ONLY')
+
+    def test_unhashable_status_values_fail_closed(self):
+        record = copy.deepcopy(self.valid)
+        record['provenance']['verification_status'] = {'unexpected': 'object'}
+        result = validate_record(record)
+        self.assertFalse(result['valid'])
+        record = copy.deepcopy(self.valid)
+        record['annotation']['semantic_review_status'] = ['unexpected']
+        self.assertFalse(validate_record(record)['valid'])
 
     def test_smoke_fixture_has_two_valid_records_and_one_eligible(self):
         result = validate_document(self.document)
