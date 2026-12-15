@@ -873,3 +873,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** static review only. The research introduces no runtime stage or data copy; it adds one external source record and one knowledge-ledger entry. No evidence supports changing the pipeline. CPU, memory, latency, context cost, and audit effort remain NOT_MEASURED.
 - **Evidence status:** external literature verified from full publisher text; project adaptation is a proposed structural mapping only; no OW2 empirical, synthetic, implementation, or test evidence was generated this stage.
 - **Next numbered stage:** Stage 3 of 9 — mathematical decomposition. Formalize candidate/truth interval matching objectives, one-to-one constraints, partition constraints, and a minimal counterexample where max-cardinality-then-IoU differs from pure IoU maximization. No implementation or tests in Stage 3.
+
+## Parallel manual implementation supplement — OW2-PAIR-001.f evaluator
+
+- **Context:** The current nine-stage Turn 8 workflow had completed Stage 1 state extraction and recorded OW2-PAIR-001.f as CLAIMED, with Stage 2 orthogonal-concept research as the next numbered stage. A separate manual continuation implemented a synthetic event evaluator in parallel. This is additive evidence, not permission to skip Stage 2 or to select a temporal method.
+- **Artifacts:** `tools/dataset-audit/evaluate_temporal_events.py`; `tools/dataset-audit/tests/test_temporal_event_evaluation.py`; README and CI compile manifest.
+- **Behavior:** deterministic maximum-cardinality one-to-one matching within exact source-group/timebase/source-clock/normalized-label partitions; temporal-IoU threshold; stable ID ordering; TP/FP/FN, precision/recall/F1, mean IoU, absolute onset/offset frame error, unmatched IDs, observation coverage and abstention; raw predictions and synthetic truth preserved.
+- **Clock boundary:** no frame-rate inference; false-events-per-minute is explicitly NOT_COMPUTED without a verified mapping. Empty metric denominators remain undefined.
+- **CI:** initial run 49467960217 failed on inconsistent observation accounting; follow-up run 49467984039 / job 152281010929 SUCCESS, 107/107 tests PASS, explicit py_compile PASS.
+- **Knowledge/process/architecture:** OW2-KNOW-009; PI-2026-12-15-OW2-004; ARCH-AUDIT-2026-12-15-OW2-009. All remain unpromoted/proposed; actual process allocation and runtime overhead NOT_MEASURED.
+- **Status:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED as a manual parallel prototype; canonical .f and the complete f3/f4 focus pair remain open.
+- **Limits:** synthetic truth only; no real data, real annotation truth, Windows, clock calibration, frame-rate mapping, performance benchmark, training, live game/provider/account/network, bridge, device, or production integration.
+- **Sequencing:** retain Stage 2 orthogonal-concept research as the next numbered step in the active nine-stage protocol. After that review, compare TEMP-A with materially distinct methods using the same evaluator and matched synthetic fixtures; preserve all candidates and do not infer a winner from synthetic results.
+
