@@ -3,10 +3,24 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 98
-  turn: "30"
-  current_step: "Run 2 / Global Cycle 98 / Turn 30 — Stage 2 of 9: TASK-POC-TLS-001 orthogonal concept research complete"
-  status: "STAGE_2_ORTHOGONAL_CONCEPT_RESEARCH_COMPLETE; TLS_PLAN_USER_APPROVED; TASK_CLAIMED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+  turn: "31"
+  current_step: "Run 2 / Global Cycle 98 / Turn 31 — two-lane development allocation and candidate-promotion routing established; PHFRL 6.5 compatibility pending source recovery"
+  status: "STAGE_2_COMPLETE; TWO_LANE_GATE_PROPOSED_AND_FETCHBACK_VERIFIED; PLANNED_ALLOCATION_50_50_UNMEASURED; TLS_PLAN_USER_APPROVED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED; PHFRL65_COMPATIBILITY_UNVERIFIED"
   branch: "community-development"
+  two_lane_workflow:
+    allocation_target:
+      direct_module_development_outside_review_process: "50 percent"
+      candidate_review_and_promotion_process: "50 percent"
+      actual_compute_time: "UNMEASURED; planned targets only"
+    candidate_classes: ["PROGRAMMATIC", "LEDGER", "CROSS_CUTTING"]
+    routing_rule: "Both programmatic and ledger ideas enter the scientific-claims-ledger-maximizer review gate; cross-cutting ideas split into linked candidates with separate acceptance gates."
+    gate_repository: "zonedeth5/scientific-claims-ledger-maximizer"
+    gate_branch: "phfrl-6.5-two-lane-review-gate"
+    gate_spec: "governance/TWO_LANE_MODULE_DEVELOPMENT_AND_PROMOTION_GATE_v0.1.md; PROPOSED; PHFRL_6.5_CONFORMANCE_NOT_VERIFIED"
+    intake_template: "governance/CANDIDATE_INTAKE_TEMPLATE.md"
+    current_candidate: "TLS-ORTHO-001; PROGRAMMATIC; Stage 1 intake only; NOT_TESTED; NOT_PROMOTED"
+    module_handoff: "poc/tls-diagnostic/TASK_HANDOFF.md"
+    promotion_rule: "Development does not imply promotion; explicit class-specific evidence gate and recorded decision required."
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
@@ -99,7 +113,7 @@ yaml_persistence_state_footer:
   current_turn_state:
     run: 2
     cycle: 98
-    turn: 30
+    turn: 31
     stage: "2 of 9 — Orthogonal concept research"
     issue: "TASK-POC-TLS-001"
     source_claim: "TLS-ORTHO-001"
