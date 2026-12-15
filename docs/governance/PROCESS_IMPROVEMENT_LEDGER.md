@@ -525,3 +525,17 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Dialectic synthesis only. No tests, benchmarks, code, or production behavior changed.
 - **Status:** PROPOSED; module-local; not promoted.
 - **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
+
+
+### PI-2026-12-15-OW2-009 — Continue independent work while a user-decision gate is pending
+
+- **Category:** SKILLS_AND_AGENT_METHODS; TOOLING_AND_AUTOMATION; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 21; user correction after Stage 8 review stalled at the proposed exhaustive-search cap.
+- **Problem:** Treating one pending approval as a blocker for the entire worker turn produces idle/no-claim turns, weakens claim intake, and increases state drift across long-running loops.
+- **Method:** Classify work as (1) directly dependent on the pending decision and therefore blocked, or (2) independent/adjacent and safe to continue. Do not implement or finalize the blocked choice. Continue one bounded independent action such as mathematical review, claim intake, dependency traceability, source review, checklist integrity audit, or architecture-overhead audit. Record the exact decision dependency and keep next action explicit.
+- **Expected benefit:** Preserve useful progress and ledger continuity without bypassing user authority. This is a process hypothesis; no measured throughput or drift reduction is claimed.
+- **Guardrails:** No silent assumption of approval; no implementation of gated work; no scope/goal change; one claim or scoped NO_NEW_CLAIM per completed turn; exact fetch-back and evidence labels remain mandatory.
+- **Evaluation:** Over subsequent turns, inspect whether pending decisions remain blocked while independent tasks progress, whether claims are ingested every completed turn, and whether no-update cycles decline without increases in unauthorized implementation or state inconsistency.
+- **Status:** PROPOSED / USER_DIRECTED_OPERATING_REQUIREMENT / NOT_YET_EVALUATED.
+- **Adoption scope:** Checklist Worker 03 / Overwatch 2 only pending review; no cross-project promotion.
+- **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
