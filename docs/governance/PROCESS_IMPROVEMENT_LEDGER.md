@@ -539,3 +539,12 @@ Every candidate receives a stable ID and records:
 - **Status:** PROPOSED / USER_DIRECTED_OPERATING_REQUIREMENT / NOT_YET_EVALUATED.
 - **Adoption scope:** Checklist Worker 03 / Overwatch 2 only pending review; no cross-project promotion.
 - **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
+
+
+## User-directed allocation clarification — 2026-12-15
+
+- **Operational target:** 1% of available per-turn effort for the minimum bounded process-review pass: retrieve one relevant workspace file, inspect it, and append one adaptation entry only when a defensible, non-duplicate project adaptation exists.
+- **Fallback:** If the file cannot be retrieved or reviewed adequately within the available budget, record the review as incomplete; do not lower evidence standards or invent an adaptation.
+- **Scope:** This 1% target supersedes the ledger's prior 2%-per-turn operational target from 2026-12-15 for this bounded per-turn review function only. It does not amend protected foundational documents or silently replace the constitution's separate approximately 10%-per-run/cycle planning language.
+- **Accounting:** Actual compute/time consumed remains NOT_MEASURED. The 1% is a planning target, not telemetry or a claim that every review consumes exactly 1%.
+- **Authority:** Explicit user agreement in chat, 2026-12-15. No foundational amendment authorized.
