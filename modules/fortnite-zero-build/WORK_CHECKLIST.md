@@ -417,3 +417,26 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Context feature:** FTNZB-FEAT-002.a and .b checked for source inventory and design-draft artifacts respectively; .c remains unchecked and BLOCKED pending explicit user approval of the complete design. Parent FTNZB-FEAT-002 remains unchecked. Implementation, parser, offline tests, provider runtime, UI, and live validation NOT_RUN.
 - **Other blockers retained:** FTNZB-SRC-002.e.b NOT_RETRIEVED; FTNZB-SRC-002.f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights UNKNOWN/DEFERRED; FTNZB-ARCH-006.b BLOCKED on core dependencies; FTNZB-FEAT-001.c.b BLOCKED on TASK-APP-001 and approved UI contract.
 - **Result:** PASS_WITH_OPEN_WORK. Structural audit only; no provider/runtime/UI/bridge/device/live verification.
+
+
+## User-authorized focus-pair execution plan — 2026-12-14
+
+This section is additive. Existing checklist IDs, order, checked states, and evidence records remain unchanged.
+
+**Assigned worker:** Checklist Worker 02 — Fortnite Zero Build only.
+
+**Pair A — FTNZB-FEAT-001 session/match lifecycle**
+**Pair B — FTNZB-FEAT-002 mode/playlist/context projection**
+
+Pair-level acceptance is conjunctive:
+- [ ] FTNZB-PAIR-001.a Bind every context projection to an admitted current match/session epoch and provenance lineage.
+- [ ] FTNZB-PAIR-001.b Reject or abstain on context from prior epochs, unknown lifecycle state, stale evidence, event gaps, or reconnect ambiguity.
+- [ ] FTNZB-PAIR-001.c Verify mode precedence/fallback/conflict behavior within lifecycle transitions and late/out-of-order context arrival.
+- [ ] FTNZB-PAIR-001.d Verify context cannot create lifecycle events, normalized events, commands, targets, authorization, bridge requests, or device actions.
+- [ ] FTNZB-PAIR-001.e Add deterministic integration/property-style tests covering match start/end, epoch rollover, duplicate/reordered observations, stale/fresh transitions, missing signals, conflicting signals, and recovery.
+- [ ] FTNZB-PAIR-001.f Compare the integrated pair against separate component baselines; retain raw results and report latency/complexity/abstention trade-offs without weakening safety.
+- [ ] FTNZB-PAIR-001.g Complete pair-level recursive audit and record unresolved live/policy/rights gates separately.
+
+**One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or one explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. Do not promote project transfer without the shared gate.
+
+**One bounded slice per turn:** A turn may implement or test one feature or the pair interface, but must evaluate its effect on the other feature. Routine reversible decisions do not require approval.
