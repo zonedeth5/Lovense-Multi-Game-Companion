@@ -1034,3 +1034,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NONE. CPU, memory, latency, solver scaling, context, and maintenance-time effects remain NOT_MEASURED.
 - **Evidence class:** STATIC_REVIEW + ARCHITECTURE_PROPOSAL; no tests or runtime measurements.
 - **Next:** After user selection, write the approved bounded design; retain the exact committed-oracle execution gap and all real-data/live gates.
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T19 — Stage 8 implementation planning
+
+- **Scope:** OW2-PAIR-001.f isolated matching-objective oracle; approved MatchingGraphInputBoundary design.
+- **Adaptation:** One immutable raw-input-preserving normalized graph is validated/canonicalized once at the oracle boundary and supplied unchanged to MC, MT, and LC. Objective/tie logic remains solver-specific; optimum values and canonical representatives remain separate; unmatched identities remain explicit.
+- **Architecture boundary:** Oracle-local only. Production evaluator, provider/source adapter, normalized event pipeline, bridge, device, and live paths are explicitly out of scope.
+- **Static risks:** duplicated graph construction can cause objective comparisons to operate on different admissible edges; silent deduplication can conceal conflicting weights; defaulting omitted partition metadata can create false cross-partition matches; canonical sorting must not alter weights or eligibility.
+- **Plan:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; commit 32f1d410a18f5da485c4f79ff15d3e766f7ffc70; blob b08e9df810adddb0102205391df91a8615fa799d.
+- **Overhead:** STATIC_REVIEW only. No runtime layers, copies, CPU, memory, p50/p95 latency, solver scaling, or audit-time measurements. Proposed 6x6 exhaustive cap is unmeasured and awaits user review.
+- **Evidence:** USER_APPROVED_DESIGN + PLAN; no implementation, tests, CI, benchmark, or empirical validation this turn.
+- **Next:** User review of plan and proposed 6x6 cap. Do not implement until explicit plan approval.
