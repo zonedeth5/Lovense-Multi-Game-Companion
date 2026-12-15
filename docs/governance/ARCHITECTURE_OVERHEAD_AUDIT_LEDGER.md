@@ -872,3 +872,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured:** GitHub Actions 95/95 tests PASS and py_compile PASS. Test duration in runner log was 0.505 s for unittest discovery; this is one CI execution, not a benchmark. CPU/memory, per-stage latency, context cost, and repeated validation cost remain NOT_MEASURED.
 - **Risk / counterexample:** synthetic false-merge and fragmentation cases demonstrate fixed-G limitations; no true event-boundary reference data.
 - **Disposition:** no architecture simplification or TEMP-A promotion justified. Preserve upstream validation composition and abstention. Next useful measurement is stage-level profiling only after a stable local/CI benchmark fixture and acceptance baseline exist.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-008 — numbered Stage 1 state and pipeline review
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 8; branch `community-development`.
+- **Scope:** Read-only review of the current Overwatch f3/f4 focus-pair architecture and its latest recorded pipeline audit; no product code, runtime path, data, or test harness changed.
+- **Pipeline reference:** provenance (.a) → source-group/duplicate validation (.b) → semantic/lineage validation (.c) → TEMP-A grouping (.d) → combined adversarial integration suite (.e) → pending event-level evaluator (.f).
+- **Static finding:** The dependency chain is explicit in the existing artifacts. The evaluator must preserve partition keys and distinguish constructed synthetic truth from observable candidate intervals. It must not infer milliseconds or false-events-per-minute from frame indices without a verified frame-rate mapping.
+- **Overhead:** no new duplicate transformation or unnecessary hop established by this state-only review. Runtime CPU, memory, latency, I/O, and repeated-validation cost remain NOT_MEASURED; prior audit ARCH-AUDIT-2026-12-15-OW2-007 remains the latest pipeline test evidence.
+- **Disposition:** no architecture change proposed. This entry is a static governance/pipeline review, not a benchmark or empirical result.
+- **Next:** Stage 2 orthogonal concept research for OW2-PAIR-001.f; keep implementation deferred to its numbered stage.
