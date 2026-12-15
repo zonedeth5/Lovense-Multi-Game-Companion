@@ -99,7 +99,7 @@ yaml_persistence_state_footer:
     fortnite_cycle92_turn1: "FTNZB-FEAT-002.b design draft blob c58f6d16ddb9ac3a24066cc4a74092ece6f58f0b; FTNZB-LIT-005 blob 3a5c1ef3a324932ccf46d37d5fc966d02c659077; source register ab60edefc3e21911e2515e38b96e6cca39511013; checklist audit 73 rows / 41 checked / 32 unchecked / zero structural errors; queue 917cf2e3cc25fdef8e28d8ebe649b28a0cac2d4e; handoff 2c108330f5f4fb9d203d9019841b0528265a06ed; architecture audit 83d56491e7e0451d0dded44f7651a895cf79b9a7; module governance bf14431b0db019bcac8ab2a082825d15b1bbb9c7; rights UNKNOWN/DEFERRED; implementation/tests NOT_RUN."
   next_turn:
     run: 2
-    cycle: 91
+    cycle: 92
     turn: "2"
     task_id: "FTNZB-FEAT-002-CONTEXT-PROJECTION-001"
     title: "Await explicit user approval of MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; then plan and implement only the approved strict-minimal projection and offline tests."
