@@ -757,3 +757,21 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** 7/7 synthetic tests PASS; Python compilation PASS; code/test exact fetch-back PASS.
 - **Risks:** Runtime thread safety/atomicity is not established; caller must pass the actual authoritative model and validated observation references. Direct model access may require a lock or immutable snapshot in a future concurrent runtime.
 - **No claim:** No measured speedup or performance improvement. No live behavior or policy clearance.
+
+## ARCH-AUDIT-2026-12-15-OW2-001 — Draft provenance validator and f3/f4 admission boundary
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 1; branch `community-development`.
+- **Scope:** draft canonical nested record -> offline validator -> synthetic fixture tests -> CI; f3/f4 production integration not included.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST_EXECUTION; no runtime profiling or real-data validation.
+- **Findings:**
+  1. The nested envelope makes provenance, annotation meaning, and transformation lineage explicit. This is a useful separation but adds repeated per-record metadata; whether this is material overhead is NOT_MEASURED.
+  2. Structural validity and downstream temporal eligibility are separate predicates. The POC requires verified provenance, source-group identity, confirmed semantic review, and explicit valid temporal evidence before setting eligibility.
+  3. f4 is not implemented by this POC. It must create a separate derived grouping artifact and preserve source-record immutability.
+  4. A source may supply internally consistent but false metadata; validation cannot establish provenance truth or semantic correctness.
+  5. The current validator does not yet test cross-version source-group leakage, near-duplicate asset families, temporal ordering, event boundaries, or event-level metrics; these remain later pair items.
+- **Measured overhead:** NOT_MEASURED. No CPU, memory, serialization-size, throughput, or latency benchmark was run.
+- **Failure propagation:** malformed records fail validation; unknown/unreviewed records remain valid where structurally sound but are not temporally eligible. The CLI writes a JSON report and exits nonzero on invalid input.
+- **Per-game divergence:** this contract is Overwatch module-local. Reuse in Fortnite requires semantic compatibility review; no cross-game reuse inferred.
+- **Disposition:** no schema simplification or performance optimization justified. Preserve explicit provenance/semantic/temporal boundaries.
+- **Follow-up:** OW2-PAIR-001.b synthetic source-group/duplicate/cross-version validator; later benchmark serialized envelope overhead on a fixed synthetic corpus.
+- **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
