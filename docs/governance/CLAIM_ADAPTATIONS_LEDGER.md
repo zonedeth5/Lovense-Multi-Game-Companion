@@ -450,3 +450,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** Dependency graph is incomplete; serializer is noncanonical; targets leak through metadata; group labels are treated as proof without closure; model/runtime nondeterminism is hidden; typed generic schema causes loss.
 - **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW; no implementation or tests.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+## ADAPT-OW2-026 — Stage 4 synthetic reference checks for canonical feature I/O invariants
+
+- **Origin:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 5; CANONICAL-FEATURE-IO-001 Stage 4.
+- **Source claim:** OW2-KNOW-021, with formal requirements from OW2-KNOW-020.
+- **Target:** Future machine-validatable canonical feature record and one representative algorithm adapter; this adaptation is not production implementation.
+- **Adaptation:** Preserve a test-only reference oracle and 14 deterministic synthetic checks as a design-level verification seed. Carry the behavioral cases—not the oracle implementation as production code—into the future schema/adapter acceptance suite. Include target noninterference, transitive dependency closure, train-only transform fitting, stable Field-ID mapping, explicit versioned unit conversion, epistemic label-state preservation, canonical digest stability, and result binding.
+- **Acceptance for later implementation:** Run the same observable cases against the actual project schema/adapter; preserve a RED/GREEN record, raw outputs, exact commit, and mutation evidence. Add Stage 5 adversarial cases before implementation approval.
+- **Alternative retained:** Replace or narrow the generic oracle cases if the selected feature's semantics require a feature-specific typed extension; do not introduce runtime middleware just to match the reference shape.
+- **Risks/falsifiers:** Reference behavior diverges from actual schema semantics; tests are tautological or fail to detect realistic mutations; canonical serialization is underspecified; dependency graph inputs are incomplete; or the generic contract loses dtype/shape/unit meaning.
+- **Evidence:** SIMULATION + DERIVATION; 14/14 test-only reference checks passed after RED; two targeted mutants detected. No project implementation, real data, training, or production integration.
+- **Status:** PROPOSED / NOT_IMPLEMENTED_IN_PRODUCTION / NOT_PROMOTED.
