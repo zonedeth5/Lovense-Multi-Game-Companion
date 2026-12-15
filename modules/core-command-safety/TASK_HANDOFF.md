@@ -332,3 +332,14 @@ Next: integrate `StopTargetValidator` and `AuthorizationGrantValidator` with que
 - Evidence class/status: CI log and committed source readback VERIFIED; root-cause mapping VERIFIED; local reproduction NOT_RUN; correction NOT_RUN; no test pass claimed.
 - Safety: no network/bridge/game/account/device operation.
 - Next: active child-A claimant applies the minimal test-fixture correction and reruns exact-commit CI; child B remains blocked.
+
+
+## User-authorized focus-pair handoff — 2026-12-14
+
+- **Worker assignment:** Checklist Worker 01 / Automation_106fa334452c8191a6d7c5d8a0489521 owns the shared core app and command-safety module only for this focus period.
+- **Active pair:** TASK-CORE-001-D-SESSION-SNAPSHOT-A (admission snapshot/session binding) and TASK-CORE-001-D-SESSION-SNAPSHOT-B (dispatch-time snapshot/receipt/current-session revalidation).
+- **Pair relationship:** the same bridge-session generation and discovery-snapshot lineage must remain bound across admission and dispatch. Admission rejects before grant consumption; dispatch rejects before adapter entry; mismatches produce zero adapter calls. Existing active child-A claim and exact CI failure ownership remain with Worker 01.
+- **Current blocker:** latest known exact CI failure was localized to an unbound positive test fixture helper. The correction and exact-commit CI acceptance remain unverified; child B remains blocked pending A.
+- **Knowledge ledger:** ledgers/KNOWLEDGE_APPLICATION_LEDGER.md initialized; no claim ingested this initialization turn. Worker 01 adds one source/knowledge claim or explicit NO_NEW_CLAIM per completed turn.
+- **Next bounded task:** continue active child A: correct the positive fixture helper, preserve explicit unbound/mismatch negative cases, audit positive fixture uses, and rerun exact-commit CI. Do not change production logic without evidence that it is defective.
+- **Safety:** offline repository and synthetic fixtures only; no bridge/network/device/game/account operation; all exact-target, consent, grant, replay, queue, Stop, uncertain-delivery, and TLS invariants remain binding.
