@@ -403,3 +403,11 @@ Pair-level acceptance is conjunctive:
 - **Knowledge ledger:** initialized; no claim imported this turn; Worker 03 must append one claim or explicit NO_NEW_CLAIM per completed turn.
 - **Module status:** NOT_COMPLETE; Windows, private real-data, training, exact retail mapping, publisher policy, and live verification remain separate blockers/gates.
 - **Next bounded task:** OW2-PAIR-001.a — define the shared provenance/label record contract for f3 audit and f4 temporal grouping using synthetic records only.
+
+## OW2-PAIR-001.a synthetic prototype checkpoint — Run 2 / Global Cycle 96 / Turn 1
+
+- **Status:** PARTIALLY_COMPLETE; keep the .a checkbox open because the complete field contract remains a draft and f3/f4 production integration is not implemented.
+- **Implemented:** `tools/dataset-audit/validate_provenance_contract.py`, synthetic fixture, focused unit tests, CLI JSON report, and CI compile/test wiring.
+- **CI:** GitHub Actions run 49458457193 / job 152248849190 SUCCESS on exact commit 0f8082d3665af6f25d2be6543ea45b20eedca275.
+- **Boundary:** Structural validity and temporal eligibility are separate. POC admits only VERIFIED provenance with source-group identity, REVIEWED_CONFIRMED label status, and explicit valid temporal reference. No temporal grouping algorithm is included.
+- **Still open:** Full design approval, integration with f3 audit outputs, source-group leakage checks (.b), semantic-state policy (.c), f4 grouping (.d), adversarial pair suite (.e), event metrics (.f), recursive audit (.g), Windows, real/private data, training, policy, and live verification.
