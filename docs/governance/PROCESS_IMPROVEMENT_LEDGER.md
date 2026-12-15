@@ -489,3 +489,16 @@ Every candidate receives a stable ID and records:
 - **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
 - **Status:** PROPOSED; module-local test-design method, not promoted or cross-module adopted.
 - **Adoption scope:** OW2 temporal-event matching comparison only.
+
+### PI-2026-12-15-OW2-007 — Validate graph inputs before comparing assignment objectives
+
+- **Category:** TESTING_AND_EVALUATION; REPRODUCIBILITY; INPUT_VALIDATION.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 12; OW2-PAIR-001.f Stage 5.
+- **Problem:** Objective comparisons can silently differ when malformed threshold, ID, or partition inputs are defaulted or coerced. A design-level tie rule is not verified if the oracle only uses positional indices.
+- **Method:** Add pre-solver validation for finite 0 < tau <= 1; unique nonempty stable IDs; exact partition-array length; four nonempty typed partition fields; and explicit None-only defaults. Test duplicate IDs, explicit empty/short/long partition arrays, malformed partition tuples, threshold domain edges, and input-order invariance with stable IDs.
+- **Mechanism / expected benefit:** Reject malformed graphs before matching so all objectives receive the same well-defined vertex and edge identities. No measured accuracy, time, or runtime benefit claimed.
+- **Risks / falsifiers:** A shared upstream validator may already enforce these conditions; duplicated validation could add maintenance burden. Confirm actual call boundaries before implementation.
+- **Evaluation:** Static review of Stage 4 design and fetched-back oracle only. No tests, benchmarks, or implementation this turn.
+- **Status:** PROPOSED; module-local; not promoted.
+- **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
+
