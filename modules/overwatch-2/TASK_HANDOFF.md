@@ -1097,3 +1097,12 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Canonical prerequisite rows remain `OW2-PAIR-001.c/.d/.e`; their .a→.b→.c→.d→.e synthetic pipeline is the dependency foundation exercised by the experiment f3/f4 work.
 - Canonical `OW2-PAIR-001.f` means event-level metrics. The separate matching-objective oracle is `OW2-MATCHING-ORACLE-001`.
 - Updated atomic pointer registry with the canonical issue IDs and blocker mappings. No task checkbox or acceptance status changed.
+
+
+## Run 2 / Global Cycle 96 / Turn 25 — Stage 8: promotion candidate 001
+
+- **Preflight:** OW2-PROMO-CAND-001 / OW2-KNOW-013; pointer OW2-PTR-GOV-010. All six blockers reviewed before candidate assessment; receipt appended to `ledgers/ISSUE_BLOCKER_POINTERS.md`.
+- **Decision:** PROCEED_WITH_LIMITS for synthetic-model-only review. BLK-005 directly blocks promotion (exact committed oracle run/raw results missing); BLK-006 constrains any real-data, annotation-truth, empirical, or product-transfer claim. BLK-001/002/004 do not block this bounded review; BLK-003 is resolved for traceability only.
+- **Assessment:** DEFERRED_WITH_GAPS; NOT_PROMOTED. Claim supports only objective non-equivalence on the stated synthetic fixture. The independent equivalent oracle's 5/5 result is not execution of the committed artifact. Missing: exact committed execution, raw results, adversarial/tie/threshold fixture coverage, and exact-revision reproducibility. Duplicate OW2-KNOW-010/011 lineage attribution remains ambiguous.
+- **Artifacts:** Candidate register and knowledge ledger updated; promoted-claims ledger unchanged. No code, tests, CI, benchmark, production evaluator, real/private data, Windows, live game/provider/account/network, bridge, device, or actuation operation.
+- **Next bounded action:** Turn 26 — independently preflight and assess OW2-PROMO-CAND-002 / OW2-KNOW-014; do not combine candidate reviews. After that, one short governance closeout and return to the separate Lovense local diagnostic POC, beginning with non-invasive Windows TLS identity verification.
