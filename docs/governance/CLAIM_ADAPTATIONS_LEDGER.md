@@ -411,3 +411,15 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks / falsifiers:** Redundant tests increase maintenance without new coverage; hidden coupling changes authoritative outputs; candidate metadata is dropped or mutates provenance; existing tests already cover equivalent assertions; sidecar is required by the actual API boundary.
 - **Evidence:** DERIVATION + STATIC_REVIEW. Historical .e checkpoint is recorded in checklist/handoff but exact current test source was not fetched this turn. No implementation or tests executed.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+## ADAPT-OW2-023 — Canonical Feature I/O and algorithm translation adapter
+
+- **Source claim:** OW2-KNOW-018.
+- **Target:** Shared cross-module feature data boundary, beginning with one Overwatch 2 representative feature.
+- **Design:** Source-specific payload → feature normalizer → canonical feature record → algorithm adapter → canonical result record. Separate source evidence, normalized inputs, supervised targets, and algorithm outputs. Preserve stable IDs, schema/feature/adapter/algorithm versions, units, provenance, transform history, group/split lineage, uncertainty, abstention, and exact artifact/runtime metadata.
+- **First implementation slice:** machine-validatable v0.1 schema plus one representative feature adapter only. Do not migrate all features or add an unnecessary runtime hop.
+- **Acceptance:** schema validation; exact round-trip/field mapping; unknown/missing/malformed abstention; no target leakage into inference inputs; stable group/split lineage; adapter version pinning; deterministic fixtures; raw test results. Training is deferred until authorized Colab access and dataset provenance are verified.
+- **Alternative retained:** direct feature-specific typed interfaces with offline conversion to the canonical record, rather than a runtime generic middleware layer.
+- **Risks/falsifiers:** generic abstraction loses domain semantics, introduces unnecessary runtime cost, or forces fields with no valid meaning. If so, narrow the canonical core and retain domain-specific extension fields.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
