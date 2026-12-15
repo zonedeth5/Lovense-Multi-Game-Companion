@@ -118,3 +118,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Keep TEMP-A as a transparent baseline. Any alternative must state which extra observable evidence resolves event identity, how it is sourced, and how uncertainty/abstention behaves. Do not select TEMP-B/C from synthetic pass counts alone.
 - **Adaptation tests:** CI exact test commit `b009a1186341a441ac6ad4ad798727005befc793`; run 49467123752 SUCCESS.
 - **Status:** UNPROMOTED; synthetic counterexample only.
+
+
+### OW2-KNOW-008 — Public sources provide complementary but not yet synchronized evidence
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 8; CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8.
+- **Claim:** Public OW2 resources can contribute distinct evidence layers—structured match events (Parsertime), visual killfeed-row observations (CC BY 4.0 annotation dataset), and public broadcast/player-POV footage—but these layers cannot be combined into event-level ground truth until a match crosswalk and common timebase are independently established.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Sources inspected:** `luxdotdev/dataset` commit `dfe674df2f1f3a6a5ae993ce6c66452b78c094bb`; `appcell/OverwatchDataAnalysis` commit `abb68c75daa9933974a045848c8c161845dc79b8`; `AntonioCheca/killfeedOW` commit `3bdba694c5c1331246a5b7d5ac3f02e2821b3446`; Hugging Face `tnguyen2002/overwatch2-killfeed-rows` revision `79efedb`; official Overwatch Esports channel and public OWCS VOD locators.
+- **Observed facts:** Parsertime documents 23 event tables and approximately 92,000 events across 1,900+ matches, with Kill, assists, hero swaps, ultimate, resurrection and other event types. Its README demonstrates `match_time` but also says original timestamps and sensitive metadata have been removed; this semantic conflict is unresolved. The killfeed dataset documents 453 images/626 boxes sampled at 0.5 fps, but only one class (`kill_row`) and no event identity or boundary labels. ORA documents event timelines from spectator/replay footage but is legacy Overwatch/OWL tooling.
+- **Footage locators:** official Overwatch Esports YouTube channel; OWCS public VOD index; creator-uploaded Leave POV video `xN0W05hOtao` with source-reported map chapter starts. No frame extraction or visual annotation was performed.
+- **Derivation:** event records can anchor semantic event identity only if their event key and time coordinate are preserved; visual frames can show cue persistence/continuity; neither is sufficient alone to synchronize the other. The annotation schema therefore separates observed cues, reference IDs, hypothesized identity links, coordinate systems, uncertainty and adjudication.
+- **Counterevidence / limits:** A verified match ID and relative timebase in Parsertime plus an exact public VOD crosswalk could support synchronization. Current docs do not establish that crosswalk. Public visibility does not grant redistribution rights.
+- **Falsifiers:** Verified source rows demonstrate stable match-relative event times and a public VOD crosswalk with independently confirmed synchronization; or the selected source data lacks the required event fields.
+- **I/P/V/E:** I=public source documentation and repository snapshots; P=layer separation/synchronization requirement; V=source revisions and blob hashes recorded in `tools/dataset-audit/public-evidence/repository_evidence.json`; E=source URLs in public-evidence README. No payloads or frames downloaded; no empirical event labels.
+- **Module implication:** Source discovery only. Keep public footage pointers and repository metadata in the evidence folder; do not merge sources or create ground-truth event IDs until match/timebase synchronization and asset-specific reuse terms are verified.
+- **Status:** SOURCE_DISCOVERY_ONLY; UNPROMOTED.
