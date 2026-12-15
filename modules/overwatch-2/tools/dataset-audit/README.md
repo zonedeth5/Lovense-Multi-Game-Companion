@@ -111,3 +111,19 @@ py -3 -m py_compile audit_dataset.py validate_provenance_contract.py validate_so
 - Pairwise dHash comparison is skipped above 5,000 decodable images; exact SHA-256 groups are still computed.
 - Cross-version comparison, source-group inference, and dataset certification are not implemented.
 - Training remains blocked until real annotations, class semantics, duplicate groups, and split/source independence are reviewed.
+
+## TEMP-A temporal grouping POC (synthetic only)
+
+`temporal_grouping.py` composes the existing provenance/source-group/semantic-lineage validators and applies fixed-gap connected components to reviewed, provenance-eligible observations. Version 0.1 supports integer `frame_index` only. It partitions by source group, timebase, source clock, and normalized label; joins adjacent observations when frame delta is at most `--max-gap-frames` (default 1); and emits a half-open observed-support interval `[onset_frame, offset_frame_exclusive)`. The interval is not a ground-truth event boundary.
+
+Timestamp-only and mixed frame/timestamp records abstain. No frame-rate inference or conversion to milliseconds is performed. Member uncertainty and evidence/parent lineage are retained. Unknown, ambiguous, unreviewed, rejected, or otherwise ineligible records are not grouped.
+
+Example from this directory:
+
+```powershell
+py -3 temporal_grouping.py --offline --synthetic-only --max-gap-frames 1 --report-json .\temporal-report.json
+py -3 -m unittest discover -s tests -v
+py -3 -m py_compile audit_dataset.py validate_provenance_contract.py validate_source_groups.py validate_semantic_status.py temporal_grouping.py tests/*.py
+```
+
+This is a synthetic proof of concept, not a production event grouper. Real clock calibration, frame-rate mapping, real-data accuracy, Windows execution, performance, and live integration are NOT_ESTABLISHED.
