@@ -3650,3 +3650,60 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation — user review and plan approval"
       action: "Review the corrected implementation plan, including the proposed 6x6 cap; approve or request revisions. Do not implement before explicit plan approval."
+
+
+  run_2_global_cycle_96_turn_21:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation; adjacent mathematical review and claim intake"
+    status: "CAP_REVIEW_PENDING; ADJACENT_CLAIM_INGESTED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+    user_decision:
+      selected_approach: "Option 1 — shared validated-graph boundary inside isolated synthetic oracle"
+      design_approval: "VERIFIED from Turn 18 user instruction"
+      implementation_plan_approval: "PENDING"
+      exhaustive_cap_approval: "PENDING; no approval inferred"
+    cap_analysis:
+      formula: "M(p,t)=sum_{k=0}^{min(p,t)} C(p,k) C(t,k) k!"
+      balanced_counts:
+        "6x6": 13327
+        "7x7": 130922
+        "8x8": 1441729
+      interpretation: "Complete-graph partial one-to-one matching counts including empty matching; not runtime or memory measurements"
+      recommendation: "Treat 6x6 as a provisional fail-closed synthetic-oracle cap only; retain alternatives for review; do not apply to production"
+    knowledge:
+      claim_id: "OW2-KNOW-014"
+      evidence: "DERIVATION + STATIC_REVIEW"
+      status: "INGESTED; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
+      ledger_blob: "PENDING_FETCHBACK"
+    adaptation:
+      id: "ADAPT-OW2-019"
+      status: "PROPOSED; USER_REVIEW_PENDING; NOT_IMPLEMENTED"
+      ledger_blob: "PENDING_FETCHBACK"
+    process_improvement:
+      id: "PI-2026-12-15-OW2-009"
+      status: "PROPOSED; NOT_YET_EVALUATED"
+      ledger_blob: "PENDING_FETCHBACK"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T21"
+      status: "STATIC_REVIEW + DERIVATION; OVERHEAD_NOT_MEASURED"
+      ledger_blob: "PENDING_FETCHBACK"
+    checklist:
+      primary_rows: 45
+      primary_checked: 12
+      primary_open: 33
+      total_rows_including_dotted_children: 66
+      total_checked: 23
+      total_open: 43
+      task_status_changed: false
+    execution:
+      matching_graph_boundary: "PLAN_ONLY; IMPLEMENTATION_NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      windows_bridge_script: "USER_REPORTED_PENDING_USER_RUN; NO_RESULT_RECEIVED"
+      live_game_provider_account_network_device_actuation: "NOT_USED_OR_ACCESSED"
+      runtime_overhead: "NOT_MEASURED"
+    next_turn:
+      stage: 8
+      title: "Architecture adaptation — reconcile .c/.d/.e prerequisite traceability while plan review remains pending"
+      action: "Reconcile prerequisite records and continue independent f3/f4 work; do not implement the matching-boundary plan or infer cap approval."
