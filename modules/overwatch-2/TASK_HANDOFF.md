@@ -1073,3 +1073,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Governance pointer:** `docs/governance/ATOMIC_READ_MAP.md` updated to require this preflight before every work-entry path.
 - **Status:** Process control and mappings added; no blocker resolved, no promotion performed, no code implementation or tests performed. Pointer mappings are routing controls and must be refined if exact issue scope or dependencies change.
 - **Next bounded action:** Before any further OW2 issue work, execute the preflight for that exact issue. Current queued work remains OW2-BLK-003 unless the user changes the bounded objective; promotion candidate processing remains a separate turn.
+
+
+## Run 2 / Global Cycle 96 / Turn 24 — OW2-BLK-003 prerequisite traceability resolution
+
+- **User direction:** Continue, but finish governance work soon and refocus on a POC.
+- **Preflight:** Reviewed all six blockers before investigation. Corrected pointer to `OW2-PAIR-001-PREREQ-TRACE` / `OW2-PTR-PAIR-001-PREREQ-TRACE`; initial ambiguous .f receipt retained and explicitly superseded.
+- **Traceability result:** RESOLVED for OW2-BLK-003. Canonical checklist .c/.d/.e rows, exact current artifact/test blob IDs, imports, dependency chain, and historical CI records reconciled.
+- **Dependency chain:** .a provenance contract → .b source-group/duplicate audit → .c semantic-state/lineage gate → .d TEMP-A temporal grouping → .e composed f3/f4 integration tests.
+- **Exact evidence:** Current source/test blobs and CI run IDs are recorded in `modules/overwatch-2/ledgers/BLOCKER_REGISTER.md`. Runs 49460047674, 49463393004, and 49467123752 were re-fetched; all completed SUCCESS with synthetic-test and Python-compile steps successful.
+- **Important distinction:** .c/.d/.e canonical checkboxes remain unchecked because the overall pair acceptance gate is conjunctive. Their synthetic checkpoints do not establish real-data or semantic event truth.
+- **Identifier correction:** Canonical `OW2-PAIR-001.f` means event-level metrics; matching-objective oracle is separately named `OW2-MATCHING-ORACLE-001`. Pointer registry preserves old alias history and supplies corrected mappings.
+- **Blocker register:** OW2-BLK-003 status RESOLVED — TRACEABILITY_RECONCILED. Other five blockers unchanged.
+- **Knowledge:** NO_NEW_CLAIM. OW2-KNOW-013 and OW2-KNOW-014 remain unpromoted.
+- **Execution boundary:** No application code changed; no new tests or CI run initiated. Historical synthetic CI was verified via GitHub records. No real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation used.
+- **Governance timebox:** Remaining scheduled governance work is limited to the separate assessment of OW2-PROMO-CAND-001 and OW2-PROMO-CAND-002, then a short governance closeout/POC handoff. Do not expand the governance framework further unless a concrete failure requires it.
+- **Next bounded action:** Run the mandatory preflight for OW2-PROMO-CAND-001 using OW2-PTR-GOV-010, then assess that single candidate only. After the two queued candidate assessments, close the governance setup and resume POC implementation work.
