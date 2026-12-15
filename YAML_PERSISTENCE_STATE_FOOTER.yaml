@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 99
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 99 / Turn 2 — Stage 2 orthogonal visual-dataset leakage research for OW2-PAIR-001.e"
-  status: "STAGE_2_COMPLETE; OW2_KNOW_015_RECORDED; ADAPT_OW2_020_PROPOSED; RESEARCH_FETCHBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS; PRODUCTION_UNCHANGED"
+  cycle: 100
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 100 / Turn 1 — Stage 3 formal decomposition of the perceptual-neighbor candidate relation at the f3-to-f4 boundary"
+  status: "STAGE_3_COMPLETE; OW2_KNOW_016_RECORDED; ADAPT_OW2_021_PROPOSED; FORMAL_CONTRACT_FETCHBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS; PRODUCTION_UNCHANGED"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "State extraction and governance initialization"
-    stage_status: "OW2-PAIR-001.e_CLAIMED; STAGE_2_RESEARCH_COMPLETE; EXTERNAL_PLUS_DERIVATION; NO_IMPLEMENTATION_OR_TESTS"
-    stage_position: "2 of 9"
+    current_stage: 3
+    current_stage_title: "Formal decomposition of the perceptual-neighbor candidate relation"
+    stage_status: "OW2-PAIR-001.e_CLAIMED; STAGE_3_FORMAL_DECOMPOSITION_COMPLETE; DERIVATION_PLUS_EXTERNAL_PLUS_STATIC_OBSERVATION; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "3 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Mathematical decomposition of perceptual-neighbor candidate relation constraints for OW2-PAIR-001.e"
+    next_stage: 4
+    next_stage_title: "Verification planning and adversarial acceptance matrix for OW2-PAIR-001.e"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "OW2-PAIR-001.e CLAIMED by Checklist Worker 03; Stage 1 setup complete; next bounded slice is Stage 2 orthogonal concept research"
-    claim_status: "OW2-KNOW-015_RECORDED; ADAPT_OW2_020_PROPOSED; NOT_PROMOTED"
-    claim_record: "OW2-KNOW-015; visual similarity leakage is distinct from exact identity, source-group identity, event identity, and annotation truth"
+    current_task_claim: "OW2-PAIR-001.e CLAIMED by Checklist Worker 03; Stage 3 formal relation contract recorded; next bounded slice is Stage 4 verification planning"
+    claim_status: "OW2-KNOW-016_RECORDED; ADAPT-OW2-021_PROPOSED; NOT_PROMOTED"
+    claim_record: "OW2-KNOW-016; perceptual-neighbor similarity is a non-authoritative provenance-bearing relation and cannot mutate source groups, splits, annotation admission, temporal coordinates, or event identity"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -86,7 +86,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 99 / Turn 2: OW2-PAIR-001.e Stage 2 orthogonal research complete; OW2-KNOW-015 recorded; adaptation proposed only; no implementation/tests."
+    current_task: "Run 2 / Global Cycle 100 / Turn 1: OW2-PAIR-001.e Stage 3 formal relation decomposition complete; OW2-KNOW-016 recorded; adaptation proposed only; no implementation/tests."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -4576,28 +4576,33 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
         commit: "36b9b4844240796624e689ead32c13f4cbb91f20"
         blob: "97aee2c3f1034d9335523e79754817c3c758b32a"
         status: "EXACT_FETCHBACK_VERIFIED"
+      formal_contract:
+        path: "modules/overwatch-2/research/OW2-PAIR-001-E-STAGE3-RELATION-CONTRACT.md"
+        commit: "fdd868dac759f3fdebfbaf05da2312dc6ff05f9b"
+        blob: "5a4141e8adeac7de95b450b90b792a402ec906fd"
+        status: "EXACT_FETCHBACK_VERIFIED; DESIGN_ONLY"
       task_handoff:
         path: "modules/overwatch-2/TASK_HANDOFF.md"
-        commit: "3b5b7f81f0fc874301f3d35dcf670cc681c0e61d"
-        blob: "94cf99bf9ca9182a4449e18c86308dadf9a6743f"
-        status: "EXACT_FETCHBACK_VERIFIED"
+        commit: "7ba095a0207c7d366187154654b516e1b31f3172"
+        blob: "97469afb73642131982dc5a44acbc37db83e2336"
+        status: "EXACT_FETCHBACK_VERIFIED; STAGE_3_RECORDED"
       knowledge_ledger:
         path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
-        commit: "ac0dab27b47e52d825909db2dd8b5fbac5dab291"
-        blob: "f79b21046f297fb62df00e560b239e09febeb274"
-        status: "EXACT_FETCHBACK_VERIFIED; OW2-KNOW-015_RECORDED; ADAPT_OW2_020_PROPOSED"
+        commit: "6576082aa760636e0dccd77a596bb19c53b79a53"
+        blob: "05adadd5067f82dee5edde201d7e016b15f9e368"
+        status: "EXACT_FETCHBACK_VERIFIED; OW2-KNOW-016_RECORDED; ADAPT-OW2-021_PROPOSED"
       architecture_audit:
         path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
-        commit: "7689a4dbd1f8ce28711b737514ca50f1c4a90666"
-        blob: "6ce7471a8d3aa6ad77153577657a9eb88d7564b4"
-        status: "EXACT_FETCHBACK_VERIFIED; EXTERNAL_PLUS_DERIVATION; OVERHEAD_NOT_MEASURED"
+        commit: "25d672aa984511b79b4d7868040a5ee08e6df487"
+        blob: "130ae94f30fcd7bfaa865f8d4bb28f49992a52e2"
+        status: "EXACT_FETCHBACK_VERIFIED; DERIVATION_PLUS_EXTERNAL; OVERHEAD_NOT_MEASURED"
       checklist:
         path: "modules/overwatch-2/WORK_CHECKLIST.md"
         commit: "182baafccfefb94f21a89366380785431c7cbd62"
         blob: "182baafccfefb94f21a89366380785431c7cbd62"
         status: "EXACT_FETCHBACK_VERIFIED"
     recursive_checklist_audit:
-      id: "CHK-AUDIT-2026-12-15-OW2-C99-T2"
+      id: "CHK-AUDIT-2026-12-15-OW2-C100-T1"
       result: "PASS_WITH_OPEN_WORK"
       primary_and_child_rows: 75
       checked: 23
@@ -4617,5 +4622,5 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       measured_overhead: "NOT_MEASURED"
       evidence: "STATIC_REVIEW + REPOSITORY_FETCHBACK"
       next_turn:
-        stage: 3
-        action: "Formally decompose the proposed perceptual-neighbor candidate relation and its non-authoritative constraints at the f3-to-f4 integration boundary; no implementation."
+        stage: 4
+        action: "Build a verification plan and adversarial acceptance matrix for the proposed f3-to-f4 candidate relation; reconcile existing .e scope; no implementation."
