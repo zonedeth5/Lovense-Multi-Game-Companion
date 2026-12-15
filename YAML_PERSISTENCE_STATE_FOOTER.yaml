@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "19"
-  current_step: "Run 2 / Global Cycle 96 / Turn 19 — Stage 8 of 9: MatchingGraphInputBoundary implementation plan written; awaiting user review"
-  status: "STAGE_8_PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; PRODUCTION_UNCHANGED"
+  turn: "20"
+  current_step: "Run 2 / Global Cycle 96 / Turn 20 — Stage 8 of 9: implementation plan corrected against adversarial threshold/tie requirements; awaiting user review"
+  status: "STAGE_8_PLAN_CORRECTED; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
+    stage_status: "PLAN_CORRECTED; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation — user review and approval of the bounded implementation plan"
+    next_stage_title: "Architecture adaptation — user review and approval of the corrected implementation plan"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -72,7 +72,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 15: Stage 8 architecture adaptation options recorded; recommend isolated oracle-local validation/canonicalization; awaiting user selection; no implementation or production change."
+    current_task: "Run 2 / Global Cycle 96 / Turn 20: user selected Option 1; corrected the MatchingGraphInputBoundary implementation plan to enforce 0 < tau <= 1 and explicit stable-ID tie semantics; awaiting plan approval; no implementation or production change."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -86,7 +86,7 @@ yaml_persistence_state_footer:
     module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.e synthetic checkpoints remain open for pair acceptance; .f evaluator implementation and objective comparison remain synthetic-only; Stage 6 synthesis complete; no objective winner; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 8 of 9 — finalize the architecture-adaptation design after user selects the approach; no implementation until design approval; keep production evaluator unchanged and exact committed-oracle execution open"
+    module_next_task: "Stage 8 of 9 — user review and approval of the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6x6 exhaustive-search cap; no implementation before explicit approval"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -3583,3 +3583,70 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation — user review and plan approval"
       action: "Review docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. Approve or request revisions; do not implement before explicit approval."
+
+
+  run_2_global_cycle_96_turn_20:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation; implementation-plan review correction"
+    status: "PLAN_CORRECTED; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+    user_decision:
+      selected_approach: "Option 1 — shared validated-graph boundary across objective solvers"
+      scope: "One immutable validated/canonical graph shared by MC, MT, LC inside the isolated matching-objective oracle only; production evaluator untouched"
+      design_approval: "Existing Turn 18 approved MatchingGraphInputBoundary design remains controlling; current selection is consistent with that design"
+      plan_approval: "PENDING"
+    plan:
+      path: "docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md"
+      original_commit: "32f1d410a18f5da485c4f79ff15d3e766f7ffc70"
+      correction_commit: "6b7f7f8dda6372ab5a423793a4e21acd1ddec0a7"
+      corrected_blob: "ab0d597b620a5126808423bf6b9a7fb0ec8424c8"
+      exact_fetchback: "PASS"
+      corrections:
+        - "Threshold is exact Fraction with 0 < tau <= 1; reject zero, negative, >1, and float inputs."
+        - "Canonical tie representative uses sorted stable ID pairs and does not add hidden cardinality to MT."
+        - "ObjectiveResult separately reports optimum, optimal matching multiplicity, canonical representative, and unmatched IDs."
+      review_item: "Proposed 6x6 exhaustive-search cap; 13,327 maximum partial matchings is a combinatorial count, not a measured runtime bound."
+      skill: "skills://plugins/superpowers/writing-plans/skill.md"
+    adaptation:
+      id: "ADAPT-OW2-018"
+      commit: "aaa9687425fb3959c02622fbc0a628766c5b4f39"
+      blob: "569c7ea204c7ac64a7eeb89f396c27bf715eecd8"
+      status: "USER_APPROVED_DESIGN; PLAN_CORRECTED; IMPLEMENTATION_NOT_STARTED"
+    knowledge:
+      disposition: "NO_NEW_CLAIM"
+      commit: "cf11bf16130083f60f44816943632299848b6b0c"
+      blob: "0b0df20b807fb68e8951d79a3069a799fe4d0cd8"
+      prior_claim: "OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T20"
+      commit: "6adb8614c9ec795613045d7ffb73ff3eb9d709d5"
+      blob: "6ae7b7ec695467c8f0c916a87a5991934f0c9466"
+      status: "STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+    handoff:
+      commit: "c6d7468ecd8123b21f457de0fadf1bc54ad84438"
+      blob: "1c4b0387e54c4e50c3308cdfa7475654c83f6859"
+    checklist:
+      progress_commit: "c92ada94be1101f21ae3da6857312607e4317359"
+      progress_blob: "d628a7ede9ae684a8870218c7749ab01f1d04118"
+      recursive_audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T20-PLAN-REVIEW"
+      recursive_audit_commit: "c0e44befb67ecf9ba9d16dad16115543ae63b0c1"
+      final_blob: "5c4d11aad991cb7ad2765401245939f393d24cfb"
+      result: "PASS_WITH_OPEN_WORK; 45 primary rows; 12 checked; 33 open; 66 total including dotted children; 0 duplicate IDs; 0 missing IDs; 0 orphan children; 0 checked parents with open descendants"
+    execution:
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      objective_winner: "NONE_SELECTED"
+      runtime_overhead: "NOT_MEASURED"
+      live_game_provider_account_network_bridge_device_training: "NOT_USED_OR_ACCESSED"
+    goal_immutability:
+      status: "ACTIVE"
+      expires: "MOD-OW2 module completion"
+      changes_before_expiry: "PROHIBITED absent new explicit user authorization"
+      user_prompt_at_expiry: "Ask whether to retain or revise the goal"
+    rights_policy: "UNKNOWN / DEFERRED; no clearance or live-use permission inferred"
+    next_turn:
+      stage: 8
+      title: "Architecture adaptation — user review and plan approval"
+      action: "Review the corrected implementation plan, including the proposed 6x6 cap; approve or request revisions. Do not implement before explicit plan approval."
