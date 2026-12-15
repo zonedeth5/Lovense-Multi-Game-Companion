@@ -829,3 +829,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED; no baseline or profiler used.
 - **Next:** Compare alternative temporal grouping methods before implementing .d; keep algorithm complexity, uncertainty, and source-group preservation explicit.
 - **Safety:** No game/client/provider/account/network/process, private data, bridge, device, or live operation.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-005 — Temporal grouping candidate comparison
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 5; branch community-development.
+- **Artifacts:** modules/overwatch-2/feature-exploration/OW2-FEAT-EXP-001-v0.1.md; OW2-KNOW-005.
+- **Pipeline reviewed:** provenance and source-group audit -> semantic-state abstention -> temporal grouping -> event evaluation. Existing architecture separates detector, source adapter, temporal grouper and event mapper; this turn adds no runtime integration.
+- **Findings:** Fixed-gap connected components are the lowest-complexity deterministic baseline (sort plus linear scan after partitioning); sliding-window density and tracklet/state-machine methods are materially different alternatives with different delay, fragmentation, and identity risks. Fixed-duration bucketing is unsuitable as canonical event grouping because arbitrary bucket boundaries split events.
+- **Critical coupling:** Grouping must partition by verified source-group and compatible source-clock/timebase before applying temporal rules. Frame index cannot be converted to milliseconds without verified clock/frame-rate mapping. Uncertainty and unknown states must survive grouping.
+- **Failure propagation:** source identity/clock mismatch -> abstain or fail closed; missing frames -> uncertainty, not fabricated observations; ambiguous labels -> abstention; candidate intervals -> not semantic truth.
+- **Measured overhead:** NOT_MEASURED. Complexity statements are analytical, not measured.
+- **Disposition:** design-only; no method selected; no production code; synthetic acceptance tests specified but NOT_RUN.
+- **Next:** define the canonical temporal unit/clock and implement TEMP-A as a deterministic synthetic-only baseline under a separate claim, then compare TEMP-B/C.
+- **Safety:** no game/client/provider/account/network/process, private data, bridge, device, training, or live operation.
