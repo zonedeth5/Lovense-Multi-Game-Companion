@@ -1,0 +1,63 @@
+# Issue-to-Blocker Atomic Pointer Registry
+
+Status: ACTIVE — Run 2 / Global Cycle 96 / Turn 23.
+Purpose: every work item must perform a blocker preflight before execution, regardless of how the item was discovered, assigned, requested, handed off, or re-scoped.
+
+## Universal entry invariant
+
+**No issue work starts before its atomic pointer is resolved and its linked blocker preflight is recorded.** This applies to user requests, checklist selections, queue assignments, scheduled workers, parallel workers, code-review findings, bug reports, follow-up tasks, implementation plans, tests, research, and work discovered while doing another task. The origin or direction of the work does not create an exemption.
+
+For every proposed work item:
+1. Normalize it to a stable issue/checklist/task ID. If it has no ID, assign a provisional OW2-ISSUE-<slug> ID before substantive work.
+2. Resolve its pointer below. If no exact pointer exists, use OW2-PTR-UNMAPPED-ISSUE and run the fallback scope scan; do not treat a missing mapping as “no blockers.”
+3. Read the referenced blocker-register rows and the source artifact sections named by the pointer. Confirm current status against the latest branch head, not stale handoff text alone.
+4. Record a compact preflight receipt: issue ID; pointer ID; blockers checked; each blocker status; relevance (BLOCKS / CONSTRAINS / RELATED_NOT_BLOCKING / NOT_RELEVANT); evidence freshness; decision (PROCEED / PROCEED_WITH_LIMITS / HOLD); and next action.
+5. Only then begin the bounded issue work. If a blocker changes during work or new scope is introduced, rerun the preflight before continuing.
+6. Re-run preflight at every handoff, worker/owner change, issue-scope change, or transition from research/planning to implementation/testing. Prior receipts are not transferable across a changed scope or stale branch head.
+
+Quick review is not a blocker-closure exercise. It does not resolve blockers, grant user approval, establish rights, or authorize live operations. Independent work may proceed only when the receipt explicitly classifies the blocker as not blocking that bounded action and preserves its constraints.
+
+## Atomic issue pointers
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-PAIR-001-F | OW2-PAIR-001.f — matching-objective oracle / Stage 8 work | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; corrected MatchingGraphInputBoundary plan; module checklist; current task handoff | PROCEED_WITH_LIMITS only for work independent of pending approval, exact test evidence, and annotation-truth gates; HOLD plan implementation until BLK-001/002 approval gates pass |
+| OW2-PTR-PAIR-001-C | OW2-PAIR-001.c — prerequisite item; exact scope must be read from its canonical source | OW2-BLK-003, OW2-BLK-006 | BLOCKER_REGISTER.md; exact canonical .c row and linked artifact | HOLD any claim of completion until prerequisite lineage and acceptance evidence are explicit |
+| OW2-PTR-PAIR-001-D | OW2-PAIR-001.d — prerequisite item; exact scope must be read from its canonical source | OW2-BLK-003, OW2-BLK-006 | BLOCKER_REGISTER.md; exact canonical .d row and linked artifact | HOLD any claim of completion until prerequisite lineage and acceptance evidence are explicit |
+| OW2-PTR-PAIR-001-E | OW2-PAIR-001.e — prerequisite item; exact scope must be read from its canonical source | OW2-BLK-003, OW2-BLK-006 | BLOCKER_REGISTER.md; exact canonical .e row and linked artifact | HOLD any claim of completion until prerequisite lineage and acceptance evidence are explicit |
+| OW2-PTR-PAIR-001-F3 | OW2-PAIR-001.f3 — dataset-family audit | OW2-BLK-003, OW2-BLK-006 | BLOCKER_REGISTER.md; f3 checklist row; dataset source/label/provenance records | PROCEED_WITH_LIMITS for authorized metadata-only audit; no annotation truth or real-data transfer claim |
+| OW2-PTR-PAIR-001-F4 | OW2-PAIR-001.f4 — temporal event grouping and evaluation | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; f4 checklist row; metric policy; test/fixture plan | PROCEED_WITH_LIMITS for synthetic-only design; HOLD empirical/real-data claims |
+| OW2-PTR-MATCHING-BOUNDARY | MatchingGraphInputBoundary implementation plan / implementation | OW2-BLK-001, OW2-BLK-002, OW2-BLK-005 | BLOCKER_REGISTER.md; corrected plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8; exact test harness | HOLD implementation until explicit plan and cap decisions are recorded; tests require exact committed-revision evidence |
+| OW2-PTR-READONLY-SCRIPT | User-reported read-only script result intake | OW2-BLK-004, OW2-BLK-005 | BLOCKER_REGISTER.md; script source and user-provided raw result | PROCEED for evidence intake only; do not infer write capability or implementation |
+| OW2-PTR-ANNOTATION-METRICS | Annotation truth, metric policy, real-data transfer, or empirical evaluation | OW2-BLK-006, OW2-BLK-005 | BLOCKER_REGISTER.md; annotation/provenance policy; evaluation protocol | HOLD empirical promotion and real-data transfer until evidence and authorization gates pass |
+| OW2-PTR-GOV-009 | OW2-GOV-009 — blocker processing | All currently active OW2-BLK-* rows | BLOCKER_REGISTER.md; linked evidence for the single selected blocker | Process exactly one blocker per turn; never self-close without evidence |
+| OW2-PTR-GOV-010 | OW2-GOV-010 — promotion-candidate processing | Candidate-specific blockers, at minimum OW2-BLK-005 and OW2-BLK-006 where applicable | PROMOTION_CANDIDATE_REGISTER.md; promoted-claims gate; linked blocker rows | Process one candidate per turn; no promotion while applicable blocker gates remain open |
+
+## Fallback for unmapped or newly created issues
+
+- Search the active blocker register by affected acceptance criterion, dependency, data/source, approval, test, implementation, and transfer boundary.
+- Include any blocker whose scope could materially constrain the issue; mark uncertain matches RELATED_NOT_BLOCKING only with a written reason.
+- If the register itself is stale, incomplete, or unavailable, stop substantive work and reconcile it first.
+- Add a new stable pointer and mapping before the first substantive work on a recurring/new issue. Do not silently reuse a pointer whose scope differs.
+- An issue with no known blocker still receives a receipt stating the scan performed and why each active blocker is NOT_RELEVANT or RELATED_NOT_BLOCKING.
+
+## Minimal preflight receipt template
+
+```yaml
+issue_preflight:
+  issue_id: "..."
+  pointer_id: "..."
+  branch_head: "..."
+  blockers_reviewed:
+    - id: "OW2-BLK-..."
+      status: "..."
+      relevance: "BLOCKS | CONSTRAINS | RELATED_NOT_BLOCKING | NOT_RELEVANT"
+      evidence_checked: ["path#heading or exact artifact ID"]
+  decision: "PROCEED | PROCEED_WITH_LIMITS | HOLD"
+  constraints: ["..."]
+  reviewed_before_work: true
+```
+
+## Maintenance
+
+Update this registry additively when issues or blocker relationships change. Preserve prior mappings and receipts. Revalidate the mapping against the latest blocker register at each turn-open preflight. A pointer is a navigation and enforcement contract, not proof that the underlying blocker is resolved.
