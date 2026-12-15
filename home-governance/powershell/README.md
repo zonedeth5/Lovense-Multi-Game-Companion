@@ -1,0 +1,33 @@
+# Offline PowerShell Checklist Runners
+
+These scripts cover the seven items in the active Overwatch focus pair: OW2-PAIR-001.a through .g. Each item has a dedicated .ps1 launcher. Run-All-Offline.ps1 invokes all seven in order and records each exit code so the user can batch-run the checks later.
+
+## Run
+
+From the repository root, use PowerShell or right-click an individual script and choose Run with PowerShell. The scripts do not change execution policy. If local policy blocks them, run them from an already-authorized PowerShell session rather than bypassing policy.
+
+## Current readiness
+
+The runner expects these future offline Python entrypoints:
+
+| Item | Expected entrypoint | Purpose |
+|---|---|---|
+| .a | modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py | Validate canonical record contract and synthetic fixtures. |
+| .b | modules/overwatch-2/tools/dataset-audit/validate_source_groups.py | Validate source-group, duplicate, and cross-version boundaries. |
+| .c | modules/overwatch-2/tools/dataset-audit/validate_semantic_status.py | Preserve unknown/ambiguous labels and enforce event-eligibility gates. |
+| .d | modules/overwatch-2/tools/dataset-audit/group_temporal_events.py | Deterministic temporal grouping on synthetic records. |
+| .e | modules/overwatch-2/tools/dataset-audit/run_pair_adversarial_tests.py | Combined leakage, duplicate, missing-label, ordering, boundary, and abstention tests. |
+| .f | modules/overwatch-2/tools/dataset-audit/evaluate_event_metrics.py | Synthetic event-level metrics and raw outputs. |
+| .g | modules/overwatch-2/tools/dataset-audit/audit_pair.py | Recursive pair-level acceptance and artifact audit. |
+
+**Current result:** These entrypoints are not yet established by this task. Each launcher therefore returns BLOCKED_NOT_IMPLEMENTED until its corresponding checklist item supplies the entrypoint. This is intentional; the scripts do not substitute unrelated tests or claim success.
+
+When implemented, each entrypoint must accept --offline --synthetic-only --report-json <path>, return 0 only on pass, nonzero on failure, and write a machine-readable report. The shared helper writes console output and a per-item log under artifacts/offline-checks/. No script may invoke a game, client, provider, bridge, device, network capture, or private dataset.
+
+## Exit codes
+
+- 0: offline synthetic check passed.
+- 1: implemented check failed or execution error.
+- 2: blocked because the implementation or Python runtime is unavailable.
+
+No PowerShell/Windows execution has been performed by the authoring agent. The user-run batch is a future verification gate.
