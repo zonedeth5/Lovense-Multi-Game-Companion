@@ -4212,7 +4212,7 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
         id: "ARCH-AUDIT-2026-12-15-CORE-C97-T28"
         commit: "e96242c40f31b475c22b4eceb89cc6ea5853cbbd"
         blob: "b8d8201e18353291b51c66e1e6b2597e6189318d"
-        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+        status: "EXACT_FETCHBACK_VERIFIED; EXTERNAL_PLUS_DERIVATION; OVERHEAD_NOT_MEASURED"
     recursive_checklist_audit:
       id: "CHK-AUDIT-2026-12-15-TLS-C97-T28"
       result: "PASS_WITH_OPEN_WORK"
@@ -4583,21 +4583,21 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
         status: "EXACT_FETCHBACK_VERIFIED"
       knowledge_ledger:
         path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
-        commit: "accd5bb41933802b72de8d401ddf52ed51b564ef"
-        blob: "a9f686d7bc94c99639fa53dd2f095bcffa5d160f"
-        status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_CLAIM"
+        commit: "ac0dab27b47e52d825909db2dd8b5fbac5dab291"
+        blob: "f79b21046f297fb62df00e560b239e09febeb274"
+        status: "EXACT_FETCHBACK_VERIFIED; OW2-KNOW-015_RECORDED; ADAPT_OW2_020_PROPOSED"
       architecture_audit:
         path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
-        commit: "e3cfeccbfb8e4953b7b424dd388dccc14474b6b6"
-        blob: "f07bfdf7edf297f7c1cd7b51e4093d4e83516420"
+        commit: "7689a4dbd1f8ce28711b737514ca50f1c4a90666"
+        blob: "6ce7471a8d3aa6ad77153577657a9eb88d7564b4"
         status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
       checklist:
         path: "modules/overwatch-2/WORK_CHECKLIST.md"
-        commit: "9f4eb60dea43dbb4adbabc54ef94feb58c40164e"
+        commit: "182baafccfefb94f21a89366380785431c7cbd62"
         blob: "182baafccfefb94f21a89366380785431c7cbd62"
         status: "EXACT_FETCHBACK_VERIFIED"
     recursive_checklist_audit:
-      id: "CHK-AUDIT-2026-12-15-OW2-C99-T1"
+      id: "CHK-AUDIT-2026-12-15-OW2-C99-T2"
       result: "PASS_WITH_OPEN_WORK"
       primary_and_child_rows: 75
       checked: 23
