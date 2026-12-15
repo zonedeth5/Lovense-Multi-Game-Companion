@@ -409,3 +409,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Adaptation tests:** Later stages should test manifest conformance/version rejection, field/reference resolution, source-to-record mapping, target noninterference, separate train/inference projections, group-disjoint splits, explicit unit/time transforms, unknown-field handling, deterministic adapters, result-to-input digest linkage, and multidimensional dtype/shape preservation. No tests created or run this turn.
 - **Adaptation:** ADAPT-OW2-024 PROPOSED; no implementation, tests, CI, Colab, training, or promotion.
 - **Status:** UNPROMOTED; external standard review and project derivation only.
+
+
+### OW2-KNOW-020 — Canonical feature I/O requires four typed boundaries and two independent leakage invariants
+
+- **Origin:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 4; CANONICAL-FEATURE-IO-001 Stage 3 mathematical decomposition.
+- **Claim:** A robust canonical feature I/O design must distinguish (1) dataset manifest, (2) per-record canonical feature instance, (3) algorithm-specific input projection with a separate training-target channel, and (4) canonical result. Two independently testable invariants are required: target noninterference (target-only changes cannot alter inference projection) and dependency-component split closure (records connected by any declared leakage dependency must remain in one split). Learned transforms must be fitted on TRAIN only and frozen for validation/test. Result records must bind to the exact input and algorithm/adapter/config/runtime identity.
+- **External basis:** Akhtar et al., Croissant/NeurIPS 2024 (outer manifest boundary); scikit-learn official “Common pitfalls and recommended practices,” Sections 12.1–12.3 (consistent transforms, split-before-fit, no test fitting, RNG caveats).
+- **Derivation:** Typed contract decomposition and invariants I-1 through I-7 in `research/CANONICAL-FEATURE-IO-STAGE3-FORMAL-DECOMPOSITION-2026-12-15.md`.
+- **Evidence class:** EXTERNAL + DERIVATION; STATIC_REVIEW. No code, tests, CI, real dataset, or model execution.
+- **Assumptions:** Stable dependency IDs can be established; a canonical serializer can be pinned; one representative feature can be projected without semantic loss.
+- **Falsifiers:** target-only changes alter inference payload; dependency-linked records cross splits; learned transforms consume validation/test data; or the typed boundaries require lossy/ambiguous mappings or unnecessary runtime hops.
+- **Status:** UNPROMOTED; design/derivation only.
+- **Adaptation:** ADAPT-OW2-025 PROPOSED; adversarial review before implementation.
