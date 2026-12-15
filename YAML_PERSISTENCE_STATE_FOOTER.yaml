@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "14"
-  current_step: "Run 2 / Global Cycle 96 / Turn 14 — Stage 7 of 9: claim certification; OW2-PAIR-001.f"
-  status: "STAGE_7_CLAIM_CERTIFICATION_COMPLETE; OW2_KNOW_013_QUALIFIED_UNPROMOTED; NO_EMPIRICAL_VALIDATION; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; FOOTER_FETCHBACK_VERIFIED"
+  turn: "15"
+  current_step: "Run 2 / Global Cycle 96 / Turn 15 — Stage 8 of 9: architecture adaptation; OW2-PAIR-001.f; awaiting user selection"
+  status: "STAGE_8_ARCHITECTURE_ADAPTATION_IN_PROGRESS; RECOMMEND_ORACLE_LOCAL_VALIDATION; AWAITING_USER_SELECTION; NO_IMPLEMENTATION; PRODUCTION_UNCHANGED; FOOTER_FETCHBACK_VERIFIED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 7
-    current_stage_title: "Claim certification"
-    stage_status: "COMPLETE"
-    stage_position: "7 of 9"
+    current_stage: 8
+    current_stage_title: "Architecture adaptation"
+    stage_status: "IN_PROGRESS_AWAITING_USER_SELECTION"
+    stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation"
+    next_stage_title: "Architecture adaptation — finalize the selected design"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -72,7 +72,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 13: Stage 6 dialectic synthesis complete for OW2-PAIR-001.f; OW2-KNOW-013 appended; MC retained only as existing baseline; MT and LC unselected; no code or tests this turn."
+    current_task: "Run 2 / Global Cycle 96 / Turn 15: Stage 8 architecture adaptation options recorded; recommend isolated oracle-local validation/canonicalization; awaiting user selection; no implementation or production change."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -86,7 +86,7 @@ yaml_persistence_state_footer:
     module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.e synthetic checkpoints remain open for pair acceptance; .f evaluator implementation and objective comparison remain synthetic-only; Stage 6 synthesis complete; no objective winner; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 7 of 9 — Claim certification for OW2-KNOW-013 and linked matching-objective claims; certify provenance, evidence class, uncertainty, falsifiers, and promotion status; no objective selection or oracle implementation"
+    module_next_task: "Stage 8 of 9 — finalize the architecture-adaptation design after user selects the approach; no implementation until design approval; keep production evaluator unchanged and exact committed-oracle execution open"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -3428,3 +3428,44 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation"
       action: "Identify one smallest defensible additive adaptation to the OW2-PAIR-001.f evaluation design. Preserve all candidates, do not select an objective, do not change production evaluator, and keep exact committed-oracle verification open."
+
+
+  run_2_global_cycle_96_turn_15:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation; awaiting user selection"
+    status: "IN_PROGRESS; RECOMMEND_ORACLE_LOCAL_VALIDATION; NO_DESIGN_DOC_OR_IMPLEMENTATION_PENDING_APPROVAL"
+    turn_open:
+      constitution: "v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617; read first"
+      atomic_read_map: "blob 2c52c76a920214a3ff1d0d2785c47cef5a4062eb; nine-stage protocol followed"
+      branch_head_before_writes: "c572f2d56e3d596fa7777d0784ab48a20b360da7"
+      branch_head_before_footer: "bdb4f4e602e306a3e8b20cbeb22af2d3b0974d25"
+      compliance: "FOUNDATION_PASS; MODULE_GOVERNANCE_PASS; TASK_AND_ACCEPTANCE_PASS; CLAIM_DEPENDENCIES_CHECKED; SAFETY_POLICY_PASS; BRAINSTORMING_SKILL_READ; ONE_BOUNDED_ACTION_IDENTIFIED"
+    adaptation_options:
+      - "Shared validated-graph boundary across objective solvers — strongest long-term consistency; broader production-facing scope."
+      - "Oracle-local validation and canonicalization — smallest isolated adaptation; recommended; production evaluator untouched."
+      - "Solver-local validation — isolated but risks objective-specific graph divergence."
+    decision: "AWAITING_USER_SELECTION; no design specification or implementation written"
+    knowledge:
+      disposition: "NO_NEW_CLAIM; OW2-KNOW-013 and existing Stage 4–7 evidence reused; no new source ingested"
+      ledger_commit: "3f5019f94fd23c7b003bce399f3c65ffde9f971c"
+      ledger_blob: "de4fd5406ceafccc7c8bf33f4d8eff394b65a0cd"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T15"
+      commit: "13a207d70be1501dda095318f1ff56737c1583d3"
+      blob: "8acda09a8cc34a12d4e331f84521b20242cdf6fd"
+      classification: "STATIC_REVIEW + ARCHITECTURE_PROPOSAL; overhead NOT_MEASURED"
+    handoff:
+      commit: "bdb4f4e602e306a3e8b20cbeb22af2d3b0974d25"
+      blob: "a277ac2c950ac1c90439ff35e0cb9157134e6bac"
+    verification:
+      changed_files_fetchback: "EXACT_PASS for knowledge ledger, architecture audit, and task handoff"
+      production_evaluator: "UNCHANGED"
+      committed_oracle_execution: "NOT_RUN"
+      tests: "NOT_RUN_THIS_STAGE"
+      ci: "NOT_RUN_THIS_STAGE"
+      runtime_overhead: "NOT_MEASURED"
+      live_game_account_provider_bridge_device: "NOT_USED_OR_ACCESSED"
+    next_turn:
+      stage: 8
+      title: "Architecture adaptation — finalize selected design"
+      action: "After user selects one approach, write only its bounded design specification; do not implement until the design is approved."
