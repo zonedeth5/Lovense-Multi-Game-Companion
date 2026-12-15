@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 95
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 95 / Turn 2 — Epic/Overwolf lifecycle-context crosswalk; direct context binding through authoritative LifecycleModel; offline tests and fetch-back verified"
-  status: "CROSSWALK_RECORDED; FTNZB_KNOWLEDGE_CLAIM_004_RECORDED; DIRECT_LIFECYCLE_MODEL_BINDING_POC_UPDATED; 7_OF_7_SYNTHETIC_TESTS_PASS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; EXACT_FETCHBACK_PASS; RUNTIME_INTEGRATION_OPEN; RIGHTS_UNKNOWN_DEFERRED; LIVE_VALIDATION_NOT_RUN"
+  cycle: 96
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 96 / Turn 1 — OW2-PAIR-001.a synthetic provenance/label contract validator prototype; 15 focused tests; GitHub Actions exact-commit CI PASS; production integration remains open"
+  status: "OW2_PAIR_001_A_PARTIALLY_COMPLETE; DRAFT_POC_CI_SUCCESS; PRODUCTION_SCHEMA_AND_F3_F4_INTEGRATION_OPEN; WINDOWS_REAL_DATA_LIVE_BRIDGE_DEVICE_NOT_RUN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; HOME_FOOTER_MIRROR_PENDING_FETCHBACK"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -18,6 +18,7 @@ yaml_persistence_state_footer:
     custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
     atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
+    home_governance: "home-governance/README.md; USER_VERIFIED_REQUIREMENTS.md; powershell/; YAML_PERSISTENCE_STATE_FOOTER.yaml mirror (root remains canonical)"
     module_workspace: "modules/core-command-safety/; modules/overwatch-2/; modules/fortnite-zero-build/"
     module_primary_governance: "modules/core-command-safety/MODULE_PRIMARY_GOVERNANCE.md v1.0"
     module_instructions: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
@@ -55,11 +56,11 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 95 / Turn 2: Epic/Overwolf lifecycle-context crosswalk and direct context binding through the authoritative Fortnite LifecycleModel."
-    module_current_task: "MOD-OW2 / Worker03: OW2-EXP-001.f3 dataset/annotation source-group integrity + OW2-EXP-001.f4 temporal event grouping/evaluation; pair setup complete; next OW2-PAIR-001.a; real data/Windows/training BLOCKED"
+    current_task: "Run 2 / Global Cycle 96 / Turn 1: OW2-PAIR-001.a offline synthetic provenance/label contract validator prototype; no production f3/f4 integration."
+    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; OW2-PAIR-001.a PARTIALLY_COMPLETE as draft POC; production schema and f3/f4 integration open; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Worker03 OW2-PAIR-001.a — define canonical provenance/label record contract consumed by f3 audit and f4 temporal grouping; synthetic records only"
+    module_next_task: "Worker03 OW2-PAIR-001.b — implement synthetic source-group identity, duplicate-family, and cross-version leakage validator; preserve path-only join prohibition and no source-independence inference"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -100,12 +101,13 @@ yaml_persistence_state_footer:
     fortnite_cycle92_turn1: "FTNZB-FEAT-002.b design draft blob c58f6d16ddb9ac3a24066cc4a74092ece6f58f0b; FTNZB-LIT-005 blob 3a5c1ef3a324932ccf46d37d5fc966d02c659077; source register ab60edefc3e21911e2515e38b96e6cca39511013; checklist audit 73 rows / 41 checked / 32 unchecked / zero structural errors; queue 917cf2e3cc25fdef8e28d8ebe649b28a0cac2d4e; handoff 2c108330f5f4fb9d203d9019841b0528265a06ed; architecture audit 83d56491e7e0451d0dded44f7651a895cf79b9a7; module governance bf14431b0db019bcac8ab2a082825d15b1bbb9c7; rights UNKNOWN/DEFERRED; implementation/tests NOT_RUN."
   next_turn:
     run: 2
-    cycle: 92
+    cycle: 96
     turn: "2"
-    task_id: "FTNZB-FEAT-002-CONTEXT-PROJECTION-001"
-    title: "Await explicit user approval of MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; then plan and implement only the approved strict-minimal projection and offline tests."
-    status: "BLOCKED_PENDING_USER_APPROVAL"
-    constraint: "Keep ARCH-004 as sole Zero Build mode authority; context fields remain non-routable; no provider/runtime/game/account/network/bridge/device operation; rights UNKNOWN / DEFERRED."
+    task_id: "OW2-PAIR-001.b"
+    title: "Build a synthetic source-group, duplicate-family, and cross-version leakage validator before split assignment or temporal grouping."
+    status: "READY"
+    constraint: "Use synthetic fixtures only; preserve unknown and conflicting provenance; never infer source independence from path or hashes alone; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+
 
   branch_write_correction:
     status: "MAIN_BRANCH_NONAUTHORITATIVE_FOOTER_CREATED_BY_BRANCH_ARGUMENT_OMISSION; ERRATUM_COMMITTED; COMMUNITY_DEVELOPMENT_FOOTER_IS_AUTHORITATIVE"
@@ -2597,3 +2599,50 @@ yaml_persistence_state_footer:
       cycle: 95
       turn: 3
       task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — design and test runtime-safe lifecycle/context composition, including atomicity and adversarial generation/epoch cases; no live collection or output."
+
+  run_2_global_cycle_96_turn_1:
+    task_id: "OW2-PAIR-001.a"
+    module_cycle: 64
+    turn: 1
+    claimant: "ChatGPT inline continuation; manual, not scheduled Worker03"
+    knowledge_claim: "OW2-KNOW-001; DEFINITION+DERIVATION+SIMULATION; UNPROMOTED"
+    prototype:
+      validator: "modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py"
+      validator_blob: "52e68f958e780ee2ca8f01fc02bf271c8cf6f3b8"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_provenance_contract.py"
+      tests_blob: "976c2dd619540093e4638b8791904ba4da4c355b"
+      fixture: "modules/overwatch-2/tools/dataset-audit/tests/fixtures/provenance_contract_smoke.json"
+      fixture_blob: "438089bb9df0ca86d732a28f23865d887fbfdc73"
+      version: "0.1.0 draft-only"
+      focused_test_methods: 15
+      scope: "offline synthetic record validation and eligibility gate; no temporal grouping algorithm or production f3/f4 integration"
+    ci:
+      workflow_run: 49458457193
+      job: 152248849190
+      commit: "0f8082d3665af6f25d2be6543ea45b20eedca275"
+      result: "SUCCESS"
+      checks: "unittest discovery SUCCESS; py_compile including validate_provenance_contract.py SUCCESS"
+    governance:
+      user_verified_requirement: "UVR-2026-12-15-006"
+      task_queue: "OW2-PAIR-001.a PARTIALLY_COMPLETE; OW2-PAIR-001.b READY"
+      checklist: "45 canonical Tier 1-3 rows; 12 checked; 33 open; no duplicate IDs in canonical tree; historical execution log duplicates excluded"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-001 appended; overhead measurements NOT_RUN"
+      handoff: "updated with CI receipt, limitations, and next task"
+      process_improvement: "NONE; preceding turn supplied no new implementation evidence eligible under user's restriction"
+    verification:
+      exact_github_fetchback: "PASS for code, tests, fixture, workflow, README, handoff, checklist, knowledge ledger, queue, architecture audit, and user requirements register"
+      home_footer_mirror: "CREATED_FROM_THIS_FOOTER; exact comparison pending final readback"
+      powershell_windows_execution: "NOT_RUN"
+      real_private_dataset: "NOT_USED"
+      game_client_provider_account_network: "NOT_ACCESSED"
+      lovense_bridge_device_actuation: "NOT_ACCESSED"
+      performance: "NOT_MEASURED"
+      production_schema: "DRAFT_NOT_PROMOTED"
+      runtime_integration: "OPEN"
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 2
+      task_id: "OW2-PAIR-001.b"
+      status: "READY"
+      action: "Implement source-group/duplicate/cross-version validator on synthetic fixtures only."
