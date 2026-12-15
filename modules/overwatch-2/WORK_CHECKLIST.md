@@ -684,3 +684,16 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE.
 - **Evidence boundary:** Static checklist-structure audit only; does not establish plan approval, implementation, tests, runtime behavior, source authorization, or production readiness.
 - **Next:** User review and approval of the corrected implementation plan, especially the proposed 6x6 exhaustive-search cap. No implementation until explicit plan approval.
+
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T22-QUEUE-CONTROLS
+
+- **Timing:** Second-to-last repository action. This audit follows the blocker/promotion registers, checklist allocations, atomic read map, and handoff updates. Root YAML footer update and exact fetchback are the final repository action.
+- **Scope:** Active checkbox tree before `## Per-item record`; dotted children included in identity/parent-child checks and total counts.
+- **Source blob:** 9b217d6f7b49fa013ed6a0bc809c1552b6d88e50.
+- **Counts:** 47 primary rows; 12 checked; 35 open; 72 total rows including dotted children; 23 total checked; 49 total open.
+- **Stable-ID integrity:** PASS; 0 duplicate IDs; 0 missing IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
+- **New allocations:** OW2-GOV-009 blocker processing and OW2-GOV-010 promotion-candidate processing are present as separate unchecked parents with two child tasks each.
+- **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE. Static structure audit only; does not establish blocker resolution, promotion eligibility, implementation, tests, runtime behavior, or production readiness.
+- **Next:** Process OW2-BLK-003 in a dedicated blocker turn. Promotion assessment of OW2-PROMO-CAND-001 is a separate subsequent turn.
