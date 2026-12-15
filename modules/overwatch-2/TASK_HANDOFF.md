@@ -1202,3 +1202,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** Static review only; no runtime path changed; runtime, memory, parsing, validation, and review costs NOT_MEASURED.
 - **Colab:** BLOCKED_NO_CONNECTED_CONTROLLER; no connected PC/browser/Colab context, GPU, or notebook access.
 - **Next bounded action:** Stage 3 — formally decompose the two-level dataset-manifest / canonical-record / algorithm-input / result contract, with explicit target noninterference and group-split invariants. No implementation.
+
+
+## Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 4 — Stage 3 formal decomposition
+
+- **Task:** CANONICAL-FEATURE-IO-001; one feature at a time.
+- **Stage:** 3 of 9 — mathematical decomposition; complete as design derivation only.
+- **New source:** OW2-SRC-062 — official scikit-learn “Common pitfalls and recommended practices” full documentation inspected; supports split-before-preprocessing, train-only fit, consistent transform application, and RNG/reproducibility caveats. Croissant remains the optional outer manifest reference from OW2-SRC-061.
+- **New claim:** OW2-KNOW-020 — four typed contracts (manifest, canonical record, algorithm projection/training target channel, canonical result) plus target noninterference and dependency-component split-closure invariants; EXTERNAL + DERIVATION; STATIC_REVIEW; UNPROMOTED.
+- **Adaptation:** ADAPT-OW2-025 PROPOSED; adversarial review of invariants before implementation.
+- **Formal artifact:** `research/CANONICAL-FEATURE-IO-STAGE3-FORMAL-DECOMPOSITION-2026-12-15.md`.
+- **Core equations:** `P_a(C)=encode_a(select_{L_a}(X))`; for equal allowlisted inputs, target-only variation must leave `P_a` unchanged. Construct dependency graph over records and require split-constant connected components. Fit learned transforms only on TRAIN; reuse frozen parameters on VALIDATION/TEST. Canonical result binds input digest and algorithm/adapter/config/runtime identity.
+- **Preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001 re-reviewed; BLK-001/002/004/005 NOT_RELEVANT to this design derivation; BLK-003 resolved for traceability; BLK-006 continues to constrain real/private data, training, transfer, and production claims. PROCEED_WITH_LIMITS. No blocker status changed.
+- **Execution:** Documentation/derivation only. No schema implementation, code, tests, CI, benchmark, dataset ingestion, training, Colab/GPU/notebook, Windows, live game/provider/account/network, bridge, device, or actuation. Production code unchanged.
+- **Colab:** BLOCKED_NO_CONNECTED_CONTROLLER.
+- **Architecture overhead:** Static review only; four conceptual boundaries do not imply four runtime services/copies. No runtime hop added; all resource costs NOT_MEASURED.
+- **Next bounded action:** Stage 4 adversarially challenge target noninterference, transitive group leakage, manifest/record disagreement, lossy type/unit mapping, missing dependency identity, and nondeterministic result metadata. No implementation or tests.
