@@ -529,7 +529,7 @@ Pair-level acceptance is conjunctive:
 - **Timebase guard:** false-events-per-minute is NOT_COMPUTED without a verified frame-rate mapping; no frame-to-ms conversion or semantic truth inference.
 - **Adversarial coverage:** exact IoU threshold boundary, below-threshold nonmatch, duplicate predictions, partition mismatch, maximum-cardinality augmenting-path case, deterministic tie behavior under input permutation, empty denominators, invalid/reversed/duplicate intervals, coverage accounting, and CLI report.
 - **CI:** initial run 49467960217 failed because observation counts were not fully accounted for. Corrected run 49467984039 / job 152281010929 SUCCESS: 107/107 tests PASS; explicit py_compile PASS.
-- **Knowledge:** OW2-KNOW-009, DEFINITION + DERIVATION + SIMULATION; UNPROMOTED.
+- **Knowledge:** OW2-KNOW-010, DEFINITION + DERIVATION + SIMULATION; UNPROMOTED.
 - **Process:** PI-2026-12-15-OW2-004; matching/coverage/timebase metric separation PROPOSED_FOR_EVALUATION; actual 2% compute allocation NOT_MEASURED.
 - **Architecture:** ARCH-AUDIT-2026-12-15-OW2-009; static review plus CI observation; runtime scaling NOT_MEASURED.
 - **Limits:** synthetic-only; real annotation truth, real-data metrics, Windows, clock calibration, frame-rate mapping, performance, training, live/provider/game/account/network, bridge, device, and production integration NOT_RUN/BLOCKED.
