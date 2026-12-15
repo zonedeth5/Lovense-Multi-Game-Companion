@@ -103,3 +103,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** TEMP-A is a synthetic-only baseline for f4; retain candidate boundaries as observed support and compare TEMP-B/C before selecting a production method.
 - **Adaptation tests:** CI exact code commit green; real-data/Windows/performance/live checks NOT_RUN.
 - **Status:** UNPROMOTED; synthetic POC only.
+
+
+### OW2-KNOW-007 — Fixed-gap grouping exposes an unavoidable event-identity ambiguity
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 7; OW2-PAIR-001.e f3/f4 integration tests.
+- **Claim:** A temporal grouper that sees only source-partitioned frame indices and normalized labels cannot reliably distinguish adjacent independent same-label events from one continuous event, nor distinguish sparse observations of one event from separate events, without additional event-identity or continuity evidence. A fixed gap threshold therefore encodes a tradeoff rather than discovering event truth.
+- **Evidence class:** DERIVATION + SIMULATION.
+- **Method:** Added 10 synthetic integration tests across the composed provenance/source-group/semantic-lineage/TEMP-A path. The suite constructs an adjacent-independent-event false merge at G=1 and a sparse-single-event fragmentation at G=1; GitHub Actions run 49467123752 / job 152278192652 passed 95/95 tests and Python compilation.
+- **Assumptions:** The constructed latent event identities in these two tests are scenario labels supplied by the test author; TEMP-A does not observe them. The examples establish a counterexample to universal correctness, not a real-world error rate.
+- **Counterevidence / limitations:** More informative event identity, motion continuity, tracklets, or user-reviewed boundaries could reduce ambiguity, but those inputs are not established in the current contract. No empirical dataset, detector, clock calibration, or event-boundary reference set was used.
+- **Falsifiers:** A method using only the same observable inputs and fixed G is shown to distinguish all pairs of these observationally identical cases without additional assumptions; or a production contract supplies independently validated event identity/continuity features that resolve them.
+- **I/P/V/E:** I=TEMP-A and upstream validators; P=logical indistinguishability argument; V=10 new synthetic integration tests plus 95/95 repository CI and py_compile; E=no new external source.
+- **Module implication:** Keep TEMP-A as a transparent baseline. Any alternative must state which extra observable evidence resolves event identity, how it is sourced, and how uncertainty/abstention behaves. Do not select TEMP-B/C from synthetic pass counts alone.
+- **Adaptation tests:** CI exact test commit `b009a1186341a441ac6ad4ad798727005befc793`; run 49467123752 SUCCESS.
+- **Status:** UNPROMOTED; synthetic counterexample only.
