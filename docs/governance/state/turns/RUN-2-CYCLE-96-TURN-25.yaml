@@ -1,0 +1,68 @@
+prior_turn_record:
+    current_turn_state:
+      run: 2
+      cycle: 96
+      turn: 25
+      stage: "8 of 9 — Architecture adaptation / governance queue overlay"
+      issue: "OW2-PROMO-CAND-001"
+      source_claim: "OW2-KNOW-013"
+      pointer: "OW2-PTR-GOV-010"
+      preflight: "COMPLETED_BEFORE_ASSESSMENT; PROCEED_WITH_LIMITS; all six blockers reviewed and receipt committed"
+      blocker_snapshot:
+        OW2-BLK-001: "USER_DECISION_PENDING; implementation constraint; not a blocker to synthetic-only claim review"
+        OW2-BLK-002: "USER_DECISION_PENDING; proposed cap decision pending; not a blocker to synthetic-only claim review"
+        OW2-BLK-003: "RESOLVED_FOR_TRACEABILITY_ONLY; prerequisite acceptance checkboxes remain open"
+        OW2-BLK-004: "EVIDENCE_PENDING; read-only script evidence not supplied"
+        OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED; exact committed oracle run/raw results missing; blocks promotion"
+        OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; constrains real-data, annotation-truth, empirical, and product-transfer claims"
+      claim_scope: "SYNTHETIC_MODEL_ONLY; objective non-equivalence on the documented thresholded fixture"
+      evidence_class: "DERIVATION + SYNTHESIS; independent equivalent oracle 5/5 is synthetic corroboration only; exact committed oracle NOT_RUN"
+      promotion_disposition: "DEFERRED_WITH_GAPS; UNPROMOTED; promoted claims ledger unchanged"
+      unresolved_gaps:
+        - "Execute exact committed oracle blob 2ad16cb9260ecb20db1be24fc0673c407841046d and retain raw results"
+        - "Complete adversarial, tie, threshold, partition, and fixture-family coverage"
+        - "Establish exact-revision reproducibility"
+        - "Resolve duplicate OW2-KNOW-010/011 attribution only through explicit human-approved aliasing; preserve history"
+      artifacts:
+        pointer_registry_commit: "2711fd494eb9f89270a644a3621dd12381b67828"
+        promotion_register_commit: "cb14bff15d5728675e7523bd755e3b4650327329"
+        knowledge_ledger_commit: "a3d3efd99cda0f79834f652e502ac01aa88b368c"
+        handoff_commit: "3c79dc19207c59a8a551b4e6a7015511f90ce2f8"
+        architecture_audit_commit: "2cb54344da8418950170909705ae39320343dc62"
+        checklist_checkpoint_commit: "cb95723739f549962f30438ae66cee8c34cde55b"
+        checklist_audit_correction_commit: "d771e4625626ac7cafc64a149e5acb8dbf4fe0c1"
+        footer_commit_before_this_repair: "5254d84897d6df0a03925294d76d38a859e63223"
+      checklist_audit:
+        id: "CHK-AUDIT-2026-12-15-OW2-C96-T25-PROMO001"
+        result: "PASS_WITH_OPEN_WORK"
+        primary_rows: 48
+        primary_checked: 12
+        primary_open: 36
+        dotted_children: 27
+        total_rows: 75
+        total_checked: 23
+        total_open: 52
+        duplicate_ids: 0
+        missing_ids: 0
+        orphan_children: 0
+        checked_parents_with_open_descendants: 0
+      execution:
+        code_changes: "NONE"
+        new_tests_or_ci: "NONE"
+        benchmark: "NOT_RUN"
+        production_evaluator: "UNCHANGED"
+        empirical_validation: "NONE"
+        live_game_provider_account_network_bridge_device_actuation: "NOT_USED_OR_ACCESSED"
+        new_claim: "NO_NEW_CLAIM"
+      governance_timebox:
+        remaining_candidate: "OW2-PROMO-CAND-002 / OW2-KNOW-014"
+        after_candidate: "One short closeout; resume separate Lovense local diagnostic POC"
+      next_turn:
+        run: 2
+        cycle: 96
+        turn: 26
+        stage: "8 of 9 — Promotion candidate processing"
+        issue: "OW2-PROMO-CAND-002 / OW2-KNOW-014"
+        pointer: "OW2-PTR-GOV-010"
+        action: "Run independent current blocker preflight; assess candidate 002 only; then close governance and hand off to the Lovense POC"
+  
