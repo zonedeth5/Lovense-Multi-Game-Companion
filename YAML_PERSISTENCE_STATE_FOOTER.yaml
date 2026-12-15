@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 101
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 101 / Turn 2 — User-directed pivot to one feature at a time; establish canonical feature I/O contract and translation adapter"
-  status: "SINGLE_FEATURE_MODE_ACTIVE; CANONICAL_FEATURE_IO_STANDARD_V0.1_RECORDED; ALL_THREE_WORKER_INSTRUCTIONS_AND_AUTOMATIONS_UPDATED; OW2_KNOW_018_RECORDED; ADAPT_OW2_023_PROPOSED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS"
+  cycle: 102
+  turn: "3"
+  current_step: "Run 2 / Global Cycle 102 / Turn 3 — Stage 2 orthogonal research for CANONICAL-FEATURE-IO-001; Croissant 1.1 manifest boundary and project-owned canonical feature/result contract"
+  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_2_RESEARCH_COMPLETE; OW2_SRC_061_REGISTERED; OW2_KNOW_019_RECORDED; ADAPT_OW2_024_PROPOSED; ISSUE_POINTER_AND_PREFLIGHT_RECORDED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION_OR_TESTS"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 1
-    current_stage_title: "State extraction and governance initialization for CANONICAL-FEATURE-IO-001"
-    stage_status: "USER_PIVOT_RECORDED; SINGLE_FEATURE_MODE_ACTIVE; CANONICAL_IO_STANDARD_V0.1_RECORDED; STAGE_1_COMPLETE; NO_IMPLEMENTATION_OR_TESTS"
-    stage_position: "1 of 9"
+    current_stage: 2
+    current_stage_title: "Orthogonal concept research for CANONICAL-FEATURE-IO-001"
+    stage_status: "STAGE_2_COMPLETE; CROISSANT_1_1_OUTER_MANIFEST_BOUNDARY_DERIVED; OW2_KNOW_019_RECORDED; ADAPT_OW2_024_PROPOSED; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "2 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 2
-    next_stage_title: "Orthogonal concept research for CANONICAL-FEATURE-IO-001"
+    next_stage: 3
+    next_stage_title: "Mathematical decomposition of dataset-manifest, canonical-record, algorithm-input, and result contracts"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "CANONICAL-FEATURE-IO-001; first active feature is the canonical feature I/O contract and one representative translation adapter"
-    claim_status: "OW2-KNOW-018_RECORDED; ADAPT-OW2-023_PROPOSED; NOT_PROMOTED"
-    claim_record: "OW2-KNOW-018; canonical feature records separate source evidence, model inputs, targets, and algorithm results"
+    claim_status: "OW2-KNOW-019_RECORDED; ADAPT-OW2-024_PROPOSED; NOT_PROMOTED"
+    claim_record: "OW2-KNOW-019; dataset metadata interoperability and algorithm-facing feature I/O are separate contracts"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -98,10 +98,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: CANONICAL-FEATURE-IO-001; define and validate the canonical feature I/O schema and one representative adapter; one feature at a time; Colab execution blocked pending connected controller; no code/tests yet"
+    module_current_task: "MOD-OW2 / Worker03: CANONICAL-FEATURE-IO-001; Stage 2 research complete; Croissant 1.1 is an optional outer dataset manifest, separate from the project-owned canonical feature/result schema and algorithm projection; no implementation/tests"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 2 of 9 — Orthogonal concept research for CANONICAL-FEATURE-IO-001; inspect one full-text source on schema interoperability, feature representation, or training-data leakage; no unrelated feature implementation"
+    module_next_task: "Stage 3 of 9 — Formal decomposition of dataset manifest, canonical feature record, algorithm-input projection, and canonical result; define target noninterference and group/split invariants; no implementation"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -4715,3 +4715,79 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
     next_turn:
       stage: 2
       action: "Inspect one full-text source on schema interoperability, feature representation, or training-data leakage; derive testable requirements for CANONICAL-FEATURE-IO-001 only; no unrelated feature implementation."
+
+
+  run_2_global_cycle_102_turn_3:
+    task_id: "CANONICAL-FEATURE-IO-001"
+    worker: "Checklist Worker 03 / MOD-OW2"
+    stage: "2 of 9 — Orthogonal concept research"
+    status: "COMPLETE; EXTERNAL_SOURCE_REVIEWED; OW2_KNOW_019_RECORDED; ADAPT_OW2_024_PROPOSED; NO_IMPLEMENTATION_OR_TESTS"
+    branch: "community-development"
+    preflight:
+      pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+      branch_head: "UNKNOWN; branch ref confirmed but head SHA not exposed"
+      blocker_review: "BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 CONSTRAINS future real/private data, training, empirical transfer, and production claims"
+      decision: "PROCEED_WITH_LIMITS; research and design derivation only"
+      timing_deviation: "Initial external source discovery preceded pointer registration; pointer and full blocker review recorded before project-specific adaptation and repository writes"
+    research:
+      paper: "Akhtar et al., Croissant: A Metadata Format for ML-Ready Datasets; arXiv:2403.19546; NeurIPS 2024 Datasets and Benchmarks Track; DOI 10.52202/079017-2610; full text inspected"
+      current_specification: "Croissant 1.1; published 2026-01-29; official specification and MLCommons overview inspected"
+      main_derivation: "Croissant 1.1 is an optional outer dataset-manifest/interchange layer; project-owned canonical feature records, allowlisted algorithm inputs, separate target channel, and canonical result records remain distinct"
+      source_id: "OW2-SRC-061"
+      claim_id: "OW2-KNOW-019"
+      adaptation_id: "ADAPT-OW2-024"
+    artifacts:
+      research_note:
+        path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE2-CROISSANT-INTEROPERABILITY-2026-12-15.md"
+        commit: "54a0bc4b499e0b9b5a109b8e416d688ffbc8db38"
+        status: "CREATED"
+      source_register:
+        path: "modules/overwatch-2/sources/SOURCE_REGISTER.md"
+        commit: "a6d0e88f73339f599339ae1ceaf1ba66d828d161"
+        blob: "4aadb6ffed941487fd3f3855f0bcc8a56a25e78f"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      knowledge_ledger:
+        path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+        commit: "9ded0b6e96d4aa327798e1a97a41dc8efa9aed3d"
+        blob: "a4b1162a3e8aaa4417748e3fcd93b32080bdd5c6"
+        status: "OW2-KNOW-019_EXACT_FETCHBACK_VERIFIED; UNPROMOTED"
+      adaptation_ledger:
+        path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+        commit: "80b8e47a35a6adb03b3dc6037e4218e854701ad0"
+        blob: "5ed9caad5cab4639f692c6fa9141f19a43a18da4"
+        status: "ADAPT-OW2-024_EXACT_FETCHBACK_VERIFIED; PROPOSED"
+      issue_pointer:
+        path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+        commit: "33b0d876dce5843b1e569a6ff526715420f4142c"
+        blob: "45587285212447b2ab91bc7c9627a9811b6b1863"
+        status: "POINTER_AND_PREFLIGHT_EXACT_FETCHBACK_VERIFIED"
+      architecture_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        commit: "bde969cf045a3c8e128b7461f11ed95029e7a34b"
+        blob: "8824bf5a47cfdf03a0c4f0da9c060a6418f24d6b"
+        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW"
+      task_handoff:
+        path: "modules/overwatch-2/TASK_HANDOFF.md"
+        commit: "eebde7088e2ee067beeb25a912b88c97753b9737"
+        blob: "5a46766bfb76316aaac9270781346c5508672ee0"
+        status: "STAGE_2_HANDOFF_EXACT_FETCHBACK_VERIFIED"
+      checklist:
+        path: "modules/overwatch-2/WORK_CHECKLIST.md"
+        commit: "e1fe9f3e545833f5546fe57dbf98113db1df3994"
+        blob: "629d2b29a8ed8e002fe717526ecb9aeb1530cc2f"
+        audit: "PASS_WITH_OPEN_WORK; 75 rows; 23 checked; 52 open; 27 child rows; 0 duplicate/missing/orphan IDs; 0 checked parents with open descendants"
+    execution:
+      schema_implementation: "NOT_RUN"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      colab: "BLOCKED_NO_CONNECTED_CONTROLLER"
+      gpu_runtime: "NOT_ACCESSED"
+      dataset_ingestion_training: "NOT_RUN"
+      production_code: "UNCHANGED"
+      windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+      measured_overhead: "NOT_MEASURED"
+      evidence: "EXTERNAL + DERIVATION + STATIC_REVIEW"
+    next_turn:
+      stage: 3
+      action: "Formally decompose the dataset-manifest, canonical feature record, allowlisted algorithm-input projection, and canonical result contracts; define target noninterference and group/split invariants; no implementation."
