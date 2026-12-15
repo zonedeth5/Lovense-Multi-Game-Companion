@@ -1175,3 +1175,13 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** Documentation and task-prompt updates only; no code, tests, CI, benchmark, model, real/private dataset, Windows, live game/provider/account/network, bridge, device, or actuation used. Rights remain UNKNOWN / DEFERRED / RESEARCH_ONLY where previously recorded.
 - **Architecture overhead:** Static design only. A direct/offline adapter is preferred; no extra production runtime hop is required by the proposal. Runtime, memory, latency, schema-validation cost, and review burden NOT_MEASURED.
 - **Next bounded action:** Stage 2 orthogonal research for CANONICAL-FEATURE-IO-001; inspect one full-text source on schema interoperability, feature representation, or training-data leakage and derive only testable requirements. Do not start unrelated feature implementations.
+
+
+### Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C101-T2
+
+- **Checklist blob:** 182baafccfefb94f21a89366380785431c7cbd62 (read-only audit; no checkbox mutation).
+- **Scope:** Entire active checkbox tree from Tier 1 through the boundary immediately before Per-item record.
+- **Rows:** 75 total; 23 checked; 52 open; 27 child rows.
+- **Integrity:** 0 missing IDs; 0 duplicate IDs; 0 orphan children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK. Structural integrity only; no semantic acceptance or feature-completion claim.
+- **Next:** Stage 2 orthogonal research for CANONICAL-FEATURE-IO-001.
