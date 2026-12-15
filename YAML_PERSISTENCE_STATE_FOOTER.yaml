@@ -102,9 +102,9 @@ yaml_persistence_state_footer:
   next_turn:
     run: 2
     cycle: 96
-    turn: "2"
-    task_id: "OW2-PAIR-001.b"
-    title: "Build a synthetic source-group, duplicate-family, and cross-version leakage validator before split assignment or temporal grouping."
+    turn: "3"
+    task_id: "OW2-PAIR-001.c"
+    title: "Add adversarial semantic-state and lineage consistency checks between the draft provenance envelope and source-group audit using synthetic fixtures only."
     status: "READY"
     constraint: "Use synthetic fixtures only; preserve unknown and conflicting provenance; never infer source independence from path or hashes alone; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
 
