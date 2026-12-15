@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "9"
-  current_step: "Run 2 / Global Cycle 96 / Turn 9 — Stage 2 of 9: orthogonal concept research; OW2-PAIR-001.f"
-  status: "STAGE_2_ORTHOGONAL_CONCEPT_RESEARCH_COMPLETE; OW2_KNOW_009_APPENDED_AND_FETCHBACK_VERIFIED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
+  turn: "10"
+  current_step: "Run 2 / Global Cycle 96 / Turn 10 — Stage 3 of 9: mathematical decomposition; OW2-PAIR-001.f"
+  status: "STAGE_3_MATHEMATICAL_DECOMPOSITION_COMPLETE; OW2_KNOW_010_APPENDED; MATCHING_OBJECTIVE_COUNTEREXAMPLE_DERIVED; FIVE_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "Orthogonal concept research"
+    current_stage: 3
+    current_stage_title: "Mathematical decomposition"
     stage_status: "COMPLETE"
-    stage_position: "2 of 9"
+    stage_position: "3 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Mathematical decomposition"
+    next_stage: 4
+    next_stage_title: "Objective-comparison test design"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -72,16 +72,16 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 9: numbered Stage 2 orthogonal concept research complete for OW2-PAIR-001.f; external literature claim OW2-KNOW-009 appended; no implementation or tests this turn."
+    current_task: "Run 2 / Global Cycle 96 / Turn 10: numbered Stage 3 mathematical decomposition complete for OW2-PAIR-001.f; OW2-KNOW-010 appended; no implementation or tests this turn."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
-    current_knowledge_claim: "OW2-KNOW-009; SOURCE_REVIEWED; UNPROMOTED; PROJECT_TRANSFER_UNVERIFIED"
+    current_knowledge_claim: "OW2-KNOW-010; DERIVED; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
     module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.d draft validators/TEMP-A and .e combined adversarial integration suite synthetically checked; .f event-level evaluator remains CLAIMED; Stage 2 literature review completed; pair acceptance and production integration remain open; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 3 of 9 — mathematical decomposition for OW2-PAIR-001.f: formalize one-to-one interval matching constraints and construct a counterexample separating maximum-cardinality-then-IoU from pure IoU maximization; no implementation or tests"
+    module_next_task: "Stage 4 of 9 — objective-comparison test design for OW2-PAIR-001.f: construct matched synthetic fixtures for maximum-cardinality, maximum-total-IoU, and lexicographic objectives; verify the derived counterexample; no evaluator changes or winner selection"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -3135,3 +3135,38 @@ parallel_manual_public_evidence_continuation:
     sequencing_reconciliation: "This was a manual parallel implementation while OW2-PAIR-001.f was claimed in the nine-stage Turn 8 workflow. Stage 2 orthogonal-concept research has since completed as OW2-KNOW-009. The current numbered workflow remains Turn 9 / Stage 2 complete; Stage 3 mathematical decomposition is next. This implementation does not complete or bypass Stage 3."
     governance_readback: "Claim, index, knowledge ledger, process ledger, architecture audit, checklist, handoff, code, tests, workflow, and README fetched back and content-checked before footer synchronization."
     local_or_live_execution: "NOT_PERFORMED; no private data, Windows, game/client/provider/account/network/process, bridge, device, training, or production validation"
+
+
+  run_2_global_cycle_96_turn_10:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-010"
+    status: "STAGE_3_MATHEMATICAL_DECOMPOSITION_COMPLETE; UNPROMOTED"
+    artifacts:
+      matching_objective_note: "modules/overwatch-2/experiments/OW2-PAIR-001-F-MATCHING-OBJECTIVES-2026-12-15.md"
+      knowledge_ledger: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md; OW2-KNOW-010"
+      process_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; PI-2026-12-15-OW2-005"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; ARCH-AUDIT-2026-12-15-OW2-C96-T10"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-C96-T10; PASS_WITH_OPEN_WORK; 45 active rows, 12 checked, 33 open; zero duplicate IDs, orphan children, or checked parents with open descendants"
+    mathematical_result:
+      current_baseline: "maximum-cardinality matching over threshold-qualified edges"
+      comparator: "maximum-total-IoU matching with unmatched vertices permitted"
+      third_objective: "lexicographic maximum-cardinality then maximum total IoU"
+      counterexample: "tau=0.10; P1=[100,200), P2=[30,130), T1=[105,205), T2=[180,280); cardinality objective yields 2 matches; total-IoU objective yields 1"
+    verification:
+      derivation: "HAND_DERIVED_RATIONAL_INTERVALS; NOT_EXECUTABLE_TEST"
+      implementation: "NOT_CHANGED"
+      tests: "NOT_RUN"
+      real_data: "NOT_USED"
+      windows: "NOT_RUN"
+      live_game_provider_account_network: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+      runtime_performance: "NOT_MEASURED"
+    process_improvement:
+      candidate: "PI-2026-12-15-OW2-005; explicit objective/constraints/unmatched policy separation"
+      status: "PROPOSED_NOT_PROMOTED"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    next_turn:
+      stage: 4
+      title: "Objective-comparison test design"
+      action: "Construct matched synthetic fixtures for maximum-cardinality, maximum-total-IoU, and lexicographic matching; independently verify the counterexample; do not modify evaluator or select a winner."
