@@ -1021,3 +1021,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Limits:** No implementation, tests, CI, benchmark, real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation operation. Rights/live-use and annotation truth gates remain unchanged.
 - **Goal lock:** Module/task goal, scope, objective candidates, and acceptance criteria remain IMMUTABLE until MOD-OW2 completion; at completion ask the user whether to retain or revise.
 - **Next bounded action:** User reviews the plan, especially the proposed 6x6 cap, and explicitly approves or requests revisions. Do not implement before that review.
+
+
+## Run 2 / Global Cycle 96 / Turn 20 — Stage 8 of 9: implementation-plan review correction
+
+- **User selection:** Option 1 — shared validated-graph boundary across objective solvers. Scope is the isolated matching-objective oracle only: one immutable graph is validated/canonicalized once and passed identically to MC, MT, and LC. Production evaluator and runtime remain out of scope.
+- **Repository reconciliation:** Turn 19 plan, adaptation, knowledge disposition, architecture audit, checklist audit, and footer were already persisted by a parallel worker. Preserved those records; no duplicate plan or audit IDs created.
+- **Plan review correction:** The first plan draft allowed threshold tau=0, contradicting adversarial finding A1. Corrected the plan to require exact Fraction with 0 < tau <= 1 and reject zero, negative, >1, and float inputs. Added explicit stable-ID-only final tie semantics, prevented hidden cardinality tie-breaking for MT, and added optimal-matching multiplicity to ObjectiveResult.
+- **Plan artifact:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; correction commit 6b7f7f8dda6372ab5a423793a4e21acd1ddec0a7; exact readback blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8.
+- **Open review item:** Proposed 6x6 exhaustive-search cap (13,327 maximum partial matchings) remains a plan-level proposal only; not a measured runtime bound and requires user approval before implementation.
+- **Plan state:** USER_REVIEW_PENDING; implementation not started. No tests, CI, benchmark, or production changes.
+- **Knowledge:** NO_NEW_CLAIM; existing OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Safety:** No real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation operation. Rights/live-use and annotation truth gates unchanged.
+- **Next bounded action:** User reviews and approves or requests revisions to the corrected plan, including the 6x6 cap. Do not implement before explicit plan approval.
