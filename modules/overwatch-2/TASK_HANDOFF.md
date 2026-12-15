@@ -716,3 +716,14 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Safety: no network upload, no game/account/bridge/device operation, no training.
 - Blockers: CI result pending; Windows PowerShell not run; private 47/48-class export not supplied; full audit CSV/JSON remain identifying and must not be shared without review.
 - Next step: inspect exact Actions run and job logs; repair any reproducible defect; only then promote the synthetic telemetry contract.
+
+
+## User-authorized focus-pair handoff — 2026-12-14
+
+- **Worker assignment:** Checklist Worker 03 / Automation_f1d88319d0bc81918eebea3a307973c8 owns Overwatch 2 only for this focus period.
+- **Active pair:** OW2-EXP-001.f3 dataset/annotation source-group and label-semantics integrity; OW2-EXP-001.f4 temporal event grouping and event-level evaluation.
+- **Pair relationship:** provenance/label/source-group integrity is an upstream admission gate for temporal grouping; grouping and metrics must expose duplicate/source leakage, uncertain labels, missing labels, and temporal-boundary ambiguity rather than masking them.
+- **Current baseline:** prior handoff reports synthetic audit work through v0.5, repository CI 17/17 and Python compilation PASS at the recorded commit; Windows and private real-data validation remain NOT_RUN/BLOCKED. Training remains blocked.
+- **Knowledge ledger:** ledgers/KNOWLEDGE_APPLICATION_LEDGER.md initialized; no claim ingested this initialization turn. Worker 03 adds one source/knowledge claim or explicit NO_NEW_CLAIM per completed turn.
+- **Next bounded task:** OW2-PAIR-001.a — define the canonical provenance/label record contract consumed by both the f3 audit and f4 temporal grouping, using synthetic records only. Preserve existing dataset blockers and privacy rules.
+- **Safety/policy:** no live game/account/provider operation, no device actuation, no private dataset use absent user-provided/authorized inputs, no hidden/tactical information, and no permission inferred.
