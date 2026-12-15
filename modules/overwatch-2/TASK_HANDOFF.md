@@ -727,3 +727,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Knowledge ledger:** ledgers/KNOWLEDGE_APPLICATION_LEDGER.md initialized; no claim ingested this initialization turn. Worker 03 adds one source/knowledge claim or explicit NO_NEW_CLAIM per completed turn.
 - **Next bounded task:** OW2-PAIR-001.a — define the canonical provenance/label record contract consumed by both the f3 audit and f4 temporal grouping, using synthetic records only. Preserve existing dataset blockers and privacy rules.
 - **Safety/policy:** no live game/account/provider operation, no device actuation, no private dataset use absent user-provided/authorized inputs, no hidden/tactical information, and no permission inferred.
+
+## Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 1 — OW2-PAIR-001.a synthetic contract prototype
+
+- **Claimant:** ChatGPT inline continuation; manual continuation, not a scheduled Worker03 process.
+- **Claim:** OW2-KNOW-001.
+- **Bounded result:** Added an offline-only draft-envelope validator, two synthetic fixture records, focused prototype tests, and CI compilation coverage.
+- **Evidence:** workflow run 49458457193; job 152248849190; SUCCESS on commit 0f8082d3665af6f25d2be6543ea45b20eedca275. Earlier sequential runs 49458325231, 49458449154, and 49458452668 also completed SUCCESS.
+- **Scope qualification:** The validator is a draft POC, not the production canonical schema, not wired into the production f3 audit, and not an f4 temporal grouper. It computes a conservative eligibility gate only.
+- **Observed invariant:** Structural validity does not imply temporal eligibility. Eligibility requires verified provenance, a source-group ID, REVIEWED_CONFIRMED semantic status, and an explicit valid timebase/source-clock/frame-or-timestamp reference.
+- **Limitations:** No exact test count was extracted from CI logs; no Windows/PowerShell execution, private dataset, real data, game/client/provider/account/network, bridge, device, training, performance benchmark, or publisher-policy validation.
+- **Next bounded task:** OW2-PAIR-001.b — build a separate synthetic source-group/duplicate/cross-version validator; preserve this draft POC and keep production integration blocked pending full contract review.
+- **Process improvement:** NONE this turn. User restricted process improvements to immediately preceding-turn information; that prior turn supplied no new implementation evidence from which to derive a process change.
