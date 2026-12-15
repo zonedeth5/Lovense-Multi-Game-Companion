@@ -1273,3 +1273,14 @@ Cycle 49's NOT_RUN/BLOCKED status is superseded by successful exact-commit GitHu
 - **Persistence:** artifact commit 09ef327c5fe3747b9fad7486a9728f56c33c2091; source-register commit e6c90cc6a1fa84be8e87ebd5d2ec7aeb6f696c86; checklist commit a986c01b60fb2920d7d883170f51c6bd51cd0080; queue disposition commit recorded in root footer after exact fetch-back; handoff commit d4019badbe94d8dceb2a132acf83989c78fa9745; process ledger commit fc8c3fdc6f8853cace562d4573294571cb184ff2; architecture audit commit f69ceeb7534ee2b7658bd1c9af3d5a993c373e51; module governance commit 241e3e672fce695669b1dc6f77bb991b2469c2a6.
 - **Evidence:** EXTERNAL + repository OBSERVATION + DERIVATION. Feature implementation/tests, provider subscription/payload capture, current BR map observation, UI/runtime, policy, and live validation NOT_RUN. Rights UNKNOWN / DEFERRED; no clearance inferred.
 - **Next:** continue FTNZB-FEAT-002 only after design/contract scope is established; no collection behavior or implementation inferred from this inventory.
+
+
+### FTNZB-FEAT-002-CONTEXT-CONTRACT-DESIGN-001 claim — Run 2 / Global Cycle 92 / Turn 1
+
+- **Claimant/run:** Unified Checklist Worker; manual continuation in ChatGPT; authenticated GitHub identity `zonedeth5`; scheduled automation identity UNKNOWN / NOT_ASSERTED (not impersonating Worker 01, 02, or 03).
+- **Timestamp:** 2026-12-14T20:05:52-05:00.
+- **Parent checklist item:** FTNZB-FEAT-002 — Mode/playlist/map context.
+- **Bounded child:** FTNZB-FEAT-002.b — write the minimal context-contract design document reflecting the user's explicit approval of approach 1; no implementation, parser, collection, or runtime behavior.
+- **Dependencies:** FTNZB-FEAT-002.a source inventory; FTNZB-ARCH-003 normalized envelope; FTNZB-ARCH-004 mode authority; user approval of strict-minimal approach received in this conversation.
+- **Acceptance:** design document specifies only source-backed fields and their authority, freshness/generation, exact playlist fallback, unknown/conflict abstention, privacy exclusions, non-routable nature, no duplicate lifecycle/provenance authority, versioning, and offline test cases; includes alternatives considered and rationale; exact GitHub readback. No code or live operation. Design approval remains a separate gate before implementation planning.
+- **Status at claim:** CLAIMED for design-document slice only; parent FEAT-002 remains OPEN.
