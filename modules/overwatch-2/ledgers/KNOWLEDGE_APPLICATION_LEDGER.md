@@ -346,3 +346,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Adaptation:** ADAPT-OW2-020; PROPOSED, NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED. Candidate schema and synthetic boundary tests require a separate task.
 - **Acceptance tests (future):** candidate relation survives f3→f4 composition; cannot alter source-group/split IDs or positive label status; carries method revision/score/threshold/evidence; uncertain/unknown candidate abstains; input permutation does not change relation identity.
 - **Status:** UNPROMOTED; literature-derived design claim only; no empirical OW2 validation.
+
+
+### OW2-KNOW-016 — Perceptual-neighbor candidates must remain a non-authoritative relation
+
+- **Origin:** Run 2 / Global Cycle 100 / Overwatch Module Cycle 98 / Turn 1; OW2-PAIR-001.e; Stage 3 formal decomposition.
+- **Claim:** A visual similarity candidate should be represented as a provenance-bearing relation between immutable asset IDs, with method/revision, score semantics, threshold policy, transform assumptions, evidence pointer, and explicit review state. It must not itself alter source-group/split identity, annotation admission, temporal coordinates, or event identity.
+- **Evidence class:** DERIVATION, informed by EXTERNAL OW2-KNOW-015 and OBSERVATION of the existing composed f3/f4 call path.
+- **Formal artifact:** `modules/overwatch-2/research/OW2-PAIR-001-E-STAGE3-RELATION-CONTRACT.md`.
+- **Assumptions:** Asset IDs are immutable and existing source-group/split/semantic audits remain authoritative. Scores are only interpretable under their declared method/revision and score direction.
+- **Uncertainty:** The utility, detector accuracy, suitable score calibration, thresholds, storage costs, and review burden on OW2 assets are unknown.
+- **Falsifiers:** Candidate metadata changes f3 admission, source-group/split identity, labels, f4 temporal grouping, or event identity; or candidate provenance is lost through composition.
+- **I/P/V/E:** I=Stage 2 full-text leakage research + static call-path review; P=typed non-authoritative relation; V=NOT_RUN; E=DERIVATION + EXTERNAL + OBSERVATION.
+- **Adaptation:** ADAPT-OW2-021; proposed schema/invariants only, not implemented or promoted.
+- **Future synthetic tests:** canonical pair ordering; no self-edge; unknown/non-finite abstention; method-revision isolation; review transition provenance; split/group non-mutation; f3→f4 metadata preservation; no temporal/event inference.
+- **Status:** UNPROMOTED; design-only; no empirical OW2 validation.
