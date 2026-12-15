@@ -104,3 +104,17 @@ Stage 3 of 9 — mathematically decompose the strict policy predicate and negati
 - **Execution:** No code changes, tests, Windows execution, DNS/TCP/TLS request, HTTP/API request, account/game/provider/bridge/device access, or actuation.
 - **Evidence:** DERIVATION + STATIC_REVIEW. Research mapping remains external-domain analogy plus project derivation; target runtime remains unverified.
 - **Next:** Stage 4 of 9 — adversarial challenge of the state model; no production code or endpoint request.
+
+
+## Run 2 / Global Cycle 98 / Turn 33 — Stage 4 of 9: adversarial challenge
+
+- **Turn-open compliance:** Current STATE_CONSTITUTION.md v1.3, FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1, ATOMIC_READ_MAP.md, process ledger, task handoff, implementation checklist, Stage 3 model, and canonical footer fetched. Protected foundation unchanged.
+- **Issue preflight:** TASK-POC-TLS-001 pointer OW2-PTR-TASK-POC-TLS-001 retained; prior blocker scan showed all six OW2 blockers NOT_RELEVANT to this isolated TLS POC review. PROCEED_WITH_LIMITS for offline design review only.
+- **Challenge:** Enumerated None, each defined non-zero flag, all defined combinations, unknown non-zero bit, negative/invalid representation, and callback-not-invoked case. Challenged negative-control false positives from DNS/TCP/timeout/protocol failure, missing callback evidence, wrong error cause, callback/handshake exception split, certificate variation, and aggregate UI status.
+- **Result:** Stage 3 model logically survives. Preserve callback Boolean, raw flags, callback-invoked state, certificate presence/metadata, handshake result, and stage of failure independently. Mismatch plus chain errors may satisfy the negative hostname-control expectation only when mismatch is captured; preserve all causes. Positive and negative controls remain independent.
+- **Artifact:** poc/tls-diagnostic/research/TLS-ADVERSARIAL-STATE-CHALLENGE-2026-12-15.md.
+- **Process review:** One relevant file reviewed; NO_NEW_ADAPTATION because this work refines the existing ADAPT-TLS-001 acceptance cases rather than introducing a distinct process adaptation. 1% target; actual compute NOT_MEASURED.
+- **Claim intake:** Reused TLS-ORTHO-001 lineage; NO_NEW_EXTERNAL_CLAIM. Evidence class DERIVATION + STATIC_REVIEW.
+- **Architecture:** Static only; no runtime path changed; runtime overhead NOT_MEASURED.
+- **Execution/safety:** No code/tests/Windows execution, DNS/TCP/TLS endpoint request, HTTP/API request, account/game/bridge/device access, or actuation.
+- **Next:** Stage 5 of 9 — define test-first acceptance matrix and injectable seams. No production code or endpoint request.
