@@ -49,7 +49,9 @@
         "minimum 720p",
         "one match per analysis run"
       ],
-      "applicability": "Legacy Overwatch/OWL prior art; current OW2 patch and UI compatibility not established."
+      "applicability": "Legacy Overwatch/OWL prior art; current OW2 patch and UI compatibility not established.",
+      "license_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "license_verified": "GNU GPL version 3 text fetched from repository LICENSE"
     },
     {
       "source_id": "SRC-OW2-PUB-004",
