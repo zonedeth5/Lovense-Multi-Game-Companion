@@ -6,3 +6,4 @@ Append-only index of manual continuation claims where the large shared task queu
 |---|---|---|---|---|
 | CLAIM-OW2-PAIR-001-B-CLI-R2-C96-T4 | OW2-PAIR-001.b shared-launcher CLI compatibility repair | Run 2 / Global Cycle 96 / Turn 4 | COMPLETE_FOR_SYNTHETIC_CLI_POC | [Claim record](CLAIM-OW2-PAIR-001-B-CLI-R2-C96-T4.md) |
 | CLAIM-OW2-PAIR-001-C-R2-C96-T3 | OW2-PAIR-001.c semantic-state and lineage consistency audit | Run 2 / Global Cycle 96 / Turn 3 | PARTIALLY_COMPLETE | [Claim record](CLAIM-OW2-PAIR-001-C-R2-C96-T3.md) |
+| CLAIM-OW2-FEAT-EXP-001-R2-C96-T5 | OW2-FEAT-EXP-001 design-only approach register | Run 2 / Global Cycle 96 / Turn 5 | CLAIMED | [Claim record](CLAIM-OW2-FEAT-EXP-001-R2-C96-T5.md) |
