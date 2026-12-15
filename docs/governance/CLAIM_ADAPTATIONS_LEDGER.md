@@ -423,3 +423,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Alternative retained:** direct feature-specific typed interfaces with offline conversion to the canonical record, rather than a runtime generic middleware layer.
 - **Risks/falsifiers:** generic abstraction loses domain semantics, introduces unnecessary runtime cost, or forces fields with no valid meaning. If so, narrow the canonical core and retain domain-specific extension fields.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+## ADAPT-OW2-024 — Croissant dataset manifest mapped to a separate canonical feature I/O contract
+
+- **Origin:** Run 2 / Global Cycle 102 / Overwatch Module Cycle 101 / Turn 3; CANONICAL-FEATURE-IO-001 Stage 2.
+- **Source claim:** OW2-KNOW-019.
+- **Target:** The first project-owned canonical feature I/O schema and one representative Overwatch 2 translation adapter.
+- **Proposal:** Evaluate Croissant 1.1 as an optional outer dataset manifest for dataset/resource/RecordSet/Field semantics, split declarations, provenance, and usage-policy references. Keep the project's canonical feature instance and canonical algorithm result as separately versioned project contracts. The adapter maps declared Croissant Field IDs and semantic types into canonical fields through an explicit mapping table; it must not guess from field names.
+- **Separation invariants:** (1) source evidence and original values remain separate from normalized feature values; (2) targets/labels remain a distinct channel; (3) inference-input projection is an explicit allowlist and is invariant to target-only changes; (4) group identity and split assignment remain distinct and leakage constraints are checked separately; (5) unit/time/coordinate conversions are explicit, named, versioned transforms; (6) unknown/malformed mappings abstain or reject; (7) canonical result records link to input digest, adapter/algorithm/config identity, and uncertainty/status.
+- **Implementation boundary:** One representative feature only. Prefer a direct/offline mapping adapter; do not introduce a runtime middleware hop unless measured need justifies it. No Colab, training, or data ingestion until a connected authorized controller and exact authorized dataset are verified.
+- **Acceptance design:** Validate Croissant conformance version and Field references; map a synthetic sample; test target noninterference and separate training projection; enforce group-disjoint splits; verify unknown-field and unit-conversion behavior; check deterministic adapter outputs and result-to-input lineage; preserve raw fixtures and exact versions.
+- **Alternatives retained:** (A) use Croissant 1.1 only as a dataset manifest with a separate project JSON Schema for per-record feature/result; (B) use a narrower module-specific manifest if Croissant mapping adds complexity without interoperability benefit. Do not select until the Stage 3 formal contract and representative feature are specified.
+- **Risks/falsifiers:** Croissant mapping duplicates/contradicts the project schema; feature semantics are lost; target fields leak into inference input; group/split provenance is erased; generic abstraction forces meaningless nulls; or adapter overhead is unnecessary.
+- **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW. No code, tests, CI, Colab, model, dataset, training, or runtime validation.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
