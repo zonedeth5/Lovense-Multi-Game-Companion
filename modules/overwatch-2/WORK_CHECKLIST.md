@@ -101,6 +101,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [ ] OW2-GOV-010.a Maintain the stable-ID promotion-candidate register with lineage, scope, evidence gaps, counterevidence, and disposition.
   - [ ] OW2-GOV-010.b Assess exactly one candidate per dedicated bounded turn; promote only after every applicable gate passes and the explicit scope is recorded.
 
+- [ ] OW2-GOV-011 Mandatory issue-scoped blocker preflight before every work-entry path.
+  - [ ] OW2-GOV-011.a Assign and maintain stable atomic pointers from issue IDs to relevant blocker IDs and source evidence. Evidence: ledgers/ISSUE_BLOCKER_POINTERS.md.
+  - [ ] OW2-GOV-011.b Require a current blocker review receipt before work, and rerun after scope/owner/handoff/phase changes; unmapped issues use the fallback scan. Evidence: docs/governance/ATOMIC_READ_MAP.md and ledgers/ISSUE_BLOCKER_POINTERS.md.
+
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
@@ -697,3 +701,15 @@ Pair-level acceptance is conjunctive:
 - **New allocations:** OW2-GOV-009 blocker processing and OW2-GOV-010 promotion-candidate processing are present as separate unchecked parents with two child tasks each.
 - **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE. Static structure audit only; does not establish blocker resolution, promotion eligibility, implementation, tests, runtime behavior, or production readiness.
 - **Next:** Process OW2-BLK-003 in a dedicated blocker turn. Promotion assessment of OW2-PROMO-CAND-001 is a separate subsequent turn.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T23-ISSUE-PREFLIGHT
+
+- **Timing:** Second-to-last repository action for Turn 23. The issue-pointer registry, atomic read map, handoff, and architecture-overhead audit were written and exact-fetchback checked first. Root YAML footer update and exact fetchback are the final repository action.
+- **Scope:** Active checkbox tree before the Per-item record section; includes the new OW2-GOV-011 parent and its two dotted children.
+- **Prior baseline:** Turn 22 recorded 47 primary rows / 12 checked / 35 open; 72 total rows including dotted children / 23 checked / 49 open.
+- **Turn 23 additive rows:** OW2-GOV-011, OW2-GOV-011.a, OW2-GOV-011.b. No existing row or completion state changed.
+- **Reconciled counts:** 48 primary rows; 12 checked; 36 open; 74 total rows including dotted children; 23 total checked; 51 total open.
+- **Stable-ID integrity:** PASS by checklist-ID scan; no IDs intentionally reused. Exact duplicate/missing/orphan/parent-descendant machine validation: NOT_RUN in this connector-only turn.
+- **Result:** PASS_WITH_OPEN_WORK for additive structure and allocation; module remains NOT_COMPLETE. This is a static checklist review, not proof that future workers obey the gate or that mappings are empirically complete.
+- **Next:** Resolve the issue pointer and complete a blocker preflight before the next substantive OW2 work item.
