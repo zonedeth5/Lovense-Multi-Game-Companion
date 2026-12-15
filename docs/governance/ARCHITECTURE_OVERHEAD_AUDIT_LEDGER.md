@@ -1056,3 +1056,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** STATIC_REVIEW only; CPU, memory, latency, solver scaling, and maintenance time NOT_MEASURED.
 - **Evidence:** Existing USER_APPROVED_DESIGN + corrected PLAN; no implementation, tests, CI, benchmark, or empirical validation.
 - **Next:** User review/approval of the corrected plan and 6x6 cap; no implementation before explicit approval.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T21 — Exhaustive-oracle cap and gate-aware progress
+
+- **Scope:** OW2-PAIR-001.f isolated matching-objective oracle; Stage 8 plan-review gate; f3/f4 focus-pair continuity.
+- **Pipeline reviewed:** validated source-group/label records → TEMP-A grouping → event evaluator → admissible bipartite graph → MC/MT/LC exhaustive comparison oracle.
+- **Mathematical result:** For complete p×t bipartite graphs, the number of partial one-to-one matchings is Σ C(p,k)C(t,k)k!. Exact values for balanced graphs: 6×6=13,327; 7×7=130,922; 8×8=1,441,729. This is a count of candidate matchings, not recursive calls, runtime, or memory. Sparse graphs may have fewer candidates.
+- **Architecture disposition:** A pre-enumeration fail-closed guard is appropriate for an exhaustive synthetic oracle. The proposed 6×6 cap remains USER_REVIEW_PENDING and UNMEASURED; it must not be represented as a production limit. Alternatives (fixed vertex cap, deterministic search budget, or separate scalable solver) remain unselected.
+- **Code/state:** Existing exact-rational oracle was fetched and inspected; the new immutable graph boundary remains PLAN_ONLY. No code, tests, CI, benchmark, production evaluator, Windows bridge, device, or live path changed.
+- **Claim intake:** OW2-KNOW-014 appended to the module knowledge ledger; DERIVATION + STATIC_REVIEW; UNPROMOTED; no empirical validation. ADAPT-OW2-019 records the provisional guard alternatives.
+- **Process observation:** A pending approval should block only dependent work; independent claim intake, mathematical analysis, dependency reconciliation, and audits should continue. PI-2026-12-15-OW2-009 records this as a proposed module-local process improvement; benefit NOT_MEASURED.
+- **Checklist audit:** Current active checklist has 45 primary rows (12 checked, 33 open) and 66 total rows including dotted children (23 checked, 43 open). Structural integrity checks were not recomputed in this turn; prior recorded audit remains authoritative. No status changed.
+- **Overhead:** STATIC_REVIEW + DERIVATION only. CPU, memory, latency, search-node count, wall time, and maintenance overhead NOT_MEASURED.
+- **Next:** Reconcile dependency traceability for OW2-PAIR-001.f prerequisites .c, .d, and .e without changing their completion status; continue the f3/f4 connected path. Do not implement the matching boundary before plan approval.
