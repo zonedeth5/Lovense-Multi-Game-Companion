@@ -1001,3 +1001,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Reconciliation:** A concurrent footer entry reported 66 rows / 23 checked / 43 open under a scope labelled "Tier 1 through Tier 3 primary checklist". That count does not match the current primary checklist region defined above. Preserve the earlier record, but treat this reconciled count as authoritative for the explicitly bounded primary checkbox region until the differing scope is explained.
 - **Disposition:** Module remains NOT_COMPLETE. No checklist status changed.
 - **Limitations:** Static structural audit only; does not validate artifact semantics, runtime behavior, source truth, policy clearance, or test execution.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T13 — Dialectic synthesis of interval-matching objectives
+
+- **Timing:** Run 2 / Global Cycle 96 / Turn 13; Stage 6 of 9.
+- **Pipeline reviewed:** provenance/source-group/label admission (.a–.c) → TEMP-A interval grouping (.d) → event evaluator (.f) → shared admissible graph → MC/MT/LC objective alternatives → event and boundary metrics.
+- **Synthesis:** MC prioritizes event count; MT prioritizes total overlap and may return fewer matches; LC preserves maximum count then maximizes overlap. The Stage 3 counterexample demonstrates different TP/FP/FN from identical inputs. No evidence selects the correct product metric.
+- **Architecture disposition:** Preserve one validated/canonical admissible graph shared by isolated solvers. Keep source/label normalization upstream and common. Separate objective value, canonical selected representative, unmatched IDs, and matched-only boundary errors. No production architecture or solver change.
+- **Protocol reconciliation:** Governing ATOMIC_READ_MAP defines Stage 6 as Dialectic synthesis; Turn 12 handoff's suggested “Technical verification” is a sequencing conflict. Stage 4 verification remains partial and exact committed oracle execution NOT_RUN.
+- **Overhead:** No runtime layer, copy, polling, or transformation added. CPU, memory, p50/p95, latency, context, audit time, and solver scaling NOT_MEASURED.
+- **Risk:** Selecting an objective without independently supported event identity and metric priorities changes the semantics of TP/FP/FN. A solver-specific normalization path could produce divergent graphs.
+- **Evidence:** DERIVATION + SYNTHESIS; no tests or empirical event labels.
+- **Next:** Stage 7 claim certification; retain no-winner status and certify all limitations/provenance.
