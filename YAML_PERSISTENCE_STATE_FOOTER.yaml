@@ -3825,3 +3825,74 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       substep: "PROMOTION_CANDIDATE_PROCESSING"
       item: "OW2-PROMO-CAND-001 / OW2-KNOW-013"
       action: "Assess one candidate independently against the canonical promotion gate; do not promote unless every applicable gate passes."
+
+
+  run_2_global_cycle_96_turn_23:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation; issue-scoped blocker preflight controls"
+    status: "ATOMIC_ISSUE_POINTERS_ADDED; UNIVERSAL_PREFLIGHT_RULE_ADDED; CHECKLIST_AUDIT_RECORDED"
+    user_instruction: "Assign atomic pointers to specific issues and require a quick blocker review before work, regardless of work origin or direction."
+    issue_blocker_pointer_registry:
+      path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+      commit: "186e290aaa3b061b25b342af99a058625691fdf7"
+      blob: "1b3bf6c0e216efc018dbb5bbdd8ada000850c245"
+      mappings:
+        - "OW2-PAIR-001.f"
+        - "OW2-PAIR-001.c"
+        - "OW2-PAIR-001.d"
+        - "OW2-PAIR-001.e"
+        - "OW2-PAIR-001.f3"
+        - "OW2-PAIR-001.f4"
+        - "MatchingGraphInputBoundary plan/implementation"
+        - "read-only script result intake"
+        - "annotation/metrics/empirical evaluation"
+        - "OW2-GOV-009"
+        - "OW2-GOV-010"
+      rule: "Every issue resolves a stable pointer and reviews linked blockers before substantive work; unmapped issues require fallback scan."
+    universal_preflight:
+      status: "MANDATORY_PROCESS_RULE_ADDED"
+      applies_to: "User requests, queue/checklist assignments, scheduled/parallel workers, handoffs, discovered work, research, planning, implementation, and testing"
+      receipt_fields: "issue ID, pointer ID, latest branch head, blockers reviewed, status, relevance, evidence freshness, proceed/limited/hold decision, constraints"
+      rerun_triggers: "Scope change, handoff, worker/owner change, stale branch head, and transition into implementation/testing"
+      bypass: "NONE"
+      caveat: "Preflight does not close blockers, grant approval, establish rights, or authorize live operations."
+    governance:
+      atomic_read_map_commit: "0c19655a891c01eebedd5dd34c5f8f686dbca8fc"
+      atomic_read_map_blob: "a0f175e783afa4dfc974e9299385d966f55dc19c"
+      handoff_commit: "ef216e30f6db420852d7f540634597bada180cde"
+      handoff_blob: "d2f70a4c5dd7256047afcd0055d30dc8e7606e56"
+      architecture_audit_commit: "b42022a65314a54d475bfd1ce98b9d17eda046be"
+      architecture_audit_blob: "9837c194b8d3c9e32298defa068c7d0fafb6e829"
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "12e351586f9b45b86a191fb3ecc9457d565013f2"
+      blob: "1c1da80b5b33cea32032820b911bd378952ab406"
+      allocation: "OW2-GOV-011 with children .a and .b"
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T23-ISSUE-PREFLIGHT"
+      audit_result: "PASS_WITH_OPEN_WORK"
+      primary_rows: 48
+      primary_checked: 12
+      primary_open: 36
+      total_rows_including_dotted_children: 74
+      total_checked: 23
+      total_open: 51
+      duplicate_missing_or_orphan_machine_validation: "NOT_RUN"
+    execution:
+      blocker_resolved: 0
+      claim_promoted: 0
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      process_efficacy: "NOT_EMPIRICALLY_VALIDATED"
+    next_turn:
+      stage: 8
+      substep: "MANDATORY_ISSUE_PREFLIGHT_THEN_BLOCKER_PROCESSING"
+      issue: "OW2-PAIR-001.f / OW2-BLK-003"
+      action: "Resolve OW2-PTR-PAIR-001-F; review all six linked blockers against latest evidence; then process OW2-BLK-003 only. Do not assess a promotion candidate in the same turn."
+    following_turn:
+      stage: 8
+      substep: "PROMOTION_CANDIDATE_PROCESSING"
+      item: "OW2-PROMO-CAND-001 / OW2-KNOW-013"
+      action: "Run its own issue-pointer preflight, then assess one candidate independently."
