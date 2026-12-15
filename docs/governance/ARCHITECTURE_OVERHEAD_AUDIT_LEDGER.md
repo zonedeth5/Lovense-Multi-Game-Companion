@@ -1104,3 +1104,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Canonical checklist inspection corrected the downstream issue namespace: `OW2-EXP-001.f3` and `OW2-EXP-001.f4` are the dataset-family and temporal-grouping work items. `OW2-PAIR-001.c/.d/.e` are their synthetic prerequisite/integration chain. `OW2-PAIR-001.f` is event-level metric evaluation; matching-objective oracle work is separately named `OW2-MATCHING-ORACLE-001`.
 - Earlier F3/F4 pointer aliases are preserved but deprecated. Canonical pointer mappings were added; no checklist acceptance state changed.
 - This correction was made before final audit and footer persistence. It narrows the risk of future preflight routing errors caused by similar-looking issue IDs.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T25 — promotion candidate 001
+
+- **Scope:** OW2-KNOW-013 promotion-gate review and its evidence path only.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, or compute profiling performed.
+- **Static observation:** Existing certification, knowledge ledger, candidate register, promoted-claims gate, blocker register, and issue-pointer registry provide distinct roles, but require repeated cross-file fetches to reconcile the same claim state. This is a static navigation cost, not a measured runtime or user-time estimate.
+- **Minimal improvement:** Keep one canonical candidate disposition record in the promotion register and link to it from the knowledge ledger/handoff; do not duplicate full gate analysis across files. The Turn 25 update follows that rule at summary level.
+- **Risk/limitation:** No files were removed or consolidated; existing provenance and historical records remain preserved. No claim of measured efficiency improvement.
+- **Evidence class:** STATIC_REVIEW; no new scientific claim.
