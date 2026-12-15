@@ -2631,7 +2631,7 @@ yaml_persistence_state_footer:
       process_improvement: "NONE; preceding turn supplied no new implementation evidence eligible under user's restriction"
     verification:
       exact_github_fetchback: "PASS for code, tests, fixture, workflow, README, handoff, checklist, knowledge ledger, queue, architecture audit, and user requirements register"
-      home_footer_mirror: "CREATED_FROM_THIS_FOOTER; exact comparison pending final readback"
+      home_footer_mirror: "EXACT_MATCH_FETCHBACK_PASS; root remains canonical"
       powershell_windows_execution: "NOT_RUN"
       real_private_dataset: "NOT_USED"
       game_client_provider_account_network: "NOT_ACCESSED"
