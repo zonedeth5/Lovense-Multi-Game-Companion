@@ -140,3 +140,20 @@ py -3 -m unittest discover -s tests -v
 ```
 
 Latest exact test commit `b009a1186341a441ac6ad4ad798727005befc793`: GitHub Actions run 49467123752 / job 152278192652 passed 95/95 tests and Python compilation on Ubuntu / Python 3.12. Windows and real/private data remain NOT_RUN.
+
+## Synthetic event-level evaluation
+
+`evaluate_temporal_events.py` compares TEMP-A output intervals with explicitly authored synthetic ground-truth events. It reports one-to-one event precision/recall/F1 at a declared temporal-IoU threshold, mean IoU, absolute onset/offset errors in frames, unmatched IDs, and observation coverage/abstention separately.
+
+Matching uses deterministic maximum-cardinality bipartite matching within identical source-group, timebase, source-clock, and normalized-label partitions. Candidate edges are considered in descending IoU order with stable identity tie-breaks. The objective maximizes match count subject to the IoU threshold; it does not claim a globally maximum sum of IoUs.
+
+The evaluator preserves raw predictions and synthetic truth references. It does not infer event truth, frame rate, or milliseconds. False-events-per-minute is explicitly `NOT_COMPUTED_NO_VERIFIED_FRAME_RATE_MAPPING`; observation coverage is not an event-accuracy metric.
+
+Example:
+
+```powershell
+py -3 evaluate_temporal_events.py --offline --synthetic-only --input-json .\fixtures\evaluation-case.json --min-iou 0.5 --report-json .\evaluation-report.json
+```
+
+The input JSON contains `grouping_report` and `ground_truth_events`. Each truth event uses `event_id`, `source_group_id`, `timebase`, `source_clock`, `normalized_label`, `start_frame`, and `end_frame_exclusive`. This is a synthetic evaluator contract, not a real-data performance result or production acceptance.
+
