@@ -445,3 +445,15 @@ Pair-level acceptance is conjunctive:
 ## Next design task — OW2-FEAT-EXP-001
 
 - [ ] Create a versioned Overwatch feature-exploration register comparing multiple passive and active/user-directed input approaches and materially different temporal grouping/detection methods. For each candidate record inputs, outputs, source assumptions, provenance, uncertainty/abstention, failure modes, compute/latency/data needs, privacy footprint, policy disposition, alternatives, novelty mechanism, falsifier, and synthetic acceptance test. Preserve competing and rejected approaches; do not implement live/high-risk behavior. This is a design-only prerequisite to selecting the .d baseline.
+
+
+## OW2-FEAT-EXP-001 design register checkpoint — Run 2 / Global Cycle 96 / Turn 5
+
+- **Status:** DESIGN_ARTIFACT_CREATED; acceptance tests NOT_RUN; implementation NOT_STARTED.
+- **Claim:** CLAIM-OW2-FEAT-EXP-001-R2-C96-T5; detailed claim record in docs/governance/claims/.
+- **Artifact:** feature-exploration/OW2-FEAT-EXP-001-v0.1.md.
+- **Coverage:** four observation paths (three candidates, one rejected); four temporal methods (three candidates, one rejected); source-group/timebase partitioning; uncertainty and abstention invariants; synthetic acceptance matrix; evaluation plan; falsifiers.
+- **Knowledge:** OW2-KNOW-005, DEFINITION + DERIVATION + SIMULATION_DESIGN, UNPROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-005; resource/performance overhead NOT_MEASURED.
+- **Limits:** no method selected; no implementation, tests, real/private data, Windows, provider/game, training, live validation, bridge or device operation.
+- **Next:** define temporal unit/clock contract and claim a synthetic-only TEMP-A fixed-gap baseline implementation; compare TEMP-B/C after baseline acceptance.
