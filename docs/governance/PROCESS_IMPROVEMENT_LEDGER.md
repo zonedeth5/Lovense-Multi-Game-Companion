@@ -474,3 +474,18 @@ Every candidate receives a stable ID and records:
 - **Limits:** Exponential in graph size; use only as a small-fixture oracle, not as the production matcher. A locally run equivalent implementation passed five cases; exact committed-file execution and CI were not performed.
 - **Status:** PROPOSED; module-local; not promoted across the project.
 - **Allocation:** 2% process-improvement target; actual compute/time NOT_MEASURED.
+
+
+### PI-2026-12-15-OW2-006 — Compare matching objectives on identical thresholded graphs
+
+- **Category:** TESTING_AND_EVALUATION; MATHEMATICAL_TRANSFORMS; REPRODUCIBILITY.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; OW2-PAIR-001.f Stage 4.
+- **Problem:** Comparing assignment methods on different inputs or conflating objective tie-breaking with the primary objective makes results uninterpretable. “Hungarian” or “bipartite” alone does not define unmatched handling or tie semantics.
+- **Method:** Freeze one canonical admissible graph per fixture, then apply each candidate objective to that same graph. Specify edge threshold, one-to-one constraints, unmatched policy, primary objective, secondary/tie rule, and raw output fields separately. Include at least one exact rational counterexample and paired tests for threshold boundaries, duplicates, partition isolation, empty cases, and input-order invariance.
+- **Mechanism / expected benefit:** Isolates objective effects from data/fixture differences and exposes whether match counts or pair-level boundary metrics change. No measured accuracy gain, time savings, or runtime benefit claimed.
+- **Acceptance:** Same fixture hash and admissible edge list for every method; objective invariants pass; raw pairs/unmatched IDs and totals retained; deterministic results under input permutation.
+- **Risks / falsifiers:** A threshold or unmatched penalty may dominate the observed objective difference; floating-point tolerance can obscure ties; human event semantics may not align with any interval-overlap objective.
+- **Evaluation:** Design artifact added at `modules/overwatch-2/experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md`. Fixture A arithmetic independently checked as exact rationals. No executable tests, benchmarks, or empirical validation this turn.
+- **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
+- **Status:** PROPOSED; module-local test-design method, not promoted or cross-module adopted.
+- **Adoption scope:** OW2 temporal-event matching comparison only.
