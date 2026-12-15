@@ -168,3 +168,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Preserve event-level matching policy and metric definitions alongside raw outputs; do not compare TEMP-B/C using inconsistent matching or denominator rules. Keep this evaluator unpromoted pending the required orthogonal-concept review and matched-method comparison.
 - **Status:** UNPROMOTED; synthetic evaluator only. This manual implementation ran in parallel with the nine-stage Turn 8 governance process and does not complete its Stage 2 requirement.
 
+
+
+### OW2-KNOW-010 — Matching objective choice changes event counts under one-to-one constraints
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 10; OW2-PAIR-001.f, Stage 3 mathematical decomposition.
+- **Claim:** Maximum-cardinality matching over threshold-qualified interval pairs and maximum-total-temporal-IoU matching are distinct objectives. With unmatched vertices allowed and a low enough threshold, the former can prefer two weak admissible matches while the latter prefers one strong match; this changes TP/FP/FN and event-level metrics.
+- **Evidence class:** DEFINITION + DERIVATION; counterexample is a constructed interval configuration, not empirical data.
+- **Method:** Formalized the admissible bipartite graph with one-to-one and exact source-group/timebase/source-clock/normalized-label partition constraints. Constructed P1=[100,200), P2=[30,130), T1=[105,205), T2=[180,280), tau=0.10. Exact tIoUs: P1-T1=95/105; P1-T2=20/180; P2-T1=25/175; P2-T2=0. Maximum-cardinality selects P1-T2 and P2-T1 (2 matches); maximum-total-IoU selects P1-T1 (1 match).
+- **Internal provenance:** modules/overwatch-2/experiments/OW2-PAIR-001-F-MATCHING-OBJECTIVES-2026-12-15.md; evaluator source a6dc92af0d369e81decdeb3a54c1f30e9e8bd86a; external comparison already recorded as OW2-KNOW-009.
+- **Assumptions:** All intervals share one exact partition; half-open integer frame semantics; threshold is inclusive; unmatched vertices are permitted; maximum-total-IoU optimizes the sum over selected admissible edges.
+- **Counterevidence / limitations:** A higher threshold or a different unmatched/dummy assignment policy can change whether the counterexample applies. This does not establish a preferred objective, real event identity, threshold calibration, or real-world metric impact.
+- **Falsifiers:** Exact interval arithmetic yields different overlaps; either matching violates one-to-one or threshold constraints; or the two stated objective values are equal under the stated assumptions.
+- **I/P/V/E:** I=committed evaluator and prior OW2-KNOW-009 research summary; P=hand-derived rational interval example; V=mathematical derivation only, no executable test; E=no new external source.
+- **Module implication:** Preserve maximum-cardinality as the declared current baseline and keep maximum-total-IoU as a separate comparator. A lexicographic max-cardinality-then-total-IoU objective is a third candidate and must be specified independently. Do not equate Hungarian algorithm choice with objective semantics.
+- **Adaptation tests:** No code or test changed in Stage 3. Exact-arithmetic and adversarial matching tests are a next-stage verification task.
+- **Status:** DERIVED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
