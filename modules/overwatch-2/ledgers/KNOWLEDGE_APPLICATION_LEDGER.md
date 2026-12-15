@@ -239,3 +239,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Concurrency/provenance:** Concurrent Worker 03 writes produced duplicate historical identifiers OW2-KNOW-010 and OW2-KNOW-011, and PI-2026-12-15-OW2-006. Both Stage 4 contributions are preserved. This unique ID 012 records only the supplemental oracle artifact and does not replace the other worker's design claim.
 - **Limitations:** Exhaustive enumeration is exponential and only suitable for tiny fixtures. No production equivalence, real annotation truth, threshold calibration, or performance is established.
 - **Status:** DERIVED / SYNTHETIC_ORACLE_EQUIVALENT_RUN_PASS / EXACT_COMMITTED_FILE_NOT_RUN / UNPROMOTED.
+
+
+### OW2-KNOW-013 — Matching objective selection is a metric-policy decision
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 13; OW2-PAIR-001.f Stage 6 dialectic synthesis.
+- **Claim:** Maximum-cardinality, maximum-total-IoU, and lexicographic cardinality-then-IoU matching encode different priorities. Maximum-cardinality prioritizes event count; maximum-total-IoU can sacrifice event count for aggregate overlap; lexicographic matching preserves maximum event count and then optimizes overlap. Selection therefore requires a declared evaluation policy and independently supported event-identity annotations, not merely a solver choice.
+- **Evidence class:** DERIVATION + SYNTHESIS; UNPROMOTED.
+- **Method:** Compared the exact-rational Stage 3 counterexample, Stage 4 matched-fixture design and partial equivalent-oracle result, Stage 5 static adversarial findings, and the Stage 2 external event-segmentation analogy. Kept objective optimum distinct from deterministic representative selection.
+- **Result:** For the shared tau=1/10 fixture, MC and LC select 2 matches (total IoU 16/63), while MT selects 1 match (total IoU 19/21). This establishes objective divergence, not which metric best captures human event identity or product utility.
+- **Decision:** Preserve MC as the current implementation baseline solely because it is the existing contract. Retain MT and LC as unselected alternatives. No winner, promotion, or production change.
+- **Uncertainty / counterevidence:** The correct priority between event count and localization quality depends on annotation semantics and evaluation goals not established by synthetic intervals. A stable tie rule must not silently add an undeclared secondary objective. The exact committed oracle has not yet been executed; Stage 4 technical verification remains partial.
+- **Falsifiers:** The shared graph or exact rational fixture arithmetic is incorrect; the three objective definitions are implemented inconsistently; or independent annotation policy establishes a different primary metric priority.
+- **I/P/V/E:** I=Stage 2–5 artifacts and exact fetched oracle/design; P=objective comparison and synthesis; V=logic derived from the exact counterexample only, committed oracle execution NOT_RUN; E=Stage 2 Mounir et al. (2023), relevant only to one-to-one event/boundary evaluation.
+- **Protocol note:** Governing ATOMIC_READ_MAP defines Stage 6 as Dialectic synthesis; the previous Turn 12 handoff's “Technical verification” next-stage label conflicts. The governing sequence was followed; the verification gap remains open.
+- **Status:** SYNTHESIS_COMPLETE / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
