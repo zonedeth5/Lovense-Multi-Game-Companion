@@ -748,3 +748,13 @@ Pair-level acceptance is conjunctive:
 - **Prerequisite state:** OW2-BLK-003 resolved for traceability only. Canonical OW2-PAIR-001.c/.d/.e checkboxes remain open. Canonical experiment IDs OW2-EXP-001.f3/.f4 and matching-oracle ID OW2-MATCHING-ORACLE-001 are now disambiguated in the pointer registry.
 - **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE. Static structural audit only; does not establish POC readiness, real-data validity, production readiness, or future preflight compliance.
 - **Next:** Run mandatory preflight for OW2-PROMO-CAND-001, assess that single candidate, then process OW2-PROMO-CAND-002 separately before the governance closeout/POC handoff.
+
+
+## Run 2 / Global Cycle 96 / Turn 25 — OW2-PROMO-CAND-001
+
+- **Preflight:** OW2-PTR-GOV-010 completed before candidate assessment; all six blockers reviewed and receipt recorded in `ledgers/ISSUE_BLOCKER_POINTERS.md`.
+- **Disposition:** OW2-KNOW-013 remains DEFERRED_WITH_GAPS / UNPROMOTED. Exact committed oracle execution and raw results remain missing; equivalent-oracle 5/5 is not a substitute. Adversarial/tie/threshold fixture coverage and exact-revision reproducibility remain open.
+- **Scope:** Synthetic-model-only. No event-identity policy, real OW2 truth, product utility, or production transfer asserted.
+- **Governance checkbox state:** OW2-GOV-010 and children remain open because candidate 002 and the final closeout remain outstanding. No task checkbox was marked complete.
+- **Execution:** No code/tests/CI/benchmark, no production evaluator changes, and no real/private data or live operation.
+- **Next:** Turn 26 — preflight and assess OW2-PROMO-CAND-002 independently.
