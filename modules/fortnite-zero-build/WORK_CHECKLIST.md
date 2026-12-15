@@ -390,3 +390,13 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Lifecycle:** FTNZB-FEAT-001.a checked (contract definition); .b checked (23 offline tests); .c remains unchecked; .c.a checked (15 offline status-projection tests); .c.b remains unchecked/blocked pending TASK-APP-001 and approved UI integration contract. Parent FTNZB-FEAT-001 remains unchecked; module NOT_COMPLETE.
 - **Other blockers preserved:** source-health evidence remains NOT_RETRIEVED; source authorization remains NOT_AUTHORIZED; policy/rights review remains DEFERRED/UNKNOWN; FTNZB-ARCH-006.b remains BLOCKED on TASK-CORE-002 and TASK-CORE-001-D.
 - **Result:** PASS_WITH_OPEN_WORK. Structural repository audit only; not runtime, UI, accessibility, provider, bridge, or live verification.
+
+
+### Recursive checklist audit receipt — CHK-AUDIT-2026-12-14-FTNZB-CYCLE91-TURN1-001
+
+- **Scope:** complete Tier 1–3 Fortnite Zero Build checklist; all checkbox rows, stable IDs, dotted parent links, ordering, completion consistency, dependencies, and evidence pointers inspected from current branch.
+- **Counts:** 71 rows; 40 checked; 31 unchecked.
+- **Structural checks:** duplicate IDs 0; orphan children 0; checked parents with open descendants 0; child-before-parent ordering violations 0.
+- **Feature context:** FTNZB-FEAT-002.a checked for official-source inventory only; parent FTNZB-FEAT-002 remains unchecked pending approved context contract and later implementation/tests.
+- **Prior blockers retained:** FTNZB-SRC-002.e.b NOT_RETRIEVED; FTNZB-SRC-002.f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights scope UNKNOWN/DEFERRED; FTNZB-ARCH-006.b BLOCKED on TASK-CORE-002 and TASK-CORE-001-D; FTNZB-FEAT-001.c.b BLOCKED on TASK-APP-001 and approved UI contract.
+- **Result:** PASS_WITH_OPEN_WORK. Structural audit only; no provider/runtime/UI/bridge/device/live verification.
