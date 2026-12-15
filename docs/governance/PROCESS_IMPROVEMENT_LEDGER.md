@@ -1,14 +1,14 @@
 # Process Improvement Ledger
 
 **Version:** 1.0  
-**Allocation:** Approximately 10% of available compute per run/cycle.  
+**Allocation:** Historical policy was approximately 10% per run/cycle; current user-directed target is 2% per turn (2026-12-14). Actual compute consumption is NOT_MEASURED.  
 **Protected boundary:** This ledger may improve the work process; it cannot amend foundational documents or make product goal/design decisions.
 
 ## Purpose
 
 Operate as an enablement/HR function for the project: discover, organize, evaluate, preserve, and make reusable the methods, skills, and knowledge that help agents execute the application work more effectively. Product goals, feature breadth, design priorities, and capability tradeoffs remain outside this ledger's authority.
 
-## 1. Ten-percent allocation
+## 1. Historical ten-percent allocation (superseded 2026-12-14)
 
 - Reserve approximately 10% of each run/cycle's available reasoning and tool budget for process improvement.
 - The remaining approximately 90% advances the selected product task.
@@ -378,3 +378,11 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** PROPOSED_FOR_EVALUATION. This turn's direct-binding wrapper passed 7/7 synthetic tests; repeated/concurrent tests, mutation tests, production integration, and performance measurement NOT_RUN.
 - **Allocation:** 2% of per-turn compute is the user-directed process-improvement target. Actual compute consumption is NOT_MEASURED. The process entry uses only the repository materials listed above.
 - **Adoption scope:** Fortnite POC only; cross-module adoption requires a separate provider-specific review.
+
+## Current allocation directive — 2026-12-14
+
+- **Current target:** Allocate 2% of each turn's available compute to process-wide optimization, per explicit user instruction.
+- **Evidence boundary:** Process improvements in this run may use only information already present in the GitHub repository at the start of the turn.
+- **Work boundary:** One process ledger entry or at most three tightly related claims per turn; one code-base folder per turn. Keep process work bounded and subordinate to the module objective.
+- **Accounting:** The 2% is a planning target only. Runtime compute/time telemetry is unavailable; actual consumption is NOT_MEASURED.
+- **History:** The earlier ten-percent allocation section is retained as historical policy and is not the current allocation.
