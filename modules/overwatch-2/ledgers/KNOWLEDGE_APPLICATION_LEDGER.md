@@ -153,7 +153,7 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Adaptation tests:** Stage 4 should test duplicate detections, competing overlaps, event fragmentation/merging, unmatched boundaries, and source-partition isolation using authored synthetic fixtures. Stage 3 should compare maximum-cardinality-then-IoU with pure IoU maximization on counterexample graphs.
 - **Status:** SOURCE_REVIEWED; UNPROMOTED; PROJECT_TRANSFER_UNVERIFIED.
 
-### OW2-KNOW-009 — Event metrics require explicit one-to-one matching and coordinate-aware denominators
+### OW2-KNOW-010 — Event metrics require explicit one-to-one matching and coordinate-aware denominators
 
 - **Origin:** Run 2 / Global Cycle 96 / Turn 8; manual parallel implementation of OW2-PAIR-001.f.
 - **Claim:** Event-level precision/recall/F1 require a declared one-to-one event matching rule and explicit interval-overlap threshold. Observation admission coverage is a separate quantity from event correctness. Frame-based false-event counts cannot be converted to false-events-per-minute without a verified frame-rate/timebase mapping.
