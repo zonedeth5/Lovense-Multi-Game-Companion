@@ -161,6 +161,8 @@ def main() -> int:
     try:
         document = json.loads(fixture.read_text(encoding="utf-8"))
         report = audit_source_groups(document)
+        report["mode"] = "OFFLINE_SYNTHETIC_ONLY"
+        report["input_fixture"] = "tests/fixtures/provenance_contract_smoke.json"
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as exc:
         report = {
             "valid": False,
