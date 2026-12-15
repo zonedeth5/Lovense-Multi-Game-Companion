@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 90
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 90 / Turn 2 — FTNZB-FEAT-001.c.a pure offline lifecycle status projection; 15 deterministic tests PASS; exact GitHub readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK"
-  status: "FEAT001_C_A_DONE_LOCALLY; FEAT001_C_B_BLOCKED_ON_UI_SHELL; FEAT001_PARENT_OPEN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; SYNTHETIC_TESTS_15_OF_15_PASS; LIVE_VALIDATION_NOT_RUN"
+  cycle: 91
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 91 / Turn 1 — FTNZB-FEAT-002.a official mode/playlist/map context field inventory; exact repository readbacks verified; recursive checklist audit PASS_WITH_OPEN_WORK"
+  status: "FEAT002_A_DONE_LOCALLY; FEAT002_PARENT_OPEN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; MODULE_NOT_COMPLETE; FEATURE_IMPLEMENTATION_NOT_RUN; PROVIDER_RUNTIME_AND_LIVE_VALIDATION_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -96,14 +96,14 @@ yaml_persistence_state_footer:
     core_cycle67: "CORE-POL-007 and CORE-TST-012; RED run 48821519020 expected missing CommandAdmissionService; runner-pin mismatch run 48822128050 resolved; GREEN run 48822727277 SUCCESS on 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e; exact blobs: queue ba1084695702bfd1f3d6f30bac49a47d6afc96c8; policy 9c2bf036c22310cbf74e60266cd8a6dbe72f29ee; service 3b8747599a9a87c6ade6d477ced4d3770930bd82; test 23d6551b3bd0f24736a4275db7445c0feec3e051; results 522953a8887e64511a3b55d1fb8c3b35c9505251; checklist bd3dc18f030f50e8ac38481c9070d41c6182519d; test_plan ec820d7b292cbc6dfd0b7b4e46342a456331ee89; handoff a0f719bc90b0702ea8b343078882d089274ba34d; queue b900358b8ffda1c0a82324e950decf22e67fe9ed; architecture audit 025b6cdc8e1ec9e204349f4b4c09a028933e3071; process ledger a02d092457d837001f3de669031684649ed1563b; module governance 3554e7bccfc7418f0cccf4927f630e9edc2c9c7e"
     core_cycle67_scope: "Admission only; no dispatch, network, bridge, game/account, or device operation; API acknowledgement/physical behavior not implicated"
     core_cycle68: "CORE-POL-008.a dispatch revalidation; RED runs 48830657075 and 48831995350; fixture correction run 48831327130; race regression run 48833059967 exposed expiry-before-refresh; run 48833245397 exposed clock-error classification; final GREEN run 48833476239 SUCCESS on aabbbbe4abeb92120816e6522a8e749c2191376d; 50 dispatch assertions/8 scenarios; exact blobs: target 8fab706237c58d6c454a245ed2c456856a1ea5c6; gate 65752b2e68eb3d5b6bd1cec27899baac84736506; service b46b7f4159d9b53e3209833774e037f58b26709a; queue e14c1e1b4dee0415755b2316b6b8cc34a86ab795; test 07599dcf315896c55d2631c486231151bdd79e5b; runner 560fce6a3250d19ea9f64629c1b715e353ddc299; workflow a1e8bbe895efff01e4dcce143408a41792940ed0; results 9caf35a35911ade41ce7b2a5520a89b9dd2de557; checklist a3cdba260926984db96fa185a1d3efae0751dbdc; test_plan 8a19967061e2340af58242db9be99aff4567ac89; handoff 8995cb5406ecd8a0a1a8401096280c0510cd72ba; queue f8d36ca6f82736be18d3f7e290bc3dc25f761b62; audit ada32d655ad18c229c17250d0a7b76cb6f404b81; process ledger 6d86ba6695fa4df25dcbe34651f2c26d6f464677; module governance b5f524f8088bea751a4e1181ed92f4cc7dbab050; scheduler design ba5b9b7ae78166e671897f98206ca3e8cd198ac7; research branch reviewed at a8c0e333097d75f9a178a0c26b4d70192f28eea9; no new claim or promotion; no live transport/device operation"
-  next_turn: "Run 2 / Global Cycle 90 / Turn 3 — recheck shared queue/dependencies; FTNZB-FEAT-001.c.b remains blocked pending TASK-APP-001/UI contract; select first independent eligible unchecked checklist item"
+  next_turn:
     run: 2
-    cycle: 89
+    cycle: 91
     turn: "2"
-    task_id: "FTNZB-FEAT-001"
-    title: "Define session/match lifecycle behavior offline against the established provider lifecycle and Zero Build taxonomy contracts"
-    status: "READY_FOR_DEPENDENCY_CHECK"
-    constraint: "No provider runtime, game/account/network/bridge/device operation; preserve rights UNKNOWN / DEFERRED."
+    task_id: "FTNZB-FEAT-002"
+    title: "Review and approve the minimal mode/playlist/map context contract before any parser or collection behavior is implemented"
+    status: "AWAITING_USER_APPROVAL"
+    constraint: "Keep ARCH-004 as sole Zero Build mode authority; context fields remain non-routable; no provider/runtime/game/account/network/bridge/device operation; rights UNKNOWN / DEFERRED."
 
   branch_write_correction:
     status: "MAIN_BRANCH_NONAUTHORITATIVE_FOOTER_CREATED_BY_BRANCH_ARGUMENT_OMISSION; ERRATUM_COMMITTED; COMMUNITY_DEVELOPMENT_FOOTER_IS_AUTHORITATIVE"
@@ -2290,3 +2290,95 @@ yaml_persistence_state_footer:
     measured_overhead: "NOT_MEASURED; unit test duration is not a performance benchmark"
     yaml_validation: "STRUCTURAL_TEXT_CHECK_ONLY; independent YAML parser NOT_RUN"
     next_action: "Recheck queue/dependencies; FTNZB-FEAT-001.c.b remains blocked pending TASK-APP-001 and approved UI integration contract; select first independent eligible unchecked item"
+
+  cycle_91_turn_1:
+    run: 2
+    cycle: 91
+    turn: "1"
+    task_id: "FTNZB-FEAT-002-CONTEXT-INVENTORY-001"
+    task_status: "DONE_LOCALLY; CLAIM_RELEASED; PARENT_OPEN"
+    worker_identity: "Manual continuation; authenticated GitHub principal zonedeth5; scheduled automation ID UNKNOWN / NOT_ASSERTED; no worker impersonation."
+    one_time_jumpstart: "ALREADY_EVIDENCED_COMPLETE; NOT_REPEATED"
+    constitution:
+      path: "STATE_CONSTITUTION.md"
+      version: "1.3"
+      branch: "community-development"
+      status: "User-approved durable project governance baseline"
+      blob: "30997c74d967e44928452b6bff6d5010cd786617"
+    turn_open:
+      atomic_read_map_blob: "f16ed3285b8e52473ce6b5d7e3994c0106204326"
+      foundational_instructions_blob: "5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      module_governance_version: "1.1"
+      module_governance_blob: "a554c4b1f787f5d538c82cb0054aa091f4e69e62"
+      module_agent_instructions_blob: "206e3fff5d27fd6195e34242b2c677446c9f39df"
+      checklist_before_blob: "06f76ddeb989928f508b248361a9ad79730e7c1b"
+      queue_before_blob: "266606caa1b7fb9ba5483e95f3b28c4fd9c193d1"
+      footer_before_blob: "148b5d432460b7c1a4b0544acc78a8ddc9405ef1"
+      status: "ALL_REQUIRED_READS_PASS; exact source documents fetched this turn"
+    claim:
+      id: "FTNZB-FEAT-002-CONTEXT-INVENTORY-001"
+      timestamp: "2026-12-14T19:40-05:00"
+      scope: "Official-source inventory of mode/playlist/phase/map context fields; authority, freshness, privacy, and abstention; no feature implementation."
+      claim_commit: "19e2da1181705e7d7af214f77699f21cca676963"
+      disposition: "DONE_LOCALLY; claim released"
+    artifact:
+      path: "modules/fortnite-zero-build/sources/FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md"
+      blob: "c0fbcf7f67abc7f3c596f7fa3cc397d83ca65e11"
+      create_commit: "09ef327c5fe3747b9fad7486a9728f56c33c2091"
+    source_register:
+      path: "modules/fortnite-zero-build/sources/SOURCE_REGISTER.md"
+      blob: "de95c2eb139bd9836ba40b5b1642cafbc763bf94"
+      commit: "e6c90cc6a1fa84be8e87ebd5d2ec7aeb6f696c86"
+    checklist:
+      path: "modules/fortnite-zero-build/WORK_CHECKLIST.md"
+      blob: "539919bb7a4c0bebaf6962d15eec757543706fcf"
+      final_commit: "e616f646cfe45eb8884654ddacdd1005da99e8ad"
+      audit:
+        id: "CHK-AUDIT-2026-12-14-FTNZB-CYCLE91-TURN1-001"
+        result: "PASS_WITH_OPEN_WORK"
+        total: 71
+        checked: 40
+        unchecked: 31
+        duplicate_ids: 0
+        orphan_children: 0
+        checked_parents_with_open_descendants: 0
+        child_before_parent_order_violations: 0
+        feature_parent: "FTNZB-FEAT-002 UNCHECKED"
+        feature_child_a: "CHECKED_FOR_SOURCE_INVENTORY_ONLY"
+        module_status: "NOT_COMPLETE"
+    queue:
+      path: "docs/governance/OUTSTANDING_TASKS.md"
+      final_blob: "cb9ffe18d741d2fe1513a7b145f2c490c96a42e3"
+      claim_commit: "19e2da1181705e7d7af214f77699f21cca676963"
+      final_disposition_commit: "1399ab04749f541a8e843c78a2c308d6439676df"
+    handoff:
+      path: "modules/fortnite-zero-build/TASK_HANDOFF.md"
+      blob: "3260e6d694f4515bad3ff801b6f8f554a015dbba"
+      commit: "ad7a0bce991a050202ae198f516e578b52cff87e"
+    process_ledger:
+      path: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+      blob: "9e0f48a0443be2fa1e3f7187965c7c0bbb811bf9"
+      commit: "fc8c3fdc6f8853cace562d4573294571cb184ff2"
+    architecture_audit:
+      path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      blob: "f9f23aa970163ecd473e001ccaf10be595fd29f3"
+      commit: "f69ceeb7534ee2b7658bd1c9af3d5a993c373e51"
+    module_governance_execution_log:
+      path: "modules/fortnite-zero-build/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
+      blob: "ece8920257d0da30f8e90a27586df2d68ea14802"
+      commit: "241e3e672fce695669b1dc6f77bb991b2469c2a6"
+    research:
+      official_sources:
+        - "https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/fortnite/"
+        - "https://dev.overwolf.com/ow-electron/reference/Overwolf-electron-APIs/gep/Overview/"
+      retrieved: "2026-12-14"
+      arxiv: "BOUNDED_SEARCH; no suitable full-text paper for provider-specific field semantics found; no paper claim/adaptation added"
+    evidence: "EXTERNAL + repository OBSERVATION + DERIVATION; exact GitHub fetch-backs VERIFIED"
+    implementation_and_tests: "NOT_RUN"
+    provider_payload_capture_and_current_br_map: "NOT_RUN / UNKNOWN"
+    ui_runtime_bridge_device_live_validation: "NOT_RUN"
+    rights: "UNKNOWN / DEFERRED; no clearance or live-use permission inferred"
+    architecture_overhead: "STATIC_REVIEW; no runtime stage/copy/queue/poll/network/bridge/device path added; measured latency/CPU/memory/storage NOT_MEASURED"
+    process_improvement: "Field authority and privacy-minimization method appended; no promotion claim"
+    yaml_validation: "NEXT STEP: exact fetch-back then independent parser validation"
+    next_action: "Obtain user approval of the minimal mode/playlist/map context contract; no implementation before approval."
