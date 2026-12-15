@@ -390,3 +390,16 @@ Pair-level acceptance is conjunctive:
 **One-claim-per-turn knowledge intake:** Each completed turn appends exactly one claim or explicit NO_NEW_CLAIM record to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. No project promotion from synthetic results alone.
 
 **One bounded slice per turn:** A turn may advance one feature or their interface, but must record how it affects the other feature.
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 93 / Turn 1
+
+- **Audit ID:** CHK-AUDIT-2026-12-14-OW2-CYCLE93-TURN1-001.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Primary Tier 1–3 checklist tree including new focus-pair acceptance rows; historical execution records excluded from stable-ID uniqueness counting.
+- **Primary tree counts:** 58 checkbox rows; 16 checked; 42 unchecked.
+- **Stable IDs:** no duplicate IDs in the primary tree; no checkbox row without a stable ID.
+- **Parent consistency:** no checked parent has an unchecked descendant; no orphan child detected in the primary tree.
+- **New focus-pair children:** OW2-PAIR-001.a–.g all intentionally unchecked; f3/f4 remain open.
+- **Knowledge ledger:** initialized; no claim imported this turn; Worker 03 must append one claim or explicit NO_NEW_CLAIM per completed turn.
+- **Module status:** NOT_COMPLETE; Windows, private real-data, training, exact retail mapping, publisher policy, and live verification remain separate blockers/gates.
+- **Next bounded task:** OW2-PAIR-001.a — define the shared provenance/label record contract for f3 audit and f4 temporal grouping using synthetic records only.
