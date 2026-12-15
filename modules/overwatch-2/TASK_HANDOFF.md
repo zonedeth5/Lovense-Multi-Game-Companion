@@ -1120,3 +1120,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** No code or test files changed; tests/CI/benchmarks NOT_RUN; no private data, Windows, training, live game/provider/account/network, bridge, device, or actuation used. Production evaluator unchanged. Rights remain UNKNOWN / DEFERRED.
 - **Architecture-overhead audit:** STATIC_REVIEW only. The f4 grouper calls the f3 semantic audit; that audit calls the provenance validator and source-group audit. This is one composed in-process path, not an added runtime hop. Runtime, memory, latency, and governance time NOT_MEASURED. A test plan should exercise the composition once and avoid duplicating all unit-level cases.
 - **Next bounded action:** Run Stage 2 orthogonal concept research for OW2-PAIR-001.e: inspect one relevant full-text source on dataset leakage / grouped validation or event-level temporal evaluation, record structural mapping, limits, and falsifiers; no code or tests in that stage.
+
+
+## Run 2 / Global Cycle 99 / Overwatch Module Cycle 97 / Turn 2 — Stage 2 orthogonal concept research
+
+- **Task:** OW2-PAIR-001.e; stage 2 of 9.
+- **Source:** Ramos, Ramos & Garcia, “Data Leakage in Visual Datasets,” ICCV 2025 Workshop Findings; full text inspected from CVF open-access accepted version.
+- **New claim:** OW2-KNOW-015 — perceptual similarity is a distinct, uncertain relation and must not be conflated with exact identity, source-group identity, event identity, or annotation truth.
+- **Proposed adaptation:** ADAPT-OW2-020; advisory perceptual-neighbor candidate relation with method/revision, score, threshold, provenance, and explicit review state. No auto-merge, label upgrade, split reassignment, or event-identity inference.
+- **Artifacts:** modules/overwatch-2/research/OW2-PAIR-001-E-STAGE2-VISUAL-LEAKAGE.md; knowledge ledger OW2-KNOW-015; architecture audit ARCH-AUDIT-2026-12-15-OW2-C99-T2.
+- **Evidence:** EXTERNAL + DERIVATION; no local validation. Code/tests/CI/benchmark/model/private dataset NOT_RUN. No Windows/live game/provider/account/network/bridge/device/actuation.
+- **Rights:** UNKNOWN / DEFERRED.
+- **Next bounded action:** Stage 3 formal decomposition of the candidate relation and its non-authoritative constraints at the f3→f4 integration boundary; no implementation.
