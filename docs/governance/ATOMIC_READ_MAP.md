@@ -77,3 +77,28 @@ Turn discipline:
 - Every user-visible project turn and every scheduled run MUST end with the complete current root YAML_PERSISTENCE_STATE_FOOTER.yaml rendered as YAML. Never omit it for brevity. Never fabricate values; use UNKNOWN/NOT_RUN/BLOCKED as appropriate.
 - The footer must include current stage number/title, stage sequence position, current task, and exactly one next bounded action. Update the repository footer and verify exact readback before claiming persistence.
 - Setup/governance turns are recorded separately and do not silently advance the numbered stage counter unless the footer explicitly records the transition.
+
+## Blocker and promotion-candidate processing overlay — additive 2026-12-15
+
+This overlay preserves the nine top-level stages and their order. It adds two mandatory, separately scheduled work steps to the active task cycle; neither may be collapsed into ordinary status notes.
+
+### A. Blocker-processing step
+- Maintain the module blocker register at `modules/overwatch-2/ledgers/BLOCKER_REGISTER.md`.
+- At the start of the assigned blocker turn, reconcile it against the root footer, module handoff, queue, and checklist.
+- Process exactly one blocker per dedicated turn: establish its exact scope and dependency, identify owner and evidence required, investigate only that bounded issue, then record RESOLVED with evidence, DEFERRED_WITH_REASON, or REJECTED_AS_NOT_A_BLOCKER with rationale.
+- Never mark a blocker resolved from an unsupported narrative, a missing result, or progress on an unrelated task.
+- Independent safe work may continue around a pending blocker; do not bypass user-decision or safety gates.
+
+### B. Promotion-candidate processing step
+- Maintain the module candidate register at `modules/overwatch-2/ledgers/PROMOTION_CANDIDATE_REGISTER.md`.
+- Process exactly one candidate per dedicated turn against `docs/governance/PROMOTED_CLAIMS_LEDGER.md` and its full promotion gate.
+- Inspect lineage, exact claim/scope, evidence class, methods, assumptions, limitations, counterevidence, alternatives, falsifiers, acceptance criteria, reproducibility, safety/policy, and transfer boundaries.
+- Record READY_FOR_PROMOTION_REVIEW, DEFERRED_WITH_GAPS, REJECTED_WITH_REASON, or NOT_A_PROMOTION_CANDIDATE. Only write to the promoted ledger after every applicable gate passes; never equate qualification or registration with promotion.
+
+### Turn scheduling
+- Keep the existing nine-stage sequence unchanged.
+- Add a dedicated blocker-processing substep and a dedicated promotion-candidate-processing substep as separate turns within the current task's Stage 8 work allocation, before Stage 9 persistence/recursive audit.
+- Process one blocker or one promotion candidate per turn, never both in the same bounded work step.
+- Current allocation: Turn 22 = blocker register initialization and triage; next blocker turn = OW2-BLK-003 prerequisite traceability. Next promotion turn = OW2-PROMO-CAND-001 (OW2-KNOW-013), after the assigned blocker-processing turn.
+- Root YAML footer must expose active blocker IDs, candidate IDs, current processing lane, and the next exact item.
+- Recursive checklist audit remains second-to-last repository action; root YAML footer update and exact fetchback remain the final repository action.
