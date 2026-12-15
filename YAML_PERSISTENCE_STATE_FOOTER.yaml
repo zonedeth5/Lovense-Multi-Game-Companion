@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "11"
-  current_step: "Run 2 / Global Cycle 96 / Turn 11 — Stage 4 of 9: objective-comparison test design; OW2-PAIR-001.f"
+  turn: "12"
+  current_step: "Run 2 / Global Cycle 96 / Turn 12 — Stage 5 of 9: adversarial challenge of the comparison design; OW2-PAIR-001.f"
   status: "STAGE_4_DESIGN_COMPLETE; SUPPLEMENTAL_EXACT_RATIONAL_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; PRODUCTION_EVALUATOR_UNCHANGED; CONCURRENT_LEDGER_ID_COLLISIONS_RECORDED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 4
-    current_stage_title: "Objective-comparison test design"
+    current_stage: 5
+    current_stage_title: "Adversarial challenge of the comparison design"
     stage_status: "COMPLETE"
-    stage_position: "4 of 9"
+    stage_position: "5 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 5
-    next_stage_title: "Adversarial challenge of the comparison design"
+    next_stage: 6
+    next_stage_title: "Technical verification"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -3247,9 +3247,9 @@ parallel_manual_public_evidence_continuation:
       live_game_provider_account_network: "NOT_ACCESSED"
       bridge_device_actuation: "NOT_ACCESSED"
     next_turn:
-      stage: 5
-      title: "Adversarial challenge of the comparison design"
-      action: "Challenge hidden assumptions, tie and unmatched-policy loopholes, threshold sensitivity, and fixture sufficiency. Do not implement or select an objective."
+      stage: 6
+      title: "Technical verification"
+      action: "Repair and execute the isolated exact-rational oracle with validated threshold, IDs, partition shape/defaulting, and canonical tie behavior; add bounded tiny-graph adversarial fixtures. Keep production evaluator unchanged and preserve raw results."
 
 
 run_2_global_cycle_96_turn_11_supplemental_oracle:
@@ -3292,3 +3292,52 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
     stage: 5
     title: "Adversarial challenge of the comparison design"
     action: "Challenge hidden assumptions, tie and unmatched-policy loopholes, threshold sensitivity, and fixture sufficiency. No production implementation or objective winner selection."
+
+  run_2_global_cycle_96_turn_12:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-012"
+    stage: "5 of 9 — Adversarial challenge of the comparison design"
+    status: "REVIEW_COMPLETE; STATIC_REVIEW_ONLY; NO_IMPLEMENTATION_OR_TESTS"
+    artifact: "modules/overwatch-2/experiments/OW2-PAIR-001-F-ADVERSARIAL-DESIGN-REVIEW-2026-12-15.md; commit 0d88401565e945b13720ec215af251064d2e77b1; fetched-back blob e6628604b97236eef85a3b49ee2517b1235bcc5f"
+    findings:
+      threshold_domain: "Require finite 0 < tau <= 1; tau=0 admits zero-IoU edges; invalid values require rejection"
+      identity: "Require unique nonempty stable IDs and ID-based canonical tie ordering; current oracle uses positional indices"
+      partition_contract: "The oracle's partitions-or-defaults expression masks explicitly empty lists; require None-only defaults and exact per-vertex cardinality/four-field schema"
+      tie_contract: "Canonical tie rule is described but not implemented/tested by the oracle"
+      fixture_coverage: "Nine planned fixture families; five oracle cases; order invariance, unmatched/empty states, fragmentation/merge, boundary reporting and invalid inputs remain untested"
+      numeric_contract: "Exact rational fixtures do not validate production float threshold/tie stability"
+      oracle_complexity: "Exhaustive enumeration needs a hard tiny-graph size guard"
+    knowledge:
+      id: "OW2-KNOW-012"
+      status: "QUALIFIED; STATIC_REVIEW_ONLY; UNPROMOTED"
+      ledger_blob: "6306b5c06897bd2e920c75eba0712d1e83168769"
+    process_improvement:
+      id: "PI-2026-12-15-OW2-007"
+      status: "PROPOSED_NOT_PROMOTED"
+      ledger_blob: "74112dd7ea419ba850ab7d5753ee21b7744a50b0"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T12"
+      status: "STATIC_REVIEW"
+      ledger_blob: "e28906b625e65152ae50b9f7b96e2c93ac40d8f8"
+    claim_index:
+      artifact_id: "CLAIM-OW2-PAIR-001-F-ADVERSARIAL-R2-C96-T12"
+      blob: "5b88e492e6bf9b9f264ef9be997a7b5256f4db5f"
+    handoff:
+      blob: "1933dc0c83544fa33790f4f8cde08aba3c34b8a2"
+    checklist:
+      checkpoint_blob: "adee59bb1218b9455ec063214d14bfa21bc268fd"
+      final_audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T12"
+      final_audit_blob: "07e523fc241cb8fa63d184e7251c81d542da4be0"
+      result: "PASS_WITH_OPEN_WORK; 66 active rows; 23 checked; 43 open; zero duplicate IDs, orphan children, or checked parents with open descendants"
+    execution:
+      production_evaluator: "UNCHANGED"
+      exact_oracle_execution: "NOT_RUN"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      real_data_windows_live_game_provider_account_network_bridge_device_training: "NOT_USED_OR_ACCESSED"
+    next_turn:
+      stage: 6
+      title: "Technical verification"
+      action: "Repair and execute the isolated exact-rational oracle with validated threshold, IDs, partition shape/defaulting, and canonical tie behavior; add bounded tiny-graph adversarial fixtures. Keep production evaluator unchanged and preserve raw results."
+
