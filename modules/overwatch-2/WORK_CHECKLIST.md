@@ -758,3 +758,16 @@ Pair-level acceptance is conjunctive:
 - **Governance checkbox state:** OW2-GOV-010 and children remain open because candidate 002 and the final closeout remain outstanding. No task checkbox was marked complete.
 - **Execution:** No code/tests/CI/benchmark, no production evaluator changes, and no real/private data or live operation.
 - **Next:** Turn 26 — preflight and assess OW2-PROMO-CAND-002 independently.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T25-PROMO001
+
+- **Timing:** Second-to-last repository action for Turn 25. All candidate, knowledge, pointer, handoff, architecture-audit, and checklist checkpoint writes were completed and fetched back before this audit. Root YAML footer update and exact fetchback are the final repository action.
+- **Scope:** Active checkbox tree before the Per-item record section; historical execution logs and non-checkbox checkpoint text excluded.
+- **Source blob audited:** a7a2e699227fa9f3f5da2f9800bfb0bce7e9e3d7.
+- **Counts:** 63 primary rows; 26 primary checked; 37 primary open; 56 dotted children; 119 total rows (48 checked, 71 open).
+- **Stable-ID integrity:** FAIL; 20 duplicate IDs.
+- **Parent/child integrity:** FAIL; 7 orphan dotted children; 0 checked parents with open descendants.
+- **Turn 25 governance state:** OW2-KNOW-013 review recorded as DEFERRED_WITH_GAPS / UNPROMOTED. OW2-GOV-010 and children remain open because candidate 002 and governance closeout remain outstanding. No checkbox was closed by this turn.
+- **Result:** FAIL_REQUIRES_CORRECTION; module remains NOT_COMPLETE. Static structural audit only; no empirical, production, or POC readiness claim.
+- **Next:** Turn 26 — mandatory preflight and independent assessment of OW2-PROMO-CAND-002 / OW2-KNOW-014.
