@@ -814,3 +814,12 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Limitations:** no real/private data, event-boundary ground truth, source clock calibration, frame-rate mapping, Windows, performance, training, live game/provider/account/network, bridge, device, or production integration. TEMP-A can merge nearby independent same-label events or fragment one event; compare TEMP-B/C before selection.
 - **Queue:** OUTSTANDING_TASKS.md remains unreconciled from earlier large-file update failure; claim is preserved in dedicated append-only claims register. Do not claim queue row changed.
 - **Next bounded task:** adversarially evaluate TEMP-A false-merge/fragment cases and compare TEMP-B/C using matched synthetic fixtures; retain abstention, uncertainty and lineage.
+
+
+### Turn 6 governance and recursive audit receipt
+
+- **CI:** run 49463393004 / job 152265797762 completed SUCCESS; 85/85 tests PASS; py_compile PASS.
+- **Recursive checklist audit:** CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001; Tier 1–3 primary checklist only; 66 rows / 23 checked / 43 open; zero missing stable IDs, zero duplicate IDs, zero checked parents with open descendants. Historical execution records excluded from counts.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair; .d TEMP-A synthetic POC is implemented and tested but not pair-accepted.
+- **Queue:** shared queue write remains unreconciled; no status change asserted. Dedicated claim record and module handoff contain this turn's task state.
+- **Footer:** root persistence footer is the final repository write for this turn; exact fetch-back required.
