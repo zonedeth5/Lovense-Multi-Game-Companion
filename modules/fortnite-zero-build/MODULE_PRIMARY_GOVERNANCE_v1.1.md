@@ -145,3 +145,6 @@ Only append dated execution records and update checkbox states here.
 
 
 | 2026-12-14 | Run 2 / Global Cycle 91 / Turn 1 | FTNZB-FEAT-002.a | VERIFIED: official-source mode/playlist/phase/map field inventory; exact mode authority, optional context, exclusions, and abstention rules recorded. Current BR map availability UNKNOWN; no implementation/live claim. | sources/FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md; blob c0fbcf7f67abc7f3c596f7fa3cc397d83ca65e11; exact readback verified | Seek approval for minimal context contract; keep parent FEAT-002 open |
+
+
+| 2026-12-14 | Run 2 / Global Cycle 92 / Turn 1 | FTNZB-FEAT-002.b | VERIFIED: strict-minimal mode/context design draft v0.1.0; user selected approach 1; complete document approval pending; no implementation or tests | architecture/contracts/MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; source intake FTNZB-LIT-005 and SOURCE_REGISTER pointer; exact readback recorded | Obtain approval of full design before planning/implementation |
