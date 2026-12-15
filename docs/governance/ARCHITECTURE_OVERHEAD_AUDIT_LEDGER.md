@@ -1227,3 +1227,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Status effect:** No checklist checkbox changed. OW2-PAIR-001.e remains CLAIMED/OPEN; Stage 2 research does not satisfy its integration-test acceptance criteria.
 - **Limits:** This audit checks structure and ID relationships, not semantic correctness, code, tests, CI, real data, or production readiness.
 - **Next:** Stage 3 formal decomposition of the proposed perceptual-neighbor candidate relation and its non-authoritative constraints at the f3→f4 integration boundary.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C100-T1 — formal relation decomposition
+
+- **Scope:** OW2-PAIR-001.e; f3 source-group/annotation integrity → f4 temporal grouping.
+- **Formal result:** Proposed `PerceptualNeighborCandidate` relation is an advisory edge between immutable asset IDs. It includes method/revision, declared score semantics, threshold-set, transform profile, observed source/split context, evidence reference, review status, producer, and schema version.
+- **Invariants:** No automatic source-group/split/label/event/temporal mutation; no cross-method score comparison without calibration; unknown/malformed evidence abstains; only explicit review evidence may change review status; f4 cannot consume candidate edges as temporal adjacency.
+- **Artifact:** modules/overwatch-2/research/OW2-PAIR-001-E-STAGE3-RELATION-CONTRACT.md; OW2-KNOW-016; ADAPT-OW2-021 PROPOSED.
+- **Overhead:** No implementation; runtime, storage, latency, and review overhead NOT_MEASURED. The relation is additive metadata only in this proposal; no runtime hop is asserted.
+- **Evidence:** DERIVATION informed by Stage 2 EXTERNAL source and static OBSERVATION of current composition. No empirical OW2 validation.
+- **Next:** Stage 4 verification planning and adversarial acceptance matrix; do not implement until the existing .e task's scope and tests are reconciled.
