@@ -386,3 +386,19 @@ Every candidate receives a stable ID and records:
 - **Work boundary:** One process ledger entry or at most three tightly related claims per turn; one code-base folder per turn. Keep process work bounded and subordinate to the module objective.
 - **Accounting:** The 2% is a planning target only. Runtime compute/time telemetry is unavailable; actual consumption is NOT_MEASURED.
 - **History:** The earlier ten-percent allocation section is retained as historical policy and is not the current allocation.
+
+### PI-2026-12-15-OW2-001 — Enforce a shared executable contract for checklist validators
+
+- **Category:** TESTABILITY_AND_RELIABILITY; WORKFLOW_AUTOMATION; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 4; OW2-PAIR-001.b CLI compatibility repair.
+- **Repository-only inputs:** `validate_source_groups.py` originally exposed only `audit_source_groups()`; `validate_semantic_status.py` and `validate_provenance_contract.py` expose command-line entrypoints; `Invoke-OfflineItem.ps1` passes `--offline --synthetic-only --report-json` and requires a report file; the PowerShell README documented the mismatch.
+- **Observed friction:** A function can pass import-level unit tests while its one-click task launcher is unusable because the executable contract is missing.
+- **Reusable method:** Define one CLI contract for every checklist item: required offline/synthetic flags, self-located committed fixture, report path argument, machine-readable report, meaningful exit code, and subprocess test invoked from an unrelated working directory. Keep the fixture source explicit; do not make a synthetic-only CLI silently ingest arbitrary files.
+- **Mechanism:** Tests the actual launcher boundary rather than only the inner function. This catches missing entrypoints, cwd-dependent paths, absent reports, and status misclassification before the user batch-runs PowerShell.
+- **Expected benefit:** Fewer false-ready checklist items and earlier detection of launcher/validator interface drift. No measured time savings or Windows reliability gain claimed.
+- **Acceptance metric:** Count implemented entrypoints satisfying the common CLI contract and passing a subprocess report test; require 100% before the batch runner is marked ready. At this checkpoint, .a/.b/.c have CLI entrypoints; .d–.g remain unimplemented.
+- **Risks/falsifiers:** An overly generic CLI could encourage arbitrary data ingestion; a subprocess test on Ubuntu does not establish PowerShell behavior on Windows; some tools may need different input contracts. The method is insufficient if Windows launcher execution fails despite the subprocess test.
+- **Evaluation:** .b CLI regression failed before implementation because no report was created; after implementation GitHub Actions run 49461823478 passed 67/67 tests and py_compile. Windows launcher execution NOT_RUN.
+- **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
+- **Status:** TESTED_SYNTHETICALLY; proposed reusable method, not yet validated across .d–.g or Windows.
+- **Adoption scope:** Overwatch offline checklist runners only; no cross-module adoption inferred.
