@@ -62,6 +62,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
     - [ ] FTNZB-FEAT-001.c.b Integrate the tested status projection into the actual module UI and source-reliability lifecycle when the shared UI shell/contract is available; include accessible, non-misleading degraded/unknown presentation and offline UI tests. Dependency: TASK-APP-001 and an approved UI integration contract; no live provider/game/account/bridge/device operation.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
   - [x] FTNZB-FEAT-002.a Inventory official mode, playlist, phase, and map context fields; classify authority, freshness, privacy exclusions, and abstention boundaries. Evidence: sources/FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md; blob c0fbcf7f67abc7f3c596f7fa3cc397d83ca65e11; exact readback verified. Source inventory only; feature contract/implementation/tests NOT_RUN.
+  - [x] FTNZB-FEAT-002.b Draft strict-minimal mode/context contract design for user review; record the selected approach, source mapping, authority boundaries, and offline acceptance plan. Evidence: architecture/contracts/MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; draft only, user design approval pending.
+  - [ ] FTNZB-FEAT-002.c After explicit user approval of FTNZB-FEAT-002.b, define and implement the versioned read-only context projection/parser and deterministic offline tests. Dependency: user approval of the complete design; no provider subscription, live-game/account operation, bridge/device path, or collection beyond approved offline fixtures.
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
 - [ ] FTNZB-UI-001 Source health and degraded/unknown states.
@@ -400,3 +402,8 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - **Feature context:** FTNZB-FEAT-002.a checked for official-source inventory only; parent FTNZB-FEAT-002 remains unchecked pending approved context contract and later implementation/tests.
 - **Prior blockers retained:** FTNZB-SRC-002.e.b NOT_RETRIEVED; FTNZB-SRC-002.f NOT_AUTHORIZED; FTNZB-POL-001 DEFERRED; rights scope UNKNOWN/DEFERRED; FTNZB-ARCH-006.b BLOCKED on TASK-CORE-002 and TASK-CORE-001-D; FTNZB-FEAT-001.c.b BLOCKED on TASK-APP-001 and approved UI contract.
 - **Result:** PASS_WITH_OPEN_WORK. Structural audit only; no provider/runtime/UI/bridge/device/live verification.
+
+
+### Execution record — Run 2 / Global Cycle 92 / Turn 1
+
+- FTNZB-FEAT-002.b design draft created and fetched back; no implementation or test execution. User selected strict-minimal approach 1; full design approval remains pending. Full-text source intake FTNZB-LIT-005 recorded; no adaptation promoted. Rights UNKNOWN / DEFERRED.
