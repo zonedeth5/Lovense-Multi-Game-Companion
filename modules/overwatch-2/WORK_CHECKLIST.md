@@ -841,3 +841,12 @@ Pair-level acceptance is conjunctive:
 - **Stable checkbox-row IDs:** 75 extracted; 21 duplicate row IDs: OW2-OUT-001., OW2-OUT-001., OW2-OUT-002., OW2-OUT-002., OW2-OUT-002., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-GOV-009., OW2-GOV-010., OW2-GOV-011..
 - **Counts:** 75 total; 23 checked; 52 open.
 - **Corrected result:** FAIL_REQUIRES_REVIEW; zero checkbox state changes. The earlier broad-token count is preserved above as a parser note, not treated as an ID-integrity failure.
+
+
+### Audit parser correction 2 — CHK-AUDIT-2026-12-15-OW2-C103-T4
+
+- The preceding parser clarification still used an uppercase-only ID pattern, which truncated lowercase dotted child suffixes (for example, `OW2-OUT-001.a`) and falsely reported duplicates. That result is superseded, not erased.
+- Re-parsed the same 75 active checkbox rows using a case-inclusive leading-ID pattern.
+- **Stable checkbox-row IDs:** 75 extracted; duplicate row IDs: none.
+- **Counts:** 75 total; 23 checked; 52 open.
+- **Corrected structural result:** PASS_WITH_OPEN_WORK; zero checkbox changes. Earlier parser outputs remain historical and are explicitly superseded by this correction.
