@@ -386,3 +386,13 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Knowledge ledger:** ledgers/KNOWLEDGE_APPLICATION_LEDGER.md initialized with one source claim, FTNZB-KNOW-001, from Overeem et al. arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970. Adaptation remains PROPOSED; no promotion.
 - **Next bounded task:** FTNZB-PAIR-001.a — implement a pure context-binding gate that requires the lifecycle-admitted match/session epoch and preserves provenance; add focused synthetic tests. Keep integration to the existing offline models; do not add provider subscription or bridge behavior.
 - **Persistence:** Checklist, instructions, ledger, and handoff changes are additive; exact fetch-back and recursive checklist audit are recorded in the current root footer.
+
+
+## Run 2 / Global Cycle 95 / Turn 1 — official Epic documentation intake
+
+- **Focus pair:** FTNZB-FEAT-001 session/match lifecycle + FTNZB-FEAT-002 mode/playlist/context projection.
+- **Bounded work:** inspected official Epic documentation on game states and game phases; appended FTNZB-LIT-006 source note and FTNZB-KNOW-003 to the module knowledge ledger; updated the source register.
+- **Finding:** Epic's Fortnite documentation describes game phases as a subset of broader game states, naming pre-game, warm-up, and gameplay as phases. This is UEFN/Fortnite documentation semantics, not proof of equivalent fields in the external BR provider API.
+- **Important access limitation:** Epic's public GitHub organization states that licensed source repositories require Epic account linkage and acceptance of the applicable license; public open-source repositories are separately labeled. The user's new invitation/repository access has not yet been verified through the connected GitHub account. Exact repository URL/owner/name is needed to inspect the granted source tree and license terms.
+- **Evidence:** EXTERNAL official docs; page identity verified, phase page readable, game-states body not readable in open result; indexed official excerpt used. No code changes, provider/runtime tests, or private repository access verified.
+- **Next bounded step:** inspect the exact Epic developer repository URL supplied by the user; inventory README, license/EULA notices, branch/revision, source tree, API schemas, tests, and lifecycle/mode/playlist references. Map only verified contracts to the existing pair and add a provider-specific claim after source inspection.
