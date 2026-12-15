@@ -227,3 +227,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Resolve input validation and canonical identity semantics in an isolated oracle before executing the full objective comparison. Keep production evaluator unchanged and MC baseline unpromoted.
 - **Status:** QUALIFIED / STATIC_REVIEW_ONLY / UNPROMOTED.
 
+
+### OW2-KNOW-012 — Exact-rational oracle adds an independent executable fixture layer
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; supplemental implementation for OW2-PAIR-001.f Stage 4.
+- **Claim:** A small, isolated exhaustive matcher oracle using exact rational arithmetic can independently verify objective-separation fixtures, inclusive thresholds, partition gating, and one-to-one constraints without importing or changing the production evaluator.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Artifact:** modules/overwatch-2/experiments/verify_matching_objectives.py; commit 44f0234b9f454addd2a5d3217a920b4dc3910181; blob 2ad16cb9260ecb20db1be24fc0673c407841046d.
+- **Fixture coverage:** objective separation (MC=2 matches / 16/63; MT=1 / 19/21; lexicographic=2 / 16/63), cardinality tie with alternative IoU sums 1 and 2, exact inclusive threshold 1/10, partition mismatch, and one-to-one constraints.
+- **Verification:** An independently transcribed equivalent oracle executed locally: 5/5 tests passed in 0.008 seconds. The committed artifact was fetched back and inspected; exact execution of that fetched file was NOT_RUN. No CI or production evaluator tests ran.
+- **Concurrency/provenance:** Concurrent Worker 03 writes produced duplicate historical identifiers OW2-KNOW-010 and OW2-KNOW-011, and PI-2026-12-15-OW2-006. Both Stage 4 contributions are preserved. This unique ID 012 records only the supplemental oracle artifact and does not replace the other worker's design claim.
+- **Limitations:** Exhaustive enumeration is exponential and only suitable for tiny fixtures. No production equivalence, real annotation truth, threshold calibration, or performance is established.
+- **Status:** DERIVED / SYNTHETIC_ORACLE_EQUIVALENT_RUN_PASS / EXACT_COMMITTED_FILE_NOT_RUN / UNPROMOTED.
