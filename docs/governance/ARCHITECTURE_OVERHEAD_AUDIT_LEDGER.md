@@ -1264,3 +1264,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + DERIVATION; no external source ingested, no fixture execution, no code/tests/CI/benchmark.
 - **Safety:** No real/private data, media acquisition, model inference, Windows, training, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Stage 5 adversarial review of the matrix and test seams; preserve .e scope and do not implement until the existing artifact and API boundary are reconciled.
+
+
+## ARCH-AUDIT-2026-12-15-IO-C101-T2 — Single-feature and canonical I/O pivot
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 101 / Turn 2; branch community-development.
+- **User direction:** End active two-feature-pair convergence; one feature at a time. Standardize I/O and a translation layer for algorithm use.
+- **Artifacts:** docs/governance/SINGLE_FEATURE_IO_OPERATING_STANDARD_v0.1.md; three module AGENT_INSTRUCTIONS.md append-only amendments; Worker01/Worker03 automation prompts updated; Worker02 automation prompt update attempted after list discovery and confirmed successful. All three automation prompts preserve their schedules and module assignments.
+- **Design:** source input → feature normalizer → canonical feature record → algorithm adapter → canonical result record. Separate input/target/result; preserve source, group/split, transform, uncertainty, and version metadata.
+- **Overhead:** Static design only. A direct/offline adapter is preferred; no extra production runtime hop is required by the proposal. Runtime, memory, latency, schema-validation cost, and review burden NOT_MEASURED.
+- **Colab:** No connected browser/PC environment exposed in this chat; Browser reported no originating browser context. Worker automation environment bindings were null. COLAB_EXECUTION=BLOCKED_NO_CONNECTED_CONTROLLER. No notebook execution, GPU query, Drive write, or training performed.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No code, tests, CI, benchmark, model, real/private dataset, Windows, live game/provider/account/network, bridge, device, or actuation used.
+- **Next:** Stage 2 orthogonal research for the single active feature CANONICAL-FEATURE-IO-001; inspect a relevant full-text source on schema interoperability/feature representation or training-data leakage and derive only testable requirements. Do not start unrelated feature implementations.
