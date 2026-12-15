@@ -310,3 +310,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Reason:** This turn reconciled existing .a→.b→.c→.d→.e artifact lineage and historical synthetic CI evidence. It introduced no new scientific, mathematical, or empirical claim.
 - **Evidence class:** Repository traceability / static inspection.
 - **Disposition:** No new claim record; existing OW2-KNOW-013 and OW2-KNOW-014 remain unchanged and unpromoted.
+
+
+## Run 2 / Global Cycle 96 / Turn 25 — OW2-KNOW-013 promotion review
+
+- **Disposition:** DEFERRED_WITH_GAPS; UNPROMOTED. No new claim introduced.
+- **Scope assessed:** SYNTHETIC_MODEL_ONLY — objective non-equivalence on the stated thresholded synthetic fixture; no OW2 event-identity truth, metric-policy winner, product utility, or production transfer.
+- **Gate finding:** The mathematical fixture and bounded synthesis are inspectable, but exact execution of committed oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d` remains NOT_RUN. The 5/5 equivalent-oracle result is not a substitute. Raw committed-run output, exact-revision reproducibility, and complete adversarial/tie/threshold fixture coverage are missing.
+- **Counterevidence/falsifiers:** Existing certification records incorrect IoU/interval arithmetic, changed admissible graph, inconsistent objective implementations, independent annotation policy, and contradictory exact-oracle execution as falsifiers. Input/tie/partition/threshold contract gaps remain.
+- **Promotion:** No promoted-ledger entry. OW2-KNOW-013 remains DERIVATION + SYNTHESIS / QUALIFIED FOR BOUNDED SYNTHETIC REASONING / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **No new code, tests, CI, benchmark, real data, or production evaluator changes.**
