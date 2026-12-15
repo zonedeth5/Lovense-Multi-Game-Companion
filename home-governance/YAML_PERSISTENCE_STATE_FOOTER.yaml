@@ -3,10 +3,26 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "5"
-  current_step: "Run 2 / Global Cycle 96 / Turn 5 — OW2-FEAT-EXP-001 versioned design-only register comparing observation paths and temporal grouping methods; no implementation or tests"
-  status: "OW2_FEAT_EXP_001_DESIGN_ARTIFACT_CREATED; CLAIM_REGISTERED; OW2_KNOW_005_UNPROMOTED; ARCHITECTURE_AUDIT_APPENDED; EXACT_FETCHBACK_PASS; TEMPORAL_METHOD_NOT_SELECTED; SYNTHETIC_ACCEPTANCE_TESTS_SPECIFIED_NOT_RUN; REAL_DATA_WINDOWS_LIVE_PROVIDER_TRAINING_BRIDGE_DEVICE_NOT_RUN"
+  turn: "9"
+  current_step: "Run 2 / Global Cycle 96 / Turn 9 — Stage 2 of 9: orthogonal concept research; OW2-PAIR-001.f"
+  status: "STAGE_2_ORTHOGONAL_CONCEPT_RESEARCH_COMPLETE; OW2_KNOW_009_APPENDED_AND_FETCHBACK_VERIFIED; HANDOFF_AND_ARCHITECTURE_AUDIT_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
   branch: "community-development"
+  multiturn_protocol:
+    version: "1.0"
+    sequence_length: 9
+    current_stage: 2
+    current_stage_title: "Orthogonal concept research"
+    stage_status: "COMPLETE"
+    stage_position: "2 of 9"
+    one_numbered_stage_per_turn: true
+    complete_yaml_footer_every_turn: true
+    complete_yaml_footer_every_scheduled_run: true
+    next_stage: 3
+    next_stage_title: "Mathematical decomposition"
+    stage_state_scope: "module-local; carried in module handoff and root footer"
+    current_task_claim: "OW2-PAIR-001.f"
+    claim_status: "CLAIMED"
+    claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -16,7 +32,7 @@ yaml_persistence_state_footer:
     module_workspace_template: "docs/governance/MODULE_WORKSPACE_TEMPLATE.md"
     module_primary_governance_template: "docs/governance/MODULE_PRIMARY_GOVERNANCE_TEMPLATE.md"
     custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
-    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11"
+    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11; nine-turn stage protocol added 2026-12-15"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
     home_governance: "home-governance/README.md; USER_VERIFIED_REQUIREMENTS.md; powershell/; YAML_PERSISTENCE_STATE_FOOTER.yaml mirror (root remains canonical)"
     module_workspace: "modules/core-command-safety/; modules/overwatch-2/; modules/fortnite-zero-build/"
@@ -56,11 +72,16 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 3: OW2-PAIR-001.c semantic-state and lineage consistency validator; synthetic-only; no production f3/f4 integration."
-    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; OW2-PAIR-001.a draft POC, .b source-group validator, and .c semantic/lineage validator synthetically checked; production schema and f3/f4 integration open; real data/Windows/training/live operation blocked"
+    current_task: "Run 2 / Global Cycle 96 / Turn 9: numbered Stage 2 orthogonal concept research complete for OW2-PAIR-001.f; external literature claim OW2-KNOW-009 appended; no implementation or tests this turn."
+    stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
+    stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
+    current_knowledge_claim: "OW2-KNOW-009; SOURCE_REVIEWED; UNPROMOTED; PROJECT_TRANSFER_UNVERIFIED"
+    research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
+    research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
+    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.d draft validators/TEMP-A and .e combined adversarial integration suite synthetically checked; .f event-level evaluator remains CLAIMED; Stage 2 literature review completed; pair acceptance and production integration remain open; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Worker03 OW2-PAIR-001.d — implement deterministic temporal event grouping with explicit onset/offset and grouping-window semantics; first repair .b CLI compatibility required by shared PowerShell batch runner"
+    module_next_task: "Stage 3 of 9 — mathematical decomposition for OW2-PAIR-001.f: formalize one-to-one interval matching constraints and construct a counterexample separating maximum-cardinality-then-IoU from pure IoU maximization; no implementation or tests"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -78,7 +99,7 @@ yaml_persistence_state_footer:
     old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"
     active_count: 3
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
-    prompts: "Checklist Worker 01/02/03 prompts updated 2026-12-14 with exclusive core/Fortnite/Overwatch assignments, paired-feature objectives, one claim per turn, architecture-overhead audit, recursive checklist audit, and full YAML footer; schedules/enabled states/thread bindings preserved"
+    prompts: "Checklist Worker 01/02/03 prompts updated 2026-12-15 with nine-stage one-numbered-stage-per-turn protocol, exclusive core/Fortnite/Overwatch assignments, paired-feature objectives, one claim per turn, architecture-overhead audit, recursive checklist audit, and complete YAML footer every turn/run; schedules/enabled states/thread bindings preserved"
   evidence:
     fortnite_cycle54: "FTNZB-SRC-001 inventory complete; 8 official sources inventoried; no live health/client/policy/device test; audit CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-001 PASS_WITH_OPEN_WORK; work checklist 53 total/23 checked/30 open; governance 13 total/5 checked/8 open; audit ledger commit f9122ab1863061ba009b8a3d7d9c4195477693bb; inventory blob 5e24e0184b113b7b60211f5a2084095a82fffcf2; source register blob 7b427ca4cad2cd76b99cc349788f361f8677dea6; checklist blob d3f24c028748a380f59b318551aa2aefaee0540d; handoff blob 04c40ca60894e94985742c0095b75e6e509a9305; queue blob 6bde1e1b1c71f00676986baa8095a4fa1aa8f543; next FTNZB-SRC-002"
     fortnite_cycle55_turn2: "Documented Fortnite GEP identity 21216 cross-checked against official Electron docs, official enum blob 40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff, and official sample manifest blob 22cc5bd9036825405d98b702118b3b88df8855c0. Field inventory: 17 feature groups; Zero Build mode field game_info.build_mode (GEP 298.0+) and match.mode no-build examples (GEP 110.0+); matchStart/matchEnd lifecycle only. Public health endpoint access failed; no health response. Local runtime mapping NOT_RUN/NOT_AUTHORIZED. Checklist 59 total/27 checked/32 open; governance 13/5/8; audit CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-002 PASS_WITH_OPEN_WORK; audit commit ff2d5388742b95f0c7d958e6710c57158e054287; identity artifact blob 82723ed1a61b2f09645c71eb6bdb0793769912ad; source register blob 5eac0f9fec8b4516af55365ac6899b0ddd445c65; checklist blob 4a1dead0b049d199f694efa11700261217c6fe5b; handoff blob 0e8f3b8be562af7cbf77cd5ea6ced159609e30d5; next FTNZB-SRC-002.e"
@@ -102,11 +123,11 @@ yaml_persistence_state_footer:
   next_turn:
     run: 2
     cycle: 96
-    turn: "6"
-    task_id: "OW2-PAIR-001.d"
-    title: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
+    turn: "7"
+    task_id: "OW2-PAIR-001.e"
+    title: "Build combined f3/f4 adversarial integration tests; test TEMP-A false-merge/fragment boundaries, leakage, ordering, uncertainty and abstention."
     status: "READY_AFTER_NEW_TASK_CLAIM"
-    constraint: "Synthetic fixtures only; preserve abstentions, source-group/timebase partitions, uncertainty and lineage; no inferred timestamps; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+    constraint: "Synthetic fixtures only; preserve source-group/timebase/label partitions, uncertainty, lineage and abstentions; do not infer milliseconds or semantic truth; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
 
 
 
@@ -2856,3 +2877,261 @@ yaml_persistence_state_footer:
       status: "READY_IN_ROOT_TURN_5_FOOTER"
       action: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
 
+  run_2_global_cycle_96_turn_6:
+    task_id: "OW2-PAIR-001.d"
+    claim_id: "CLAIM-OW2-PAIR-001-D-R2-C96-T6"
+    claimant: "ChatGPT inline continuation; manual, not scheduled Worker03"
+    status: "IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; PAIR_ACCEPTANCE_OPEN"
+    artifacts:
+      temporal_grouper: "modules/overwatch-2/tools/dataset-audit/temporal_grouping.py"
+      temporal_grouper_blob: "d2c1796112f23d9d3f357f293827898556df02c6"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_temporal_grouping.py"
+      tests_blob: "6d89bacefc26bab0a34721fe0f813a2e852b938a"
+      workflow: ".github/workflows/ow2-dataset-audit-tests.yml"
+      workflow_blob: "dedbe90c002959db787b437c4ca4d8f509a9bf1a"
+      readme: "modules/overwatch-2/tools/dataset-audit/README.md"
+      readme_blob: "11dccc6130d915083de55e88472f6f74688082fb"
+    temporal_contract:
+      coordinate: "non-negative integer frame_index only"
+      partition: "source_group_id + timebase + source_clock + normalized_label"
+      ordering: "frame_index then stable record_id"
+      gap_rule: "join adjacent observations when frame delta <= max_gap_frames; default 1"
+      interval: "half-open observed-support envelope [first_frame, last_frame+1); not ground-truth onset/offset"
+      timestamp_conversion: "NOT_PERFORMED; timestamp-only and mixed-coordinate records abstain"
+      preserved: "member record IDs; per-member uncertainty_ms; evidence_refs; parent_record_ids"
+      semantic_truth: "NOT_ESTABLISHED_BY_TEMPORAL_GROUPING"
+    verification:
+      initial_ci:
+        run_id: 49463255497
+        result: "FAIL; one fixture used identical asset digest across distinct source groups; upstream leakage guard correctly failed closed"
+      fixture_correction_commit: "60ebd3af2bd971dffaeda2a0e0f9336508fd41df"
+      final_ci:
+        run_id: 49463393004
+        job_id: 152265797762
+        result: "SUCCESS"
+        repository_tests: "85/85 PASS"
+        focused_tests: "18 TEMP-A tests"
+        compile: "PASS; temporal_grouping.py included"
+        compile_manifest_commit: "8ca4b513cbd3526fbabf136c9fa9e66d81d7cbcf"
+      exact_fetchback: "PASS for source, tests, workflow, README, claim, claim index, knowledge ledger, process ledger, architecture audit, checklist, and handoff"
+      windows: "NOT_RUN"
+      real_private_dataset: "NOT_USED"
+      performance: "NOT_MEASURED"
+      live_game_provider_account: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+    ledgers:
+      knowledge_claim: "OW2-KNOW-006; DEFINITION+DERIVATION+SIMULATION; UNPROMOTED"
+      process_improvement: "PI-2026-12-15-OW2-002; TESTED_SYNTHETICALLY; actual 2 percent allocation NOT_MEASURED"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-006; analytical complexity O(n log n) sort + O(n) scan; overhead NOT_MEASURED"
+    governance:
+      claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-D-R2-C96-T6.md"
+      claim_index: "docs/governance/claims/README.md"
+      checklist: "TEMP-A checkpoint and recursive audit plus claim-index supplement appended"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001 PASS_WITH_OPEN_WORK; Tier 1-3: 66 rows, 23 checked, 43 open; zero missing IDs, duplicate IDs, checked parents with open descendants"
+      handoff: "Updated with CI, audit and claim-index state"
+      shared_queue: "NOT_UPDATED; prior large-file write failure remains; no queue status change asserted"
+      root_footer: "Updated last; exact fetch-back required"
+    process_improvement:
+      target: "2_PERCENT_PER_TURN"
+      actual_allocation: "NOT_MEASURED"
+    safety:
+      private_dataset: "NOT_USED"
+      windows_execution: "NOT_RUN"
+      game_client_provider_account_network_process: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+      training_production_live_validation: "NOT_RUN"
+    limitations:
+      - "Fixed G may merge nearby distinct same-label events or fragment one event."
+      - "Frame-index-only; no clock calibration or frame-rate mapping."
+      - "Observed-support intervals are not semantic ground truth."
+      - "Canonical OW2-PAIR-001.a-g pair acceptance remains open."
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 7
+      task_id: "OW2-PAIR-001.e"
+      status: "READY_AFTER_NEW_TASK_CLAIM"
+      action: "Build combined f3/f4 adversarial integration tests; test TEMP-A false-merge/fragment boundaries, leakage, ordering, uncertainty and abstention."
+
+multiturn_protocol:
+  version: "1.0"
+  status: "ACTIVE_USER_AUTHORIZED"
+  sequence_length: 9
+  execution_rule: "Exactly one numbered stage per turn; one bounded task slice; no skipping or combining stages."
+  current_turn_class: "NUMBERED_STAGE_TURN"
+  current_stage: 1
+  current_stage_title: "State extraction and governance initialization"
+  stage_status: "COMPLETE"
+  stage_position: "1 of 9"
+  next_stage: 2
+  next_stage_title: "Orthogonal concept research"
+  governance_document: "docs/governance/ATOMIC_READ_MAP.md; commit 6d28080c811c52ced4762f2b707870db56e2365d; exact commit fetchback verified"
+  scheduled_tasks:
+    checklist_worker_01: "UPDATED; prompt readback verified"
+    checklist_worker_02: "UPDATED; prompt readback verified"
+    checklist_worker_03: "UPDATED; prompt readback verified"
+  footer_requirement: "Render the complete current root YAML_PERSISTENCE_STATE_FOOTER.yaml in every user-visible project turn and every scheduled-run report; never omit."
+  stage_9_closeout: "Exact fetchback of changed artifacts; recursive checklist audit second-to-last; root YAML footer update and exact fetchback last."
+  next_bounded_action: "Execute numbered Stage 2 only: research one orthogonal concept relevant to OW2-PAIR-001.f event-level synthetic interval evaluation; map the concept, state limits and falsifiers, and do not implement the evaluator."
+
+parallel_manual_module_continuation:
+  source_context: "Run 2 / Global Cycle 96 / Turn 6 next_action pointed to OW2-PAIR-001.e; this manual module continuation was performed alongside the active multiturn governance setup and is not counted as numbered multiturn Stage 1."
+  worker: "Checklist Worker 03 scope; manual inline continuation, not a scheduled automation run"
+  task_id: "OW2-PAIR-001.e"
+  claim_id: "CLAIM-OW2-PAIR-001-E-R2-C96-T7"
+  status: "IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; FOCUS_PAIR_ACCEPTANCE_OPEN"
+  branch: "community-development"
+  artifacts:
+    integration_tests: "modules/overwatch-2/tools/dataset-audit/tests/test_f3_f4_integration.py"
+    integration_tests_blob: "a94331c1402001eaea30c80e9f72a366e975ef96"
+    dataset_audit_readme: "modules/overwatch-2/tools/dataset-audit/README.md"
+    dataset_audit_readme_blob: "fa550506558147857ade0d08d50c7d0091b78558"
+    claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-E-R2-C96-T7.md"
+    claim_record_blob: "260e7ed5f0c61e13ce8b995fc4bd539645502954"
+    claim_index_blob: "514d1ce0c0693cbdfc8c2f50f436b6b50a3fab4c"
+    knowledge_ledger: "OW2-KNOW-007; UNPROMOTED"
+    knowledge_ledger_blob: "d785e2b549d70a7f411b7f701e83b6444dde7a43"
+    process_improvement: "PI-2026-12-15-OW2-003; PROPOSED; actual 2 percent allocation NOT_MEASURED"
+    process_ledger_blob: "5850df7e09780cf7f95a9c4c1d1d658b2026fd92"
+    architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-007; static review; runtime overhead NOT_MEASURED"
+    architecture_audit_blob: "8bd38745c8cdeddcdb8d543d70b32ef113aff14a"
+    checklist_audit: "CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN7-001 PASS_WITH_OPEN_WORK; 66 rows / 23 checked / 43 open; 0 missing IDs / 0 duplicate IDs / 0 checked parents with open descendants"
+    checklist_blob: "adb805cade7db05af18f6f30f0e4b6e80e52e7b8"
+    handoff_blob: "97fc63a40b68fb89cb0b6669645122ec0581a745"
+  verification:
+    integration_commit: "b009a1186341a441ac6ad4ad798727005befc793"
+    github_actions_run: 49467123752
+    github_actions_job: 152278192652
+    result: "SUCCESS; 95/95 repository tests PASS; Python compilation PASS"
+    runner: "Ubuntu / Python 3.12"
+    unittest_discovery_time: "0.505 seconds in one CI execution; not a benchmark"
+    exact_fetchback: "PASS for claim, claim index, tests, README, knowledge ledger, process ledger, architecture audit, checklist, and handoff before this footer write"
+  knowledge:
+    claim: "A fixed-gap grouper using only partitioned frame indices and labels cannot disambiguate adjacent independent same-label events from one continuous event, or sparse observations of one event from separate events, without additional event identity/continuity evidence."
+    evidence_class: "DERIVATION + SIMULATION"
+    promotion: "UNPROMOTED"
+  process_improvement:
+    candidate: "Counterexample-driven test design; PROPOSED"
+    target: "2_PERCENT_PER_TURN"
+    actual_allocation: "NOT_MEASURED"
+  limitations:
+    - "TEMP-A false-merges adjacent independent same-label events under G=1 in the constructed counterexample."
+    - "TEMP-A fragments a constructed sparse single event when the observation gap exceeds G."
+    - "No event ground truth, real/private dataset, clock calibration, frame-rate mapping, Windows execution, performance benchmark, training, live game/provider/account/network, bridge, device, or production validation."
+    - "Canonical OW2-PAIR-001.a-g focus-pair acceptance remains OPEN."
+    - "Shared OUTSTANDING_TASKS.md remains unreconciled; no queue status change asserted."
+  next_module_action:
+    task: "Define independent event-identity evidence and an event-level reference/metric fixture before comparing TEMP-B/C."
+    status: "READY; requires a new claim before writes"
+  multiturn_governance_concurrency:
+    active_root_protocol: "multiturn_protocol remains unchanged; governance setup is not overwritten by this module contribution."
+    current_numbered_stage: "NOT_STARTED"
+    next_stage: 1
+
+parallel_manual_public_evidence_continuation:
+  run: 2
+  cycle: 96
+  turn: 8
+  task_id: "OW2-PUBLIC-EVIDENCE-001"
+  claim_id: "CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8"
+  worker_scope: "Manual Overwatch 2 module continuation; not a scheduled Worker03 run and not a numbered multiturn stage."
+  status: "SOURCE_DISCOVERY_AND_SCHEMA_DESIGN_COMPLETE; RAW_PAYLOADS_NOT_INGESTED"
+  branch: "community-development"
+  artifacts:
+    source_register: "modules/overwatch-2/tools/dataset-audit/public-evidence/README.md"
+    source_register_blob: "bc795a0ddb965abc21695ebd63a73605f68548e2"
+    event_annotation_schema: "modules/overwatch-2/tools/dataset-audit/public-evidence/event_annotation_schema.json"
+    event_annotation_schema_blob: "4d754f620fa2176fff4fd620b8f7c21e2cac1be3"
+    footage_candidates: "modules/overwatch-2/tools/dataset-audit/public-evidence/footage_candidates.json"
+    footage_candidates_blob: "4a5825d29418b5d401f12f5557b3ca93e545696e"
+    repository_evidence: "modules/overwatch-2/tools/dataset-audit/public-evidence/repository_evidence.json"
+    repository_evidence_blob: "0ef6af62f2dbb09899e2a19436afb4ba263cba68"
+    claim_record: "docs/governance/claims/CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8.md"
+    claim_record_blob: "18bbf0583f58def949288c2fc107e6a25ee2043e"
+    claim_index_blob: "d3438675139691585393610a92d83d89e1ca5b2f"
+    knowledge_claim: "OW2-KNOW-008; EXTERNAL + DERIVATION; UNPROMOTED"
+    knowledge_ledger_blob: "e49881fb9d94f6828772e4ad56189a87bcb8ad53"
+  public_sources:
+    parsertime:
+      repository: "luxdotdev/dataset"
+      commit: "dfe674df2f1f3a6a5ae993ce6c66452b78c094bb"
+      license: "MIT; repository LICENSE fetched"
+      contents: "README reports 23 event tables and ~92,000 events across ~1,900 matches; Kill, assists, hero swaps, ultimate, MercyRez and other event types."
+      temporal_conflict: "README examples use match_time, while privacy notes say original timestamps were removed; match_time semantics and VOD synchronization UNKNOWN."
+      payload_status: "SQL/CSV NOT_DOWNLOADED; public Google Drive folder URL inaccessible to available web reader."
+    killfeed_rows:
+      dataset: "tnguyen2002/overwatch2-killfeed-rows"
+      revision: "79efedb"
+      declared_license: "CC BY 4.0 for annotations; not underlying Blizzard game imagery"
+      contents: "453 images; 626 boxes; 103 empty negatives; 0.5 fps sampling; single kill_row class only."
+      limitations: "No attacker/victim identity, event IDs, event boundaries or cross-video synchronization; visible handles not to be retained."
+    ora:
+      repository: "appcell/OverwatchDataAnalysis"
+      commit: "abb68c75daa9933974a045848c8c161845dc79b8"
+      license: "GPL-3.0; LICENSE blob 94a9ed024d3859793618152ea559a168bbcbb5e2"
+      contents: "Legacy replay/spectator analyzer documents eliminations, resurrection, ultimate and hero-switch timeline extraction."
+      limitation: "Legacy OW/OWL compatibility only; current OW2 patch support not established."
+    killfeedow:
+      repository: "AntonioCheca/killfeedOW"
+      commit: "3bdba694c5c1331246a5b7d5ac3f02e2821b3446"
+      contents: "Historical killfeed detector emits killer/victim-side hero classes and frame index; example treats resurrection as separate event."
+      limitation: "Python 2.7-era; license not verified; no current OW2 validation."
+    public_footage:
+      official_channel: "https://www.youtube.com/@ow_esports"
+      vod_index: "https://dontspoil.tv/esports/ow2"
+      candidate_video: "https://www.youtube.com/watch?v=xN0W05hOtao"
+      candidate_video_id: "xN0W05hOtao"
+      map_chapters: "Nepal 0s; Neon Junction 570s; Colosseo 1530s; source-reported chapters, not independently verified."
+      frame_extraction: "NOT_PERFORMED"
+  validation:
+    json_parse:
+      event_annotation_schema: "PASS"
+      footage_candidates: "PASS"
+      repository_evidence: "PASS"
+    exact_fetchback: "PASS for source register, both JSON schemas/manifests, repository evidence, claim record, claim index, and knowledge ledger before root footer write."
+    ci: "NOT_RUN; documentation/metadata only; no executable code changed."
+    raw_video_or_images: "NOT_DOWNLOADED_OR_COPIED"
+    structured_event_rows: "NOT_DOWNLOADED_OR_INSPECTED"
+    human_event_labels: "NONE_CREATED"
+  evidence_class: "EXTERNAL + DERIVATION + DEFINITION; no EMPIRICAL event labels"
+  limitations:
+    - "Public viewing does not imply redistribution rights; no third-party footage or images copied."
+    - "No exact Parsertime-to-VOD match crosswalk or synchronized timebase established."
+    - "Parsertime temporal field semantics remain unresolved."
+    - "Killfeed dataset does not label event identity or event boundaries."
+    - "No video frame extraction or visual annotation tool available in this pass."
+  next_bounded_action: "Obtain/inspect an authorized Parsertime sample and verify match_time semantics; select an exact official VOD ID; establish a match/timebase crosswalk; then independently annotate a small event sample with two annotators and preserve disagreements."
+  multiturn_concurrency:
+    numbered_stage: 1
+    stage_status: "COMPLETE"
+    next_stage: 2
+    next_stage_title: "Orthogonal concept research"
+    stage_2_task: "OW2-PAIR-001.f research only; this parallel source collection does not replace or reorder the numbered stage."
+
+  parallel_manual_implementation:
+    task_id: "OW2-PAIR-001.f"
+    execution_turn: "Run 2 / Global Cycle 96 / Turn 8"
+    claimant: "Manual inline continuation; not scheduled Worker03"
+    status: "IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; STAGE_3_MATHEMATICAL_REVIEW_REQUIRED; FOCUS_PAIR_ACCEPTANCE_OPEN"
+    artifacts:
+      evaluator: "modules/overwatch-2/tools/dataset-audit/evaluate_temporal_events.py; blob a6dc92af0d369e81decdeb3a54c1f30e9e8bd86a"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_temporal_event_evaluation.py; blob ed1de68e3da0777f00b7e6a570815959e30c912f"
+      workflow: ".github/workflows/ow2-dataset-audit-tests.yml; blob 78d0bae36af647299eaebe996024b625623aacfc"
+      readme: "modules/overwatch-2/tools/dataset-audit/README.md; blob 280d19b5cc40f61d859e03870c0d28d03c9d9aa4"
+      claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md"
+      knowledge_claim: "OW2-KNOW-010; OW2-KNOW-009 is reserved for the completed Stage 2 external-literature claim"
+    ci:
+      first_attempt: "49467960217 FAILURE; observation coverage counts were inconsistent"
+      corrected_run: "49467984039; job 152281010929; SUCCESS; 107/107 tests PASS; explicit py_compile PASS"
+    method:
+      matching: "Deterministic maximum-cardinality bipartite one-to-one matching, thresholded by temporal IoU and partitioned by source_group_id/timebase/source_clock/normalized_label"
+      metrics: "TP/FP/FN, precision/recall/F1, mean IoU, absolute onset/offset frame errors, unmatched IDs, observation coverage and abstention"
+      timebase_guard: "False-events-per-minute NOT_COMPUTED without verified frame-rate mapping; no frame-to-ms inference"
+      limitations: "Maximum-cardinality is not maximum total IoU; synthetic truth is author-defined; real event accuracy and performance NOT_ESTABLISHED"
+    process_and_architecture:
+      process_improvement: "PI-2026-12-15-OW2-004 PROPOSED_FOR_EVALUATION; actual 2 percent allocation NOT_MEASURED"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-009; runtime scaling NOT_MEASURED"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN9-STAGE2-001 PASS_WITH_OPEN_WORK; 66 rows, 23 checked, 43 open; zero structural errors"
+    sequencing_reconciliation: "This was a manual parallel implementation while OW2-PAIR-001.f was claimed in the nine-stage Turn 8 workflow. Stage 2 orthogonal-concept research has since completed as OW2-KNOW-009. The current numbered workflow remains Turn 9 / Stage 2 complete; Stage 3 mathematical decomposition is next. This implementation does not complete or bypass Stage 3."
+    governance_readback: "Claim, index, knowledge ledger, process ledger, architecture audit, checklist, handoff, code, tests, workflow, and README fetched back and content-checked before footer synchronization."
+    local_or_live_execution: "NOT_PERFORMED; no private data, Windows, game/client/provider/account/network/process, bridge, device, training, or production validation"
