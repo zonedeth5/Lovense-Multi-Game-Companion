@@ -721,3 +721,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks:** status precedence could conceal simultaneous secondary faults; current view returns one primary state. Future UI may need secondary diagnostics, but must not overwhelm the primary status or store raw provider payloads. A UI could incorrectly treat informational recovery hints as commands; keep them plain text and preserve core authority.
 - **Evidence:** exact committed projection/test blob readbacks VERIFIED; synthetic unit tests VERIFIED; architecture review STATIC_REVIEW; UI/runtime/performance overhead NOT_MEASURED; live/provider/game/account/bridge/device validation NOT_RUN.
 - **Next measurement:** when a real UI exists, measure status propagation delay and update frequency under synthetic event bursts, plus comprehension/accessibility with task-based user evaluation.
+
+## ARCH-AUDIT-2026-12-14-FTNZB-012 — Mode/playlist/map context inventory
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 91 / Turn 1; branch community-development.
+- **Scope:** GEP source -> provider lifecycle/provenance -> mode identity -> optional playlist/phase/map context -> normalized event envelope -> policy/consent -> application service -> core scheduler/shared adapter -> bridge/device; UI and logging boundaries included.
+- **Finding:** existing ARCH-004 already owns Zero Build mode identity and exact playlist fallback rules. The new source inventory adds no second mode authority. Optional map/phase/ranked/title metadata is context-only and cannot promote an unknown mode. Creative metadata, identifiers, roster/free text, and spatial/tactical fields remain excluded.
+- **Structural overhead:** one source inventory note and source-register pointer; no runtime transform, state copy, queue, polling, provider subscription, network call, bridge hop, or device path added. Existing normalized envelope/provenance authorities are referenced rather than duplicated.
+- **Measured overhead:** NOT_MEASURED. No executable code or performance test changed.
+- **Risks/falsifiers:** provider page changes; new playlist values; current BR map field is absent or has different semantics; stale context is treated as current; optional context is used as mode proof. Any such observation requires versioned re-review.
+- **Evidence:** STATIC_REVIEW + EXTERNAL documentation + repository OBSERVATION + DERIVATION. Runtime/provider/UI/live checks NOT_RUN.
+- **Disposition:** FEAT-002.a DONE_LOCALLY for source inventory only; parent FEAT-002 remains OPEN. Rights UNKNOWN / DEFERRED.
+- **Next:** establish and approve the minimal context contract before implementing a parser or collecting fields.
