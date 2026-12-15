@@ -1346,3 +1346,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **CI:** run 49458457193 / job 152248849190 SUCCESS on commit `0f8082d3665af6f25d2be6543ea45b20eedca275`; compile step includes the new validator and test files.
 - **Next:** OW2-PAIR-001.b synthetic source-group/duplicate/cross-version validator. Do not join by path alone or infer source independence.
 - **Limits:** no Windows, real/private dataset, game/client/provider/account/network, bridge, device, training, live test, or performance measurement.
+
+
+### OW2-PAIR-001.b — Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 2
+
+- **Status:** SYNTHETICALLY_CHECKED; isolated validator behavior only.
+- **Scope:** source-group split consistency, exact duplicate-byte leakage, cross-version group identity, changed-byte warnings.
+- **Claim:** OW2-KNOW-002 (DEFINITION + DERIVATION + SIMULATION; UNPROMOTED).
+- **Artifacts:** modules/overwatch-2/tools/dataset-audit/validate_source_groups.py; tests/test_source_groups.py.
+- **CI:** run 49459207663 / job 152251790078 SUCCESS; 50 repository tests PASS on commit ffd7906b3d5c2d32f294bd8421eb8f155fc5fa4b.
+- **Claim-order deviation:** implementation commits preceded this queue claim record because the previous handoff was treated as the immediate continuation. This is recorded rather than backdated; future turns must claim before writing.
+- **Limitations:** no real/private data, semantic duplicate detection, Windows, f3 production integration, f4 temporal grouping, training, or live validation.
+- **Next:** OW2-PAIR-001.c semantic-state and lineage adversarial checks.
