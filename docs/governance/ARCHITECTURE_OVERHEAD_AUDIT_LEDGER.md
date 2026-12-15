@@ -1114,3 +1114,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Minimal improvement:** Keep one canonical candidate disposition record in the promotion register and link to it from the knowledge ledger/handoff; do not duplicate full gate analysis across files. The Turn 25 update follows that rule at summary level.
 - **Risk/limitation:** No files were removed or consolidated; existing provenance and historical records remain preserved. No claim of measured efficiency improvement.
 - **Evidence class:** STATIC_REVIEW; no new scientific claim.
+
+
+## ARCH-AUDIT-2026-12-15-CORE-C97-T27 — Lovense TLS diagnostic POC design
+
+- **Scope:** New standalone Windows TLS diagnostic design/plan; no code or runtime path changed.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, or compute profiling performed.
+- **Static observation:** Reusing Windows PowerShell 5.1, built-in .NET networking APIs, and the existing launcher pattern avoids introducing a second runtime installer or service. The new POC remains separate from the existing hardware collector and future desktop shell.
+- **Minimal adaptation:** Keep the diagnostic single-purpose and user-launched; isolate DNS/TCP/TLS logic from the Windows Forms presentation; keep the certificate acceptance predicate strict and shared by positive and negative-control paths.
+- **Risk/limitation:** PowerShell 5.1/.NET Framework TLS overload behavior and UI-thread cancellation still require Windows execution. No measured overhead or TLS success is claimed.
+- **Evidence class:** STATIC_REVIEW + DEFINITION; no new scientific claim.
