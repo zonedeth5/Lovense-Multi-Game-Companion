@@ -3107,3 +3107,31 @@ parallel_manual_public_evidence_continuation:
     next_stage: 2
     next_stage_title: "Orthogonal concept research"
     stage_2_task: "OW2-PAIR-001.f research only; this parallel source collection does not replace or reorder the numbered stage."
+
+  parallel_manual_implementation:
+    task_id: "OW2-PAIR-001.f"
+    execution_turn: "Run 2 / Global Cycle 96 / Turn 8"
+    claimant: "Manual inline continuation; not scheduled Worker03"
+    status: "IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; STAGE_3_MATHEMATICAL_REVIEW_REQUIRED; FOCUS_PAIR_ACCEPTANCE_OPEN"
+    artifacts:
+      evaluator: "modules/overwatch-2/tools/dataset-audit/evaluate_temporal_events.py; blob a6dc92af0d369e81decdeb3a54c1f30e9e8bd86a"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_temporal_event_evaluation.py; blob ed1de68e3da0777f00b7e6a570815959e30c912f"
+      workflow: ".github/workflows/ow2-dataset-audit-tests.yml; blob 78d0bae36af647299eaebe996024b625623aacfc"
+      readme: "modules/overwatch-2/tools/dataset-audit/README.md; blob 280d19b5cc40f61d859e03870c0d28d03c9d9aa4"
+      claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md"
+      knowledge_claim: "OW2-KNOW-010; OW2-KNOW-009 is reserved for the completed Stage 2 external-literature claim"
+    ci:
+      first_attempt: "49467960217 FAILURE; observation coverage counts were inconsistent"
+      corrected_run: "49467984039; job 152281010929; SUCCESS; 107/107 tests PASS; explicit py_compile PASS"
+    method:
+      matching: "Deterministic maximum-cardinality bipartite one-to-one matching, thresholded by temporal IoU and partitioned by source_group_id/timebase/source_clock/normalized_label"
+      metrics: "TP/FP/FN, precision/recall/F1, mean IoU, absolute onset/offset frame errors, unmatched IDs, observation coverage and abstention"
+      timebase_guard: "False-events-per-minute NOT_COMPUTED without verified frame-rate mapping; no frame-to-ms inference"
+      limitations: "Maximum-cardinality is not maximum total IoU; synthetic truth is author-defined; real event accuracy and performance NOT_ESTABLISHED"
+    process_and_architecture:
+      process_improvement: "PI-2026-12-15-OW2-004 PROPOSED_FOR_EVALUATION; actual 2 percent allocation NOT_MEASURED"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-009; runtime scaling NOT_MEASURED"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN9-STAGE2-001 PASS_WITH_OPEN_WORK; 66 rows, 23 checked, 43 open; zero structural errors"
+    sequencing_reconciliation: "This was a manual parallel implementation while OW2-PAIR-001.f was claimed in the nine-stage Turn 8 workflow. Stage 2 orthogonal-concept research has since completed as OW2-KNOW-009. The current numbered workflow remains Turn 9 / Stage 2 complete; Stage 3 mathematical decomposition is next. This implementation does not complete or bypass Stage 3."
+    governance_readback: "Claim, index, knowledge ledger, process ledger, architecture audit, checklist, handoff, code, tests, workflow, and README fetched back and content-checked before footer synchronization."
+    local_or_live_execution: "NOT_PERFORMED; no private data, Windows, game/client/provider/account/network/process, bridge, device, training, or production validation"
