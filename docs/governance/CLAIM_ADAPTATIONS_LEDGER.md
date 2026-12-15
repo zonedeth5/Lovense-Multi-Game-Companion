@@ -368,3 +368,15 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** Any solver receiving a different graph instance; canonicalization changing an edge, weight, or eligibility; non-deterministic errors/output under input permutation; raw snapshot mutation; production evaluator path modified; or exhaustive search exceeding the declared cap without fail-closed rejection.
 - **Acceptance:** Reviewed/approved plan; exact boundary and solver tests pass on synthetic fixtures; raw outputs retained; exact GitHub fetchback and any applicable exact-commit CI verified. No objective winner or production transfer.
 - **Promotion:** NOT_APPLICABLE; no new claim submitted or promoted.
+
+
+## ADAPT-OW2-019 — Provisional pre-enumeration budget for the exhaustive matching oracle
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 21; OW2-PAIR-001.f Stage 8 adjacent mathematical review.
+- **Source claim ID:** OW2-KNOW-014.
+- **Adaptation:** Keep exhaustive enumeration confined to the isolated synthetic oracle and reject oversized graphs before enumeration. The current 6-prediction × 6-truth proposal bounds the complete-graph candidate set at 13,327 partial matchings. Do not truncate results or treat this as a production/runtime limit.
+- **Alternatives retained:** (A) fixed per-side vertex caps (simple and deterministic, but rejects some larger sparse graphs); (B) a deterministic search-node/candidate budget with fail-closed abort (more flexible, but needs carefully specified counting and partial-result disposal); (C) a separate polynomial-time assignment solver for larger graphs (different implementation/verification burden and must preserve objective semantics). No alternative is selected by this entry.
+- **Risks:** No measured runtime or peak memory supports the value six. Vertex count alone is conservative for sparse graphs and may still be expensive on a dense graph. A cap change can alter which synthetic fixtures are admissible, so it must be versioned and tested.
+- **Acceptance if adopted:** Preflight check occurs before any enumeration; stable GRAPH_SIZE_LIMIT_EXCEEDED error; no partial or truncated objective result; boundary tests cover each side independently and just-over-cap inputs; raw rejected input and error are retained; runtime/memory remain explicitly unmeasured unless benchmarked.
+- **Status:** PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED. This proposal does not authorize implementation or change the immutable module goal.
+- **Promotion:** NOT_APPLICABLE; no source claim promoted.
