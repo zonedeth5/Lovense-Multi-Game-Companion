@@ -221,3 +221,11 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-boundary approval); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script result); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution evidence); BLK-006 EXTERNAL_EVIDENCE_GATE — constrains real/private data, annotation truth, training, empirical transfer, and production claims; not blocking this design-only decomposition.
 - **Decision:** PROCEED_WITH_LIMITS — formal derivation and documentation only. No schema implementation, tests, CI, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Preflight timing:** pointer and blocker review completed before Stage 3 project-specific derivation and repository writes.
+
+
+### Preflight receipt — CANONICAL-FEATURE-IO-001 / Stage 4 / Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 5
+
+- **Pointer:** OW2-PTR-CANONICAL-FEATURE-IO-001; scope unchanged.
+- **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-boundary approval); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script result); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution evidence); BLK-006 EXTERNAL_EVIDENCE_GATE — remains a hard gate for real/private data, annotation truth, training, empirical transfer and production claims; it does not block synthetic reference-oracle checks.
+- **Decision:** PROCEED_WITH_LIMITS — test-only reference oracle and hand-authored synthetic records. No schema/production adapter implementation, real/private data, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Preflight timing:** Pointer and blocker review completed before the test harness was written and executed.
