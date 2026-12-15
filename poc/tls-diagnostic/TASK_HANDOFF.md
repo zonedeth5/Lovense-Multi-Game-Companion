@@ -58,3 +58,22 @@ Begin Task 1 only: write offline tests for the diagnostic result model and stric
 
 ## Next bounded action
 Stage 2 of 9 — orthogonal concept research: assess whether a well-established fail-closed decision pattern from a distinct domain yields a testable improvement to the result-status/certificate-policy model. Do not write tests or production code during Stage 2; retain the strict `SslPolicyErrors.None` acceptance invariant.
+
+
+## Run 2 / Global Cycle 98 / Turn 30 — Stage 2 of 9: orthogonal concept research
+
+- **Turn-open compliance:** STATE_CONSTITUTION.md v1.3 and ATOMIC_READ_MAP.md fetched first; foundational instructions v1.1, queue, task handoff, approved design/plan, checklist, process ledger, blocker register, and canonical footer inspected. Claim routing and architecture audit obligations reviewed.
+- **Applicable skills:** `using-superpowers` and `brainstorming` read. This turn is research only against the already approved design; no new feature/design choice is being opened.
+- **Issue preflight:** OW2-PTR-TASK-POC-TLS-001 resolved; all six OW2 blocker rows checked and found NOT_RELEVANT to this bounded research action. Source statuses preserved. Decision PROCEED_WITH_LIMITS.
+- **External source intake:** Saltzer & Schroeder (1975), “The Protection of Information in Computer Systems,” Proceedings of the IEEE 63(9), 1278–1308, DOI 10.1109/PROC.1975.9939. Full text inspected. Relevant source principle: fail-safe defaults; authors characterize design principles as warnings rather than absolute rules. Microsoft Learn `SslPolicyErrors` reference confirms flags enum and values None=0, certificate unavailable=1, name mismatch=2, chain errors=4.
+- **Research note:** `poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md`; claim TLS-ORTHO-001; external principle plus derived project mapping.
+- **Analogy and mapping:** Access-control fail-safe defaults map to the existing strict TLS rule: permit only when policy errors equal None. Preserve every non-zero flag/combination as rejection. Do not whitelist only known errors.
+- **Novel testable reporting insight:** Keep raw handshake/policy observation separate from test expectation. The negative control is a PASS only when strict rejection is observed with a captured `RemoteCertificateNameMismatch`; generic transport failure, timeout, protocol failure, or missing certificate is not evidence that hostname validation worked. Never label this PASS as a successful TLS connection.
+- **Limits:** The 1975 paper concerns access control, not TLS; this is a structural analogy, not empirical TLS evidence. The target Windows/.NET callback behavior remains untested. Certificate identity may vary between handshakes; retain per-attempt metadata.
+- **Disposition:** PROPOSED_ADAPTATION; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED. Existing strict `SslPolicyErrors.None` invariant unchanged.
+- **Evidence:** Web literature and official Microsoft API reference inspected; repository research note created; pointer receipt recorded. No tests, code, Windows execution, or endpoint handshake.
+- **Architecture overhead:** No runtime path changed. One research note and one receipt add documentation; runtime overhead NOT_MEASURED.
+- **Safety:** No game/account/device access; no DNS/TCP/TLS request to Lovense; no HTTP or device command.
+
+## Next bounded action
+Stage 3 of 9 — mathematically decompose the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures. No tests or production code in Stage 3.
