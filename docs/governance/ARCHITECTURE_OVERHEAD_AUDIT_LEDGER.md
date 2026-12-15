@@ -1045,3 +1045,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** STATIC_REVIEW only. No runtime layers, copies, CPU, memory, p50/p95 latency, solver scaling, or audit-time measurements. Proposed 6x6 exhaustive cap is unmeasured and awaits user review.
 - **Evidence:** USER_APPROVED_DESIGN + PLAN; no implementation, tests, CI, benchmark, or empirical validation this turn.
 - **Next:** User review of plan and proposed 6x6 cap. Do not implement until explicit plan approval.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T20 — Matching graph plan review
+
+- **Scope:** OW2-PAIR-001.f isolated matching-objective oracle; selected Option 1 shared validated graph within the oracle boundary.
+- **Plan correction:** Exact threshold domain now 0 < tau <= 1 (Fraction only); stable-ID canonical representative is a final tie rule, not a hidden secondary objective; MT must not acquire a cardinality tie-break. Objective optimum, multiplicity, representative, and unmatched identities are separately represented.
+- **Architecture boundary:** One immutable normalized graph shared by MC/MT/LC only inside the synthetic oracle. Production evaluator, source adapter, runtime pipeline, bridge, device, and live paths unchanged/out of scope.
+- **Open risk:** Proposed 6x6 exhaustive-search cap is unmeasured and awaits user approval; do not infer runtime performance from the combinatorial count.
+- **Overhead:** STATIC_REVIEW only; CPU, memory, latency, solver scaling, and maintenance time NOT_MEASURED.
+- **Evidence:** Existing USER_APPROVED_DESIGN + corrected PLAN; no implementation, tests, CI, benchmark, or empirical validation.
+- **Next:** User review/approval of the corrected plan and 6x6 cap; no implementation before explicit approval.
