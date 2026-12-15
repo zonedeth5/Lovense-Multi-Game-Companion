@@ -30,3 +30,18 @@
 - **Acceptance tests proposed:** golden v1/v2 envelope fixtures; exact upcast mapping; deterministic output; no source-object mutation; unknown-version abstention; provenance/epoch preservation; idempotent repeated projection; no identifiers/raw payload leakage; latency comparison against strict rejection baseline.
 - **Adaptation status:** PROPOSED; no implementation or benchmark claimed by this claim record.
 - **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. External-domain finding only; project transfer unverified.
+
+### FTNZB-KNOW-002 — Current context binding requires both provider generation and local match epoch equality
+- **Source/provenance:** `architecture/contracts/SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0.md` §§2–3; `poc/session-match-lifecycle/lifecycle_model.py` fields `provider_generation`, `active_epoch_id`, and derived `observation_eligible`. The source contract and model were fetched from `community-development` before implementation; model blob `fe1069478b8b6390baaecafbb26a4a37e5a63e4e`.
+- **Exact bounded claim:** A context observation belongs to the current match only when its provider generation equals the lifecycle's current provider generation and its local match epoch equals the lifecycle's active epoch; matching either identifier alone is insufficient. The lifecycle eligibility predicate must also be true.
+- **Evidence class:** DEFINITION + DERIVATION. This is a contract-derived engineering claim, not external empirical evidence.
+- **Method:** Compare the lifecycle contract's independent generation/epoch identities with the existing reference model; implement exact equality checks and exercise them using synthetic unit and lifecycle integration cases.
+- **Scope:** Offline context-binding boundary for this module. Does not prove production integration, source event authenticity, freshness, or policy permission.
+- **Assumptions/uncertainty:** The caller supplies the lifecycle model's authoritative eligibility predicate and the observation's generation/epoch metadata. Their production provenance and propagation are not yet integrated or verified.
+- **Counterevidence/trade-offs:** Extra identity propagation adds fields and a call boundary; if an upstream contract already guarantees an equivalent atomic binding, duplicating checks may be unnecessary. Epoch-only comparison is unsafe across provider reconnects; generation-only comparison is unsafe across multiple matches in one provider generation.
+- **Falsifiers:** Demonstrate a supported lifecycle/provider contract where a single identifier is globally unique across both reconnects and match epochs, or show that the caller cannot supply trustworthy binding metadata without introducing a larger failure surface.
+- **I/P/V/E:** I=PASS for exact source artifacts read; P=PASS for repository blob identity; V=PASS for 12/12 synthetic tests of the implemented pure gate and lifecycle reference-model boundary; E=UNKNOWN for production transfer and live behavior.
+- **Module implication (DERIVATION / PROPOSED):** Preserve the lifecycle model as the sole epoch authority; require exact generation and epoch equality before exposing projected context; return no context on any missing, stale, malformed, or ineligible input.
+- **Adaptation status:** Implemented as an isolated POC boundary; runtime call-path integration remains OPEN. Not promoted.
+- **Acceptance evidence:** `poc/mode-playlist-context/FTNZB-PAIR-001-A-RESULTS-2026-12-14.md`; 9 unit tests + 3 lifecycle integration tests = 12/12 PASS; Python bytecode compilation PASS.
+- **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. Synthetic boundary evidence only; production integration and external validation remain open.
