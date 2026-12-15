@@ -398,3 +398,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Safety/policy:** No account, game, provider, bridge, network endpoint, or device operation; no TLS bypass or trust-all behavior.
 - **Promotion:** NOT_ELIGIBLE; project-specific acceptance gate not run.
+
+
+## ADAPT-OW2-022 — Candidate-relation noninterference verification
+
+- **Origin:** Run 2 / Global Cycle 101 / Turn 1; OW2-PAIR-001.e Stage 4 verification planning.
+- **Source claim:** OW2-KNOW-017.
+- **Target:** Synthetic f3/f4 integration-test layer for the proposed `PerceptualNeighborCandidate` diagnostic relation.
+- **Adaptation:** Preserve the existing .e combined-pipeline contract and historical checkpoint. Before/after candidate metadata attachment/removal, assert exact invariance of f3 admission, source-group and split assignments, semantic/label status, temporal coordinates, TEMP-A membership, and event identity. Test candidate provenance, canonical pair identity, method/revision/threshold isolation, abstention, review provenance, and metadata preservation as separate diagnostic assertions.
+- **Alternatives retained:** (A) attach read-only candidate metadata to the f3→f4 diagnostic envelope; (B) keep candidates in a sidecar audit report and join by immutable asset IDs only at reporting time. Do not select either until exact current API/test artifacts are reconciled. A candidate relation must not become a runtime grouping input.
+- **Acceptance:** Exact current .e test artifact and source commit identified; existing tests preserved; candidate-specific focused tests pass; exact before/after authoritative output snapshots match; full suite/compile checks pass on the exact commit; raw outputs retained; no real-data or production claim.
+- **Risks / falsifiers:** Redundant tests increase maintenance without new coverage; hidden coupling changes authoritative outputs; candidate metadata is dropped or mutates provenance; existing tests already cover equivalent assertions; sidecar is required by the actual API boundary.
+- **Evidence:** DERIVATION + STATIC_REVIEW. Historical .e checkpoint is recorded in checklist/handoff but exact current test source was not fetched this turn. No implementation or tests executed.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
