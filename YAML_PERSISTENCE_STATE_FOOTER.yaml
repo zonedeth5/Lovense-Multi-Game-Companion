@@ -107,7 +107,7 @@ yaml_persistence_state_footer:
     preflight: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_PASS; TASK_POINTER_RESOLVED; ALL_SIX_OW2_BLOCKERS_NOT_RELEVANT; PROCEED_WITH_LIMITS; RESEARCH_ONLY"
     blocker_snapshot:
       TASK-POC-TLS-001: "USER_APPROVED; TASK_CLAIMED; RESEARCH_ONLY; no code or tests"
-    claim_scope: "STANDALONE_WINDOWS_TLS_DIAGNOSTIC_DESIGN; documented PC endpoint only; no HTTP or device operation"
+    claim_scope: "STANDALONE_WINDOWS_TLS_DIAGNOSTIC; strict positive TLS validation and expected negative-hostname control; no HTTP or device operation"
     evidence_class: "EXTERNAL (Saltzer & Schroeder 1975; Microsoft Learn SslPolicyErrors) + DERIVATION; TLS runtime NOT_RUN"
     promotion_disposition: "PROPOSED_ADAPTATION; NOT_PROMOTED"
     unresolved_gaps:
@@ -129,6 +129,14 @@ yaml_persistence_state_footer:
       architecture_audit_blob: "b8d8201e18353291b51c66e1e6b2597e6189318d"
       queue_blob: "400ad3bb79340c7cf3fe49d3ad8128f1199e06b2"
       checklist_blob: "691f19832f5c779d2fcb5507f83b571d0bcc7223"
+      research_note_commit: "d02aef0bb06fce75d875067d3d76938798d87ab2"
+      research_note_blob: "ad20b8ce67474d2f896eea0916236647d3e007ea"
+      issue_preflight_commit: "57230289e3904b347d0b83716b71214c98b08ee6"
+      issue_preflight_blob: "942b7b9886f352e7db77296d74ec6c37683fcd6c"
+      stage2_handoff_commit: "927de045442ca44aa5f27e3b5e0457631c86e6fd"
+      stage2_handoff_blob: "4b2287a93a9727a18a3f74e50e294a59fd82407c"
+      stage2_architecture_audit_commit: "134af4f8733f1b21e1828b0f53f01ce6642910e8"
+      stage2_architecture_audit_blob: "1370a9197012aeba63bce353e8530c6c777a41e7"
     checklist_audit:
       id: "CHK-AUDIT-2026-12-15-TLS-C97-T28"
       result: "PASS_WITH_OPEN_WORK; structural audit only"
@@ -150,18 +158,18 @@ yaml_persistence_state_footer:
       production_evaluator: "UNCHANGED"
       empirical_validation: "NOT_RUN"
       live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
-      new_claim: "NO_NEW_CLAIM"
+      new_claim: "TLS-ORTHO-001; PROPOSED_ADAPTATION; NOT_PROMOTED"
     governance_timebox:
-      remaining_candidate: "TASK-POC-TLS-001 plan review"
-      after_candidate: "Stage 9 recursive audit; then implementation after explicit plan approval"
+      remaining_candidate: "Stage 3 mathematical decomposition of strict TLS predicate and negative-control state table"
+      after_candidate: "Continue the approved nine-stage sequence; no code/tests until authorized stage"
     next_turn:
       run: 2
       cycle: 98
-      turn: 29
-      stage: "1 of 9 — State extraction and governance initialization"
+      turn: 31
+      stage: "3 of 9 — Mathematical decomposition"
       issue: "TASK-POC-TLS-001"
-      pointer: "poc/tls-diagnostic/IMPLEMENTATION_CHECKLIST.md#TLSC-002"
-      action: "Verify Task 1 dependencies and write offline tests for result model and strict certificate policy; do not access game/account or run an endpoint handshake."
+      pointer: "poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md#Testable-project-adaptation-candidate"
+      action: "Formalize the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures; no tests or code."
   persistence_integrity:
     rule: "Preserve the complete original footer and all prior turn records; append new turn state; update only current-state summary fields when the active turn advances."
     original_footer_preserved: true
