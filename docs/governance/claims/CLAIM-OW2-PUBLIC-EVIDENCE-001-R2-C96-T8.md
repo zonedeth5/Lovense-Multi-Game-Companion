@@ -13,6 +13,7 @@
 - **Repository revisions:** Parsertime `dfe674df2f1f3a6a5ae993ce6c66452b78c094bb`; ORA `abb68c75daa9933974a045848c8c161845dc79b8`; killfeedOW `3bdba694c5c1331246a5b7d5ac3f02e2821b3446`; Hugging Face dataset `79efedb`.
 - **Knowledge ledger:** OW2-KNOW-008 appended; EXTERNAL + DERIVATION; UNPROMOTED.
 - **Validation:** JSON files generated with JSON serialization and then fetched back for parse validation; no CI run because no executable code changed.
+- **Access blockers:** The Parsertime README's public Google Drive folder URL was located, but the available web reader could not open it; SQL/CSV payloads therefore remain uninspected. Public VOD metadata and IDs were discovered, but no frame extraction or visual annotation tool was available in this pass.
 - **Status:** SOURCE_DISCOVERY_AND_SCHEMA_DESIGN_COMPLETE; raw footage, images, SQL/CSV event rows NOT_DOWNLOADED / NOT_INGESTED; no event labels created.
 - **Privacy:** Do not retain or publish player display names; use anonymized IDs or salted local identifiers. Do not infer identities from handles.
 - **Next:** Verify Parsertime schema and a small authorized sample; identify exact official VOD video IDs and map boundaries; create a tiny human-adjudicated event sample only where video access and reuse terms are clear.
