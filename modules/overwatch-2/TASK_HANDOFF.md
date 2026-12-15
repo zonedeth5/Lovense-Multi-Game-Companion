@@ -1034,3 +1034,18 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Knowledge:** NO_NEW_CLAIM; existing OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
 - **Safety:** No real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation operation. Rights/live-use and annotation truth gates unchanged.
 - **Next bounded action:** User reviews and approves or requests revisions to the corrected plan, including the 6x6 cap. Do not implement before explicit plan approval.
+
+
+## Run 2 / Global Cycle 96 / Turn 21 — Stage 8 of 9: adjacent mathematical claim intake while plan review remains pending
+
+- **Turn-open state:** Run 2 / Global Cycle 96 / Turn 20; branch community-development; prior branch head f79b0b4753aaf0ab05e45b5df9af79c46f19fa17. Corrected matching-boundary plan remains USER_REVIEW_PENDING; implementation not started.
+- **User correction applied:** A pending decision must not stall independent adjacent work. Continue claim intake and bounded work that does not depend on the unresolved cap; do not silently infer approval or implement the gated choice.
+- **Cap analysis:** For complete p×t bipartite graphs, partial matching count is Σ C(p,k)C(t,k)k!. Exact balanced counts: 6×6=13,327; 7×7=130,922; 8×8=1,441,729. These count candidates including the empty matching, not runtime or memory. A fixed 6×6 guard is a provisional synthetic-oracle restriction, not a production limit. Sparse graphs may have fewer candidates; no benchmark was run.
+- **Knowledge claim:** OW2-KNOW-014 appended to modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md; DERIVATION + STATIC_REVIEW; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Adaptation:** ADAPT-OW2-019 appended; provisional pre-enumeration budget alternatives recorded; USER_REVIEW_PENDING; no implementation.
+- **Process candidate:** PI-2026-12-15-OW2-009 appended; independent work should continue around pending user gates; PROPOSED / NOT_YET_EVALUATED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-15-OW2-C96-T21 appended; STATIC_REVIEW + DERIVATION; runtime/resource overhead NOT_MEASURED.
+- **Checklist:** 45 primary rows / 12 checked / 33 open; 66 total including dotted children / 23 checked / 43 open. No task status changed; this turn did not complete the f3/f4 focus pair.
+- **Bridge boundary:** Windows bridge script remains user-run and not yet returned. No claim is made that it was executed, integrated, or tested by this worker. It is separate from the OW2 synthetic oracle.
+- **Execution:** No code changed; no tests, CI, benchmark, Windows, live game/provider/account/network, bridge, device, or actuation operation occurred. Production evaluator unchanged.
+- **Next bounded action:** Reconcile the .c/.d/.e dependency records for OW2-PAIR-001.f and continue adjacent f3/f4 work without implementing the plan-gated boundary.
