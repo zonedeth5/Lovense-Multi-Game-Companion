@@ -811,3 +811,21 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** Keep abstention explicit. Do not replace opaque evidence refs with inferred labels or accept dangling parents as implicitly trusted.
 - **Follow-up:** OW2-PAIR-001.d temporal grouping; separately repair .b CLI compatibility before relying on the seven-item batch runner.
 - **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
+
+## ARCH-AUDIT-2026-12-15-OW2-004 — Source-group CLI and launcher boundary
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 4.
+- **Scope:** .b source-group audit function -> new offline CLI -> bundled synthetic fixture -> JSON report -> shared PowerShell launcher contract; composed .c consumer remains unchanged.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST_EXECUTION.
+- **Findings:**
+  1. The CLI adds argument parsing, one fixture read, one JSON serialization/write, and one stdout summary. These are bounded one-shot operations; no background process, polling loop, provider/network hop, bridge call, or device path is introduced.
+  2. Fixture resolution uses the script's own directory, removing dependence on caller working directory. This is specifically covered by a subprocess test.
+  3. The CLI reports `OFFLINE_SYNTHETIC_ONLY` because it always loads the committed synthetic fixture; the underlying reusable function retains its broader descriptive mode string.
+  4. .c continues to call `audit_source_groups()` directly; no duplicated source-group logic or second provenance authority was introduced.
+  5. JSON output and filesystem I/O add a small fixed cost, but CPU, memory, serialization size, and latency are NOT_MEASURED.
+- **Verification:** GitHub Actions run 49461823478 / job 152260494595 SUCCESS on code commit `e4349579eff6ab4198d50ea9dce661595f47014d`; 67/67 tests PASS; explicit Python compilation PASS. Earlier RED run 49461609123 confirmed the missing-report defect before implementation.
+- **Risks:** Ubuntu CI does not establish Windows PowerShell compatibility; report-directory permissions can still fail; fixture integrity is assumed from repository checkout; no arbitrary input file path is accepted.
+- **Disposition:** Keep the minimal CLI; do not add generalized ingestion or runtime modes to this synthetic-only task.
+- **Measured overhead:** NOT_MEASURED; no baseline or profiler used.
+- **Next:** Compare alternative temporal grouping methods before implementing .d; keep algorithm complexity, uncertainty, and source-group preservation explicit.
+- **Safety:** No game/client/provider/account/network/process, private data, bridge, device, or live operation.
