@@ -336,3 +336,14 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** deterministic schema cases for valid, missing, unknown, stale, malformed, and privacy-violating records; no runtime implementation or performance test in this turn.
 - **Status:** PROPOSED; no promotion or adoption claim. User confirmation required before schema authoring.
 - **Evidence:** DEFINITION / DERIVATION from existing module governance and lifecycle contract; no empirical result.
+
+
+## PROC-2026-12-14-FTNZB-012 — Context metadata authority and minimization
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 91 / Turn 1; FTNZB-FEAT-002-CONTEXT-INVENTORY-001.
+- **Observed issue:** Provider catalogs mix authoritative mode identity, optional descriptive context, Creative-only metadata, and sensitive player/spatial fields. Treating all catalog fields as equivalent context risks false mode inference and unnecessary collection.
+- **Reusable method:** classify each field as (1) authoritative identity, (2) exact-value fallback allowlist, (3) optional context-only, (4) out-of-scope/Creative-only, or (5) sensitive/excluded. Attach minimum provider version and dynamic-source caveat; unknown/stale/conflicting values abstain.
+- **Expected benefit:** prevents descriptive labels and map names from silently becoming mode evidence; limits collection to declared context need.
+- **Evaluation:** compare field classification against the current official provider page and the versioned module taxonomy; later synthetic tests must cover missing, stale, conflicting, rotated, and unknown values.
+- **Evidence:** DEFINITION/DERIVATION from official Overwolf GEP docs and repository contracts; no runtime or performance measurement.
+- **Status:** PROCESS_METHOD_RECORDED; no promotion or runtime adoption claimed.
