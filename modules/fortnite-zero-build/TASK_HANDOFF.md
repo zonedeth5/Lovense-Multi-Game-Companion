@@ -408,3 +408,17 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Process knowledge:** appended PI-2026-12-14-002 to the shared Process Improvement Ledger. It proposes dual-track discovery: public documentation contract intake plus separate licensed-source access verification. Status PROPOSED; no efficiency gain measured.
 - **No implementation claim:** no code, tests, provider connection, game/account access, bridge, or device operation occurred. Rights remain UNKNOWN / DEFERRED.
 - **Next bounded step:** continue with accessible official documentation and the already inventoried Overwolf Fortnite provider contract. Build a field/semantic crosswalk for lifecycle state, phase, mode, playlist and match identity; mark each mapping VERIFIED, PARTIAL, UNKNOWN or CONTRADICTED. Keep exact Epic licensed-source inspection as an open dependency if repository access becomes discoverable.
+
+## Run 2 / Global Cycle 95 / Turn 2 — FTNZB-PAIR-001.b crosswalk and direct model binding
+
+- **Turn objective:** Crosswalk Epic's Fortnite game-state/phase documentation against the Overwolf Fortnite GEP contract, then tighten the existing lifecycle/context composition boundary.
+- **Source crosswalk:** Added `sources/FTNZB-PAIR-001-B-EPIC-OVERWOLF-CROSSWALK-2026-12-14.md`. Epic UEFN state/phase semantics are not treated as equivalent to GEP fields/events. GEP matchStart/matchEnd remain lifecycle inputs; game_info.phase is context only; build_mode and the exact reviewed playlist allowlist remain the only Zero Build mode signals.
+- **Code:** Updated `poc/mode-playlist-context/epoch_binding.py` with `bind_context_to_lifecycle_model`. It reads provider_generation, active_epoch_id, and observation_eligible from the authoritative lifecycle model rather than accepting caller-copied values. It rejects context unless mode_status is CONFIRMED_ZERO_BUILD. Existing exact-generation/epoch gate remains unchanged.
+- **Tests:** Added `poc/mode-playlist-context/test_lifecycle_model_binding.py`; 7/7 deterministic synthetic tests passed locally under Python 3.13. Cases: valid current context, direct model generation read, reconnect invalidation, new match rejecting prior epoch, unknown/rejected/missing context, invalid model, and ended match. Python compilation PASS. No live/runtime tests.
+- **Knowledge:** Appended FTNZB-KNOW-004. It is DEFINITION/DERIVATION/SIMULATION only; not promoted.
+- **Process improvement:** Appended PI-2026-12-14-003. The per-turn process-improvement target is now 2% per user instruction; actual compute is NOT_MEASURED. The process entry uses only material already in the GitHub repository at turn start.
+- **Source register:** Crosswalk pointer appended.
+- **Checklist:** FTNZB-FEAT-002.d records the direct-model binding slice. Pair parent remains open pending runtime composition, additional adversarial/concurrency coverage, and pair review.
+- **Safety/policy:** No live provider/game/account/network/bridge/device access or actuation. Rights UNKNOWN / DEFERRED.
+- **Architecture overhead:** Static review plus synthetic execution; no new runtime hop, provider subscription, raw-data copy, or bridge path. Measured latency/resource overhead NOT_MEASURED.
+- **Next:** Continue the lifecycle/context pair with deterministic composition and adversarial tests; do not begin Overwatch or shared cross-game normalization until the current pair has a documented closure review.
