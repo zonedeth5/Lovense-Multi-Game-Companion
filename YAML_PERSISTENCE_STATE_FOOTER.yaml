@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 99
-  turn: "1"
-  current_step: "Run 2 / Global Cycle 99 / Turn 1 — Stage 1 state extraction and governance initialization for OW2-PAIR-001.e f3/f4 integration"
-  status: "STAGE_1_COMPLETE; OW2_PAIR_001_E_CLAIMED; PREFLIGHT_PROCEED_WITH_LIMITS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS; PRODUCTION_UNCHANGED"
+  turn: "2"
+  current_step: "Run 2 / Global Cycle 99 / Turn 2 — Stage 2 orthogonal visual-dataset leakage research for OW2-PAIR-001.e"
+  status: "STAGE_2_COMPLETE; OW2_KNOW_015_RECORDED; ADAPT_OW2_020_PROPOSED; RESEARCH_FETCHBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS; PRODUCTION_UNCHANGED"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 1
+    current_stage: 2
     current_stage_title: "State extraction and governance initialization"
-    stage_status: "OW2-PAIR-001.e_CLAIMED; PREFLIGHT_COMPLETE; SETUP_ONLY; NO_CODE_OR_TESTS"
-    stage_position: "1 of 9"
+    stage_status: "OW2-PAIR-001.e_CLAIMED; STAGE_2_RESEARCH_COMPLETE; EXTERNAL_PLUS_DERIVATION; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "2 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 2
-    next_stage_title: "Orthogonal concept research for OW2-PAIR-001.e"
+    next_stage: 3
+    next_stage_title: "Mathematical decomposition of perceptual-neighbor candidate relation constraints for OW2-PAIR-001.e"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.e CLAIMED by Checklist Worker 03; Stage 1 setup complete; next bounded slice is Stage 2 orthogonal concept research"
-    claim_status: "NO_NEW_CLAIM_THIS_SETUP_STAGE; EXISTING_CLAIMS_UNCHANGED"
-    claim_record: "NO_NEW_CLAIM; OW2-PAIR-001.e state extraction and preflight only"
+    claim_status: "OW2-KNOW-015_RECORDED; ADAPT_OW2_020_PROPOSED; NOT_PROMOTED"
+    claim_record: "OW2-KNOW-015; visual similarity leakage is distinct from exact identity, source-group identity, event identity, and annotation truth"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -86,7 +86,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 98 / Turn 34: TASK-POC-TLS-001 Stage 4 technical verification complete; synthetic matrix checked; production tests/code/Windows endpoint NOT_RUN."
+    current_task: "Run 2 / Global Cycle 99 / Turn 2: OW2-PAIR-001.e Stage 2 orthogonal research complete; OW2-KNOW-015 recorded; adaptation proposed only; no implementation/tests."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
@@ -4617,5 +4617,5 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       measured_overhead: "NOT_MEASURED"
       evidence: "STATIC_REVIEW + REPOSITORY_FETCHBACK"
       next_turn:
-        stage: 2
-        action: "Inspect one relevant full-text source on dataset leakage/grouped validation or event-level temporal evaluation; record structural mapping, limits, and falsifiers; no code or tests."
+        stage: 3
+        action: "Formally decompose the proposed perceptual-neighbor candidate relation and its non-authoritative constraints at the f3-to-f4 integration boundary; no implementation."
