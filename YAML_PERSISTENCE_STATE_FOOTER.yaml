@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "3"
-  current_step: "Run 2 / Global Cycle 96 / Turn 3 — OW2-PAIR-001.c semantic-state and lineage consistency validator; 16 focused tests; exact-commit GitHub Actions test and compile steps PASS; production f3/f4 integration remains open"
-  status: "OW2_PAIR_001_C_SYNTHETICALLY_CHECKED; UNKNOWN_AMBIGUOUS_UNREVIEWED_REJECTED_STATES_ABSTAIN; LINEAGE_DANGLING_SELF_CYCLE_AND_PROVENANCE_CONFLICTS_FAIL_CLOSED; CI_TEST_AND_COMPILE_PASS; CLAIM_REGISTERED_SEPARATELY; SHARED_QUEUE_RECONCILIATION_OPEN; REAL_DATA_WINDOWS_F3_F4_LIVE_BRIDGE_DEVICE_NOT_RUN"
+  turn: "5"
+  current_step: "Run 2 / Global Cycle 96 / Turn 5 — OW2-FEAT-EXP-001 versioned design-only register comparing observation paths and temporal grouping methods; no implementation or tests"
+  status: "OW2_FEAT_EXP_001_DESIGN_ARTIFACT_CREATED; CLAIM_REGISTERED; OW2_KNOW_005_UNPROMOTED; ARCHITECTURE_AUDIT_APPENDED; EXACT_FETCHBACK_PASS; TEMPORAL_METHOD_NOT_SELECTED; SYNTHETIC_ACCEPTANCE_TESTS_SPECIFIED_NOT_RUN; REAL_DATA_WINDOWS_LIVE_PROVIDER_TRAINING_BRIDGE_DEVICE_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -102,11 +102,11 @@ yaml_persistence_state_footer:
   next_turn:
     run: 2
     cycle: 96
-    turn: "4"
+    turn: "6"
     task_id: "OW2-PAIR-001.d"
-    title: "Implement deterministic temporal event grouping with explicit onset/offset and grouping-window semantics; repair .b CLI compatibility for the batch runner."
-    status: "READY"
-    constraint: "Synthetic fixtures only; preserve abstentions and source-group lineage; no inferred timestamps; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+    title: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
+    status: "READY_AFTER_NEW_TASK_CLAIM"
+    constraint: "Synthetic fixtures only; preserve abstentions, source-group/timebase partitions, uncertainty and lineage; no inferred timestamps; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
 
 
 
@@ -2753,3 +2753,42 @@ yaml_persistence_state_footer:
       task_id: "OW2-PAIR-001.d"
       status: "READY"
       action: "Implement deterministic temporal grouping and repair .b CLI compatibility for batch execution."
+
+  run_2_global_cycle_96_turn_5:
+    task_id: "OW2-FEAT-EXP-001"
+    claim_id: "CLAIM-OW2-FEAT-EXP-001-R2-C96-T5"
+    claimant: "ChatGPT inline continuation; manual, not scheduled Worker03"
+    artifact: "modules/overwatch-2/feature-exploration/OW2-FEAT-EXP-001-v0.1.md"
+    artifact_blob: "2d469e30d0d138b4ead5bcb677188b66b566d39f"
+    knowledge_claim: "OW2-KNOW-005; DEFINITION+DERIVATION+SIMULATION_DESIGN; UNPROMOTED"
+    architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-005; overhead NOT_MEASURED"
+    governance:
+      claim_record: "docs/governance/claims/CLAIM-OW2-FEAT-EXP-001-R2-C96-T5.md"
+      claim_index: "docs/governance/claims/README.md"
+      checklist: "OW2-FEAT-EXP-001 design register checkpoint appended"
+      handoff: "Updated with design artifact, limits, and next bounded task"
+      shared_queue: "NOT_UPDATED; earlier reconciliation failure remains outstanding"
+      process_improvement: "NONE; 2 percent actual allocation NOT_MEASURED"
+    register_coverage:
+      observation_paths: "3 candidates plus 1 rejected"
+      temporal_methods: "3 candidates plus 1 rejected"
+      invariants: "source-group/timebase partitioning; uncertainty; abstention; lineage; deterministic ordering"
+      synthetic_acceptance_matrix: "SPECIFIED_NOT_RUN"
+      method_selected: false
+    verification:
+      exact_github_fetchback: "PASS for artifact, claim record, claim index, knowledge ledger, architecture audit, checklist, and handoff"
+      code_changed: false
+      tests_run: "NOT_RUN"
+      ci_run: "NOT_RUN"
+      real_private_dataset: "NOT_USED"
+      windows: "NOT_RUN"
+      live_game_provider_account: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+      performance: "NOT_MEASURED"
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 6
+      task_id: "OW2-PAIR-001.d"
+      status: "READY_AFTER_NEW_TASK_CLAIM"
+      action: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
