@@ -4578,8 +4578,8 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
         status: "EXACT_FETCHBACK_VERIFIED"
       task_handoff:
         path: "modules/overwatch-2/TASK_HANDOFF.md"
-        commit: "14ccee8c202596ded91c8384d4d5e0704cf9047d"
-        blob: "216845977c48b7d371140d7e14ad3697ddbe6ff9"
+        commit: "3b5b7f81f0fc874301f3d35dcf670cc681c0e61d"
+        blob: "94cf99bf9ca9182a4449e18c86308dadf9a6743f"
         status: "EXACT_FETCHBACK_VERIFIED"
       knowledge_ledger:
         path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
@@ -4590,7 +4590,7 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
         path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
         commit: "7689a4dbd1f8ce28711b737514ca50f1c4a90666"
         blob: "6ce7471a8d3aa6ad77153577657a9eb88d7564b4"
-        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+        status: "EXACT_FETCHBACK_VERIFIED; EXTERNAL_PLUS_DERIVATION; OVERHEAD_NOT_MEASURED"
       checklist:
         path: "modules/overwatch-2/WORK_CHECKLIST.md"
         commit: "182baafccfefb94f21a89366380785431c7cbd62"
