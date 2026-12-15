@@ -433,3 +433,18 @@ Every candidate receives a stable ID and records:
 - **Status:** PROPOSED; synthetically exercised as a test-design pattern, not accepted as a general performance or accuracy improvement.
 - **Adoption scope:** OW2 f3/f4 evaluation; candidate reusable for other threshold-based event grouping tasks after independent review.
 - **Allocation:** 2% per-turn target; actual compute/time NOT_MEASURED.
+
+## PI-2026-12-15-OW2-004 — Separate event matching, observation coverage, and time-normalized rates
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 8; OW2-PAIR-001.f manual parallel evaluator implementation.
+- **Category:** TESTING_AND_EVALUATION; MATHEMATICAL_TRANSFORMS; REPRODUCIBILITY.
+- **Problem:** Event-level metrics can become ambiguous when a prediction is allowed to match multiple reference events, observation admission is conflated with event accuracy, or frame counts are converted to per-minute rates without a verified frame-rate mapping.
+- **Method:** Declare one-to-one maximum-cardinality bipartite matching under a temporal-IoU threshold and exact source-group/timebase/source-clock/label partition. Report observation coverage and abstention separately from TP/FP/FN. Keep onset/offset errors in frame units and emit an explicit NOT_COMPUTED status for false-events-per-minute when the mapping is unavailable.
+- **Concrete mechanism:** A synthetic adversarial graph demonstrates why a greedy highest-IoU edge can strand a second prediction while an augmenting-path maximum-cardinality matcher finds two admissible matches. Empty denominators remain undefined rather than being silently scored as perfect.
+- **Expected benefit:** Comparable event-level metrics with fewer hidden matching/clock assumptions. No measured improvement in real-data accuracy or engineering time is claimed.
+- **Falsifiers / risks:** The maximum-cardinality objective is not maximum total IoU; pair-level onset/offset error may differ under alternative optimal matchings. A later preregistered evaluation may prefer a different assignment objective or calibrated time-normalized rate.
+- **Verification:** GitHub Actions run 49467984039 / job 152281010929 SUCCESS; 107/107 tests PASS; explicit py_compile PASS. Initial run 49467960217 failed due inconsistent observation accounting; evaluator and tests were corrected to require grouped + abstained = checked records.
+- **Status:** PROPOSED_FOR_EVALUATION; module-local synthetic method, not promoted across the project.
+- **Adoption scope:** OW2 f3/f4 synthetic evaluation only pending Stage 2 orthogonal-concept review and matched TEMP-A/B/C comparison.
+- **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
+
