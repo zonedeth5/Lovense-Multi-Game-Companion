@@ -303,3 +303,10 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** A pre-enumeration size guard is justified for this exhaustive synthetic oracle. Treat 6×6 only as a provisional oracle-input cap; fail closed rather than truncate. Keep it separate from production matcher limits. If broader fixtures are later required, evaluate a separately bounded search budget or a polynomial-time assignment implementation rather than silently raising the cap.
 - **Adaptation tests:** No code or tests changed or run. The exact-count derivation is reproducible from the displayed finite-sum formula; runtime suitability remains NOT_MEASURED.
 - **Status:** DERIVED / STATICALLY_REVIEWED / UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+
+
+## Run 2 / Global Cycle 96 / Turn 24 — NO_NEW_CLAIM
+
+- **Reason:** This turn reconciled existing .a→.b→.c→.d→.e artifact lineage and historical synthetic CI evidence. It introduced no new scientific, mathematical, or empirical claim.
+- **Evidence class:** Repository traceability / static inspection.
+- **Disposition:** No new claim record; existing OW2-KNOW-013 and OW2-KNOW-014 remain unchanged and unpromoted.
