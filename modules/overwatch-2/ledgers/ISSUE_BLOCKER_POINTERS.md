@@ -159,3 +159,13 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — complete state extraction and register the pointer/preflight only. The nine-stage protocol states Stage 1 is setup and does not itself authorize product implementation; test creation/execution is deferred to the next authorized stage/turn after state initialization.
 - **Constraints:** offline-only; no endpoint handshake; no account/game/device access; strict TLS policy remains immutable.
 - **Reviewed before work:** YES.
+
+
+### Preflight receipt — TASK-POC-TLS-001 / Run 2 Global Cycle 98 Turn 30
+
+- **Pointer:** OW2-PTR-TASK-POC-TLS-001; exact task mapping confirmed.
+- **Fallback scan:** Not required; mapped pointer's prescribed blocker register reviewed against Stage 2's research-only scope.
+- **Blocker snapshot:** OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT; OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; OW2-BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — NOT_RELEVANT. No source blocker status changed.
+- **Task-local dependency:** Design/plan approved; Stage 2 is research-only and expressly forbids tests or production code. No task-local blocker constrains this research.
+- **Decision:** PROCEED_WITH_LIMITS — external-source research and additive research note only. No tests, endpoint request, account/game/device access, or implementation.
+- **Research source:** Saltzer & Schroeder (1975), full-text paper; Microsoft Learn `SslPolicyErrors` reference. Mapping and limitations recorded in `poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md`.
