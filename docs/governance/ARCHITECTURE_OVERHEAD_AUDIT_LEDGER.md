@@ -894,3 +894,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk / falsifier:** a matching objective that permits duplicate truth assignment or cross-partition matches violates the intended contract. A constructed bipartite graph where max-cardinality and pure-IoU assignments differ must be analyzed before implementation.
 - **Disposition:** STATIC_REVIEW + EXTERNAL literature; no implementation, tests, benchmark, or measured performance. No architecture optimization justified.
 - **Next:** Stage 3 mathematically formalizes assignment objectives and counterexamples.
+
+## ARCH-AUDIT-2026-12-15-OW2-009 — Synthetic event-level evaluation and matching contract
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 8; manual parallel contribution; branch `community-development`.
+- **Pipeline inspected:** TEMP-A grouping report -> synthetic ground-truth interval input -> partition-constrained one-to-one matching -> event metrics and raw unmatched/matched report. Artifacts: `modules/overwatch-2/tools/dataset-audit/evaluate_temporal_events.py`, `tests/test_temporal_event_evaluation.py`.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST; no production runtime or real-data measurement.
+- **Algorithm:** deterministic maximum-cardinality bipartite matching, with candidate edges ordered by descending temporal IoU and stable IDs. The objective maximizes admissible match count under a threshold; it does not maximize total IoU. Exact source-group/timebase/source-clock/label partitioning prevents cross-domain matches.
+- **Metrics:** TP/FP/FN, precision/recall/F1, mean temporal IoU, absolute onset/offset frame error, unmatched IDs, observation coverage and abstention ratio. Empty denominators are explicit. False-events-per-minute remains NOT_COMPUTED without verified frame-rate mapping.
+- **Failure propagation:** malformed/reversed/duplicate intervals and inconsistent observation accounting fail closed. An initial CI run failed because the fixture omitted abstention accounting for excluded records; the evaluator was tightened and a regression test added.
+- **Verification:** GitHub Actions run 49467984039 / job 152281010929 SUCCESS; 107/107 tests PASS; explicit py_compile PASS. One CI run only; no benchmark claim.
+- **Overhead:** matching worst-case complexity is bounded by the augmenting-path implementation and may be materially higher than TEMP-A's O(n log n) sort/O(n) scan at high event counts. Runtime CPU, memory, latency, and scaling are NOT_MEASURED. Raw report duplication increases output size; no storage benchmark.
+- **Risk / limits:** synthetic reference truth only; event-ID correctness and source synchronization are assumed by the fixture. The matching objective may differ from maximum-total-IoU assignment. No frame-rate mapping, event boundary calibration, real dataset, Windows, training, live provider/game, bridge, device, or production integration.
+- **Governance sequencing:** implementation was performed as a manual parallel contribution while the current nine-stage Turn 8 process had .f claimed in Stage 1. This artifact does not complete the separate Stage 2 orthogonal-concept research requirement; retain as an unpromoted prototype.
+- **Disposition:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; no production approval or TEMP-A selection. Preserve Stage 2 review and later matched TEMP-A/B/C comparison.
+
