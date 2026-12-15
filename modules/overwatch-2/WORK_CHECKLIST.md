@@ -467,3 +467,18 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** 0 rows without stable IDs; 0 duplicate IDs; 0 checked parents with unchecked descendants.
 - **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair; this turn's .b CLI subtask is complete for synthetic CLI POC only and does not close .b or the pair.
 - **Next:** OW2-FEAT-EXP-001 design-only feature exploration register, then return to .d temporal grouping.
+
+
+## OW2-PAIR-001.d TEMP-A synthetic checkpoint — Run 2 / Global Cycle 96 / Turn 6
+
+- **Claim:** CLAIM-OW2-PAIR-001-D-R2-C96-T6; manual inline continuation, not scheduled Worker03.
+- **Status:** TEMP-A_IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; canonical .d checkbox remains open until the combined f3/f4 pair acceptance gate is satisfied.
+- **Artifacts:** tools/dataset-audit/temporal_grouping.py; tests/test_temporal_grouping.py; dataset-audit README updated; CI workflow compile list updated.
+- **Contract:** frame_index-only; partition by source_group_id/timebase/source_clock/normalized_label; stable sort; join adjacent frame delta <= max_gap_frames; half-open observed-support interval [first_frame, last_frame+1); stable group IDs; preserve record IDs, member uncertainty, evidence refs and parent lineage; timestamp-only/mixed coordinates abstain; no millisecond conversion or semantic-truth inference.
+- **Tests:** 18 focused adversarial tests. Initial CI run 49463255497 failed one source-group test because the fixture reused an identical asset hash across two groups; upstream leakage guard correctly rejected it. Fixture helper changed to SHA-256(record_id). Follow-up run 49463393004 / job 152265797762 SUCCESS: 85/85 repository tests PASS; py_compile PASS including temporal_grouping.py.
+- **Knowledge:** OW2-KNOW-006, DEFINITION + DERIVATION + SIMULATION, UNPROMOTED.
+- **Process improvement:** PI-2026-12-15-OW2-002 records identity-valid fixture construction; actual 2% compute allocation NOT_MEASURED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-006; analytical O(n log n) sort + O(n) scan; runtime overhead NOT_MEASURED.
+- **Limits:** synthetic-only; real-data boundary accuracy, clock calibration, frame-rate mapping, Windows, performance, training, live/provider, bridge/device and production integration NOT_RUN/BLOCKED.
+- **Queue:** shared OUTSTANDING_TASKS.md remains unreconciled after earlier large-file write failure; task claim is preserved in dedicated append-only claims register.
+- **Next:** review false-merge/fragment adversarial cases and compare TEMP-B/C with matched source-group-separated fixtures; retain TEMP-A as unpromoted baseline.
