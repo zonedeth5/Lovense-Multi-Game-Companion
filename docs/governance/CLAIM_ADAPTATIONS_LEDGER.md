@@ -437,3 +437,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** Croissant mapping duplicates/contradicts the project schema; feature semantics are lost; target fields leak into inference input; group/split provenance is erased; generic abstraction forces meaningless nulls; or adapter overhead is unnecessary.
 - **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW. No code, tests, CI, Colab, model, dataset, training, or runtime validation.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+## ADAPT-OW2-025 — Four-contract decomposition and noninterference/split-closure invariants
+
+- **Origin:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 4; CANONICAL-FEATURE-IO-001 Stage 3.
+- **Source claim:** OW2-KNOW-020.
+- **Target:** One representative canonical feature record and translation adapter, not a module-wide migration.
+- **Design:** Keep dataset manifest, canonical per-record feature instance, algorithm-specific input projection/training-target channel, and canonical result as four typed boundaries. Require target noninterference, dependency-graph connected-component split closure, train-only transform fitting, explicit type/unit/shape mappings, unknown-state preservation, and result-to-input/config lineage.
+- **Alternative retained:** If the representative feature cannot fit the generic core without semantic loss, retain a narrow typed feature-specific extension and direct/offline adapter; do not add runtime middleware solely for uniformity.
+- **Acceptance design:** Stage 4 adversarial counterexamples; later machine validation and metamorphic tests for target-only mutation, transitive dependency grouping, train-only fit, mapping failure, deterministic projection, and result digest linkage.
+- **Risks/falsifiers:** Dependency graph is incomplete; serializer is noncanonical; targets leak through metadata; group labels are treated as proof without closure; model/runtime nondeterminism is hidden; typed generic schema causes loss.
+- **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW; no implementation or tests.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
