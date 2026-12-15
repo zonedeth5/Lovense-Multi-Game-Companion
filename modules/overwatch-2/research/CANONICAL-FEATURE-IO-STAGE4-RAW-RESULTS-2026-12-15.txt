@@ -1,0 +1,207 @@
+Python 3.13.5
+
+=== RED: test-first run against unimplemented reference oracle ===
+Command: cd <red-dir> && python -m unittest -v test_stage4_oracle.py
+Exit code: 1
+test_canonical_digest_ignores_mapping_insertion_order (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_canonical_digest_ignores_mapping_insertion_order) ... FAIL
+test_dependency_components_include_transitive_links (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_dependency_components_include_transitive_links) ... FAIL
+test_learned_mean_uses_training_records_only (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only) ... FAIL
+test_manifest_field_mapping_uses_stable_field_id (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_manifest_field_mapping_uses_stable_field_id) ... FAIL
+test_missing_manifest_field_binding_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_missing_manifest_field_binding_fails_closed) ... FAIL
+test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible) ... FAIL
+test_projection_contains_only_allowlisted_input_fields (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_projection_contains_only_allowlisted_input_fields) ... FAIL
+test_result_binding_changes_when_algorithm_configuration_changes (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_result_binding_changes_when_algorithm_configuration_changes) ... FAIL
+test_target_only_change_cannot_change_inference_projection (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection) ... FAIL
+test_transitive_component_cannot_cross_splits (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_transitive_component_cannot_cross_splits) ... FAIL
+test_unit_conversion_requires_explicit_version_and_preserves_exact_value (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unit_conversion_requires_explicit_version_and_preserves_exact_value) ... FAIL
+test_unknown_dependency_identity_prevents_leakage_safe_certification (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_dependency_identity_prevents_leakage_safe_certification) ... FAIL
+test_unknown_label_states_remain_distinct (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_label_states_remain_distinct) ... FAIL
+test_unsupported_unit_conversion_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unsupported_unit_conversion_fails_closed) ... FAIL
+
+======================================================================
+FAIL: test_canonical_digest_ignores_mapping_insertion_order (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_canonical_digest_ignores_mapping_insertion_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 96, in test_canonical_digest_ignores_mapping_insertion_order
+    self.assertIsInstance(first_digest, str)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not an instance of <class 'str'>
+
+======================================================================
+FAIL: test_dependency_components_include_transitive_links (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_dependency_components_include_transitive_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 43, in test_dependency_components_include_transitive_links
+    self.assertEqual(dependency_components(records), [["A", "B", "C"]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != [['A', 'B', 'C']]
+
+======================================================================
+FAIL: test_learned_mean_uses_training_records_only (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 68, in test_learned_mean_uses_training_records_only
+    self.assertEqual(fit_train_mean(records, "x"), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_manifest_field_mapping_uses_stable_field_id (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_manifest_field_mapping_uses_stable_field_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 72, in test_manifest_field_mapping_uses_stable_field_id
+    self.assertEqual(map_manifest_field("field-id-17", bindings), "feature.position")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+AssertionError: None != 'feature.position'
+
+======================================================================
+FAIL: test_missing_manifest_field_binding_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_missing_manifest_field_binding_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 75, in test_missing_manifest_field_binding_fails_closed
+    with self.assertRaises(ContractError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 107, in test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible
+    self.assertEqual(reproducibility_status(False, None), "DECLARED_NONDETERMINISTIC")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'DECLARED_NONDETERMINISTIC'
+
+======================================================================
+FAIL: test_projection_contains_only_allowlisted_input_fields (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_projection_contains_only_allowlisted_input_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 25, in test_projection_contains_only_allowlisted_input_fields
+    self.assertEqual(
+    ^^^^^^^^^^^^^^^^
+AssertionError: None != {'f:position': [2, 4], 'f:velocity': 3.5}
+
+======================================================================
+FAIL: test_result_binding_changes_when_algorithm_configuration_changes (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_result_binding_changes_when_algorithm_configuration_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 103, in test_result_binding_changes_when_algorithm_configuration_changes
+    self.assertNotEqual(first, second)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None == None
+
+======================================================================
+FAIL: test_target_only_change_cannot_change_inference_projection (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 34, in test_target_only_change_cannot_change_inference_projection
+    self.assertEqual(algorithm_projection(base, ["f:x", "f:y"]), expected)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != {'f:x': 7, 'f:y': 11}
+
+======================================================================
+FAIL: test_transitive_component_cannot_cross_splits (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_transitive_component_cannot_cross_splits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 51, in test_transitive_component_cannot_cross_splits
+    with self.assertRaises(ContractError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_unit_conversion_requires_explicit_version_and_preserves_exact_value (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unit_conversion_requires_explicit_version_and_preserves_exact_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 80, in test_unit_conversion_requires_explicit_version_and_preserves_exact_value
+    self.assertEqual(convert_unit(2, "s", "ms", "unit-convert-v1"), 2000)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2000
+
+======================================================================
+FAIL: test_unknown_dependency_identity_prevents_leakage_safe_certification (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_dependency_identity_prevents_leakage_safe_certification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 57, in test_unknown_dependency_identity_prevents_leakage_safe_certification
+    with self.assertRaises(ContractError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_unknown_label_states_remain_distinct (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_label_states_remain_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 89, in test_unknown_label_states_remain_distinct
+    self.assertEqual([preserve_label_state(s) for s in states], states)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [None, None, None, None, None, None] != ['KNOWN', 'UNKNOWN', 'AMBIGUOUS', 'MISSING', 'REJECTED', 'NOT_APPLICABLE']
+
+First differing element 0:
+None
+'KNOWN'
+
+- [None, None, None, None, None, None]
++ ['KNOWN', 'UNKNOWN', 'AMBIGUOUS', 'MISSING', 'REJECTED', 'NOT_APPLICABLE']
+
+======================================================================
+FAIL: test_unsupported_unit_conversion_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unsupported_unit_conversion_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_red/test_stage4_oracle.py", line 83, in test_unsupported_unit_conversion_fails_closed
+    with self.assertRaises(ContractError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+FAILED (failures=14)
+
+=== GREEN: completed synthetic reference oracle ===
+Command: cd <oracle-dir> && python -m unittest -v test_stage4_oracle.py
+Exit code: 0
+test_canonical_digest_ignores_mapping_insertion_order (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_canonical_digest_ignores_mapping_insertion_order) ... ok
+test_dependency_components_include_transitive_links (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_dependency_components_include_transitive_links) ... ok
+test_learned_mean_uses_training_records_only (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only) ... ok
+test_manifest_field_mapping_uses_stable_field_id (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_manifest_field_mapping_uses_stable_field_id) ... ok
+test_missing_manifest_field_binding_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_missing_manifest_field_binding_fails_closed) ... ok
+test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_nondeterministic_algorithm_is_not_declared_bitwise_reproducible) ... ok
+test_projection_contains_only_allowlisted_input_fields (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_projection_contains_only_allowlisted_input_fields) ... ok
+test_result_binding_changes_when_algorithm_configuration_changes (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_result_binding_changes_when_algorithm_configuration_changes) ... ok
+test_target_only_change_cannot_change_inference_projection (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection) ... ok
+test_transitive_component_cannot_cross_splits (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_transitive_component_cannot_cross_splits) ... ok
+test_unit_conversion_requires_explicit_version_and_preserves_exact_value (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unit_conversion_requires_explicit_version_and_preserves_exact_value) ... ok
+test_unknown_dependency_identity_prevents_leakage_safe_certification (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_dependency_identity_prevents_leakage_safe_certification) ... ok
+test_unknown_label_states_remain_distinct (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unknown_label_states_remain_distinct) ... ok
+test_unsupported_unit_conversion_fails_closed (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_unsupported_unit_conversion_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+=== MUTATION: target leakage + all-split fitting injected ===
+Command: cd <mutant-dir> && python -m unittest -v test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only
+Exit code: 1
+test_target_only_change_cannot_change_inference_projection (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection) ... FAIL
+test_learned_mean_uses_training_records_only (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only) ... FAIL
+
+======================================================================
+FAIL: test_target_only_change_cannot_change_inference_projection (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_target_only_change_cannot_change_inference_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_mutant/test_stage4_oracle.py", line 34, in test_target_only_change_cannot_change_inference_projection
+    self.assertEqual(algorithm_projection(base, ["f:x", "f:y"]), expected)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'f:x': 7, 'f:y': 11, '__target__': {'label': 'A'}} != {'f:x': 7, 'f:y': 11}
+- {'__target__': {'label': 'A'}, 'f:x': 7, 'f:y': 11}
++ {'f:x': 7, 'f:y': 11}
+
+======================================================================
+FAIL: test_learned_mean_uses_training_records_only (test_stage4_oracle.CanonicalFeatureIOStage4Tests.test_learned_mean_uses_training_records_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cfio_stage4_mutant/test_stage4_oracle.py", line 68, in test_learned_mean_uses_training_records_only
+    self.assertEqual(fit_train_mean(records, "x"), 2)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 2
+
