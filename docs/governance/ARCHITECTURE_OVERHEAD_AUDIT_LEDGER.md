@@ -1162,3 +1162,19 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Stage 1 scope:** No implementation checkbox was changed. The audit confirms only checklist structure and unchanged open status, not code, tests, Windows execution, or endpoint acceptance.
 - **Preflight evidence:** issue pointer registry blob `d6952338fffdabea3b4f609dfa61deb8ebabc106`; task handoff blob `e42f990f118124678608db71c9ff6f2be05f9824`.
 - **Next:** Stage 2 orthogonal concept research; no implementation or test creation in that stage.
+
+
+## ARCH-AUDIT-2026-12-15-TLS-C98-T30 — Stage 2 orthogonal concept research
+
+- **Task / stage:** TASK-POC-TLS-001; Run 2 / Global Cycle 98 / Turn 30; Stage 2 of 9.
+- **Scope:** Result semantics for strict positive TLS validation and the negative hostname control.
+- **Evidence class:** EXTERNAL literature + STATIC_REVIEW + DERIVATION. No runtime test, benchmark, or endpoint request.
+- **Source:** Saltzer & Schroeder (1975), *The Protection of Information in Computer Systems*, Proceedings of the IEEE 63(9), 1278–1308, DOI 10.1109/PROC.1975.9939; full text inspected. Microsoft Learn `SslPolicyErrors` reference inspected.
+- **Finding:** Fail-safe defaults support the existing `SslPolicyErrors.None`-only acceptance invariant. A separate reporting ambiguity exists: the negative control's expected rejection must not be conflated with a successful TLS connection, and unrelated failures must not count as evidence of hostname rejection.
+- **Smallest proposed adaptation:** Preserve raw handshake outcome and policy flags separately from expectation result. Count negative-control PASS only when rejection is attributable to a captured `RemoteCertificateNameMismatch`; transport failure before certificate validation is not a pass. Candidate only; no interface or code change authorized by this stage.
+- **Limits / falsifiers:** Access-control principle is not TLS evidence; Windows/.NET callback behavior and actual certificate stability remain untested. Falsify the mapping if any non-zero policy flags are accepted, if a negative-control PASS can arise without the name-mismatch flag, or if generic transport errors are classified as hostname rejection.
+- **Overhead:** One additive research note and one issue-preflight receipt; no new runtime hops, parsing, polling, or copies. Context/documentation overhead qualitative only; measured runtime/resource overhead NOT_MEASURED.
+- **Safety:** No live endpoint handshake, account/game/device access, HTTP, or device command.
+- **Artifacts:** research note commit `d02aef0bb06fce75d875067d3d76938798d87ab2`, blob `ad20b8ce67474d2f896eea0916236647d3e007ea`; pointer receipt commit `57230289e3904b347d0b83716b71214c98b08ee6`; handoff commit `927de045442ca44aa5f27e3b5e0457631c86e6fd`.
+- **Disposition:** PROPOSED_ADAPTATION; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED. No scientific or empirical claim promoted.
+- **Next:** Stage 3 formal state table and predicate decomposition; no tests or production code.
