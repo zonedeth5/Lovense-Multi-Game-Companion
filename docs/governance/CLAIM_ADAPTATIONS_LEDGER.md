@@ -343,3 +343,14 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance/falsifiers:** deterministic state matrix; active display must imply `observation_eligible=True`; every degraded/unknown state must show a reason and non-executable recovery hint; no command/target/authorization/bridge/device fields. User study and actual UI integration remain future work.
 - **Implementation evidence:** `poc/session-match-lifecycle/status_projection.py` and `test_status_projection.py`; 15/15 offline tests pass. Exact committed file blobs read back. This validates only the projection function, not a graphical UI or user comprehension.
 - **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; product transfer remains unvalidated.
+
+### FTNZB-ADAPT-2026-12-14-006 — Versioned context/event projection with explicit upcasting
+
+- **Origin:** Run 2 / Global Cycle 93 / Turn 1; FTNZB-KNOW-001 in modules/fortnite-zero-build/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md.
+- **Source claim:** In the studied event-sourced systems, event-schema evolution used multiple tactics with distinct benefits/liabilities; the paper does not identify a universally best tactic.
+- **External source:** Overeem et al., arXiv:2104.01146v1 (2021), published Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970.
+- **Project adaptation (DERIVATION / PROPOSED):** Keep normalized event/context envelopes explicitly versioned and keep raw source observations separate. Where backward compatibility is required, use a small explicit pure upcaster registry; never silently mutate raw observations or infer unsupported versions. Preserve match/session epoch, source provenance, freshness disposition, and unknown/abstention semantics through every upcast. Do not introduce full event sourcing or a durable event store solely from this paper.
+- **Relationship to active focus pair:** Session/match lifecycle supplies the epoch/provenance admission facts; mode/context projection consumes only a versioned, admitted observation bound to that epoch. The adapter/upcaster boundary must preserve this relationship and prevent old-context replay into a new match.
+- **Acceptance/falsifiers:** Golden v1/v2 fixtures; deterministic and idempotent upcasts; no input mutation; unknown-version abstention; epoch/provenance preservation; no raw identifier/payload leakage; compare runtime and complexity against strict-version rejection baseline. Reject the adaptation if it adds material overhead without compatibility benefit or weakens abstention/privacy.
+- **Evidence:** EXTERNAL source claim; project adaptation is DERIVATION / PROPOSED. No implementation, benchmark, or project-specific validation claimed.
+- **Promotion eligibility:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION; external-domain result does not establish Fortnite transfer.
