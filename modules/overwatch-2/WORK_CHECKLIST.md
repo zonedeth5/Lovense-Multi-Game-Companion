@@ -771,3 +771,14 @@ Pair-level acceptance is conjunctive:
 - **Turn 25 governance state:** OW2-KNOW-013 review recorded as DEFERRED_WITH_GAPS / UNPROMOTED. OW2-GOV-010 and children remain open because candidate 002 and governance closeout remain outstanding. No checkbox was closed by this turn.
 - **Result:** FAIL_REQUIRES_CORRECTION; module remains NOT_COMPLETE. Static structural audit only; no empirical, production, or POC readiness claim.
 - **Next:** Turn 26 — mandatory preflight and independent assessment of OW2-PROMO-CAND-002 / OW2-KNOW-014.
+
+
+### Recursive audit scope correction — CHK-AUDIT-2026-12-15-OW2-C96-T25-PROMO001-CORR-01
+
+- The immediately preceding audit receipt is preserved as history but its first parser pass incorrectly included historical execution-log checkboxes after the `Per-item record` boundary, producing false duplicate/orphan findings.
+- Re-ran the recursive audit against the actual active checkbox tree only: content before `## Per-item record`. This matches the established checklist audit scope.
+- **Corrected counts:** 48 primary rows (12 checked, 36 open); 27 dotted children; 75 total rows (23 checked, 52 open).
+- **Stable-ID integrity:** PASS; 0 duplicate active IDs; 0 missing IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK. OW2-GOV-010 remains open; candidate 002 and governance closeout remain. Module remains NOT_COMPLETE.
+- **Next:** Turn 26 — preflight and assess OW2-PROMO-CAND-002 independently.
