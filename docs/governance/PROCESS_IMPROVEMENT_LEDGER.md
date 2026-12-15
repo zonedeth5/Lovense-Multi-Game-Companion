@@ -448,3 +448,18 @@ Every candidate receives a stable ID and records:
 - **Adoption scope:** OW2 f3/f4 synthetic evaluation only pending Stage 2 orthogonal-concept review and matched TEMP-A/B/C comparison.
 - **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
 
+
+
+### PI-2026-12-15-OW2-005 — Separate assignment algorithm from optimization objective
+
+- **Category:** TESTING_AND_EVALUATION; MATHEMATICAL_TRANSFORMS; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 10; OW2-PAIR-001.f Stage 3.
+- **Repository-only inputs:** Existing evaluator implementation and its declared maximum-cardinality objective; prior OW2-KNOW-009 research note describing Hungarian/IoU-maximizing assignment; current f3/f4 matching contract.
+- **Observed ambiguity:** Saying “Hungarian matching” or “bipartite matching” does not specify whether the objective maximizes cardinality, total overlap, a lexicographic combination, or how unmatched vertices and below-threshold pairs are handled.
+- **Reusable method:** State (1) admissible-edge construction, (2) one-to-one constraints, (3) primary objective, (4) secondary/tie objective, and (5) unmatched-vertex policy separately. Before comparing implementations, build a small counterexample showing whether candidate objectives can yield different match counts or metric values.
+- **Expected benefit:** Reduces false equivalence between assignment solvers and makes evaluator results reproducible from the objective definition. No measured time savings or accuracy gain claimed.
+- **Falsifiers / risks:** The chosen counterexample may depend on threshold and dummy/unmatched conventions; a method comparison must use identical partitions, thresholds, and fixtures.
+- **Evaluation:** Hand-derived 2x2 interval example demonstrates a cardinality-two versus total-IoU-optimal cardinality-one result at tau=0.10. No executable validation, performance comparison, or empirical dataset test in this turn.
+- **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
+- **Status:** PROPOSED; module-local method, not promoted or cross-module adopted.
+- **Adoption scope:** OW2 temporal-event evaluator objective specification only.
