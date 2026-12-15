@@ -457,3 +457,13 @@ Pair-level acceptance is conjunctive:
 - **Architecture:** ARCH-AUDIT-2026-12-15-OW2-005; resource/performance overhead NOT_MEASURED.
 - **Limits:** no method selected; no implementation, tests, real/private data, Windows, provider/game, training, live validation, bridge or device operation.
 - **Next:** define temporal unit/clock contract and claim a synthetic-only TEMP-A fixed-gap baseline implementation; compare TEMP-B/C after baseline acceptance.
+
+## Recursive focus-pair checklist audit — Run 2 / Global Cycle 96 / Turn 4
+
+- **Audit ID:** CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN4-001.
+- **Scope:** Tier 1–3 primary checklist only; per-item records and historical execution logs excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 checkbox rows; 23 checked; 43 unchecked.
+- **Integrity:** 0 rows without stable IDs; 0 duplicate IDs; 0 checked parents with unchecked descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair; this turn's .b CLI subtask is complete for synthetic CLI POC only and does not close .b or the pair.
+- **Next:** OW2-FEAT-EXP-001 design-only feature exploration register, then return to .d temporal grouping.
