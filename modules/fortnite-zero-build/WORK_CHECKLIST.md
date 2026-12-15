@@ -61,6 +61,7 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
     - [x] FTNZB-FEAT-001.c.a Implement a pure offline status projection from lifecycle/provider state to explicit status, reason, and recovery hint; add deterministic tests. Evidence: poc/session-match-lifecycle/status_projection.py (blob 6a78fff838048f1ef56dca07f841432a5f44a42e); test_status_projection.py (blob c19a7d86b26e88489e467418a6b283b0393287e7); 15/15 tests PASS; exact GitHub readback verified. This is a view-model only, not a graphical UI or live reliability monitor.
     - [ ] FTNZB-FEAT-001.c.b Integrate the tested status projection into the actual module UI and source-reliability lifecycle when the shared UI shell/contract is available; include accessible, non-misleading degraded/unknown presentation and offline UI tests. Dependency: TASK-APP-001 and an approved UI integration contract; no live provider/game/account/bridge/device operation.
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
+  - [x] FTNZB-FEAT-002.a Inventory official mode, playlist, phase, and map context fields; classify authority, freshness, privacy exclusions, and abstention boundaries. Evidence: sources/FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md; blob c0fbcf7f67abc7f3c596f7fa3cc397d83ca65e11; exact readback verified. Source inventory only; feature contract/implementation/tests NOT_RUN.
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
 - [ ] FTNZB-UI-001 Source health and degraded/unknown states.
