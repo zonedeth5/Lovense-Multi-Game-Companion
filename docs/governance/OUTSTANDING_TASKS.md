@@ -1359,3 +1359,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim-order deviation:** implementation commits preceded this queue claim record because the previous handoff was treated as the immediate continuation. This is recorded rather than backdated; future turns must claim before writing.
 - **Limitations:** no real/private data, semantic duplicate detection, Windows, f3 production integration, f4 temporal grouping, training, or live validation.
 - **Next:** OW2-PAIR-001.c semantic-state and lineage adversarial checks.
+
+### OW2-PAIR-001.f — Run 2 / Global Cycle 96 / Turn 14 — Stage 7 claim certification
+
+- **Status:** CLAIMED; certification stage complete, implementation/evaluator task remains open.
+- **Claim certified:** OW2-KNOW-013 QUALIFIED for synthetic objective divergence only; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Artifact:** modules/overwatch-2/experiments/OW2-KNOW-013-CERTIFICATION-2026-12-15.md; commit 80f1e962936e486add7b2a5e83b5cc78df1b52d7.
+- **Evidence limits:** exact committed oracle execution NOT_RUN; input/tie/fixture gaps remain; no real annotation truth, metric policy, objective winner, or production transfer.
+- **Next:** Stage 8 of 9 — one smallest defensible additive architecture adaptation; no objective selection or production evaluator change.
+
