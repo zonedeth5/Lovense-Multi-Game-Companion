@@ -1143,3 +1143,18 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Artifact:** modules/overwatch-2/research/OW2-PAIR-001-E-STAGE3-RELATION-CONTRACT.md.
 - **Evidence:** DERIVATION + EXTERNAL + static OBSERVATION. No empirical OW2 evidence; code/tests/CI/benchmark NOT_RUN.
 - **Next bounded action:** Stage 4 verification planning and adversarial acceptance matrix; reconcile existing .e scope before any implementation.
+
+
+## Run 2 / Global Cycle 101 / Overwatch Module Cycle 99 / Turn 1 — Stage 4 adversarial verification planning
+
+- **Task:** OW2-PAIR-001.e; Stage 4 of 9.
+- **Scope reconciliation:** Canonical .e is the combined f3/f4 adversarial integration-test task. Historical checkpoint records 10 integration tests and GitHub Actions run 49467123752 / job 152278192652 SUCCESS (95/95 repository tests and Python compilation PASS) on commit b009a1186341a441ac6ad4ad798727005befc793. The .a–.g focus pair remains conjunctively open.
+- **Canonical distinction:** OW2-EXP-001.f3 (dataset-family audit) and OW2-EXP-001.f4 (temporal event grouping/evaluation) are separate experiment items; they are not aliases for .e.
+- **Verification artifact:** modules/overwatch-2/research/OW2-PAIR-001-E-STAGE4-ADVERSARIAL-VERIFICATION-PLAN.md; 14 candidate-specific adversarial cases and nine pair-level invariants; existing .e coverage is preserved and not blindly duplicated.
+- **Current branch limitation:** Exact historical .e test file and source commit were not available at the checked current branch paths. Historical test count/CI result are checklist/handoff records only; no current-branch test artifact identity or re-execution is claimed.
+- **New claim:** OW2-KNOW-017 — candidate-relation verification requires before/after noninterference oracles over authoritative f3/f4 outputs.
+- **Adaptation:** ADAPT-OW2-022 PROPOSED; test-only noninterference assertions and minimal additive candidate-relation coverage; not implemented/tested/promoted.
+- **Artifacts:** Stage 4 plan commit babd39537278f62cf3e770b1dec9f081b0c618f0 / blob 84c1f4a542c79952088fe250d8d70db7d0924525; knowledge ledger commit 4755b401305e974f70b289a47fb9f562f6ee0da1 / blob be9bb126bd434d67e8025480dc1268eb8e4573b6; shared adaptation ledger commit a99150f3dc29ced0d7930b7bec94bb11d1756402 / blob 4197ed70b709e6e83ab23edab59b6de2340a0d3d; architecture audit commit e571b20de46b16b080941fc600f807bbd16964d9 / blob f4f2efd352b7293b9dcf2c872fd3be465a565b21.
+- **Execution:** Documentation/ledger only; no code or checklist checkbox changes; tests/CI/benchmarks NOT_RUN; no real/private data, media acquisition, model inference, Windows, training, live game/provider/account/network, bridge, device, or actuation. Production evaluator unchanged. Rights remain UNKNOWN / DEFERRED / RESEARCH_ONLY where previously recorded.
+- **Architecture overhead:** Static review only. No added production runtime hop proposed; runtime, memory, latency, test runtime, and review burden NOT_MEASURED.
+- **Next bounded action:** Stage 5 adversarially challenge the matrix, test seams, and false-positive/hidden-coupling cases; preserve .e scope; no implementation until exact current .e artifact/API boundary is reconciled.
