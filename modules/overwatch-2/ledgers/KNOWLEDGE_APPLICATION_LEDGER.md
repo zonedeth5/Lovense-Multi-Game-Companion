@@ -272,3 +272,10 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Scope checked:** OW2-PAIR-001.f matching-objective comparison boundary, adversarial findings A1–A8, dialectic synthesis, and claim certification.
 - **Status:** Existing claims remain DERIVATION / SYNTHESIS / STATIC_REVIEW as previously recorded; UNPROMOTED. No new evidence, objective selection, production transfer, or empirical claim is asserted.
 - **Next:** Await user selection of the Stage 8 architecture-adaptation approach before drafting its design specification.
+
+### Run 2 / Global Cycle 96 / Turn 19 — Stage 8 claim-intake disposition
+
+- **Disposition:** NO_NEW_CLAIM. The bounded task was to translate the already user-approved architecture design into an implementation plan; no new scientific, mathematical, external-literature, or empirical claim was introduced.
+- **Existing claim:** OW2-KNOW-013 remains QUALIFIED for synthetic objective divergence only; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Adaptation:** ADAPT-OW2-018 records the user-approved oracle-local MatchingGraphInputBoundary; plan-only, implementation not started.
+- **Artifact:** docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md; exact readback blob b08e9df810adddb0102205391df91a8615fa799d.
