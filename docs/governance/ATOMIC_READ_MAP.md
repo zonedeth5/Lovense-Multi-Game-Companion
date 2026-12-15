@@ -55,3 +55,25 @@ Role split: Morning and Afternoon own complete full-text external paper intake p
 - Per-turn architecture audit history: `docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md`; append each turn's scoped result, separating measured from inferred findings.
 - Shared adaptation ledger: `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`.
 - Shared promoted claims ledger: `docs/governance/PROMOTED_CLAIMS_LEDGER.md`; do not add claims before the promotion gate passes.
+
+
+## Nine-turn numbered stage protocol — user-authorized 2026-12-15
+
+This protocol overlays the existing queue-driven, one-bounded-checklist-item workflow. It does not replace task priorities, module assignments, safety gates, evidence standards, or acceptance criteria. Execute exactly ONE numbered stage per run/turn; never combine or skip stages. Stage state is module-local and must be carried in that module's latest handoff and the root YAML footer. If state is missing or ambiguous, reconcile repository evidence before proceeding; do not guess the stage.
+
+1. State extraction and governance initialization: fetch the constitution first; read atomic governance, queue, module instructions/governance/checklist, footer, latest handoff, relevant contracts and claims; verify dependencies and claim one eligible bounded objective. This setup stage does not itself authorize product implementation.
+2. Orthogonal concept research: investigate one relevant concept from a distinct technical domain; define the analogy, structural mapping, limits, and falsifiers. Do not force analogies where they add no testable value.
+3. Mathematical decomposition: formalize applicable variables, invariants, transforms, bounds, uncertainty, and complexity. If no meaningful mathematical claim applies, record NOT_APPLICABLE with rationale.
+4. Technical verification: create or run deterministic offline/synthetic checks for the current claim or design; preserve raw results and exact revisions. No live-game/account/device testing.
+5. Adversarial review: challenge assumptions with counterexamples, boundary cases, missing/conflicting inputs, failure propagation, and explicit falsification criteria.
+6. Dialectic synthesis: compare competing explanations or approaches, resolve only what evidence supports, retain unresolved alternatives and rejected candidates.
+7. Claim certification: record provenance, claim class, evidence state, uncertainty, limitations, counterevidence, and promotion status. Simulation and literature are not local empirical validation.
+8. Architecture adaptation: propose or implement one smallest defensible additive adaptation within the selected module task; preserve bridge, consent, target, safety, privacy, queue, and policy invariants.
+9. Persistence and recursive audit: verify every changed artifact by exact fetchback; reconcile queue/checklist/handoff; perform recursive checklist audit as the second-to-last action; update and fetch back the complete YAML footer as the final repository action.
+
+Turn discipline:
+- One numbered stage per turn, one bounded task slice per turn, and one knowledge claim or explicit NO_NEW_CLAIM per completed turn.
+- The numbered stage is not permission to do unrelated work. If the stage does not fit the active task, record NOT_APPLICABLE and still complete only its bounded stage output.
+- Every user-visible project turn and every scheduled run MUST end with the complete current root YAML_PERSISTENCE_STATE_FOOTER.yaml rendered as YAML. Never omit it for brevity. Never fabricate values; use UNKNOWN/NOT_RUN/BLOCKED as appropriate.
+- The footer must include current stage number/title, stage sequence position, current task, and exactly one next bounded action. Update the repository footer and verify exact readback before claiming persistence.
+- Setup/governance turns are recorded separately and do not silently advance the numbered stage counter unless the footer explicitly records the transition.
