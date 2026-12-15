@@ -842,3 +842,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Queue:** OUTSTANDING_TASKS.md remains unreconciled from earlier failed large-file write; no shared queue update is claimed.
 - **Limits:** no real/private data, event-boundary truth, Windows, clock calibration, frame-rate mapping, performance benchmark, training, live game/provider/account/network, bridge, device, or production validation.
 - **Next bounded task:** define the independent event-identity evidence contract and event-level reference/metric fixture before comparing TEMP-B/C; keep TEMP-A unpromoted.
+
+
+## Run 2 / Global Cycle 96 / Turn 8 — Numbered Stage 1 of 9: state extraction and governance initialization
+
+- **Stage result:** COMPLETE for orientation, dependency reconciliation, and task selection. No research, implementation, evaluator design, or tests were performed in this stage.
+- **Constitution:** fetched first from `community-development`; `STATE_CONSTITUTION.md` v1.3, SHA `30997c74d967e44928452b6bff6d5010cd786617`; version and branch match.
+- **Governance read:** atomic read map, foundational instructions, outstanding queue, root footer, Overwatch module governance, module instructions, work checklist, latest handoff, claim index, process ledger, and architecture-overhead ledger inspected.
+- **Module state:** Overwatch 2 Worker03 focus pair remains active: f3 source-group/label integrity feeds f4 temporal grouping/evaluation. TEMP-A exists and is synthetically checked; OW2-PAIR-001.e combined adversarial integration suite is recorded as 10 tests, CI run 49467123752 / job 152278192652 SUCCESS, 95/95 repository tests and py_compile PASS. This does not close the conjunctive pair.
+- **Existing claim discovery:** `docs/governance/claims/CLAIM-OW2-PAIR-001-F-R2-C96-T8.md` already existed before this stage. It is preserved unchanged; no duplicate claim file was created. Its evaluator scope and dependencies were reconciled into the shared queue and claim index.
+- **Claim / next bounded objective:** `OW2-PAIR-001.f` — deterministic offline event-level evaluation for TEMP-A candidate intervals against authored synthetic ground-truth intervals. Queue row status CLAIMED. Claim file remains authoritative for detailed acceptance criteria.
+- **Queue / index:** queue commit `3fada8c5b0add194dbaae90d4820f5ee65337cea`; claim-index commit `247932567018ccb6c4e91ea777d87cdc4cb98139`; exact fetchback verified for both.
+- **Compliance receipt:** foundation version unchanged PASS; module governance version checked PASS; task and acceptance criteria resolved PASS; dependencies checked PASS; safety/policy gates checked PASS; applicable skill NOT_APPLICABLE for this governance-only stage; one next bounded action identified PASS.
+- **Instruction discrepancy:** module `AGENT_INSTRUCTIONS.md` quick contract still names `TASK-OW2-BOOT-001` as current, while repository handoffs/checklists record bootstrap complete and the active focus pair. This stale pointer is recorded, not silently rewritten during this stage.
+- **Safety/policy:** synthetic/offline only. No private data, game/client/provider/account/network/process, bridge, device, training, or live operation. No hidden/tactical state. Rights and live-use disposition remain separate gates.
+- **Architecture-overhead audit:** latest static pipeline audit reviewed; no product code or data path changed in this stage. Runtime/performance overhead NOT_MEASURED; no new optimization justified.
+- **Knowledge intake:** NO_NEW_CLAIM for this governance-only stage; existing evaluator claim preserved.
+- **Next numbered stage:** Stage 2 of 9 — orthogonal concept research. Investigate one distinct-domain concept that could inform deterministic interval matching/evaluation for OW2-PAIR-001.f; state mapping, limits, and falsifiers. Do not implement the evaluator in Stage 2.
