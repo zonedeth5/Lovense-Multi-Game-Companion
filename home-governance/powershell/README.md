@@ -12,7 +12,7 @@ The runner expects these future offline Python entrypoints:
 
 | Item | Expected entrypoint | Purpose |
 |---|---|---|
-| .a | modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py | Validate canonical record contract and synthetic fixtures. |
+| .a | modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py | IMPLEMENTED AS DRAFT POC; validates canonical-record shape and synthetic fixtures. |
 | .b | modules/overwatch-2/tools/dataset-audit/validate_source_groups.py | Validate source-group, duplicate, and cross-version boundaries. |
 | .c | modules/overwatch-2/tools/dataset-audit/validate_semantic_status.py | Preserve unknown/ambiguous labels and enforce event-eligibility gates. |
 | .d | modules/overwatch-2/tools/dataset-audit/group_temporal_events.py | Deterministic temporal grouping on synthetic records. |
@@ -20,7 +20,7 @@ The runner expects these future offline Python entrypoints:
 | .f | modules/overwatch-2/tools/dataset-audit/evaluate_event_metrics.py | Synthetic event-level metrics and raw outputs. |
 | .g | modules/overwatch-2/tools/dataset-audit/audit_pair.py | Recursive pair-level acceptance and artifact audit. |
 
-**Current result:** These entrypoints are not yet established by this task. Each launcher therefore returns BLOCKED_NOT_IMPLEMENTED until its corresponding checklist item supplies the entrypoint. This is intentional; the scripts do not substitute unrelated tests or claim success.
+**Current result:** .a now has an offline synthetic prototype and CI coverage; it is not a production schema or production audit integration. Items .b–.g remain unimplemented and return BLOCKED_NOT_IMPLEMENTED. The launchers do not substitute unrelated tests or claim success.
 
 When implemented, each entrypoint must accept --offline --synthetic-only --report-json <path>, return 0 only on pass, nonzero on failure, and write a machine-readable report. The shared helper writes console output and a per-item log under artifacts/offline-checks/. No script may invoke a game, client, provider, bridge, device, network capture, or private dataset.
 
