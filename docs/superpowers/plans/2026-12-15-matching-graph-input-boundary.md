@@ -32,6 +32,8 @@
 ## Review Focus
 
 - Omitted versus explicitly empty partition metadata: the boundary must return different stable error codes and must never manufacture a shared partition.
+- Threshold endpoints and non-finite numeric inputs: accept only exact Fraction thresholds satisfying 0 < tau <= 1; reject zero, negative, >1, and all float inputs before graph construction.
+- Equal MT optima with different cardinalities: choose the final representative by stable ID pair ordering only; never introduce cardinality as a hidden secondary objective.
 - Duplicate stable node IDs or duplicate prediction/truth edge identities: reject deterministically, including conflicting duplicate weights; never retain an arbitrary first/last record.
 - Edge weight, partition, and threshold disagreement: reject rather than silently drop, reweight, or reclassify the edge.
 - Input-order permutations: normalized graph and canonical representative must be stable while the raw snapshot preserves original order.
@@ -57,7 +59,7 @@
 **Validation rules:**
 - Node IDs are non-empty strings and unique within their own prediction or truth namespace.
 - start_frame and end_frame are integers but not booleans; start_frame >= 0 and end_frame > start_frame.
-- threshold is Fraction in [0,1]; floats and implicit numeric coercions are rejected.
+- threshold is Fraction in (0,1]; floats and implicit numeric coercions are rejected. Zero, negative, and greater-than-one thresholds are invalid; NaN and infinity cannot enter because float thresholds are rejected.
 - partition is exactly four non-empty strings in the order source_group_id, timebase, source_clock, normalized_label. None means omitted and produces PARTITION_METADATA_OMITTED; an empty tuple produces PARTITION_METADATA_EMPTY. No implicit default partition.
 - Every candidate edge references one known prediction and one known truth, has a unique (prediction_id, truth_id) identity, and has an exact Fraction weight equal to recomputed half-open temporal IoU.
 - Candidate edge endpoints must have exactly equal partition tuples and IoU >= threshold, inclusive. Invalid supplied edges are rejected, not silently filtered.
@@ -65,7 +67,7 @@
 - Preserve the raw input in original order. Canonical output sorts IDs and edges by stable string identity only; it must not change weights, partitions, or eligibility.
 - Validation errors are deterministic and machine-readable; error ordering is stable by input collection order and field order.
 
-- [ ] **Step 1: Write failing boundary tests** for valid construction, raw-order preservation, canonical ordering, duplicate node IDs, invalid/empty IDs, invalid and boolean frame coordinates, empty intervals, invalid threshold types/range, omitted versus empty partitions, malformed partition arity, unknown edge endpoints, duplicate edge identities with equal and conflicting weights, wrong exact IoU, cross-partition edge, below-threshold edge, missing admissible edge, and extra inadmissible edge.
+- [ ] **Step 1: Write failing boundary tests** for valid construction, raw-order preservation, canonical ordering, duplicate node IDs, invalid/empty IDs, invalid and boolean frame coordinates, empty intervals, invalid threshold types/range including zero, omitted versus explicitly empty partitions, malformed partition arity, unknown edge endpoints, duplicate edge identities with equal and conflicting weights, wrong exact IoU, cross-partition edge, below-threshold edge, missing admissible edge, and extra inadmissible edge.
 - [ ] **Step 2: Run the boundary tests** from modules/overwatch-2/experiments; expected result is failure because the boundary module and public types do not yet exist.
 - [ ] **Step 3: Implement the frozen input/output dataclasses and deterministic validation error** in matching_graph_input_boundary.py.
 - [ ] **Step 4: Implement normalize_matching_graph** with exact Fraction arithmetic, explicit None-versus-empty partition handling, full edge-set validation, immutable raw snapshot, and stable canonical sorting.
@@ -79,7 +81,7 @@
 - Test: modules/overwatch-2/experiments/test_matching_graph_input_boundary.py
 
 **Interfaces:**
-- ObjectiveResult(objective_name: str, objective_optimum: tuple[int, Fraction] | int | Fraction, selected_pairs: tuple[tuple[str, str], ...], selected_cardinality: int, selected_total_iou: Fraction, unmatched_prediction_ids: tuple[str, ...], unmatched_truth_ids: tuple[str, ...]).
+- ObjectiveResult(objective_name: str, objective_optimum: tuple[int, Fraction] | int | Fraction, optimal_matching_count: int, selected_pairs: tuple[tuple[str, str], ...], selected_cardinality: int, selected_total_iou: Fraction, unmatched_prediction_ids: tuple[str, ...], unmatched_truth_ids: tuple[str, ...]).
 - solve_maximum_cardinality(graph: NormalizedMatchingGraph) -> ObjectiveResult.
 - solve_maximum_total_iou(graph: NormalizedMatchingGraph) -> ObjectiveResult.
 - solve_lexicographic_cardinality_then_iou(graph: NormalizedMatchingGraph) -> ObjectiveResult.
@@ -90,8 +92,8 @@
 - MC objective optimum is maximum cardinality. The selected representative's total IoU is reported as a descriptive property, not mislabeled as an MC objective optimum.
 - MT objective optimum is maximum total IoU; selected cardinality is descriptive and may be lower than MC/LC.
 - LC objective optimum is the pair (maximum cardinality, maximum total IoU among maximum-cardinality matchings).
-- Keep each solver's objective selection and tie-policy function separate. Use stable IDs for deterministic canonical representatives; do not fold a secondary objective into another solver's primary objective.
-- Report selected pair identities and all unmatched IDs. Compute unmatched sets from the complete graph node identities, not array positions.
+- Keep each solver's objective selection and tie-policy function separate. Among equal primary-objective optima, choose the lexicographically smallest sorted list of (prediction_id, truth_id) pairs using case-sensitive Unicode code-point ordering as the final representative rule. This tie rule must not add cardinality as a hidden secondary objective for MT. Do not fold a secondary objective into another solver's primary objective.
+- Report the objective optimum, number of optimal matchings, selected canonical pair identities, and all unmatched IDs as separate fields. Compute unmatched sets from the complete graph node identities, not array positions.
 - Preserve exact rational objective values and the existing synthetic counterexample outcomes: MC and LC cardinality 2 / total IoU 16/63; MT cardinality 1 / total IoU 19/21.
 
 - [ ] **Step 1: Add failing shared-input tests** proving all three solver entry points receive the same graph object, the synthetic objective-separation fixture retains its exact rational outcomes, objective optimum is distinct from representative score, and unmatched stable IDs are correct.
@@ -113,7 +115,7 @@
 - The oracle is exhaustive and synthetic-only. Proposed initial caps are at most 6 prediction nodes and 6 truth nodes per graph, checked before enumeration. The maximum possible partial one-to-one matching count at 6x6 is 13,327; this is a deterministic input-size guard, not a measured runtime guarantee. The cap is a plan-level proposal for human review and must not be changed silently during implementation.
 - No production evaluator, source adapter, runtime event pipeline, or device path is in scope.
 
-- [ ] **Step 1: Add failing tests** for exact-threshold inclusion, just-below-threshold exclusion, equal-optimum ties, input permutation invariance, repeated-run determinism, empty graph, prediction-only/truth-only graphs, no admissible edges, duplicate predictions, fragmentation/merge one-to-one constraints, partition isolation, unmatched identity reporting, and over-cap rejection before enumeration.
+- [ ] **Step 1: Add failing tests** for exact-threshold inclusion, just-below-threshold exclusion, equal-optimum ties including MT equal-IoU alternatives with differing cardinality, input permutation invariance, repeated-run determinism, empty graph, prediction-only/truth-only graphs, no admissible edges, duplicate predictions, fragmentation/merge one-to-one constraints, partition isolation, unmatched identity reporting, and over-cap rejection before enumeration.
 - [ ] **Step 2: Run the focused tests**; expected result is failure for any missing guard or invariant.
 - [ ] **Step 3: Add the pre-enumeration vertex cap** and stable GRAPH_SIZE_LIMIT_EXCEEDED error; do not truncate or partially solve oversized graphs.
 - [ ] **Step 4: Ensure each solver's canonical representative is stable under input permutation** while the raw input snapshot remains in original order.
@@ -138,5 +140,5 @@
 - **Review Focus coverage:** All five high-risk input classes have explicit tests in Task 1 or Task 3.
 - **Type consistency:** Node IDs, edge IDs, partitions, exact weights, graph fields, solver signatures, and result fields use one stable type vocabulary across tasks.
 - **Scope:** Three implementation tasks are all within the single isolated oracle boundary. No production subsystem is included.
-- **Open review item:** The 6x6 exhaustive-search cap is a proposed plan-level bound, not a user-approved product requirement or measured performance result. Confirm or revise it during plan review before implementation.
+- **Open review items:** (1) The 6x6 exhaustive-search cap is a proposed plan-level bound, not a user-approved product requirement or measured performance result; confirm or revise it during plan review. (2) Threshold validation is exact Fraction only with 0 < tau <= 1. (3) MT ties use only the stable-ID representative rule and must not silently add cardinality as a secondary objective.
 - **Execution status:** PLAN_ONLY. No implementation, tests, CI, benchmark, or production changes performed in this turn.
