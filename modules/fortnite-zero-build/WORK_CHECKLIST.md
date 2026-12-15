@@ -63,7 +63,10 @@ Claim classes: DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, EXTER
 - [ ] FTNZB-FEAT-002 Mode/playlist/map context.
   - [x] FTNZB-FEAT-002.a Inventory official mode, playlist, phase, and map context fields; classify authority, freshness, privacy exclusions, and abstention boundaries. Evidence: sources/FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md; blob c0fbcf7f67abc7f3c596f7fa3cc397d83ca65e11; exact readback verified. Source inventory only; feature contract/implementation/tests NOT_RUN.
   - [x] FTNZB-FEAT-002.b Draft strict-minimal mode/context contract design for user review; record the selected approach, source mapping, authority boundaries, and offline acceptance plan. Evidence: architecture/contracts/MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; draft only, user design approval pending.
-  - [ ] FTNZB-FEAT-002.c After explicit user approval of FTNZB-FEAT-002.b, define and implement the versioned read-only context projection/parser and deterministic offline tests. Dependency: user approval of the complete design; no provider subscription, live-game/account operation, bridge/device path, or collection beyond approved offline fixtures.
+  - [x] FTNZB-FEAT-002.c Define and implement the user-approved strict-minimal versioned read-only context projection/parser with deterministic offline tests. Evidence: MODE_PLAYLIST_CONTEXT_DESIGN_v0.1.0.md; prior 18/18 synthetic tests and the prior 12/12 lifecycle-binding suite; runtime call-path remains separate and open.
+  - [x] FTNZB-FEAT-002.d Bind the strict context projection directly through the authoritative LifecycleModel; read provider generation, active epoch, and eligibility from that model; require CONFIRMED_ZERO_BUILD. Evidence: poc/mode-playlist-context/epoch_binding.py blob f524f0254a6978be2cbed7d7d59d7029f259cfc3; test_lifecycle_model_binding.py blob 78c6f0e419b42839402785c83359fd9cfbcd9054; 7/7 synthetic tests PASS; exact fetch-back verified.
+  - [ ] FTNZB-FEAT-002.e Integrate the context/lifecycle composition into the eventual runtime adapter path with explicit synchronization/atomicity, source-health/freshness ownership, and offline integration regression tests. No live provider/game/account/bridge/device access or actuation without separate gates.
+
 - [ ] FTNZB-FEAT-003 Permitted self-event candidates (policy-gated).
 - [ ] FTNZB-FEAT-004 Manual user-directed fallback.
 - [ ] FTNZB-UI-001 Source health and degraded/unknown states.
@@ -453,3 +456,14 @@ Pair-level acceptance is conjunctive:
 - **Knowledge ledger:** FTNZB-KNOW-001 imported; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED and not promoted.
 - **Module status:** NOT_COMPLETE; live provider, policy/rights, UI, bridge, device, and user acceptance remain separately gated.
 - **Next bounded task:** FTNZB-PAIR-001.a — implement pure context-to-current-lifecycle-epoch binding with deterministic synthetic tests.
+
+### Recursive checklist audit — CHK-AUDIT-2026-12-14-FTNZB-CYCLE95-TURN2-001
+
+- **Scope:** Full module checklist after FTNZB-FEAT-002.c acceptance update and addition of .d/.e.
+- **Checkbox rows:** 82; checked: 43; unchecked: 39.
+- **Stable-ID audit:** FAIL; duplicates FTNZB-OUT-001., FTNZB-OUT-002., FTNZB-OUT-003., FTNZB-SRC-001., FTNZB-SRC-002., FTNZB-ARCH-006., FTNZB-FEAT-001., FTNZB-FEAT-002., FTNZB-PAIR-001..
+- **Parent/child audit:** FAIL; orphan children FTNZB-PAIR-001., FTNZB-PAIR-001., FTNZB-PAIR-001., FTNZB-PAIR-001., FTNZB-PAIR-001., FTNZB-PAIR-001., FTNZB-PAIR-001..
+- **Checked-parent audit:** PASS; no checked parent has an open child.
+- **Focus-pair state:** FTNZB-FEAT-002 remains open because .e runtime composition is not implemented; FTNZB-FEAT-001 remains open. Module remains NOT_COMPLETE.
+- **Evidence boundary:** .c and .d are offline POC/test slices only; no live provider/game/account/bridge/device verification, runtime concurrency/atomicity, rights clearance, or performance measurement is claimed.
+- **Next bounded action:** FTNZB-FEAT-002.e — runtime composition design and offline synchronization/atomicity tests, without enabling live collection or output.
