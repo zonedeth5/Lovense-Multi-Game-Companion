@@ -636,3 +636,17 @@ Pair-level acceptance is conjunctive:
 - **Review:** Proposed 6x6 exhaustive-search cap awaits user approval; no performance measurement.
 - **Evidence:** USER_APPROVED_DESIGN + PLAN; NO_NEW_CLAIM; no implementation/tests/CI/benchmark.
 - **Next:** User review/approval; implementation remains prohibited until explicit plan approval.
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T19
+
+- **Timing:** Second-to-last repository action; performed after Stage 8 plan, adaptation, knowledge disposition, architecture audit, handoff, queue, and checklist progress writes.
+- **Scope:** Complete active Tier 1–3 checkbox tree, ending before Per-item record; execution history and audit receipts excluded.
+- **Source blob:** 0d6eec986d1a66a39bd3ca03dece180e18a06b89.
+- **Counts:** 45 active checkbox rows; 12 checked; 33 unchecked.
+- **Stable-ID integrity:** PASS; 0 duplicate IDs; 0 rows missing IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Current item:** OW2-PAIR-001.f remains CLAIMED/open. Stage 8 implementation planning does not complete the matching evaluator or close the focus pair.
+- **Result:** PASS_WITH_OPEN_WORK; module remains NOT_COMPLETE.
+- **Evidence boundary:** Static checklist-structure audit only; does not establish plan approval, implementation, tests, runtime behavior, source authorization, or production readiness.
+- **Next:** User review of docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. No implementation until explicit approval.
+
