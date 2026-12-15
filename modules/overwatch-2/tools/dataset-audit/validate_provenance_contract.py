@@ -7,7 +7,6 @@ audit replacement, event classifier, or authorization to use live game data.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
@@ -60,7 +59,7 @@ def validate_record(record: Any) -> dict:
     if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
         errors.append("provenance.asset_sha256: expected 64 lowercase hexadecimal characters")
     status = provenance.get("verification_status")
-    if status not in PROVENANCE_STATES:
+    if not isinstance(status, str) or status not in PROVENANCE_STATES:
         errors.append("provenance.verification_status: unsupported state")
     group_id = provenance.get("source_group_id")
     if group_id is not None and (not isinstance(group_id, str) or not group_id.strip()):
@@ -71,6 +70,8 @@ def validate_record(record: Any) -> dict:
     split_evidence = provenance.get("split_evidence")
     if split_evidence is not None and not isinstance(split_evidence, list):
         errors.append("provenance.split_evidence: expected array or null")
+    elif isinstance(split_evidence, list) and any(not isinstance(v, str) or not v.strip() for v in split_evidence):
+        errors.append("provenance.split_evidence: expected non-empty strings")
     if status == "VERIFIED":
         for field, value in (
             ("source_group_id", group_id),
@@ -84,7 +85,7 @@ def validate_record(record: Any) -> dict:
     _text(annotation.get("annotation_id"), "annotation.annotation_id", errors)
     _text(annotation.get("original_label"), "annotation.original_label", errors)
     semantic = annotation.get("semantic_review_status")
-    if semantic not in SEMANTIC_STATES:
+    if not isinstance(semantic, str) or semantic not in SEMANTIC_STATES:
         errors.append("annotation.semantic_review_status: unsupported state")
     normalized = annotation.get("normalized_label")
     if normalized is not None:
@@ -108,7 +109,7 @@ def validate_record(record: Any) -> dict:
         _text(temporal.get("timebase"), "annotation.temporal_reference.timebase", errors)
         _text(temporal.get("source_clock"), "annotation.temporal_reference.source_clock", errors)
         temporal_state = temporal.get("validity_state")
-        if temporal_state not in TEMPORAL_STATES:
+        if not isinstance(temporal_state, str) or temporal_state not in TEMPORAL_STATES:
             errors.append("annotation.temporal_reference.validity_state: unsupported state")
         has_frame = "frame_index" in temporal and temporal.get("frame_index") is not None
         has_ms = "timestamp_ms" in temporal and temporal.get("timestamp_ms") is not None
