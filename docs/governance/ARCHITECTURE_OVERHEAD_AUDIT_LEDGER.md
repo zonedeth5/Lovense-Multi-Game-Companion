@@ -1083,3 +1083,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Execution boundary:** No application code, production evaluator, live game/provider/account/network, bridge, device, or actuation path changed. No tests or CI were run.
 - **Evidence class:** DESIGN / STATIC_REVIEW; process efficacy not empirically validated.
 - **Next:** Apply the preflight to the next exact issue before any substantive work and collect receipts to assess usability and missed/false blocker matches.
+
+
+## Run 2 / Global Cycle 96 / Turn 24 — prerequisite lineage and pointer disambiguation audit
+
+- **Bounded issue:** OW2-PAIR-001-PREREQ-TRACE / OW2-BLK-003.
+- **Preflight:** Corrected issue pointer OW2-PTR-PAIR-001-PREREQ-TRACE; all six active blockers reviewed; decision PROCEED_WITH_LIMITS for static traceability only. The initial ambiguous .f receipt is preserved and superseded by a corrected receipt.
+- **Verified dependency chain:** .a provenance envelope → .b source-group/duplicate audit → .c semantic-state and lineage gate → .d TEMP-A temporal grouping → .e composed f3/f4 integration tests. Current source imports confirm .c composes .a/.b, .d consumes .c, and .e exercises .d with upstream gates.
+- **Current artifact identities:** .a source/test blobs 52e68f958e780ee2ca8f01fc02bf271c8cf6f3b8 / 976c2dd619540093e4638b8791904ba4da4c355b; .b 8ecee861bdb9671d2f877211324bd40632530011 / 052d6afd95c6b3a5affe0bd0195020872acc5d05; .c d14449c1e1ad9d9e0999f67ebd7cef1aba29079a / 42187816841bc4dd47d653af14acae1212254e7d; .d d2c1796112f23d9d3f357f293827898556df02c6 / 6d89bacefc26bab0a34721fe0f813a2e852b938a; .e a94331c1402001eaea30c80e9f72a366e975ef96.
+- **CI evidence:** Runs 49460047674, 49463393004, and 49467123752 independently fetched and each returned completed/SUCCESS with synthetic-test and Python-compile steps successful. Historical checklist records 16 .c cases, 18 .d focused tests / 85 repository tests, and 10 .e integration tests / 95 repository tests.
+- **Pointer correction:** Canonical checklist .f is event-level metric evaluation; matching-objective oracle is a distinct work item. Historical alias preserved, new IDs/pointers added. This prevents blocker preflight misrouting.
+- **Blocker disposition:** OW2-BLK-003 RESOLVED for traceability only. Canonical .c/.d/.e checkboxes remain open under conjunctive pair acceptance; no pair completion is asserted.
+- **Evidence limits:** Synthetic/static only. No real annotation truth, real-data transfer, frame-rate conversion, Windows, performance benchmark, training, live/provider/game, bridge/device, or production verification.
+- **Overhead:** STATIC_REVIEW; runtime and governance-cycle cost NOT_MEASURED.
+- **Next:** Process OW2-PROMO-CAND-001 in a separate promotion turn with its own pointer preflight; do not combine candidate assessment with another blocker turn.
