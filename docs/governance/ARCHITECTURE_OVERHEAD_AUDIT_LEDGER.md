@@ -921,3 +921,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks:** The evaluator's traversal order is not proven to implement a globally optimal secondary IoU tie-break; threshold and unmatched-vertex conventions materially affect assignment results.
 - **Disposition:** No architecture change. Keep maximum-cardinality baseline explicit; compare distinct objectives in isolated synthetic tests before any design decision.
 - **Evidence class:** DEFINITION / DERIVATION; no empirical evidence.
+
+
+## CHK-AUDIT-2026-12-15-OW2-C96-T10 — Recursive active-checklist audit
+
+- **Timing:** Second-to-last project action, Run 2 / Global Cycle 96 / Turn 10.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Active checkbox tree in modules/overwatch-2/WORK_CHECKLIST.md, ending before the Per-item record/history section; historical execution-log checkboxes are not counted as active tasks.
+- **Counts:** 45 active checkbox rows; 12 checked; 33 open.
+- **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Disposition:** Structural checklist integrity passes. Module remains NOT_COMPLETE; 33 active tasks remain open. No checklist item was marked complete by this audit.
+- **Limitations:** Static text/ID audit only; does not validate artifact content, runtime behavior, source truth, policy clearance, or test execution.
