@@ -24,17 +24,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "Orthogonal concept research"
-    stage_status: "TASK-POC-TLS-001_EXTERNAL_FAIL_SAFE_DEFAULTS_RESEARCHED; PROPOSED_ADAPTATION_RECORDED; NO_IMPLEMENTATION"
-    stage_position: "2 of 9"
+    current_stage: 3
+    current_stage_title: "Mathematical decomposition"
+    stage_status: "TASK-POC-TLS-001_STRICT_POLICY_PREDICATE_AND_CONTROL_OUTCOME_MODEL_FORMALIZED; ADAPT_TLS_001_RECORDED; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "3 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Mathematical decomposition — formalize strict certificate acceptance and negative-control expected-outcome states"
+    next_stage: 4
+    next_stage_title: "Adversarial challenge — exercise defined/combined/unknown policy flags and pre-validation failure states"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 2 complete; next bounded slice is Stage 3 state-table and predicate decomposition"
+    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 3 complete; next bounded slice is Stage 4 adversarial challenge of the state model"
     claim_status: "PROPOSED_ADAPTATION; NOT_PROMOTED"
     claim_record: "TLS-ORTHO-001; fail-safe defaults mapped to strict TLS acceptance and negative-control result semantics"
   governance:
