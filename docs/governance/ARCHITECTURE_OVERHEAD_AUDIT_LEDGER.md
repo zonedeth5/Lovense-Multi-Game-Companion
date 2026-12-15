@@ -843,3 +843,20 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** design-only; no method selected; no production code; synthetic acceptance tests specified but NOT_RUN.
 - **Next:** define the canonical temporal unit/clock and implement TEMP-A as a deterministic synthetic-only baseline under a separate claim, then compare TEMP-B/C.
 - **Safety:** no game/client/provider/account/network/process, private data, bridge, device, training, or live operation.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-006 — TEMP-A fixed-gap grouping baseline
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 6; branch community-development.
+- **Artifacts:** `modules/overwatch-2/tools/dataset-audit/temporal_grouping.py`; `tests/test_temporal_grouping.py`; workflow compile list includes TEMP-A.
+- **Pipeline composition:** .a provenance eligibility -> .b source-group/split integrity -> .c semantic/lineage admission -> .d temporal grouping. TEMP-A consumes .c positive-eligible records; upstream invalidity fails closed; non-positive/unknown/unreviewed records remain abstentions.
+- **Canonical v0.1 temporal unit:** non-negative integer frame_index only. The record's timebase and source_clock are retained as partition keys; no conversion to milliseconds, frame-rate assumption, or cross-clock comparison is made. timestamp_ms-only or mixed-coordinate records abstain.
+- **Grouping rule:** partition by (source_group_id, timebase, source_clock, normalized_label); stable sort by (frame_index, record_id); join adjacent records when delta <= max_gap_frames (default 1); output half-open observed-support envelope [first_frame, last_frame+1). Stable group ID derives from partition key, ordered member IDs and G.
+- **Lineage/uncertainty:** retains member record IDs, per-member uncertainty_ms, evidence_refs and parent_record_ids. Does not aggregate uncertainty into a sharper value or assert semantic event truth.
+- **Complexity:** analytical O(n log n) sorting + O(n) grouping after validation; no runtime, memory, CPU or latency benchmark. Hash-based stable IDs add linear work in emitted membership size.
+- **CI:** first run 49463255497 failed one fixture isolation test because duplicate synthetic asset hashes across distinct groups correctly failed .c; fixture corrected to unique deterministic SHA-256(record_id). Run 49463393004 / job 152265797762 SUCCESS; 85/85 tests PASS; py_compile explicitly includes temporal_grouping.py.
+- **Adversarial coverage:** gap threshold/split, input permutation, source group, timebase, source clock, label partition, abstentions, timestamp-only/mixed coordinates, duplicate IDs, invalid gap, lineage/uncertainty, unrelated-cwd CLI and required safety flags.
+- **Disposition:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; not production-approved; canonical OW2-PAIR-001.a–.g and pair acceptance remain open.
+- **Open risks:** same-label nearby independent events can merge; one event can fragment if G too small; only frame-index supported; source clock correctness is assumed, not verified; no real data, Windows, training, live/provider, bridge/device or performance validation.
+- **Next:** review TEMP-A false-merge/fragment adversarial cases and compare TEMP-B/C using identical source-group-separated synthetic fixtures; keep method unpromoted.
+- **Safety:** no game/client/provider/account/network/process, private data, bridge, device, training, or live operation.
