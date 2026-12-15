@@ -45,18 +45,18 @@ def _exact_string(value: Any) -> bool:
 def project_context(
     *,
     game_id: Any,
+    evidence_current: bool,
+    evidence_fresh: bool,
     build_mode: Any = None,
     playlist_mode: Any = None,
     phase: Any = None,
     ranked: Any = None,
-    evidence_current: bool = True,
-    evidence_fresh: bool = True,
 ) -> ContextProjection:
     """Project minimal context; unknown/conflicting evidence fails closed.
 
-    `evidence_current` and `evidence_fresh` are admission facts supplied by
-    existing lifecycle/provenance authorities. This function invents no
-    freshness threshold and never treats absent evidence as fresh by itself.
+    `evidence_current` and `evidence_fresh` are required admission facts supplied
+    by existing lifecycle/provenance authorities. This function invents no
+    freshness threshold and cannot implicitly accept missing admission evidence.
     """
     if type(game_id) is not int or game_id != FORTNITE_GEP_GAME_ID:
         return ContextProjection(
