@@ -1,7 +1,7 @@
 # Process Improvement Ledger
 
 **Version:** 1.0  
-**Allocation:** Historical policy was approximately 10% per run/cycle; current user-directed target is 2% per turn (2026-12-14). Actual compute consumption is NOT_MEASURED.  
+**Allocation:** Historical policy was approximately 10% per run/cycle; current user-directed operational target is 1% per turn for bounded workspace-file review/adaptation screening (2026-12-15). Actual compute consumption is NOT_MEASURED.  
 **Protected boundary:** This ledger may improve the work process; it cannot amend foundational documents or make product goal/design decisions.
 
 ## Purpose
