@@ -62,3 +62,24 @@ Follow MODULE_PRIMARY_GOVERNANCE.md Sections 5–8. Never send commands to a dev
 - Tests for authorization, Stop sentinel, queue priority, duplicate/cooldown, timeout, malformed response, and uncertain state.
 - Raw results and reproducible test command.
 - Explicit deferred joint-verification list.
+
+
+## User-authorized focus-pair operating amendment — 2026-12-14
+
+This user-directed amendment assigns this worker to the shared core application and command-safety module only. It does not change protected foundations or core safety invariants.
+
+**Assigned worker:** Checklist Worker 01 (Automation_106fa334452c8191a6d7c5d8a0489521).
+
+**Active focus pair**
+1. TASK-CORE-001-D-SESSION-SNAPSHOT-A — bind discovery snapshot generation to the current bridge session at admission before grant consumption.
+2. TASK-CORE-001-D-SESSION-SNAPSHOT-B — revalidate snapshot/receipt/current session at dispatch before adapter entry.
+
+These are one end-to-end session-binding invariant. A snapshot admitted under one bridge session must not authorize dispatch under another. Missing, stale, or mismatched generation must fail closed; rejected admission must not consume a grant; rejected dispatch must produce zero adapter calls. Continue the active A CI/root-cause correction first, then B after A is accepted. Preserve active claims and do not duplicate work.
+
+**Development method:** one bounded slice per turn, offline only. Use deterministic tests, mocks, simulation, static checks, and exact-commit CI. Do not weaken explicit target, consent, exact-action grant, single-use replay, queue, Stop, uncertain-delivery, TLS, or authorization invariants. No device actuation, live bridge operation, game/account access, or alternate transport.
+
+**Pair convergence:** build cross-feature integration tests for unbound/mismatched/matching snapshots, generation rollover between admission and dispatch, grant preservation on admission rejection, zero adapter entry on dispatch rejection, concurrent dispatch, and service reconstruction. Continue until A and B are connected and adversarially tested; then record pair review.
+
+**Knowledge ledger:** Append exactly one source/knowledge claim per completed turn to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md, or one explicit NO_NEW_CLAIM record with actual search scope. Record provenance, exact claim, scope, methods, evidence class, assumptions, uncertainty, counterevidence, falsifiers, I/P/V/E, core implication, adaptation tests, and status. Keep source, adaptation, and promotion records separate. Never promote without the shared gate.
+
+**Mandatory persistence:** Every user-visible project response ends with the complete YAML_PERSISTENCE_STATE_FOOTER.yaml contract. Preserve all fields/history, valid YAML 1.2, UNKNOWN/NOT_RUN/NOT_COMPUTED for unavailable values, and exactly one next bounded action. Recursive full-checklist audit is second-to-last; footer update plus exact fetch-back is final repository action.
