@@ -1316,3 +1316,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Every user-visible turn ends with the complete YAML_PERSISTENCE_STATE_FOOTER.yaml content, not a shortened summary.
 - Routine reversible engineering decisions may proceed without approval. Material scope/policy/safety changes, external side effects, or unavailable evidence still require user input/authorization.
 - Pair closure requires connected contracts/implementations/fixtures, adversarial integration tests, retained raw results, explicit unresolved-gate accounting, and a pair review. Simulation is never relabeled as live or empirical verification.
+
+### FTNZB-PAIR-001-B — Direct lifecycle-model binding for context projection
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 95 / Turn 2.
+- **Worker:** Checklist Worker 02 / Fortnite Zero Build.
+- **Claim:** FTNZB-KNOW-004.
+- **Bounded slice:** Replace caller-copied lifecycle facts at the context-binding boundary with a wrapper that reads generation, active epoch, and eligibility directly from the lifecycle model; require confirmed Zero Build context.
+- **Status:** COMPLETE_FOR_OFFLINE_POC; RUNTIME_INTEGRATION_OPEN.
+- **Ordering note:** The user-approved implementation and tests were completed before this queue consolidation entry was appended; this sequencing deviation is preserved rather than backdated.
+- **Evidence:** epoch_binding.py blob f524f0254a6978be2cbed7d7d59d7029f259cfc3; test_lifecycle_model_binding.py blob 78c6f0e419b42839402785c83359fd9cfbcd9054; 7/7 local synthetic tests PASS; exact GitHub fetch-back PASS.
+- **Limits:** No provider/game/account/network/bridge/device access; no production call path, concurrency stress, mutation test, or performance benchmark. Rights UNKNOWN / DEFERRED.
