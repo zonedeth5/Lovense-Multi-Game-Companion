@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 98
-  turn: "32"
-  current_step: "Run 2 / Global Cycle 98 / Turn 32 — Stage 3 mathematical decomposition of strict TLS policy and control outcomes"
-  status: "STAGE_3_COMPLETE; ADAPT_TLS_001_APPENDED; STRICT_POLICY_PREDICATE_FORMALIZED; NO_TESTS_OR_CODE; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED; PHFRL65_COMPATIBILITY_UNVERIFIED"
+  turn: "33"
+  current_step: "Run 2 / Global Cycle 98 / Turn 33 — Stage 4 adversarial challenge of strict TLS policy and control outcome states"
+  status: "STAGE_4_COMPLETE; ADVERSARIAL_STATE_CHALLENGE_COMPLETE; NO_NEW_ADAPTATION; NO_TESTS_OR_CODE; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED; PHFRL65_COMPATIBILITY_UNVERIFIED"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,17 +24,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Mathematical decomposition"
-    stage_status: "TASK-POC-TLS-001_STRICT_POLICY_PREDICATE_AND_CONTROL_OUTCOME_MODEL_FORMALIZED; ADAPT_TLS_001_RECORDED; NO_IMPLEMENTATION_OR_TESTS"
-    stage_position: "3 of 9"
+    current_stage: 4
+    current_stage_title: "Adversarial challenge"
+    stage_status: "TASK-POC-TLS-001_ADVERSARIAL_CHALLENGE_COMPLETE; NO_NEW_ADAPTATION; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Adversarial challenge — exercise defined/combined/unknown policy flags and pre-validation failure states"
+    next_stage: 5
+    next_stage_title: "Test-first acceptance matrix and injectable test seams"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 3 complete; next bounded slice is Stage 4 adversarial challenge of the state model"
+    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 4 complete; next bounded slice is Stage 5 test-first acceptance matrix and injectable seams"
     claim_status: "PROPOSED_ADAPTATION; NOT_PROMOTED"
     claim_record: "TLS-ORTHO-001; fail-safe defaults mapped to strict TLS acceptance and negative-control result semantics"
   governance:
@@ -4420,3 +4420,45 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
     next_turn:
       stage: 4
       action: "Challenge the state model with adversarial/boundary cases for every defined flag and combination, unknown non-zero bits, callback-not-invoked paths, and separate positive/negative control expectations; no code or endpoint request."
+
+  run_2_global_cycle_98_turn_33:
+    task_id: "TASK-POC-TLS-001"
+    claim_lineage: "TLS-ORTHO-001 -> ADAPT-TLS-001"
+    stage: "4 of 9 — Adversarial challenge"
+    status: "COMPLETE; LOGICAL_CHALLENGE_PASSED; NO_NEW_ADAPTATION; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+    branch: "community-development"
+    allocation:
+      process_review_target: "1% per turn"
+      actual_compute_time: "NOT_MEASURED"
+    challenge:
+      defined_flags: "None, each non-zero flag, all combinations"
+      unknown_nonzero_flag: "REJECT"
+      callback_not_invoked: "INCONCLUSIVE; no policy inference"
+      prevalidation_transport_failure: "INCONCLUSIVE/BLOCKED; not hostname validation evidence"
+      callback_rejection: "Preserve callback decision and handshake exception separately"
+      negative_control_pass: "Requires observed rejection and captured hostname mismatch"
+      positive_control_pass: "Requires established handshake, callback evidence, certificate presence, zero policy errors"
+      aggregate_status: "Positive and negative controls remain independent"
+    artifact: "poc/tls-diagnostic/research/TLS-ADVERSARIAL-STATE-CHALLENGE-2026-12-15.md"
+    process_review:
+      file_reviewed: "TLS-STRICT-POLICY-STATE-MODEL-2026-12-15.md"
+      disposition: "NO_NEW_ADAPTATION; existing ADAPT-TLS-001 refined with challenge cases"
+    claim_intake:
+      new_external_claim: "NO_NEW_CLAIM"
+      evidence_class: "DERIVATION + STATIC_REVIEW"
+    execution:
+      tests: "NOT_RUN"
+      code: "UNCHANGED"
+      windows_execution: "NOT_RUN"
+      endpoint_requests: "NONE"
+      account_game_bridge_device_access: "NOT_USED"
+      production: "UNCHANGED"
+    architecture_audit:
+      class: "STATIC_REVIEW"
+      runtime_path_changed: false
+      runtime_overhead: "NOT_MEASURED"
+    safety:
+      status: "WITHIN_APPROVED_OFFLINE_SCOPE"
+    next_turn:
+      stage: 5
+      action: "Define test-first acceptance matrix and injectable seams for result model, strict policy predicate, callback evidence, stage failures, and positive/negative control expectations; no production implementation or endpoint request."
