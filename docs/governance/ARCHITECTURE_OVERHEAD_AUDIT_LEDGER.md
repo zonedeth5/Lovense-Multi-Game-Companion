@@ -860,3 +860,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Open risks:** same-label nearby independent events can merge; one event can fragment if G too small; only frame-index supported; source clock correctness is assumed, not verified; no real data, Windows, training, live/provider, bridge/device or performance validation.
 - **Next:** review TEMP-A false-merge/fragment adversarial cases and compare TEMP-B/C using identical source-group-separated synthetic fixtures; keep method unpromoted.
 - **Safety:** no game/client/provider/account/network/process, private data, bridge, device, training, or live operation.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-007 — f3 validation to f4 temporal grouping integration
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 7; branch `community-development`; test commit `b009a1186341a441ac6ad4ad798727005befc793`.
+- **Pipeline inspected:** draft provenance validation -> source-group/split leakage audit -> semantic/lineage audit -> TEMP-A partition/grouping -> interval/lineage report. New test artifact: `modules/overwatch-2/tools/dataset-audit/tests/test_f3_f4_integration.py`.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST; no runtime profiling or production pipeline measurement.
+- **Findings:** The current composition has a single public grouping entry point which invokes the semantic audit, which itself composes the provenance and source-group checks. This avoids test callers manually sequencing gates, but validation work is repeated only if callers independently invoke upstream validators before TEMP-A; this test suite does not measure that overhead. Stable partitions protect against cross-group/timebase/clock/label joins. Fixed-gap grouping is structurally unable to resolve event identity when two scenarios share identical observable records.
+- **Failure propagation:** source-group split leakage and exact-byte cross-group leakage fail closed before grouping; unknown/ambiguous/unreviewed/rejected labels abstain; unsupported timestamp/mixed coordinates abstain.
+- **Measured:** GitHub Actions 95/95 tests PASS and py_compile PASS. Test duration in runner log was 0.505 s for unittest discovery; this is one CI execution, not a benchmark. CPU/memory, per-stage latency, context cost, and repeated validation cost remain NOT_MEASURED.
+- **Risk / counterexample:** synthetic false-merge and fragmentation cases demonstrate fixed-G limitations; no true event-boundary reference data.
+- **Disposition:** no architecture simplification or TEMP-A promotion justified. Preserve upstream validation composition and abstention. Next useful measurement is stage-level profiling only after a stable local/CI benchmark fixture and acceptance baseline exist.
