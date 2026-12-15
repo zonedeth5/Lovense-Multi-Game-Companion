@@ -38,7 +38,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-D-SESSION-SNAPSHOT-A | P0 | Enforce snapshot/current-session equality at admission before grant consumption; test unbound/mismatch and grant preservation. | CLAIMED | TASK-CORE-001-D-SESSION-SNAPSHOT | Exact-commit offline tests pass; rejected snapshots do not consume grants. |
 | TASK-CORE-001-D-SESSION-SNAPSHOT-B | P0 | Enforce snapshot/receipt/current-session equality at dispatch before adapter entry. | BLOCKED | TASK-CORE-001-D-SESSION-SNAPSHOT-A | Exact-commit offline tests pass; unbound/mismatch yields zero adapter calls; matching session dispatches once. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
-| TASK-POC-TLS-001 | P1 | Ship a standalone Windows TLS identity diagnostic for the documented Lovense PC Remote endpoint. | READY | Design and implementation plan committed; plan review pending | Windows PowerShell 5.1 GUI; DNS/TCP/strict TLS validation/negative hostname control; no HTTP, device commands, report files, or telemetry; offline tests and user-run Windows acceptance documented. |
+| TASK-POC-TLS-001 | P1 | Ship a standalone Windows TLS identity diagnostic for the documented Lovense PC Remote endpoint. | CLAIMED | User approved design and implementation plan; Task 1 test-first slice is next | Windows PowerShell 5.1 GUI; DNS/TCP/strict TLS validation/negative hostname control; no HTTP, device commands, report files, or telemetry; offline tests and user-run Windows acceptance documented. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
 | FTNZB-OUT-002 | P2 | Verify Fortnite Zero Build profile/source identity and source/output policy gates. | COMPLETE_WITH_LIVE_USE_BLOCKED | None; module checklist FTNZB-OUT-001 complete | Official source identity/fields and policy disposition documented; current health/runtime mapping and live-use permission remain explicitly UNKNOWN/BLOCKED; offline POC 8/8. |
@@ -1387,3 +1387,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Non-goals: HTTP/GetToys, device discovery/actuation, report files, uploads, polling, cloud routing, and integration into the main desktop shell.
 - Existing `poc/Collect-Diagnostics.ps1` remains unchanged; it is a separate hardware/runtime report utility.
 - Evidence: design/plan repository commits created; implementation, automated tests, Windows execution, and endpoint TLS behavior NOT_RUN.
+
+
+### TASK-POC-TLS-001 approval and Stage 9 persistence — 2026-12-15
+
+- User approved the complete design and implementation plan and authorized ordinary lawful development, including repository commits/pushes. Explicit restriction: never sign into or operate the user's Lovense/game account; no game launch/session or device command.
+- Status: CLAIMED for the next bounded implementation slice; no source code or tests have yet been created or executed.
+- Added dedicated checklist `poc/tls-diagnostic/IMPLEMENTATION_CHECKLIST.md`; 26 primary items, 0 checked, 26 open; structural recursive audit PASS_WITH_OPEN_WORK, zero duplicate/missing/orphan IDs, zero checked parents with open descendants.
+- Stage 9 persistence completed. Design and plan remain exact-readback verified; implementation, offline tests, Windows execution and endpoint handshake remain NOT_RUN.
+- Next: Task 1 only — write offline tests for result model and strict certificate policy, observe test-first failure, then implement the narrow core functions. No game/account/device access or live endpoint handshake.
