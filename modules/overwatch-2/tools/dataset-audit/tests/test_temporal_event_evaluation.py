@@ -36,13 +36,22 @@ def prediction(identity, start, end, *, group="G1", timebase="FRAME-TICKS",
     }
 
 
-def report(groups, *, records=4, eligible=3, abstained=None):
+def report(groups, *, records=None, eligible=None, abstained=None):
+    if records is None:
+        records = len(groups)
+    if eligible is None:
+        eligible = len(groups)
+    if abstained is None:
+        abstained = [
+            {"record_id": f"ABSTAIN-{index}", "reason": "SYNTHETIC"}
+            for index in range(records - eligible)
+        ]
     return {
         "valid": True,
         "groups": groups,
         "records_checked": records,
         "eligible_observations_grouped": eligible,
-        "abstained_records": abstained or [],
+        "abstained_records": abstained,
     }
 
 
@@ -137,6 +146,13 @@ class TemporalEventEvaluationTests(unittest.TestCase):
             result["metrics"]["false_events_per_minute_status"],
             "NOT_COMPUTED_NO_VERIFIED_FRAME_RATE_MAPPING",
         )
+
+    def test_inconsistent_observation_accounting_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "coverage counts"):
+            evaluate_temporal_events(
+                report([prediction("P1", 0, 10)], records=4, eligible=2, abstained=[]),
+                [event("T1", 0, 10)],
+            )
 
     def test_invalid_or_duplicate_intervals_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "half-open interval"):
