@@ -557,3 +557,14 @@ Pair-level acceptance is conjunctive:
 - **Stage sequencing:** Stage 2 orthogonal-concept research is complete; Stage 3 mathematical decomposition is next. The manual parallel evaluator does not replace Stage 3's matching-objective counterexample.
 - **Open gates:** shared queue reconciliation, real/private-data validation, Windows execution, clock calibration, verified frame-rate mapping, real event-boundary accuracy, performance, training, publisher authorization, live provider/game/account/network, bridge/device, and production integration remain NOT_RUN/BLOCKED.
 
+## OW2-PAIR-001.f — Turn 12 adversarial review checkpoint
+
+- **Stage:** Run 2 / Global Cycle 96 / Turn 12 / Stage 5 of 9.
+- **Status:** REVIEW_COMPLETE; STATIC_REVIEW_ONLY; no implementation, tests, or objective selection.
+- **Review artifact:** `experiments/OW2-PAIR-001-F-ADVERSARIAL-DESIGN-REVIEW-2026-12-15.md`.
+- **Findings:** finite threshold domain; unique stable IDs; exact partition-array cardinality/schema; explicit-None defaults rather than truthiness defaults; canonical ID tie rule; missing fixture families; objective-value vs representative reporting; numeric semantics; exhaustive-oracle size guard.
+- **Knowledge:** OW2-KNOW-012; QUALIFIED / STATIC_REVIEW_ONLY / UNPROMOTED.
+- **Process:** PI-2026-12-15-OW2-007; proposed input-validation method; not promoted.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T12; validate/canonicalize one shared graph before objective solvers; no production refactor.
+- **Next:** Stage 6 technical verification; repair and execute only the isolated exact-rational oracle. Keep production evaluator unchanged. MC remains current baseline by existing contract only; no objective winner selected.
+
