@@ -493,3 +493,29 @@ Pair-level acceptance is conjunctive:
 - **Evidence:** GitHub Actions run 49463393004 / job 152265797762 SUCCESS; 85/85 tests PASS; py_compile PASS.
 - **Open gates:** shared queue reconciliation, private/real-data validation, Windows execution, clock calibration, frame-rate mapping, event-boundary accuracy, performance, training, publisher authorization, live provider/game, bridge/device and production integration remain NOT_RUN/BLOCKED.
 - **Next:** OW2-PAIR-001.e combined-pipeline adversarial integration tests; test TEMP-A false-merge/fragment boundaries while preserving source-group, label, clock, uncertainty, lineage and abstention invariants.
+
+
+## OW2-PAIR-001.e adversarial f3/f4 integration checkpoint — Run 2 / Global Cycle 96 / Turn 7
+
+- **Claim:** CLAIM-OW2-PAIR-001-E-R2-C96-T7; manual inline continuation.
+- **Status:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; canonical .e checkbox and overall focus-pair acceptance remain open until the complete pair gate is satisfied.
+- **Artifact:** `tools/dataset-audit/tests/test_f3_f4_integration.py`; 10 new tests.
+- **Coverage:** composed provenance/source-group/semantic-lineage/TEMP-A path; source-group/split leakage; exact-byte duplicate leakage; source-group/timebase/clock/label partitions; unknown/ambiguous/unreviewed/rejected abstention; timestamp-only/mixed-coordinate abstention; input permutation; uncertainty/evidence/parent lineage retention; fixed-gap false-merge and fragmentation counterexamples.
+- **CI:** GitHub Actions run 49467123752 / job 152278192652 SUCCESS; 95/95 repository tests PASS; Python compilation PASS on commit `b009a1186341a441ac6ad4ad798727005befc793`.
+- **Knowledge:** OW2-KNOW-007, DERIVATION + SIMULATION; UNPROMOTED.
+- **Process:** PI-2026-12-15-OW2-003; counterexample-driven test design PROPOSED; actual 2% compute allocation NOT_MEASURED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-007; static review plus CI observation; no profiling or performance conclusion.
+- **Limits:** synthetic-only; no real/private data, event truth, Windows, clock calibration, frame-rate mapping, training, live/provider/game/account/network, bridge, device, or production validation.
+- **Queue:** shared OUTSTANDING_TASKS.md remains unreconciled; no queue status change asserted.
+- **Next:** add an event-level evaluation contract and matched synthetic reference cases only after defining what independent event identity evidence is available; retain TEMP-A as baseline, not a selected production method.
+
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN7-001
+
+- **Scope:** Tier 1–3 primary checklist only (first 94 lines at audit time); appended execution history and prior audit records excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 checkbox rows; 23 checked; 43 unchecked.
+- **Integrity:** 0 rows without stable IDs; 0 duplicate checkbox IDs; no checked parent has unchecked descendants.
+- **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair. .d TEMP-A and .e integration tests are synthetic checkpoints only; neither closes the pair.
+- **Evidence:** GitHub Actions run 49467123752 / job 152278192652 SUCCESS; 95/95 tests PASS; py_compile PASS.
+- **Open gates:** shared queue reconciliation, real/private-data validation, Windows execution, clock calibration, frame-rate mapping, event-boundary accuracy, performance, training, policy/live provider/game, bridge/device, and production integration remain NOT_RUN/BLOCKED.
+- **Next:** define independent event-identity evidence and an event-level metric/reference contract before comparing TEMP-B/C.
