@@ -78,3 +78,24 @@ Read constitution first; then atomic read map, this module governance, this file
 - Append source claims to the module source/intake ledger and separate project adaptations to `docs/governance/CLAIM_ADAPTATIONS_LEDGER.md`. Submit claims to `docs/governance/PROMOTED_CLAIMS_LEDGER.md` only after its full promotion gate passes. Preserve stable source/adaptation IDs and do not overwrite prior claims.
 - Literature support in its original domain does not prove transfer to Overwatch 2, the bridge, or device behavior. Keep policy and safety gates independent of technical performance.
 - Every turn performs an architecture-overhead audit across the entire pipeline and appends a scoped entry to `docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md`. Label measured findings versus static inference; if no baseline exists, queue a measurement task rather than asserting overhead.
+
+
+## User-authorized focus-pair operating amendment — 2026-12-14
+
+This user-directed amendment assigns this worker to the Overwatch 2 module only. It does not change protected foundations or existing safety/policy gates.
+
+**Assigned worker:** Checklist Worker 03 (Automation_f1d88319d0bc81918eebea3a307973c8).
+
+**Active focus pair**
+1. OW2-EXP-001.f3 — dataset/annotation source-group and label-semantics integrity.
+2. OW2-EXP-001.f4 — temporal event grouping and event-level evaluation.
+
+Treat these as one coupled data-to-event pipeline. Only validated, provenance-preserving labels and leakage-safe source groups may feed temporal grouping. Temporal metrics must expose, not conceal, duplicate leakage, source overlap, annotation uncertainty, and missing labels. Privacy-minimized telemetry is a supporting interface, not a substitute for complete local audit evidence.
+
+**Development method:** one bounded slice per turn; use offline/synthetic fixtures, mock inputs, deterministic simulation, static checks, and code checks. Preserve exact real-data, Windows, training, and live-provider blockers. Do not download/use private data or run training unless the user supplies/authorizes the exact inputs and environment. No live game/account/provider access or device actuation. Rights and live-use permission remain UNKNOWN / DEFERRED or BLOCKED as already recorded.
+
+**Pair convergence:** connect source/label validation to temporal grouping through explicit schemas and provenance. Test group-level train/validation/test separation, duplicate/cross-version cases, missing/ambiguous labels, temporal boundaries, onset/offset error, event-level precision/recall/F1, false events per minute, and abstention. Continue until the pair's contract, implementation, fixtures, metrics, and failure handling are connected and adversarially tested; then record a pair review.
+
+**Knowledge ledger:** Append exactly one source/knowledge claim per completed turn to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md, or one explicit NO_NEW_CLAIM record with actual search scope. Record provenance, exact claim, scope, method, evidence class, assumptions, uncertainty, counterevidence, falsifiers, I/P/V/E, module implication, adaptation tests, and status. Keep source, adaptation, and promotion records separate; apply the shared promotion gate.
+
+**Mandatory persistence:** Every user-visible project response ends with the complete YAML_PERSISTENCE_STATE_FOOTER.yaml contract. Preserve all fields/history, valid YAML 1.2, UNKNOWN/NOT_RUN/NOT_COMPUTED for unavailable values, and exactly one next bounded action. Recursive full-checklist audit is second-to-last; footer update plus exact fetch-back is final repository action.
