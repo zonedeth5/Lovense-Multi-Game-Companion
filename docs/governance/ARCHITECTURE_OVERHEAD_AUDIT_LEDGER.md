@@ -1097,3 +1097,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence limits:** Synthetic/static only. No real annotation truth, real-data transfer, frame-rate conversion, Windows, performance benchmark, training, live/provider/game, bridge/device, or production verification.
 - **Overhead:** STATIC_REVIEW; runtime and governance-cycle cost NOT_MEASURED.
 - **Next:** Process OW2-PROMO-CAND-001 in a separate promotion turn with its own pointer preflight; do not combine candidate assessment with another blocker turn.
+
+
+### Turn 24 identifier correction addendum
+
+- Canonical checklist inspection corrected the downstream issue namespace: `OW2-EXP-001.f3` and `OW2-EXP-001.f4` are the dataset-family and temporal-grouping work items. `OW2-PAIR-001.c/.d/.e` are their synthetic prerequisite/integration chain. `OW2-PAIR-001.f` is event-level metric evaluation; matching-objective oracle work is separately named `OW2-MATCHING-ORACLE-001`.
+- Earlier F3/F4 pointer aliases are preserved but deprecated. Canonical pointer mappings were added; no checklist acceptance state changed.
+- This correction was made before final audit and footer persistence. It narrows the risk of future preflight routing errors caused by similar-looking issue IDs.
