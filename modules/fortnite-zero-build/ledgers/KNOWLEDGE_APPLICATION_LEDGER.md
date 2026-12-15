@@ -1,0 +1,32 @@
+# Fortnite Zero Build — Knowledge Application Ledger
+
+**Purpose:** One bounded source/knowledge claim per worker turn, with explicit transfer tests. This ledger is module-specific and does not replace the shared source, adaptation, or promoted-claims ledgers.
+
+## Rules
+- Append exactly one source/knowledge claim per completed turn. If no suitable claim is found, append one explicit NO_NEW_CLAIM record with actual search scope.
+- Preserve source intake, project adaptation, and promotion as separate states and records.
+- Each record includes provenance, exact claim, scope, method, assumptions, uncertainty, counterevidence, falsifiers, I/P/V/E, module implication, adaptation, acceptance tests, and status.
+- No claim is promoted because it is plausible, cited, or synthetically successful. Apply the shared promotion gate.
+- Project-specific adaptation is PROPOSED until tested against module fixtures. Literature findings remain EXTERNAL.
+
+## Claim register
+
+### FTNZB-KNOW-001 — Event-schema evolution requires an explicit strategy with trade-offs
+- **Source:** Michiel Overeem, Marten Spoor, Slinger Jansen, and Sjaak Brinkkemper, “An Empirical Characterization of Event Sourced Systems and Their Schema Evolution — Lessons from Industry.”
+- **Stable source:** arXiv:2104.01146v1, submitted 2021-04-02; published in Journal of Systems and Software, volume 178 (2021), DOI: 10.1016/j.jss.2021.110970.
+- **Full text:** https://arxiv.org/pdf/2104.01146
+- **Publisher record:** https://www.sciencedirect.com/science/article/pii/S0164121221000674
+- **Retrieval/inspection:** Full-text 20-page paper previously inspected in the module's FTNZB-LIT-005 intake; current source metadata and relevant schema-evolution findings rechecked 2026-12-14.
+- **Exact bounded claim:** In the studied event-sourced systems, practitioners used multiple event-schema evolution tactics (versioned events, weak schema, upcasters, in-place transformation, and copy-and-transform); the study reports differing benefits and liabilities and does not identify one universally best tactic.
+- **Evidence class:** EXTERNAL (qualitative empirical study; not a Fortnite or this-product experiment).
+- **Method/sample:** Constructivist grounded-theory study drawing on 22 interviews with 25 engineers and 19 event-sourced systems; this is practitioner evidence, not a randomized comparison or quantitative benchmark.
+- **Scope:** Event-sourced software systems in the study. It does not establish that this companion should adopt full event sourcing or that any one technique is optimal here.
+- **Assumptions/uncertainty:** Transferability to a provider-driven, primarily transient event pipeline is untested. The study's interview/sample context may not cover the exact reliability, privacy, or latency constraints of this module.
+- **Counterevidence/trade-offs:** Upcasting can add runtime cost and schema complexity; weak schemas can pollute application logic or be feature-incomplete; in-place transformation can mutate historical data and risk data loss. The paper describes several techniques precisely because trade-offs differ.
+- **Falsifiers:** A module-specific comparative test may show that explicit versioned envelopes plus pure upcasters add unacceptable complexity/latency without improving compatibility, or that simpler strict rejection is safer and sufficient for all supported source versions.
+- **I/P/V/E:** I=PASS (retrieved source text/metadata correspond to the cited paper); P=PASS for source identity at arXiv/publisher record level; V=PASS only for the narrow report of the study's findings; E=PASS for that narrow external claim, UNKNOWN for project transfer.
+- **Module implication (DERIVATION / PROPOSED):** Keep the normalized event envelope explicitly versioned; preserve source observations separately; if an older envelope must be consumed, use an explicit pure upcaster registry rather than silently mutating source payloads. Reject unsupported versions and preserve provenance. Do not add a durable event store or full event-sourcing architecture on the basis of this paper.
+- **Relationship to active pair:** Session/match lifecycle determines whether an observation belongs to the current match epoch; the mode/context projection consumes only admitted, versioned observations. Versioning and pure upcasting must preserve the lifecycle epoch/provenance fields so context cannot be replayed into a later match.
+- **Acceptance tests proposed:** golden v1/v2 envelope fixtures; exact upcast mapping; deterministic output; no source-object mutation; unknown-version abstention; provenance/epoch preservation; idempotent repeated projection; no identifiers/raw payload leakage; latency comparison against strict rejection baseline.
+- **Adaptation status:** PROPOSED; no implementation or benchmark claimed by this claim record.
+- **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. External-domain finding only; project transfer unverified.
