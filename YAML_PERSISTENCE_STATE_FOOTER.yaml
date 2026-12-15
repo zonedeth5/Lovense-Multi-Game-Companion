@@ -3,26 +3,26 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 98
-  turn: "28"
-  current_step: "Run 2 / Global Cycle 98 / Turn 29 — Stage 1 of 9: TASK-POC-TLS-001 state extraction and governance initialization complete"
-  status: "STAGE_1_STATE_AND_GOVERNANCE_INITIALIZATION_COMPLETE; TLS_PLAN_USER_APPROVED; TASK_CLAIMED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+  turn: "30"
+  current_step: "Run 2 / Global Cycle 98 / Turn 30 — Stage 2 of 9: TASK-POC-TLS-001 orthogonal concept research complete"
+  status: "STAGE_2_ORTHOGONAL_CONCEPT_RESEARCH_COMPLETE; TLS_PLAN_USER_APPROVED; TASK_CLAIMED; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 1
-    current_stage_title: "State extraction and governance initialization"
-    stage_status: "TASK-POC-TLS-001_PREFLIGHT_RECORDED; ISSUE_POINTER_REGISTERED; STAGE_1_SETUP_COMPLETE; NO_IMPLEMENTATION"
-    stage_position: "1 of 9"
+    current_stage: 2
+    current_stage_title: "Orthogonal concept research"
+    stage_status: "TASK-POC-TLS-001_EXTERNAL_FAIL_SAFE_DEFAULTS_RESEARCHED; PROPOSED_ADAPTATION_RECORDED; NO_IMPLEMENTATION"
+    stage_position: "2 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 2
-    next_stage_title: "Orthogonal concept research — evaluate a testable fail-closed classification pattern; no implementation"
+    next_stage: 3
+    next_stage_title: "Mathematical decomposition — formalize strict certificate acceptance and negative-control expected-outcome states"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 1 preflight complete; next bounded slice is Stage 2 orthogonal concept research"
-    claim_status: "NO_NEW_CLAIM"
-    claim_record: "NONE; no claim promoted or created in this turn"
+    current_task_claim: "TASK-POC-TLS-001 CLAIMED; Stage 2 complete; next bounded slice is Stage 3 state-table and predicate decomposition"
+    claim_status: "PROPOSED_ADAPTATION; NOT_PROMOTED"
+    claim_record: "TLS-ORTHO-001; fail-safe defaults mapped to strict TLS acceptance and negative-control result semantics"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -99,17 +99,17 @@ yaml_persistence_state_footer:
   current_turn_state:
     run: 2
     cycle: 98
-    turn: 29
-    stage: "1 of 9 — State extraction and governance initialization"
+    turn: 30
+    stage: "2 of 9 — Orthogonal concept research"
     issue: "TASK-POC-TLS-001"
-    source_claim: "NO_NEW_CLAIM"
+    source_claim: "TLS-ORTHO-001"
     pointer: "OW2-PTR-TASK-POC-TLS-001"
-    preflight: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_PASS; TASK_POINTER_REGISTERED; ALL_SIX_OW2_BLOCKERS_NOT_RELEVANT; PROCEED_WITH_LIMITS; NO_IMPLEMENTATION"
+    preflight: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_PASS; TASK_POINTER_RESOLVED; ALL_SIX_OW2_BLOCKERS_NOT_RELEVANT; PROCEED_WITH_LIMITS; RESEARCH_ONLY"
     blocker_snapshot:
-      TASK-POC-TLS-001: "USER_APPROVED; TASK_CLAIMED; ISSUE_PREFLIGHT_CLEAR_FOR_SETUP; no code or tests"
+      TASK-POC-TLS-001: "USER_APPROVED; TASK_CLAIMED; RESEARCH_ONLY; no code or tests"
     claim_scope: "STANDALONE_WINDOWS_TLS_DIAGNOSTIC_DESIGN; documented PC endpoint only; no HTTP or device operation"
-    evidence_class: "EXTERNAL (official Lovense endpoint documentation) + DEFINITION; DNS/TCP/TLS outcome NOT_RUN"
-    promotion_disposition: "NOT_APPLICABLE"
+    evidence_class: "EXTERNAL (Saltzer & Schroeder 1975; Microsoft Learn SslPolicyErrors) + DERIVATION; TLS runtime NOT_RUN"
+    promotion_disposition: "PROPOSED_ADAPTATION; NOT_PROMOTED"
     unresolved_gaps:
       - "Task 1 test-first result model and strict certificate policy implementation"
       - "Windows GUI execution and user-run endpoint acceptance remain NOT_RUN"
@@ -4286,5 +4286,68 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       verified: "Foundations, task documents, issue preflight, pointer/handoff fetchbacks, checklist structure, audit commit exact fetchback"
       not_run: "Implementation, tests, Windows GUI, live endpoint handshake"
     next_turn:
-      stage: 2
-      action: "Orthogonal concept research on a distinct-domain fail-closed classification pattern; no tests or production code."
+      stage: 3
+      action: "Mathematically decompose the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures; no tests or code."
+
+
+  run_2_global_cycle_98_turn_30:
+    task_id: "TASK-POC-TLS-001"
+    claim_id: "TLS-ORTHO-001"
+    stage: "2 of 9 — Orthogonal concept research"
+    status: "COMPLETE; PROPOSED_ADAPTATION; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+    branch: "community-development"
+    user_authorization:
+      design_and_plan_approval: "VERIFIED"
+      repository_commits_and_pushes: "AUTHORIZED"
+      explicit_restriction: "NO_SIGN_IN_OR_OPERATION_OF_USER_LOVENSE_OR_GAME_ACCOUNT; NO_GAME_LAUNCH_OR_SESSION; NO_DEVICE_COMMANDS"
+    compliance:
+      constitution: "STATE_CONSTITUTION.md v1.3 fetched"
+      atomic_read_map: "Nine-stage protocol and research/source hierarchy reviewed"
+      foundational_instructions: "Version 1.1 fetched"
+      skills_read: ["using-superpowers", "brainstorming"]
+      issue_preflight: "OW2-PTR-TASK-POC-TLS-001; all six OW2 blockers NOT_RELEVANT; PROCEED_WITH_LIMITS for research only"
+    research:
+      source: "Saltzer & Schroeder (1975), The Protection of Information in Computer Systems, Proceedings of the IEEE 63(9), 1278-1308, DOI 10.1109/PROC.1975.9939"
+      full_text_inspected: true
+      supporting_reference: "Microsoft Learn SslPolicyErrors enum; flags None=0, NotAvailable=1, NameMismatch=2, ChainErrors=4"
+      analogy: "Fail-safe defaults from access control map structurally to permit TLS only when SslPolicyErrors equals None"
+      derived_adaptation: "Separate raw handshake/policy observation from expected test outcome; negative-control PASS requires observed strict rejection with captured RemoteCertificateNameMismatch"
+      limitations: "Access-control paper is not TLS evidence; Windows/.NET callback behavior and certificate stability remain untested"
+      falsifiers: ["Any non-zero policy flags accepted", "Negative-control PASS without captured name mismatch", "Transport failure before validation counted as hostname rejection", "Negative-control PASS conflated with positive TLS success"]
+    artifacts:
+      research_note:
+        path: "poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md"
+        commit: "d02aef0bb06fce75d875067d3d76938798d87ab2"
+        blob: "ad20b8ce67474d2f896eea0916236647d3e007ea"
+        status: "EXACT_COMMIT_FETCHBACK_VERIFIED"
+      issue_preflight:
+        path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+        commit: "57230289e3904b347d0b83716b71214c98b08ee6"
+        blob: "942b7b9886f352e7db77296d74ec6c37683fcd6c"
+        status: "EXACT_COMMIT_FETCHBACK_VERIFIED"
+      task_handoff:
+        path: "poc/tls-diagnostic/TASK_HANDOFF.md"
+        commit: "927de045442ca44aa5f27e3b5e0457631c86e6fd"
+        blob: "4b2287a93a9727a18a3f74e50e294a59fd82407c"
+        status: "EXACT_COMMIT_FETCHBACK_VERIFIED"
+      architecture_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        id: "ARCH-AUDIT-2026-12-15-TLS-C98-T30"
+        commit: "134af4f8733f1b21e1828b0f53f01ce6642910e8"
+        blob: "1370a9197012aeba63bce353e8530c6c777a41e7"
+        status: "EXACT_FETCHBACK_VERIFIED"
+    execution:
+      source_code_changes: "NONE"
+      tests_created_or_run: "NOT_RUN"
+      windows_execution: "NOT_RUN"
+      endpoint_dns_tcp_tls: "NOT_RUN"
+      account_game_device_access: "NOT_USED"
+      production_code: "UNCHANGED"
+      measured_overhead: "NOT_MEASURED"
+    evidence:
+      class: "EXTERNAL + DERIVATION + STATIC_REVIEW"
+      verified: "Full text and Microsoft API reference inspected; research note, pointer receipt, handoff, and architecture audit exact-fetch verified"
+      not_run: "All code, test, Windows runtime, and live endpoint behavior"
+    next_turn:
+      stage: 3
+      action: "Mathematically decompose the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures; no tests or code."
