@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "20"
-  current_step: "Run 2 / Global Cycle 96 / Turn 20 — Stage 8 of 9: implementation plan corrected against adversarial threshold/tie requirements; awaiting user review"
-  status: "STAGE_8_PLAN_CORRECTED; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; PRODUCTION_UNCHANGED"
+  turn: "22"
+  current_step: "Run 2 / Global Cycle 96 / Turn 22 — Stage 8 of 9: blocker register and promotion-candidate processing steps added; blocker intake complete"
+  status: "STAGE_8_QUEUE_CONTROLS_ADDED; BLOCKER_PROCESSING_AND_PROMOTION_REVIEW_ALLOCATED_AS_SEPARATE_TURNS; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "PLAN_CORRECTED; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
+    stage_status: "QUEUE_CONTROLS_ADDED; NEXT_BLOCKER_PROCESSING_STEP_ASSIGNED; IMPLEMENTATION_NOT_STARTED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation — user review and approval of the corrected implementation plan"
+    next_stage_title: "Architecture adaptation — supplemental blocker and promotion-candidate processing turns"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -3714,3 +3714,114 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation — reconcile .c/.d/.e prerequisite traceability while plan review remains pending"
       action: "Reconcile prerequisite records and continue independent f3/f4 work; do not implement the matching-boundary plan or infer cap approval."
+
+
+  queue_processing:
+    protocol: "Additive Stage 8 overlay; preserve the nine top-level stages and their order"
+    blocker_register:
+      path: "modules/overwatch-2/ledgers/BLOCKER_REGISTER.md"
+      commit: "08a0daf95bb5c0fc45fe16e76aaafb79c45e2006"
+      active_count: 6
+      unresolved_count: 6
+      next_item: "OW2-BLK-003"
+      next_step: "Dedicated blocker-processing turn; reconcile OW2-PAIR-001.c/.d/.e prerequisite traceability"
+      read_only_script_report: "USER_REPORTED_RAN_READ_ONLY; exact command/output/exit code/artifact identity NOT_CAPTURED; no write or implementation inferred"
+    promotion_candidate_register:
+      path: "modules/overwatch-2/ledgers/PROMOTION_CANDIDATE_REGISTER.md"
+      commit: "3bf938559331c1cbe36bbfc4fd9444d93e25ccfc"
+      candidate_count: 2
+      candidates:
+        - id: "OW2-PROMO-CAND-001"
+          claim: "OW2-KNOW-013"
+          status: "DEFERRED_WITH_GAPS; UNPROMOTED"
+        - id: "OW2-PROMO-CAND-002"
+          claim: "OW2-KNOW-014"
+          status: "DEFERRED_WITH_GAPS; UNPROMOTED"
+      next_item: "OW2-PROMO-CAND-001"
+      next_step: "Separate dedicated promotion-candidate assessment turn after the assigned blocker-processing turn"
+      promoted_ledger_changed: false
+    checklist_allocation:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "37e09d8d9c1110368776273c6cd7d12f226964be"
+      blob: "94a7482e02c4e86245e4831a433a727162033392"
+      blocker_parent: "OW2-GOV-009"
+      promotion_parent: "OW2-GOV-010"
+      recursive_audit: "CHK-AUDIT-2026-12-15-OW2-C96-T22-QUEUE-CONTROLS"
+      result: "PASS_WITH_OPEN_WORK"
+      counts: "47 primary rows: 12 checked, 35 open; 72 total including dotted children: 23 checked, 49 open"
+      integrity: "0 duplicate IDs; 0 missing IDs; 0 orphan children; 0 checked parents with open descendants"
+    governance:
+      atomic_read_map_commit: "94161757acdd5f684ddb349da33f6454c2e1748b"
+      atomic_read_map_blob: "37399bbaa13e752c8e16ee92ca8417fe43a8f2f6"
+      handoff_commit: "6c23e53560f98c8a1fa3e36846fc95b3ff113209"
+      handoff_blob: "4a89926c035c2ae6e3bbef8a06703342c834f27a"
+    turn_allocation:
+      current_turn: "Turn 22 — blocker register initialized and triaged; no blocker resolved"
+      next_turn: "Turn 23 — process OW2-BLK-003 only"
+      following_turn: "Turn 24 — assess OW2-PROMO-CAND-001 / OW2-KNOW-013 only"
+      rule: "One blocker OR one promotion candidate per dedicated bounded turn; never combine both; preserve independent safe work"
+    evidence_limits:
+      blockers_resolved: 0
+      claims_promoted: 0
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      runtime_overhead: "NOT_MEASURED"
+
+  run_2_global_cycle_96_turn_22:
+    task_id: "OW2-PAIR-001.f"
+    stage: "8 of 9 — Architecture adaptation; supplemental blocker/promotion queue controls"
+    status: "BLOCKER_REGISTER_CREATED; PROMOTION_CANDIDATE_REGISTER_CREATED; DEDICATED_TURNS_ALLOCATED; NO_BLOCKER_RESOLVED; NO_CLAIM_PROMOTED"
+    user_instruction: "Retain the connected footer and add blockers, promotion candidates, and a dedicated processing step for each."
+    protocol_change: "Additive Stage 8 overlay; nine-stage sequence unchanged; blocker and promotion processing are distinct turns."
+    blocker_register:
+      path: "modules/overwatch-2/ledgers/BLOCKER_REGISTER.md"
+      commit: "08a0daf95bb5c0fc45fe16e76aaafb79c45e2006"
+      active_ids: ["OW2-BLK-001", "OW2-BLK-002", "OW2-BLK-003", "OW2-BLK-004", "OW2-BLK-005", "OW2-BLK-006"]
+      disposition: "All six remain open or evidence-pending; inventory alone resolved none."
+    promotion_candidate_register:
+      path: "modules/overwatch-2/ledgers/PROMOTION_CANDIDATE_REGISTER.md"
+      commit: "3bf938559331c1cbe36bbfc4fd9444d93e25ccfc"
+      candidate_ids: ["OW2-PROMO-CAND-001", "OW2-PROMO-CAND-002"]
+      dispositions: "Both DEFERRED_WITH_GAPS; neither promoted."
+    checklist:
+      commit: "37e09d8d9c1110368776273c6cd7d12f226964be"
+      blob: "94a7482e02c4e86245e4831a433a727162033392"
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T22-QUEUE-CONTROLS"
+      audit_result: "PASS_WITH_OPEN_WORK"
+      primary_rows: 47
+      primary_checked: 12
+      primary_open: 35
+      total_rows_including_dotted_children: 72
+      total_checked: 23
+      total_open: 49
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    governance:
+      atomic_read_map_commit: "94161757acdd5f684ddb349da33f6454c2e1748b"
+      atomic_read_map_blob: "37399bbaa13e752c8e16ee92ca8417fe43a8f2f6"
+      handoff_commit: "6c23e53560f98c8a1fa3e36846fc95b3ff113209"
+      handoff_blob: "4a89926c035c2ae6e3bbef8a06703342c834f27a"
+    execution:
+      script: "USER_REPORTED_RAN_READ_ONLY; exact result not captured"
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_USED_OR_ACCESSED"
+    next_turn:
+      stage: 8
+      substep: "BLOCKER_PROCESSING"
+      item: "OW2-BLK-003"
+      title: "Reconcile OW2-PAIR-001.c/.d/.e prerequisite traceability"
+      action: "Process this blocker only; update blocker register, checklist, and handoff with exact dependency evidence. Do not assess a promotion candidate in the same turn."
+    following_turn:
+      stage: 8
+      substep: "PROMOTION_CANDIDATE_PROCESSING"
+      item: "OW2-PROMO-CAND-001 / OW2-KNOW-013"
+      action: "Assess one candidate independently against the canonical promotion gate; do not promote unless every applicable gate passes."
