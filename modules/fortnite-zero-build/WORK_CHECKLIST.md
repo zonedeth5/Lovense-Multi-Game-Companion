@@ -432,6 +432,7 @@ This section is additive. Existing checklist IDs, order, checked states, and evi
 **Pair B — FTNZB-FEAT-002 mode/playlist/context projection**
 
 Pair-level acceptance is conjunctive:
+- [ ] FTNZB-PAIR-001 Complete lifecycle/context pair integration and pair-level closure review.
 - [ ] FTNZB-PAIR-001.a Bind every context projection to an admitted current match/session epoch and provenance lineage.
 - [ ] FTNZB-PAIR-001.b Reject or abstain on context from prior epochs, unknown lifecycle state, stale evidence, event gaps, or reconnect ambiguity.
 - [ ] FTNZB-PAIR-001.c Verify mode precedence/fallback/conflict behavior within lifecycle transitions and late/out-of-order context arrival.
@@ -467,3 +468,15 @@ Pair-level acceptance is conjunctive:
 - **Focus-pair state:** FTNZB-FEAT-002 remains open because .e runtime composition is not implemented; FTNZB-FEAT-001 remains open. Module remains NOT_COMPLETE.
 - **Evidence boundary:** .c and .d are offline POC/test slices only; no live provider/game/account/bridge/device verification, runtime concurrency/atomicity, rights clearance, or performance measurement is claimed.
 - **Next bounded action:** FTNZB-FEAT-002.e — runtime composition design and offline synchronization/atomicity tests, without enabling live collection or output.
+
+### Recursive checklist audit correction — CHK-AUDIT-2026-12-14-FTNZB-CYCLE95-TURN2-002
+
+- **Supersedes:** the immediately preceding audit's ID-parser result. Its regex included trailing punctuation and truncated child IDs; the corrected parser recognizes complete FTNZB IDs. The earlier audit record is retained as history, not treated as the final result.
+- **Scope:** Full module checklist, including the newly explicit FTNZB-PAIR-001 parent.
+- **Checkbox rows:** 83; checked: 43; unchecked: 40.
+- **Stable-ID audit:** PASS; no duplicate IDs detected.
+- **Parent/child audit:** PASS; no orphan child IDs detected.
+- **Checked-parent audit:** PASS; no checked parent has an open child.
+- **Focus-pair state:** FTNZB-PAIR-001 remains open; FTNZB-FEAT-002 remains open because .e runtime composition and pair children .a–.g remain incomplete; FTNZB-FEAT-001 remains open. Module NOT_COMPLETE.
+- **Evidence boundary:** Offline POC code/tests only. Live provider/game/account/bridge/device verification, runtime concurrency/atomicity, rights clearance, and performance measurement are not claimed.
+- **Next bounded action:** FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — design and test a runtime-safe composition boundary without enabling live collection or output.
