@@ -823,3 +823,5 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Focus-pair state:** OW2-PAIR-001.a–.g remain open as a conjunctive pair; .d TEMP-A synthetic POC is implemented and tested but not pair-accepted.
 - **Queue:** shared queue write remains unreconciled; no status change asserted. Dedicated claim record and module handoff contain this turn's task state.
 - **Footer:** root persistence footer is the final repository write for this turn; exact fetch-back required.
+
+- **Claim index:** `docs/governance/claims/README.md` updated with CLAIM-OW2-PAIR-001-D-R2-C96-T6; exact fetch-back pending.
