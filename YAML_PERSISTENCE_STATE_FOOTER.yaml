@@ -2117,6 +2117,8 @@ yaml_persistence_state_footer:
     rights: "UNKNOWN; review DEFERRED per user instruction; no clearance or live-use permission inferred."
     measured_overhead: "NOT_MEASURED; documentation-only change; no runtime stage, queue, payload copy, network call, bridge hop, or device path added."
     yaml_validation: "STRUCTURAL_TEXT_CHECK_ONLY; independent YAML parser NOT_RUN."
+    footer_structural_repair: "Historical recursive_checklist_audit scalar-with-indented-child corrected to a mapping; prior text preserved under result; exact fetch-back verified."
+    footer_repair_commit: "4b91b88218b10d2f5ee28a939c01aa58e56faafe"
     next_action: "FTNZB-FEAT-001 — define session/match lifecycle behavior offline, subject to next turn dependency check."
 
   turn_9_closeout:
@@ -2382,5 +2384,5 @@ yaml_persistence_state_footer:
     rights: "UNKNOWN / DEFERRED; no clearance or live-use permission inferred"
     architecture_overhead: "STATIC_REVIEW; no runtime stage/copy/queue/poll/network/bridge/device path added; measured latency/CPU/memory/storage NOT_MEASURED"
     process_improvement: "Field authority and privacy-minimization method appended; no promotion claim"
-    yaml_validation: "NEXT STEP: exact fetch-back then independent parser validation"
+    yaml_validation: "EXACT_FETCHBACK_PASS; ONE_TOP_LEVEL_ROOT; NO_DUPLICATE_MAPPING_KEYS_DETECTED; NO_SCALAR_WITH_INDENTED_CHILD_DETECTED; INDEPENDENT_YAML_1_2_PARSER_NOT_RUN"
     next_action: "Obtain user approval of the minimal mode/playlist/map context contract; no implementation before approval."
