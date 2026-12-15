@@ -1049,3 +1049,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Bridge boundary:** Windows bridge script remains user-run and not yet returned. No claim is made that it was executed, integrated, or tested by this worker. It is separate from the OW2 synthetic oracle.
 - **Execution:** No code changed; no tests, CI, benchmark, Windows, live game/provider/account/network, bridge, device, or actuation operation occurred. Production evaluator unchanged.
 - **Next bounded action:** Reconcile the .c/.d/.e dependency records for OW2-PAIR-001.f and continue adjacent f3/f4 work without implementing the plan-gated boundary.
+
+## Run 2 / Global Cycle 96 / Turn 22 — Stage 8 supplemental queue controls
+
+- **User instruction:** Keep the existing canonical YAML footer and add explicit blocker tracking and promotion-candidate tracking, with a dedicated bounded processing step allocated to each.
+- **Protocol change:** Additive overlay only; the nine top-level stages and their order remain unchanged. Blocker processing and promotion-candidate processing are separate Stage 8 supplemental turns; never combine them.
+- **Blocker register:** `modules/overwatch-2/ledgers/BLOCKER_REGISTER.md`; commit 08a0daf95bb5c0fc45fe16e76aaafb79c45e2006. Six active blockers recorded; none resolved by inventory. The user-reported read-only script run is recorded as EVIDENCE_PENDING because no exact output/exit code/artifact identity is captured.
+- **Promotion register:** `modules/overwatch-2/ledgers/PROMOTION_CANDIDATE_REGISTER.md`; commit 3bf938559331c1cbe36bbfc4fd9444d93e25ccfc. OW2-KNOW-013 and OW2-KNOW-014 registered as DEFERRED_WITH_GAPS; no promotion decision or promoted-ledger write.
+- **Checklist:** Added OW2-GOV-009 blocker-processing and OW2-GOV-010 promotion-candidate-processing parents with separate child tasks. Exact checklist blob after append: 9b217d6f7b49fa013ed6a0bc809c1552b6d88e50. Recursive audit and final counts are recorded in the Turn 22 audit receipt.
+- **Governance pointer:** `docs/governance/ATOMIC_READ_MAP.md` now specifies the processing contracts and scheduling overlay.
+- **Turn allocation:** Turn 22 initialized and triaged the blocker register. Next dedicated blocker step: OW2-BLK-003 prerequisite traceability. Next separate promotion step: OW2-PROMO-CAND-001 / OW2-KNOW-013, after the blocker-processing turn.
+- **Limits:** No blocker resolved, no claim promoted, no implementation/test/CI/benchmark performed, no production evaluator change, no live game/provider/account/bridge/device operation. User-reported script mode remains READ_ONLY; no write operation inferred.
+- **Next bounded action:** Process OW2-BLK-003 only; reconcile .c/.d/.e prerequisite traceability and update the blocker register, checklist, and handoff. Do not assess a promotion candidate in the same turn.
