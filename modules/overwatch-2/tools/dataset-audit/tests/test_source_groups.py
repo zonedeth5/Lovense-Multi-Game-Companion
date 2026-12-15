@@ -81,6 +81,39 @@ class SourceGroupAuditTests(unittest.TestCase):
         result = audit_source_groups([rec("R1")])
         self.assertEqual(result["semantic_duplicate_detection"], "NOT_PERFORMED")
 
+    def test_cli_writes_report_from_an_unrelated_working_directory(self):
+        import json
+        import os
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        script = Path(__file__).resolve().parents[1] / "validate_source_groups.py"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "nested" / "source-groups.json"
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(script),
+                    "--offline",
+                    "--synthetic-only",
+                    "--report-json",
+                    str(report_path),
+                ],
+                cwd=temp_dir,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertTrue(report_path.is_file(), "CLI did not create its JSON report")
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertTrue(report["valid"], report)
+            self.assertEqual(report["records_checked"], 2)
+            self.assertEqual(report["mode"], "OFFLINE_SYNTHETIC_ONLY")
+            self.assertIn('"valid": true', result.stdout.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
