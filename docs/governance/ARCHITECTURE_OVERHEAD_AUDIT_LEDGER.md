@@ -1014,3 +1014,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk:** Selecting an objective without independently supported event identity and metric priorities changes the semantics of TP/FP/FN. A solver-specific normalization path could produce divergent graphs.
 - **Evidence:** DERIVATION + SYNTHESIS; no tests or empirical event labels.
 - **Next:** Stage 7 claim certification; retain no-winner status and certify all limitations/provenance.
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T14 — Claim certification
+
+- **Stage:** 7 of 9 — Claim certification; OW2-PAIR-001.f.
+- **Pipeline reviewed:** source-group/label provenance → TEMP-A grouping → interval evaluator → admissible graph → MC/MT/LC objective alternatives → event/boundary reporting.
+- **Certification result:** OW2-KNOW-013 is QUALIFIED for the bounded synthetic objective-divergence claim only; UNPROMOTED. No metric objective selected.
+- **Architecture disposition:** Preserve common validated-graph boundary and keep objective semantics separate from canonical representative selection. This is a constraint for later adaptation, not a code change.
+- **Overhead:** Static review only. No runtime layers, copies, polling, or transformations added. CPU, memory, p50/p95, latency, context, audit time, and solver scaling NOT_MEASURED.
+- **Risk / open evidence:** Invalid or differently partitioned input may change the graph; objective selection without annotation policy changes TP/FP/FN semantics. Exact committed oracle execution, canonical tie behavior, full fixture suite, real annotations, and production float behavior remain NOT_RUN.
+- **Next:** Stage 8 — one smallest defensible additive architecture adaptation; no objective selection or production evaluator change.
