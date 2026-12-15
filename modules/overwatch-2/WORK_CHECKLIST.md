@@ -519,3 +519,19 @@ Pair-level acceptance is conjunctive:
 - **Evidence:** GitHub Actions run 49467123752 / job 152278192652 SUCCESS; 95/95 tests PASS; py_compile PASS.
 - **Open gates:** shared queue reconciliation, real/private-data validation, Windows execution, clock calibration, frame-rate mapping, event-boundary accuracy, performance, training, policy/live provider/game, bridge/device, and production integration remain NOT_RUN/BLOCKED.
 - **Next:** define independent event-identity evidence and an event-level metric/reference contract before comparing TEMP-B/C.
+
+## OW2-PAIR-001.f manual parallel evaluator checkpoint — Run 2 / Global Cycle 96 / Turn 8
+
+- **Claim:** CLAIM-OW2-PAIR-001-F-R2-C96-T8; manual continuation. A separate nine-stage Turn 8 workflow had the same task marked CLAIMED during Stage 1; this implementation is recorded as a parallel contribution and does not skip Stage 2 orthogonal-concept research.
+- **Status:** EVALUATOR_IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; canonical .f checkbox remains open until the combined f3/f4 focus-pair acceptance gate is satisfied.
+- **Artifacts:** `tools/dataset-audit/evaluate_temporal_events.py`; `tests/test_temporal_event_evaluation.py`; dataset-audit README and CI explicit compile list updated.
+- **Contract:** validate half-open frame intervals; partition matching by source group/timebase/source clock/normalized label; deterministic maximum-cardinality one-to-one matching subject to temporal-IoU threshold; report TP/FP/FN, precision/recall/F1, mean IoU, absolute onset/offset frame error, unmatched IDs, observation coverage and abstention separately; preserve raw predictions and synthetic truth references.
+- **Timebase guard:** false-events-per-minute is NOT_COMPUTED without a verified frame-rate mapping; no frame-to-ms conversion or semantic truth inference.
+- **Adversarial coverage:** exact IoU threshold boundary, below-threshold nonmatch, duplicate predictions, partition mismatch, maximum-cardinality augmenting-path case, deterministic tie behavior under input permutation, empty denominators, invalid/reversed/duplicate intervals, coverage accounting, and CLI report.
+- **CI:** initial run 49467960217 failed because observation counts were not fully accounted for. Corrected run 49467984039 / job 152281010929 SUCCESS: 107/107 tests PASS; explicit py_compile PASS.
+- **Knowledge:** OW2-KNOW-009, DEFINITION + DERIVATION + SIMULATION; UNPROMOTED.
+- **Process:** PI-2026-12-15-OW2-004; matching/coverage/timebase metric separation PROPOSED_FOR_EVALUATION; actual 2% compute allocation NOT_MEASURED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-009; static review plus CI observation; runtime scaling NOT_MEASURED.
+- **Limits:** synthetic-only; real annotation truth, real-data metrics, Windows, clock calibration, frame-rate mapping, performance, training, live/provider/game/account/network, bridge, device, and production integration NOT_RUN/BLOCKED.
+- **Next:** preserve the current nine-stage protocol's Stage 2 orthogonal-concept research requirement; then compare TEMP-A with materially distinct methods on matched synthetic fixtures. Do not select a winner from synthetic results alone.
+
