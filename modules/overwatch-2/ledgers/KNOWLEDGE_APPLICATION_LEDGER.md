@@ -198,3 +198,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Provenance note:** The ledger currently contains two historical entries with the identifier OW2-KNOW-010. Both were preserved; this new entry uses OW2-KNOW-011. The collision is recorded for later human review and is not silently repaired.
 - **Artifacts:** modules/overwatch-2/experiments/verify_matching_objectives.py; commit 44f0234b9f454addd2a5d3217a920b4dc3910181; fetched-back blob 2ad16cb9260ecb20db1be24fc0673c407841046d.
 - **Status:** DERIVED / SYNTHETIC_ORACLE_PARTIALLY_VERIFIED / UNPROMOTED.
+
+
+### OW2-KNOW-011 — Matching objectives require paired fixtures and explicit tie semantics
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 11; OW2-PAIR-001.f, Stage 4 of 9.
+- **Claim:** A fair comparison of maximum-cardinality, maximum-total-IoU, and lexicographic cardinality-then-IoU matching requires identical thresholded interval graphs, an explicit unmatched-vertex policy, and a tie rule separate from the primary objective. A single exact 2x2 counterexample can distinguish match-count behavior, while additional paired fixtures must test partition isolation, threshold inclusivity, duplicates, empty sets, boundary reporting, and input-order determinism.
+- **Evidence class:** DEFINITION + DERIVATION; test suite is designed but not executed.
+- **Independent arithmetic:** For P1=[100,200), P2=[30,130), T1=[105,205), T2=[180,280), tau=1/10: IoUs are 19/21, 1/9, 1/7, and 0. MC/LC select P1-T2 and P2-T1 (2 matches, total 16/63); MT selects P1-T1 (1 match, total 19/21). Exact rational reduction was independently checked with fraction arithmetic.
+- **Artifact:** `experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md`, commit af17e0ba4d7793659894a4702c2aff368cfc9ea7.
+- **Assumptions:** Half-open integer frame intervals; exact equality of source-group/timebase/source-clock/normalized-label partition; inclusive IoU threshold; unmatched vertices permitted; final canonical tie rule is lexicographically smallest sorted pair list.
+- **Counterevidence / limits:** This is a designed synthetic comparison, not executed matching evidence. Alternative thresholds, unmatched penalties, or annotation semantics may favor another objective. No empirical event truth or real-world metric impact is established.
+- **Falsifiers:** Exact arithmetic differs; any selected pair violates threshold, partition, or one-to-one constraints; or identical input graphs yield inconsistent canonical results without a declared nondeterminism policy.
+- **I/P/V/E:** I=committed evaluator, Stage 3 derivation, and Stage 2 literature summary; P=exact rational interval arithmetic and paired-fixture protocol; V=design review only, execution NOT_RUN; E=no new external source.
+- **Module implication:** Preserve MC as current baseline; compare MT and LC only as isolated alternatives on the same fixtures. Do not select or replace the baseline based on the design alone.
+- **Status:** DESIGN_COMPLETE / UNPROMOTED / NOT_EXECUTED / NO_EMPIRICAL_VALIDATION.
