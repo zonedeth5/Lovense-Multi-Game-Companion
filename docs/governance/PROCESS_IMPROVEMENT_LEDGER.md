@@ -402,3 +402,19 @@ Every candidate receives a stable ID and records:
 - **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
 - **Status:** TESTED_SYNTHETICALLY; proposed reusable method, not yet validated across .d–.g or Windows.
 - **Adoption scope:** Overwatch offline checklist runners only; no cross-module adoption inferred.
+
+
+### PI-2026-12-15-OW2-002 — Generate identity-valid synthetic fixtures before testing downstream partition boundaries
+
+- **Category:** TEST_FIXTURE_DESIGN; TESTABILITY_AND_RELIABILITY; WORKFLOW_AUTOMATION.
+- **Origin:** Run 2 / Global Cycle 96 / Turn 6; OW2-PAIR-001.d TEMP-A.
+- **Repository-only inputs:** Existing .a provenance validator, .b source-group validator, .c semantic/lineage audit, shared synthetic fixture, new TEMP-A tests and CI output. No external process research was used.
+- **Observed friction:** The first temporal-grouping CI run failed the source-group isolation test before reaching the grouper because the test helper reused one asset SHA-256 across two source groups. This was correct upstream behavior, not a grouper defect. The fixture did not isolate the dimension under test.
+- **Reusable method:** When a downstream test intentionally varies one identity dimension (for example source_group_id), generate all other identity-bearing fields with valid, unique deterministic values. Use SHA-256 of a stable synthetic record key for each asset digest; keep all other fixture invariants valid. Assert the intended downstream boundary only after the composed upstream validators accept the fixture.
+- **Mechanism:** Prevents upstream validation from preempting the intended test and makes failure attribution clearer, while retaining composed-pipeline protection against accidental leakage.
+- **Expected benefit:** More diagnostic adversarial tests and fewer false interpretations of fixture-construction failures as downstream algorithm failures. No measured time savings or defect-rate reduction claimed.
+- **Acceptance metric:** Test reaches the intended layer; the deliberately varied identity field triggers the expected partition result; upstream provenance/source-group validators pass; exact fixture hash values remain deterministic.
+- **Evaluation:** First CI run 49463255497 failed for cross-group identical-byte fixture reuse; helper changed to SHA-256(record_id); follow-up run 49463393004 passed 85/85 tests. The evidence supports this specific test-design lesson only.
+- **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
+- **Status:** TESTED_SYNTHETICALLY; proposed reusable fixture convention.
+- **Adoption scope:** Overwatch dataset-audit synthetic tests only; broader adoption requires another independent module example.
