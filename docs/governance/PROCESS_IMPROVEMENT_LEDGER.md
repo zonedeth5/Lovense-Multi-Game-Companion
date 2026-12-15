@@ -347,3 +347,19 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** compare field classification against the current official provider page and the versioned module taxonomy; later synthetic tests must cover missing, stale, conflicting, rotated, and unknown values.
 - **Evidence:** DEFINITION/DERIVATION from official Overwolf GEP docs and repository contracts; no runtime or performance measurement.
 - **Status:** PROCESS_METHOD_RECORDED; no promotion or runtime adoption claimed.
+
+
+### PI-2026-12-14-002 — Dual-track discovery for official documentation versus licensed source access
+
+- **Category:** RESEARCH_AND_SOURCE_DISCOVERY; SKILLS_AND_AGENT_METHODS; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 95 / Turn 1; Epic developer repository discovery for the Fortnite lifecycle/context focus pair.
+- **Observed friction:** A task can incorrectly stall when an agent assumes that official documentation must have a matching public source repository, or asks the user for a URL before exhausting available discovery routes. The reverse error is also possible: public product documentation may be mistaken for access to licensed implementation source.
+- **Reusable method:** Run two separate discovery tracks. (1) Search the official product documentation for the public API/semantic contract. (2) Search the official publisher's public GitHub organization and the connected account's discoverable/installed repositories for the exact licensed source repository. Record each search scope and result independently. If no exact repository is surfaced, classify repository access as NOT_VERIFIED; do not infer invitation failure, repository absence, or license terms. Continue with public documentation while preserving the private-source inspection task as an explicit dependency.
+- **Mechanism:** Distinguish documentation authority, public repository visibility, connected-account discoverability, and actual licensed-source access. Attach immutable revision/blob identifiers only after a concrete repository is found. Map product semantics to an external provider only after a provider-specific contract establishes equivalence.
+- **Evidence in this run:** Official Epic developer documentation hub and Fortnite documentation located; Epic GitHub public repository search for Fortnite returned no result; connected GitHub installed-repository searches for Fortnite, UEFN, UnrealEngine, Epic Online Services, and EpicGames returned no matches. These bounded negative search results do not prove that a private invitation or repository does not exist.
+- **Expected benefit:** Avoids false claims of source access, prevents unnecessary user blocking, and lets implementation research continue against authoritative public contracts without importing unverified semantics.
+- **Metrics:** Time-to-first-authoritative-source; percentage of repository-access claims supported by exact owner/name/ref; number of tasks stalled solely on missing private-repository identifiers; number of incorrect cross-domain semantic transfers.
+- **Risks/falsifiers:** Public GitHub search may omit private or unindexed repositories; connected-repository search coverage depends on app installation and permissions; a docs-only path may be insufficient for implementation. The method is falsified as a sufficient discovery path if a known granted repository is consistently invisible despite confirmed account linkage and permissions.
+- **Evaluation:** Proposed reusable method. No A/B timing comparison or independent repository-permission audit performed.
+- **Status:** PROPOSED; no process-performance gain or cross-project adoption claimed.
+- **Adoption scope:** Current Fortnite source-intake task; candidate for cross-module reuse after one independent successful/failed access-discovery comparison.
