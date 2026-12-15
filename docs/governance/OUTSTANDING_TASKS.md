@@ -38,6 +38,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-D-SESSION-SNAPSHOT-A | P0 | Enforce snapshot/current-session equality at admission before grant consumption; test unbound/mismatch and grant preservation. | CLAIMED | TASK-CORE-001-D-SESSION-SNAPSHOT | Exact-commit offline tests pass; rejected snapshots do not consume grants. |
 | TASK-CORE-001-D-SESSION-SNAPSHOT-B | P0 | Enforce snapshot/receipt/current-session equality at dispatch before adapter entry. | BLOCKED | TASK-CORE-001-D-SESSION-SNAPSHOT-A | Exact-commit offline tests pass; unbound/mismatch yields zero adapter calls; matching session dispatches once. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
+| TASK-POC-TLS-001 | P1 | Ship a standalone Windows TLS identity diagnostic for the documented Lovense PC Remote endpoint. | READY | Design and implementation plan committed; plan review pending | Windows PowerShell 5.1 GUI; DNS/TCP/strict TLS validation/negative hostname control; no HTTP, device commands, report files, or telemetry; offline tests and user-run Windows acceptance documented. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
 | FTNZB-OUT-002 | P2 | Verify Fortnite Zero Build profile/source identity and source/output policy gates. | COMPLETE_WITH_LIVE_USE_BLOCKED | None; module checklist FTNZB-OUT-001 complete | Official source identity/fields and policy disposition documented; current health/runtime mapping and live-use permission remain explicitly UNKNOWN/BLOCKED; offline POC 8/8. |
@@ -1375,3 +1376,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Approved design:** Oracle-local MatchingGraphInputBoundary; immutable normalized graph shared by MC/MT/LC; solver-specific objectives/ties; objective optimum separated from canonical representative; unmatched IDs explicit; production evaluator untouched.
 - **Review item:** Proposed 6x6 exhaustive-search cap (maximum 13,327 partial matchings) is unmeasured and awaits user approval.
 - **Next:** User review/approval of plan. No implementation before explicit approval.
+
+
+### TASK-POC-TLS-001 design and plan — 2026-12-15
+
+- Design: `docs/superpowers/specs/2026-12-15-lovense-tls-diagnostic-design.md`.
+- Implementation plan: `docs/superpowers/plans/2026-12-15-lovense-tls-diagnostic.md`.
+- Status: READY; user approved the bounded diagnostic approach; implementation plan awaits user review and execution-method selection.
+- Scope: Windows PowerShell 5.1 + built-in .NET `SslStream`; documented PC endpoint only; normal chain/hostname validation; negative hostname control; display-only results.
+- Non-goals: HTTP/GetToys, device discovery/actuation, report files, uploads, polling, cloud routing, and integration into the main desktop shell.
+- Existing `poc/Collect-Diagnostics.ps1` remains unchanged; it is a separate hardware/runtime report utility.
+- Evidence: design/plan repository commits created; implementation, automated tests, Windows execution, and endpoint TLS behavior NOT_RUN.
