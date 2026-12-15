@@ -932,3 +932,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
 - **Disposition:** Structural checklist integrity passes. Module remains NOT_COMPLETE; 33 active tasks remain open. No checklist item was marked complete by this audit.
 - **Limitations:** Static text/ID audit only; does not validate artifact content, runtime behavior, source truth, policy clearance, or test execution.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T11 — Paired objective-comparison design
+
+- **Timing:** Run 2 / Global Cycle 96 / Turn 11; Stage 4 of 9.
+- **Pipeline reviewed:** source admission/partitioning (.a–.c) → TEMP-A grouping (.d) → adversarial integration (.e) → event evaluator (.f) → objective comparison and downstream metrics.
+- **Static finding:** The three matching objectives can be compared without changing the existing pipeline by sharing one canonical thresholded graph and isolating assignment solvers behind a common result contract. This is a design option only; no code or runtime layer was added.
+- **Change this turn:** Added one test-design document, one knowledge claim, and one proposed process method. No new dependency, data copy, polling, or transformation.
+- **Measured versus inferred:** STATIC_REVIEW only. CPU, memory, p50/p95 latency, storage, network, wall-clock audit time, and high-cardinality scaling remain NOT_MEASURED.
+- **Risks:** Duplicating objective implementations may increase maintenance burden; tie-breaking and floating-point tolerance can create hidden divergence; a synthetic objective winner would not establish real event truth.
+- **Disposition:** No architecture change and no objective selection. Preserve the current MC baseline and compare alternatives only in isolated, matched synthetic fixtures.
+- **Evidence class:** DEFINITION / DERIVATION; no executable or empirical evidence.
+- **Next:** Stage 5 should challenge the design for hidden assumptions, objective loopholes, threshold sensitivity, and fixture insufficiency before implementation or execution.
