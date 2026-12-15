@@ -775,3 +775,21 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** no schema simplification or performance optimization justified. Preserve explicit provenance/semantic/temporal boundaries.
 - **Follow-up:** OW2-PAIR-001.b synthetic source-group/duplicate/cross-version validator; later benchmark serialized envelope overhead on a fixed synthetic corpus.
 - **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-002 — Source-group and cross-version leakage validator
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 2; branch community-development.
+- **Scope:** provenance draft record -> source-group/duplicate/cross-version audit -> synthetic tests -> GitHub Actions; no production f3/f4 integration.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST_EXECUTION; no runtime profiling or real-data validation.
+- **Findings:**
+  1. Group-level split consistency is a necessary leakage guard: all records sharing one source_group_id must remain in one split.
+  2. Exact SHA-256 equality is a conservative byte-identity signal. It can detect exact duplicate bytes crossing groups/splits but cannot detect perceptual or semantic duplicates.
+  3. Dataset-version changes are observable provenance metadata, not proof of independent samples. Stable dataset/asset identity should retain source_group_id; changed bytes produce a review warning.
+  4. A source-group validator is an upstream admission check for f4, not a temporal grouper or event evaluator.
+- **Measured overhead:** NOT_MEASURED. No CPU, memory, throughput, latency, or serialized-size benchmark.
+- **Failure propagation:** conflicting group splits, exact hashes assigned to multiple groups/splits, duplicate record IDs, and cross-version group changes fail closed; changed hashes across versions warn for lineage review.
+- **Per-game divergence:** Overwatch-only prototype; no cross-game reuse inferred.
+- **Disposition:** Keep byte identity distinct from semantic duplicate detection; do not promote synthetic checks to dataset truth.
+- **Follow-up:** OW2-PAIR-001.c semantic-state/lineage audit, then connect f3 validated records to f4 grouping under the focus-pair checklist.
+- **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
