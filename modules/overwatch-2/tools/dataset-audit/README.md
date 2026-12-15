@@ -127,3 +127,16 @@ py -3 -m py_compile audit_dataset.py validate_provenance_contract.py validate_so
 ```
 
 This is a synthetic proof of concept, not a production event grouper. Real clock calibration, frame-rate mapping, real-data accuracy, Windows execution, performance, and live integration are NOT_ESTABLISHED.
+
+
+### f3/f4 integration tests
+
+`tests/test_f3_f4_integration.py` exercises the composed provenance, source-group/split, semantic/lineage, and TEMP-A path with synthetic fixtures. It includes explicit fixed-gap false-merge and fragmentation counterexamples. These cases demonstrate that fixed-G grouping cannot establish event identity from frame proximity and label alone; they do not measure real-world error rates or event-level accuracy.
+
+Run with the full synthetic suite:
+
+```powershell
+py -3 -m unittest discover -s tests -v
+```
+
+Latest exact test commit `b009a1186341a441ac6ad4ad798727005befc793`: GitHub Actions run 49467123752 / job 152278192652 passed 95/95 tests and Python compilation on Ubuntu / Python 3.12. Windows and real/private data remain NOT_RUN.
