@@ -33,3 +33,22 @@ Compare the candidate against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`. Recor
 - Candidate register initialized; both candidates remain deferred.
 - No promotion decision made and no promoted-claims ledger entry created.
 - Next dedicated promotion-processing turn: OW2-PROMO-CAND-001, after the blocker-processing turn.
+
+
+## Run 2 / Global Cycle 96 / Turn 25 — OW2-PROMO-CAND-001 assessment
+
+- **Preflight:** OW2-PTR-GOV-010; receipt recorded in `ISSUE_BLOCKER_POINTERS.md`. Decision PROCEED_WITH_LIMITS for synthetic-model-only review.
+- **Claim:** OW2-KNOW-013 — MC, MT, and LC objectives can select different optima on the same thresholded synthetic graph; the objective choice can therefore change TP/FP/FN for that fixture.
+- **Lineage:** Source claim and certification record fetched; linked Stage 3–6 derivation, fixture/oracle, adversarial review, synthesis, and external analogy identities checked. Historical duplicate OW2-KNOW-010/011 attribution remains ambiguous and preserved.
+- **Scope:** SYNTHETIC_MODEL_ONLY. No claim about human event identity, OW2 annotation truth, metric policy, product utility, or production behavior.
+- **Gate review:**
+  1. Source/provenance: PARTIAL_PASS — certification and lineage exist; external analogy is explicitly non-transferable and duplicate historical IDs remain ambiguous.
+  2. Claim/method/assumptions/limitations: PASS for the bounded synthetic statement.
+  3. Exact scope and immutable lineage: PASS, with the duplicate-ID caveat retained.
+  4. Counterevidence/falsifiers: PARTIAL — documented in certification, but exact input/tie/partition/threshold contract and adversarial fixture coverage remain incomplete.
+  5. Adaptation tested where applicable: NOT_APPLICABLE to this synthetic-only claim; no project applicability is asserted.
+  6. Predeclared acceptance criteria with inspectable evidence: FAIL — the exact committed oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d` has not been executed; the 5/5 result is from an independently transcribed equivalent, not the committed artifact. Raw committed-run results and exact-revision reproducibility are absent.
+  7. Safety/policy/privacy/capability: PASS_WITH_LIMITS for offline synthetic reasoning only; rights and live-use remain UNKNOWN/DEFERRED and are not cleared.
+  8. Explicit decision/scope: recorded here as DEFERRED_WITH_GAPS.
+- **Disposition:** DEFERRED_WITH_GAPS — NOT PROMOTED. Exact committed oracle execution/raw results, adversarial/tie/threshold fixture coverage, exact revision reproducibility, and a tightened certification record remain open. No entry added to the promoted ledger.
+- **Next:** Keep candidate unpromoted; do not modify the production evaluator. Candidate 002 remains a separate next-turn assessment.
