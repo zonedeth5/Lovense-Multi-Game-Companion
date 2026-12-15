@@ -134,7 +134,7 @@ No confidence score, majority vote, mnemonic inference, title inference, map inf
 The user has authorized broad offline/synthetic implementation without requiring approval for each reversible engineering choice. The POC therefore implements the minimal projection and records conflict as `UNKNOWN` with a separate diagnostic, consistent with ARCH-004.
 
 - Implemented: pure context projection, exact mode/playlist allowlists, phase normalization, nullable ranked state, lifecycle/freshness admission flags, and conflict diagnostics.
-- Synthetic test status: 18/18 unit tests passed in the local Python run; exact repository readback was verified for the three POC files.
+- Synthetic test status: 18/18 unit tests passed in the local Python run; Python bytecode compilation passed; a deterministic exhaustive cross-product simulation checked 86,240 input combinations and all asserted mode, conflict, lifecycle-admission, and projection-shape invariants passed. Exact repository readback was verified for the three POC files.
 - Not implemented: provider subscription/collection, live runtime adapter, UI, production schema integration, event creation, bridge integration, device behavior, and policy/rights clearance.
 - No test or context projection creates events, commands, targets, authorization, bridge requests, or device actions.
 - Rights remain UNKNOWN / DEFERRED. Synthetic success is not live compatibility, permission, or final module acceptance.
