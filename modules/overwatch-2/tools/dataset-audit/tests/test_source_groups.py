@@ -83,7 +83,6 @@ class SourceGroupAuditTests(unittest.TestCase):
 
     def test_cli_writes_report_from_an_unrelated_working_directory(self):
         import json
-        import os
         import subprocess
         import sys
         import tempfile
