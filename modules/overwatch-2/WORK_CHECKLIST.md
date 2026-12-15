@@ -429,3 +429,19 @@ Pair-level acceptance is conjunctive:
 - **Coverage:** 16 focused cases for unknown/ambiguous/unreviewed/rejected abstention; missing normalized label/evidence; dangling/self/cyclic parents; source-group/split lineage conflicts; duplicate annotation/evidence IDs; composed .a/.b gates; CLI report.
 - **CI:** run 49460047674 / job 152254579331 SUCCESS on commit `bc61f5ad7efc083886f684a6cd0edc2f35a4179b`; test and compile steps SUCCESS.
 - **Limits:** structural consistency is not semantic truth; evidence references are opaque; parent lineage is document-local; no real data, Windows, training, f3/f4 integration, or live validation.
+
+## Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 4 — .b launcher contract repair
+
+- **Task claim:** CLAIM-OW2-PAIR-001-B-CLI-R2-C96-T4; manual inline continuation, not a scheduled Worker03 run.
+- [x] Add a subprocess regression test proving the .b CLI creates its JSON report when invoked from an unrelated working directory.
+- [x] Implement `--offline --synthetic-only --report-json` CLI flags, self-located bundled fixture, synthetic-only mode label, parent-directory creation, JSON report, concise stdout, and meaningful exit codes.
+- [x] Verify RED: run 49461609123 / job 152259779966 failed because the report file was absent on the original function-only implementation.
+- [x] Verify GREEN: run 49461823478 / job 152260494595 SUCCESS on code commit `e4349579eff6ab4198d50ea9dce661595f47014d`; 67/67 tests PASS; explicit py_compile PASS.
+- [x] Update dataset-audit and PowerShell runner READMEs; workflow already explicitly compiles `validate_source_groups.py`.
+- [x] Append OW2-KNOW-004, PI-2026-12-15-OW2-001, and ARCH-AUDIT-2026-12-15-OW2-004; all synthetic/static only, no promotion.
+- [ ] Canonical OW2-PAIR-001.b checkbox remains open until the combined f3/f4 pair acceptance gate is satisfied; this subtask does not certify real data or Windows execution.
+- **Outstanding:** Windows PowerShell execution, batch runner execution, real/private dataset validation, f3 production integration, f4 temporal grouping, training, live/provider/bridge/device checks remain NOT_RUN/BLOCKED.
+
+## Next design task — OW2-FEAT-EXP-001
+
+- [ ] Create a versioned Overwatch feature-exploration register comparing multiple passive and active/user-directed input approaches and materially different temporal grouping/detection methods. For each candidate record inputs, outputs, source assumptions, provenance, uncertainty/abstention, failure modes, compute/latency/data needs, privacy footprint, policy disposition, alternatives, novelty mechanism, falsifier, and synthetic acceptance test. Preserve competing and rejected approaches; do not implement live/high-risk behavior. This is a design-only prerequisite to selecting the .d baseline.
