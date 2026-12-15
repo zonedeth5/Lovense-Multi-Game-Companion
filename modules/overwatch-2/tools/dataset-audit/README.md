@@ -75,11 +75,23 @@ py -3 validate_provenance_contract.py --offline --synthetic-only --report-json a
 
 The prototype is not a production schema. Its CI run does not verify Windows execution, real data, game/provider access, bridge behavior, or device operation.
 
+## Draft semantic-state and lineage integrity prototype
+
+An offline synthetic-only composition of the draft .a record validator and .b source-group audit is available at `validate_semantic_status.py`. Unknown, ambiguous, unreviewed, and rejected semantic states are retained but never promoted to positive event ground truth. Positive eligibility additionally requires a confirmed review, normalized label, evidence reference, valid .a envelope, and passing .b source-group audit. Parent references are document-local in this prototype; dangling, self, cyclic, duplicate, or provenance-conflicting lineage fails closed.
+
+Run from this directory:
+
+```powershell
+py -3 validate_semantic_status.py --offline --synthetic-only --report-json artifacts/semantic-report.json
+```
+
+This is a draft structural/synthetic gate, not evidence that labels are factually correct. It does not infer semantic meaning or establish external evidence-reference truth.
+
 ## Tests
 
 ```powershell
 py -3 -m unittest discover -s tests -v
-py -3 -m py_compile audit_dataset.py validate_provenance_contract.py
+py -3 -m py_compile audit_dataset.py validate_provenance_contract.py validate_source_groups.py validate_semantic_status.py
 ```
 
 ## Known limits
