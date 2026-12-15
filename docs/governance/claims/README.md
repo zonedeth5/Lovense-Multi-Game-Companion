@@ -13,3 +13,5 @@ Append-only index of manual continuation claims where the large shared task queu
 | CLAIM-OW2-PAIR-001-F-R2-C96-T8 | OW2-PAIR-001.f event-level synthetic evaluator | Run 2 / Global Cycle 96 / Turn 8 | IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; STAGE_3_MATHEMATICAL_REVIEW_REQUIRED | [Claim record](CLAIM-OW2-PAIR-001-F-R2-C96-T8.md) |
 | CLAIM-OW2-PAIR-001-F-R2-C96-T8 | OW2-PAIR-001.f synthetic event-level evaluation contract | Run 2 / Global Cycle 96 / Turn 8 | IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; STAGE_3_MATHEMATICAL_REVIEW_REQUIRED | [Claim record](CLAIM-OW2-PAIR-001-F-R2-C96-T8.md) |
 | CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8 | Public Overwatch 2 event-identity evidence collection and annotation schema | Run 2 / Global Cycle 96 / Turn 8 | SOURCE_DISCOVERY_AND_SCHEMA_DESIGN_COMPLETE; PAYLOADS_NOT_INGESTED | [Claim record](CLAIM-OW2-PUBLIC-EVIDENCE-001-R2-C96-T8.md) |
+
+| CLAIM-OW2-PAIR-001-F-OBJECTIVES-R2-C96-T11 | OW2-PAIR-001.f objective-comparison test design | Run 2 / Global Cycle 96 / Turn 11 | DESIGN_COMPLETE; NOT_EXECUTED; UNPROMOTED | [Design artifact](../../modules/overwatch-2/experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md) |
