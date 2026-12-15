@@ -1089,3 +1089,11 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution boundary:** No application code changed; no new tests or CI run initiated. Historical synthetic CI was verified via GitHub records. No real/private data, Windows, training, live game/provider/account/network, bridge, device, or actuation used.
 - **Governance timebox:** Remaining scheduled governance work is limited to the separate assessment of OW2-PROMO-CAND-001 and OW2-PROMO-CAND-002, then a short governance closeout/POC handoff. Do not expand the governance framework further unless a concrete failure requires it.
 - **Next bounded action:** Run the mandatory preflight for OW2-PROMO-CAND-001 using OW2-PTR-GOV-010, then assess that single candidate only. After the two queued candidate assessments, close the governance setup and resume POC implementation work.
+
+
+### Turn 24 identifier correction — canonical experiment namespace
+
+- Exact Tier 2 checklist IDs are `OW2-EXP-001.f3` (dataset-family audit) and `OW2-EXP-001.f4` (temporal event grouping/evaluation). The prior pointer labels `OW2-PAIR-001.f3/.f4` were incorrect and are now deprecated aliases.
+- Canonical prerequisite rows remain `OW2-PAIR-001.c/.d/.e`; their .a→.b→.c→.d→.e synthetic pipeline is the dependency foundation exercised by the experiment f3/f4 work.
+- Canonical `OW2-PAIR-001.f` means event-level metrics. The separate matching-objective oracle is `OW2-MATCHING-ORACLE-001`.
+- Updated atomic pointer registry with the canonical issue IDs and blocker mappings. No task checkbox or acceptance status changed.
