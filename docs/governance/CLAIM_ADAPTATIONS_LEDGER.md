@@ -380,3 +380,21 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance if adopted:** Preflight check occurs before any enumeration; stable GRAPH_SIZE_LIMIT_EXCEEDED error; no partial or truncated objective result; boundary tests cover each side independently and just-over-cap inputs; raw rejected input and error are retained; runtime/memory remain explicitly unmeasured unless benchmarked.
 - **Status:** PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED. This proposal does not authorize implementation or change the immutable module goal.
 - **Promotion:** NOT_APPLICABLE; no source claim promoted.
+
+
+## ADAPT-TLS-001 — Separate strict TLS observations from control expectations
+
+- **Origin:** Run 2 / Global Cycle 98 / Turn 32; TASK-POC-TLS-001 Stage 3 mathematical decomposition.
+- **Source claim:** TLS-ORTHO-001; source/research note: `poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md`.
+- **Target:** Standalone Lovense PC TLS diagnostic POC; result classification and test-reporting layer only.
+- **Source-domain claim:** Saltzer and Schroeder's fail-safe-defaults principle concerns access-control design. Its structural mapping is to the already approved strict TLS rule: accept only when `SslPolicyErrors == None`. This is not direct TLS evidence.
+- **Project derivation:** Preserve raw handshake stage/outcome, callback invocation, certificate presence, and exact policy flags independently from whether the positive or negative control met its expected outcome. For the negative hostname control, PASS requires an observed strict rejection with the name-mismatch flag; pre-validation transport failure or rejection for another reason is not proof of hostname validation.
+- **Formal predicate:** `AcceptCertificate(E) := (E == 0)`. Every defined non-zero flag, combination, and unknown non-zero value is rejected. Absence of callback evidence is not treated as zero.
+- **Proposed adaptation:** Use distinct observation and expectation fields/statuses. Positive PASS requires established handshake, callback evidence, certificate present, and zero policy errors. Negative-control PASS requires callback evidence, rejection, and captured name mismatch. Pre-validation failures are INCONCLUSIVE/BLOCKED; a negative rejection without name mismatch is not a PASS.
+- **Assumptions and limits:** The model relies on the documented flags-enum contract. Target Windows/.NET callback behavior and certificate identity across attempts remain untested. No new interface fields are approved by this ledger entry.
+- **Falsifiers:** Non-zero policy flags accepted; negative-control PASS without observed name mismatch; pre-callback failure classified as hostname rejection; positive and negative outcomes conflated; proposed fields add ambiguity without useful discrimination.
+- **Acceptance design:** Offline tests cover None, each defined non-zero flag, all defined combinations, unknown non-zero bit, absent certificate, callback-not-invoked/pre-validation failure, and positive/negative expected-outcome distinctions. Preserve raw per-case observations.
+- **Evidence:** DERIVATION + STATIC_REVIEW; no tests, code, Windows execution, or endpoint request in this turn.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Safety/policy:** No account, game, provider, bridge, network endpoint, or device operation; no TLS bypass or trust-all behavior.
+- **Promotion:** NOT_ELIGIBLE; project-specific acceptance gate not run.
