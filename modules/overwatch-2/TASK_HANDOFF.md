@@ -739,3 +739,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Limitations:** No exact test count was extracted from CI logs; no Windows/PowerShell execution, private dataset, real data, game/client/provider/account/network, bridge, device, training, performance benchmark, or publisher-policy validation.
 - **Next bounded task:** OW2-PAIR-001.b — build a separate synthetic source-group/duplicate/cross-version validator; preserve this draft POC and keep production integration blocked pending full contract review.
 - **Process improvement:** NONE this turn. User restricted process improvements to immediately preceding-turn information; that prior turn supplied no new implementation evidence from which to derive a process change.
+
+
+## Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 2 — OW2-PAIR-001.b source-group validator
+
+- **Claimant:** ChatGPT inline continuation; manual continuation, not a scheduled Worker03 process.
+- **Task:** OW2-PAIR-001.b — separate synthetic source-group/duplicate/cross-version validator.
+- **Artifacts:** tools/dataset-audit/validate_source_groups.py and tools/dataset-audit/tests/test_source_groups.py; exact blob IDs are recorded in the root YAML footer after fetch-back.
+- **CI:** GitHub Actions run 49459207663 / job 152251790078 SUCCESS on commit ffd7906b3d5c2d32f294bd8421eb8f155fc5fa4b; 50 tests PASS; Python 3.12.16; py_compile step PASS.
+- **Behavior:** source groups cannot span train/validation/test splits; exact byte-identical assets cannot be assigned across distinct groups or splits; same dataset/asset identity retains one source-group ID across versions; changed hashes across versions produce a review warning.
+- **Knowledge:** OW2-KNOW-002; DEFINITION + DERIVATION + SIMULATION; UNPROMOTED.
+- **Architecture:** ARCH-AUDIT-2026-12-15-OW2-002 appended; performance overhead NOT_MEASURED.
+- **Claim-order deviation:** code commits were made before a queue claim was recorded. The queue now records this deviation explicitly; no timestamp was backdated. Future turns must claim before any write.
+- **Limitations:** no real/private dataset, Windows/PowerShell, perceptual/semantic duplicate detection, production f3 integration, f4 temporal grouping, training, live provider, bridge, or device operation.
+- **Next bounded task:** OW2-PAIR-001.c — adversarial semantic-state and lineage consistency checks. Keep f3/f4 production integration open.
