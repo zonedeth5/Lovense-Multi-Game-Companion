@@ -883,3 +883,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** no new duplicate transformation or unnecessary hop established by this state-only review. Runtime CPU, memory, latency, I/O, and repeated-validation cost remain NOT_MEASURED; prior audit ARCH-AUDIT-2026-12-15-OW2-007 remains the latest pipeline test evidence.
 - **Disposition:** no architecture change proposed. This entry is a static governance/pipeline review, not a benchmark or empirical result.
 - **Next:** Stage 2 orthogonal concept research for OW2-PAIR-001.f; keep implementation deferred to its numbered stage.
+
+## ARCH-AUDIT-2026-12-15-OW2-009 — Stage 2 orthogonal event-evaluation literature review
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Turn 9; branch community-development.
+- **Scope:** Read-only review of the f3 provenance/source-group/semantic gates -> TEMP-A grouping -> claimed event-level evaluator, using one external concept from continuous wildlife-video event segmentation.
+- **External source:** Mounir et al. (2023), International Journal of Computer Vision 131, 2267–2297, DOI 10.1007/s11263-023-01781-2; complete publisher-hosted text inspected. Source describes Hungarian one-to-one assignment for activity events and separate one-to-one boundary-distance matching.
+- **Static architecture finding:** The external method supports keeping event-existence matching separate from boundary-error reporting and penalizing duplicate detections. It does not justify collapsing upstream source-group/timebase/source-clock/label partitions. The source's IoU-maximizing Hungarian objective differs from OW2's claimed maximum-cardinality-then-IoU objective; this is a mathematical decision point for Stage 3, not an architecture change.
+- **Overhead:** no runtime layer, copy, polling, or transformation was added. One source claim was appended to the knowledge ledger and one handoff section. Runtime latency, CPU, memory, I/O, context cost, and audit time remain NOT_MEASURED.
+- **Risk / falsifier:** a matching objective that permits duplicate truth assignment or cross-partition matches violates the intended contract. A constructed bipartite graph where max-cardinality and pure-IoU assignments differ must be analyzed before implementation.
+- **Disposition:** STATIC_REVIEW + EXTERNAL literature; no implementation, tests, benchmark, or measured performance. No architecture optimization justified.
+- **Next:** Stage 3 mathematically formalizes assignment objectives and counterexamples.
