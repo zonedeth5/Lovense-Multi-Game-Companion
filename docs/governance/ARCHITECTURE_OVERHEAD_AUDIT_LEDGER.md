@@ -1178,3 +1178,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Artifacts:** research note commit `d02aef0bb06fce75d875067d3d76938798d87ab2`, blob `ad20b8ce67474d2f896eea0916236647d3e007ea`; pointer receipt commit `57230289e3904b347d0b83716b71214c98b08ee6`; handoff commit `927de045442ca44aa5f27e3b5e0457631c86e6fd`.
 - **Disposition:** PROPOSED_ADAPTATION; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED. No scientific or empirical claim promoted.
 - **Next:** Stage 3 formal state table and predicate decomposition; no tests or production code.
+
+
+## ARCH-AUDIT-2026-12-15-TLS-C98-T34 — offline acceptance matrix and seam verification
+
+- **Task/stage:** TASK-POC-TLS-001; Run 2 / Global Cycle 98 / Turn 34; Stage 4 technical verification.
+- **Scope:** Strict policy truth table, positive/negative control expectations, and proposed per-invocation test seams.
+- **Evidence:** DERIVATION + SIMULATION + STATIC_REVIEW. An ephemeral Python model check matched 12/12 policy inputs and 11/11 outcome cases. It did not import repository code or exercise PowerShell/.NET.
+- **Static architecture finding:** DNS, TCP, TLS authentication, callback evidence, and result metadata can be replaced at narrow per-invocation seams in tests while leaving the production strict policy predicate unchanged. Avoid global mutable hooks and do not expose a permissive callback.
+- **Pipeline review:** No source capture, normalization, fusion, authorization, bridge, device, logging, or recovery runtime path changed. No new runtime hop, polling, retry, network target, file output, or side effect was introduced.
+- **Measured overhead:** NOT_MEASURED. CPU, memory, latency, execution time, and context/documentation cost were not profiled.
+- **Risk/limitation:** The Python truth-table check is a model-level check, not a PowerShell test or target-runtime result. Injectable seams can diverge from production wiring unless the later tests verify the production bindings and strict predicate.
+- **Safety:** No code implementation, PowerShell/Pester execution, Windows runtime, DNS/TCP/TLS request, HTTP, account/game/provider/bridge/device access, or actuation.
+- **Next:** Stage 5 adversarial review of test seams and matrix; no production implementation or endpoint request.
