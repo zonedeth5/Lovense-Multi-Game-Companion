@@ -604,3 +604,13 @@ Pair-level acceptance is conjunctive:
 - **Disposition:** Module remains NOT_COMPLETE. No checkbox state changed.
 - **Evidence boundary:** Static checklist structure audit only; does not establish artifact execution, real event truth, runtime behavior, source authorization, or production readiness.
 - **Next:** Stage 7 of 9 — Claim certification; preserve the open Stage 4 exact committed oracle execution and all real-data/live gates.
+
+## OW2-PAIR-001.f — Turn 14 claim-certification checkpoint
+
+- **Stage:** Run 2 / Global Cycle 96 / Turn 14 / Stage 7 of 9.
+- **Status:** CERTIFIED_WITH_LIMITATIONS; no code, tests, benchmark, or production evaluator change.
+- **Artifact:** `experiments/OW2-KNOW-013-CERTIFICATION-2026-12-15.md`; commit 80f1e962936e486add7b2a5e83b5cc78df1b52d7.
+- **Claim:** OW2-KNOW-013 QUALIFIED for synthetic objective divergence only; DERIVATION + SYNTHESIS; UNPROMOTED / NO_EMPIRICAL_VALIDATION.
+- **Lineage:** OW2-KNOW-009 external analogy; duplicate OW2-KNOW-010/011 entries preserved; OW2-KNOW-012 supplemental oracle; OW2-KNOW-013 synthesis.
+- **Limits:** Exact committed oracle execution NOT_RUN; input/tie/fixture gaps open; no real annotation truth, metric policy, objective winner, or production transfer.
+- **Next:** Stage 8 of 9 — Architecture adaptation; one smallest additive adaptation only, with production evaluator unchanged.
