@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 100
-  turn: "1"
-  current_step: "Run 2 / Global Cycle 100 / Turn 1 — Stage 3 formal decomposition of the perceptual-neighbor candidate relation at the f3-to-f4 boundary"
-  status: "STAGE_3_COMPLETE; OW2_KNOW_016_RECORDED; ADAPT_OW2_021_PROPOSED; FORMAL_CONTRACT_FETCHBACK_VERIFIED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS; PRODUCTION_UNCHANGED"
+  cycle: 101
+  turn: "2"
+  current_step: "Run 2 / Global Cycle 101 / Turn 2 — User-directed pivot to one feature at a time; establish canonical feature I/O contract and translation adapter"
+  status: "SINGLE_FEATURE_MODE_ACTIVE; CANONICAL_FEATURE_IO_STANDARD_V0.1_RECORDED; ALL_THREE_WORKER_INSTRUCTIONS_AND_AUTOMATIONS_UPDATED; OW2_KNOW_018_RECORDED; ADAPT_OW2_023_PROPOSED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TESTS"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Formal decomposition of the perceptual-neighbor candidate relation"
-    stage_status: "OW2-PAIR-001.e_CLAIMED; STAGE_3_FORMAL_DECOMPOSITION_COMPLETE; DERIVATION_PLUS_EXTERNAL_PLUS_STATIC_OBSERVATION; NO_IMPLEMENTATION_OR_TESTS"
-    stage_position: "3 of 9"
+    current_stage: 1
+    current_stage_title: "State extraction and governance initialization for CANONICAL-FEATURE-IO-001"
+    stage_status: "USER_PIVOT_RECORDED; SINGLE_FEATURE_MODE_ACTIVE; CANONICAL_IO_STANDARD_V0.1_RECORDED; STAGE_1_COMPLETE; NO_IMPLEMENTATION_OR_TESTS"
+    stage_position: "1 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Verification planning and adversarial acceptance matrix for OW2-PAIR-001.e"
+    next_stage: 2
+    next_stage_title: "Orthogonal concept research for CANONICAL-FEATURE-IO-001"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "OW2-PAIR-001.e CLAIMED by Checklist Worker 03; Stage 3 formal relation contract recorded; next bounded slice is Stage 4 verification planning"
-    claim_status: "OW2-KNOW-016_RECORDED; ADAPT-OW2-021_PROPOSED; NOT_PROMOTED"
-    claim_record: "OW2-KNOW-016; perceptual-neighbor similarity is a non-authoritative provenance-bearing relation and cannot mutate source groups, splits, annotation admission, temporal coordinates, or event identity"
+    current_task_claim: "CANONICAL-FEATURE-IO-001; first active feature is the canonical feature I/O contract and one representative translation adapter"
+    claim_status: "OW2-KNOW-018_RECORDED; ADAPT-OW2-023_PROPOSED; NOT_PROMOTED"
+    claim_record: "OW2-KNOW-018; canonical feature records separate source evidence, model inputs, targets, and algorithm results"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -48,6 +48,7 @@ yaml_persistence_state_footer:
     custom_agent_instructions_template: "docs/governance/CUSTOM_AGENT_INSTRUCTIONS_TEMPLATE.md"
     atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11; nine-turn stage protocol added 2026-12-15"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
+    single_feature_io_standard: "docs/governance/SINGLE_FEATURE_IO_OPERATING_STANDARD_v0.1.md; proposed v0.1; canonical source→normalizer→feature record→algorithm adapter→result pipeline"
     home_governance: "home-governance/README.md; USER_VERIFIED_REQUIREMENTS.md; powershell/; YAML_PERSISTENCE_STATE_FOOTER.yaml mirror (root remains canonical)"
     module_workspace: "modules/core-command-safety/; modules/overwatch-2/; modules/fortnite-zero-build/"
     module_primary_governance: "modules/core-command-safety/MODULE_PRIMARY_GOVERNANCE.md v1.0"
@@ -72,35 +73,35 @@ yaml_persistence_state_footer:
     evidence_status: "NOT_REVERIFIED; joint verification deferred"
   execution:
     scheduled_agents: "three coordinated checklist workers: Worker01 core app, Worker02 Fortnite Zero Build, Worker03 Overwatch 2; schedules and bindings unchanged"
-    task_policy: "one bounded slice and one knowledge claim per completed turn; sustain one assigned two-feature focus pair until pair-level closure"
+    task_policy: "one independently identifiable feature at a time; canonical I/O and one versioned adapter; no mandatory feature-pair convergence; one bounded slice and one knowledge claim per completed turn"
     planning_allocation: "INCLUDED_IN_PRODUCT_TASK_ALLOCATION; no separate compute claim"
     process_improvement_allocation: "1 percent per-turn operational review target; separate constitutional approximately 10 percent per-run/cycle planning language unchanged"
     housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
     task_product_allocation: "NO_FIXED_PER_TURN_REMAINDER; actual allocation NOT_MEASURED"
     allocation_measurement: "PLANNED_TARGETS_ONLY; actual runtime compute/time NOT_MEASURED"
     decomposition: "three tiers, expandable as needed"
-    module_specific_instructions: "MANDATORY per module or large programming objective"
+    module_specific_instructions: "MANDATORY per module; one feature at a time; canonical I/O standard v0.1; no mandatory focus pairs"
     module_primary_governance: "IMMUTABLE_EXCEPT_APPEND_ONLY_EXECUTION_CHECKLIST"
     skill_invocation: "superpowers using-superpowers, brainstorming, writing-plans, test-driven-development, executing-plans, verification-before-completion, and requesting-code-review skills read; multiple RED runs and final session-race regression observed; exact-commit Java 21 GREEN CI run 48882775860; exact Git blob identities checked; no live operation"
     completed_task: "FOCUS-PAIR-METHOD-SETUP-001; assignments, checklists, module instructions, handoffs, and per-module knowledge ledgers updated; one source claim ingested for Fortnite."
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 100 / Turn 1: OW2-PAIR-001.e Stage 3 formal relation decomposition complete; OW2-KNOW-016 recorded; adaptation proposed only; no implementation/tests."
+    current_task: "Run 2 / Global Cycle 101 / Turn 2: user-directed shift to one feature at a time; CANONICAL-FEATURE-IO-001 selected; standard v0.1 and three worker instruction/automation amendments recorded; no code/tests."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
     stage5_compliance: "CONSTITUTION_V1.3_PASS; STAGE5_ADVERSARIAL_REVIEW_ARTIFACT_AND_CLAIM_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION_OR_TESTS"
     stage6_compliance: "CONSTITUTION_V1.3_PASS; GOVERNING_ATOMIC_READ_MAP_STAGE6_DIALECTIC_SYNTHESIS_FOLLOWED; STAGE_ORDER_CONFLICT_WITH_TURN12_HANDOFF_RECORDED; MC_MT_LC_SYNTHESIZED; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
-    current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
+    current_knowledge_claim: "OW2-KNOW-018; DEFINITION + DERIVATION; STATIC_REVIEW; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     stage6_artifacts: "SYNTHESIS e0b814044c454a3cf7eaa2158f94e9a28f056f5f / blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e; KNOWLEDGE ledger 3738af3ae70d0d5f1ebaf0fc7ae29b4a36657f19 / blob b5820d440af1e5d4018b360f1b12d977265ccd44; PROCESS ledger 528ef4e70f0986b11e2242218535d36dabc261e5 / blob 96e35ad2cd010e59f94d715c1b33feee4a994605; ARCH audit 33b31b855a9087966be05e96bbc2d585b2b76fb1 / blob 805aa55aead15d11befb2febdca132a7b46c28a6; HANDOFF c92abb381a5761bfda7d5ffd37183ca37da2e600 / blob 76a4095c90a3733120513828f492190e7c5da4cf; CHECKLIST 9c139289046839d433105538bf736698d23128bc / blob 6c010051ad54dc85cf2f8fc49095db7f7dbbdc04; all exact suffix readbacks verified"
     current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.e synthetic checkpoints remain open for pair acceptance; .f evaluator implementation and objective comparison remain synthetic-only; Stage 6 synthesis complete; no objective winner; real data/Windows/training/live operation blocked"
+    module_current_task: "MOD-OW2 / Worker03: CANONICAL-FEATURE-IO-001; define and validate the canonical feature I/O schema and one representative adapter; one feature at a time; Colab execution blocked pending connected controller; no code/tests yet"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 8 of 9 — Turn 26 independently preflight and assess OW2-PROMO-CAND-002 / OW2-KNOW-014; then short governance closeout and return to Lovense local diagnostic POC"
+    module_next_task: "Stage 2 of 9 — Orthogonal concept research for CANONICAL-FEATURE-IO-001; inspect one full-text source on schema interoperability, feature representation, or training-data leakage; no unrelated feature implementation"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -201,7 +202,7 @@ yaml_persistence_state_footer:
     old_lovense_process: "Overwatch–Lovense App Iteration; remains paused"
     active_count: 3
     cadence_limit: "hourly/every-4-hours unavailable; daily/weekly/monthly supported"
-    prompts: "Checklist Worker 01/02/03 prompts updated 2026-12-15 with nine-stage one-numbered-stage-per-turn protocol, exclusive core/Fortnite/Overwatch assignments, paired-feature objectives, one claim per turn, architecture-overhead audit, recursive checklist audit, and complete YAML footer every turn/run; schedules/enabled states/thread bindings preserved"
+    prompts: "Checklist Worker 01/02/03 prompts updated 2026-12-15 with single-feature canonical I/O override; one feature at a time; no mandatory pair convergence; one claim per turn; architecture-overhead and recursive checklist audits; complete YAML footer every turn/run; schedules/enabled states/thread bindings preserved"
   evidence:
     fortnite_cycle54: "FTNZB-SRC-001 inventory complete; 8 official sources inventoried; no live health/client/policy/device test; audit CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-001 PASS_WITH_OPEN_WORK; work checklist 53 total/23 checked/30 open; governance 13 total/5 checked/8 open; audit ledger commit f9122ab1863061ba009b8a3d7d9c4195477693bb; inventory blob 5e24e0184b113b7b60211f5a2084095a82fffcf2; source register blob 7b427ca4cad2cd76b99cc349788f361f8677dea6; checklist blob d3f24c028748a380f59b318551aa2aefaee0540d; handoff blob 04c40ca60894e94985742c0095b75e6e509a9305; queue blob 6bde1e1b1c71f00676986baa8095a4fa1aa8f543; next FTNZB-SRC-002"
     fortnite_cycle55_turn2: "Documented Fortnite GEP identity 21216 cross-checked against official Electron docs, official enum blob 40c0d9ff95a6937b1a9f8c6ee2752e608fb8c1ff, and official sample manifest blob 22cc5bd9036825405d98b702118b3b88df8855c0. Field inventory: 17 feature groups; Zero Build mode field game_info.build_mode (GEP 298.0+) and match.mode no-build examples (GEP 110.0+); matchStart/matchEnd lifecycle only. Public health endpoint access failed; no health response. Local runtime mapping NOT_RUN/NOT_AUTHORIZED. Checklist 59 total/27 checked/32 open; governance 13/5/8; audit CHK-AUDIT-2026-12-10-FTNZB-CYCLE5-002 PASS_WITH_OPEN_WORK; audit commit ff2d5388742b95f0c7d958e6710c57158e054287; identity artifact blob 82723ed1a61b2f09645c71eb6bdb0793769912ad; source register blob 5eac0f9fec8b4516af55365ac6899b0ddd445c65; checklist blob 4a1dead0b049d199f694efa11700261217c6fe5b; handoff blob 0e8f3b8be562af7cbf77cd5ea6ced159609e30d5; next FTNZB-SRC-002.e"
@@ -4624,3 +4625,93 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       next_turn:
         stage: 4
         action: "Build a verification plan and adversarial acceptance matrix for the proposed f3-to-f4 candidate relation; reconcile existing .e scope; no implementation."
+
+  run_2_global_cycle_101_turn_2:
+    task_id: "CANONICAL-FEATURE-IO-001"
+    worker: "Checklist Worker 03 / MOD-OW2"
+    stage: "1 of 9 — State extraction and governance initialization"
+    status: "COMPLETE; USER_PIVOT_RECORDED; SINGLE_FEATURE_MODE_ACTIVE; CANONICAL_IO_STANDARD_V0.1_RECORDED; WORKER_PROMPTS_UPDATED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
+    branch: "community-development"
+    user_direction: "Stop mandatory two-feature-pair convergence; advance one feature at a time; define a standardized I/O representation and algorithm translation layer; use Colab only through verified user-authorized PC/browser controller or direct Colab session."
+    artifacts:
+      standard:
+        path: "docs/governance/SINGLE_FEATURE_IO_OPERATING_STANDARD_v0.1.md"
+        commit: "33a7e12e82be1f75b65e14ff070d08233f80c0ea"
+        blob: "5c99d873d3637edadfc733d88131f0e2cb3dd555"
+        status: "EXACT_FETCHBACK_VERIFIED; DESIGN_ONLY"
+      worker01_instructions:
+        path: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
+        commit: "dc4e67e3295d28b59cc400a0d6f19cabecb5cf3f"
+        blob: "0184713b1aa3ae298ebd7cc04773772d38d1a508"
+        status: "APPEND_ONLY_SINGLE_FEATURE_AMENDMENT_FETCHBACK_VERIFIED"
+      worker02_instructions:
+        path: "modules/fortnite-zero-build/AGENT_INSTRUCTIONS.md"
+        commit: "80aa6bc100bfbe72771cd6308d8622ea1ed7d53f"
+        blob: "59202218071f393340aaefd72a693ccf8d34b9a4"
+        status: "APPEND_ONLY_SINGLE_FEATURE_AMENDMENT_FETCHBACK_VERIFIED"
+      worker03_instructions:
+        path: "modules/overwatch-2/AGENT_INSTRUCTIONS.md"
+        commit: "879dc00d5eaf076af1acb92fb383df32f5281737"
+        blob: "7e15054490893e5cfe1e0eef229c37f41e037069"
+        status: "APPEND_ONLY_SINGLE_FEATURE_AMENDMENT_FETCHBACK_VERIFIED"
+      knowledge_claim:
+        id: "OW2-KNOW-018"
+        path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+        commit: "80f016cef9a1e8894177a3d877a0d10e90612c12"
+        blob: "bc98241f7d8370afa3e488deeeb41009fe75a455"
+        status: "DEFINITION_PLUS_DERIVATION; UNPROMOTED"
+      adaptation:
+        id: "ADAPT-OW2-023"
+        path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+        commit: "305e2a75de28c84920348cf9d958a7161f205ff6"
+        blob: "2adf7ab07bede7ff7f1186593fa9a79f8528fca4"
+        status: "PROPOSED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+      architecture_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        commit: "53b5fd2c6c89f514618e8463395173bf8e24fb73"
+        blob: "9c246654ce001b54b713a880b8a4141afa2f43ad"
+        status: "STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+      task_handoff:
+        path: "modules/overwatch-2/TASK_HANDOFF.md"
+        commit: "c153e2e264fa82ea8e844aeda533f89a7ee18691"
+        blob: "410880cb6c4dbf2e74a5f77cb55939002b7b3164"
+        status: "PIVOT_AND_CHECKLIST_AUDIT_FETCHBACK_VERIFIED"
+    automation_updates:
+      worker01: "UPDATED; prompt override verified; schedule/enabled state preserved"
+      worker02: "UPDATED; prompt override verified; schedule/enabled state preserved"
+      worker03: "UPDATED; prompt override verified; schedule/enabled state preserved"
+      pc_environment: "ALL_THREE_AUTOMATION_ENVIRONMENTS_NULL; NO_REGISTERED_COMPUTER_BINDING"
+    colab:
+      status: "BLOCKED_NO_CONNECTED_CONTROLLER"
+      browser: "NO_ORIGINATING_CONNECTED_BROWSER_CONTEXT"
+      runtime: "NOT_ACCESSED"
+      gpu: "NOT_QUERIED"
+      notebook_execution: "NOT_RUN"
+      drive_write: "NOT_RUN"
+      training: "NOT_RUN"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-15-OW2-C101-T2"
+      result: "PASS_WITH_OPEN_WORK"
+      active_rows: 75
+      checked: 23
+      open: 52
+      child_rows: 27
+      missing_ids: 0
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      checklist_blob: "182baafccfefb94f21a89366380785431c7cbd62"
+      scope: "Entire active checkbox tree; structural only; no semantic acceptance claim"
+    execution:
+      code_changes: "NONE"
+      schema_validator: "NOT_IMPLEMENTED; NOT_RUN"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmarks: "NOT_RUN"
+      production_code: "UNCHANGED"
+      real_private_data_windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+      measured_overhead: "NOT_MEASURED"
+      evidence: "REPOSITORY_FETCHBACK + DEFINITION + DERIVATION + STATIC_REVIEW"
+    next_turn:
+      stage: 2
+      action: "Inspect one full-text source on schema interoperability, feature representation, or training-data leakage; derive testable requirements for CANONICAL-FEATURE-IO-001 only; no unrelated feature implementation."
