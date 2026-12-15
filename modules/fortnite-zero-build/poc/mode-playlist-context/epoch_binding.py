@@ -26,7 +26,7 @@ def bind_context_to_lifecycle_epoch(
     active_epoch_id: Any,
     lifecycle_eligible: Any,
 ) -> EpochBindingResult:
-    """Return context only when provider generation and match epoch both match.
+    """Return context only when both opaque identities and lifecycle eligibility match.
 
     All identifiers are opaque and compared exactly. No coercion, inference,
     fallback, or epoch creation is performed. A caller supplies the lifecycle
@@ -51,3 +51,43 @@ def bind_context_to_lifecycle_epoch(
         return EpochBindingResult(False, "EPOCH_MISMATCH")
 
     return EpochBindingResult(True, "BOUND_TO_CURRENT_EPOCH", context)
+
+
+def bind_context_to_lifecycle_model(
+    context: Any,
+    *,
+    observation_generation: Any,
+    observation_epoch_id: Any,
+    lifecycle_model: Any,
+) -> EpochBindingResult:
+    """Bind using the model's own state, avoiding caller-copied lifecycle facts.
+
+    The lifecycle model remains the sole authority for provider generation,
+    active epoch, and eligibility. This adapter does not mutate that model.
+    """
+    if context is None:
+        return EpochBindingResult(False, "MISSING_CONTEXT")
+
+    if isinstance(context, dict):
+        mode_status = context.get("mode_status")
+    else:
+        mode_status = getattr(context, "mode_status", None)
+
+    if mode_status != "CONFIRMED_ZERO_BUILD":
+        return EpochBindingResult(False, "CONTEXT_MODE_NOT_CONFIRMED")
+
+    try:
+        lifecycle_generation = lifecycle_model.provider_generation
+        active_epoch_id = lifecycle_model.active_epoch_id
+        lifecycle_eligible = lifecycle_model.observation_eligible
+    except (AttributeError, TypeError):
+        return EpochBindingResult(False, "INVALID_LIFECYCLE_MODEL")
+
+    return bind_context_to_lifecycle_epoch(
+        context,
+        observation_generation=observation_generation,
+        observation_epoch_id=observation_epoch_id,
+        lifecycle_generation=lifecycle_generation,
+        active_epoch_id=active_epoch_id,
+        lifecycle_eligible=lifecycle_eligible,
+    )
