@@ -945,3 +945,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** No architecture change and no objective selection. Preserve the current MC baseline and compare alternatives only in isolated, matched synthetic fixtures.
 - **Evidence class:** DEFINITION / DERIVATION; no executable or empirical evidence.
 - **Next:** Stage 5 should challenge the design for hidden assumptions, objective loopholes, threshold sensitivity, and fixture insufficiency before implementation or execution.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T11 — Objective oracle isolation review
+
+- **Timing:** Run 2 / Global Cycle 96 / Turn 11; before recursive checklist audit.
+- **Change:** Added one standalone standard-library exact-rational exhaustive oracle under experiments/. It imports no production code and is not wired into runtime or CI.
+- **Pipeline impact:** No change to source admission, TEMP-A grouping, production evaluator, bridge, provider, or device path. The oracle is a research/test artifact only.
+- **Potential cost:** Exhaustive enumeration is exponential in prediction/truth counts; constrained to tiny authored fixtures. No production-scale execution or runtime measurement.
+- **Measured versus inferred:** One equivalent local oracle run: 5 tests passed in 0.008s. Exact committed artifact execution, CI, CPU/memory/p50/p95, and wall-clock engineering time NOT_MEASURED / NOT_RUN.
+- **Data/security:** No real data, private captures, credentials, or game files used.
+- **Disposition:** Keep isolated; no dependency or production adoption until exact artifact execution, objective contract review, and module acceptance gates.
