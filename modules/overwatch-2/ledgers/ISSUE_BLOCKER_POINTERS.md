@@ -117,3 +117,21 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - `OW2-PTR-PAIR-001-F3` and `OW2-PTR-PAIR-001-F4` are deprecated aliases; they previously conflated the experiment namespace with the pair namespace.
 - The dependency relation established by Turn 24 is: `OW2-PAIR-001.a → .b → .c → .d → .e` supplies the synthetic provenance/semantic/temporal integration foundation exercised by `OW2-EXP-001.f3/.f4`. This is a traceability relation, not evidence that either Tier 2 experiment task is complete.
 - The corrected Turn 24 blocker-processing scope remains `OW2-PAIR-001-PREREQ-TRACE`; this addendum corrects only the downstream issue names and pointers. Historical receipts remain intact.
+
+
+## Preflight receipt — OW2-PROMO-CAND-001 / Turn 25
+
+- **Issue:** OW2-PROMO-CAND-001 (source claim OW2-KNOW-013).
+- **Pointer:** OW2-PTR-GOV-010.
+- **Branch state:** Turn 24 persistence commit a7790e8670b4c761d4ff59b3b8de081fcc55eaa2 verified; pointer, blocker, promotion, knowledge, and handoff artifacts fetched from community-development before assessment.
+- **Blockers reviewed:**
+  - OW2-BLK-001 — USER_DECISION_PENDING; NOT_RELEVANT to bounded synthetic-claim certification; still blocks MatchingGraphInputBoundary implementation.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT to this claim; still blocks adoption of the proposed 6×6 implementation cap.
+  - OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT as an open blocker; canonical prerequisite checkboxes remain open under their own acceptance gate.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT to the synthetic objective-divergence claim; no user-run script evidence will be inferred.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; BLOCKS promotion because exact committed-oracle execution and raw reproducible results are missing.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; CONSTRAINS any real-data, annotation-truth, project-empirical, or product-transfer claim; NOT_REQUIRED for the narrow mathematical/synthetic-only statement if no transfer is asserted.
+- **Evidence checked:** `BLOCKER_REGISTER.md`; `PROMOTION_CANDIDATE_REGISTER.md`; `PROMOTED_CLAIMS_LEDGER.md`; `KNOWLEDGE_APPLICATION_LEDGER.md`; `OW2-KNOW-013-CERTIFICATION-2026-12-15.md`; exact committed oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d`.
+- **Decision:** PROCEED_WITH_LIMITS — assess one candidate for the synthetic-model-only scope; no promotion while BLK-005 and certification gaps remain.
+- **Constraints:** No product/production inference, no objective selection, no empirical claim, no code/test execution, and no production evaluator changes.
+- **Reviewed before assessment:** YES.
