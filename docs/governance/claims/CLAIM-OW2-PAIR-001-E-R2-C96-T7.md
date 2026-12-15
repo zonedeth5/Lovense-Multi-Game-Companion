@@ -17,5 +17,9 @@
 - **Dependencies:** OW2-PAIR-001.a provenance contract; .b source-group audit; .c semantic/lineage audit; .d TEMP-A fixed-gap implementation.
 - **Limits:** No real/private dataset, clock calibration, frame-rate conversion, Windows execution, performance benchmark, training, live game/provider/account/network, bridge, device, or production validation.
 - **Shared queue:** OUTSTANDING_TASKS.md remains unreconciled from the earlier large-file update failure. This dedicated claim is a fallback record, not a queue status update.
-- **Status:** CLAIMED; implementation and acceptance NOT_YET_VERIFIED.
-- **Next:** Implement only the combined synthetic adversarial test layer, run exact-commit CI, then append one knowledge claim and complete governance/checklist/handoff/footer readback.
+- **Implementation:** Added `modules/overwatch-2/tools/dataset-audit/tests/test_f3_f4_integration.py` (10 integration tests); commit `b009a1186341a441ac6ad4ad798727005befc793`.
+- **CI:** GitHub Actions run 49467123752 / job 152278192652 SUCCESS; 95/95 repository tests PASS; explicit py_compile PASS on the exact test commit. Runner: Ubuntu / Python 3.12.
+- **Observed counterexamples:** fixed-gap G=1 merges two constructed adjacent same-label independent events; G=1 splits a constructed sparsely observed single event. Both outputs are explicitly observed-support envelopes, not ground-truth boundaries.
+- **Status:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; focus-pair acceptance remains OPEN.
+- **Limits:** no real/private data, event truth, Windows execution, performance, clock calibration, frame-rate mapping, training, live game/provider/account/network, bridge, device, or production validation.
+- **Next:** continue the connected f3/f4 evaluation path with explicit event-level metrics and retained synthetic raw results; do not promote TEMP-A based on these tests.
