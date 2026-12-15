@@ -957,7 +957,7 @@ yaml_persistence_state_footer:
     tests_ci_runtime: "NOT_RUN"
     safety: "DOCUMENTATION_ONLY; NO_GAME_ACCOUNT_PROVIDER_CAPTURE_BRIDGE_OR_DEVICE_ACCESS; NO_ACTUATION"
     process_allocation: "PLANNED_ALLOCATION; actual compute telemetry unavailable"
-    changed_paths_fetchback: "PENDING"
+    changed_paths_fetchback: "PASS; THREE_APPENDED_ARTIFACTS_FETCHED_BACK_AND_MARKERS_VERIFIED"
     next_turn:
       step: "OW2-SRC-005 — record licensing, version, privacy, and data-retention constraints"
       acceptance: "Document source/content rights separately from source/capture terms, version and privacy limits, retention duration/deletion, and exact purpose; no media ingest until gates pass"
