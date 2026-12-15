@@ -45,3 +45,19 @@
 - **Adaptation status:** Implemented as an isolated POC boundary; runtime call-path integration remains OPEN. Not promoted.
 - **Acceptance evidence:** `poc/mode-playlist-context/FTNZB-PAIR-001-A-RESULTS-2026-12-14.md`; 9 unit tests + 3 lifecycle integration tests = 12/12 PASS; Python bytecode compilation PASS.
 - **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. Synthetic boundary evidence only; production integration and external validation remain open.
+
+
+### FTNZB-KNOW-003 — Epic documents game phase as a subset of broader game state
+- **Source/provenance:** Epic Games, Fortnite Documentation, “game states” (https://dev.epicgames.com/documentation/fortnite/game-states) and “game phase” (https://dev.epicgames.com/documentation/en-us/fortnite/game-phase); retrieved 2026-12-14. Intake note: `sources/FTNZB-LIT-006-EPIC-GAME-STATE-AND-PHASE-SEMANTICS-2026-12-14.md`.
+- **Exact bounded claim:** Epic's documentation explicitly describes game phases as a subset of game states and lists pre-game, warm-up, and gameplay as phases; the indexed game-states page describes a broader set of states.
+- **Evidence class:** EXTERNAL (official first-party documentation).
+- **Method:** Official documentation search-result retrieval plus page open. The phase page was readable; the game-states page body was not readable in the open result, so its vocabulary is supported only by the indexed official page excerpt.
+- **Scope:** Fortnite/UEFN documentation semantics only. It does not establish that the Fortnite BR provider/API used by this module exposes equivalent fields or semantics.
+- **Assumptions/uncertainty:** Dynamic docs without immutable revision; exact correspondence to BR external telemetry and provider lifecycle is UNKNOWN.
+- **Counterevidence:** UEFN island semantics may differ from BR client/provider event semantics; a provider may expose one combined enum or another vocabulary.
+- **Falsifiers:** An authoritative provider/API contract showing no independent phase dimension, or defining a materially different mapping, would invalidate transfer of this separation to that adapter.
+- **I/P/V/E:** I=PARTIAL (official indexed source and readable phase page); P=PASS for publisher identity; V=PASS for the narrow documented phase-subset relation; E=UNKNOWN for companion/provider applicability.
+- **Module implication (DERIVATION / NOT YET ADAPTED):** Keep lifecycle state and phase semantically separate only if the supported provider contract exposes both; do not map UEFN state names directly into BR provider enums without an explicit equivalence contract.
+- **Acceptance tests proposed:** source-contract mapping table; distinct state/phase fixtures; unknown/future-value abstention; tests proving phase updates cannot create or reset match epochs; provider-contract mismatch test.
+- **Adaptation status:** NONE; source intake only.
+- **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. Official documentation scope is narrower than the target provider integration.
