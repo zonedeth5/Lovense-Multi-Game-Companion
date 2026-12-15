@@ -61,3 +61,19 @@
 - **Acceptance tests proposed:** source-contract mapping table; distinct state/phase fixtures; unknown/future-value abstention; tests proving phase updates cannot create or reset match epochs; provider-contract mismatch test.
 - **Adaptation status:** NONE; source intake only.
 - **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. Official documentation scope is narrower than the target provider integration.
+
+### FTNZB-KNOW-004 — Bind context through the authoritative lifecycle model, not caller-copied lifecycle facts
+
+- **Source/provenance:** Existing pure binding gate `poc/mode-playlist-context/epoch_binding.py`; authoritative lifecycle reference model `poc/session-match-lifecycle/lifecycle_model.py`; lifecycle contract §§2–3; mode/context design §§5–7. Source blobs inspected before this turn: binding `4b72382b31d6b80fe930fdbe61a0afff766add2a`; lifecycle model `fe1069478b8b6390baaecafbb26a4a37e5a63e4e`.
+- **Exact bounded claim:** A context projection should read provider generation, active match epoch, and observation eligibility directly from the authoritative lifecycle model at the binding boundary. Requiring callers to copy and pass these three lifecycle facts independently creates an avoidable divergence surface. Context is released only when mode is positively confirmed, the observation generation equals the model's current generation, the observation epoch equals the model's active epoch, and lifecycle eligibility is exactly true.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION. No empirical/live evidence.
+- **Method:** Added `bind_context_to_lifecycle_model` as a narrow composition wrapper around the existing exact-identity gate. It reads lifecycle fields from the supplied model, rejects missing/invalid model objects, rejects non-confirmed mode context, and returns no context on rejection. Added deterministic tests for valid binding, generation mismatch, reconnect, new epoch, non-confirmed mode, invalid model, and ended match.
+- **Scope:** Offline Fortnite Zero Build POC. Does not authenticate provider events, establish live freshness, integrate a runtime call path, or authorize output.
+- **Assumptions/uncertainty:** The caller supplies the actual authoritative lifecycle model object and the observation's generation/epoch references from validated provenance. Production object ownership and thread/atomicity guarantees remain unverified.
+- **Counterevidence/trade-offs:** A separately validated immutable admission snapshot could be equivalent if it is atomically derived from the same lifecycle authority. Direct object access may need synchronization if future runtime calls are concurrent.
+- **Falsifiers:** Show a supported runtime path where caller-copied facts are guaranteed to be an atomic immutable snapshot with equivalent rejection semantics and no drift risk; or show that direct model access cannot be synchronized safely.
+- **I/P/V/E:** I=PASS for exact repository source artifacts inspected; P=PASS for code/test GitHub fetch-back; V=PASS for 7/7 new deterministic offline tests and Python compilation; E=UNKNOWN for production/runtime transfer.
+- **Module implication:** Keep the lifecycle model as the sole owner of generation, active epoch, and eligibility. Do not copy lifecycle state into the context payload. Unknown, stale, ended, reconnect-invalidated, or mismatched context abstains.
+- **Adaptation status:** Implemented as an offline POC wrapper; runtime integration remains OPEN. Not promoted.
+- **Acceptance evidence:** `poc/mode-playlist-context/test_lifecycle_model_binding.py`; 7/7 tests PASS in local Python 3.13 using the inspected lifecycle-model source; exact code/test readback verified. Existing 9 binding and 3 lifecycle integration cases remain separately recorded in the prior result artifact.
+- **Promotion:** NOT_ELIGIBLE_FOR_PROJECT_PROMOTION. Synthetic boundary evidence only.
