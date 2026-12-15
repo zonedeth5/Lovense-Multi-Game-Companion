@@ -189,3 +189,15 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Finding:** Epic documents phases as a subset of broader game states; pre-game, warm-up, and gameplay are named phases. The game-states page search excerpt provides a wider state vocabulary, but its opened page body was not readable in this retrieval.
 - **Scope limit:** UEFN/Fortnite documentation semantics only; no direct provider/BR field equivalence inferred.
 - **Disposition:** EXTERNAL source intake and FTNZB-KNOW-003 recorded. No code adaptation or promotion.
+
+
+## 2026-12-14 — Epic public documentation and licensed-source repository discovery
+
+- **Official documentation hub:** https://dev.epicgames.com/documentation/ — Epic's developer documentation home for Fortnite, Unreal Engine, Epic Online Services and related products.
+- **Fortnite documentation:** https://dev.epicgames.com/documentation/fortnite/fortnite-documentation — official Fortnite/UEFN documentation; its stated scope is creating and developing Fortnite islands.
+- **General EOS sessions reference:** https://dev.epicgames.com/docs/epic-online-services/multiplayer/lobbies-and-sessions/sessions-interface/sessions-intro — describes EOS session concepts and start/end-play operations. This is a general EOS API contract, not evidence that Fortnite BR or its external provider exposes the same lifecycle.
+- **Repository discovery:** GitHub public repository search scoped to the EpicGames organization for Fortnite returned no matching repository. Connected GitHub installed-repository searches for Fortnite, UEFN, UnrealEngine, Epic Online Services, and EpicGames returned no matches.
+- **Interpretation:** No exact Epic developer repository, revision, or licensed source tree was surfaced in this search. This does not disprove the user's reported invitation or establish that a private repository does not exist.
+- **Transfer boundary:** Continue using public official docs for documented semantics; do not treat UEFN island state/phase concepts or general EOS session examples as Fortnite Battle Royale provider contracts without an explicit mapping source.
+- **Evidence:** EXTERNAL official documentation + bounded GitHub search OBSERVATION. No repository permission audit, license review, private-source inspection, code changes, provider/runtime tests, or live validation.
+- **Related process candidate:** docs/governance/PROCESS_IMPROVEMENT_LEDGER.md, PI-2026-12-14-002. Status PROPOSED.
