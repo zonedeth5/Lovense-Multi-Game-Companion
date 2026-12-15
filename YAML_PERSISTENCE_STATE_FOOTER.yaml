@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "5"
-  current_step: "Run 2 / Global Cycle 96 / Turn 5 — OW2-FEAT-EXP-001 versioned design-only register comparing observation paths and temporal grouping methods; no implementation or tests"
-  status: "OW2_FEAT_EXP_001_DESIGN_ARTIFACT_CREATED; CLAIM_REGISTERED; OW2_KNOW_005_UNPROMOTED; ARCHITECTURE_AUDIT_APPENDED; EXACT_FETCHBACK_PASS; TEMPORAL_METHOD_NOT_SELECTED; SYNTHETIC_ACCEPTANCE_TESTS_SPECIFIED_NOT_RUN; REAL_DATA_WINDOWS_LIVE_PROVIDER_TRAINING_BRIDGE_DEVICE_NOT_RUN"
+  turn: "6"
+  current_step: "Run 2 / Global Cycle 96 / Turn 6 — OW2-PAIR-001.d TEMP-A fixed-gap frame-index grouping baseline implemented; 18 focused tests; GitHub Actions 85/85 PASS and py_compile PASS; canonical f3/f4 pair remains open"
+  status: "OW2_PAIR_001_D_TEMP_A_IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; CLAIM_REGISTERED_AND_INDEXED; OW2_KNOW_006_UNPROMOTED; PI_2026_12_15_OW2_002_APPENDED; ARCHITECTURE_AUDIT_APPENDED; RECURSIVE_CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; EXACT_FETCHBACK_PASS; SHARED_QUEUE_RECONCILIATION_OPEN; REAL_DATA_WINDOWS_CLOCK_CALIBRATION_PERFORMANCE_LIVE_PROVIDER_TRAINING_BRIDGE_DEVICE_NOT_RUN"
   branch: "community-development"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -102,11 +102,11 @@ yaml_persistence_state_footer:
   next_turn:
     run: 2
     cycle: 96
-    turn: "6"
-    task_id: "OW2-PAIR-001.d"
-    title: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
+    turn: "7"
+    task_id: "OW2-PAIR-001.e"
+    title: "Build combined f3/f4 adversarial integration tests; test TEMP-A false-merge/fragment boundaries, leakage, ordering, uncertainty and abstention."
     status: "READY_AFTER_NEW_TASK_CLAIM"
-    constraint: "Synthetic fixtures only; preserve abstentions, source-group/timebase partitions, uncertainty and lineage; no inferred timestamps; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
+    constraint: "Synthetic fixtures only; preserve source-group/timebase/label partitions, uncertainty, lineage and abstentions; do not infer milliseconds or semantic truth; no private data, Windows, game/provider/account/network, bridge, device, training, or live operation."
 
 
 
@@ -2856,3 +2856,78 @@ yaml_persistence_state_footer:
       status: "READY_IN_ROOT_TURN_5_FOOTER"
       action: "Define canonical temporal unit/clock contract and implement TEMP-A fixed-gap grouping baseline with deterministic synthetic tests."
 
+  run_2_global_cycle_96_turn_6:
+    task_id: "OW2-PAIR-001.d"
+    claim_id: "CLAIM-OW2-PAIR-001-D-R2-C96-T6"
+    claimant: "ChatGPT inline continuation; manual, not scheduled Worker03"
+    status: "IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; PAIR_ACCEPTANCE_OPEN"
+    artifacts:
+      temporal_grouper: "modules/overwatch-2/tools/dataset-audit/temporal_grouping.py"
+      temporal_grouper_blob: "d2c1796112f23d9d3f357f293827898556df02c6"
+      tests: "modules/overwatch-2/tools/dataset-audit/tests/test_temporal_grouping.py"
+      tests_blob: "6d89bacefc26bab0a34721fe0f813a2e852b938a"
+      workflow: ".github/workflows/ow2-dataset-audit-tests.yml"
+      workflow_blob: "dedbe90c002959db787b437c4ca4d8f509a9bf1a"
+      readme: "modules/overwatch-2/tools/dataset-audit/README.md"
+      readme_blob: "11dccc6130d915083de55e88472f6f74688082fb"
+    temporal_contract:
+      coordinate: "non-negative integer frame_index only"
+      partition: "source_group_id + timebase + source_clock + normalized_label"
+      ordering: "frame_index then stable record_id"
+      gap_rule: "join adjacent observations when frame delta <= max_gap_frames; default 1"
+      interval: "half-open observed-support envelope [first_frame, last_frame+1); not ground-truth onset/offset"
+      timestamp_conversion: "NOT_PERFORMED; timestamp-only and mixed-coordinate records abstain"
+      preserved: "member record IDs; per-member uncertainty_ms; evidence_refs; parent_record_ids"
+      semantic_truth: "NOT_ESTABLISHED_BY_TEMPORAL_GROUPING"
+    verification:
+      initial_ci:
+        run_id: 49463255497
+        result: "FAIL; one fixture used identical asset digest across distinct source groups; upstream leakage guard correctly failed closed"
+      fixture_correction_commit: "60ebd3af2bd971dffaeda2a0e0f9336508fd41df"
+      final_ci:
+        run_id: 49463393004
+        job_id: 152265797762
+        result: "SUCCESS"
+        repository_tests: "85/85 PASS"
+        focused_tests: "18 TEMP-A tests"
+        compile: "PASS; temporal_grouping.py included"
+        compile_manifest_commit: "8ca4b513cbd3526fbabf136c9fa9e66d81d7cbcf"
+      exact_fetchback: "PASS for source, tests, workflow, README, claim, claim index, knowledge ledger, process ledger, architecture audit, checklist, and handoff"
+      windows: "NOT_RUN"
+      real_private_dataset: "NOT_USED"
+      performance: "NOT_MEASURED"
+      live_game_provider_account: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+    ledgers:
+      knowledge_claim: "OW2-KNOW-006; DEFINITION+DERIVATION+SIMULATION; UNPROMOTED"
+      process_improvement: "PI-2026-12-15-OW2-002; TESTED_SYNTHETICALLY; actual 2 percent allocation NOT_MEASURED"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-006; analytical complexity O(n log n) sort + O(n) scan; overhead NOT_MEASURED"
+    governance:
+      claim_record: "docs/governance/claims/CLAIM-OW2-PAIR-001-D-R2-C96-T6.md"
+      claim_index: "docs/governance/claims/README.md"
+      checklist: "TEMP-A checkpoint and recursive audit plus claim-index supplement appended"
+      checklist_audit: "CHK-AUDIT-2026-12-15-OW2-CYCLE96-TURN6-001 PASS_WITH_OPEN_WORK; Tier 1-3: 66 rows, 23 checked, 43 open; zero missing IDs, duplicate IDs, checked parents with open descendants"
+      handoff: "Updated with CI, audit and claim-index state"
+      shared_queue: "NOT_UPDATED; prior large-file write failure remains; no queue status change asserted"
+      root_footer: "Updated last; exact fetch-back required"
+    process_improvement:
+      target: "2_PERCENT_PER_TURN"
+      actual_allocation: "NOT_MEASURED"
+    safety:
+      private_dataset: "NOT_USED"
+      windows_execution: "NOT_RUN"
+      game_client_provider_account_network_process: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+      training_production_live_validation: "NOT_RUN"
+    limitations:
+      - "Fixed G may merge nearby distinct same-label events or fragment one event."
+      - "Frame-index-only; no clock calibration or frame-rate mapping."
+      - "Observed-support intervals are not semantic ground truth."
+      - "Canonical OW2-PAIR-001.a-g pair acceptance remains open."
+    next_turn:
+      run: 2
+      cycle: 96
+      turn: 7
+      task_id: "OW2-PAIR-001.e"
+      status: "READY_AFTER_NEW_TASK_CLAIM"
+      action: "Build combined f3/f4 adversarial integration tests; test TEMP-A false-merge/fragment boundaries, leakage, ordering, uncertainty and abstention."
