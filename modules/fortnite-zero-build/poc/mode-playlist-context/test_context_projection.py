@@ -6,6 +6,8 @@ from context_projection import project_context
 
 class ContextProjectionTests(unittest.TestCase):
     def call_(self, **kwargs):
+        kwargs.setdefault("evidence_current", True)
+        kwargs.setdefault("evidence_fresh", True)
         return project_context(game_id=21216, **kwargs)
 
     def test_build_mode_zero_confirms(self):
@@ -59,9 +61,16 @@ class ContextProjectionTests(unittest.TestCase):
     def test_wrong_or_coerced_game_id_abstains(self):
         for game_id in (99999, "21216", True, None):
             with self.subTest(game_id=game_id):
-                r = project_context(game_id=game_id, build_mode="Zero")
+                r = project_context(
+                    game_id=game_id, build_mode="Zero",
+                    evidence_current=True, evidence_fresh=True,
+                )
                 self.assertEqual(r.mode_status, "UNKNOWN")
                 self.assertEqual(r.diagnostic, "INVALID_GAME_ID")
+
+    def test_missing_admission_facts_are_not_implicitly_accepted(self):
+        with self.assertRaises(TypeError):
+            project_context(game_id=21216, build_mode="Zero")
 
     def test_stale_or_prior_generation_admission_abstains(self):
         self.assertEqual(self.call_(build_mode="Zero", evidence_current=False).mode_status, "UNKNOWN")
