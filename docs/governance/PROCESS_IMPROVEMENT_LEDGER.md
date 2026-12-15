@@ -418,3 +418,18 @@ Every candidate receives a stable ID and records:
 - **Allocation:** 2% process-improvement target; actual compute/time allocation NOT_MEASURED.
 - **Status:** TESTED_SYNTHETICALLY; proposed reusable fixture convention.
 - **Adoption scope:** Overwatch dataset-audit synthetic tests only; broader adoption requires another independent module example.
+
+
+## PI-2026-12-15-OW2-003 — Counterexample-driven tests for information limits
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 7; OW2-PAIR-001.e.
+- **Category:** TESTING_AND_EVALUATION; SKILLS_AND_AGENT_METHODS.
+- **Source:** Internal TEMP-A code and the 10-test f3/f4 integration suite; exact test commit `b009a1186341a441ac6ad4ad798727005befc793`.
+- **Friction/problem:** A conventional happy-path grouping suite can show that a threshold is implemented consistently while concealing that the observable inputs are insufficient to identify event truth.
+- **Proposed method:** Pair a false-merge scenario and a fragmentation scenario. Give the test author an explicit latent scenario interpretation, but keep that identity unavailable to the grouper; assert the actual deterministic output and its non-claim semantics. This tests the information boundary rather than tuning the threshold against labels the implementation cannot observe.
+- **Mechanism / expected benefit:** Exposes irreducible ambiguity and prevents synthetic test success from being misread as semantic correctness. Metric: both counterexample families remain reproducible and reported without ground-truth claims.
+- **Risks / counterexamples:** Poorly constructed scenarios may not be observationally comparable; an alternative method with independently validated event identity or continuity signals may resolve them. Keep those added signals and their provenance explicit.
+- **Baseline / verification:** Prior TEMP-A tests covered deterministic threshold behavior; new integration tests add adjacent-event false merge and sparse-event fragmentation. GitHub Actions run 49467123752 / job 152278192652 passed 95/95 tests and py_compile. No benchmark or real-data validation.
+- **Status:** PROPOSED; synthetically exercised as a test-design pattern, not accepted as a general performance or accuracy improvement.
+- **Adoption scope:** OW2 f3/f4 evaluation; candidate reusable for other threshold-based event grouping tasks after independent review.
+- **Allocation:** 2% per-turn target; actual compute/time NOT_MEASURED.
