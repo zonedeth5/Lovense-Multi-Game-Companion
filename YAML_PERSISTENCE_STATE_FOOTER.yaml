@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "10"
-  current_step: "Run 2 / Global Cycle 96 / Turn 10 — Stage 3 of 9: mathematical decomposition; OW2-PAIR-001.f"
-  status: "STAGE_3_MATHEMATICAL_DECOMPOSITION_COMPLETE; OW2_KNOW_010_APPENDED; MATCHING_OBJECTIVE_COUNTEREXAMPLE_DERIVED; FIVE_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS_THIS_TURN"
+  turn: "11"
+  current_step: "Run 2 / Global Cycle 96 / Turn 11 — Stage 4 of 9: objective-comparison test design; OW2-PAIR-001.f"
+  status: "STAGE_4_OBJECTIVE_COMPARISON_TEST_DESIGN_COMPLETE; OW2_KNOW_011_APPENDED; EXACT_RATIONAL_COUNTEREXAMPLE_RECHECKED; SIX_ARTIFACTS_FETCHBACK_VERIFIED; NO_CODE_OR_TESTS_EXECUTED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Mathematical decomposition"
+    current_stage: 4
+    current_stage_title: "Objective-comparison test design"
     stage_status: "COMPLETE"
-    stage_position: "3 of 9"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Objective-comparison test design"
+    next_stage: 5
+    next_stage_title: "Adversarial challenge of the comparison design"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -3170,3 +3170,82 @@ parallel_manual_public_evidence_continuation:
       stage: 4
       title: "Objective-comparison test design"
       action: "Construct matched synthetic fixtures for maximum-cardinality, maximum-total-IoU, and lexicographic matching; independently verify the counterexample; do not modify evaluator or select a winner."
+
+
+  run_2_global_cycle_96_turn_11:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-011"
+    stage: "4 of 9"
+    stage_title: "Objective-comparison test design"
+    status: "DESIGN_COMPLETE; NOT_EXECUTED; UNPROMOTED"
+    design_artifact:
+      path: "modules/overwatch-2/experiments/OW2-PAIR-001-F-OBJECTIVE-COMPARISON-TEST-DESIGN-2026-12-15.md"
+      blob: "1779b818d80ff4e33fd4e22a2a32befbd47d9f3b"
+      commit: "af17e0ba4d7793659894a4702c2aff368cfc9ea7"
+    objective_definitions:
+      maximum_cardinality: "Maximize number of admissible one-to-one matches."
+      maximum_total_iou: "Maximize sum of temporal IoU over admissible matches; unmatched vertices permitted."
+      lexicographic: "Maximize cardinality first, then total IoU among maximum-cardinality matchings."
+      common_constraints: "Same thresholded graph; half-open integer frame intervals; exact source_group_id/timebase/source_clock/normalized_label partition; inclusive IoU threshold; unmatched IDs explicit."
+      tie_rule: "Separate final tie rule: lexicographically smallest sorted prediction_id/truth_id pair list."
+    exact_counterexample_recheck:
+      threshold: "1/10"
+      overlaps: "P1-T1=19/21; P1-T2=1/9; P2-T1=1/7; P2-T2=0/ineligible"
+      maximum_cardinality: "2 matches; P1-T2 and P2-T1; total IoU=16/63"
+      maximum_total_iou: "1 match; P1-T1; total IoU=19/21"
+      lexicographic: "2 matches; P1-T2 and P2-T1; total IoU=16/63"
+      method: "Independent exact rational arithmetic; not an executable matcher test."
+    paired_fixture_plan:
+      cases: "Objective separation; equal-objective deterministic tie; inclusive threshold; duplicate predictions; partition isolation; fragmentation/merge; empty/unmatched cases; input-order invariance; matched-only boundary reporting."
+      execution_status: "NOT_RUN"
+      selection_status: "NO_WINNER_SELECTED"
+    claims_and_ledgers:
+      knowledge: "OW2-KNOW-011; UNPROMOTED; NOT_EXECUTED"
+      knowledge_ledger_blob: "2fb385ca89b4acb0fc29ccc3592cfdcf864a60a3"
+      process_improvement: "PI-2026-12-15-OW2-006; PROPOSED"
+      process_ledger_blob: "831d6880fbd3cb65d8136cf8c4aec3015ccf35fb"
+      architecture_audit: "ARCH-AUDIT-2026-12-15-OW2-C96-T11; STATIC_REVIEW"
+      architecture_ledger_blob: "a533586b25c879dc24f6d5dddcc65ba2cf49d9e2"
+      claim_index_blob: "bb74f9f44c06ab14406d31c175014cd23a921cb2"
+      handoff_blob: "db571e6281ce07a69b107aa3980ed302dbb05f43"
+    exact_fetchback:
+      design: "PASS; blob 1779b818d80ff4e33fd4e22a2a32befbd47d9f3b"
+      knowledge_ledger: "PASS; blob 2fb385ca89b4acb0fc29ccc3592cfdcf864a60a3"
+      process_ledger: "PASS; blob 831d6880fbd3cb65d8136cf8c4aec3015ccf35fb"
+      architecture_audit: "PASS; blob a533586b25c879dc24f6d5dddcc65ba2cf49d9e2"
+      handoff: "PASS; blob db571e6281ce07a69b107aa3980ed302dbb05f43"
+      claim_index: "PASS; blob bb74f9f44c06ab14406d31c175014cd23a921cb2"
+      checklist: "PASS; blob 968c6993f1bd9988ee3520d7e8b29fdd3e0c4a65"
+    recursive_checklist_audit:
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T11-001"
+      scope: "Active checkbox tree only; history/per-item records excluded."
+      result: "PASS_WITH_OPEN_WORK"
+      active_rows: 66
+      checked: 23
+      open: 43
+      missing_ids: 0
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+    architecture_overhead:
+      evidence: "STATIC_REVIEW"
+      finding: "No runtime layer, data copy, dependency, polling, or transformation added; alternatives can share one canonical admissible graph."
+      cpu_memory_latency_storage_io_wall_clock: "NOT_MEASURED"
+      disposition: "No architecture change; preserve MC baseline; no objective selected."
+    process_improvement:
+      candidate: "PI-2026-12-15-OW2-006; paired objective comparison on identical thresholded graphs"
+      status: "PROPOSED_NOT_PROMOTED"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    execution_limits:
+      code_changes: "NONE"
+      tests: "NOT_RUN"
+      benchmarks: "NOT_RUN"
+      real_data_or_footage: "NOT_USED"
+      frame_rate_mapping: "UNKNOWN; false-events-per-minute remains NOT_COMPUTED"
+      windows: "NOT_RUN"
+      live_game_provider_account_network: "NOT_ACCESSED"
+      bridge_device_actuation: "NOT_ACCESSED"
+    next_turn:
+      stage: 5
+      title: "Adversarial challenge of the comparison design"
+      action: "Challenge hidden assumptions, tie and unmatched-policy loopholes, threshold sensitivity, and fixture sufficiency. Do not implement or select an objective."
