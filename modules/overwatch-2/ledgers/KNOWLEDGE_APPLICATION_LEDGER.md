@@ -88,3 +88,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Module implication:** Implement a simple fixed-gap baseline only after explicit clock/time-unit contract and deterministic fixture tests; compare sliding-window and tracklet/state-machine alternatives without selecting a winner prematurely.
 - **Adaptation tests:** Acceptance matrix specified in OW2-FEAT-EXP-001-v0.1; tests NOT_RUN this turn.
 - **Status:** UNPROMOTED; design-only.
+
+
+### OW2-KNOW-006 — Frame-index fixed-gap grouping is deterministic only within explicit identity and clock partitions
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 6; OW2-PAIR-001.d TEMP-A.
+- **Claim:** Given structurally valid, provenance-verified, REVIEWED_CONFIRMED observations with stable record IDs, deterministic grouping follows by sorting within (source_group_id, timebase, source_clock, normalized_label), joining adjacent observations when integer frame delta <= G, and emitting the observed-support interval [first_frame, last_frame+1). The interval is not a claim about true event onset/offset.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Implementation:** `tools/dataset-audit/temporal_grouping.py`; 18 focused adversarial tests in `tests/test_temporal_grouping.py`; GitHub Actions run 49463393004 / job 152265797762 passed 85/85 repository tests and py_compile.
+- **Assumptions:** source-group, timebase and source-clock IDs are accurate; frame_index is comparable only within the declared partition; normalized labels are already reviewed and valid.
+- **Counterevidence / limitations:** fixed G can merge separate same-label events or fragment one event; timestamp_ms-only records abstain; no clock calibration, frame-rate conversion, missing-frame interpolation, semantic truth, event-boundary ground truth, real dataset or Windows execution is established.
+- **Falsifiers:** input permutation changes output; records from different source groups/timebases/clocks/labels merge; gap > G joins or gap <= G splits; unknown/unreviewed records enter groups; uncertainty or evidence lineage is lost; output claims semantic truth or converts frames to milliseconds without calibration.
+- **I/P/V/E:** I=repository schemas/validators and TEMP-A source; P=not applicable; V=18 focused tests plus 85/85 repository CI and explicit compile; E=no new external source.
+- **Module implication:** TEMP-A is a synthetic-only baseline for f4; retain candidate boundaries as observed support and compare TEMP-B/C before selecting a production method.
+- **Adaptation tests:** CI exact code commit green; real-data/Windows/performance/live checks NOT_RUN.
+- **Status:** UNPROMOTED; synthetic POC only.
