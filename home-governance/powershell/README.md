@@ -13,14 +13,14 @@ The runner expects these future offline Python entrypoints:
 | Item | Expected entrypoint | Purpose |
 |---|---|---|
 | .a | modules/overwatch-2/tools/dataset-audit/validate_provenance_contract.py | IMPLEMENTED AS DRAFT POC; validates canonical-record shape and synthetic fixtures. |
-| .b | modules/overwatch-2/tools/dataset-audit/validate_source_groups.py | Validator implemented; CLI flags required by shared launcher are not yet implemented, so this launcher is not batch-ready. |
+| .b | modules/overwatch-2/tools/dataset-audit/validate_source_groups.py | IMPLEMENTED AS SYNTHETIC CLI POC; accepts the shared offline flags and writes a JSON report from the bundled fixture. Windows launcher execution remains NOT_RUN. |
 | .c | modules/overwatch-2/tools/dataset-audit/validate_semantic_status.py | IMPLEMENTED AS SYNTHETIC POC; semantic abstention, lineage, and composed .a/.b gate. |
 | .d | modules/overwatch-2/tools/dataset-audit/group_temporal_events.py | Deterministic temporal grouping on synthetic records. |
 | .e | modules/overwatch-2/tools/dataset-audit/run_pair_adversarial_tests.py | Combined leakage, duplicate, missing-label, ordering, boundary, and abstention tests. |
 | .f | modules/overwatch-2/tools/dataset-audit/evaluate_event_metrics.py | Synthetic event-level metrics and raw outputs. |
 | .g | modules/overwatch-2/tools/dataset-audit/audit_pair.py | Recursive pair-level acceptance and artifact audit. |
 
-**Current result:** .a, .b, and .c have offline synthetic validator code. .a and .c expose the CLI contract used by the shared launcher; .b currently lacks that CLI and will fail until repaired. Items .d–.g remain unimplemented and return BLOCKED_NOT_IMPLEMENTED. No launcher has been executed on Windows in this project turn.
+**Current result:** .a, .b, and .c have offline synthetic validator code. .a, .b, and .c expose the CLI contract used by the shared launcher. Items .d–.g remain unimplemented and return BLOCKED_NOT_IMPLEMENTED. No launcher has been executed on Windows in this project turn.
 
 When implemented, each entrypoint must accept --offline --synthetic-only --report-json <path>, return 0 only on pass, nonzero on failure, and write a machine-readable report. The shared helper writes console output and a per-item log under artifacts/offline-checks/. No script may invoke a game, client, provider, bridge, device, network capture, or private dataset.
 
