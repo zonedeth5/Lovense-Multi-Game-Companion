@@ -422,3 +422,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** target-only changes alter inference payload; dependency-linked records cross splits; learned transforms consume validation/test data; or the typed boundaries require lossy/ambiguous mappings or unnecessary runtime hops.
 - **Status:** UNPROMOTED; design/derivation only.
 - **Adaptation:** ADAPT-OW2-025 PROPOSED; adversarial review before implementation.
+
+
+### OW2-KNOW-021 — Synthetic reference-oracle checks operationalize selected canonical I/O invariants, but do not validate a production implementation
+
+- **Origin:** Run 2 / Global Cycle 103 / Overwatch Module Cycle 102 / Turn 5; CANONICAL-FEATURE-IO-001 Stage 4 technical verification.
+- **Claim:** A small deterministic test-only reference oracle can exercise selected canonical feature I/O invariants with hand-authored synthetic records: explicit allowlisted projection and target noninterference; transitive dependency-component split closure and unknown-dependency abstention; train-only fitting; stable Field-ID mapping; explicit versioned unit conversion; distinct unknown/ambiguous/missing/rejected label states; canonical digest stability; and result binding to input/config/runtime identity.
+- **Observed synthetic result:** 14/14 tests failed against an intentionally unimplemented oracle stub (RED); 14/14 passed against the completed reference oracle (GREEN). Two injected regressions—target leakage and fitting across all splits—were detected by their targeted tests.
+- **Evidence class:** SIMULATION + DERIVATION; local synthetic reference-oracle execution. Exact code and raw outputs are retained in the Stage 4 research artifacts.
+- **Scope limitation:** This verifies only the test-only reference oracle against the selected synthetic expectations. It does not validate a machine schema, future production implementation, actual dataset leakage safety, dependency identity completeness/authenticity, source provenance, model quality, runtime reproducibility, Overwatch transfer, or usage permission.
+- **Assumptions:** The selected synthetic records are adequate to exercise the named invariants; their expected values were derived independently from the reference functions.
+- **Falsifiers / next checks:** Nested target metadata leaks into the projection; a transitive or omitted dependency edge allows cross-split records; a transform reads validation/test values; a mapping is guessed by name or loses type/unit/shape; unknown states collapse; or result identity omits an input/algorithm/adapter/config/runtime component.
+- **Status:** UNPROMOTED; Stage 4 synthetic verification only.
+- **Adaptation:** ADAPT-OW2-026 PROPOSED; carry the checked behaviors into a later implementation acceptance suite only after the actual schema and adapter exist.
