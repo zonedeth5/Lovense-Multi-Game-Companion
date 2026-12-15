@@ -13,6 +13,7 @@
 | UVR-2026-12-15-003 | 2026-12-15 | Write one-click PowerShell scripts for each item in the active focus-pair checklist; scripts should be batchable for a later user-run session. | User instruction in this conversation. | OW2-PAIR-001.a–.g; ACTIVE. The scripts must remain offline-only and must not imply they have been run on the user's machine. |
 | UVR-2026-12-15-004 | 2026-12-15 | Create a home governance folder and put the YAML persistence footer in it. | User instruction in this conversation. | home-governance/; ACTIVE. The root footer remains canonical; folder copy is a full mirror. |
 | UVR-2026-12-15-005 | 2026-12-15 | Output the YAML persistence footer every turn. | User instruction in this conversation. | Chat reports and repository state; ACTIVE. |
+| UVR-2026-12-15-006 | 2026-12-15 | Continue autonomously with all work possible without further user input; build the app through offline simulations/toy implementations, expand feature coverage, and identify actionable bridge candidates. | User instruction: “Do everything possible you can do without the user input build the entire app on repeated simulation or build toy versions…” | Offline development and candidate exploration; does not override protected governance, policy, consent, live-operation, or device-safety gates. ACTIVE. |
 
 ## Existing user-approved repository requirements (source-backed; not newly confirmed in this chat)
 
@@ -25,6 +26,8 @@
 | UVR-REPO-005 | Keep private data private; use synthetic fixtures for this contract task unless the user separately supplies and authorizes real data. | STATE_CONSTITUTION.md Sections 8 and 12; current focus-pair handoff. | USER_APPROVED_REPO_GOVERNANCE |
 
 ## Proposals and assumptions — not user-verified
+
+- The user authorized broad autonomous offline/toy development; this does not authorize live game/provider/account access, device actuation, policy bypass, or promotion of synthetic evidence to empirical status.
 
 - The detailed field names, enum values, and JSON Schema shape in PROVENANCE_LABEL_RECORD_CONTRACT_DESIGN_v0.1.0.md are agent-proposed design details pending user review.
 - PowerShell entrypoint filenames are proposed local conventions. They are not implementation evidence; missing entrypoints intentionally report BLOCKED.
