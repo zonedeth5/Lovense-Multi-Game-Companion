@@ -201,3 +201,11 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Transfer boundary:** Continue using public official docs for documented semantics; do not treat UEFN island state/phase concepts or general EOS session examples as Fortnite Battle Royale provider contracts without an explicit mapping source.
 - **Evidence:** EXTERNAL official documentation + bounded GitHub search OBSERVATION. No repository permission audit, license review, private-source inspection, code changes, provider/runtime tests, or live validation.
 - **Related process candidate:** docs/governance/PROCESS_IMPROVEMENT_LEDGER.md, PI-2026-12-14-002. Status PROPOSED.
+
+## 2026-12-14 — Epic / Overwolf lifecycle and context crosswalk
+
+- **Record:** FTNZB-PAIR-001.b; [FTNZB-PAIR-001-B-EPIC-OVERWOLF-CROSSWALK-2026-12-14.md](FTNZB-PAIR-001-B-EPIC-OVERWOLF-CROSSWALK-2026-12-14.md).
+- **Finding:** Epic's inspected game-state/phase material is UEFN/island documentation and does not establish a one-to-one mapping to the Fortnite BR Overwolf GEP contract. GEP's own game_info.phase, matchStart/matchEnd, build_mode, and exact match.match_info.mode values retain provider-specific meanings.
+- **Classification:** GEP event/field existence VERIFIED from the inventoried provider contract; phase concept overlap PARTIAL; broad game-state, playlist, and Epic-to-GEP semantic equivalence UNKNOWN.
+- **Adapter rule:** No Epic enum translation or cross-provider normalization without exact source-backed equivalence. GEP matchStart/matchEnd remain lifecycle inputs; phase/ranked remain context only. Context must be admitted by the authoritative lifecycle model and bound to current provider generation plus local match epoch.
+- **Limits:** No live GEP, Fortnite client, account, bridge, device, policy, or rights validation. Current runtime support and live delivery remain NOT_RUN / UNKNOWN; rights UNKNOWN / DEFERRED.
