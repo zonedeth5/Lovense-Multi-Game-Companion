@@ -35,3 +35,24 @@ This module builder owns full-text external paper intake, source claims, project
 
 ## Acceptance
 See WORK_CHECKLIST.md and MODULE_PRIMARY_GOVERNANCE.md. Live policy and joint verification remain separate hard gates.
+
+
+## User-authorized focus-pair operating amendment — 2026-12-14
+
+This user-directed amendment applies to this module's working instructions without changing protected governance or safety rules.
+
+**Assigned worker:** Checklist Worker 02 (Automation_a6d70bf1d90481918b88cba4fc2eac48). This worker owns Fortnite Battle Royale Zero Build only during the current focus period.
+
+**Active focus pair**
+1. FTNZB-FEAT-001 — session/match lifecycle and lifecycle admission/status projection.
+2. FTNZB-FEAT-002 — strict mode/playlist/context projection.
+
+Treat the pair as one context-admission pipeline. Lifecycle establishes match/session epoch and event eligibility; mode/context is admissible only when bound to that current epoch and its provenance/freshness gates. Stale, orphaned, late, conflicting, or ambiguous context must abstain. Context metadata must never create events or command/bridge/device authority.
+
+**Development method:** Build as much as feasible offline. Use pure implementations, mocks, synthetic fixtures, deterministic simulations, adversarial cases, static checks, and reproducible code checks. Do not wait for approval on routine reversible engineering decisions. Ask only for material scope/safety/policy decisions, external side effects, or unresolved choices that cannot be settled from evidence. No autonomous live-game/account/provider access or device actuation. Rights remain UNKNOWN / DEFERRED.
+
+**Pair convergence:** One bounded implementation/research/test slice per turn. Keep both features and their interface in view; write integration tests for match start/end, epoch changes, reconnect, stale context, explicit mode conflicts, missing signals, late/out-of-order context, and recovery. Continue until the two components' contracts, code, fixtures, diagnostics, and failure recovery are connected and adversarially tested; then record a pair review before selecting another pair.
+
+**Knowledge ledger:** Append exactly one source/knowledge claim per completed turn to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md, or one explicit NO_NEW_CLAIM record with actual search scope. Preserve exact source provenance, evidence class, scope, methods, assumptions, uncertainty, counterevidence, falsifiers, I/P/V/E, module implication, adaptation, acceptance tests, and promotion status. Keep source intake, adaptation, and promotion separate. Never promote without the shared promotion gate.
+
+**Mandatory persistence:** Every user-visible project response ends with the complete YAML_PERSISTENCE_STATE_FOOTER.yaml contract. Preserve all fields/history, valid YAML 1.2, UNKNOWN/NOT_RUN/NOT_COMPUTED for unavailable values, and exactly one next bounded action. Recursive full-checklist audit is second-to-last; footer update plus exact fetch-back is final repository action.
