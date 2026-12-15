@@ -198,3 +198,18 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — state extraction and task claim only. No code, tests, CI, or real-data operation in this stage.
 - **Evidence basis:** Current blocker register and canonical checklist/pointer records fetched from `community-development`; source/semantic/grouping implementations and focused tests inspected.
 - **Reviewed before work:** YES.
+
+## Canonical pointer — CANONICAL-FEATURE-IO-001
+
+| Canonical issue ID | Pointer ID | Scope | Required blockers | Read targets | Default gate |
+|---|---|---|---|---|---|
+| CANONICAL-FEATURE-IO-001 | OW2-PTR-CANONICAL-FEATURE-IO-001 | One-feature-at-a-time canonical feature record, dataset manifest mapping, and one representative algorithm translation adapter | OW2-BLK-001 through OW2-BLK-006 reviewed; relevance per bounded stage | BLOCKER_REGISTER.md; TASK_HANDOFF.md; SINGLE_FEATURE_IO_OPERATING_STANDARD_v0.1.md; AGENT_INSTRUCTIONS.md single-feature amendment; KNOWLEDGE_APPLICATION_LEDGER.md; source/research note | PROCEED_WITH_LIMITS for offline schema/interoperability research and design; HOLD implementation until Stage 3/4 contracts and applicable approval gates; HOLD all real/private data, training, and Colab work until exact authorization and connected controller are verified |
+
+### Preflight receipt — CANONICAL-FEATURE-IO-001 / Run 2 Global Cycle 102 Turn 3
+
+- **Pointer:** OW2-PTR-CANONICAL-FEATURE-IO-001 (new mapping; added after the task was identified in the Turn 2 handoff).
+- **Branch head:** UNKNOWN; current branch ref is confirmed as community-development, but the connector did not expose its head SHA. The root footer, handoff, standard, instructions, blocker register, and knowledge ledger were fetched from that branch immediately before this stage's project-specific synthesis.
+- **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate MatchingGraphInputBoundary approval); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script result); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution evidence); BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS future real/private data, annotation truth, training, empirical transfer, and production claims; NOT_BLOCKING this external-schema research-only stage.
+- **Decision:** PROCEED_WITH_LIMITS — inspect external standards and derive testable requirements only. No schema implementation, tests, CI, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Timing disclosure:** Initial external source discovery began before the new issue pointer was registered. The pointer and this full blocker review were added before project-specific adaptation and repository mutation; this is a recorded process deviation, not represented as a pre-search receipt.
+- **Reviewed before project-specific adaptation:** YES. **Reviewed before initial external source discovery:** NO.
