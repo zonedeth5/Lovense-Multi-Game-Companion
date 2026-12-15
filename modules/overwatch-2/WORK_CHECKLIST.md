@@ -568,3 +568,14 @@ Pair-level acceptance is conjunctive:
 - **Architecture:** ARCH-AUDIT-2026-12-15-OW2-C96-T12; validate/canonicalize one shared graph before objective solvers; no production refactor.
 - **Next:** Stage 6 technical verification; repair and execute only the isolated exact-rational oracle. Keep production evaluator unchanged. MC remains current baseline by existing contract only; no objective winner selected.
 
+## Recursive focus-pair checklist audit — CHK-AUDIT-2026-12-15-OW2-C96-T12
+
+- **Timing:** Second-to-last project action before root/home persistence-footer synchronization.
+- **Scope:** Active Tier 1–3 checkbox tree, ending before Per-item record/history; historical execution records and prior audits excluded.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 66 active checkbox rows; 23 checked; 43 open.
+- **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Disposition:** Module remains NOT_COMPLETE. No checkbox was marked complete by this audit.
+- **Stage state:** Stage 5 adversarial review is complete as static analysis only. Stage 6 technical verification is next; the isolated oracle still needs bounded input-contract repairs and exact artifact execution. Production evaluator unchanged.
+- **Limitations:** Static checklist structure audit only; does not validate artifact semantics, code execution, external evidence, game/provider authorization, or production behavior.
+
