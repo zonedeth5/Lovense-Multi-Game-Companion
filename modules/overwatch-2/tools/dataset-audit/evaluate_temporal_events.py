@@ -147,7 +147,8 @@ def evaluate_temporal_events(grouping_report: dict, ground_truth_events: list,
     eligible = grouping_report.get("eligible_observations_grouped")
     if (isinstance(records_checked, bool) or not isinstance(records_checked, int) or records_checked < 0
             or isinstance(eligible, bool) or not isinstance(eligible, int) or eligible < 0
-            or eligible > records_checked or len(raw_abstentions) > records_checked):
+            or eligible > records_checked or len(raw_abstentions) > records_checked
+            or eligible + len(raw_abstentions) != records_checked):
         raise ValueError("grouping report has invalid observation coverage counts")
     coverage = eligible / records_checked if records_checked else None
     abstention_rate = len(raw_abstentions) / records_checked if records_checked else None
