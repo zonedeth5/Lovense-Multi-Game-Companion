@@ -363,3 +363,18 @@ Every candidate receives a stable ID and records:
 - **Evaluation:** Proposed reusable method. No A/B timing comparison or independent repository-permission audit performed.
 - **Status:** PROPOSED; no process-performance gain or cross-project adoption claimed.
 - **Adoption scope:** Current Fortnite source-intake task; candidate for cross-module reuse after one independent successful/failed access-discovery comparison.
+
+### PI-2026-12-14-003 — Require a semantic crosswalk and canonical-state binding before adapter composition
+
+- **Category:** ARCHITECTURE_AND_DESIGN_PATTERNS; TESTING_AND_EVALUATION; DOCUMENTATION_AND_REUSE.
+- **Origin:** Run 2 / Global Cycle 95 / Turn 2; Fortnite lifecycle + mode/context focus pair.
+- **Repository-only inputs:** Existing Epic game-state/phase intake and FTNZB-KNOW-003 scope limits; Overwolf Fortnite GEP source register; provider lifecycle contract; session/match lifecycle contract and reference model; mode/context design; existing epoch-binding POC and tests. No external process research was used for this process entry.
+- **Observed friction/risk:** Similar labels across product documentation and provider contracts can invite unsupported enum mapping. A second risk is passing copied lifecycle generation, active epoch, and eligibility values separately from the lifecycle owner, allowing caller-side drift.
+- **Reusable method:** (1) Build a field-by-field crosswalk before adapter code; classify each relation VERIFIED, PARTIAL, UNKNOWN, or CONTRADICTED. (2) Record product scope and provider/version caveats. (3) Keep unmatched semantics provider-specific; unknown mappings abstain. (4) At composition boundaries, read lifecycle authority from its canonical model rather than accepting caller-copied state facts. (5) Add independent mismatch tests for generation, epoch, mode, reconnect, and ended state.
+- **Mechanism:** A crosswalk blocks accidental semantic coercion; canonical-state reads reduce duplicated mutable facts; adversarial fixtures demonstrate which independent identity dimension caused rejection.
+- **Expected benefit:** Fewer false cross-provider mappings and fewer stale-context admissions caused by duplicated lifecycle snapshots. No performance or correctness gain is claimed beyond the tested synthetic cases.
+- **Metrics:** unsupported mapping count; caller-copied lifecycle fields at adapter boundaries; rejection correctness under generation/epoch mutation; test maintenance burden; p50/p95 projection latency once a runtime baseline exists.
+- **Risks/falsifiers:** Direct model reads may require synchronization under concurrency; an immutable, atomically captured admission snapshot could be equally safe. Crosswalk statuses can become stale as provider documentation evolves.
+- **Evaluation:** PROPOSED_FOR_EVALUATION. This turn's direct-binding wrapper passed 7/7 synthetic tests; repeated/concurrent tests, mutation tests, production integration, and performance measurement NOT_RUN.
+- **Allocation:** 2% of per-turn compute is the user-directed process-improvement target. Actual compute consumption is NOT_MEASURED. The process entry uses only the repository materials listed above.
+- **Adoption scope:** Fortnite POC only; cross-module adoption requires a separate provider-specific review.
