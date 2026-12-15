@@ -9,3 +9,15 @@
 - **Evidence policy:** DEFINITION / DERIVATION / SIMULATION allowed, separately classified; no synthetic-to-empirical promotion.
 - **Safety:** no game/client/provider/account/network/process access, private data, bridge, device, training, production integration or live validation.
 - **Status:** CLAIMED; synthetic-only implementation slice.
+
+
+## Disposition — Run 2 / Global Cycle 96 / Turn 6
+
+- **Status:** IMPLEMENTED_AND_SYNTHETICALLY_CHECKED; pair-level acceptance remains OPEN.
+- **Artifacts:** `modules/overwatch-2/tools/dataset-audit/temporal_grouping.py`; `tests/test_temporal_grouping.py`; workflow compile list updated.
+- **Contract:** frame_index-only coordinate; partition by source_group_id + timebase + source_clock + normalized_label; join adjacent observations when frame delta <= max_gap_frames; half-open observed-support interval [first_frame, last_frame+1); deterministic record ordering and group IDs; preserve member uncertainty/evidence/parent lineage; abstain for unreviewed/unknown or unsupported timestamp/mixed coordinates; no ms conversion or semantic truth inference.
+- **TDD:** first CI run 49463255497 failed one intended partition test because the test helper reused a SHA-256 asset digest across two source groups; this correctly triggered the upstream leakage validator. Test fixture corrected to use SHA-256(record_id) and rerun passed.
+- **CI:** run 49463393004 / job 152265797762 SUCCESS; 85/85 repository tests PASS; explicit py_compile includes temporal_grouping.py and tests/*.py. Exact tested code/test commits: temporal tool d1eeda2e6e779a8a4f20bb2cd7785d6eca06302d; test fixture correction 60ebd3af2bd971dffaeda2a0e0f9336508fd41df; CI compile-list commit 8ca4b513cbd3526fbabf136c9fa9e66d81d7cbcf.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION; all tests synthetic. No empirical event-boundary accuracy, real-data behavior, Windows execution, performance or live integration established.
+- **Limits:** frame-index-only v0.1; timestamp_ms-only observations abstain; source clocks/timebases must already be correctly attributed; no calibration or frame-rate conversion; intervals are observed-support envelopes, not inferred ground-truth onset/offset.
+- **Next:** evaluate TEMP-A adversarial coverage and compare TEMP-B/C only after review; then pair-level integration and metrics.
