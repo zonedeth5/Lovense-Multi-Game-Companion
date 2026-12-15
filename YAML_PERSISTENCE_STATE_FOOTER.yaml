@@ -119,10 +119,11 @@ yaml_persistence_state_footer:
       design_commit: "09d099bc7e224378bdaf0820b9758c63c12f4e25"
       plan_commit: "263dcf43d974b6ae49d427cb5381de366e652599"
       queue_commit: "8d07cd0762ac835c019bd806782c87f066df10dd"
-      handoff_commit: "f31218cb05d14bf432a2818ea8d64dff69588fa2"
+      handoff_commit: "543d10b2a5cb7b726e16a044faabd359b60eb44d"
+      architecture_audit_commit: "25dfe74efa7e9b703b92649c8747a081853994e7"
       design_blob: "148272a5264e8eb0fa9c6a24075b2a1eef67c337"
       plan_blob: "1c389ed0656859000428e9c78b00362f4e7885a3"
-      handoff_blob: "f4ff03c7cc9dde9e11f7e9a1cb0aa0ca8fc7cbbb"
+      handoff_blob: "7fc63e89600d26a85a1e73335378bd133aa72a14"
     checklist_audit:
       id: "NOT_RUN"
       result: "NOT_APPLICABLE; no implementation checklist audited in this design turn"
