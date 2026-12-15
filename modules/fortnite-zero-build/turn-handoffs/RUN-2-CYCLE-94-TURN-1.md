@@ -43,3 +43,5 @@ No live provider/game/account/network/bridge/UI/device test. No production call-
 ## Next turn
 
 `FTNZB-PAIR-001.b`: wire the pure epoch binding gate into the context projection call path, preserving existing mode-authority precedence and output schema; then add match-end, ambiguity, gap, and restart rejection cases. Do not mark the pair or feature parents complete.
+
+- **Dependency identity correction:** integration tests were rerun against the exact repository lifecycle-model source; local Git blob SHA-1 matched `fe1069478b8b6390baaecafbb26a4a37e5a63e4e`. Final rerun: 12/12 PASS; bytecode compilation PASS.
