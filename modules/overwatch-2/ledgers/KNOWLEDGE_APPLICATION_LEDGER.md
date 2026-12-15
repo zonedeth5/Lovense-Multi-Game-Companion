@@ -152,3 +152,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **I/P/V/E:** I=full-text publisher article and correction record; P=structural mapping only; V=NOT_RUN for OW2; E=published IJCV article. No local replication, implementation, or tests in this stage.
 - **Adaptation tests:** Stage 4 should test duplicate detections, competing overlaps, event fragmentation/merging, unmatched boundaries, and source-partition isolation using authored synthetic fixtures. Stage 3 should compare maximum-cardinality-then-IoU with pure IoU maximization on counterexample graphs.
 - **Status:** SOURCE_REVIEWED; UNPROMOTED; PROJECT_TRANSFER_UNVERIFIED.
+
+### OW2-KNOW-009 — Event metrics require explicit one-to-one matching and coordinate-aware denominators
+
+- **Origin:** Run 2 / Global Cycle 96 / Turn 8; manual parallel implementation of OW2-PAIR-001.f.
+- **Claim:** Event-level precision/recall/F1 require a declared one-to-one event matching rule and explicit interval-overlap threshold. Observation admission coverage is a separate quantity from event correctness. Frame-based false-event counts cannot be converted to false-events-per-minute without a verified frame-rate/timebase mapping.
+- **Evidence class:** DEFINITION + DERIVATION + SIMULATION.
+- **Method:** Implemented a deterministic maximum-cardinality bipartite matcher constrained by exact source-group, timebase, source-clock, and normalized-label partitions. Candidate edges must meet a temporal-IoU threshold; stable ID ordering resolves ties. Synthetic tests include a case where augmenting-path maximum-cardinality matching finds two valid matches where a greedy highest-IoU edge would strand one prediction.
+- **Metric contract:** Report TP/FP/FN, precision/recall/F1, mean temporal IoU, absolute onset/offset frame error, unmatched IDs, observation coverage, abstention ratio, and raw predictions/truth. Empty denominators remain explicitly undefined. False-events-per-minute is NOT_COMPUTED without verified frame-rate mapping.
+- **Assumptions:** Synthetic truth intervals are author-defined and exact only within the test fixture. The matching objective maximizes match count subject to the IoU threshold; it does not maximize the total IoU sum.
+- **Counterevidence / limitations:** Other valid matching objectives may yield different pair-level boundary errors when several predictions overlap several truths. Real annotation agreement, event semantics, timebase calibration, frame rate, and real-data performance remain unknown.
+- **Falsifiers:** Independent reference evaluation shows the chosen matching objective biases event scores materially relative to a preregistered alternative; or a verified common timebase enables a validated duration-normalized metric.
+- **I/P/V/E:** I=TEMP-A groups plus explicit synthetic reference intervals; P=interval IoU and maximum-cardinality matching; V=GitHub Actions run 49467984039 / job 152281010929 SUCCESS, 107/107 tests PASS, py_compile PASS; E=no new external source.
+- **Artifacts:** `tools/dataset-audit/evaluate_temporal_events.py`; `tools/dataset-audit/tests/test_temporal_event_evaluation.py`; evaluator source and tests committed on `community-development`.
+- **Module implication:** Preserve event-level matching policy and metric definitions alongside raw outputs; do not compare TEMP-B/C using inconsistent matching or denominator rules. Keep this evaluator unpromoted pending the required orthogonal-concept review and matched-method comparison.
+- **Status:** UNPROMOTED; synthetic evaluator only. This manual implementation ran in parallel with the nine-stage Turn 8 governance process and does not complete its Stage 2 requirement.
+
