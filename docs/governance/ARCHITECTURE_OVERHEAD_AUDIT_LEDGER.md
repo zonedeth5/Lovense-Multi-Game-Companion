@@ -967,3 +967,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
 - **Disposition:** Structural integrity passes. Module remains NOT_COMPLETE; 33 active tasks remain open. No task marked complete by this audit.
 - **Limitations:** Static text/ID audit only; does not validate artifact semantics, runtime behavior, source truth, policy clearance, or test execution.
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T12 — Adversarial review of matching comparison inputs
+
+- **Timing:** Run 2 / Global Cycle 96 / Turn 12; Stage 5 of 9.
+- **Pipeline reviewed:** source-group and label partitions (.a–.c) → TEMP-A intervals (.d) → event evaluator (.f) → shared admissible graph → MC/MT/LC comparison oracle.
+- **Static findings:** The Stage 4 design has the right shared-graph structure but does not yet test stable ID uniqueness/canonical ties. The isolated oracle uses positional indices and its truthiness-based partition defaults can mask an explicitly empty partition list. Threshold domain and partition-array cardinality/type validation are not specified.
+- **Architecture disposition:** Keep all matching solvers behind an isolated reference interface; validate and canonicalize graph inputs once before objective-specific solving; do not duplicate source normalization in each solver. This is a proposed design constraint, not an implemented refactor.
+- **Overhead:** One validation boundary may reduce repeated checks across three solvers, but may also add maintenance cost. CPU, memory, p50/p95, latency, wall-clock and audit-time effects NOT_MEASURED.
+- **Risk:** If each solver independently normalizes IDs/partitions, graph divergence can invalidate comparison. If a single helper silently defaults malformed arrays, all solvers can share the same corrupted graph.
+- **Evidence:** STATIC_REVIEW + DERIVATION only; no code or tests run.
+- **Next:** Stage 6 technical verification should first repair and execute the isolated oracle's input validation and canonical tie contract; preserve the production evaluator and raw baseline.
+
