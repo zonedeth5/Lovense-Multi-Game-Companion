@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "18"
-  current_step: "Run 2 / Global Cycle 96 / Turn 18 — Stage 8 of 9: revised architecture design approved; module goal locked"
-  status: "STAGE_8_DESIGN_APPROVED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; IMPLEMENTATION_PLAN_PENDING; NO_IMPLEMENTATION; PRODUCTION_UNCHANGED"
+  turn: "19"
+  current_step: "Run 2 / Global Cycle 96 / Turn 19 — Stage 8 of 9: MatchingGraphInputBoundary implementation plan written; awaiting user review"
+  status: "STAGE_8_PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; MODULE_GOAL_IMMUTABLE_UNTIL_MODULE_COMPLETION; PRODUCTION_UNCHANGED"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Architecture adaptation"
-    stage_status: "DESIGN_APPROVED; IMPLEMENTATION_PLANNING_PENDING"
+    stage_status: "PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Architecture adaptation — write and review the bounded implementation plan"
+    next_stage_title: "Architecture adaptation — user review and approval of the bounded implementation plan"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -3293,9 +3293,9 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
     bridge_device_actuation: "NOT_ACCESSED"
     performance: "NOT_MEASURED"
   next_turn:
-    stage: 5
-    title: "Adversarial challenge of the comparison design"
-    action: "Challenge hidden assumptions, tie and unmatched-policy loopholes, threshold sensitivity, and fixture sufficiency. No production implementation or objective winner selection."
+    stage: 8
+    title: "Architecture adaptation — user review and plan approval"
+    action: "Review docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. Approve or request revisions; do not implement before explicit approval."
 
   run_2_global_cycle_96_turn_12:
     task_id: "OW2-PAIR-001.f"
@@ -3517,3 +3517,69 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       stage: 8
       title: "Architecture adaptation — bounded implementation planning"
       action: "Create a task-sized implementation plan for the approved oracle-local boundary; do not implement until the plan is reviewed and authorized."
+
+  run_2_global_cycle_96_turn_19:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "NO_NEW_CLAIM"
+    stage: "8 of 9 — Architecture adaptation; bounded implementation planning"
+    status: "PLAN_WRITTEN; USER_REVIEW_PENDING; IMPLEMENTATION_NOT_STARTED; PRODUCTION_UNCHANGED"
+    plan:
+      path: "docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md"
+      commit: "32f1d410a18f5da485c4f79ff15d3e766f7ffc70"
+      blob: "b08e9df810adddb0102205391df91a8615fa799d"
+      status: "EXACT_FETCHBACK_VERIFIED"
+      skill: "skills://plugins/superpowers/writing-plans/skill.md"
+      decomposition: "Task 1 immutable graph boundary; Task 2 shared graph across MC/MT/LC; Task 3 size guard, adversarial determinism tests, raw results"
+    adaptation:
+      id: "ADAPT-OW2-018"
+      commit: "aaa9687425fb3959c02622fbc0a628766c5b4f39"
+      blob: "569c7ea204c7ac64a7eeb89f396c27bf715eecd8"
+      status: "USER_APPROVED_DESIGN; PLAN_WRITTEN; IMPLEMENTATION_NOT_STARTED"
+    knowledge:
+      disposition: "NO_NEW_CLAIM"
+      ledger_commit: "f21456d851509234a619fad554a59dd694b03ee5"
+      ledger_blob: "fc4610de6e2e96d78e9e8cb0e0c96193db953f6a"
+      prior_claim: "OW2-KNOW-013 remains QUALIFIED / UNPROMOTED / NO_EMPIRICAL_VALIDATION"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T19"
+      commit: "af843f61697b33e43dcf0ebacd71d20cf4d3dc5e"
+      blob: "3e67fe19eae607d3760319bc7ecee259ae428e37"
+      status: "STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+    queue:
+      commit: "e176b68770c5a4228ffde211b5ad88f2b08ac8d4"
+      blob: "56ec688aa77feb6be9530f0215ad80096bb6e7ef"
+      task_status: "CLAIMED; IMPLEMENTATION_NOT_STARTED"
+    handoff:
+      commit: "1be78e4b3fc92e7833c0e4f2d73ad49c628e2c5b"
+      blob: "1a769098310465676466155bcf0527cccefa19fd"
+    checklist:
+      checkpoint_commit: "a6178b966b353cba8431df5c63bc9ab6c8b8aba6"
+      checkpoint_blob: "0d6eec986d1a66a39bd3ca03dece180e18a06b89"
+      recursive_audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T19"
+      recursive_audit_commit: "727869cadfdefb6031d1efa2a0202a5cd825ca5c"
+      final_blob: "1ba22dbe6d54cf3842371e0c5adab96e355af867"
+      result: "PASS_WITH_OPEN_WORK; 45 active rows; 12 checked; 33 open; 0 duplicate IDs; 0 missing IDs; 0 orphan children; 0 checked parents with open descendants"
+    execution:
+      implementation: "NOT_STARTED"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      production_evaluator: "UNCHANGED"
+      objective_winner: "NONE_SELECTED"
+      runtime_overhead: "NOT_MEASURED"
+      live_game_provider_account_network_bridge_device_training: "NOT_USED_OR_ACCESSED"
+    proposed_limit:
+      prediction_nodes: 6
+      truth_nodes: 6
+      maximum_partial_matchings: 13327
+      status: "PLAN_LEVEL_PROPOSAL; USER_REVIEW_REQUIRED; NOT_A_MEASURED_RUNTIME_BOUND"
+    goal_immutability:
+      status: "ACTIVE"
+      expires: "MOD-OW2 module completion"
+      changes_before_expiry: "PROHIBITED absent new explicit user authorization"
+      user_prompt_at_expiry: "Ask whether to retain or revise the goal"
+    rights_policy: "UNKNOWN / DEFERRED; no clearance or live-use permission inferred"
+    next_turn:
+      stage: 8
+      title: "Architecture adaptation — user review and plan approval"
+      action: "Review docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. Approve or request revisions; do not implement before explicit approval."
