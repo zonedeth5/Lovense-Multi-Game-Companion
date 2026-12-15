@@ -161,3 +161,13 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Finding:** more information is not universally better; transparency trades decision quality against workload and depends on context. Authors identify model-independence assumptions and ecological-validity limits.
 - **Use:** informs concise, explicit status/reason/recovery text. No trust/workload inference or adaptive transparency controller is transferred to this module.
 - **Evidence:** EXTERNAL full-text intake; project adaptation is separate DERIVATION/PROPOSED. No promotion.
+
+## 2026-12-14 — Mode, playlist, and map context field inventory
+
+- **Record:** [FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md](FTNZB-FEAT-002-CONTEXT-FIELD-INVENTORY-2026-12-14.md), child FTNZB-FEAT-002.a.
+- **Primary external sources:** Overwolf Developers, [Fortnite — Supported Game Events](https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/fortnite/) and [Electron GEP Overview](https://dev.overwolf.com/ow-electron/reference/Overwolf-electron-APIs/gep/Overview/), both retrieved 2026-12-14. The Fortnite page is dynamic and exposes no immutable revision.
+- **Source facts:** game_info.build_mode documents Zero / Build since GEP 298.0; match.match_info.mode includes exact no-build playlist examples but the provider warns playlist values rotate; game_info.phase, game_info.game_type, title_mnemonic, is_ranked, and map fields provide optional descriptive context, not authoritative mode proof. creative_map is Creative-oriented. Provider examples do not establish current Zero Build Battle Royale map availability.
+- **Project handling:** reuse existing ARCH-004 mode precedence/allowlist; retain optional fields as context-only; exclude identifiers, roster/player/party data, spatial/tactical fields, free text, and Creative-only metadata; unknown/stale/conflicting mode evidence abstains.
+- **Evidence:** EXTERNAL provider documentation + OBSERVATION of the dated project catalog mirror + DERIVATION of source authority/privacy boundaries. No runtime subscription, payload capture, or BR map availability observation.
+- **Literature:** bounded arXiv search found no relevant full-text paper that can establish these provider-specific API field semantics; no literature claim or adaptation was added.
+- **Status:** source inventory complete; implementation, UI, provider/runtime, policy, and live validation NOT_RUN. Rights UNKNOWN / DEFERRED.
