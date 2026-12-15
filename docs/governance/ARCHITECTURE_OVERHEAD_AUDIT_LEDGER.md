@@ -989,3 +989,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Mitigation proposal:** Introduce worker-scoped claims or a short-lived lease/serialization token for shared task IDs; keep separate artifacts until a serialized reconciliation pass. No governance core or scheduler settings changed.
 - **Overhead:** Static audit only; lock contention, latency, and runtime costs NOT_MEASURED.
 - **Disposition:** Preserve both Stage 4 approaches; no production matcher change or objective selection.
+
+## CHK-AUDIT-2026-12-15-OW2-C96-T11-RECONCILED — Final recursive active-checklist audit
+
+- **Timing:** Final recursive checklist audit before root footer synchronization; Run 2 / Global Cycle 96 / Turn 11.
+- **Scope:** Primary checklist tree from file start through the line before "Per-item record"; excludes historical execution logs and audit records.
+- **Source:** Latest fetched modules/overwatch-2/WORK_CHECKLIST.md blob adee59bb1218b9455ec063214d14bfa21bc268fd.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Counts:** 45 primary checkbox rows; 12 checked; 33 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Reconciliation:** A concurrent footer entry reported 66 rows / 23 checked / 43 open under a scope labelled "Tier 1 through Tier 3 primary checklist". That count does not match the current primary checklist region defined above. Preserve the earlier record, but treat this reconciled count as authoritative for the explicitly bounded primary checkbox region until the differing scope is explained.
+- **Disposition:** Module remains NOT_COMPLETE. No checklist status changed.
+- **Limitations:** Static structural audit only; does not validate artifact semantics, runtime behavior, source truth, policy clearance, or test execution.
