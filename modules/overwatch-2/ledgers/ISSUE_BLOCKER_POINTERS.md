@@ -61,3 +61,21 @@ issue_preflight:
 ## Maintenance
 
 Update this registry additively when issues or blocker relationships change. Preserve prior mappings and receipts. Revalidate the mapping against the latest blocker register at each turn-open preflight. A pointer is a navigation and enforcement contract, not proof that the underlying blocker is resolved.
+
+
+## Preflight receipt — OW2-PAIR-001.f / Turn 24
+
+- **Pointer:** OW2-PTR-PAIR-001-F.
+- **Branch head reviewed:** 4d22f0f8a0f237a082ff9252a6d0db4003bf51c6.
+- **Review timing:** Before Turn 24 blocker investigation.
+- **Blockers reviewed against the current register:**
+  - OW2-BLK-001 — USER_DECISION_PENDING; CONSTRAINS implementation-plan execution; not blocking this traceability-only review. Evidence checked: corrected plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8 and blocker register row.
+  - OW2-BLK-002 — USER_DECISION_PENDING; CONSTRAINS exhaustive-search implementation; not blocking this traceability-only review. Evidence checked: blocker register row and plan review focus.
+  - OW2-BLK-003 — OPEN; BLOCKS claims that prerequisite traceability is reconciled; selected blocker for this bounded turn. Evidence checked: blocker register row and canonical checklist rows OW2-PAIR-001.c/.d/.e.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT to the prerequisite-chain reconciliation; no script execution claim will be made. Evidence checked: blocker register row and user-reported execution limitation in handoff.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; CONSTRAINS committed matching-oracle test claims; not blocking static prerequisite traceability. Evidence checked: blocker register row and current plan/test gate.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; CONSTRAINS real-data, annotation-truth, and empirical claims; synthetic-only evidence boundary retained. Evidence checked: blocker register row and canonical checklist acceptance constraints.
+- **Decision:** PROCEED_WITH_LIMITS.
+- **Permitted scope:** Static artifact/lineage reconciliation only; one blocker, OW2-BLK-003.
+- **Prohibited inference:** No canonical checkbox closure, no empirical/real-data acceptance, no implementation or test claims beyond cited records.
+- **Reviewed before work:** YES.
