@@ -1191,3 +1191,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk/limitation:** The Python truth-table check is a model-level check, not a PowerShell test or target-runtime result. Injectable seams can diverge from production wiring unless the later tests verify the production bindings and strict predicate.
 - **Safety:** No code implementation, PowerShell/Pester execution, Windows runtime, DNS/TCP/TLS request, HTTP, account/game/provider/bridge/device access, or actuation.
 - **Next:** Stage 5 adversarial review of test seams and matrix; no production implementation or endpoint request.
+
+
+## ARCH-AUDIT-2026-12-15-OW2-C99-T1 — f3/f4 integration task setup
+
+- **Scope:** Static inspection of the composed data/label admission and TEMP-A grouping path before adversarial integration tests.
+- **Path:** `group_temporal_observations` → `audit_semantic_status` → `validate_record` and `audit_source_groups`; eligible records are then partitioned by source_group_id, timebase, source_clock, and normalized label.
+- **Finding:** The implementation composes the intended f3 integrity gates before f4 grouping. Existing unit tests exercise many components independently; the next useful test slice should focus on failure propagation and interface-level invariants, not duplicate the full unit suite.
+- **Minimal process adaptation:** Keep one composed integration fixture and a small set of orthogonal adversarial variants; retain the existing component tests as the unit layer. This reduces repeated fixture maintenance without removing coverage.
+- **Evidence class:** STATIC_REVIEW / OBSERVATION. No source code or runtime path changed.
+- **Measured overhead:** NOT_MEASURED. No timing, memory, latency, or test-runtime profile.
+- **Risks/limits:** Static composition does not prove that every malformed cross-layer state is handled correctly. Real-data semantics, perceptual duplicates, clock calibration, frame-rate conversion, and annotation truth remain unverified.
+- **Safety:** Synthetic-only scope; no private data, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 2 research for OW2-PAIR-001.e; no implementation or test execution in this setup stage.
