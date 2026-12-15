@@ -56,3 +56,15 @@ Before producing a labeled event sample:
 6. Only then derive event-level precision/recall, tIoU, onset/offset error, false events/minute, and abstention metrics.
 
 See `event_annotation_schema.json` and `footage_candidates.json`.
+
+
+## Repository provenance snapshot
+
+The exact public revisions and inspected README/license blob identifiers are recorded in `repository_evidence.json`:
+
+- Parsertime `luxdotdev/dataset`: commit `dfe674df2f1f3a6a5ae993ce6c66452b78c094bb`; README blob `5de64fcdd27b1fb1bd0542e8aafa2f3e26ff65bb`; MIT license blob `d9d0fc961ae0ebd0f3ed0625e7e46a12d906f0cd`.
+- ORA `appcell/OverwatchDataAnalysis`: commit `abb68c75daa9933974a045848c8c161845dc79b8`; README blob `e510c2d3ce2878d74f1db7dde817850ba2f08269`; GPL-3.0 declared.
+- `AntonioCheca/killfeedOW`: commit `3bdba694c5c1331246a5b7d5ac3f02e2821b3446`; README blob `fe2da2d8cd46eb6364ef0170e7f329f8cf02cc4c`; license not verified in this pass.
+- Hugging Face killfeed-row dataset: revision `79efedb`; dataset card declares CC BY 4.0 for annotations only.
+
+These are source-state identifiers, not evidence that the underlying SQL, CSV, image, or video payloads were downloaded.
