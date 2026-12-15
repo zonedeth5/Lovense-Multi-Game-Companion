@@ -979,3 +979,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + DERIVATION only; no code or tests run.
 - **Next:** Stage 6 technical verification should first repair and execute the isolated oracle's input validation and canonical tie contract; preserve the production evaluator and raw baseline.
 
+
+## ARCH-AUDIT-2026-12-15-OW2-C96-T11-SUPPLEMENT — Shared-branch concurrent Stage 4 writes
+
+- **Finding:** Two Worker 03 processes wrote to the same branch and task concurrently. Both produced Stage 4 artifacts and appended colliding knowledge/process IDs. A task claim alone did not serialize writes.
+- **Preserved outputs:** Design-only note and its handoff from the concurrent worker; isolated exact-rational oracle script and its supplemental handoff from this process. No artifact deleted or overwritten.
+- **Identifier integrity:** Two OW2-KNOW-010 entries, two OW2-KNOW-011 entries, and two PI-2026-12-15-OW2-006 entries now exist. Unique supplemental IDs OW2-KNOW-012 and PI-2026-12-15-OW2-007 added. Human reconciliation required.
+- **Risk:** Root footer/ledger blob references can become stale when concurrent commits land. Fetch latest branch state immediately before each write and fetch back after each write. Avoid concurrent edits to the same ledger/footer where possible.
+- **Mitigation proposal:** Introduce worker-scoped claims or a short-lived lease/serialization token for shared task IDs; keep separate artifacts until a serialized reconciliation pass. No governance core or scheduler settings changed.
+- **Overhead:** Static audit only; lock contention, latency, and runtime costs NOT_MEASURED.
+- **Disposition:** Preserve both Stage 4 approaches; no production matcher change or objective selection.
