@@ -956,3 +956,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured versus inferred:** One equivalent local oracle run: 5 tests passed in 0.008s. Exact committed artifact execution, CI, CPU/memory/p50/p95, and wall-clock engineering time NOT_MEASURED / NOT_RUN.
 - **Data/security:** No real data, private captures, credentials, or game files used.
 - **Disposition:** Keep isolated; no dependency or production adoption until exact artifact execution, objective contract review, and module acceptance gates.
+
+
+## CHK-AUDIT-2026-12-15-OW2-C96-T11 — Recursive active-checklist audit
+
+- **Timing:** Second-to-last project action, Run 2 / Global Cycle 96 / Turn 11.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Scope:** Active checkbox tree in modules/overwatch-2/WORK_CHECKLIST.md, ending before Per-item record/history; historical execution-log checkboxes excluded.
+- **Counts:** 45 active checkbox rows; 12 checked; 33 open.
+- **Integrity:** 0 duplicate active IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Disposition:** Structural integrity passes. Module remains NOT_COMPLETE; 33 active tasks remain open. No task marked complete by this audit.
+- **Limitations:** Static text/ID audit only; does not validate artifact semantics, runtime behavior, source truth, policy clearance, or test execution.
