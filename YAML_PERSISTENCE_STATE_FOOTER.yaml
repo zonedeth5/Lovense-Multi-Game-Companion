@@ -3,22 +3,22 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 96
-  turn: "12"
-  current_step: "Run 2 / Global Cycle 96 / Turn 12 — Stage 5 of 9: adversarial challenge of the comparison design; OW2-PAIR-001.f"
-  status: "STAGE_4_DESIGN_COMPLETE; SUPPLEMENTAL_EXACT_RATIONAL_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; PRODUCTION_EVALUATOR_UNCHANGED; CONCURRENT_LEDGER_ID_COLLISIONS_RECORDED"
+  turn: "13"
+  current_step: "Run 2 / Global Cycle 96 / Turn 13 — Stage 6 of 9: dialectic synthesis; OW2-PAIR-001.f"
+  status: "STAGE_6_DIALECTIC_SYNTHESIS_COMPLETE; OW2_KNOW_013_APPENDED; NO_OBJECTIVE_SELECTED; HANDOFF_AND_AUDIT_FETCHBACK_VERIFIED; NO_CODE_OR_TESTS_THIS_TURN"
   branch: "community-development"
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 5
-    current_stage_title: "Adversarial challenge of the comparison design"
+    current_stage: 6
+    current_stage_title: "Dialectic synthesis"
     stage_status: "COMPLETE"
-    stage_position: "5 of 9"
+    stage_position: "6 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 6
-    next_stage_title: "Technical verification"
+    next_stage: 7
+    next_stage_title: "Claim certification"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "OW2-PAIR-001.f"
     claim_status: "CLAIMED"
@@ -72,17 +72,21 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 96 / Turn 11: Stage 4 objective comparison design completed by parallel Worker03 contribution; supplemental isolated exact-rational oracle added by this process; equivalent oracle 5/5 PASS; committed script exact execution NOT_RUN; production evaluator unchanged."
+    current_task: "Run 2 / Global Cycle 96 / Turn 13: Stage 6 dialectic synthesis complete for OW2-PAIR-001.f; OW2-KNOW-013 appended; MC retained only as existing baseline; MT and LC unselected; no code or tests this turn."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
-    current_knowledge_claim: "OW2-KNOW-012; supplemental exact-rational oracle; equivalent run 5/5 PASS; exact committed file NOT_RUN; UNPROMOTED"
+    stage5_compliance: "CONSTITUTION_V1.3_PASS; STAGE5_ADVERSARIAL_REVIEW_ARTIFACT_AND_CLAIM_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION_OR_TESTS"
+    stage6_compliance: "CONSTITUTION_V1.3_PASS; GOVERNING_ATOMIC_READ_MAP_STAGE6_DIALECTIC_SYNTHESIS_FOLLOWED; STAGE_ORDER_CONFLICT_WITH_TURN12_HANDOFF_RECORDED; MC_MT_LC_SYNTHESIZED; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
+    current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
+    stage6_artifacts: "SYNTHESIS e0b814044c454a3cf7eaa2158f94e9a28f056f5f / blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e; KNOWLEDGE ledger 3738af3ae70d0d5f1ebaf0fc7ae29b4a36657f19 / blob b5820d440af1e5d4018b360f1b12d977265ccd44; PROCESS ledger 528ef4e70f0986b11e2242218535d36dabc261e5 / blob 96e35ad2cd010e59f94d715c1b33feee4a994605; ARCH audit 33b31b855a9087966be05e96bbc2d585b2b76fb1 / blob 805aa55aead15d11befb2febdca132a7b46c28a6; HANDOFF c92abb381a5761bfda7d5ffd37183ca37da2e600 / blob 76a4095c90a3733120513828f492190e7c5da4cf; CHECKLIST 9c139289046839d433105538bf736698d23128bc / blob 6c010051ad54dc85cf2f8fc49095db7f7dbbdc04; all exact suffix readbacks verified"
+    current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.d draft validators/TEMP-A and .e combined adversarial integration suite synthetically checked; .f event-level evaluator remains CLAIMED; Stage 2 literature review completed; pair acceptance and production integration remain open; real data/Windows/training/live operation blocked"
+    module_current_task: "MOD-OW2 / Worker03: f3 source-group/label integrity + f4 temporal grouping/evaluation; .a-.e synthetic checkpoints remain open for pair acceptance; .f evaluator implementation and objective comparison remain synthetic-only; Stage 6 synthesis complete; no objective winner; real data/Windows/training/live operation blocked"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 5 of 9 — adversarial test review for OW2-PAIR-001.f: challenge unmatched policy, tie semantics, duplicate/ambiguous IDs, partition keys, empty cases, threshold sensitivity, and fixture sufficiency; no production evaluator changes or objective winner selection"
+    module_next_task: "Stage 7 of 9 — Claim certification for OW2-KNOW-013 and linked matching-objective claims; certify provenance, evidence class, uncertainty, falsifiers, and promotion status; no objective selection or oracle implementation"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -3341,3 +3345,47 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
       title: "Technical verification"
       action: "Repair and execute the isolated exact-rational oracle with validated threshold, IDs, partition shape/defaulting, and canonical tie behavior; add bounded tiny-graph adversarial fixtures. Keep production evaluator unchanged and preserve raw results."
 
+
+
+  run_2_global_cycle_96_turn_13:
+    task_id: "OW2-PAIR-001.f"
+    claim_id: "OW2-KNOW-013"
+    stage: "6 of 9 — Dialectic synthesis"
+    status: "SYNTHESIS_COMPLETE; DERIVATION_AND_SYNTHESIS_ONLY; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
+    artifact: "modules/overwatch-2/experiments/OW2-PAIR-001-F-DIALECTIC-SYNTHESIS-2026-12-15.md; commit e0b814044c454a3cf7eaa2158f94e9a28f056f5f; blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e"
+    synthesis:
+      maximum_cardinality: "Preserves maximum admissible event count; current baseline solely by existing contract"
+      maximum_total_iou: "Can trade event count for aggregate overlap; retained as unselected alternative"
+      lexicographic: "Maximizes event count then total IoU; retained as unselected alternative"
+      decision: "No objective winner; independent event-identity annotations and declared metric priorities absent"
+    protocol_reconciliation: "Atomic Read Map defines Stage 6 as Dialectic synthesis; Turn 12 handoff's Technical verification label conflicts; governing sequence followed; Stage 4 exact committed oracle execution remains NOT_RUN"
+    knowledge:
+      id: "OW2-KNOW-013"
+      status: "DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
+      ledger_blob: "b5820d440af1e5d4018b360f1b12d977265ccd44"
+    process_improvement:
+      id: "PI-2026-12-15-OW2-008"
+      status: "PROPOSED_NOT_PROMOTED"
+      ledger_blob: "96e35ad2cd010e59f94d715c1b33feee4a994605"
+      allocation: "2_PERCENT_TARGET; ACTUAL_NOT_MEASURED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-15-OW2-C96-T13"
+      status: "STATIC_SYNTHESIS"
+      ledger_blob: "805aa55aead15d11befb2febdca132a7b46c28a6"
+    handoff:
+      blob: "76a4095c90a3733120513828f492190e7c5da4cf"
+    checklist:
+      checkpoint_blob: "6c010051ad54dc85cf2f8fc49095db7f7dbbdc04"
+      recursive_audit_id: "CHK-AUDIT-2026-12-15-OW2-C96-T13"
+      result: "PASS_WITH_OPEN_WORK; 66 active rows; 23 checked; 43 open; zero duplicate IDs, orphan children, or checked parents with open descendants"
+    execution:
+      production_evaluator: "UNCHANGED"
+      committed_oracle_execution: "NOT_RUN"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      performance: "NOT_MEASURED"
+      real_data_windows_live_game_provider_account_network_bridge_device_training: "NOT_USED_OR_ACCESSED"
+    next_turn:
+      stage: 7
+      title: "Claim certification"
+      action: "Certify provenance, evidence class, uncertainty, falsifiers, and promotion status for OW2-KNOW-013 and linked objective-comparison claims. Do not select an objective or implement the isolated oracle in this stage."
