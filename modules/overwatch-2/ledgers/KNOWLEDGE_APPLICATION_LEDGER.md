@@ -361,3 +361,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Adaptation:** ADAPT-OW2-021; proposed schema/invariants only, not implemented or promoted.
 - **Future synthetic tests:** canonical pair ordering; no self-edge; unknown/non-finite abstention; method-revision isolation; review transition provenance; split/group non-mutation; f3→f4 metadata preservation; no temporal/event inference.
 - **Status:** UNPROMOTED; design-only; no empirical OW2 validation.
+
+
+### OW2-KNOW-017 — Candidate-relation verification requires explicit noninterference oracles
+
+- **Origin:** Run 2 / Global Cycle 101 / Turn 1; OW2-PAIR-001.e; Stage 4 verification planning.
+- **Claim:** A provenance-bearing perceptual-neighbor candidate relation can be tested as an additive diagnostic without expanding the f3/f4 acceptance authority only when its acceptance tests compare authoritative pipeline outputs before and after candidate attachment/removal and separately assert that candidate edges cannot affect admission, source groups, splits, labels, temporal grouping, or event identity.
+- **Evidence class:** DERIVATION + OBSERVATION / STATIC_REVIEW.
+- **Repository basis:** The canonical checklist defines .e as combined f3/f4 adversarial tests for leakage, duplicates, missing labels, ordering, boundaries, and abstention. Historical .e checkpoint records ten cases and a successful 95-test CI run, but the exact historical .e test file was not available at the checked current branch paths during this turn. The canonical .a–.g focus pair remains open conjunctively.
+- **Method:** Reconciled WORK_CHECKLIST.md, TASK_HANDOFF.md, Stage 3 relation contract, and recorded historical .e checkpoint. Designed 14 additive candidate-specific adversarial cases and nine pair-level invariants; no fixture was executed.
+- **Assumptions:** Existing provenance/source-group/semantic validators remain f3 admission authorities; f4 remains governed by its validated temporal-coordinate contract; asset identifiers are immutable.
+- **Uncertainty / counterevidence:** Historical test coverage may overlap some proposed cases; exact current source wiring and artifact availability remain unverified. A future API may not expose candidate metadata at all, in which case a sidecar/report-only test boundary may be preferable.
+- **Falsifiers:** Candidate attachment/removal changes any authoritative f3/f4 output; exact current .e artifact already enforces the full noninterference matrix with equivalent or stronger assertions; or a separately approved authority contract changes the boundaries.
+- **I/P/V/E:** I=WORK_CHECKLIST.md, TASK_HANDOFF.md, Stage 3 relation contract, historical CI checkpoint; P=scope reconciliation plus noninterference matrix; V=NOT_RUN; E=static repository observation + derivation.
+- **Module implication:** Preserve the historical .e scope; add only missing candidate-specific noninterference cases after exact current test-artifact reconciliation. Do not mark .e or the .a–.g pair complete from this plan.
+- **Adaptation:** ADAPT-OW2-022; proposed test-only noninterference oracle and minimal additive candidate-relation coverage; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Status:** UNPROMOTED; design/verification planning only; no empirical OW2 validation.
