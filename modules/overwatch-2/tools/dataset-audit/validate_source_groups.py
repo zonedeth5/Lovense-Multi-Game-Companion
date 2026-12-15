@@ -7,6 +7,10 @@ source independence from filenames or dataset version labels.
 """
 from __future__ import annotations
 
+import argparse
+import json
+import sys
+from pathlib import Path
 from collections import defaultdict
 from typing import Any
 
@@ -139,3 +143,56 @@ def audit_source_groups(document: Any) -> dict:
         "source_independence": "NOT_INFERRED",
         "real_dataset_validation": "NOT_ESTABLISHED_BY_SYNTHETIC_FIXTURES",
     }
+
+def main() -> int:
+    """Run the bundled synthetic fixture through the shared offline CLI contract."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", required=True)
+    parser.add_argument("--synthetic-only", action="store_true", required=True)
+    parser.add_argument("--report-json", required=True)
+    args = parser.parse_args()
+
+    fixture = (
+        Path(__file__).resolve().parent
+        / "tests"
+        / "fixtures"
+        / "provenance_contract_smoke.json"
+    )
+    try:
+        document = json.loads(fixture.read_text(encoding="utf-8"))
+        report = audit_source_groups(document)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as exc:
+        report = {
+            "valid": False,
+            "records_checked": 0,
+            "source_groups_checked": 0,
+            "exact_hashes_checked": 0,
+            "cross_version_assets_observed": 0,
+            "group_split_conflicts": [],
+            "exact_duplicate_conflicts": [],
+            "cross_version_assets": [],
+            "errors": [f"unable to audit bundled synthetic fixture: {type(exc).__name__}: {exc}"],
+            "warnings": [],
+            "mode": "OFFLINE_SYNTHETIC_ONLY",
+            "semantic_duplicate_detection": "NOT_PERFORMED",
+            "source_independence": "NOT_INFERRED",
+            "real_dataset_validation": "NOT_ESTABLISHED_BY_SYNTHETIC_FIXTURES",
+        }
+
+    output = Path(args.report_json)
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    except OSError as exc:
+        print(f"unable to write JSON report: {exc}", file=sys.stderr)
+        return 2
+
+    summary_keys = ("valid", "records_checked", "source_groups_checked",
+                    "exact_hashes_checked", "cross_version_assets_observed",
+                    "errors", "warnings")
+    print(json.dumps({key: report[key] for key in summary_keys}, indent=2))
+    return 0 if report["valid"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
