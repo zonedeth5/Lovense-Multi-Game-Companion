@@ -1,0 +1,123 @@
+{
+  "schema_name": "ow2_public_event_identity_annotation",
+  "schema_version": "0.1.0",
+  "status": "DRAFT_NOT_YET_EMPIRICALLY_VALIDATED",
+  "coordinate_conventions": {
+    "allowed": [
+      "video_pts_ms",
+      "frame_index"
+    ],
+    "rule": "Never mix coordinate systems in one annotation. Include stream_id, frame_rate numerator/denominator if frame_index, and timebase provenance. Do not infer frame rate from nominal playback speed.",
+    "intervals": "Use half-open [start,end) intervals. Keep point events as anchor observations with optional uncertainty; do not fabricate duration."
+  },
+  "identity_fields": {
+    "observation_id": "Stable ID for one observed cue.",
+    "event_reference_id": "Stable ID for an independently sourced reference event; nullable until a source supports it.",
+    "hypothesized_event_id": "Annotator hypothesis linking observations; never substitute for event_reference_id.",
+    "identity_relation": [
+      "SAME_EVENT",
+      "DISTINCT_EVENT",
+      "UNCERTAIN",
+      "NOT_COMPARABLE"
+    ],
+    "identity_basis": [
+      "STRUCTURED_EVENT_ID",
+      "MATCHED_PARTICIPANTS_AND_ABILITY",
+      "KILLFEED_ROW_CONTINUITY",
+      "VISUAL_CONTINUITY",
+      "AUDIO_CUE",
+      "ANNOTATOR_INFERENCE",
+      "UNKNOWN"
+    ]
+  },
+  "required_fields": [
+    "annotation_id",
+    "source_id",
+    "source_asset_id",
+    "match_id_pseudonymous",
+    "map_segment_id",
+    "stream_id",
+    "coordinate_system",
+    "anchor_start",
+    "observed_cue_type",
+    "observed_cue_description",
+    "identity_relation",
+    "identity_basis",
+    "annotator_id_pseudonymous",
+    "confidence_band",
+    "uncertainty_before_ms",
+    "uncertainty_after_ms",
+    "evidence_refs",
+    "parent_observation_ids",
+    "adjudication_status"
+  ],
+  "observed_cue_type": [
+    "KILLFEED_ROW_APPEARANCE",
+    "KILLFEED_ROW_PERSISTENCE",
+    "KILLFEED_ROW_DISAPPEARANCE",
+    "ELIMINATION_ANIMATION",
+    "RESURRECTION_CUE",
+    "ULTIMATE_START_CUE",
+    "ULTIMATE_END_CUE",
+    "HERO_SWAP_CUE",
+    "AUDIO_CUE",
+    "CAMERA_CUT",
+    "HUD_STATE",
+    "OTHER"
+  ],
+  "confidence_band": [
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "ABSTAIN"
+  ],
+  "adjudication_status": [
+    "UNREVIEWED",
+    "INDEPENDENT_ANNOTATIONS_AGREE",
+    "DISAGREEMENT",
+    "ADJUDICATED",
+    "REJECTED"
+  ],
+  "evidence_ref": {
+    "source_url": "Required URL or repository path",
+    "source_commit": "Required for repository-derived evidence when available",
+    "video_id": "Required for footage-derived evidence",
+    "time_or_frame": "Exact coordinate in the declared timebase",
+    "region_or_track": "Optional visual region/track reference",
+    "note": "Short factual description; no unsupported causal interpretation"
+  },
+  "separation_rules": [
+    "An observed killfeed row is not automatically a unique elimination event.",
+    "Repeated sampled images of one persistent row should link to one observation track only when continuity is visible and the source sampling supports it.",
+    "A structured kill record is not a video frame boundary; synchronization must be independently established.",
+    "A same-label temporal neighbor is not evidence of SAME_EVENT.",
+    "Do not infer DISTINCT_EVENT solely from a gap or camera cut.",
+    "Do not use visible player handles as identity keys; use pseudonymous match-scoped IDs.",
+    "If the event reference or synchronization is absent, mark UNCERTAIN or NOT_COMPARABLE rather than inventing ground truth."
+  ],
+  "evaluation_requirements": {
+    "matching": "One-to-one matching within a predeclared tolerance; each reference and prediction used at most once.",
+    "metrics": [
+      "event_precision",
+      "event_recall",
+      "event_f1",
+      "temporal_iou",
+      "onset_absolute_error_ms",
+      "offset_absolute_error_ms",
+      "false_events_per_minute",
+      "abstention_rate",
+      "identity_link_precision",
+      "identity_link_recall"
+    ],
+    "stratification": [
+      "event_type",
+      "viewpoint",
+      "broadcast_vs_player_pov",
+      "patch_or_build",
+      "hud_scale",
+      "source_quality",
+      "uncertainty_band"
+    ],
+    "uncertainty": "Report tolerance sensitivity and annotator disagreement; no single threshold chosen solely from synthetic fixtures."
+  }
+}
