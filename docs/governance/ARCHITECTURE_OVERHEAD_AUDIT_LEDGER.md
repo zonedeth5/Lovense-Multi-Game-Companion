@@ -793,3 +793,21 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** Keep byte identity distinct from semantic duplicate detection; do not promote synthetic checks to dataset truth.
 - **Follow-up:** OW2-PAIR-001.c semantic-state/lineage audit, then connect f3 validated records to f4 grouping under the focus-pair checklist.
 - **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
+
+## ARCH-AUDIT-2026-12-14-OW2-003 — Semantic-state and lineage admission
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 96 / Overwatch Module Cycle 64 / Turn 3; branch `community-development`.
+- **Scope:** .a canonical draft record validation -> .b source-group audit -> .c semantic/lineage admission -> future f4 temporal grouping.
+- **Classification:** STATIC_REVIEW + SYNTHETIC_TEST_EXECUTION; no runtime profiling or real-data validation.
+- **Findings:**
+  1. .c composes existing .a and .b checks instead of creating a second provenance authority. This adds validation passes over the same records; the complexity is approximately linear in record count plus sorting/grouping costs inherited from .b, but actual runtime and memory overhead are NOT_MEASURED.
+  2. Positive eligibility is stricter than structural validity: confirmed review, normalized label, evidence reference, valid provenance/temporal record, and source-group audit must all pass.
+  3. Unknown, ambiguous, unreviewed, and rejected states remain represented and abstain. A populated normalized label is not sufficient to promote them.
+  4. Parent lineage is document-local and checked for missing/self/cyclic references plus source-group/split consistency. External evidence references remain opaque; their authenticity is not checked.
+  5. The current composition has no production f3 adapter, f4 temporal grouper, semantic adjudicator, or external evidence resolver.
+- **Measured overhead:** NOT_MEASURED. No CPU, memory, throughput, latency, or serialized-size benchmark.
+- **Failure propagation:** any .a, .b, or .c error makes the composed audit invalid and suppresses all positive-eligible count in the report.
+- **Per-game divergence:** Overwatch-only prototype; no cross-game reuse inferred.
+- **Disposition:** Keep abstention explicit. Do not replace opaque evidence refs with inferred labels or accept dangling parents as implicitly trusted.
+- **Follow-up:** OW2-PAIR-001.d temporal grouping; separately repair .b CLI compatibility before relying on the seven-item batch runner.
+- **Safety:** no game/client/provider/account/network/bridge/device/private dataset access.
