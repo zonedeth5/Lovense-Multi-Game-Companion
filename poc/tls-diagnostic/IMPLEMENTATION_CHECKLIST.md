@@ -2,7 +2,7 @@
 
 **Authority:** Approved design and implementation plan dated 2026-12-15.
 **Scope:** Standalone Windows PowerShell 5.1 TLS identity diagnostic for the documented Lovense Remote PC endpoint.
-**Status:** READY_TO_IMPLEMENT; no implementation started.
+**Status:** IMPLEMENTATION_IN_PROGRESS; Task 1 source authored, offline test execution pending.
 **Hard boundary:** Never sign into or operate the user's Lovense/game account. No game launch/session, device commands, HTTP/API requests, device discovery, LAN scan, report file, telemetry, upload, background polling, TLS bypass, trust-all callback, elevation, or machine-wide configuration change. The diagnostic may only perform the bounded DNS, TCP, strict TLS and negative-hostname checks in the approved plan.
 
 ## Tier 1 — Outcome and acceptance
@@ -19,7 +19,7 @@
 ### A. Result model and certificate policy
 - [x] TLSC-002.1 Write tests first for result fields/statuses, certificate metadata, absent certificate, and strict policy acceptance.
 - [x] TLSC-002.2 Test rejection of each non-empty SslPolicyErrors value.
-- [ ] TLSC-002.3 Implement DiagnosticCore.ps1 result and certificate-summary functions; no permissive validation mode.
+- [x] TLSC-002.3 Implement DiagnosticCore.ps1 result and certificate-summary functions; no permissive validation mode.
 - [ ] TLSC-002.4 Execute the exact PowerShell 5.1 offline test command and preserve raw output.
 
 ### B. Bounded probe
@@ -50,7 +50,7 @@
 |---|---|---|---|
 | Design | DONE_LOCALLY | VERIFIED repository fetchback | Design commit 09d099bc7e224378bdaf0820b9758c63c12f4e25 |
 | Implementation plan | APPROVED | USER_AUTHORIZED in this conversation | Plan commit 263dcf43d974b6ae49d427cb5381de366e652599 |
-| Source implementation | NOT_STARTED | NOT_RUN | No code created |
+| Source implementation | AUTHORED | FETCHBACK_VERIFIED | DiagnosticCore.ps1 blob 435a4031b1662a9693da74601307598dd389ba72; runtime unverified |
 | Offline tests | NOT_RUN | NOT_RUN | No test execution claimed |
 | Windows GUI execution | NOT_RUN | NOT_RUN | No Windows execution claimed |
 | Endpoint DNS/TCP/TLS | NOT_RUN | NOT_RUN | No endpoint handshake claimed |
@@ -77,3 +77,11 @@ Before closing a future implementation slice, count every primary and child item
 - Assertions include all non-empty `SslPolicyErrors` combinations and certificate metadata formatting using an embedded synthetic certificate.
 - Test execution NOT_RUN: Windows PowerShell 5.1 unavailable in this environment. Source implementation remains NOT_STARTED.
 - Current checklist count: 2 checked, 24 open; this is authoring progress only, not test acceptance.
+
+
+## Run 2 / Global Cycle 143 / Turn 2 — Task 1 source implementation
+
+- TLSC-002.3 source authored in `DiagnosticCore.ps1`; fetched-back blob `435a4031b1662a9693da74601307598dd389ba72`.
+- TLSC-002.1 and TLSC-002.2 remain authoring-complete only. TLSC-002.4 remains OPEN: exact Windows PowerShell 5.1 test execution and raw output are required.
+- No Windows PowerShell 5.1 or `pwsh` runtime was available here; test status NOT_RUN. GitHub Actions returned no push runs for the initial source commit.
+- Checklist status: 3 checked, 23 open. No implementation acceptance is inferred from source creation.
