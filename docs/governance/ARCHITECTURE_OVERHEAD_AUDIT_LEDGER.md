@@ -1529,3 +1529,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED; no benchmark or profiling performed.
 - **Risks:** state vocabulary/transition matrix is a synthetic POC assumption, not validated provider semantics. Current reducer is batch-oriented and retains a per-call duplicate map; streaming retention/expiry policy is not implemented.
 - **Disposition:** DONE_LOCALLY; 22/22 focused tests pass; full repository CI NOT_RUN; no production integration or live validation.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SNAPSHOT-INTAKE-001
+
+- **Run/cycle/turn:** Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1.
+- **Scope:** Verified completed offline replay → lifecycle reducer path and reconciled the next session-context snapshot handoff.
+- **Pipeline:** synthetic fixture → replay validator/normalizer → normalized OFFLINE_ONLY envelope → pure lifecycle reducer → read-only session/context snapshot (proposed only; not implemented).
+- **Verified current path:** 22/22 local synthetic unit tests pass; py_compile exit 0; CLI fixture produces two envelopes; reducer produces ACTIVE with synthetic map context; all five tested source files match exact repository Git blob IDs.
+- **Architecture finding:** Current reducer returns session status, reducer health, context, last event ID/sequence, and diagnostics. It does not yet expose the last event's observed timestamp as an explicit reducer output; that is the main dependency for a deterministic stale/unknown freshness projection. This is a static interface observation, not a runtime defect report.
+- **Proposed snapshot boundary:** pure local projection over reducer result, with explicit caller-supplied as-of time and freshness threshold; separate source-health UNKNOWN from reducer health; report stale/unknown freshness separately from the last known session value; no clock read, bridge intent, device command, network, or provider action inside the API.
+- **Overhead:** additional pure projection and timestamp retention may add one small object and O(1) time over fixed context fields; actual time/memory/latency/storage NOT_MEASURED. No runtime/service/network hop is proposed.
+- **Coordination constraint:** same Worker 03 already has a separate open Stage 5 claim for TASK-OW2-SRC-005-REMEDIATION-001 in the same cycle/turn. The snapshot work was not claimed or implemented, preserving one-task ownership.
+- **Evidence:** OBSERVATION + STATIC_REVIEW + local synthetic verification. No full repository CI, live game/provider/account/network, bridge, device, or real/private assets.
+- **Disposition:** snapshot feature deferred until the existing Stage 5 claim closes; no new product runtime or process optimization claim promoted.
