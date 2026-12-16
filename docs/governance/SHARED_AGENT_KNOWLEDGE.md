@@ -125,3 +125,13 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - Status: SUPPORTED as a static counterexample; not executed as a test/exploit and not a production claim. F7 remains open for the residual field.
 - Limitations: The observation concerns one synthetic Python adapter; no runtime behavior, rights, authorization, or live-game conclusion.
 - Falsifier/review trigger: A validated boundary for every sort-key field plus exact-revision adversarial tests and fetchback would close this gap. Re-audit when sort-key composition changes.
+
+
+### GK-009 verification addendum — nested record subclasses can invalidate a validated sort key
+
+- Date/source: 2026-12-16; Run 5 / Global Cycle 149 / Stage 5 F7 review.
+- Scope: Python synthetic OW2 eligibility-envelope v2 nested record validation and canonical sorting.
+- Finding: In addition to the direct EvidenceReference.status str-subclass gap, nested EvidenceReference, PredicateInput, and ComponentInput records are accepted with isinstance. A stateful subclass can expose a built-in string during __post_init__/revalidation and a comparison-overriding str subclass when the evaluator later reads a sort-key field. An isolated analogous Python model reproduced that validation/read-order pattern.
+- Evidence: STATIC_REVIEW + DERIVATION + SIMULATION; exact adapter blob c71dc36ed431f707ed11b880d68f2739fe856cc7; simulation was a minimal analogue, not execution against the repository adapter.
+- Status: F7 remains OPEN. Robust boundary candidates: require exact concrete nested record types and exact built-in strings for every sort-key field, or snapshot validated scalar fields into exact internal records and sort only those.
+- Limitations/falsifier: No repository test or exploit execution; no production claim. Re-audit if nested type policy or canonical key composition changes. Exact-revision RED/GREEN tests are required before closure.
