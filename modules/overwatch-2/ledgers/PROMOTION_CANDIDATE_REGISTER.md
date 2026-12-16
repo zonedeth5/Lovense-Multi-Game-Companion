@@ -69,3 +69,8 @@ Compare the candidate against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`. Recor
 - **Candidate 001 reconciliation:** OW2-PROMO-CAND-001 / OW2-KNOW-013 already assessed in Run 2 / Global Cycle 96 / Turn 25 and remains DEFERRED_WITH_GAPS / UNPROMOTED. The previous root footer's candidate-001 next pointer was stale; candidate 002 was the next unprocessed candidate. Candidate 001 was not repeated.
 - **Execution:** no repository tests, compile, CI, benchmark, or committed-oracle execution; no source/test/workflow changes.
 - **Next:** Stage 9 persistence/recursive audit and governance closeout; then hand off to the next bounded Overwatch POC feature. Keep BLK-002 performance evidence separate.
+
+### OW2-PROMO-CAND-002 report-reference supersession
+
+- The canonical assessment report was extended with an adaptation-separation addendum after inspection of ADAPT-OW2-019. The current report blob is now 2b32ed36639c472f9ec38719654fdefbe75fe53b (commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c), superseding the earlier report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 for current citation only.
+- Disposition remains READY_FOR_PROMOTION_REVIEW — NOT_PROMOTED; scope remains SYNTHETIC_MODEL_ONLY; ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED.
