@@ -35,6 +35,8 @@ Quick review is not a blocker-closure exercise. It does not resolve blockers, gr
 
 | OW2-PTR-TASK-OW2-SRC-005 | TASK-OW2-SRC-005 / checklist OW2-SRC-005 — source licensing, version, privacy, and retention review for inventoried research assets | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-SRC-005; SOURCE_REGISTER.md OW2-SRC-048..060; OW2-POC-RESEARCH-ASSET-INVENTORY.md; existing policy/retention records | PROCEED_WITH_LIMITS for public-source terms and privacy documentation only; no asset download, private-data processing, annotation adjudication, training, redistribution, production, or live-use authorization |
 
+| OW2-PTR-TASK-OW2-FEAT-SESSION-001 | TASK-OW2-FEAT-SESSION-001 / OW2-FEAT-001 — offline normalized match lifecycle projection | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-FEAT-001; FEATURE_INVENTORY.md OW2-F09; architecture/contracts/EVENT_ENVELOPE_DRAFT.md; module tests/TEST_PLAN.md | PROCEED_WITH_LIMITS for pure offline state projection and synthetic tests; HOLD live provider, shared bridge, and device integration pending their separate prerequisites |
+
 ## Fallback for unmapped or newly created issues
 
 - Search the active blocker register by affected acceptance criterion, dependency, data/source, approval, test, implementation, and transfer boundary.
@@ -264,3 +266,25 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — Stage 1 state extraction and task registration only. Stage 2 source research has not started.
 - **Claim accounting:** NO_NEW_CLAIM; the task is intake/setup only.
 - **Reviewed before substantive work:** YES.
+
+
+## Canonical pointer — TASK-OW2-FEAT-SESSION-001
+
+| Canonical issue ID | Pointer ID | Scope | Required blockers | Read targets | Default gate |
+|---|---|---|---|---|---|
+| TASK-OW2-FEAT-SESSION-001 | OW2-PTR-TASK-OW2-FEAT-SESSION-001 | Build one deterministic pure reducer for normalized Overwatch match.started/match.ended events; preserve event identity and fail closed on duplicates/conflicts/unsupported context | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-FEAT-001; FEATURE_INVENTORY.md OW2-F09; architecture/contracts/EVENT_ENVELOPE_DRAFT.md; tests/TEST_PLAN.md | PROCEED_WITH_LIMITS for offline-only module logic/tests; no provider transport, live game, account, bridge, device or actuation |
+
+### Preflight receipt — TASK-OW2-FEAT-SESSION-001 / Run 3 Global Cycle 110 Turn 1
+
+- **Branch at task opening:** `ow2/match-session-lifecycle`, created from `community-development` commit `dab4f8f95aba4c45e2caeb20ac946bce3ba3bea7`; no feature edits existed at preflight.
+- **Blockers reviewed:** all six current rows in `BLOCKER_REGISTER.md`.
+  - OW2-BLK-001 — USER_DECISION_PENDING; NOT_RELEVANT to local event-state projection; concerns a separate matching-boundary plan.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT; concerns a separate matching-oracle cap.
+  - OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to this independent lifecycle reducer.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT; concerns separate user-reported script evidence.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; concerns separate matching-oracle execution.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to synthetic event-state logic, but continues to block annotation-truth, real-data, training, empirical-transfer and production permission claims.
+- **Dependencies:** existing module event envelope draft and OW2-FEAT-001 checklist row; no shared-core or bridge integration in this slice.
+- **Decision:** PROCEED_WITH_LIMITS.
+- **Permitted work:** pure reducer over already-normalized synthetic event dictionaries; deterministic unit tests; no external I/O.
+- **Reviewed before implementation:** YES.
