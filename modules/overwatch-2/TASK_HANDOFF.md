@@ -1422,3 +1422,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Design divergence:** canonical adapter uses an explicit EnvelopePolicy and explicit UNKNOWN applicability; duplicate candidate hard-codes purpose/components/predicates and invents stale/revoked evidence rejection without an authoritative freshness policy. The duplicate is not interchangeable and must not be integrated.
 - **Status:** Stage 8 remains complete only as documented by the canonical implementation; this turn adds no new accepted Stage 8 work. Parent TASK-OW2-SRC-005 remains OPEN. No claim/adaptation promoted. No real assets, private data, network, game, provider, account, bridge, device, training, or actuation used.
 - **Next:** reconcile checklist/queue status against canonical Stage 8 evidence, then Stage 9 adversarial review of the canonical adapter only.
+
+## Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — TASK-OW2-SRC-005 Stage 9
+
+- **Task/pointer:** TASK-OW2-SRC-005 / OW2-SRC-005; pointer OW2-PTR-TASK-OW2-SRC-005-STAGE9. Existing parent task retained.
+- **Preflight:** BLK-001/002/003/004/005 NOT_RELEVANT to canonical adapter static review; BLK-006 continues to constrain real/private assets, rights, annotation truth, empirical transfer, training, redistribution, production, and permission claims. PROCEED_WITH_LIMITS for static/synthetic review only.
+- **Checklist reconciliation:** Stage 7 and Stage 8 rows checked against canonical artifacts. Stage 8 is complete for isolated implementation/tests only; Stage 9 review does not grant full task acceptance.
+- **Stage 7 certification supplement:** `research/OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `2c93b65d58a4e1166310891233bedd742815f755`. OW2-KNOW-025 is certified for synthetic-logic scope only and remains UNPROMOTED.
+- **Stage 9 report:** `research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`; commit `751fe7e7b52a49ca72cbcc07c2921dc30caa5eca`; exact blob fetchback recorded after creation.
+- **Canonical Stage 8 files:** adapter blob `b916448ad3eb6b409b99588e39701a8c5cdbc6ef`; tests blob `790b9d552148a99ad403da54843bb58df3e2385c`; report blob `0cf94a1331d2631896a96d8ca604fc22f63e9337`. Stage 8 reports 27/27 isolated tests and py_compile pass; Stage 9 did not rerun them.
+- **Findings:** F1 global predicate dimensions missing; F2 result lacks atomic states and predicate/evidence associations; F3 policy substitution and component inventory completeness are not established; F4 naive timestamps accepted; F5 malformed evidence_ref can pass UNKNOWN construction; F6 substitution test is vacuous.
+- **Controls:** frozen records, required per-component predicate names relative to supplied policy, duplicate component/predicate rejection, T/F evidence requirement, evidence-ID conflict rejection, evidence-backed NOT_APPLICABLE, UNKNOWN state preservation, version-string matching, and authorization=NOT_EVALUATED are present.
+- **Duplicate candidate:** `typed_envelope.py` and `test_typed_envelope.py` remain NOT_CANONICAL / NOT_INTEGRATED; do not import or integrate them.
+- **Status:** Stage 9 review complete; acceptance NOT_PASSED; TASK-OW2-SRC-005 OPEN; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+- **Evidence:** static source/test review and derivation. No new external research or claim. No real/private assets, annotation review, inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation.
+- **Architecture overhead:** no production path changed; runtime/memory/latency/storage/developer-time costs NOT_MEASURED.
+- **Next bounded action:** Start a new run, Stage 1 — define a bounded remediation plan and fresh preflight for F1–F6; do not modify the canonical adapter before that plan is recorded.
