@@ -1046,10 +1046,10 @@ Pair-level acceptance is conjunctive:
 
 - **Timing:** Second-to-last repository action for Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1. All implementation, task queue, pointer, handoff, and architecture-audit records were written and exact-fetchback checked first. Root YAML footer update and exact fetchback are reserved as the final repository action.
 - **Source branch:** `ow2/match-session-lifecycle`.
-- **Pre-audit checklist blob:** `cf5f25227d3e3b92fd9ce7a7759f879e4edcaab1`.
+- **Pre-audit checklist blob:** `16ffa52e4ff945509402404697c7bc4629a195c4`.
 - **Scope:** active checkbox tree before the exact `## Per-item record` heading; historical execution/audit records excluded.
-- **Method:** parse the first stable ID after each checkbox; verify unique IDs, exact parent IDs for dotted children, and no checked parents with open descendants.
-- **Rows:** 48; checked: 12; open: 36; dotted child rows: 0.
+- **Method:** parse checkbox rows at all indentation levels; preserve dotted child IDs; verify unique IDs, exact parent existence, and no checked parents with open descendants.
+- **Rows:** 80; checked: 28; open: 52; dotted child rows: 32.
 - **Integrity:** duplicate IDs: 0; missing parent IDs: 0; orphan children: 0; checked parents with open descendants: 0.
 - **Scoped items:** OW2-FEAT-002.c checked based on exact-commit CI run 49742568283; parent OW2-FEAT-002 remains open. OW2-FEAT-003.a checked based on the same run; parent OW2-FEAT-003 remains open.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic parent completion, provider compatibility, publisher permission, or live validation is inferred.
