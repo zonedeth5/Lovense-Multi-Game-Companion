@@ -1263,3 +1263,22 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness or task acceptance.
 - **Feature:** TASK-OW2-TEST-002-REPLAY-DIFF-001; comparator/tests/README exact fetchback verified; 12/12 focused tests pass; replay/lifecycle regression remains NOT_RUN.
 - **Next:** run combined offline replay, lifecycle, and replay-diff test suites; no other feature in this worker's next action.
+
+
+## Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 8 plan
+
+- **Status:** STAGE_8_PLAN_READY_FOR_USER_REVIEW; no code, tests, compile, or CI run.
+- **Plan:** `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md`; blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`; exact fetchback verified.
+- **Scope:** Additive v2 synthetic adapter plan only; preserve v1. F1/F2 design is specified; F3 remains externally blocked. All unprovisioned trust states remain U; N/A remains U; authorization remains NOT_EVALUATED.
+- **Checklist state:** No active checkbox changed. Stage 8 implementation is not complete; plan awaits explicit user approval.
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C127-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1. Plan, queue, pointer preflight, handoff, sign-in/out, knowledge ledger, process ledger, and architecture audit were written and exact-fetchback checked first. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `bbe04df7f61e84ddf724fdc421f840137b164667`.
+- **Scope/method:** Active checkbox tree from `## Tier 1 — Module outcome` to the line before `## Per-item record`; stable IDs parsed case-sensitively; duplicate IDs, dotted-child parent existence, orphan children, and checked parents with open descendants checked. Historical execution records excluded.
+- **Rows:** 75; checked 23; open 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan child IDs 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not imply semantic acceptance, implementation correctness, or empirical validation.
+- **Stage state:** Stage 7 certification complete; Stage 8 plan prepared and awaiting explicit user approval; no implementation or tests in this turn.
+- **Next:** after user approval, execute the v2 plan tests-first; otherwise keep implementation unstarted.
