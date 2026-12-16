@@ -5449,7 +5449,7 @@ run_3_global_cycle_111_turn_1:
   stage: "9 of 9 — Persistence and recursive audit"
   status: "OFFLINE_COMPONENT_SYNTHETICALLY_CHECKED; CI_PASS; PARENT_FEATURE_OPEN"
   branch: "ow2/match-session-lifecycle"
-  branch_head_before_footer: "cd8a243036d6cb87c8a61e379f41442a251ab1dd"
+  branch_head_before_footer: "91bac49da97dbd29f30be856e11991def1717811"
   task_pointer: "OW2-PTR-TASK-OW2-FEAT-CONTEXT-001"
   blocker_preflight: "BLK-001/002/003/004/005 NOT_RELEVANT; BLK-006 constrains live/provider/real-data/production claims but does not block synthetic projection; PROCEED_WITH_LIMITS"
   implementation:
@@ -5478,7 +5478,7 @@ run_3_global_cycle_111_turn_1:
     handoff_commit: "fafc70a62f3efe3ba8690c6fbafd8e05d8fd2738"
     architecture_audit_commit: "cd8a243036d6cb87c8a61e379f41442a251ab1dd"
     checklist_status: "OW2-FEAT-002.a SYNTHETICALLY_CHECKED; OW2-FEAT-002 parent OPEN"
-    readback: "NOT_YET_FETCHED_AFTER_FOOTER_WRITE"
+    readback: "ALL_CHANGED_ARTIFACTS_FETCHBACK_PASS; final pre-footer head 91bac49da97dbd29f30be856e11991def1717811"\n    checklist_audit:\n      id: "CHK-AUDIT-2026-12-16-OW2-C111-T1-SCOPED"\n      result: "ISSUE_SCOPED_PASS; GLOBAL_REVIEW_REQUIRED; no task state changed"\n      checkbox_rows: 121\n      checked: 50\n      open: 71\n      dotted_child_rows: 58\n      repeated_ids: 20\n      missing_parent_id_prefixes: ["OW2-PAIR-001"]\n      checked_parents_with_open_descendants: 0\n      scoped_item: "OW2-FEAT-002.a exists once, checked; parent OW2-FEAT-002 exists and remains open"\n      handling: "Existing duplicate and historical lineage anomalies preserved; no broad checklist rewrite"
   evidence:
     class: "SIMULATION + DERIVATION"
     new_research_claim: "NONE"
