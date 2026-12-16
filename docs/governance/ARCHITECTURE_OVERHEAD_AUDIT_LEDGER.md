@@ -1595,3 +1595,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static inference:** The stale root footer caused a redundant state-reconciliation pass; the queue/handoff/checklist/pointer records resolved the stage without code inspection or test execution. This is a documentation-state synchronization issue, not a measured runtime cost.
 - **Risks/limits:** Branch was advancing concurrently; writes used current blob SHA and exact fetchback. No code/tests/assets/live systems were touched. Rights/authority/permission remain UNKNOWN.
 - **Next:** Stage 8 architecture adaptation, tests-first, offline/synthetic only.
+
+
+## Architecture overhead audit — Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1 — Stage 8 plan
+
+- **Scope:** Static review and planning for the next additive synthetic eligibility adapter version; no runtime or product architecture change this turn.
+- **Existing path:** caller request → typed v1 adapter → supplied policy/inventory validation → strong-Kleene content aggregate → deduplicated evidence index. The inspected v1 adapter lacks five global predicate records, atomic predicate/evidence result mapping, and separate trust/completeness result fields.
+- **Planned path:** typed v2 request → package-owned fixed predicate baseline → atomic global/component evaluations with exact evidence references → independently recomputed content aggregate → fixed-U trust/completeness gates → deterministic digest. v1 remains unchanged and v2 remains offline-only.
+- **Static complexity:** expected O(m+R) validation/aggregation, O((m+R) log(m+R)) canonical sorting, and O(B) serialization/digesting for m components, R evidence references, and payload size B. These are design estimates, not measurements.
+- **Architecture impact:** one new module and one test module are planned; no resolver, registry, trust root, network hop, provider, bridge/device path, or production integration is planned. The plan itself adds documentation only.
+- **Measured overhead:** NOT_MEASURED. No benchmark, memory, latency, throughput, storage, or developer-time measurement was performed.
+- **Evidence:** STATIC_REVIEW of v1 adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`, Stage 3/6/7 design artifacts, and the exact-fetched v2 plan blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`.
+- **Claim:** NO_NEW_SCIENTIFIC_CLAIM. No adaptation promoted; ADAPT-OW2-030 remains partially implemented and not promoted.
+- **Next:** after user approval, implement the planned v2 synthetic-only adapter tests-first; keep all unprovisioned trust states U.
