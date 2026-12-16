@@ -1387,3 +1387,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. Offline CI timings are not product runtime benchmarks.
 - **Evidence:** GitHub source/test fetchback and exact-commit CI observations; synthetic tests only.
 - **Next:** Keep this reducer as an offline domain component; add one adjacent user-visible feature in a separate bounded task without adding a runtime hop or bypassing shared-core/authorization boundaries.
+
+
+## OW2 context projection — Run 3 / Global Cycle 111 / Turn 1
+
+- **Feature slice:** TASK-OW2-FEAT-CONTEXT-001 / OW2-FEAT-002.a.
+- **Architecture placement:** pure function at the normalized-envelope → module-feature boundary. No provider, event subscription, scheduler, bridge, UI, or device hop was added.
+- **Runtime path delta:** 0 additional runtime hops beyond the explicit function call in an offline caller; no production runtime path is active.
+- **Data shape:** one immutable projection result containing four string values plus a per-field provenance map. Provenance repeats adapter/version/evidence reference for each field to prevent detached values.
+- **Failure behavior:** source/game/schema/policy failures abstain with no context object. Missing/invalid individual fields remain explicit UNKNOWN states.
+- **Measured overhead:** runtime, memory, allocation count, latency, and UI impact NOT_MEASURED. Synthetic tests establish functional behavior only.
+- **Decision:** retain module-local placement; no shared-core extraction justified by this bounded feature.
