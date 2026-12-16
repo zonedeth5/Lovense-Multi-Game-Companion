@@ -111,6 +111,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 | TASK-OW2-SRC-005-REMEDIATION-001 | STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS | VERIFIED_LOCAL_SYNTHETIC | DERIVATION / OBSERVATION | Stage 3 decomposition complete; Stage 4 contract suite committed; 13 tests: 8 pass, 5 expected RED failures for absent global predicates, atomic result mapping, and trust-gate fields; py_compile exit 0; no adapter implementation | Stage 5 adversarial review of Stage 4 contract and unresolved F1–F6 |
 | TASK-OW2-TEST-001-REPLAY-001 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only CLI replay implemented; 9/9 unit tests, CLI fixture output, and py_compile pass; exact Git blobs match tested local files | Next: deterministic session lifecycle reducer; full TASK-OW2-TEST-001 remains blocked on its stated contract dependency |
+| TASK-OW2-TEST-001-REPLAY-002 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only lifecycle reducer; 13 lifecycle + 9 replay tests pass; replay-to-reducer integration tested; py_compile exit 0; exact Git blob matches | Next: build the next single Overwatch feature; full TASK-OW2-TEST-001 remains incomplete |
 
 
 - [x] OW2-CLAIM-004 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-042; OW2-LIT-004; ADAPT-OW2-004. Venue and peer-review status recorded separately from arXiv version facts. Adaptation remains PROPOSED / NOT_PROMOTED.
@@ -1164,3 +1165,14 @@ Pair-level acceptance is conjunctive:
 - Stage 4 evidence: `test_stage4_contract.py` blob `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`; raw-result transcript blob `e1d4e867a4b39ec7b0f206be4eaa0c61f5d14724`; adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive blob `10ec495200a62c0a2fb7357b008810ecfceb5ed3`.
 - 13 tests executed: 8 passed, 5 expected assertion failures, 0 test errors on the final RED run; py_compile exit 0. Full repository suite/CI NOT_RUN.
 - Next numbered stage: Stage 5 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
+
+
+### Run 3 / Global Cycle 119 / Overwatch Module Cycle 118 / Turn 1 — TASK-OW2-TEST-001-REPLAY-002
+- [x] Added deterministic session-lifecycle reducer over normalized replay envelopes.
+- [x] Added explicit known state mapping, transition validation, context tracking, and context-only no-inference behavior.
+- [x] Added degraded-state diagnostics for unknown states, unsupported event types/context fields, invalid transitions, conflicting duplicate IDs, and sequence regressions.
+- [x] Added exact-duplicate idempotency and explicit known-state recovery from degraded state.
+- [x] Enforced Overwatch 2 LOCAL_SIMULATION / OFFLINE_ONLY input; output contains session state only and no bridge/device/command surface.
+- [x] Added replay-to-reducer integration test. 13 lifecycle tests and 9 replay tests pass (22 total); py_compile exits 0.
+- [x] Exact Git blob IDs for implementation and tests match the local files used for verification.
+- Scope remains synthetic/offline; full provider test harness, live game/provider, bridge, and device integration are not claimed complete.
