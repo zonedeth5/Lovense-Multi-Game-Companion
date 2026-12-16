@@ -2156,3 +2156,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Complexity/overhead:** aria2 adds an external downloader and its concurrency/recovery configuration; FFmpeg segment mode adds a segment manifest and keyframe/timebase validation; no new canonical service, queue, dependency, worker, or runtime hop proposed.
 - **Safety/policy:** OW2-BLK-006 active; static public source inspection only; no media/data acquisition, tests, compilation, CI, benchmark, runtime or rights determination.
 - **Next measurement:** on an authorized local fixture and compliant HTTP test object, compare sequential vs aria2 bounded parallel/resume; compare per-clip re-encode vs one-pass FFmpeg segment stream-copy. Capture raw timings, bytes, CPU, disk writes, segment boundary error, output integrity, retries and restart recovery. No execution authorized by this audit entry.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-BLK-002-009 — Run 6 / Global Cycle 173 / Turn 1
+
+- **Scope:** isolated synthetic matching-objective oracle and its planned 6×6 exhaustive-search boundary; blocker processing only.
+- **Structural observation:** inspected reference oracle `verify_matching_objectives.py` blob `2ad16cb9260ecb20db1be24fc0673c407841046d` recursively enumerates admissible matchings and materializes the full output list. The approved boundary plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` proposes pre-enumeration vertex caps, but its implementation and test paths are absent.
+- **Measured overhead:** NOT_MEASURED. No runtime, latency, memory, CPU, benchmark, test, or compile operation occurred.
+- **Mathematical note:** 13,327 complete-graph partial matchings at 6×6 is a combinatorial count only; it cannot be substituted for measured runtime or memory. No performance conclusion is inferred.
+- **Architecture disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE. Keep cap enforcement at the isolated oracle input boundary; no production evaluator, bridge, provider, queue, dependency, or runtime path changes proposed.
+- **Blocker outcome:** OW2-BLK-002 DEFERRED_WITH_REASON; active status EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY. User cap approval is recorded; exact-revision performance evidence remains required.
+- **Evidence class:** STATIC_REVIEW + DERIVATION + USER_DECISION. **Next action:** after implementation under its own task claim, run predeclared offline sparse/dense benchmark cases and preserve raw latency/memory distributions and adverse tails.
