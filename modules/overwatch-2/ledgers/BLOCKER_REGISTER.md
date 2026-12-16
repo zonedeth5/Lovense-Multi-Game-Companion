@@ -131,3 +131,11 @@ Do not block independent safe work merely because a separate decision is pending
 - **Implementation state:** One test-only regression committed (test blob `c598ce213337bf76b059036bc0511cf33e097668`); exact fetchback verified. Test execution NOT_RUN; expected RED NOT_ESTABLISHED; source unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7`.
 - **Closure meaning:** only the user-approval blocker is resolved. F7 acceptance remains OPEN / NOT_PASSED until the required RED/GREEN and regression verification gates pass.
 - **Next:** execute the focused RED regression against commit `f29c531707f9aaa44ecbf07733dff50cafb55853`; do not edit source before observed RED.
+
+
+## Stage 9 approval-scope reconciliation — F7 scalar enum extension
+
+- **Superseding disposition:** OW2-BLK-007 RESOLVED for the exact F7 two-file scope, including `PredicateInput.state` and `PredicateInput.applicability` exact built-in string validation.
+- **User decision:** explicit approval in the current conversation authorized tests-first regressions and exact-commit CI for these two fields. The source correction changed only the two validation guards.
+- **Evidence:** RED commit `4482159b464066bed903bb1730bc8f1d44eb9223`; GREEN source commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`; exact source/test blobs `19edcf3d1223b8cde51936e0d24ad2989327388f` / `78e2265e3853aad843e2122ab6f3469554589989`; Actions GREEN `49793794133` and `49793794035`, raw logs inspected.
+- **Closure meaning:** user-approval gate only, bounded to the exact F7 paths and fields. OW2-BLK-006 remains active; no rights, real-data, training, production, or live-use approval is inferred.
