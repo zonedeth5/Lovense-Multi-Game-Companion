@@ -1477,3 +1477,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** proposed metadata/attestation/atomic-result structures add schema and maintenance burden; no service/network hop is proposed. Runtime, memory, latency, storage, and developer-time costs NOT_MEASURED.
 - **Evidence:** EXTERNAL + DERIVATION; no benchmark, code test, or empirical product validation.
 - **Next:** Stage 3 mathematical decomposition of policy/inventory identity, completeness, atomic results, and aggregation invariants.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-REMEDIATION-STAGE3
+
+- **Run/cycle/turn:** Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1; branch community-development.
+- **Scope:** formal mathematical decomposition of the synthetic eligibility envelope; no implementation.
+- **Domain contract:** five asset/purpose-wide predicates (identity, platform access, privacy/publicity, retention, purpose scope) plus two predicates (license, grantor authority) for each component. For m components, the required atomic domain count is 5+2m.
+- **Result contract:** return all atomic states, scope IDs, applicability/N/A rationale, and predicate-to-evidence references; recompute the aggregate from returned records. Missing or duplicate required records are structural failures.
+- **Trust separation:** policy authenticity, inventory authenticity, inventory completeness, subject binding, evidence truth/freshness, and operational authorization remain distinct. No host trust owner or authoritative inventory producer is identified; F3 remains externally blocked.
+- **Architecture shape:** host-controlled policy/inventory trust boundary is conceptually separate from the pure strong-Kleene evaluator. No remote service, network hop, runtime middleware, bridge/device path, or asset-ingestion path was selected or added.
+- **Complexity:** O(m) expected validation/aggregation, O(m log m) canonical sorting, O(B) canonical serialization/digesting; derived only, not benchmarked.
+- **Evidence:** DEFINITION + DERIVATION; Stage 2 external standards remain architectural analogies only. No code/test/CI/benchmark/empirical product validation.
+- **Overhead:** runtime, memory, latency, storage, and developer-time costs NOT_MEASURED. The design adds result-record and trust-metadata fields; no measured overhead claim.
+- **Disposition:** Stage 3 complete for formal decomposition; F1/F2 implementation/testing open; F3 externally blocked; no new claim or promotion.
+- **Next:** Stage 4 deterministic synthetic verification, no real assets or product integration.
