@@ -448,3 +448,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - I/P/V/E: I=exact repository artifacts; P=static review of 170-line oracle and 112-line tests; V=NOT_RUN; E=OBSERVATION + DERIVATION.
 - Module implication: Extend the implementation acceptance suite before feature closure; keep schema/adapter implementation separate from this reference oracle.
 - Status: UNPROMOTED. Adaptation ADAPT-OW2-027 PROPOSED; no implementation or promotion.
+
+### OW2-KNOW-023 — Representability and model eligibility must be separate typed boundaries
+
+- Origin: Run 2 / Global Cycle 105 / Overwatch Module Cycle 104 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 6 dialectic synthesis.
+- Claim: A robust canonical feature I/O pipeline can preserve safely parsed incomplete observations for audit without weakening training/evaluation validation, provided audit-only and model-eligible records are structurally separated and eligibility advances monotonically only on explicit evidence. Strict fail-closed behavior governs model-facing transitions; permissive partial acceptance is limited to non-model audit/display use.
+- Derivation: Stage 3 typed contract decomposition; Stage 5 false-certification counterexamples; Single-Feature I/O Standard v0.1. Full decision table and falsifiers are in research/CANONICAL-FEATURE-IO-STAGE6-DIALECTIC-SYNTHESIS-2026-12-15.md.
+- Evidence: DERIVATION + SYNTHESIS; repository artifact review. No external empirical claim, code execution, tests, CI, or production validation.
+- Assumptions: Distinct record variants/API boundaries can be enforced; audit consumers remain separated from model-facing consumers; provenance/coverage status is representable.
+- Counterevidence: Untyped adapter paths, forgeable eligibility flags, silent upgrades, or duplicate state without enforceable boundaries invalidate the claim.
+- Falsifiers: Partial audit record reaches inference/training without validated conversion; unknown dependency coverage is certified safe; invalid label states become targets; undeclared splits pass; target-only mutation changes inference projection; eligibility upgrades lack evidence; or typed separation creates unjustified semantic loss/overhead.
+- I/P/V/E: I=Stage 3, Stage 5, operating standard, blocker register; P=dialectic comparison and typed-boundary derivation; V=NOT_RUN; E=DERIVATION + SYNTHESIS.
+- Module implication: Use permissive audit preservation and strict typed eligibility gates; do not implement yet.
+- Status: UNPROMOTED; Stage 7 certification is next.
