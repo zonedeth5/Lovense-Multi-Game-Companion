@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 5
   cycle: 147
   turn: "1"
-  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 test-first hardening IN_PROGRESS_WITH_EXECUTION_BLOCKER; test-only regression added; RED NOT_OBSERVED; production source unchanged"
-  status: "RUN5_STAGE4_TEST_FIRST_IN_PROGRESS_WITH_EXECUTION_BLOCKER; REMEDIATION_CHILD_TRANSFER_USER_AUTHORIZED; F7_STR_SUBCLASS_REGRESSION_TEST_ADDED; RED_NOT_OBSERVED; SOURCE_UNCHANGED; REPOSITORY_TEST_EXECUTION_UNAVAILABLE; F7_OPEN; NO_NEW_CLAIM; NO_PROMOTION; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED; ACCEPTANCE_NOT_PASSED"
+  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 isolated adversarial comparator verification PARTIALLY_COMPLETE_WITH_LIMITS; repository suite NOT_RUN"
+  status: "RUN5_STAGE4_PARTIAL_WITH_LIMITS; ISOLATED_STR_SUBCLASS_SORT_COUNTEREXAMPLE_VERIFIED; OW2_KNOW_026_RECORDED_UNPROMOTED; REPOSITORY_TESTS_COMPILE_CI_NOT_RUN; NO_SOURCE_TEST_CHANGES; F7_OPEN; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,18 +29,18 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 4
-    current_stage_title: "Stage 4 — test-first F7 boundary hardening; regression test added; execution blocked pending authorized runner"
-    stage_status: "RUN5_STAGE4_IN_PROGRESS_WITH_EXECUTION_BLOCKER; F7_CUSTOM_STR_SUBCLASS_REGRESSION_TEST_ADDED; RED_NOT_OBSERVED; SOURCE_NOT_CHANGED; REPOSITORY_TESTS_NOT_RUN; PRODUCTION_CODE_FORBIDDEN_UNTIL_RED; FULL_SUITE_AND_COMPILE_PENDING; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    current_stage_title: "Stage 4 — technical verification and test-first F7 boundary hardening; partial isolated result; exact repository execution blocked"
+    stage_status: "STAGE4_PARTIALLY_COMPLETE_WITH_LIMITS; ISOLATED_SYNTHETIC_COUNTEREXAMPLE_EXECUTED; REPOSITORY_MODULE_AND_SUITE_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED; NO_SOURCE_OR_TEST_CHANGES"
     stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 4
-    next_stage_title: "Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Continue Stage 4: execute focused F7 regression RED on exact branch revision; after RED, implement strict built-in str validation and verify focused/full suite plus compile"
+    next_stage_title: "Continue Stage 4 — obtain authorized repository execution environment, run focused regression RED, then minimal strict-string repair and exact-revision suite/compile"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 OPEN / ACCEPTANCE_NOT_PASSED; child user-transferred to manual Integrated Coding Agent; parent TASK-OW2-SRC-005 and .e/.f untouched; F7 test-only regression added for custom str subclass; test blob f831708ad97f1e4a322fe224d7b62f14b0c7ab61; RED NOT_OBSERVED; source unchanged; execution blocked; F8/F9 not assessed; F3 external; trust U; authorization NOT_EVALUATED"
-    claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
-    claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; child transferred to Manual Integrated Coding Agent by prior explicit user authorization; Stage 4 partial; F7 open; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f untouched"
+    claim_status: "OW2-KNOW-026 VERIFIED_FOR_ISOLATED_COUNTEREXAMPLE_ONLY; OBSERVATION_PLUS_SIMULATION_PLUS_STATIC_REVIEW; UNPROMOTED; F7_ACCEPTANCE_NOT_PASSED"
+    claim_record: "OW2-KNOW-026; custom str subclass overriding __lt__ causes tuple sort permutation dependence; isolated Python reproduction only; repository tests NOT_RUN"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -3755,7 +3755,7 @@ run_2_global_cycle_96_turn_11_supplemental_oracle:
   next_turn:
     stage: 8
     title: "Architecture adaptation — user review and plan approval"
-    action: "Review docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md, especially the proposed 6x6 exhaustive-search cap. Approve or request revisions; do not implement before explicit approval."
+    action: "Acquire authorized repository execution environment; run focused subclass regression RED against exact current revision before source repair; then run focused/full suite and compile"
 
   run_2_global_cycle_96_turn_12:
     task_id: "OW2-PAIR-001.f"
@@ -7862,3 +7862,52 @@ run_5_global_cycle_147_turn_1:
     stage: "4 of 9 — continue test-first F7 boundary hardening"
     action: "Run the focused regression on the exact branch revision in an authorized environment; capture Python version, command, stdout/stderr, and exit code. Only after expected RED implement strict type(value) is str, then run focused/full suite and compile."
     status: "BLOCKED_PENDING_AUTHORIZED_TEST_RUNNER; NO_PRODUCTION_CODE_BEFORE_RED; ACCEPTANCE_NOT_PASSED"
+
+  run5_global_cycle147_stage4:
+    owner: "Manual Integrated Coding Agent / MOD-OW2; not Worker 01/02/03"
+    sign_in_id: "MANUAL-OW2-20261216-0452"
+    task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+    pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+    status: "PARTIALLY_COMPLETE_WITH_LIMITS; F7_OPEN; ACCEPTANCE_NOT_PASSED"
+    evidence:
+      class: "OBSERVATION + SIMULATION + STATIC_REVIEW"
+      isolated_counterexample: "EXECUTED; forward/reversed order differs for custom str subclass"
+      repository_module: "NOT_RUN"
+      repository_tests: "NOT_RUN"
+      compile: "NOT_RUN"
+      ci: "NOT_RUN"
+    source_blobs:
+      adapter: "3b753461b58d0c23562a89f8cd61d93b7af817d2"
+      tests: "4d11bbacd2b6e996e6fe1209f53310edcfced997"
+    artifacts:
+      report:
+        path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-ISOLATED-VERIFICATION-2026-12-16.md"
+        commit: "270355f693dafcd4551b9a1cf71af08b80b228a4"
+        blob: "48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454"
+      knowledge:
+        path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+        commit: "ba4ee61b454cef389cbc650f596b5553afb4f286"
+        blob: "3fc26193479f674e51d080bfbd9c76032edd884e"
+      handoff:
+        path: "modules/overwatch-2/TASK_HANDOFF.md"
+        commit: "714d68faee096eef4b06f6cf8c07d8cadfe6960e"
+        blob: "81aeb6b13c45a14009201b78205a81df52e5a193"
+      queue:
+        path: "docs/governance/OUTSTANDING_TASKS.md"
+        commit: "0317e6d6d34fba72bbfccfd64b27f2a2d6744d2f"
+        blob: "dcf377ea61cda4377f02947d0138c6eddbb43188"
+    trust:
+      policy_authenticity: "U"
+      inventory_authenticity: "U"
+      inventory_completeness: "U"
+      subject_binding: "U"
+      authorization: "NOT_EVALUATED"
+      rights: "UNKNOWN / DEFERRED"
+      live_operations: "NOT_ACCESSED"
+    next_turn:
+      run: 5
+      global_cycle: 147
+      module_cycle: 146
+      turn: 2
+      stage: "4 of 9 — continue test-first verification"
+      action: "Acquire authorized repository execution environment; run focused custom-str-subclass regression RED before any source edit."
