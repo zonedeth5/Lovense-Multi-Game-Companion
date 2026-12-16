@@ -2788,3 +2788,15 @@ The report was initially created through the GitHub contents API without an expl
 ## Historical F7 execution-evidence correction — 2026-12-16
 
 The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md` remains preserved, but its statements that the focused test was NOT_RUN / RED_NOT_ESTABLISHED are superseded by the additive correction report `research/OW2-SRC-005-F7-EXECUTION-EVIDENCE-CORRECTION-2026-12-16.md` (commit `dc7aa1bbdba62912c68aab26ff6ec41e96ad6e5f`). Retrieved Actions logs establish RED in runs `49785459950` and `49785459954`, then GREEN in runs `49787181746` and `49787181718`; the GREEN jobs passed 51 and 39 v2 tests respectively and completed compilation. Current branch fetchback confirms the exact-type guard and named regression remain present. This is historical F7 synthetic-scope evidence only; it does not change the active Run 7 video-ingestion task, certify production/live use, close OW2-BLK-006, or authorize F8/F9 changes.
+
+
+## Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — first-batch capture algorithm
+
+- **Task:** TASK-OW2-VIDEO-INGEST-001; Stage 4 design decomposition.
+- **Artifact:** `research/OW2-VIDEO-INGEST-FIRST-BATCH-CAPTURE-ALGORITHM-v0.1-2026-12-16.md`; creation commit `fe483c257c5fb8512ad5dc0ca75a0e72a081e1a0`.
+- **Scope:** deterministic batch preflight; source/authority admission; metadata and rational PTS/timebase capture; virtual half-open chunk planning; deterministic IDs; sequential baseline job/attempt execution; raw resource/timing observations; storage ledger; frame-ownership validation; retry/resume and batch closeout.
+- **Design decisions:** metadata/reference-only for URLs absent specific authority; authorized local fixtures only for media bytes; virtual PTS-range chunks default; no physical segmentation in the first baseline; sequential processing to avoid concurrency confounding; 50 GB remains a planning cap and requires actual capacity probing.
+- **Required captures:** source hashes/bytes, stream metadata, rational timebase, frame PTS and decode timestamps, keyframe/seek anchors, chunk intervals/overlap, per-attempt timing, CPU/GPU/RAM/I/O, temporary/cache/output bytes, peak working storage, retry/rework, missing/duplicate frame ownership, timestamp discontinuities, and exact tool/config revisions.
+- **Evidence class:** DESIGN + DERIVATION. No algorithm execution, implementation, tests, compilation, CI, benchmark, media acquisition, or runtime claim.
+- **Safety:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN / DEFERRED; no audiovisual bytes accessed; F8/F9 untouched.
+- **Next bounded action:** independent adversarial review of the algorithm and manifest schema; do not implement or alter canonical pipeline until review and separate authorization/benchmark gates pass.
