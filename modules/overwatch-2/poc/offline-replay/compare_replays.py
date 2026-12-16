@@ -46,7 +46,7 @@ def _validate_envelope(record: Any, index: int, label: str) -> None:
         raise ValueError(f"{prefix}.source_health must remain UNKNOWN")
     if not isinstance(record["event_id"], str) or not record["event_id"].strip():
         raise ValueError(f"{prefix}.event_id must be a non-empty string")
-    if record["event_type"] not in ALLOWED_EVENT_TYPES:
+    if not isinstance(record["event_type"], str) or record["event_type"] not in ALLOWED_EVENT_TYPES:
         raise ValueError(f"{prefix}.event_type is unsupported")
     if type(record["sequence"]) is not int or record["sequence"] < 0:
         raise ValueError(f"{prefix}.sequence must be a non-negative integer")
