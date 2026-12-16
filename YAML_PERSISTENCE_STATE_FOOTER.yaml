@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 5
   cycle: 147
   turn: "1"
-  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 isolated adversarial comparator verification PARTIALLY_COMPLETE_WITH_LIMITS; repository suite NOT_RUN"
-  status: "RUN5_STAGE4_PARTIAL_WITH_LIMITS; ISOLATED_STR_SUBCLASS_SORT_COUNTEREXAMPLE_VERIFIED; OW2_KNOW_026_RECORDED_UNPROMOTED; REPOSITORY_TESTS_COMPILE_CI_NOT_RUN; NO_SOURCE_TEST_CHANGES; F7_OPEN; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 partial isolated counterexample plus current test-only regression present; RED NOT_OBSERVED; repository suite NOT_RUN"
+  status: "RUN5_STAGE4_PARTIAL_WITH_LIMITS; ISOLATED_STR_SUBCLASS_SORT_COUNTEREXAMPLE_VERIFIED; OW2_KNOW_026_RECORDED_UNPROMOTED; TEST_ONLY_REGRESSION_PRESENT_RED_NOT_OBSERVED; SOURCE_UNCHANGED; REPOSITORY_TESTS_COMPILE_CI_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,13 +30,13 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 4
     current_stage_title: "Stage 4 — technical verification and test-first F7 boundary hardening; partial isolated result; exact repository execution blocked"
-    stage_status: "STAGE4_PARTIALLY_COMPLETE_WITH_LIMITS; ISOLATED_SYNTHETIC_COUNTEREXAMPLE_EXECUTED; REPOSITORY_MODULE_AND_SUITE_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED; NO_SOURCE_OR_TEST_CHANGES"
+    stage_status: "STAGE4_PARTIALLY_COMPLETE_WITH_LIMITS; ISOLATED_SYNTHETIC_COUNTEREXAMPLE_EXECUTED; TEST_ONLY_REGRESSION_PRESENT_RED_NOT_OBSERVED; PRODUCTION_SOURCE_UNCHANGED; REPOSITORY_MODULE_AND_SUITE_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED"
     stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 4
-    next_stage_title: "Continue Stage 4 — obtain authorized repository execution environment, run focused regression RED, then minimal strict-string repair and exact-revision suite/compile"
+    next_stage_title: "Continue Stage 4 — execute current test blob 57ebf72a5976c37596e9888ceb4dcac2519be377 focused RED in authorized repository environment; only after RED implement strict-string guard and run full suite/compile"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; child transferred to Manual Integrated Coding Agent by prior explicit user authorization; Stage 4 partial; F7 open; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f untouched"
     claim_status: "OW2-KNOW-026 VERIFIED_FOR_ISOLATED_COUNTEREXAMPLE_ONLY; OBSERVATION_PLUS_SIMULATION_PLUS_STATIC_REVIEW; UNPROMOTED; F7_ACCEPTANCE_NOT_PASSED"
@@ -7929,3 +7929,24 @@ yaml_persistence_state_footer:
       blob: "0ae709d8f0bcfcbcc5fb77af8bb112b4b954192e"
       status: "SIGN_OUT_FETCHBACK_VERIFIED"
     yaml_validation: "STRUCTURAL_SINGLE_ROOT_CHECK_PASS; INDEPENDENT_YAML_1_2_PARSER_NOT_RUN"
+
+
+  run5_global_cycle147_stage4_current_branch_reconciliation:
+    owner: "Manual Integrated Coding Agent / MOD-OW2; user-authorized remediation-child transfer"
+    current_test_path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
+    current_test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+    current_test_name: "test_component_id_rejects_str_subclasses_with_custom_ordering"
+    intermediate_test_blob: "f831708ad97f1e4a322fe224d7b62f14b0c7ab61; superseded by current branch test"
+    current_test_contract: "ComponentInput construction must reject a custom str subclass overriding __lt__ as component_id with ValueError mentioning built-in str"
+    current_test_status: "PRESENT; RED_NOT_OBSERVED; NOT_EXECUTED"
+    production_source: "UNCHANGED; blob 3b753461b58d0c23562a89f8cd61d93b7af817d2"
+    concurrent_stage4_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-ISOLATED-VERIFICATION-2026-12-16.md; current blob e87734ec46e40f3d6eed829d7063e363a997b9c5"
+    knowledge_claim: "OW2-KNOW-026; VERIFIED_FOR_ISOLATED_COUNTEREXAMPLE_ONLY; UNPROMOTED"
+    reconciliation:
+      concurrent_test_update: "PRESERVED; constructor-level test is simpler and current"
+      previous_queue_hash_typo: "CORRECTED_BY_CURRENT_TEST_BLOB_REFERENCE"
+      repository_module_and_suite: "NOT_RUN"
+      compile: "NOT_RUN"
+      CI: "NOT_RUN"
+      acceptance: "NOT_PASSED"
+    next_action: "Run current focused regression on exact branch revision in authorized environment; capture Python version, command, stdout/stderr, exit code. Do not edit production source until expected RED is observed."
