@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 103
-  turn: "5"
-  current_step: "Run 2 / Global Cycle 103 / Turn 5 — Stage 4 technical verification of canonical feature I/O invariants using a test-only synthetic reference oracle"
-  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_4_TECHNICAL_VERIFICATION_COMPLETE; OW2_KNOW_021_RECORDED; ADAPT_OW2_026_PROPOSED; 14_OF_14_SYNTHETIC_REFERENCE_TESTS_PASS; 2_TARGETED_MUTANTS_DETECTED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; PRODUCTION_SCHEMA_UNIMPLEMENTED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER"
+  cycle: 104
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 104 / Turn 1 — Stage 5 adversarial review of canonical feature I/O contract"
+  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_5_ADVERSARIAL_REVIEW_COMPLETE; OW2_KNOW_022_RECORDED; ADAPT_OW2_027_PROPOSED; STATIC_REVIEW_ONLY; TESTS_NOT_RUN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; PRODUCTION_SCHEMA_UNIMPLEMENTED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 4
-    current_stage_title: "Technical verification of canonical feature I/O invariants"
-    stage_status: "STAGE_4_COMPLETE; TEST_ONLY_SYNTHETIC_REFERENCE_ORACLE; 14_OF_14_GREEN_AFTER_14_OF_14_RED; 2_TARGETED_MUTANTS_DETECTED; OW2_KNOW_021_RECORDED; ADAPT_OW2_026_PROPOSED; NO_PRODUCTION_SCHEMA_OR_ADAPTER"
-    stage_position: "4 of 9"
+    current_stage: 5
+    current_stage_title: "Adversarial review of canonical feature I/O contract"
+    stage_status: "STAGE_5_COMPLETE; STATIC_ADVERSARIAL_REVIEW; OW2_KNOW_022_RECORDED; ADAPT_OW2_027_PROPOSED; NO_CODE_OR_TESTS; NO_PRODUCTION_SCHEMA_OR_ADAPTER"
+    stage_position: "5 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 5
-    next_stage_title: "Adversarial review of manifest/record disagreement, nested target leakage, dependency graph incompleteness, split contradictions, lossy mappings, transform leakage, serializer ambiguity and result metadata"
+    next_stage: 6
+    next_stage_title: "Dialectic synthesis: strict fail-closed validation versus permissive audit-only partial records"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "CANONICAL-FEATURE-IO-001; one feature at a time; test-only Stage 4 oracle complete; production schema/adapter remains unimplemented"
-    claim_status: "OW2-KNOW-021_RECORDED; ADAPT-OW2-026_PROPOSED; SIMULATION_PLUS_DERIVATION; UNPROMOTED"
-    claim_record: "OW2-KNOW-021; selected canonical I/O invariants exercised by 14 deterministic synthetic reference checks; production implementation unverified"
+    current_task_claim: "CANONICAL-FEATURE-IO-001; Stage 5 adversarial review complete; production schema/adapter remains unimplemented"
+    claim_status: "OW2-KNOW-022_RECORDED; ADAPT-OW2-027_PROPOSED; OBSERVATION_PLUS_DERIVATION; UNPROMOTED"
+    claim_record: "OW2-KNOW-022; Stage 4 oracle coverage gaps identified by Stage 5 static adversarial review; implementation unverified"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -4922,3 +4922,74 @@ run_2_global_cycle_103_turn_5:
   next_turn:
     stage: 5
     action: "Adversarially challenge nested target metadata, manifest/record disagreement, incomplete/transitive dependency edges, conflicting/unknown splits, lossy dtype/unit/shape mappings, train/test contamination, serializer ambiguity and incomplete result metadata; no production implementation."
+
+
+  run_2_global_cycle_104_turn_1:
+    task_id: "CANONICAL-FEATURE-IO-001"
+    worker: "Checklist Worker 03 / MOD-OW2 / Automation_f1d88319d0bc81918eebea3a307973c8"
+    claim_id: "CLAIM-CANONICAL-FEATURE-IO-001-R2-C103-T5"
+    stage: "5 of 9 — Adversarial review"
+    status: "COMPLETE_FOR_STATIC_REVIEW; PRODUCTION_SCHEMA_PARTIALLY_COMPLETE; TESTS_NOT_RUN"
+    branch: "community-development"
+    preflight:
+      pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+      blockers: "BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 remains hard gate for real/private data, training, annotation truth, empirical transfer and production claims"
+      decision: "PROCEED_WITH_LIMITS; static adversarial review only"
+    artifacts:
+      adversarial_review:
+        path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE5-ADVERSARIAL-REVIEW-2026-12-15.md"
+        commit: "1505c944175df4575630e2d5616ff8e0cef60e6c"
+        blob: "59f7b743380567cb89d6d0da4033cbe2b09eb8cf"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      knowledge_ledger:
+        path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+        commit: "acfe5b9632a447c478c39119a0baa831032c5498"
+        blob: "4ac994823ec6bb8e0974373ad36f0a770979dc8f"
+        status: "EXACT_FETCHBACK_VERIFIED; OW2-KNOW-022_UNPROMOTED"
+      adaptation_ledger:
+        path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+        commit: "63adb8d01f9977188ebe8976ab0a79285d5be579"
+        blob: "1e7557e20f3ef8e0f7555f2e20ac84a7dec3a93b"
+        status: "EXACT_FETCHBACK_VERIFIED; ADAPT-OW2-027_PROPOSED"
+      blocker_pointer:
+        path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+        commit: "75621252027fc714373c3f7c93bb96072e172d48"
+        blob: "c5fb9d0235510a6b649611f2ef284d220e70542a"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      architecture_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        commit: "feba5d2455746bfee3991b87d8b53139268b145f"
+        blob: "743691c0c009c3a96a0819f38bb84b5fbcce95d5"
+        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW; OVERHEAD_NOT_MEASURED"
+      task_handoff:
+        path: "modules/overwatch-2/TASK_HANDOFF.md"
+        commit: "fc5ca51e90b90701c11c900b20ac7c0f3a237ab2"
+        blob: "e474cfb2d310b138395cafb5a38773e55a5ef5c7"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      checklist:
+        path: "modules/overwatch-2/WORK_CHECKLIST.md"
+        audit_id: "CHK-AUDIT-2026-12-15-OW2-C104-T1"
+        commit: "5d7f0dedfb2fc51349c19cee99437e6ffc621301"
+        blob: "e132655451ae44991e625f30cf57d0a91a4eb9dc"
+        audit: "PASS_WITH_OPEN_WORK; 75 rows; 23 checked; 52 open; 0 duplicate/missing/orphan IDs; 0 checked parents with open descendants"
+      shared_queue:
+        path: "docs/governance/OUTSTANDING_TASKS.md"
+        commit: "7e4dda3429ecf9c56b340587b04635d428d19cd6"
+        blob: "fd6853213670a99d2857515ee25da38760fce06c"
+        status: "EXACT_FETCHBACK_VERIFIED"
+    knowledge:
+      claim: "OW2-KNOW-022"
+      adaptation: "ADAPT-OW2-027"
+      evidence: "OBSERVATION + DERIVATION + STATIC_REVIEW"
+      status: "UNPROMOTED"
+    execution:
+      code_changes: "NONE"
+      tests: "NOT_RUN"
+      ci: "NOT_RUN"
+      production_schema_adapter: "NOT_IMPLEMENTED"
+      real_private_data_training_colab_gpu_windows_live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+      rights: "UNKNOWN / DEFERRED"
+      measured_overhead: "NOT_MEASURED"
+    next_turn:
+      stage: 6
+      action: "Dialectic synthesis: compare strict fail-closed validation with permissive audit-only partial records; define invariants separating audit/display from training/evaluation; preserve alternatives; no implementation."
