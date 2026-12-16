@@ -8134,7 +8134,7 @@ yaml_persistence_state_footer:
     status: "INCOMPLETE_WITH_FALSIFYING_COUNTEREXAMPLE; F7_OPEN; PARENT_REMEDIATION_OPEN"
     branch: "community-development"
     starting_head: "c07fd951b32930c2b32ebf5dd3cdb2ada68b02c1"
-    ending_head_before_footer: "c6ec2309a9c2a6acd499ae6b360a58cd563bde86"
+    ending_head_before_footer: "33f5ec1f68bdea73a05b1a66260a992dfc36f37b"
     task:
       id: "TASK-OW2-SRC-005-REMEDIATION-001"
       pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
@@ -8158,7 +8158,7 @@ yaml_persistence_state_footer:
       task_queue_blob: "528805e53fb475dee411bfc1a2eb96eba3c501c3"
       task_handoff_blob: "373ef610185d6f2772fe85c61df3ed975d919679"
       architecture_audit_blob: "c62aef7384d1e23a6457ba9abc6fbfe56bbc9625"
-      checklist_blob: "fd958dcd19a07264bbed21749dc20dc9a5c10f6b"
+      checklist_blob: "72a6f02324185057e23c358226d30cef7e2aaf88"
       sign_in_register_blob: "30ab5466623ade1f6c0c49698c3466b43555d41a"
     evidence:
       class: "STATIC_REVIEW + DERIVATION"
@@ -8200,7 +8200,7 @@ yaml_persistence_state_footer:
       source_test_fetchback: "VERIFIED; UNCHANGED"
       sign_out: "APPENDED"
       checklist_recursive_audit: "VERIFIED"
-      root_footer_fetchback: "PENDING_FINAL_ACTION"
+      root_footer_fetchback: "VERIFIED_POST_WRITE_EXACT_FETCHBACK"
     next_turn:
       run: 5
       global_cycle: 150
