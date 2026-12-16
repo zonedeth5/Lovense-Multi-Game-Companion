@@ -2028,3 +2028,17 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Verification:** proposal fetchback verified; no tests/compile/current CI/benchmark run. No live/provider/account/network/bridge/device/actuation or private asset access.
 - **Claims:** NO_NEW_CLAIM; NO_PROMOTION; OW2-KNOW-025 remains scope-limited/unpromoted; ADAPT-OW2-030 and ADAPT-OW2-031 unchanged.
 - **Next:** continue Stage 8 with a dedicated blocker-processing turn for OW2-BLK-001. Keep the later promotion-candidate turn for OW2-PROMO-CAND-001 separate; do not combine them. F13 design review remains pending user decision.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — Stage 8 blocker processing: OW2-BLK-001
+
+- **Sign-in:** `SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-CYCLE141-001`; read receipt recorded in the sign-in register.
+- **Blocker:** OW2-BLK-001, P1, USER_DECISION_PENDING; exact corrected plan `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`, blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` independently fetched and matched.
+- **Processing report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`; fetchback identity to be recorded after verification.
+- **Decision reconciliation:** earlier user approval was for the architecture/design, not the corrected implementation plan. Current “Yes the blockers sounds good” authorizes blocker processing, not the plan. Therefore BLK-001 remains USER_DECISION_PENDING and is not resolved.
+- **Owner / evidence:** user is decision owner; explicit approval or requested revisions tied to the exact plan blob are required. Coding agent is gate steward and cannot self-approve.
+- **BLK-002:** 6×6 exhaustive-search cap remains separate and open; no performance/runtime claim. It is not processed in this turn.
+- **Implementation:** NOT_AUTHORIZED by this turn. No source/test edits, tests, compile, CI, or benchmark.
+- **Promotion:** OW2-PROMO-CAND-001 remains a separate future turn; not assessed here.
+- **Next:** obtain explicit user decision on the corrected plan; separately process the next scheduled blocker according to the queue. Preserve the separate promotion-candidate turn before Stage 9.
+- **Safety:** documentation-only; no real/private assets, game/provider/account/network/bridge/device/actuation.
