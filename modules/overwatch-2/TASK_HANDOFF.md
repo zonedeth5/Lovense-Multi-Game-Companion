@@ -1339,3 +1339,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Dependencies still open:** exact current Overwatch client/GEP source compatibility and health; shared core bridge contract/task; later provider lifecycle subscription/health integration; user-facing UI. This implementation is not connected to the bridge and cannot actuate.
 - **Promotion:** no research claim or product promotion; implementation status is SYNTHETICALLY_CHECKED.
 - **Next bounded feature:** begin one adjacent user-facing capability in a separate task. Preferred next slice: normalized map/mode/queue context projection with explicit UNKNOWN values and source/version checks, still offline/synthetic and without live provider attachment.
+
+
+## Run 3 / Global Cycle 111 / Overwatch Module Cycle 110 / Turn 1 — TASK-OW2-FEAT-CONTEXT-001
+
+- **User direction:** Continue direct Overwatch module feature development using the established rules and footer. No source/licensing investigation.
+- **Turn-open compliance:** STATE_CONSTITUTION.md v1.3 fetched first; ATOMIC_READ_MAP.md, Overwatch module primary governance v1.0, AGENT_INSTRUCTIONS.md, checklist, task queue, blocker register, atomic pointer registry, prior handoff, process-ledger index, and root footer read from the active feature branch.
+- **Feature:** OW2-FEAT-002 Map/mode/queue metadata; bounded child OW2-FEAT-002.a; task TASK-OW2-FEAT-CONTEXT-001.
+- **Atomic pointer/preflight:** OW2-PTR-TASK-OW2-FEAT-CONTEXT-001. BLK-001/002/003/004/005 NOT_RELEVANT to offline projection; BLK-006 CONSTRAINS live/provider/real-data/policy/production claims but does not block synthetic projection. Decision PROCEED_WITH_LIMITS.
+- **Design:** pure offline projection of normalized payload keys map, game_mode, game_type, and game_queue_type. Missing/blank values become UNKNOWN; non-string values become UNKNOWN with INVALID_VALUE; non-empty strings are preserved as PRESENT_UNVALIDATED. Each field records source adapter, source version (UNKNOWN if absent), and evidence reference. Wrong game, unsupported schema/source class, unavailable source health, and non-offline disposition abstain without emitting context. No default inference, vocabulary normalization, or current GEP/retail compatibility claim.
+- **TDD:** initial API-availability test failed as expected before implementation (assertion failure: API absent). Eight focused behavior tests then passed locally against the implementation.
+- **Artifacts:** features/context_projection.py; features/tests/test_context_projection.py; updated features/__init__.py; features/README.md; expanded existing CI workflow compile list.
+- **GitHub Actions:** run 49730595134 — expected RED failure on test-first commit (missing API; downstream steps skipped); run 49730612685 — SUCCESS after implementation (25 feature tests, 107 dataset-audit, 5 provider-status parser tests); run 49730629211 — SUCCESS at final workflow revision, with the same test counts and Python compilation including context_projection.py and test_context_projection.py.
+- **Checklist/queue:** OW2-FEAT-002.a marked SYNTHETICALLY_CHECKED for this offline slice only; parent OW2-FEAT-002 remains open. TASK-OW2-FEAT-CONTEXT-001 recorded SYNTHETICALLY_CHECKED.
+- **Limits:** no live Overwatch/Overwolf/provider/game/account/process/network/bridge/device activity; no rights, publisher permission, current source compatibility, or production readiness inferred. Runtime/memory/latency overhead NOT_MEASURED.
+- **No promotion:** no new research claim; implementation evidence is SIMULATION + DERIVATION only.
+- **Next bounded feature:** continue OW2-FEAT-002 parent by adding a deterministic context snapshot/update reducer that handles repeated snapshots and field-level changes, still offline/synthetic, after its own atomic pointer and blocker preflight.
