@@ -801,3 +801,18 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Status:** F7 NOT_CLOSED; Stage 5 identifies a residual comparator-domain gap. This is a static counterexample, not evidence of production exploitation.
 - **Falsifier/review trigger:** Exact-type validation for status plus a regression that rejects a comparison-overriding status subclass, followed by exact-revision RED/GREEN and full targeted v1/v2 verification, would close this specific gap. Audit every field in every canonical sort key.
 - **Limits:** No conclusion about production, rights, policy authority, evidence truth, or live game. Claim remains UNPROMOTED.
+
+
+### OW2-KNOW-028 — Canonical sort-key fields require one explicit accepted comparator domain
+
+- **Origin:** Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1; Stage 6 F7 dialectic synthesis.
+- **Claim:** For deterministic canonical sorting, every caller-controlled field included in a sort key must be validated or normalized at a defined boundary so all accepted values obey one fixed comparator contract. In the current synthetic OW2 v2 adapter, exact built-in-string validation is already used for ordinary text fields, but `EvidenceReference.status` remains an `isinstance(str)` field included in `_evidence_sort_key`; therefore the comparator-domain invariant is incomplete until this field is covered.
+- **Evidence class:** DERIVATION + STATIC_REVIEW.
+- **Provenance:** Stage 5 adversarial report blob `fecb222fb5560779c4adee36f2fb47d25cc146ad`; source blob `c71dc36ed431f707ed11b880d68f2739fe856cc7`; test blob `57ebf72a5976c37596e9888ceb4dcac2519be377`; Stage 6 synthesis report recorded alongside this entry.
+- **Method:** Compare exact-type rejection, explicit canonicalization, and sort-only key compensation against the requirement that every accepted sort-key field has a fixed comparator; inspect consistency with the existing `_required_text` boundary.
+- **Assumptions:** No documented contract requires `str` subclasses to be accepted or preserved. If that assumption is falsified, a separate explicit normalization contract is required.
+- **Counterevidence / alternatives:** Explicit canonicalization could preserve subclass callers if its conversion semantics are specified and tested. Sort-only compensation could isolate comparison but leaves invalid typed values stored and duplicates policy.
+- **Falsifiers:** Any accepted subclass status reaching the canonical key; any permutation-dependent result for the same accepted evidence set; a documented supported caller contract requiring subclass preservation; or a revalidation path that admits mutated invalid status.
+- **Limitations:** Static design synthesis only. No Stage 6 tests, exploit execution, compile, CI, benchmark, runtime, cross-language, production, rights, authorization, or live-game evidence.
+- **Module implication:** Add exact built-in-string validation for `EvidenceReference.status` at construction, with focused adversarial coverage, unless a documented compatibility requirement triggers an explicit canonicalization design.
+- **Status:** SUPPORTED AS A BOUNDED DESIGN DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED.
