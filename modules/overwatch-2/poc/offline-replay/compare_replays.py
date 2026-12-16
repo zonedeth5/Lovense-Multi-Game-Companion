@@ -81,6 +81,46 @@ def _index_records(records: Any, label: str) -> dict[str, dict[str, Any]]:
     return indexed
 
 
+
+def _payload_diff(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Return deterministic JSON-Pointer-style payload key differences.
+
+    Dictionaries are traversed recursively. Lists and scalar values are
+    compared atomically at their containing path.
+    """
+    differences: dict[str, list[dict[str, Any]]] = {
+        "added": [], "removed": [], "changed": [],
+    }
+
+    def escape(token: str) -> str:
+        return token.replace("~", "~0").replace("/", "~1")
+
+    def walk(old_value: Any, new_value: Any, path: str) -> None:
+        if isinstance(old_value, dict) and isinstance(new_value, dict):
+            old_keys, new_keys = set(old_value), set(new_value)
+            for key in sorted(old_keys - new_keys):
+                differences["removed"].append({
+                    "path": f"{path}/{escape(key)}", "before": old_value[key],
+                })
+            for key in sorted(new_keys - old_keys):
+                differences["added"].append({
+                    "path": f"{path}/{escape(key)}", "after": new_value[key],
+                })
+            for key in sorted(old_keys & new_keys):
+                walk(old_value[key], new_value[key], f"{path}/{escape(key)}")
+            return
+        if json.dumps(old_value, sort_keys=True, separators=(",", ":")) != json.dumps(
+            new_value, sort_keys=True, separators=(",", ":")
+        ):
+            differences["changed"].append({
+                "path": path or "/", "before": old_value, "after": new_value,
+            })
+
+    walk(before, after, "")
+    for entries in differences.values():
+        entries.sort(key=lambda item: item["path"])
+    return differences
+
 def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -> dict[str, Any]:
     """Return a deterministic event-ID keyed diff for two offline replay outputs."""
     old = _index_records(before, "before")
@@ -110,6 +150,9 @@ def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -
                 "before": old_record,
                 "after": new_record,
                 "changed_fields": changed_fields,
+                "payload_changes": _payload_diff(
+                    old_record["payload"], new_record["payload"]
+                ),
             })
 
     added_ids = sorted(new_ids - old_ids)

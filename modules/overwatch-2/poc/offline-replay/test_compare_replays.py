@@ -128,6 +128,63 @@ class ReplayDiffTests(unittest.TestCase):
         )
 
 
+
+    def test_payload_diff_reports_nested_added_removed_and_changed_keys(self):
+        before = [envelope("nested", 1, {
+            "player": {"name": "A", "stats": {"wins": 1, "losses": 2}},
+            "tags": ["alpha"],
+        })]
+        after = [envelope("nested", 1, {
+            "player": {"name": "A", "stats": {"wins": 3, "draws": 1}},
+            "tags": ["alpha", "beta"],
+        })]
+
+        payload_changes = self.compare_replays(before, after)["changed"][0]["payload_changes"]
+        self.assertEqual(payload_changes["added"], [
+            {"path": "/player/stats/draws", "after": 1},
+        ])
+        self.assertEqual(payload_changes["removed"], [
+            {"path": "/player/stats/losses", "before": 2},
+        ])
+        self.assertEqual(payload_changes["changed"], [
+            {"path": "/player/stats/wins", "before": 1, "after": 3},
+            {"path": "/tags", "before": ["alpha"], "after": ["alpha", "beta"]},
+        ])
+
+    def test_payload_diff_escapes_json_pointer_path_tokens(self):
+        before = [envelope("escaped", 1, {"a/b~c": {"value": 1}})]
+        after = [envelope("escaped", 1, {"a/b~c": {"value": 2}})]
+        result = self.compare_replays(before, after)
+        self.assertEqual(
+            result["changed"][0]["payload_changes"]["changed"],
+            [{"path": "/a~1b~0c/value", "before": 1, "after": 2}],
+        )
+
+    def test_payload_diff_is_empty_for_metadata_only_change(self):
+        before = [envelope("metadata", 1, {"state": "MATCH_STARTED"})]
+        after = [envelope(
+            "metadata", 2, {"state": "MATCH_STARTED"}, game_mode="COMPETITIVE"
+        )]
+        result = self.compare_replays(before, after)
+        self.assertEqual(
+            result["changed"][0]["payload_changes"],
+            {"added": [], "removed": [], "changed": []},
+        )
+
+    def test_payload_diff_order_is_deterministic(self):
+        before = [envelope("ordered", 1, {"z": {"b": 1, "a": 2}, "a": 3})]
+        after = [envelope("ordered", 1, {"z": {"b": 2, "a": 2}, "a": 4})]
+        first = self.compare_replays(before, after)
+        second = self.compare_replays(
+            [envelope("ordered", 1, {"a": 3, "z": {"a": 2, "b": 1}})],
+            [envelope("ordered", 1, {"z": {"a": 2, "b": 2}, "a": 4})],
+        )
+        self.assertEqual(first, second)
+        self.assertEqual(
+            [entry["path"] for entry in first["changed"][0]["payload_changes"]["changed"]],
+            ["/a", "/z/b"],
+        )
+
     def test_changed_field_counts_aggregate_across_changed_events(self):
         before = [
             envelope("one", 1, {"state": "MATCH_STARTED"}),
