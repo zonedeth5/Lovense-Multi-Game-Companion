@@ -1,5 +1,6 @@
 """Contract tests for the additive synthetic eligibility-envelope v2 adapter."""
 import dataclasses
+import json
 import unittest
 
 import eligibility_envelope_v2 as m
@@ -495,6 +496,60 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             m._canonical_timestamp(ref.observed_at),
             "2026-12-15T18:30:00.123456Z",
         )
+
+
+    def test_json_wire_round_trip_reconstruction_preserves_evaluation_digest(self):
+        request = fixture()
+        wire = json.loads(json.dumps(dataclasses.asdict(request)))
+
+        def rebuild_evidence(value):
+            return m.EvidenceReference(**value)
+
+        def rebuild_predicate(value):
+            value["evidence_references"] = tuple(
+                rebuild_evidence(ref) for ref in value["evidence_references"]
+            )
+            return m.PredicateInput(**value)
+
+        rebuilt = m.EnvelopeRequest(
+            asset_id=wire["asset_id"],
+            asset_revision=wire["asset_revision"],
+            purpose_id=wire["purpose_id"],
+            evaluated_at=wire["evaluated_at"],
+            global_predicates=tuple(
+                rebuild_predicate(item) for item in wire["global_predicates"]
+            ),
+            components=tuple(
+                m.ComponentInput(
+                    component_id=item["component_id"],
+                    predicates=tuple(
+                        rebuild_predicate(predicate_item)
+                        for predicate_item in item["predicates"]
+                    ),
+                )
+                for item in wire["components"]
+            ),
+        )
+        self.assertEqual(
+            m.evaluate_envelope_v2(request).evaluation_digest,
+            m.evaluate_envelope_v2(rebuilt).evaluation_digest,
+        )
+
+    def test_fixture_digest_matches_stable_canonical_vector(self):
+        self.assertEqual(
+            m.evaluate_envelope_v2(fixture()).evaluation_digest,
+            "f1c0060c65a58362fde9511a36536e079acce5e52dd7b09af20f2e4787abe651",
+        )
+
+    def test_unknown_local_offset_is_not_normalized_as_utc(self):
+        with self.assertRaises(ValueError):
+            m.EvidenceReference(
+                evidence_id="unknown-offset",
+                source_id="synthetic-source",
+                source_revision="r1",
+                observed_at="2026-12-16T00:00:00-00:00",
+                status="CURRENT",
+            )
 
 
 if __name__ == "__main__":
