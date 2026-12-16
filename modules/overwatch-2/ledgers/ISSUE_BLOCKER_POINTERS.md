@@ -917,3 +917,25 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
   - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; not needed for synthetic/static claim certification, but remains active for real/private data, rights, truth, training, production, transfer, and live-use claims.
 - **Decision:** PROCEED_WITH_LIMITS for provenance/evidence classification and promotion-gate assessment only. No implementation, tests, mutation probes, CI, or runtime claims.
 - **Reviewed before synthesis:** YES. No blocker closed or authorization inferred.
+
+
+## New pipeline task pointer — TASK-OW2-VIDEO-INGEST-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-VIDEO-INGEST-001 | TASK-OW2-VIDEO-INGEST-001 / checklist OW2-VIDEO-INGEST-001 — authorized video discovery/intake, 50 GB chunking and multi-loop offline processing | OW2-BLK-006; fallback scan all current blockers | BLOCKER_REGISTER.md; STATE_CONSTITUTION.md §§8,9,12,13; WORK_CHECKLIST.md OW2-VIDEO-INGEST-001.a–.h; OW2-POC-RESEARCH-ASSET-INVENTORY.md; SOURCE_REGISTER.md; immutable pipeline charter v0.1; YouTube/FFmpeg/queue sources as researched | PROCEED_WITH_LIMITS for metadata-only discovery research, schemas, documentation and synthetic fixtures; HOLD media-byte acquisition, private/unreviewed media, training, rights/annotation-truth/empirical-transfer claims, production and live use until their separate gates pass |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-VIDEO-INGEST-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1; branch community-development; preflight baseline HEAD 79907a336c4259dd739ca364db3ff0148f3e33b1.
+- **Scope:** Stage 1 task initialization, governance, metadata/source-boundary planning and synthetic-only design. No media acquisition or runtime implementation.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT (matching-graph plan).
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT (matching-search cap/performance).
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to Stage 1 task initialization (dataset/temporal lineage remains an adjacent design reference, not a completion claim).
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT (unrelated read-only script result).
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT (unrelated matching-oracle execution).
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS actual video-byte acquisition, rights, permitted processing purpose, annotation truth, training, empirical transfer, production and live use. Does not block repository-only architecture planning or metadata-only documentation.
+- **OW2-BLK-007:** RESOLVED for its exact F7 source/test scope; NOT_RELEVANT (unrelated comparator authorization).
+- **Decision:** PROCEED_WITH_LIMITS for documentation and offline synthetic design; HOLD acquisition/processing of media without source-specific authorization and all real-data/production/live claims.
+- **Evidence freshness:** current blocker register blob f36c4d9ab77447b35dcab0694f5cde58759436a7; current checklist blob e082bc06e9464c19d6647cc6e83691eab0dd0f1b; current task handoff blob bee9443a0f75f405ed2f06bc1b86532caa15d82a.
+- **Reviewed before substantive task work:** true. No blocker status changed.
