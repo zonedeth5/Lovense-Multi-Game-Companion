@@ -1913,3 +1913,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Option B: one-time validated immutable internal snapshot; stronger against repeated caller-controlled reads and later mutation, but adds a copy/construction path and unmeasured resource cost. Required if hostile same-process/concurrent mutation is in scope.
 - Sort-key-only projection remains insufficient. No new service/dependency is justified.
 - Disposition: Stage 6 complete with explicit threat-model split; no implementation. Runtime, latency, memory, CPU, I/O and benchmark NOT_MEASURED.
+
+
+### Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 F7 comparator-boundary synthesis supplement
+
+- **Expanded attack surface from final Stage 5 report:** the direct EvidenceReference.status isinstance(str) path plus a nested-record subclass/stateful __getattribute__ analogue. Stage 5 final report blob 872615046de0a5ff39c10010bdb583cf86323e84; Stage 6 report final/current addendum is recorded separately.
+- **Option A1:** exact built-in strings for caller-controlled sort-key fields, exact concrete nested EvidenceReference / PredicateInput / ComponentInput types at composition and evaluator revalidation, and no repeated reads from accepted caller-defined subclasses. This is the narrowest coherent contract and adds no service, dependency, middleware, sorting algorithm, or runtime layer.
+- **Option A2:** immutable internal snapshot from validated scalars, consumed exclusively by evaluation, sorting, digest and result construction. This supports a wider caller input surface but adds object reconstruction/copying and a larger implementation surface. It may be preferable only if subclass-compatible inputs are a documented requirement.
+- **Incomplete alternatives:** status-only validation leaves the nested-record subclass bypass; sort-key-only projection leaves caller-owned values in records/results and may diverge from digest semantics.
+- **Disposition:** A1 preferred conditionally on no documented subclass-compatibility requirement. Stage 6 design only; no implementation, tests, compile, CI, benchmark, or runtime executed. F7 remains OPEN pending Stage 7 certification and later test-first implementation.
+- **Overhead:** no additional architectural component justified. Copy/allocation overhead for snapshotting is NOT_MEASURED; runtime, latency, memory, CPU, I/O, and benchmark effects remain NOT_MEASURED. No optimization claim. F8/F9 excluded.
