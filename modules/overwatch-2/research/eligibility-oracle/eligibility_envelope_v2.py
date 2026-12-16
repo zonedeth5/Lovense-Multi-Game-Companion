@@ -331,7 +331,7 @@ def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Resul
                 state=_effective_state(item),
                 applicability=item.applicability,
                 not_applicable_reason=item.not_applicable_reason,
-                evidence_references=item.evidence_references,
+                evidence_references=_canonical_evidence_references(item.evidence_references),
             ))
 
     # Canonicalize the complete returned representation, not only its digest.
