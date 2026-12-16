@@ -1359,3 +1359,16 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; orphan child IDs 0; checked parents with open descendants 0.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only.
 - **Source:** checklist pre-correction blob `c2e72c7bfdb2d40a4ab678fa7bcb1b2c74415582`; checkbox state unchanged. This correction supersedes only the erroneous duplicate-ID count in the immediately preceding audit; it does not alter the earlier recursive audit history.
+
+
+
+
+## Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 state extraction
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; canonical Stage 9 findings F7/F8/F9 reconciled with supplemental review candidates.
+- **Status:** Stage1 preflight complete; approach selection pending. No checkbox status changed and no implementation plan approval inferred.
+- **Code comparison:** v1 rejects future-dated evidence and requires CURRENT evidence for T/F; v2 lacks these constraints. v2 digest canonicalization does not canonicalize the returned record/reference sequences. Exact v1/v2 blobs recorded in the sign-in receipt.
+- **Proposed approach A:** additive strict conservative v2.1 hardening; preserve v1; map REVOKED/UNKNOWN evidence support to U; reject future timestamps; normalize equivalent timestamps to UTC for digest; bind schema ID/version; sort returned records and references; add direct component malformed-inventory tests.
+- **Alternatives B/C:** retain caller status as display-only and timestamp spelling as significant (not recommended); or create a separate v3/trust service (out of scope; F3 external).
+- **Approval sequence:** approach selection → design document review/approval → implementation plan review/approval → tests-first source edits. The current turn does not authorize source edits.
+- **Safety:** synthetic/offline only; F3 EXTERNALLY_BLOCKED; four trust gates U; authorization NOT_EVALUATED; no live game, provider/account/network, real assets, bridge, device, or actuation.
