@@ -39,7 +39,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 ### C. Features and user experience
 - [ ] OW2-FEAT-001 Match/session lifecycle.
   - [x] OW2-FEAT-001.a Implement the offline normalized match lifecycle reducer for match.started/match.ended; exact-event deduplication, identity-conflict abstention, wrong-game/source-health/live-disposition gates, and deterministic synthetic tests. **SYNTHETICALLY_CHECKED** — GitHub Actions runs 49729184777 and 49729211523: lifecycle 17/17, dataset audit 107/107, provider-status parser 5/5, py_compile PASS. Parent remains open for provider/lifecycle integration.
-- [ ] OW2-FEAT-002 Map/mode/queue metadata.
+- [ ] OW2-FEAT-002 Map/mode/queue metadata.\n  - [x] OW2-FEAT-002.a Implement offline normalized projection of map, game_mode, game_type, and game_queue_type with explicit UNKNOWN/INVALID_VALUE states, per-field source provenance, schema/game/source/policy gates, and deterministic synthetic tests. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49730629211: 25 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. No provider/live/bridge/device integration.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
 - [ ] OW2-UI-001 Source status and degraded/unavailable states.
@@ -1005,3 +1005,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic feature completion, provider integration, or live validation is inferred.
 - **Feature scope:** OW2-FEAT-001.a is checked for the offline reducer/tests only; parent OW2-FEAT-001 remains open.
 - **Audit source blob:** 75eafa308e6517c05cd779f7ab56502505fe4367.
+
+
+## OW2-FEAT-002.a evidence record — Run 3 / Global Cycle 111 / Turn 1
+
+| Item | Status | Evidence | Claim class | Result / limit |
+|---|---|---|---|---|
+| OW2-FEAT-002.a | SYNTHETICALLY_CHECKED | GitHub Actions run 49730629211, head fc69928cd292a451200e3ac8434a5a8919683d65 | SIMULATION + DERIVATION | Eight focused context projection tests included in 25 feature tests; 107 dataset-audit and 5 provider-status parser tests; Python compilation includes new module and test. All passed. No live GEP compatibility or policy claim. |
+
+- Parent OW2-FEAT-002 remains open for provider/schema reconciliation, user-facing integration, and full module acceptance.
+- Field strings are preserved as PRESENT_UNVALIDATED; no canonical map/mode/queue vocabulary is asserted.
