@@ -554,3 +554,25 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_evaluator_revalidates_request_fields_after_frozen_dataclass_bypass(self):
+        request = fixture()
+        object.__setattr__(request, "asset_id", None)
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(request)
+
+    def test_evaluator_revalidates_nested_predicate_after_frozen_dataclass_bypass(self):
+        request = fixture()
+        item = request.global_predicates[0]
+        object.__setattr__(item, "state", "T")
+        object.__setattr__(item, "evidence_references", ())
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(request)
+
+    def test_evaluator_revalidates_nested_evidence_after_frozen_dataclass_bypass(self):
+        request = fixture()
+        ref = request.global_predicates[0].evidence_references[0]
+        object.__setattr__(ref, "status", "TRUSTED")
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(request)
