@@ -1602,3 +1602,14 @@ Implement a deterministic local session-lifecycle reducer consuming these replay
 - **Governance status:** documentation-only change; no product code or adapter changes; no tests/CI run; no external assets, live game/provider, bridge, device, or actuation used.
 - **Exact fetchback and sign-out:** pending final persistence pass for this turn.
 - **Next:** resume TASK-OW2-SRC-005-REMEDIATION-001 at Stage 4 technical verification; read the shared knowledge register and sign in before substantive work.
+
+### GOV-LLM-COORD-001 — final persistence receipt
+
+- Sign-in register: `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md`, blob `3d9d0c117ee8af48bad9895781dec0378c62800e`; includes correction of stale opening counters and SIGN_OUT.
+- Shared knowledge: `docs/governance/SHARED_AGENT_KNOWLEDGE.md`, blob `2d29d7153350194658297467be9362f1c6e1526d`.
+- Atomic Read Map: `docs/governance/ATOMIC_READ_MAP.md`, blob `396e6f9b7ff7964eac54d8db387843f285ed03ca`.
+- Module agent instructions: `modules/overwatch-2/AGENT_INSTRUCTIONS.md`, blob `18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7`.
+- Queue: `docs/governance/OUTSTANDING_TASKS.md`; exact fetchback of completion record pending.
+- Architecture audit: `docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md`, blob `17411f03655e5165aa1f55d894ec64657350ca79`.
+- No tests/CI run. No product code changed. No runtime overhead measured.
+- This governance turn is complete; next product-task stage is Stage 4 technical verification under TASK-OW2-SRC-005-REMEDIATION-001, subject to fresh sign-in and preflight.
