@@ -2083,3 +2083,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured:** none. Runtime latency, CPU, memory, allocations, I/O, peak working set, package size, test duration, and maintenance cost remain NOT_MEASURED. No benchmark or tests were run.
 - **Disposition:** NO_ARCHITECTURE_CHANGE; runner remains BLOCKED; no source/test/workflow/schema edits.
 - **Next:** Stage 7 claim certification only; do not implement until the runner and exact-revision execution gate are resolved.
+
+### ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-007 — Stage 7 claim-certification audit
+
+- Run/task: Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- Scope: JSON fixture input → replay normalization → event-ID comparator → JSON diff result; claim lineage/source intake and test evidence boundary.
+- Evidence class: STATIC_REVIEW only for current code path; EXTERNAL paper findings remain scoped to their original study. No runtime measurement.
+- Finding: no new runtime component, dependency, service, process, middleware, queue, provider, bridge, device, or data-copy hop. Proposed recursive JSON validation is O(N) in total nested values by structural analysis; not measured.
+- Risk/maintenance: acceptance boundary currently differs between direct Python objects and JSON-decoded CLI values; parser non-finite constants and nested serialization edge cases require explicit tests. Test relation maintenance cost and incremental detection remain unmeasured.
+- Disposition: NO_ARCHITECTURE_CHANGE; retain separate hardening child; do not optimize or implement while execution gate is blocked.
+- Next: Stage 8 one minimal additive adaptation proposal only; no source/test edits.
