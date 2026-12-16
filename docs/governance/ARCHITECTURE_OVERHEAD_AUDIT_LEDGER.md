@@ -1818,3 +1818,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Confirmed invariant:** with built-in strings, the key `(scope, scope_id, predicate_name)` is injective under unique component IDs and exact unique predicate baselines; Python tuple/string ordering is deterministic for the exact built-in strings.
 - **Adversarial gap:** shared `_required_text` uses `isinstance(value, str)`, admitting subclasses with overridden comparison. Since component IDs are unrestricted and included in the key, a custom `str.__lt__` can violate strict total-order assumptions and produce permutation-dependent sorted output. An isolated Python reproduction demonstrated this; repository module execution remains NOT_RUN.
 - **Disposition:** recommend exact built-in string validation plus a regression test. This is a boundary hardening change, not a new service/dependency. No source/test/workflow change in Stage 3; no performance measurement. Stage 4 awaits an authorized execution environment for TDD and exact-revision verification.
+
+
+### Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 F7 adversarial comparator correction
+
+- **New static finding:** the shared text validator uses isinstance(value, str), which admits subclasses. Since component IDs are used in the F7 tuple key, a str subclass can override __lt__ and violate the assumed fixed total order.
+- **Adversarial evidence:** Stage 3 report latest blob ff3744fafa7a2ebcc7ab9f3352026f506b764204 records an isolated reproduction where reversing the input changes the sorted result. This assistant did not independently execute that reproduction.
+- **Corrected architecture conclusion:** uniqueness of the three-field key remains supported; comparator totality is not guaranteed over the full accepted object domain. The smallest proposed correction is exact built-in-string validation or canonicalization at construction, plus a regression test. No code/test change in this turn.
+- **Execution:** repository tests, compile, CI, benchmark, runtime and resource measurements NOT_RUN. The execution environment is a blocker for Stage 4; do not claim verification.
+- **Disposition:** F7 remains OPEN / NOT_CLOSED; no additional architecture component or dependency is justified. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
