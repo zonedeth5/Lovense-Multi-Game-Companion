@@ -510,3 +510,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** proof forgery/reuse, stale revocation view, weak constructor visibility, adapter bypass, target leakage, or current revocation lookup requiring a network hop/cache that erases the simplicity advantage.
 - **Evidence:** DERIVATION + DESIGN_SYNTHESIS; repository static review only. No implementation, tests, CI, runtime measurements, or empirical validation.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No production authorization created.
+
+## ADAPT-OW2-029 — Component-level rights and access gate for public research assets
+
+- **Origin:** Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2; TASK-OW2-SRC-005 Stage 2.
+- **Source claim:** OW2-KNOW-024.
+- **Target:** Overwatch POC asset inventory and future asset-use decision record; metadata/documentation boundary only.
+- **Proposal:** Maintain one versioned row per asset revision and distinct component rows for code/model, annotations, underlying game media, linked datasets, and outputs. Record license scope, licensor authority, attribution, platform access conditions, privacy/publicity exposure, retention/deletion, intended purpose, source URL, retrieval date, and evidence revision. Preserve UNKNOWN as a first-class value; do not turn a page badge into a permission boolean.
+- **Platform control:** For Roboflow assets, require a documented authorized access path before any bulk operation; no scraping/crawling/automated bulk retrieval. For GitHub assets without a license, do not reuse code/data outside GitHub's permitted viewing/forking functionality. For HF assets, keep platform terms separate from the artifact license.
+- **Disposition:** Metadata-only gate. Does not authorize acquisition, training, inference, redistribution, production, or live use. Any future asset-use action requires a fresh source-specific preflight and review of current terms.
+- **Alternatives retained:** A smaller per-asset license/provenance record if it fully captures every applicable rights layer; a separate privacy/retention annex where the asset contains personal data.
+- **Acceptance:** Exact immutable source revision; component-level license scope; owner/authority evidence; platform-access method; privacy/publicity review; retention/deletion disposition; explicit purpose; UNKNOWN fail-closed behavior; no unauthorized automated access; exact source and artifact fetchback.
+- **Risks/falsifiers:** Over-fragmentation where one complete grant covers all components; missing rights layer; stale terms; hidden dataset license changes; public-page metadata mistaken for rights evidence.
+- **Evidence:** EXTERNAL + DERIVATION; no implementation, tests, data acquisition, or legal opinion.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
