@@ -68,3 +68,27 @@ Approval of the plan would not itself authorize skipping tests-first sequencing,
 - **Safety:** documentation-only processing. No real/private assets, game, provider, account, network, bridge, device, or actuation accessed.
 
 **Conclusion:** OW2-BLK-001 has been investigated and its exact approval requirement is now explicit. It cannot be resolved from the present user message. Retain USER_DECISION_PENDING until the user approves or requests revisions to the exact corrected plan.
+
+
+## 7. Addendum — prior explicit plan approval recovered
+
+**Supersedes the provisional disposition in Sections 1, 5, and 6 where they state that plan approval is absent.** The original processing record is retained as an audit trail of the evidence available at the time; it is not silently rewritten.
+
+A search of prior conversation context recovered the exact user decision:
+
+- **User decision:** “Yes.”
+- **Timestamp:** 2026-12-16T08:39:40Z (03:39:40 America/New_York).
+- **Decision context:** direct response to an explicit request to approve the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6×6 exhaustive-search cap.
+- **Exact plan blob:** `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`.
+- **Scope recorded with the approval:** isolated synthetic matching-objective oracle; strict exact-Fraction threshold `0 < τ ≤ 1`; deterministic stable-ID ordering and MT tie handling; production evaluator unchanged; tests-first implementation sequence.
+
+This is explicit plan approval, not merely the earlier design approval and not merely approval of blocker processing. The approval is user-decision evidence; it does not constitute technical verification or completion of implementation/testing.
+
+### Corrected blocker disposition
+
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED. The exact missing-approval condition is satisfied by the explicit user decision above.
+- **OW2-BLK-002:** remains separately queued for its own blocker-processing turn. The user approval included the 6×6 cap, satisfying its decision component, but the register also requires performance evidence; the 13,327 count remains combinatorial, not measured runtime. Do not mark BLK-002 resolved in this turn.
+- **OW2-BLK-005 / BLK-006:** remain independent execution-evidence and external-evidence gates.
+- **Implementation:** plan is USER_APPROVED; implementation is still NOT_STARTED in this turn. The approval authorizes the approved plan to proceed through its tests-first implementation sequence, but no implementation, tests, compile, CI, or benchmark were performed here.
+
+**Final disposition for this blocker turn:** OW2-BLK-001 RESOLVED. Continue with the separately allocated Stage 8 promotion-candidate turn; retain BLK-002 for its own dedicated processing.
