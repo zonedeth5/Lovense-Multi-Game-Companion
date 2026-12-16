@@ -2062,3 +2062,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Cost:** proposed test additions require small synthetic fixtures and comparator calls. No test duration or maintenance cost was measured. Product runtime latency, CPU, memory, allocation, I/O and package size remain NOT_MEASURED.
 - **Disposition:** NO_ARCHITECTURE_CHANGE; execution BLOCKED pending an authorized runner. No workflow or code was added.
 - **Next:** Stage 5 adversarial review; do not implement until exact runner/authorization gate is resolved.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-C169-T1-STAGE5 — comparator accepted-domain audit
+
+- **Pipeline:** synthetic replay envelopes → shallow envelope validator → event-ID index/set operations → sorted-key JSON serialization → deterministic category arrays.
+- **Static risks:** broad isinstance list/dict/str checks admit subclasses; nested payload dict is not recursively JSON-validated; mixed key types, custom values and cycles may break serialization; non-finite constants are accepted by default JSON parser. These are contract robustness/exception-boundary risks, not measured failures.
+- **Potential hardening cost:** exact built-in type checks plus recursive JSON-safe validation add validation traversal proportional to input tree size; no benchmark or baseline exists. A separate parse_constant rejection is constant-path overhead but also unmeasured. Do not assert performance effect.
+- **Runtime architecture:** no added component/dependency or code modification. No latency, CPU, memory, I/O, or test maintenance measurement. Runner remains blocked.
+- **Disposition:** STATIC REVIEW ONLY; no implementation. Stage 6 should decide whether strict JSON domain is within this feature's declared acceptance or a separate contract-hardening task.
