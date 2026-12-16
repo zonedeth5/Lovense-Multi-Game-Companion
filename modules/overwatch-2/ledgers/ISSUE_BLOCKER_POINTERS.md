@@ -324,3 +324,22 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for one bounded claim-certification record.
 - **Constraints:** no asset acquisition/inspection, private data, annotation adjudication, inference/training, live game/provider/account/network, bridge, device, or actuation; no legal or operational authorization conclusion.
 - **Reviewed before work:** YES.
+
+## Stage 9 pointer — TASK-OW2-SRC-005 canonical adapter adversarial review
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-SRC-005-STAGE9 | TASK-OW2-SRC-005 Stage 9 — adversarial review, integration-boundary audit, acceptance, and persistence closure for the canonical typed envelope | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; canonical Stage 8 adapter/tests/report; Stage 3 decomposition; Stage 5 review; Stage 6 synthesis; Stage 7 certification; WORK_CHECKLIST.md; TASK_HANDOFF.md; OUTSTANDING_TASKS.md | PROCEED_WITH_LIMITS for static adversarial review and isolated synthetic checks only; no real asset use or product integration |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-STAGE9
+
+- **Branch:** community-development; current root footer, checklist, queue, handoff, blocker register, pointer registry, canonical Stage 8 source/tests/report, Stage 3–7 artifacts, and duplicate-candidate reconciliation report fetched before review.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT — separate MatchingGraphInputBoundary plan approval.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT — separate 6x6 matching-oracle cap.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate user-reported read-only script evidence.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching-objective oracle; do not conflate it with this eligibility adapter.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS real/private asset, rights, source-owner authority, annotation truth, real-data transfer, training, redistribution, production, and permission claims. It does not block static review of synthetic code.
+- **Decision:** PROCEED_WITH_LIMITS for adversarial review and acceptance assessment of the canonical adapter only.
+- **Constraints:** duplicate candidate is NOT_CANONICAL / NOT_INTEGRATED; no code modification in Stage 9; no assets, private data, annotation adjudication, inference/training, live game/provider/account/network, bridge, device, or actuation.
+- **Reviewed before work:** YES.
