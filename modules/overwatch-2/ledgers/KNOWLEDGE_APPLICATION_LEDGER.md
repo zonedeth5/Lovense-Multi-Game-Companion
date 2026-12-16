@@ -790,3 +790,14 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Disposition:** NO_NEW_CLAIM. This turn verifies and appends evidence to existing OW2-KNOW-026 and GK-008; it does not establish a distinct scientific/domain claim. No new source literature claim or adaptation.
 - **Evidence:** OBSERVATION from exact source/test blob fetchback and Actions job metadata; DERIVATION for the restricted built-in-string comparison domain. Synthetic/offline only.
 - **Limits:** Two targeted workflows, not the entire repository suite; no cross-version/platform matrix, Windows, benchmark, real data, live game, bridge/device, rights, or production verification. Existing claim remains UNPROMOTED.
+
+
+### OW2-KNOW-027 — Evidence status remains an unguarded comparator field in F7 canonical evidence sorting
+
+- **Scope:** F7 deterministic ordering in the synthetic OW2 eligibility-envelope v2 adapter; evidence-reference sort key only.
+- **Claim:** Exact built-in-string validation currently covers evidence_id, source_id, source_revision, and the evaluation-record key fields, but EvidenceReference.status is checked with isinstance(value, str) and allowed-set membership. Since status is the final field in _evidence_sort_key, a str subclass preserving allowed equality/hash behavior while overriding __lt__ can still enter the canonical evidence sort and invalidate the fixed-total-order premise.
+- **Provenance:** Exact source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; exact test blob 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 5 report modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-F7-ADVERSARIAL-REVIEW-2026-12-16.md, commit c9c85b720495295606a61287d352594b755023b4.
+- **Evidence:** STATIC_REVIEW + DERIVATION. No exploit script, repository test, compile, CI, or runtime executed in this turn.
+- **Status:** F7 NOT_CLOSED; Stage 5 identifies a residual comparator-domain gap. This is a static counterexample, not evidence of production exploitation.
+- **Falsifier/review trigger:** Exact-type validation for status plus a regression that rejects a comparison-overriding status subclass, followed by exact-revision RED/GREEN and full targeted v1/v2 verification, would close this specific gap. Audit every field in every canonical sort key.
+- **Limits:** No conclusion about production, rights, policy authority, evidence truth, or live game. Claim remains UNPROMOTED.
