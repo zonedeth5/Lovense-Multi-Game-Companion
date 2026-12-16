@@ -2042,3 +2042,15 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Promotion:** OW2-PROMO-CAND-001 remains a separate future turn; not assessed here.
 - **Next:** obtain explicit user decision on the corrected plan; separately process the next scheduled blocker according to the queue. Preserve the separate promotion-candidate turn before Stage 9.
 - **Safety:** documentation-only; no real/private assets, game/provider/account/network/bridge/device/actuation.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — superseding approval reconciliation
+
+- **Correction:** This entry supersedes the provisional no-approval conclusion in the earlier same-turn OW2-BLK-001 processing record. That record and its addendum remain preserved as an audit trail; the addendum correctly recovered the later explicit user decision.
+- **Recovered user decision:** explicit “Yes” at 2026-12-16T08:39:40Z (03:39:40 America/New_York), in direct response to approval of the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6×6 exhaustive-search cap.
+- **Exact plan:** blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8; full blob fetched and inspected. **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED. The blocker report at modules/overwatch-2/research/OW2-BLK-001-PROCESSING-2026-12-16.md, blob 5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61, contains the superseding addendum and corrected disposition.
+- **Separate blocker discipline:** OW2-BLK-002 is not closed in this turn, even though the same approval includes the 6×6 cap. Its dedicated processing must still assess the separate performance-evidence requirement; 13,327 remains a combinatorial count, not a runtime bound. OW2-BLK-005 remains NOT_RUN_OR_NOT_RECORDED; no exact committed-revision execution is claimed. OW2-BLK-006 remains an external gate.
+- **Implementation:** The plan is approved, but no implementation, tests, compile, CI, or benchmark were performed in this turn. The next implementation action remains subject to the separate blocker and tests-first sequence.
+- **Repository updates:** blocker register status row and closure; issue-scoped preflight receipt; NO_NEW_CLAIM record; architecture-overhead audit; process-improvement screen. Exact fetchback and final blob identities are recorded in the sign-in register and root footer.
+- **Stage 8 lane:** OW2-BLK-001 blocker turn complete. Do not combine OW2-PROMO-CAND-001 assessment with this blocker turn; the separate promotion-candidate turn is next per Atomic Read Map.
+- **Safety:** offline/synthetic only; no live game/provider/account/network, bridge, device, actuation, real/private data, rights, or production validation.
