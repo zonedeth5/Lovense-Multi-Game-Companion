@@ -914,3 +914,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Claim state:** OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted. ADAPT-OW2-033 remains PROPOSED / NOT_PROMOTED pending complete verification. F7 acceptance OPEN.
 - **Limits:** no F8/F9, real assets, rights determination, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** inspect exact-fix-commit Actions once a run exists; require focused regression, v2, v1 compatibility, and compile to pass.
+
+
+### Run 6 / Global Cycle 159 / Stage 8 F7 nested-record RED — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 only.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This turn tests the already-certified OW2-KNOW-028 / ADAPT-OW2-033 design; it does not add a new scientific proposition.
+- **Action:** appended five tests-only regressions for exact nested-record boundaries, evaluator revalidation after frozen-object substitution, and stateful EvidenceReference attribute access. Corrected test commit a565ce736937cbf728e1c3606b48efb165824383; test blob b6a1c8a2246005930e2347407c7249cfa84215f3.
+- **Evidence:** OBSERVATION from exact GitHub Actions runs 49788334801 and 49788334770. The corrected v2 suite ran 44 tests: 4 assertion failures and 1 stateful comparator error, all on the expected currently-unfixed nested-boundary paths. v1 compatibility 40/40 passed in run 49788334801. Compile skipped after v2 failure.
+- **Test-authoring correction:** commit 91ead71b5b3fcff96574688473af2e298bc96f1b had methods below the main guard and did not discover them; its green result is not counted. The corrected test commit moved the guard to EOF and was fetched back.
+- **Status:** OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted. ADAPT-OW2-033 remains proposed/unpromoted. F7 OPEN / ACCEPTANCE_NOT_PASSED; no source fix this turn.
+- **Limits:** no F8/F9, real/private data, live game/provider/account/network, bridge, device, or actuation. No production or empirical claim.
+- **Next:** minimal exact nested-type source guards in the approved v2 source file, retaining the exact status guard; then focused/v2/v1/compile verification on exact commit.
