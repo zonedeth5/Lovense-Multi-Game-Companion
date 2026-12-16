@@ -1,0 +1,20 @@
+# Overwatch 2 Offline Fixture Replay
+
+A standard-library-only tool for validating and replaying **synthetic** Overwatch 2 session/context event fixtures. It emits deterministic local envelopes for downstream offline development.
+
+## Run
+
+```powershell
+python replay.py example_fixture.json
+python -m unittest -v
+```
+
+## Fixture contract
+
+- `fixture_version` must be `1.0`; `game_profile` must be `overwatch_2`.
+- Events require a unique non-empty ID, supported event type, strictly increasing non-negative sequence, timezone-aware ISO-8601 observation timestamp, and typed payload.
+- Exact repeated event IDs are idempotently suppressed; conflicting duplicates and sequence regressions are rejected.
+- Only `session.state_changed` and `match.context_updated` are accepted. Payload fields are allowlisted; player identifiers and combat/tactical data are not supported.
+- Output marks every event `LOCAL_SIMULATION`, `source_health=UNKNOWN`, and `live_use_disposition=OFFLINE_ONLY`. It cannot be used as a live provider or bridge input.
+
+No game, provider, network, account, bridge, or device is accessed.
