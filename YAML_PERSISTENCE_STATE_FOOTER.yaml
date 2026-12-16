@@ -2,11 +2,11 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 4
-  cycle: 140
-  turn: "1"
-  current_step: "Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 F13 regression-contract proposal recorded; design approval pending; no source/test changes; blocker and promotion processing remain separate Stage 8 turns"
-  status: "STAGE_8_ADAPTATION_PROPOSAL_RECORDED; F13_DESIGN_APPROVAL_PENDING; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_CURRENT_CI; NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; BLOCKER_PROCESSING_PENDING; PROMOTION_PROCESSING_PENDING; ACCEPTANCE_NOT_PASSED; F12_VALUEERROR_POLICY_UNAPPROVED; F14_SUPPORT_POLICY_UNDECLARED; F15_STAGE4_LINEAGE_CERTIFIED; F16_CODEC_DEFERRED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
-  branch: "community-development"
+  cycle: 141
+  turn: "2"
+  current_step: "Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 2 — OW2-BLK-001/002 approvals recorded; MatchingGraphInputBoundary and shared objective oracle implemented on isolated branch; 51 synthetic tests and compile pass; awaiting integration choice"
+  status: "OW2-BLK-001_RESOLVED; OW2-BLK-002_CAP_APPROVED_PERFORMANCE_NOT_MEASURED; OW2-BLK-005_RESOLVED_51_TESTS_PASS; OW2-BLK-004_EVIDENCE_PENDING; OW2-BLK-006_EXTERNAL_EVIDENCE_GATE; MATCHING_GRAPH_BOUNDARY_IMPLEMENTED; COMPILE_PASS; 51_TESTS_PASS; NO_PRODUCTION_EVALUATOR_CHANGES; NO_OBJECTIVE_SELECTED_OR_PROMOTED; FULL_REPOSITORY_CI_NOT_RUN; PERFORMANCE_NOT_MEASURED; F13_DESIGN_APPROVAL_PENDING; PROMOTION_PROCESSING_PENDING; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+  branch: "ow2-matching-graph-input-boundary"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
     actual_compute_or_runtime_usage: "NOT_MEASURED; planning preference only, not resource telemetry"
@@ -38,7 +38,7 @@ yaml_persistence_state_footer:
     next_stage: 8
     next_stage_title: "Stage 8 — architecture adaptation: propose or implement one smallest defensible additive adaptation within the selected module task, preserving bridge, consent, target, safety, privacy, queue, and policy invariants"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 F13 regression-contract proposal blob 144e435ddd8afbb924a28767cfb440206f18fc64; design approval pending; no source/test changes; blocker turn OW2-BLK-001 and separate promotion turn OW2-PROMO-CAND-001 pending; F12/F14/F16 deferred; F15 lineage certified; current v2 CI NOT_RUN; parent task OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 remains open; separate F13 design approval and OW2-PROMO-CAND-001 remain pending; Run 4 Global Cycle 141 OW2-BLK-001/002/005 closed; matching graph boundary implementation branch ow2-matching-graph-input-boundary; exact CI commit 08141f4ecf6deb93b9288ab6b9d6db1468823cad; 51 tests PASS; compile PASS; raw results blob 4add716b80ac25abe28e15dd55b259438a3b638d; no production changes; F12/F14/F16 deferred; F3 external block; trust gates U; authorization NOT_EVALUATED"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -7307,8 +7307,58 @@ run_4_global_cycle_140_turn_1:
     run: 4
     global_cycle: 141
     module_cycle: 140
-    turn: 1
-    stage: "8 of 9 — dedicated blocker processing"
-    action: "Process OW2-BLK-001 only; reconcile its exact scope, owner, required user decision/evidence, and disposition. Do not assess OW2-PROMO-CAND-001 in this turn."
-    following_separate_turn: "Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001, after the blocker-processing turn."
-    status: "READY_FOR_STAGE8_BLOCKER_PROCESSING; F13_DESIGN_APPROVAL_PENDING; ACCEPTANCE_NOT_PASSED; CURRENT_BLOB_CI_NOT_RUN; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    turn: 3
+    stage: "8 of 9 — integration decision for completed synthetic matching-graph feature"
+    action: "Await user choice: keep the isolated branch, create a pull request to community-development, or merge to community-development. Do not start another feature before integration disposition."
+    following_separate_turn: "After integration disposition, continue the separate F13 design-approval and OW2-PROMO-CAND-001 governance queues; keep OW2-BLK-004 and OW2-BLK-006 open."
+    status: "MATCHING_GRAPH_BOUNDARY_IMPLEMENTED; 51_TESTS_PASS; COMPILE_PASS; FEATURE_BRANCH_ISOLATED; INTEGRATION_NOT_SELECTED; F13_DESIGN_APPROVAL_PENDING; PROMOTION_PROCESSING_PENDING; OW2-BLK-004_EVIDENCE_PENDING; OW2-BLK-006_EXTERNAL_EVIDENCE_GATE; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+
+
+  latest_execution:
+    run: 4
+    global_cycle: 141
+    module_cycle: 140
+    turn: 2
+    task: "OW2-BLK-001 — MatchingGraphInputBoundary implementation"
+    plan: "docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md"
+    plan_blob: "ab0d597b620a5126808423bf6b9a7fb0ec8424c8"
+    user_approval: "APPROVED — including 6x6 exhaustive-search cap"
+    feature_branch: "ow2-matching-graph-input-boundary"
+    base_commit: "726429c51390620b313871701b704a3ce4cf4cac"
+    code_verification_commit: "08141f4ecf6deb93b9288ab6b9d6db1468823cad"
+    persisted_branch_head: "1f94dd657be59f5958a97934a0b11e09ffb007eb"
+    files:
+      boundary_module_blob: "65b356db2bcfea2763b4441f02dcd3cfbf1cf811"
+      objective_solver_blob: "f56827a720703b42df6757f92580799e2f3f28e1"
+      tests_blob: "b263d16867c0458a63bc203b43967cf616682194"
+      raw_results_blob: "4add716b80ac25abe28e15dd55b259438a3b638d"
+      blocker_register_blob: "c8351edf7663ed01b25d165d031c477c11a4bcf7"
+    verification:
+      workflow_run: 49757557025
+      workflow_job: 153284051604
+      python: "CPython 3.11.18 / ubuntu-latest"
+      py_compile: "PASS"
+      unittest: "51 passed; 0 failures; 0 errors"
+      full_repository_ci: "NOT_RUN"
+      runtime_performance_memory_latency: "NOT_MEASURED"
+    blockers:
+      OW2-BLK-001: "RESOLVED_USER_APPROVED"
+      OW2-BLK-002: "RESOLVED_CAP_APPROVED_PERFORMANCE_NOT_MEASURED"
+      OW2-BLK-003: "RESOLVED_TRACEABILITY_RECONCILED"
+      OW2-BLK-004: "EVIDENCE_PENDING"
+      OW2-BLK-005: "RESOLVED_EXACT_COMMIT_TESTS_VERIFIED"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE"
+    safety:
+      production_evaluator_changes: "NONE"
+      real_private_data: "NOT_USED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+      rights_permission: "UNKNOWN_NOT_INFERRED"
+      authorization: "NOT_EVALUATED"
+    review:
+      final_review: "SELF_REVIEW_NO_SUBAGENT_AVAILABLE"
+      critical_findings: 0
+      important_findings_fixed: 1
+      independent_review: "NOT_PERFORMED"
+      merge_or_pull_request: "NOT_PERFORMED"
+    next_turn:
+      action: "Await integration choice; do not start the next feature until branch disposition."
