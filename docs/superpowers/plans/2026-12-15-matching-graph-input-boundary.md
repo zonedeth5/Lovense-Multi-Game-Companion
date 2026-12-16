@@ -183,8 +183,8 @@
 ## Integration preflight — post-implementation branch divergence
 
 - The feature branch was created from `community-development` base `726429c51390620b313871701b704a3ce4cf4cac`.
-- During execution, `community-development` advanced independently to `4ed9fef6fa4e253b87c5802852b81e621d6f3b58`.
-- GitHub compare reports the feature branch and current `community-development` as **DIVERGED**: feature branch 33 commits ahead and 40 commits behind, with merge base `726429c51390620b313871701b704a3ce4cf4cac`.
+- During execution, `community-development` advanced independently to `d539a9e9b04d45e8e3a928d2e330d37c6abd613a`.
+- GitHub compare reports the feature branch and current `community-development` as **DIVERGED**: feature branch 35 commits ahead and 41 commits behind, with merge base `726429c51390620b313871701b704a3ce4cf4cac`.
 - The current `community-development` tree does not yet contain `matching_graph_input_boundary.py`, `test_matching_graph_input_boundary.py`, or the new boundary workflow. Its matching-objective source remains at the pre-feature blob.
 - The branch also updates shared governance files (blocker register and root YAML footer), so those changes must be reconciled against the newer branch before PR/merge.
 - **Disposition:** keep the completed feature branch isolated. No merge, rebase, or PR was performed. Integration requires user direction and a fresh conflict-aware reconciliation against current `community-development`.
