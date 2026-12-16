@@ -288,3 +288,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS.
 - **Permitted work:** pure reducer over already-normalized synthetic event dictionaries; deterministic unit tests; no external I/O.
 - **Reviewed before implementation:** YES.
+
+
+| OW2-PTR-TASK-OW2-FEAT-CONTEXT-001 | TASK-OW2-FEAT-CONTEXT-001 / OW2-FEAT-002 — offline normalized map/mode/queue context projection | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-FEAT-002; FEATURE_INVENTORY.md context candidates; normalized event envelope and policy assessment | PROCEED_WITH_LIMITS for synthetic offline projection only; HOLD live provider mapping, retail-client compatibility, live use, bridge, and device integration pending their independent gates |
+
+## Preflight receipt — TASK-OW2-FEAT-CONTEXT-001
+- Pointer: OW2-PTR-TASK-OW2-FEAT-CONTEXT-001.
+- Branch: ow2/map-mode-context; starting commit 485b4167331dd6720417c57896e7ba87d5ccfa16.
+- Blocker review: OW2-BLK-001 USER_DECISION_PENDING (CONSTRAINS live/use decisions; not blocking synthetic code); OW2-BLK-002 USER_DECISION_PENDING (CONSTRAINS source/feature authorization; not blocking synthetic code); OW2-BLK-003 RESOLVED for prerequisite traceability (NOT_RELEVANT to this slice); OW2-BLK-004 EVIDENCE_PENDING (NOT_RELEVANT; no local script execution claim); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED (CONSTRAINS CI/committed-revision claims); OW2-BLK-006 EXTERNAL_EVIDENCE_GATE (CONSTRAINS annotation truth/real-data transfer; not blocking synthetic fixture tests).
+- Decision: PROCEED_WITH_LIMITS for offline schema projection and synthetic tests only.
+- Timing note: this receipt was recorded after the first implementation commits due to turn-open pointer ambiguity; that ordering deviation is preserved, not represented as compliant preflight-before-work.
+- No rights, source availability, or live authorization are inferred.
