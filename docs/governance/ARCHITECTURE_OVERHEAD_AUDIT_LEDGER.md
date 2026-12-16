@@ -1695,3 +1695,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Findings:** F10 nested reference output retains caller order. F11 digest reference sorting uses raw timestamp strings before UTC normalization; an equal-instant multi-reference counterexample with differing status fields can reorder the normalized payload.
 - **Candidate cost:** Sorting R evidence references by canonicalized keys is O(R log R); timestamp normalization is already performed during digest payload construction. Runtime and memory costs NOT_MEASURED.
 - **Disposition:** Stage 2 targeted CI green; Stage 3 static review identifies two additional deterministic-output defects. No source edits, repository tests, compilation, benchmark, or full CI in this turn. Design approval pending.
+
+
+### Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — bounded architecture-overhead audit
+
+- **Scope inspected:** v2 eligibility-envelope timestamp parsing, evidence-reference canonicalization/retention, result serialization inputs, and dedicated compatibility workflow. This is not a full live-pipeline audit.
+- **Static observation:** explicit timestamp grammar adds a regex full-match before datetime parsing; parsing and canonicalization remain linear in timestamp length per timestamp. No algorithmic change to evidence sorting (O(r log r) per predicate) or aggregate evaluation (O(p)); these are structural derivations, not runtime measurements.
+- **Measured overhead:** NOT_MEASURED. No baseline, benchmark, or runtime telemetry collected. CI duration is not treated as production latency.
+- **Safety/coupling:** no provider, resolver, network, bridge, device, or live-game dependency added; v2 remains offline/synthetic and v1 unchanged.
+- **Disposition:** no new architecture adaptation proposed; Stage 5 should inspect serialization/reconstruction and cross-version determinism.
