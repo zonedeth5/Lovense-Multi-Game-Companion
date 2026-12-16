@@ -1782,3 +1782,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** CI run `49741151936` on commit `4f14da064aea6561f4496cbc138b0807819a5b03`: 40 v1 tests + 11 v2 tests pass; v1/v2 compile step passes; job SUCCESS. Four v1 source/test blobs are byte-identical to pre-v2 baseline `b9c3b222d7114d51e7308befebb8231c6282dc60`.
 - **Limits:** F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no rights/evidence truth/live/runtime inference; full repository CI NOT_RUN.
 - **Next:** Stage 9 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — Stage 8 acceptance
+- **Status:** STAGE_8_COMPLETE_FOR_ADDITIVE_SYNTHETIC_V2_SCHEMA_AND_TRACEABILITY_ONLY; parent TASK-OW2-SRC-005 remains OPEN pending Stage 9 review and external blockers.
+- **Evidence:** CI run `49741151936` on commit `4f14da064aea6561f4496cbc138b0807819a5b03`: 40 v1 tests + 11 v2 tests pass; v1/v2 compile step passes; job SUCCESS. Four v1 source/test blobs are byte-identical to pre-v2 baseline `b9c3b222d7114d51e7308befebb8231c6282dc60`.
+- **Acceptance report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-ACCEPTANCE-AUDIT-2026-12-16.md`, blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`.
+- **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; rights/evidence truth UNKNOWN; full repository CI NOT_RUN.
+- **Next:** Stage 9 adversarial review.
