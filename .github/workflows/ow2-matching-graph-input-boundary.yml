@@ -1,5 +1,5 @@
 name: Overwatch 2 matching graph boundary tests
-# Re-run on each approved contract-test revision; objective adversarial and size-cap green verification.
+# Re-run on each approved contract-test revision; objective final tie, permutation, and six-by-six verification.
 
 on:
   push:
