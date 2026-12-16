@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 104
+  cycle: 107
   turn: "1"
-  current_step: "Run 2 / Global Cycle 104 / Turn 1 — Stage 5 adversarial review of canonical feature I/O contract"
-  status: "SINGLE_FEATURE_MODE_ACTIVE; STAGE_5_ADVERSARIAL_REVIEW_COMPLETE; OW2_KNOW_022_RECORDED; ADAPT_OW2_027_PROPOSED; STATIC_REVIEW_ONLY; TESTS_NOT_RUN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; PRODUCTION_SCHEMA_UNIMPLEMENTED; COLAB_BLOCKED_NO_CONNECTED_CONTROLLER"
+  current_step: "Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1 — Stage 8 architecture adaptation"
+  status: "STAGE_8_DESIGN_PROPOSAL_COMPLETE; OW2_KNOW_023_REUSED; NO_NEW_CLAIM; ADAPT_OW2_028_PROPOSED; NO_IMPLEMENTATION_OR_TESTS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; PRODUCTION_SCHEMA_UNIMPLEMENTED; RIGHTS_UNKNOWN_DEFERRED"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,18 +24,18 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 5
-    current_stage_title: "Adversarial review of canonical feature I/O contract"
-    stage_status: "STAGE_5_COMPLETE; STATIC_ADVERSARIAL_REVIEW; OW2_KNOW_022_RECORDED; ADAPT_OW2_027_PROPOSED; NO_CODE_OR_TESTS; NO_PRODUCTION_SCHEMA_OR_ADAPTER"
-    stage_position: "5 of 9"
+    current_stage: 8
+    current_stage_title: "Architecture adaptation"
+    stage_status: "STAGE_8_DESIGN_PROPOSAL_COMPLETE; ADAPT_OW2_028_REFINED; NO_IMPLEMENTATION_OR_TESTS; UNPROMOTED"
+    stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 6
-    next_stage_title: "Dialectic synthesis: strict fail-closed validation versus permissive audit-only partial records"
+    next_stage: 9
+    next_stage_title: "Persistence and recursive audit"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "CANONICAL-FEATURE-IO-001; Stage 5 adversarial review complete; production schema/adapter remains unimplemented"
-    claim_status: "OW2-KNOW-022_RECORDED; ADAPT-OW2-027_PROPOSED; OBSERVATION_PLUS_DERIVATION; UNPROMOTED"
+    current_task_claim: "CANONICAL-FEATURE-IO-001; Stage 8 complete; design proposal only; no implementation authorization"
+    claim_status: "OW2-KNOW-023_REUSED; NO_NEW_CLAIM; ADAPT-OW2-028_PROPOSED; DERIVATION_PLUS_DESIGN_SYNTHESIS; UNPROMOTED"
     claim_record: "OW2-KNOW-022; Stage 4 oracle coverage gaps identified by Stage 5 static adversarial review; implementation unverified"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -5086,3 +5086,80 @@ run_2_global_cycle_106_turn_1:
   next_turn:
     stage: 8
     action: "Propose the smallest additive design adaptation for one representative canonical record/adapter, incorporating revocable purpose-specific eligibility gates; no implementation without separate authorization."
+
+run_2_global_cycle_107_turn_1:
+  task_id: "CANONICAL-FEATURE-IO-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  global_cycle: 107
+  module_cycle: 106
+  stage: "8 of 9 — Architecture adaptation"
+  status: "DESIGN_PROPOSAL_COMPLETE; NO_IMPLEMENTATION_OR_TESTS; ADAPT_OW2_028_PROPOSED"
+  branch: "community-development"
+  preflight:
+    constitution: "STATE_CONSTITUTION.md v1.3; verified"
+    atomic_read_map: "Nine-stage protocol and Stage 8 adaptation requirements reviewed"
+    module_governance: "MODULE_PRIMARY_GOVERNANCE.md v1.0; protected"
+    pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+    blockers: "BLK-003 RESOLVED; BLK-006 external-evidence gate; BLK-001/002 separate user decisions; BLK-004/005 not relevant to this design proposal"
+    decision: "PROCEED_WITH_LIMITS"
+  adaptation:
+    source_claim: "OW2-KNOW-023; certified for bounded design use after narrowing"
+    new_claim: "NO_NEW_CLAIM"
+    adaptation_id: "ADAPT-OW2-028"
+    status: "PROPOSED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+    design: "One immutable canonical audit record plus a boundary-local purpose-bound admission proof/view at the existing algorithm adapter; separate feature/inference, training, and evaluation purposes; proof bound to record digest, purpose, schema/policy version, evidence references, and eligibility revision; stale/revoked proofs rejected"
+    alternatives: "Distinct immutable record variants remain acceptable if simpler and equally enforceable; mutable eligible boolean rejected"
+    minimization: "No mandatory five-state linear chain, duplicate full record, middleware hop, or new runtime service"
+  artifacts:
+    stage8_design:
+      path: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-15.md"
+      commit: "9e8d493272594a2952bde6e7cdea2eaed02485b1"
+      blob: "c2dddd9bb66b3cb63de7273d740bc2fd64ee168b"
+      status: "EXACT_FETCHBACK_VERIFIED"
+    knowledge_ledger:
+      path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+      commit: "492108f84e647b92ff39fe7ef07025d9f2578770"
+      blob: "564cf98ec95b04b6bc633ab41d44f3963586d81c"
+      status: "EXACT_FETCHBACK_VERIFIED"
+    adaptation_ledger:
+      path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+      commit: "5fd2c1e80cc65ebc1d06406ae0db1cc0f5c44433"
+      blob: "d987dd320ec465934a0187c747d61782833bd823"
+      status: "EXACT_FETCHBACK_VERIFIED"
+    task_queue:
+      path: "docs/governance/OUTSTANDING_TASKS.md"
+      commit: "d1fef89566d8f1c31ec1edb526da63e45c894e84"
+      blob: "da3ccef8c2d5dd175819dd236ba5871b7401747a"
+      status: "EXACT_FETCHBACK_VERIFIED"
+    task_handoff:
+      path: "modules/overwatch-2/TASK_HANDOFF.md"
+      commit: "71fbcb08668c50eb080fb2c6c04598c335d3d940"
+      blob: "8810c6e0d3c74dd1898b749618f5f7fc41718536"
+      status: "EXACT_FETCHBACK_VERIFIED"
+    architecture_audit:
+      path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      commit: "719d39ebd1ed90280c89784d15f138f6bf655dee"
+      blob: "05e3f4b6f45a1cbc6c33f2deef7e48a6b8939ffc"
+      status: "EXACT_FETCHBACK_VERIFIED; STATIC_INFERENCE; OVERHEAD_NOT_MEASURED"
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "3dd76dd2bd18c0e05eacc03c0cde1c08a922de2b"
+      blob: "ccd941f1d79f30fc08c90f16e1398f57c2507533"
+      audit_id: "CHK-AUDIT-2026-12-15-OW2-C107-T1-R3"
+      audit: "PASS_WITH_OPEN_WORK; 75 rows; 23 checked; 52 open; 0 duplicate IDs; 0 missing/orphan IDs; 0 checked parents with open descendants; parser corrections retained as history"
+      status: "EXACT_FETCHBACK_VERIFIED"
+  execution:
+    code_changes: "NONE"
+    production_schema_adapter: "NOT_IMPLEMENTED"
+    tests: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmarks: "NOT_RUN"
+    real_private_data_annotation_adjudication_training: "NOT_USED"
+    colab_gpu: "NOT_RUN"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+    rights: "UNKNOWN / DEFERRED"
+    measured_overhead: "NOT_MEASURED"
+    evidence: "REPOSITORY_FETCHBACK + STATIC_REVIEW + DERIVATION + DESIGN_SYNTHESIS"
+  next_turn:
+    stage: 9
+    action: "Persistence and recursive audit: verify all changed artifacts, reconcile handoff/queue/checklist, run recursive checklist audit as second-to-last repository action, then update and fetch back the complete root YAML footer as the final repository action."
