@@ -680,3 +680,10 @@ No adaptation records created by this file initialization. Existing research cla
 - **Rejected incomplete fixes:** status-only validation without closing nested-record subclasses; sort-key-only projection while retaining caller-owned subclass values in records/results; repeated reads from caller-owned objects after validation.
 - **Implementation gate:** no source/test change in Stage 6. The later test-first stage must cover status-subclass construction rejection, status mutation/revalidation, nested-record subclass rejection at all composition boundaries, evaluator revalidation, ordinary status values and permutation invariance, then exact-revision v2/v1 suites, compile and fetchback.
 - **Status:** ADAPT-OW2-032 and ADAPT-OW2-033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. They jointly describe one F7 boundary repair; do not treat them as independent permissions or acceptance claims. F8/F9 remain excluded.
+
+### ADAPT-OW2-033 — Stage 7 certification addendum
+
+- **Certification:** Source claim OW2-KNOW-028 is certified as a bounded DERIVATION + STATIC_REVIEW design claim only. Certification report blob `5bd635f4db925e9178d06f38dc3ea0c5568af85e`.
+- **Scope correction:** Adaptation covers both exact built-in comparator scalar validation (including `EvidenceReference.status`) and exact concrete nested record types at composition/evaluator revalidation boundaries. Status-only validation is insufficient.
+- **Alternative:** A one-time immutable validated internal snapshot is stronger where subclass-compatible callers or hostile same-process/concurrent mutation are in scope; conversion and allocation semantics require separate design review.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Certification of the source claim is not implementation approval or acceptance. F8/F9 remain excluded.
