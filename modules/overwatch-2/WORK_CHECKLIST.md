@@ -1442,3 +1442,11 @@ Pair-level acceptance is conjunctive:
 - **Scope:** structural integrity only; no implementation correctness, acceptance, permission, or feature completion inferred.
 - **Mutation:** no checkbox changed. Parent remediation task remains OPEN; module acceptance NOT_PASSED.
 - **Next:** reconcile active OW2-PAIR-001.e/.f ownership before selecting one next feature; no duplicate claims.
+
+## Run 5 / Global Cycle 147 / Stage 4 structural checklist audit
+
+- Source blob: a3ea950830f16eb93235e5dedd28d37cdede7f59.
+- Active structural rows: 75; checked: 23; open: 52.
+- Missing stable IDs: 0; duplicate IDs: 0; orphan dotted children: 0.
+- Result: PASS_WITH_OPEN_WORK; structural audit only. No checklist checkbox changed.
+- Stage 4 status: PARTIALLY_COMPLETE_WITH_LIMITS; isolated F7 comparator reproduction documented; repository suite NOT_RUN; F7 remains open.
