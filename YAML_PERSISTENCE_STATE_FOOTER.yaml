@@ -5759,10 +5759,10 @@ run_3_global_cycle_115_turn_1:
   implementation:
     source: "modules/overwatch-2/features/roster_minimization.py"
     source_commit: "333030a2a52a96c74582525464f91368a3f40870"
-    source_blob: "PENDING_EXACT_FETCHBACK"
+    source_blob: "9e704d8371b648f8cbf3fcef3677227775408952"
     tests: "modules/overwatch-2/features/tests/test_roster_minimization.py"
     tests_commit: "63191b20048632d72c3e0bd54b52f5536685f8c9"
-    tests_blob: "PENDING_EXACT_FETCHBACK"
+    tests_blob: "a493c2d324382dd68a3fe6614ef6c80f5f797e47"
     package_exports_commit: "6851235bae2f8000d3f705d98f720440d9b93c8a"
     workflow_commit: "7257b474796215490d263d6a50a9b9dda54e1d02"
     documentation_commit: "2eb5de8c60b25b33c886e3562f3d5f768cd7afa2"
