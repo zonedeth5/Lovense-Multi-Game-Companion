@@ -1347,3 +1347,15 @@ Pair-level acceptance is conjunctive:
 - **Result:** REVIEW_REQUIRED; structural integrity only, not implementation correctness, task acceptance, or permission.
 - **Stage 9:** Canonical adversarial review blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`; supplemental review blob `0286d43878356715a9da939eca6d9e8295f7187a`; supplemental candidates are recorded in handoff/queue/pointer; no checklist checkbox was changed.
 - **Next:** Run 4 / Stage 1 — reconcile canonical F7/F8/F9 plus supplemental candidates into an approval-gated tests-first remediation plan. No source edits before the required approval gate.
+
+
+
+
+### Audit correction — CHK-AUDIT-2026-12-16-OW2-C132-T1-STAGE9-RECONCILE-CORR1 (supersedes the duplicate-ID count in CHK-AUDIT-2026-12-16-OW2-C132-T1-STAGE9-RECONCILE)
+
+- **Correction reason:** The first parser's ID character class omitted lowercase letters and truncated dotted child IDs at the period (for example, `OW2-OUT-001.a` was read as `OW2-OUT-001.`). The resulting six apparent duplicates were parser artifacts, not duplicate checklist IDs.
+- **Corrected method:** Reparsed the same active checkbox tree with case-preserving `[A-Za-z0-9._-]` ID tokens, then normalized only terminal punctuation.
+- **Rows:** 75; checked 23; open 52.
+- **Integrity:** duplicate IDs 0; orphan child IDs 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only.
+- **Source:** checklist pre-correction blob `c2e72c7bfdb2d40a4ab678fa7bcb1b2c74415582`; checkbox state unchanged. This correction supersedes only the erroneous duplicate-ID count in the immediately preceding audit; it does not alter the earlier recursive audit history.
