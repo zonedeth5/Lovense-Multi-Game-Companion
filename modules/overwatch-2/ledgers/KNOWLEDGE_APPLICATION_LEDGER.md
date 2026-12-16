@@ -640,3 +640,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Observation:** CI run `49740395015` failed the newly added evidence-reference permutation test with distinct digests; after sorting evidence references canonically, CI run `49740466462` passed 11/11 v2 tests and compilation.
 - **Limitations:** synthetic fixtures only; no evidence truth, rights, inventory completeness, policy authority, production transfer, or operational authorization established. v1 compatibility execution remains pending.
 - **Claim state:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+
+
+### Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — NO_NEW_SCIENTIFIC_CLAIM / Stage 8 acceptance
+
+- **Scope:** compatibility and synthetic acceptance evidence for the v2 eligibility adapter; no new scientific or external claim.
+- **Observation:** GitHub Actions run `49741151936` passed 40 v1 compatibility tests, 11 v2 contract tests, and the compile step. Exact v1 source/test blob identities match the pre-v2 baseline commit.
+- **Limitations:** Synthetic fixtures and repository CI only. No policy/asset rights, evidence truth, inventory completeness, trusted source-owner authority, production transfer, or operational authorization established. F3 remains externally blocked; Stage 9 adversarial review required.
+- **Claim state:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
