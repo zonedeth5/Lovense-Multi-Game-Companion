@@ -1870,3 +1870,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Verification:** Stage 4 Actions run/jobs/logs and exact historical commit fetchback independently inspected. No tests/compile/new CI run this turn.
 - **Limits:** four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; synthetic/offline only.
 - **Next:** Stage 7 claim certification of Stage 6 recommendations/evidence classes; no implementation or promotion.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 139 / Overwatch Module Cycle 138 / Turn 1 — Stage 7 claim certification
+- **Status:** STAGE_7_CERTIFICATION_COMPLETE_WITH_LIMITS; NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; NO_SOURCE_OR_TEST_CHANGES.
+- **Canonical report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; updated blob `95373868a5243f732ea9e417718c2fe24790ea68`; commit `291ac8fe76512d77a3d5e03d79b39375c168d4c2`.
+- **F12:** bounded finding certified from parser/canonicalization source review and Stage 5 standard-library probe record; stable ValueError remains recommendation only, not implemented/tested/approved.
+- **F13:** source semantics and coverage gap certified; raw timestamps preserved in returned refs; normalized UTC used for sort/digest; combined equal-instant/status/spelling-reassignment regression remains absent.
+- **F14:** workflow pins Python 3.12; formal support policy remains UNDECLARED; no cross-version claim.
+- **F15:** Stage 4 historical commit/path/blob lineage certified. Re-read job logs show CPython 3.12.16, 40 v1 tests PASS, 26 v2 tests PASS, compile command executed. Historical green applies only to commit `fc5ff52a706305846ca59a60bae8c71971c3d64b`; current blobs remain NOT_RUN.
+- **F16:** conditional scope clarification certified; public result codec deferred absent a declared cross-boundary consumer requirement.
+- **Evidence limits:** no new repository tests/compile/CI; no current-blob CI; no empirical game/device or external-paper evidence. Four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+- **Promotion:** none; no new claim; no promoted-claims ledger entry.
+- **Next:** Stage 8 architecture adaptation review; one bounded additive documentation/test-plan adaptation decision only; no source/test implementation.
