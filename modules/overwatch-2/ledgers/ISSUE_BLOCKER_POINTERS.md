@@ -780,3 +780,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Dependencies:** TASK-CORE-002/shared event contract and actual companion runtime are not complete/pinned; therefore any fork or runtime integration is deferred.
 - **Decision:** PROCEED_WITH_LIMITS for public source review and a proposed offline-only adaptation; HOLD code import/fork integration until runtime, contract, license, and acceptance gates are reviewed.
 - **Read-order deviation:** initial public source discovery and module reads preceded the current sign-in; deviation is recorded in SIGNIN-2026-12-16-OW2-MANUAL-RUN6-C155-T1-001. No source/test mutation or execution preceded sign-in.
+
+
+#### F7 implementation preflight receipt — user approval received
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1; branch `community-development`.
+- **Issue:** F7 canonical comparator-domain boundary; pointer `OW2-PTR-F7-COMPARATOR-BOUNDARY-001`.
+- **User approval:** explicit current-turn decision, “You may begin f7,” applied only to the exact source/test paths and bounded scope in the Stage 8 authorization preflight.
+- **Blockers checked:** BLK-007 — RESOLVED for the F7 approval requirement only; BLK-006 — EXTERNAL_EVIDENCE_GATE remains active and constrains real/private assets, rights, annotation truth, training, production, and live use; unrelated BLK-001/002/003/004/005 states unchanged.
+- **Evidence freshness:** blocker register append commit `ba0facade3ed6813e97eb42c36b2203807c33931`; Stage 8 progress report commit `d11f2a4c025381a833d2d2197e1108f507586a31`; test-only commit `f29c531707f9aaa44ecbf07733dff50cafb55853`.
+- **Decision:** PROCEED_WITH_LIMITS for F7-only synthetic source/test work. The first regression test has been added; execution is NOT_RUN because no repository Actions workflow run or local execution surface was available. HOLD all source edits until the exact-revision RED is observed.
+- **No scope expansion:** F8/F9, parent task, real data, production, live game/provider/account/network, bridge, device, and actuation remain excluded.
