@@ -744,3 +744,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This is a USER_DECISION record, not a scientific claim or external-source intake.
 - **Blocker state:** OW2-BLK-001 RESOLVED — USER_APPROVAL_RECEIVED. OW2-BLK-002 remains for its own blocker-processing turn; its separate performance-evidence criterion remains outstanding.
 - **Limits:** Approval does not verify implementation correctness or runtime; no code/tests/compile/CI/benchmark were run. OW2-BLK-005 and OW2-BLK-006 remain independent gates.
+
+### Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — OW2-KNOW-014 promotion assessment
+
+- **Disposition:** NO_NEW_CLAIM. This turn independently assessed the existing OW2-KNOW-014; no new mathematical proposition was introduced.
+- **Source claim:** OW2-KNOW-014, Run 2 / Global Cycle 96 / Turn 21; source ledger record remains unchanged.
+- **Exact scope:** For complete bipartite p×t graphs, M(p,t)=Σ[k=0..min(p,t)] C(p,k)C(t,k)k! one-to-one partial matchings including the empty matching; balanced exact values 13,327 (6×6), 130,922 (7×7), 1,441,729 (8×8).
+- **Evidence class:** DERIVATION + STATIC_REVIEW. Independent arbitrary-precision evaluation and separate DP recurrence agree for all p,t in 0..4 and balanced n=6,7,8. Exact oracle source blob 2ad16cb9260ecb20db1be24fc0673c407841046d inspected at lines 35–50.
+- **Limitations:** No runtime, memory, latency, recursion-call, throughput, performance-suitability, product, annotation-truth, production, or live-use inference. The committed oracle was not executed; no repository tests or CI run.
+- **Falsifiers:** Changed partial-matching definition; independent exact count contradiction; or source no longer enumerates each admissible partial matching exactly once including empty.
+- **I/P/V/E:** I=knowledge ledger current blob c85c8a7c096bfc9c2ae8b5b8d8c8b839fc4c877f and exact oracle source blob above; P=choose k vertices on each side and biject them; V=exact integer closed-form plus DP recurrence; E=none.
+- **Promotion:** READY_FOR_PROMOTION_REVIEW / UNPROMOTED. Report modules/overwatch-2/research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md, blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2. Independent reviewer/owner decision pending; promoted ledger unchanged.
+- **Blockers:** BLK-002 performance evidence, BLK-005 committed-oracle execution, and BLK-006 external transfer gates remain open as applicable; none closed here.
