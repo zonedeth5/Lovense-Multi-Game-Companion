@@ -1355,3 +1355,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Limits:** no live Overwatch/Overwolf/provider/game/account/process/network/bridge/device activity; no rights, publisher permission, current source compatibility, or production readiness inferred. Runtime/memory/latency overhead NOT_MEASURED.
 - **No promotion:** no new research claim; implementation evidence is SIMULATION + DERIVATION only.
 - **Next bounded feature:** continue OW2-FEAT-002 parent by adding a deterministic context snapshot/update reducer that handles repeated snapshots and field-level changes, still offline/synthetic, after its own atomic pointer and blocker preflight.
+
+
+## Run 3 / Global Cycle 112 / Overwatch Module Cycle 111 / Turn 1 — TASK-OW2-FEAT-CONTEXT-REDUCER-001
+
+- **User direction:** Continue the next Overwatch module feature step using the existing format, scope, and footer rules.
+- **Turn-open compliance:** STATE_CONSTITUTION.md v1.3 fetched first; current module instructions, primary governance, blocker register, pointer registry, checklist, queue, prior handoff, context projection implementation/tests, and root footer fetched from active feature branch.
+- **Feature:** OW2-FEAT-002.b — deterministic offline context snapshot/update reducer.
+- **Atomic pointer/preflight:** OW2-PTR-TASK-OW2-FEAT-CONTEXT-REDUCER-001. BLK-001/002/003/004/005 NOT_RELEVANT; BLK-006 constrains live/provider/real-data/annotation-truth/production claims but does not block synthetic state reduction. Decision PROCEED_WITH_LIMITS.
+- **Behavior:** `reduce_context_snapshot(previous_state, projection)` produces per-field INITIALIZED, CHANGED, UNCHANGED, BECAME_KNOWN, BECAME_UNKNOWN, or UNKNOWN. It separately reports provenance changes, advances the current snapshot while retaining latest provenance, does not mutate the prior state, and treats an abstained projection as a no-op preserving the exact prior state object. No timestamps or event ordering are inferred.
+- **TDD/repair history:** Initial GitHub Actions run 49738747407 failed on the new test suite; the log exposed a test fixture helper that did not accept envelope overrides. The fixture was corrected; no production reducer change was required for that failure. Focused local suite then passed 10/10.
+- **Artifacts:** `features/context_snapshot_reducer.py`; `features/tests/test_context_snapshot_reducer.py`; package exports in `features/__init__.py`; feature README; workflow compilation list updated.
+- **Final CI:** GitHub Actions run 49738823630 — SUCCESS. Offline feature suite 35 tests, dataset-audit suite 107 tests, provider-status parser suite 5 tests, and py_compile including reducer and test module all passed.
+- **Checklist/queue:** OW2-FEAT-002.b marked SYNTHETICALLY_CHECKED for the offline reducer slice. TASK-OW2-FEAT-CONTEXT-REDUCER-001 marked SYNTHETICALLY_CHECKED. Parent OW2-FEAT-002 remains open for integration and broader acceptance.
+- **Limits:** no provider/game/account/process/network/bridge/device operation; no current retail GEP compatibility, publisher permission, live-use authorization, or production readiness inferred. Runtime/memory/latency overhead NOT_MEASURED.
+- **Evidence class:** SIMULATION + DERIVATION. No new research claim or product promotion.
+- **Next bounded action:** OW2-FEAT-002.c — add a deterministic offline context quality/eligibility gate that distinguishes complete, partial, and unusable context without filling missing fields; create its atomic pointer and blocker preflight before test-first work.
