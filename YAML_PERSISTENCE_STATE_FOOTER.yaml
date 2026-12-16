@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 4
-  cycle: 142
+  cycle: 143
   turn: "1"
-  current_step: "Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — Stage 8 candidate OW2-PROMO-CAND-002 assessed; READY_FOR_PROMOTION_REVIEW; NOT_PROMOTED; exact integer formula and DP cross-check agree; no source/test changes or repo tests"
-  status: "STAGE_8_CANDIDATE_PROCESSING_COMPLETE_WITH_LIMITS; OW2_PROMO_CAND_002_READY_FOR_PROMOTION_REVIEW_NOT_PROMOTED; CANDIDATE_001_ALREADY_ASSESSED; PROMOTED_LEDGER_UNCHANGED; NO_SOURCE_OR_TEST_CHANGES; NO_REPOSITORY_TESTS_OR_CI; NO_BENCHMARK; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; OW2_BLK_005_COMMITTED_ORACLE_EXECUTION_PENDING; OW2_BLK_006_EXTERNAL_GATE; F13_DESIGN_APPROVAL_PENDING; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+  current_step: "Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1 — Stage 9 persistence and recursive audit complete with limits; Run 4 cycle closed; parent remediation OPEN; acceptance NOT_PASSED"
+  status: "STAGE9_AUDIT_COMPLETE_WITH_LIMITS; RUN4_NINE_STAGE_CYCLE_CLOSED; PARENT_REMEDIATION_OPEN; ACCEPTANCE_NOT_PASSED; OW2_PROMO_CAND_002_READY_FOR_INDEPENDENT_REVIEW_NOT_PROMOTED; PROMOTED_LEDGER_UNCHANGED; NO_SOURCE_TEST_OR_WORKFLOW_CHANGES; NO_REPOSITORY_TESTS_COMPILE_CURRENT_CI_OR_BENCHMARK; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; OW2_BLK_005_COMMITTED_ORACLE_EXECUTION_NOT_RUN_OR_NOT_RECORDED; OW2_BLK_006_EXTERNAL_GATE; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,17 +28,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 8
-    current_stage_title: "Stage 8 — OW2-PROMO-CAND-002 assessed; READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; candidate 001 already assessed; Stage 9 closeout next"
-    stage_status: "STAGE_8_ADAPTATION_BLOCKER_AND_PROMOTION_TURNS_COMPLETE_WITH_LIMITS; OW2_PROMO_CAND_002_READY_FOR_PROMOTION_REVIEW_NOT_PROMOTED; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; OW2_BLK_005_COMMITTED_ORACLE_EXECUTION_PENDING; OW2_BLK_006_EXTERNAL_GATE; NO_SOURCE_OR_TEST_CHANGES; NO_REPOSITORY_TESTS_OR_CI; ACCEPTANCE_NOT_PASSED; V1_UNCHANGED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
-    stage_position: "8 of 9"
+    current_stage: 9
+    current_stage_title: "Stage 9 — persistence and recursive audit complete with limits; Run 4 cycle closed; parent remediation remains OPEN"
+    stage_status: "STAGE9_AUDIT_COMPLETE_WITH_LIMITS; RUN4_CYCLE_CLOSED; PARENT_REMEDIATION_OPEN; OW2_PROMO_CAND_002_READY_FOR_INDEPENDENT_REVIEW_NOT_PROMOTED; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; OW2_BLK_005_COMMITTED_ORACLE_EXECUTION_NOT_RUN_OR_NOT_RECORDED; OW2_BLK_006_EXTERNAL_GATE; NO_SOURCE_TEST_OR_WORKFLOW_CHANGES; ACCEPTANCE_NOT_PASSED; V1_UNCHANGED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 9
-    next_stage_title: "Stage 9 — persistence and recursive audit: verify exact readbacks, reconcile queue/checklist/handoff, complete governance closeout, and prepare the next bounded Overwatch POC handoff"
+    next_stage: 1
+    next_stage_title: "Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — Stage 1 constitution-first preflight; reconcile active OW2-PAIR-001 ownership and select one unowned, dependency-ready feature"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 candidate OW2-PROMO-CAND-002 / OW2-KNOW-014 report blob 2b32ed36639c472f9ec38719654fdefbe75fe53b; READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; SYNTHETIC_MODEL_ONLY; candidate 001 already assessed in Run2/C96/T25; promoted ledger unchanged; ADAPT-OW2-019 remains proposed/unimplemented/unbenchmarked; BLK-002 performance, BLK-005 committed-oracle execution, BLK-006 external gates remain; no source/test changes or repo tests; Stage 9 closeout next; parent task OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 9 closeout; candidate OW2-PROMO-CAND-002 / OW2-KNOW-014 remains READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; current report blob 2b32ed36639c472f9ec38719654fdefbe75fe53b; promoted ledger unchanged; ADAPT-OW2-019 proposed/unimplemented/unbenchmarked; BLK-002 performance, BLK-005 committed-oracle execution, BLK-006 external gates remain; no source/test changes; parent OPEN; acceptance NOT_PASSED"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1: Stage 8 candidate OW2-PROMO-CAND-002 assessed; mathematical claim READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; exact formula/DP cross-check recorded; no repository tests or source changes."
+    current_task: "Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1: Stage 9 recursive audit complete with limits; Run 4 cycle closed; parent remediation OPEN; no source/test changes, repository tests, compile, current CI, or benchmark."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Integrated Coding Agent: TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 OW2-PROMO-CAND-002 / OW2-KNOW-014 assessed READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; candidate 001 already assessed; promoted ledger unchanged; BLK-002 performance evidence remains open; no source/test changes; Stage 9 closeout next; parent task OPEN."
+    module_current_task: "MOD-OW2 / Integrated Coding Agent: TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 9 closeout complete with limits; parent task OPEN; acceptance NOT_PASSED; OW2-PROMO-CAND-002 ready for independent review / NOT_PROMOTED; BLK-002 performance evidence remains open; no source/test changes."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1 — Stage 9 persistence/recursive audit and governance closeout; reconcile checklist, queue, and handoff; prepare handoff to the next bounded Overwatch POC feature. Keep OW2-BLK-002 performance-evidence processing separate."
+    module_next_task: "Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — Stage 1 constitution-first preflight; reconcile current ownership/status of OW2-PAIR-001.e and .f; select exactly one unowned, dependency-ready Overwatch feature. Keep OW2-BLK-002 separate."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -7498,3 +7498,89 @@ run_4_global_cycle_142_turn_1:
     action: "Perform Stage 9 persistence/recursive audit and governance closeout for the completed Stage 8 cycle; reconcile checklist, queue, and handoff and prepare the next bounded Overwatch POC handoff."
     separate_open_gate: "Keep OW2-BLK-002 performance-evidence processing separate."
     status: "READY_FOR_STAGE9_CLOSEOUT; OW2-PROMO-CAND-002_READY_FOR_INDEPENDENT_REVIEW; NOT_PROMOTED; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+
+
+run_4_global_cycle_143_turn_1:
+  module: "Overwatch"
+  run: 4
+  global_cycle: 143
+  module_cycle: 142
+  turn: 1
+  task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+  worker: "Integrated Coding Agent / MOD-OW2"
+  stage: "9 of 9 — persistence and recursive audit"
+  status: "STAGE9_AUDIT_COMPLETE_WITH_LIMITS; RUN4_CYCLE_CLOSED; PARENT_TASK_OPEN; ACCEPTANCE_NOT_PASSED"
+  branch: "community-development"
+  branch_head: "NOT_EXPOSED_BY_FILE_FETCH"
+  artifacts:
+    stage9_report: "modules/overwatch-2/research/OW2-STAGE9-PERSISTENCE-RECURSIVE-AUDIT-2026-12-16.md"
+    stage9_report_commit: "8e27af18c63a4feb95031bb4abc2cb534743ebf3"
+    handoff_commit: "ca607c1c7a0409e8889a07cbfabadba0c811ca8a"
+    handoff_blob: "f26dd1ced2755db5d3816bc503dc333888fc16a5"
+    outstanding_tasks_commit: "64989c1f63dc38ae5c9ae9e540b8abcc5e94479c"
+    outstanding_tasks_blob: "5429a2533dba63498a31dcc0f453e848da8d8b55"
+    work_checklist_commit: "844f41b6ba9de5f42f94b656368123c99d8a135b"
+    work_checklist_blob: "a3ea950830f16eb93235e5dedd28d37cdede7f59"
+    prewrite_footer_blob: "6cc42401b19de7f56fbcc87555315fbe934cbaa2"
+  checklist_audit:
+    source_blob: "5e1e50d81016b0cad02bb6a0260534793dfbcdfd"
+    active_rows: 75
+    checked: 23
+    open: 52
+    duplicate_ids: 0
+    orphan_dotted_children: 0
+    checked_parents_with_open_descendants: 0
+    result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+  candidate:
+    id: "OW2-PROMO-CAND-002"
+    source_claim: "OW2-KNOW-014"
+    current_report_blob: "2b32ed36639c472f9ec38719654fdefbe75fe53b"
+    disposition: "READY_FOR_PROMOTION_REVIEW; NOT_PROMOTED"
+    promoted_ledger_changed: false
+    adaptation: "ADAPT-OW2-019 PROPOSED; NOT_IMPLEMENTED; NOT_BENCHMARKED"
+  blockers:
+    OW2-BLK-002: "OPEN; performance evidence absent; 13,327 is combinatorial only"
+    OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED; committed-oracle execution unverified"
+    OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE"
+  verification:
+    constitution_read: "VERIFIED; sequence deviation recorded because README/footer were fetched first; no mutations preceded constitution read"
+    foundation_read: "VERIFIED"
+    exact_artifact_readbacks_before_update: "VERIFIED"
+    checklist_structure: "75 rows; 23 checked; 52 open; zero duplicate/orphan/checked-parent violations"
+    stage9_report_fetchback: "PENDING_AT_FOOTER_WRITE"
+    handoff_queue_checklist_fetchback: "PENDING_AT_FOOTER_WRITE"
+    repository_tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    current_blob_ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime_overhead: "NOT_MEASURED"
+  claims:
+    new_scientific_claim: "NONE"
+    promotion: "NONE"
+    process_adaptation: "NO_NEW_CANDIDATE; IDENTITY_RECONCILIATION_AND_RECURSIVE_AUDIT_METHOD_RECORDED"
+  architecture:
+    source_changes: "NONE"
+    test_changes: "NONE"
+    workflow_changes: "NONE"
+    production_evaluator: "UNCHANGED"
+  trust_and_safety:
+    policy_authenticity: "U"
+    inventory_authenticity: "U"
+    inventory_completeness: "U"
+    subject_binding: "U"
+    authorization: "NOT_EVALUATED"
+    rights_truth_permission: "UNKNOWN; no permission inferred"
+    F3: "EXTERNALLY_BLOCKED"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+  process_deviation:
+    id: "RUN4-C143-T1-READ-ORDER"
+    description: "README and root footer fetched before constitution in resumed turn; constitution subsequently read before any mutation; retained as process deviation."
+  next_turn:
+    run: 5
+    global_cycle: 144
+    module_cycle: 143
+    turn: 1
+    stage: "1 of 9 — constitution-first preflight and ownership reconciliation"
+    action: "Fetch constitution first; reconcile active OW2-PAIR-001.e/.f owners and dependencies; claim exactly one unowned dependency-ready Overwatch feature. Do not combine tasks."
+    separate_open_gate: "Keep OW2-BLK-002 performance-evidence processing separate."
+    status: "READY_FOR_RUN5_STAGE1; ACTIVE_CLAIM_OWNERSHIP_RECONCILIATION_REQUIRED; NO_NEW_FEATURE_CLAIMED; PARENT_REMEDIATION_OPEN; ACCEPTANCE_NOT_PASSED"
