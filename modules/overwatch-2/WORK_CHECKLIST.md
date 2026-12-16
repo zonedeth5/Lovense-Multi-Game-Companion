@@ -1470,3 +1470,20 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness, rights, permission, or module acceptance.
 - **Mutation:** no checkbox state changed. Stage 4 F7 verification evidence appended above; parent remediation remains OPEN and F8/F9 remain separate.
 - **Next:** Stage 5 adversarial review of the F7 hardening only.
+
+
+## Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Stage 5 F7 adversarial review record
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 comparator-domain review only.
+- **Finding:** EvidenceReference.status remains validated with isinstance(str) and is included in _evidence_sort_key. This leaves a custom string-comparator path not covered by the component_id regression. See Stage 5 report and OW2-KNOW-027.
+- **Disposition:** Stage 5 INCOMPLETE_WITH_FALSIFYING_COUNTEREXAMPLE; F7 remains OPEN / ACCEPTANCE_NOT_PASSED. No source/test changes, tests, compile, CI, benchmark, or runtime this turn.
+- **Checklist state:** No acceptance checkbox changed.
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C149-T1-STAGE5
+
+- **Method:** Re-read the active checkbox tree from Tier 1 through Governance queue processing, excluding the Per-item record and all historical execution logs. Extracted the first stable ID token on each checkbox row; checked duplicate IDs, dotted-child parent existence, and checked parents with open descendants.
+- **Counts:** 75 active rows; 23 checked; 52 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not certify implementation correctness or task acceptance.
+- **Mutation:** No checkbox state changed. F7 remains open due the uncovered EvidenceReference.status comparator path.
+- **Next:** Stage 6 dialectic synthesis of exact-type validation versus explicit canonicalization for status, with F8/F9 excluded.
