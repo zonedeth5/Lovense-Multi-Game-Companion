@@ -2052,3 +2052,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured:** none. No tests or benchmark were executed. Runtime latency, CPU, memory, allocation, I/O, package size, and test-maintenance cost remain NOT_MEASURED.
 - **Disposition:** NO_ARCHITECTURE_CHANGE. ADAPT-OW2-035 remains proposed; no efficiency or fault-detection improvement is claimed. No source/test changes.
 - **Next:** Stage 4 test-only execution plan and runner/CI feasibility review; measure only if a later authorized test execution is actually available.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-C168-T1-STAGE4 — replay-diff runner feasibility
+
+- **Pipeline reviewed:** offline fixture replay → normalized synthetic envelopes → pure event-ID comparator; replay and lifecycle suites are adjacent regression paths.
+- **Static architecture finding:** no additional runtime component or dependency is required for the proposed tests. A future CI workflow would add repository automation only; it is not part of product runtime.
+- **Runner finding:** no current workflow path filter/working directory/command targets modules/overwatch-2/poc/offline-replay/**. No run was returned for Stage 3 final commit; no arbitrary runner/dispatch tool is available; no local execution occurred.
+- **Cost:** proposed test additions require small synthetic fixtures and comparator calls. No test duration or maintenance cost was measured. Product runtime latency, CPU, memory, allocation, I/O and package size remain NOT_MEASURED.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; execution BLOCKED pending an authorized runner. No workflow or code was added.
+- **Next:** Stage 5 adversarial review; do not implement until exact runner/authorization gate is resolved.
