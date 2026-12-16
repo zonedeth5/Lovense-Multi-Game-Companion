@@ -8530,7 +8530,7 @@ yaml_persistence_state_footer:
       changed_artifact_fetchback: "Stage 7 report and governance records fetched from current branch; current report SHA recorded above"
       source_test_fetchback: "VERIFIED; UNCHANGED"
       sign_out_fetchback: "VERIFIED_IN_REGISTER_BLOB_1df1b775e194647358c13f45aa41b2ff78426b6a"
-      root_footer_fetchback: "PENDING_THIS_UPDATE"
+      root_footer_fetchback: "VERIFIED_EXACT_CONTENT_FETCHBACK; prior write commit 76f9edfa7ed7ad75a82ebd4499f3b3dc92c4c907; prior blob 151992fe2219fc06985bc51c71f4a113a8f0c410"
     next_turn:
       run: 5
       global_cycle: 152
