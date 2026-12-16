@@ -2087,3 +2087,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Process: NO_NEW_PROCESS_ADAPTATION; overhead NOT_MEASURED.
 - Safety/rights: offline/documentary only; no live operations; rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
 - Next: Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028; keep F8/F9 excluded.
+
+
+### Stage 6 scope correction — Run 5 / Global Cycle 150
+
+- The Stage 6 report was extended after reconciliation with the ADAPT-OW2-032 addendum and architecture audit. Additional finding: nested dataclass subclasses admitted via isinstance can return different field values between validation and sort-key reads through stateful __getattribute__.
+- Revised synthesis: exact concrete-type checks for all nested records plus exact built-in strings are minimal under the ordinary frozen-record/subclass-polymorphism threat model; immutable internal snapshotting is needed if hostile same-process/concurrent mutation is in scope. Sort-only projection is insufficient.
+- OW2-KNOW-028 and ADAPT-OW2-033 receive append-only scope-correction addenda. No source/test changes; tests/compile/CI/benchmark NOT_RUN.
+- F7 remains OPEN. Stage 7 must certify both counterexample classes and explicit threat-model limits before implementation.
