@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 166
+  cycle: 167
   turn: "1"
-  current_step: "Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh queue and issue-pointer/blocker preflight; synthetic replay-diff feature claimed; recursive audit PASS_WITH_OPEN_WORK"
-  status: "RUN6_STAGE1_COMPLETE_WITH_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; PREFLIGHT_PROCEED_WITH_LIMITS; NO_CODE_OR_TEST_CHANGES; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
+  current_step: "Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1 — Stage 3 formal decomposition of replay-diff metamorphic relations; formal specification complete with limits; recursive audit PASS_WITH_OPEN_WORK"
+  status: "RUN6_STAGE3_COMPLETE_WITH_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; FOUR_RELATIONS_FORMALIZED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,19 +28,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 1
-    current_stage_title: "Stage 1 — fresh queue and issue-pointer/blocker preflight"
-    stage_status: "STAGE1_COMPLETE_WITH_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; PREFLIGHT_PROCEED_WITH_LIMITS; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
-    stage_position: "1 of 9"
+    current_stage: 3
+    current_stage_title: "Stage 3 — formal decomposition of replay-diff metamorphic relations"
+    stage_status: "STAGE3_FORMAL_SPEC_COMPLETE_WITH_LIMITS; FOUR_RELATIONS_FORMALIZED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
+    stage_position: "3 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 2
-    next_stage_title: "Stage 2 — full-text research on deterministic event replay or differential testing"
+    next_stage: 4
+    next_stage_title: "Stage 4 — test-only execution plan and runner/CI feasibility review"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one synthetic offline replay-diff feature; exact focused + replay/lifecycle regression verification pending"
-    claim_status: "NO_NEW_CLAIM; existing OW2-KNOW-028 and OW2-KNOW-029 unchanged and unpromoted"
-    claim_record: "NO_NEW_CLAIM; repository-only Stage 1 inspection; no external paper or new scientific proposition"
+    claim_status: "OW2-KNOW-031 DEFINITION_PLUS_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
+    claim_record: "OW2-KNOW-031 — four conditional comparator metamorphic laws derived from exact current implementation; not tested or promoted"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -9848,3 +9848,125 @@ manual_turn_run6_global_cycle_166_ow2_stage1_replay_diff_selection:
     turn: 1
     stage: "2 of 9"
     action: "Full-text research on deterministic event replay or differential testing; record provenance, methods, assumptions, limitations, counterevidence, falsifiers and narrow applicability; no code or tests."
+
+
+run6_stage3_compliance:
+  run: 6
+  global_cycle: 167
+  module_cycle: 166
+  turn: 1
+  stage: "3 of 9 — formal decomposition of replay-diff metamorphic relations"
+  task: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a"
+  opening_head: "a805676bdaba3940b31d6638312e1a4e3535d673"
+  sign_in_commit: "8f3331089563eef53be850d8e0bd2caccad8509d"
+  sign_out_commit: "2db3d5cd4df44283ae3e12a2acfee495bfb1748b"
+  formal_report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md"
+    commit: "6fe1746770496d586820ec03975dc968141ad559"
+    blob: "a760c37e47e639df870fe11cd5dbe69e529a669b"
+    fetched_back: true
+  implementation_review:
+    comparator_blob: "5ceee9033973ed8f0cb54c231999e13dea294d27"
+    focused_test_blob: "6658e19af610c31c38ab006488430dacaff17606"
+    replay_blob: "f404c31d2e98e988111107fb7ac2a6acb9d8ff80"
+    lifecycle_blob: "caf3786e18a4286e9e63d41a751c6a169b2fb72e"
+    replay_test_blob: "326d7439bfd8e0e74a16b6dda47c8a9a42073d46"
+    lifecycle_test_blob: "b64988464cc8371ed756567a90be479306f77bf8"
+  relations:
+    MR1_identity: "FORMALIZED; valid unique-ID inputs; D(X,X) all unchanged"
+    MR2_direction_reversal: "FORMALIZED; added/removed exchange; changed before/after swap"
+    MR3_shared_disjoint_extension: "FORMALIZED; fresh shared IDs add only unchanged records/counts"
+    MR4_single_field_mutation: "FORMALIZED; valid mutable-field change with stable ID becomes changed"
+    array_order: "Existing permutation test retained; distinct from semantic sequence-field mutation"
+  claim:
+    id: "OW2-KNOW-031"
+    evidence: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    status: "UNPROMOTED / NOT_TESTED"
+  adaptation:
+    id: "ADAPT-OW2-035"
+    status: "PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  artifacts:
+    knowledge_ledger_blob: "6534c5b82115bda24e653bc55f0224f141c7201f"
+    adaptation_ledger_blob: "b21e238386c5c41bf4341e177c061f2088d30012"
+    pointer_registry_blob: "132e603944f704236d5818b34ef330849f29d7bc"
+    handoff_blob: "67ab3a37a21e9a425628e7f885055b2b94cd2c6c"
+    queue_blob: "5a141a4dca27eac8dcaa4c1276da7442c6a8cc23"
+    architecture_audit_blob: "cac72c02e11fb8393a2da4f9c5569f960e981f69"
+    sign_in_register_blob: "0fc1950f2d22a6b8950a59ff166d1bbd2964b865"
+    checklist_blob: "4b86f11213cfad66443d0cb41920d24d7dce781b"
+  verification:
+    source_changes: "NONE"
+    test_changes: "NONE"
+    tests: "NOT_RUN"
+    compile: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    historical_focused_tests: "12/12 reported historically; not rerun"
+    checklist_audit: "PASS_WITH_OPEN_WORK; 77 total; 24 checked; 53 open; no structural integrity errors"
+  architecture_overhead:
+    new_runtime_components: "NONE"
+    measured_latency_cpu_memory_allocation_io: "NOT_MEASURED"
+    disposition: "NO_ARCHITECTURE_CHANGE"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE for real/private/rights/truth/training/production/live claims"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 168
+    module_cycle: 167
+    turn: 1
+    stage: "4 of 9"
+    action: "Create a test-only execution plan and confirm an authorized runner or existing CI path for exact-revision verification; no source/test edits until that gate is satisfied."
+
+manual_turn_run6_global_cycle_167_ow2_stage3:
+  run: 6
+  global_cycle: 167
+  module: "Overwatch 2"
+  module_cycle: 166
+  turn: 1
+  stage: "3 of 9 — formal decomposition of replay-diff metamorphic relations"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "a805676bdaba3940b31d6638312e1a4e3535d673"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C167-STAGE3-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C167-STAGE3-001"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md"
+    commit: "6fe1746770496d586820ec03975dc968141ad559"
+    blob: "a760c37e47e639df870fe11cd5dbe69e529a669b"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    source_test_execution: "NOT_RUN"
+    compile_ci_benchmark_runtime: "NOT_RUN"
+    no_code_or_test_changes: true
+  checklist_audit:
+    id: "CHK-AUDIT-2026-12-16-OW2-RUN6-C167-STAGE3-001"
+    blob: "4b86f11213cfad66443d0cb41920d24d7dce781b"
+    result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    total: 77
+    checked: 24
+    open: 53
+  claims:
+    new_claim: "OW2-KNOW-031; UNPROMOTED / NOT_TESTED"
+    adaptation: "ADAPT-OW2-035; PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  architecture:
+    change: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    offline_synthetic_only: true
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+  next_turn:
+    run: 6
+    global_cycle: 168
+    module_cycle: 167
+    turn: 1
+    stage: "4 of 9"
+    action: "Create a test-only execution plan and confirm an authorized runner or existing CI path for exact-revision verification; no source/test edits until that gate is satisfied."
