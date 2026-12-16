@@ -726,3 +726,10 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Claim scope:** DERIVATION + STATIC_REVIEW; complete bipartite graph with p prediction and t truth vertices; count of one-to-one partial matchings including empty; exact balanced counts for n=6,7,8. No performance, memory, runtime, production, metric-policy, or annotation-truth conclusion.
 - **Safety:** offline/documentary only; no real/private assets, live game/provider/account/network, bridge, device, actuation, or external data.
 - **Reviewed before assessment:** YES.
+
+
+### Pointer-description discrepancy — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 — 2026-12-16
+
+- The existing registry row summary says “Remediate Stage 9 findings F1–F6,” while the current remediation child and latest Stage 9 v2 review/handoff address F7–F9. This description is stale; the pointer ID and required blocker list remain the existing canonical identifiers.
+- For the current bounded F7 task, the read targets used were the current constitution, atomic map, module governance/instructions, queue, checklist, handoff, blocker register, Stage 2/Stage 3 reports, and exact current adapter/tests.
+- Disposition: append-only discrepancy note; no blocker status changed and no pointer ID repurposed. A successor pointer row or formal mapping should be created only if the task scope is split or the user authorizes registry restructuring.
