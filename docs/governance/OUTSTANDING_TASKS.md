@@ -1538,3 +1538,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Implemented input validation and non-authorization result semantics; local TDD suite 12/12 pass, including 2,187 exhaustive combinations. Full repository suite and CI NOT_RUN.
 - Real/private asset eligibility, permission, acquisition, training, and production remain blocked by BLK-006.
 - Next bounded slice: Stage 8 typed synthetic envelope; do not close parent task until all acceptance stages are complete.
+
+
+### 2026-12-16 — TASK-OW2-SRC-005 Stage 8 progress
+- Status: IN_PROGRESS; Stage 8/9 complete for typed synthetic envelope implementation and local verification; parent task remains OPEN.
+- Added `modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py` and `test_eligibility_envelope.py`; Stage 8 report: `modules/overwatch-2/research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md`.
+- Isolated suite: 27/27 pass, including 15 typed-envelope tests and 2,187 primitive truth-table combinations; py_compile pass. Full repository suite/CI NOT_RUN.
+- Adapter binds exact asset revision, purpose, component inventory, schema/policy versions, evaluation timestamp, and evidence references. NOT_APPLICABLE requires reason + evidence; UNKNOWN remains U; authorization explicitly NOT_EVALUATED.
+- No asset acquisition, real/private data, training, live game/provider/account/network, bridge, device, or actuation. Rights and evidence truth remain UNKNOWN; no permission inferred.
+- Next: Stage 9 adversarial review and final acceptance/persistence audit. Do not close parent task or promote the claim until all gates pass.
