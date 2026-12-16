@@ -1847,3 +1847,13 @@ Synthetic-only comparison utility; no current provider semantics, live-game comp
 - No new scientific claim; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - No real/private assets, live game/provider/account/network, bridge, device, actuation, or product-runtime integration.
 - **Next bounded action:** run v1 primitive and typed-envelope compatibility suites against the current branch, then reconcile Stage 8 acceptance gaps before Stage 9 adversarial review.
+
+
+## Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 8 acceptance audit
+
+- **CI:** GitHub Actions run `49741151936`, triggering commit `4f14da064aea6561f4496cbc138b0807819a5b03`, completed SUCCESS. Job `153229896710` SUCCESS. v1 primitive + typed-envelope suites: 40/40; v2 suite: 11/11; compile step for v1/v2 sources and tests: PASS. Total 51 tests, zero failures/errors.
+- **v1 preservation:** Compared pre-v2 baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60` against current branch tree; all four v1 source/test blobs are identical (primitive 10ec4952..., primitive tests bb00d58a..., adapter ad9c5583..., tests 9615c34e...).
+- **Acceptance report:** `research/OW2-SRC-005-REMEDIATION-STAGE8-ACCEPTANCE-AUDIT-2026-12-16.md`, blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`, exact fetchback verified.
+- **Disposition:** STAGE_8_COMPLETE_FOR_ADDITIVE_SYNTHETIC_V2_SCHEMA_AND_TRACEABILITY_ONLY. All plan acceptance criteria pass within this narrow scope. F3 remains EXTERNALLY_BLOCKED; four trust gates U; authorization NOT_EVALUATED; rights/evidence truth UNKNOWN. No full repository CI, benchmark, real assets, runtime integration, or live testing.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED. Parent TASK-OW2-SRC-005 remains OPEN.
+- **Next:** Stage 9 adversarial review; no Replay Feature 2 or unrelated work.
