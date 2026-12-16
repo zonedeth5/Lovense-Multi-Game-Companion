@@ -1,11 +1,11 @@
 yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
-  run: 6
-  cycle: 171
+  run: 7
+  cycle: 177
   turn: "1"
-  current_step: "Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification; OW2-KNOW-032 and ADAPT-OW2-035 certified with limits; no promotion or dynamic verification"
-  status: "RUN6_STAGE7_CLAIM_CERTIFIED_WITH_LIMITS; OW2_KNOW_032_UNPROMOTED_NOT_TESTED; ADAPT_OW2_035_NOT_IMPLEMENTED_NOT_TESTED_NOT_PROMOTED; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; STAGE8_NEXT"
+  current_step: "Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1 — Stage 3 repository inspection complete; Decord, DALI and PyAV retained as benchmark/reference candidates only"
+  status: "RUN7_STAGE3_COMPLETE_WITH_LIMITS; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK; 50_GB_PLANNING_TARGET; STAGE4_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1: Stage 7 claim certification for TASK-OW2-TEST-002-REPLAY-DIFF-001; claim certified with limits; no promotion or dynamic verification"
+    current_task: "Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1: Stage 3 repository inspection complete for TASK-OW2-VIDEO-INGEST-001; Decord/DALI/PyAV are unadopted candidates; no media, tests, benchmark or canonical change"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_V1.0_CHECKED; SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_REVALIDATED; BLK001_RESOLVED_NOT_RELEVANT; BLK002_USER_DECISION_PENDING_NOT_RELEVANT; BLK003_RESOLVED_NOT_RELEVANT; BLK004_EVIDENCE_PENDING_NOT_RELEVANT; BLK005_NOT_RUN_NOT_RECORDED_NOT_RELEVANT; BLK006_EXTERNAL_GATE_NOT_RELEVANT_TO_SYNTHETIC_SCOPE; QUEUE_CLAIMED; CHECKLIST_CHILD_ADDED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; Stage 7 claim certification complete with limits; no implementation/test changes"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 177 / Module Cycle 176 / Turn 1; Stage 3 repository inspection complete with limits; no implementation/test changes"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 minimal additive architecture adaptation proposal; no source/test edits while execution gate remains blocked"
+    module_next_task: "Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — Stage 4 end-to-end video-ingestion architecture synthesis and formal contract decomposition; no canonical pipeline change"
     run6_stage7_compliance: "CONSTITUTION_V1_3_PASS; SIGN_IN_SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; OW2_KNOW_032_CERTIFIED_WITH_LIMITS; ADAPT_OW2_035_LINEAGE_CERTIFIED; PROMOTION_DEFERRED_WITH_GAPS; NO_NEW_CLAIM; NO_NEW_PROCESS_ADAPTATION; ARCHITECTURE_NO_CHANGE; NO_TESTS_COMPILE_CLI_CI_MUTATION_PROBES_OR_BENCHMARK; NO_SOURCE_OR_TEST_CHANGES; SIGN_OUT_VERIFIED"
     run6_stage7_artifacts: "STAGE7_REPORT_BLOB_5cc579291693be965d7cd1e04d82fd024a793e9e; KNOWLEDGE_LEDGER_BLOB_e1acf84d7d89fff1f7cb6a16d9062c21301747f3; ADAPTATION_LEDGER_BLOB_b8a8f7109081c48777e8af8d8aff01e82caf7b15; PROCESS_LEDGER_BLOB_9e05c7ddef9eea6f2faabf7ae7f3952989d82e8e; ARCH_AUDIT_BLOB_3274785c3cb19e0cd72991523c80b5a4158a9758; QUEUE_BLOB_1dc2954fd3e1fd0974ed2b169b5d60ac437da897; HANDOFF_BLOB_371a9ac9164d300a835a1e655fec446ab4485a9f; POINTER_BLOB_9b6cc49fcec699789ffdbe0857593bf962cf0714; CHECKLIST_AUDIT_ID_CHK_AUDIT_2026_12_16_OW2_RUN6_C171_STAGE7_001; CHECKLIST_BLOB_4cec89ff9456f8ed349fcdafc0a40fa1dd65eae7; SIGNIN_REGISTER_BLOB_ab07cd32c8c7a24b74fe8f28a63d6820aa5283d9"
     run6_stage7_evidence: "DEFINITION_DERIVATION_STATIC_REVIEW_ONLY; EXTERNAL_SOURCE_OW2_SRC_080_SCOPED_TO_STUDIED_SYSTEMS; DYNAMIC_EXECUTION_NOT_RUN; INCREMENTAL_FAULT_DETECTION_NOT_ESTABLISHED; RUNTIME_OVERHEAD_NOT_MEASURED"
@@ -10610,3 +10610,82 @@ manual_turn_run6_global_cycle173_ow2_blocker002:
     turn: 1
     stage: "Stage 8 allocation — dedicated blocker-processing substep"
     action: "Reconcile the current blocker register and process exactly one next blocker; do not combine with promotion-candidate processing."
+
+manual_turn_run7_global_cycle177_ow2_video_ingest_stage3:
+  run: 7
+  global_cycle: 177
+  module: "Overwatch 2"
+  module_cycle: 176
+  turn: 1
+  stage: "3 of 9 — focused repository inspection batch 3; Stage 3 complete"
+  worker: "MOD-VIDEO / Manual Integrated Coding Agent"
+  branch: "community-development"
+  opening_head: "7c845bf21bd5b2f2ac383cedec83445746a62f1c"
+  sign_in: "SIGNIN-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-STAGE3-REPO-SCAN-003"
+  sign_in_commit: "1dbc07dc51b2936c964d77d72213c46639f99e68"
+  sign_out: "SIGNOUT-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-STAGE3-REPO-SCAN-003"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer_id: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    acceptance_children: "OW2-VIDEO-INGEST-001.a through .h remain OPEN"
+    storage_objective_gb: 50
+  preflight:
+    decision: "PROCEED_WITH_LIMITS"
+    blocker_register_blob: "f36c4d9ab77447b35dcab0694f5cde58759436a7"
+    active_constraint: "OW2-BLK-006 EXTERNAL_EVIDENCE_GATE; actual media bytes, rights, annotation truth, training, empirical transfer, production and live use remain gated"
+    other_blockers: "BLK-001/003/007 resolved for unrelated scopes; BLK-002/004/005 unrelated to static public repository inspection"
+  evidence:
+    class: "EXTERNAL + STATIC_REVIEW + DERIVATION"
+    inspected_repositories:
+      - "dmlc/decord — batched frame access, timestamps/keyframes, threaded decode; benchmark candidate only"
+      - "NVIDIA/DALI — conditional GPU video batch decode/preprocessing; compatible hardware required; candidate only"
+      - "PyAV-Org/PyAV — FFmpeg packet/frame/stream timebase and keyframe-seek reference; throughput not established"
+    cumulative_stage3: "Nine repositories inspected across three batches; no reusable code/data or immediate authorized Overwatch data source adopted"
+    measurements: "THROUGHPUT, LATENCY, CPU/GPU/RAM, DISK_IO, STORAGE_AMPLIFICATION, CAPACITY, QUALITY = NOT_MEASURED"
+  artifacts:
+    report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-BATCH3-2026-12-16.md"
+    report_blob: "0e636d60aa1a95f303d9cf46d18b4b7a646d0e1f"
+    source_register_path: "modules/overwatch-2/sources/SOURCE_REGISTER.md"
+    source_register_blob: "47caa8f590c950e0ab0246fb72b8b13c1da348a1"
+    queue_blob: "ff8caf035872c2f2a6170b6311ef5dc04aa0e5a2"
+    handoff_blob: "390ba5b0eed5df942a6bfcfe42302f6a9522c588"
+    pointer_registry_blob: "0623674006521567a961c79ff6e1d6bdafb5a9b7"
+    architecture_audit_blob: "d6e4df9b8fb4e8ccfa5042e77ec6e0d2d2422872"
+    sign_in_register_blob: "aa0358675b76a65c7c9dbccb1883b09473e08056"
+  architecture:
+    canonical_pipeline_change: "NONE"
+    code_dependencies_schema_workers_queue_chunks: "UNCHANGED"
+    YouTube_boundary: "REFERENCE_AND_PERMITTED_METADATA_ONLY; audiovisual bytes require specific prior authority and policy review"
+    chunking: "VIRTUAL PTS-RANGE CHUNKS REMAIN DESIGN CANDIDATE; FFmpeg STREAM-COPY SEGMENTATION IS COMPARISON CANDIDATE"
+    frame_processing: "DECORD BATCH READER CANDIDATE; DALI CONDITIONAL GPU CANDIDATE; PYAV TIMESTAMP REFERENCE CANDIDATE"
+    remote_loop_coordination: "IMMUTABLE VERSIONED GITHUB ARTIFACTS; NO SHARED REMOTE SQLITE_WAL"
+  immutable_change_control:
+    canonical_baseline: "IMMUTABLE_BY_DEFAULT"
+    candidate_isolation: "FORK_OR_BRANCH_REQUIRED"
+    evidence_gate: "REPRODUCIBLE_EVIDENCE_AND_ADVERSARIAL_REVIEW_REQUIRED"
+    prior_turn_ledger_promotion: "REQUIRED_BEFORE_VOTE"
+    loop_decision: "STRICT_MAJORITY_OF_PREPINNED_REGISTERED_LOOP_ROSTER"
+    electorate_and_quorum: "NOT_PINNED"
+    vote: "NONE"
+    merge: "NONE"
+    rejected_candidates: "PRESERVE_WITH_EVIDENCE"
+  safety:
+    media_acquisition: "NOT_PERFORMED"
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  checklist:
+    acceptance_checkbox_changes: "NONE"
+    parent: "OW2-VIDEO-INGEST-001 OPEN"
+    children: ".a-.h OPEN"
+  status: "STAGE3_COMPLETE_WITH_LIMITS; NO_IMPLEMENTATION; NO_TESTS; NO_BENCHMARK; NO_CANONICAL_CHANGE"
+  next_turn:
+    run: 7
+    global_cycle: 178
+    module_cycle: 177
+    turn: 1
+    stage: "4 of 9 — end-to-end architecture synthesis and formal contract decomposition"
+    action: "Define source/reference, authority, media object, timebase map, virtual/physical chunk, 50 GB storage ledger, job/attempt/lease, worker observation, aggregate revision and review contracts; pre-register authorized-fixture benchmarks without changing canonical pipeline"
+
