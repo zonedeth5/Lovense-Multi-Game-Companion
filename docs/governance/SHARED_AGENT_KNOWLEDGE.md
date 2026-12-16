@@ -135,3 +135,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - Evidence: STATIC_REVIEW + DERIVATION + SIMULATION; exact adapter blob c71dc36ed431f707ed11b880d68f2739fe856cc7; simulation was a minimal analogue, not execution against the repository adapter.
 - Status: F7 remains OPEN. Robust boundary candidates: require exact concrete nested record types and exact built-in strings for every sort-key field, or snapshot validated scalar fields into exact internal records and sort only those.
 - Limitations/falsifier: No repository test or exploit execution; no production claim. Re-audit if nested type policy or canonical key composition changes. Exact-revision RED/GREEN tests are required before closure.
+
+
+### GK-010 — Child-task ownership transfer is not implementation-scope expansion
+
+- **Date/source:** 2026-12-16; Run 5 / Global Cycle 152 / MOD-OW2 Stage 8 F7 authorization preflight.
+- **Scope:** Cross-loop task ownership, scope control, and repository mutation authorization.
+- **Claim:** An explicit user transfer of ownership for a child task does not, by itself, expand the child task's documented objective or approve later-discovered source/test changes outside its pointer and plan. A continuation request may authorize the next bounded preflight without authorizing the conditional implementation that preflight is designed to gate.
+- **Evidence:** USER_DECISION_CONTEXT + STATIC_REVIEW. The current child pointer and Stage 1 plan specify F1–F6; the later F7 source/test proposal is distinct. Prior user context establishes transfer of child ownership but no explicit approval of the exact F7 source/test scope.
+- **Status:** Applied as a governance constraint in this preflight; not a change to protected foundations.
+- **Limitations:** A later explicit user decision can authorize the exact F7 scope. This rule does not prohibit independent documentation/design work or already-authorized F1–F6 work.
+- **Falsifier/review trigger:** A clear user approval of the exact F7 source/test paths and change set supersedes the pending authorization status for that bounded work only.
