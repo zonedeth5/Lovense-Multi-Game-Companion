@@ -791,3 +791,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Evidence freshness:** blocker register append commit `ba0facade3ed6813e97eb42c36b2203807c33931`; Stage 8 progress report commit `d11f2a4c025381a833d2d2197e1108f507586a31`; test-only commit `f29c531707f9aaa44ecbf07733dff50cafb55853`.
 - **Decision:** PROCEED_WITH_LIMITS for F7-only synthetic source/test work. The first regression test has been added; execution is NOT_RUN because no repository Actions workflow run or local execution surface was available. HOLD all source edits until the exact-revision RED is observed.
 - **No scope expansion:** F8/F9, parent task, real data, production, live game/provider/account/network, bridge, device, and actuation remain excluded.
+
+
+#### F7 scalar-enum scope-extension preflight receipt — Run 6 / Global Cycle 165
+
+- **Issue / pointer:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-F7-COMPARATOR-BOUNDARY-001.
+- **Branch starting head:** `bba8a39f6d1aa5eb3e9baad3b00c36a3b2595f3a`.
+- **User decision:** Explicit approval in the current conversation extends F7 to exact built-in `str` checks for `PredicateInput.state` and `PredicateInput.applicability`, tests-first and exact-commit CI. This supersedes the earlier pending-scope interpretation for these two fields only.
+- **Blockers:** OW2-BLK-007 — RESOLVED for the precise F7 source/test pair and this two-field extension; OW2-BLK-006 — ACTIVE external gate for rights, real/private assets, truth, training, production and live use; BLK-001/002/003/004/005 unchanged and not constraining this documentary audit.
+- **Exact evidence:** RED test commit `4482159b464066bed903bb1730bc8f1d44eb9223`; GREEN source commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`; source blob `19edcf3d1223b8cde51936e0d24ad2989327388f`; test blob `78e2265e3853aad843e2122ab6f3469554589989`; Actions GREEN runs `49793794133` and `49793794035`.
+- **Decision:** PROCEED_WITH_LIMITS for Stage 9 documentary reconciliation and recursive checklist audit. No source/test mutation in Stage 9; F8/F9 and all live/real-data operations remain excluded.
+- **Read receipts:** constitution `30997c74d967e44928452b6bff6d5010cd786617`; Atomic Read Map `396e6f9b7ff7964eac54d8db387843f285ed03ca`; Shared Agent Knowledge `3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0`; foundational instructions `5717a88e13def88ae8267c54ddc81fc9c8e9ed00`; module governance `3644d8a5780838f58139512e09662043c1ee7ff8`; module instructions `18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7`.
