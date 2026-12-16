@@ -1708,3 +1708,16 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This confirms checklist structure only, not implementation correctness, test execution, rights, production readiness, or live authorization.
 - **Mutation:** no acceptance checkbox changed. Stage 3 was documentation/formalization only.
 - **Next:** Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 test-only execution plan and runner/CI feasibility review; no source/test edit unless the later stage gate is satisfied.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C170-STAGE6-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1 — Stage 6 contract scope synthesis.
+- **Scope/method:** active structural checkbox tree from file start through the line immediately before `## Per-item record`; historical execution rows and audit narratives excluded. Parsed checkbox rows; extracted each stable ID from the first token only; checked duplicate IDs, dotted-child parent existence, and checked-parent/open-child consistency.
+- **Exact pre-audit checklist blob:** 4b86f11213cfad66443d0cb41920d24d7dce781b.
+- **Counts:** 77 active rows; 24 checked; 53 open.
+- **Integrity:** 0 missing IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Task reconciliation:** `OW2-TEST-003.a` remains an unchecked child beneath unchecked parent `OW2-TEST-003`; no acceptance checkbox changed. The Stage 6 scope synthesis is documentation/contract planning only and does not satisfy comparator or hardening acceptance.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This verifies active checklist structure only, not implementation correctness, test execution, rights, production readiness, or live authorization.
+- **Mutation:** append-only audit record; no checkbox or acceptance change.
+- **Next:** Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification for OW2-KNOW-032 and ADAPT-OW2-035.
