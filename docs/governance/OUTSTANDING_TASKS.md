@@ -2205,3 +2205,18 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Verified blobs:** source c71dc36ed431f707ed11b880d68f2739fe856cc7; test c598ce213337bf76b059036bc0511cf33e097668.
 - **RED:** NOT_RUN / NOT_ESTABLISHED. Source unchanged. No v2/v1 tests, compile, CI, benchmark, runtime.
 - **Next:** use a permitted repository runner to execute the exact regression and capture raw output/exit status; hold all source edits until expected RED.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-boundary RED
+
+- **Status:** STAGE_8_IN_PROGRESS / EXPECTED_RED_VERIFIED / SOURCE_FIX_NOT_STARTED / F7_OPEN.
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2), not scheduled Checklist Worker 03.
+- **Scope:** F7 only; exact approved v2 adapter source/test paths. This turn changed only the test file. F8/F9, parent task expansion, product integration, real/private data, live game/provider/account/network, bridge, device, and actuation excluded.
+- **Tests:** five new nested-record/stateful-attribute regressions added to modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py; corrected test-only commit a565ce736937cbf728e1c3606b48efb165824383; blob b6a1c8a2246005930e2347407c7249cfa84215f3; exact fetchback verified.
+- **Test-authoring correction:** earlier test-only commit 91ead71b5b3fcff96574688473af2e298bc96f1b put the tests after the unittest.main() guard, so the first green CI run did not discover them. That result is invalid for these regressions. The guard was moved to EOF in commit a565ce736937cbf728e1c3606b48efb165824383.
+- **RED:** Actions run 49788334801 / job 153389136092 and run 49788334770 / job 153389136382 failed on the corrected exact commit. v2: 44 tests, 4 expected failures + 1 expected-path error; stateful custom comparator reached canonical sorting. v1 compatibility: 40/40 passed in run 49788334801. Compile skipped after the v2 failure.
+- **Source:** unchanged at blob 94fa0b94173fb795d77b5697818ca00fd0be5576; no source edit this turn.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-NESTED-BOUNDARY-RED-2026-12-16.md; commit 6032035484f924d7964194701c1df4534107753a.
+- **Claim/process:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted; ADAPT-OW2-033 remains proposed/unpromoted. No new process adaptation.
+- **Safety/blockers:** BLK-007 resolved only for the exact approved F7 two-file scope; BLK-006 remains active for real/private assets, rights, truth, training, production, and live use. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED.
+- **Next:** apply only exact concrete nested-type guards in the approved v2 source file, retaining the existing exact status guard; then run exact-commit focused tests, full v2, v1 compatibility, and compile. No F8/F9.
