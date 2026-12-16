@@ -1031,3 +1031,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Evidence:** approved plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`; reference oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d`; test design blob `1779b818d80ff4e33fd4e22a2a32befbd47d9f3b`. Planned implementation and test files are absent at their exact paths. No benchmark/tests/compile/CI/runtime executed.
 - **Decision:** no user follow-up needed for the already approved cap; implementation and exact-revision synthetic benchmark remain required before closure.
 - **Scope discipline:** no other blocker and no promotion candidate processed.
+
+
+### Stage 3 batch 3 preflight receipt — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1. Opening HEAD: 7c845bf21bd5b2f2ac383cedec83445746a62f1c; sign-in commit: 1dbc07dc51b2936c964d77d72213c46639f99e68.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry before receipt blob b6ff9e950e269a9a76a006ac74f0c9b64995e16d.
+- **Blocker snapshot:** current blocker register blob f36c4d9ab77447b35dcab0694f5cde58759436a7. OW2-BLK-001 RESOLVED — NOT_RELEVANT (matching-graph plan); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (matching-search cap); BLK-003 RESOLVED — NOT_RELEVANT (dataset/temporal lineage); BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (unrelated script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (unrelated matching-oracle execution); BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS any audiovisual acquisition/processing, rights, annotation truth, training, empirical transfer, production and live-use claims; BLK-007 RESOLVED for exact unrelated F7 scope — NOT_RELEVANT.
+- **Evidence checked:** current task acceptance OW2-VIDEO-INGEST-001.a–.h; charter v0.1 blob db4c688086d2a922f9dab21986301d21eda52924; current blocker register; Stage 3 batch 2 report blob d3a602ad4263b11401b8ad21d599472782e5a533; current YouTube policy findings in Stage 2 report.
+- **Decision:** PROCEED_WITH_LIMITS for static public-repository documentation/source inspection only.
+- **Constraints:** no media/API data acquisition, YouTube audiovisual copying, code reuse, tests, benchmark, runtime, fork, merge, vote or canonical change. Public URLs and repository availability do not grant media rights. 50 GB remains a planning target.
+- **Reviewed before substantive repository inspection:** YES. No blocker status changed and no checklist acceptance item closed.
