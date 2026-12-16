@@ -1323,3 +1323,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness, task acceptance, or permission.
 - **Stage state:** Stage 9 adversarial review is persisted in research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md (blob b31efc6b56235d5d56d503cc0b4d353e3b213de2). Findings F7/F8/F9 remain open; F3 remains EXTERNALLY_BLOCKED; parent remediation remains OPEN.
 - **Next:** New Run / Stage 1 — reconcile task ownership and prepare the tests-first remediation plan for F7/F8; decide F9 timestamp equivalence semantics before implementation. No source edits until approval.
+
+
+
+
+## Run 3 / Global Cycle 132 / Overwatch Module Cycle 131 / Turn 1 — Stage 9 supplemental review reconciliation
+
+- **Canonical Stage 9 report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`; findings F7/F8/F9 remain authoritative and acceptance remains NOT_PASSED.
+- **Supplemental report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `0286d43878356715a9da939eca6d9e8295f7187a`; retained as supplemental review after parallel canonical review had already been persisted.
+- **Additional planning candidates:** future evidence timestamps; REVOKED evidence supporting T/F; explicit schema-version digest binding; component extra/duplicate predicate, duplicate component ID, and empty-inventory regression tests; same-process Python monkeypatchability as a deployment trust-boundary limitation.
+- **Checkbox state:** unchanged. These are review findings and planning inputs, not completed remediation work. F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED.
