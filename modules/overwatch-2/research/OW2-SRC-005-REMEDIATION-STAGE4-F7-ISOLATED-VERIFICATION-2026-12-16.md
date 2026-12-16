@@ -19,3 +19,17 @@
 After this report was committed, the current branch test file was updated with a focused constructor-level regression:
 `test_component_id_rejects_str_subclasses_with_custom_ordering`.
 The current fetched test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`. It asserts that constructing a component with a `str` subclass overriding `__lt__` raises `ValueError` mentioning built-in `str`. This is a test-only update; production source remains unchanged. The earlier statement that no explicit comparator-subclass test existed was accurate for the report's pinned test blob `4d11bbacd2b6e996e6fe1209f53310edcfced997`, but is superseded by this current branch state. RED has still NOT been observed; repository test execution remains NOT_RUN.
+
+
+## Append-only exact-revision repository verification — 2026-12-16
+
+### TDD red-green evidence
+- **RED revision:** corrected test-only commit `95a24d2b031ce8c532751dedb4eb8614e41696d7`; test blob `57ebf72a5976c37596e9888ceb4dcac2519be377`. The focused constructor-level regression failed for the expected reason: `ValueError not raised` for `NonTotalOrderStr`. The v1 compatibility suite passed 40/40; the v2 suite ran 50 tests with exactly this one expected failure. CPython 3.12.16.
+- **GREEN/fix revision:** commit `643cc9472ff1a166d92aeb66b2477becbd393b9c`; source blob `c71dc36ed431f707ed11b880d68f2739fe856cc7`; test blob remains `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- **Minimal source delta:** shared `_required_text` now requires `type(value) is str` and emits a field-specific ValueError mentioning “built-in str”. The source change is limited to this helper; no v1 source, test, workflow, production integration, or device path changed.
+- **Targeted Actions run:** `49769116338` (“OW2 Eligibility Oracle Targeted Tests”), job `153323034540`, COMPLETED / SUCCESS; CPython 3.12.16; 50 tests passed; v1/v2 module compilation passed.
+- **Compatibility Actions run:** `49769116346` (“OW2 eligibility envelope v2 contract tests”), job `153323034941`, COMPLETED / SUCCESS; CPython 3.12.16; v1 primitive + typed-envelope suite 40/40 passed; v2 contract suite 38/38 passed; all six v1/v2 source and test files compiled successfully.
+- **Raw evidence:** workflow-run and job records fetched; decoded job logs inspected. No failed tests or errors in the two GREEN jobs. Workflow logs include upstream Node.js 20 deprecation warnings for checkout/setup-python actions; these are environment warnings, not Python test failures.
+- **Scope:** these are exact-revision synthetic adapter compatibility and contract tests, not the entire repository suite. No Windows, cross-version matrix, benchmark, real asset/data, live game, provider, bridge, device, or actuation validation.
+- **Disposition:** Stage 4 technical verification COMPLETE_WITH_LIMITS for the F7 comparator-domain hardening. The strict input boundary and regression are verified on the recorded commit. F7 and parent task acceptance remain OPEN pending Stage 5 adversarial review and remaining task-cycle gates; F8/F9 remain outside this stage.
+- **Architecture overhead:** one shared validation predicate tightened; no new component, dependency, service, hop, or runtime path. Runtime latency, memory, CPU, I/O, and benchmark effects remain NOT_MEASURED.
