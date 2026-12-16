@@ -744,3 +744,15 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; exact comparator/test blobs `5ceee9033973ed8f0cb54c231999e13dea294d27` / `6658e19af610c31c38ab006488430dacaff17606`; report blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
 - **Falsifiers:** valid-input counterexample; redundant tests with no new fault detection; incorrect relation under current serializer/validator semantics; or measured maintenance cost exceeding demonstrated benefit.
 - **Next:** Stage 4 test-only execution plan and runner/CI feasibility review. No source/test edits in Stage 3.
+
+
+### ADAPT-OW2-035 — Stage 5 adversarial refinement
+
+- **Run/task:** Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- **Refinement:** Retain MR-1..MR-4 only over an explicitly restricted JSON-safe domain. Exact reversal equations and MR-3 disjoint-ID requirements are now stated; MR-4 means a mutation that changes compact sorted-key serialization, not merely Python object/insertion-order differences.
+- **Accepted-domain issue:** current `isinstance` checks admit subclasses and payload validation is shallow. Mixed nested key types, custom objects, cycles and NaN/Infinity can defeat deterministic/total serializer assumptions. Proposed exact built-in/recursive JSON-safe validation and strict parser constant rejection are contract proposals, not current behavior.
+- **Test priority:** MR-2 direct reversal first; strengthen payload mutation snapshots and add valid sequence mutation; add non-empty MR-1; MR-3 only if incremental detection warrants maintenance. Keep existing outer-list permutation test.
+- **Implementation boundary:** no source/test edits, no runner, no test execution; strict-domain hardening may require a separate scoped decision. No test benefit or cost measured.
+- **Falsifiers:** strict-domain counterexample; redundancy/no incremental fault detection; measured maintenance/validation cost outweighing reliability value; or task acceptance explicitly excludes this domain.
+- **Status:** PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
