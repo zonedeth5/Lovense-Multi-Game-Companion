@@ -629,3 +629,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. The CI compatibility workflow and exact blob comparison close a task acceptance requirement; one instance does not demonstrate a reusable agent-process improvement.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** workflow latency, compute/time, duplicate-write rate, review overhead, and recurrence rate NOT_MEASURED. No efficiency or quality gain claimed.
+
+
+### Run 3 / Global Cycle 130 / Overwatch Module Cycle 129 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 9 identified product-contract gaps in deterministic output ordering, evidence-status semantics, and timestamp canonicalization; those are product adaptations, not demonstrated improvements to the agent workflow.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** workflow latency, review effort, defect recurrence, duplicate-write rate, and compute/time NOT_MEASURED. No process-efficiency or quality gain claimed.
