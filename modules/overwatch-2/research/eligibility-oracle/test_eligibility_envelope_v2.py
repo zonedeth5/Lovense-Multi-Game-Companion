@@ -207,5 +207,40 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         )
 
 
+    def test_digest_is_invariant_to_evidence_reference_order(self):
+        request = fixture()
+        multi_ref_predicate = dataclasses.replace(
+            request.global_predicates[0],
+            evidence_references=(evidence("ref-z"), evidence("ref-a")),
+        )
+        with_refs = dataclasses.replace(
+            request,
+            global_predicates=(multi_ref_predicate,) + request.global_predicates[1:],
+        )
+        reversed_refs = dataclasses.replace(
+            multi_ref_predicate,
+            evidence_references=tuple(reversed(multi_ref_predicate.evidence_references)),
+        )
+        reversed_request = dataclasses.replace(
+            request,
+            global_predicates=(reversed_refs,) + request.global_predicates[1:],
+        )
+        self.assertEqual(
+            m.evaluate_envelope_v2(with_refs).evaluation_digest,
+            m.evaluate_envelope_v2(reversed_request).evaluation_digest,
+        )
+
+    def test_digest_binds_component_identity(self):
+        request = fixture()
+        baseline = m.evaluate_envelope_v2(request).evaluation_digest
+        renamed = dataclasses.replace(request.components[0], component_id="component-renamed")
+        changed = dataclasses.replace(
+            request, components=(renamed, request.components[1])
+        )
+        self.assertNotEqual(
+            baseline, m.evaluate_envelope_v2(changed).evaluation_digest
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
