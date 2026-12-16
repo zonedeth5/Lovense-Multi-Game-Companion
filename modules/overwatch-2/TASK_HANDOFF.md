@@ -1341,3 +1341,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** No code, tests, CI, benchmark, asset download, annotation inspection, model inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, Lovense bridge, device, or actuation.
 - **Architecture overhead:** No runtime architecture changed; measured runtime/memory/latency/developer-time overhead NOT_MEASURED.
 - **Next bounded action:** Stage 4 of 9 — implement a pure synthetic truth-table oracle for the seven-predicate gate and verify all 2,187 combinations plus invariants; do not access or process real assets.
+
+## Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 2 — TASK-OW2-SRC-005 Stage 4
+
+- Turn-open: STATE_CONSTITUTION v1.3, branch community-development, module instructions/governance, atomic read map, queue, checklist, handoff, blocker pointer/register, Stage 3 derivation, root footer, and architecture audit fetched. TDD skill loaded.
+- Task/pointer: TASK-OW2-SRC-005 / OW2-SRC-005; pointer OW2-PTR-TASK-OW2-SRC-005. Existing worker claim retained; no competing claim created.
+- Preflight: BLK-001 USER_DECISION_PENDING — NOT_RELEVANT; BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; BLK-003 RESOLVED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; BLK-005 NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING (different matching oracle); BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS real/private asset, annotation-truth, and transfer claims. Decision PROCEED_WITH_LIMITS for synthetic-only truth-table work.
+- Stage 4 artifacts: research/eligibility-oracle/eligibility_oracle.py; research/eligibility-oracle/test_eligibility_oracle.py; research/OW2-SRC-005-STAGE4-TECHNICAL-VERIFICATION-2026-12-16.md. Commits: 841c5a0e86669169d60e18d84807fe08bec5cb92, 6dccd918330412dd4df8f1d233949eb88a0c668d, dee84b4c52f9b3dbd52da3dcaa885b21931ce2f0.
+- Implementation: pure strong-Kleene conjunction over T/F/U. Only all-T permits; any F yields F; otherwise U. Invalid/missing values and empty predicate sets are rejected. No asset access, legal assessment, acquisition, or production integration.
+- TDD evidence: tests executed against a placeholder before implementation and failed (6 assertion failures, 3 errors). After implementation, python -m unittest -v passed 7 tests; exhaustive test checked all 2,187 seven-predicate combinations. python -m py_compile eligibility_oracle.py test_eligibility_oracle.py passed. Python 3.13, isolated temporary workspace.
+- Persistence: all three new repository files fetched back. Blob SHAs: oracle 84bf6e653fcae975dad551071f0eb2bb72537962; tests ea8a7a9b7a0c9ea907e366f258b5e8d6661f495d; report edb154d6cd2732d54d1512512e3b914972a1dea1.
+- Status: Stage 4 COMPLETE for synthetic truth-table verification. TASK-OW2-SRC-005 and checklist OW2-SRC-005 remain OPEN; no rights or real-asset eligibility claim is promoted. No full repository test suite or CI run.
+- Architecture overhead: no production runtime component or event/bridge/device path changed. Synthetic oracle runtime was not benchmarked; production runtime/memory/latency/storage overhead NOT_MEASURED.
+- Next bounded action: Stage 5 of 9 — adversarially review the oracle for predicate omission, invalid NOT_APPLICABLE handling, malformed mappings, and purpose/component scope confusion; synthetic-only.
