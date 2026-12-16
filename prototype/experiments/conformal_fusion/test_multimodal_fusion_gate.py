@@ -14,7 +14,7 @@ class MultimodalFusionTests(unittest.TestCase):
             rows.append(("vis+aud", {"self_elimination": 0.92, "teammate_or_none": 0.08}, "self_elimination"))
             rows.append(("vis+aud", {"self_elimination": 0.10, "teammate_or_none": 0.90}, "teammate_or_none"))
             rows.append(("vis_only", {"self_elimination": 0.45, "teammate_or_none": 0.55}, "teammate_or_none"))
-            rows.append(("vis_only", {"self_elimination": 0.48, "teammate_or_none": 0.52}, "self_elimination"))
+            rows.append(("vis_only", {"self_elimination": 0.45, "teammate_or_none": 0.55}, "self_elimination"))
         return mfg.fit_mask_conditional_calibrator(rows, alpha=0.10)
 
     def test_conditional_emergence_identity_holds_and_audio_adds_information(self) -> None:
