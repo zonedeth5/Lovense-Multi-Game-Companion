@@ -1375,3 +1375,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, or benchmark was executed.
 - **Evidence:** repository observation from exact-branch fetches; no empirical or simulation claim.
 - **Next:** Stage 2 source/terms research for OW2-SRC-005; keep research-source acquisition, annotation truth, and production permission separate.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-C110-T1 — Offline match lifecycle reducer
+
+- **Scope:** One pure reducer from normalized Overwatch `match.started` / `match.ended` events to immutable match lifecycle state.
+- **Pipeline placement:** Existing normalized event boundary → reducer → state/transition result. No provider transport, bridge, middleware, service, device, or external I/O was added.
+- **Safety/fault behavior:** Wrong game, unsupported schema/source, non-ready source health, disallowed live disposition, orphan end, identity mismatch, and conflicting starts cannot assert an active/ended state. Unknown/conflicting cases abstain or return UNKNOWN.
+- **Complexity:** Static algorithm review indicates O(1) transition work plus bounded recent event-ID membership; current history cap is 512 IDs. No latency, memory, or throughput measurement is claimed.
+- **Verification:** GitHub Actions run 49729184777 and 49729211523 both SUCCESS. Each run: lifecycle 17/17, dataset-audit 107/107, provider-status parser 5/5, Python compilation PASS.
+- **Measured overhead:** NOT_MEASURED. Offline CI timings are not product runtime benchmarks.
+- **Evidence:** GitHub source/test fetchback and exact-commit CI observations; synthetic tests only.
+- **Next:** Keep this reducer as an offline domain component; add one adjacent user-visible feature in a separate bounded task without adding a runtime hop or bypassing shared-core/authorization boundaries.
