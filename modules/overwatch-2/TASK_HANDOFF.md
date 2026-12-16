@@ -1804,3 +1804,24 @@ Synthetic-only comparison utility; no current provider semantics, live-game comp
 - No duplicate Stage 7 report was created. This turn made no code/test changes and accessed no assets, live game/provider/account/network, bridge, device, or actuation. Rights, evidence truth, inventory completeness, and operational permission remain UNKNOWN.
 - Current turn sign-in/out: `SIGNIN-2026-12-16-OW2-SRC005-STAGE7-001` / `SIGNOUT-2026-12-16-OW2-SRC005-STAGE7-001`; sign-out exact fetchback verified.
 - **Next bounded action:** Stage 8 architecture adaptation, tests-first, offline/synthetic only; implement only the smallest defensible F1/F2 changes and explicit U trust behavior. Fixture resolvers remain SYNTHETIC/UNTRUSTED; no production trust owner, resolver, registry, keys, or authorization may be inferred.
+
+
+## Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 8 plan
+
+### Turn-open reconciliation
+- Sign-in: `SIGNIN-2026-12-16-OW2-CONTINUE-001`; complete shared knowledge and Atomic Read Map read receipts appended.
+- Foundation: STATE_CONSTITUTION.md v1.3; foundational instructions v1.1; module governance v1.0; no protected foundation changed.
+- Current task state: Stage 7 claim certification is complete (report blob `d933e3980da689d6257c3a54471477e0c64da977`); Stage 8 architecture adaptation is next. A separate Worker04 replay-diff task completed its own implementation and signed out; its pending combined regression is not this Worker03 remediation task.
+- Issue pointer: `OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001`; Stage 8 preflight appended; decision PROCEED_WITH_LIMITS for synthetic-only work.
+- Blockers: BLK-001/002/004/005 NOT_RELEVANT to this bounded synthetic design/plan; BLK-003 RESOLVED; BLK-006 remains an external gate for real/private assets, evidence truth, rights, source-owner authority, production, and live use.
+- Compliance: constitution PASS; module governance PASS; task/stage resolved PASS; claims/dependencies checked PASS; safety gates checked PASS; applicable skills read (brainstorming, writing-plans, TDD, writing-good-tests); one bounded action PASS.
+
+### Stage 8 plan result
+- **Plan:** `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md`; blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`; exact fetchback verified.
+- **Approach:** Preserve v1 and add a separate v2 synthetic-only adapter. Package-owned baseline fixes five global predicate types and two component predicate types per component. Result records retain scope, predicate state, applicability, N/A reason, and exact evidence references; content eligibility is independently recomputed.
+- **Trust boundary:** No host trust owner, registry/resolver, inventory producer/attester, or trusted applicability authority exists in the reviewed repository evidence. Therefore policy authenticity, inventory authenticity, inventory completeness, and subject binding remain U; N/A remains U; trusted eligibility cannot be T; authorization remains NOT_EVALUATED. No caller-supplied trust state or resolver injection is allowed.
+- **Compatibility:** v1 adapter/tests remain untouched; no product-runtime integration.
+- **Execution:** planning only. No code/tests/compile/CI run; no assets or live systems accessed.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Status:** STAGE_8_PLAN_READY_FOR_USER_REVIEW; implementation not started.
+- **Next:** obtain user approval of this plan, then implement the v2 module tests-first. Stage 9 persistence/recursive audit follows implementation and adversarial review.
