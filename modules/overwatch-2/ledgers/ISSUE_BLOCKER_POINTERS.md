@@ -427,3 +427,16 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Safety boundary:** no game/process/account/provider/network/bridge/device access; no command or actuation output; all inputs and outputs remain LOCAL_SIMULATION / OFFLINE_ONLY.
 - **Decision:** PROCEED_WITH_LIMITS for one synthetic-only reducer feature. Re-run preflight if scope expands beyond offline fixtures.
 - **Architecture:** reducer is downstream of the replay envelope and upstream of no bridge/action path. Unknown state values must degrade/abstain; sequence conflicts must not produce a confident lifecycle state.
+
+
+### Stage 4 phase-change preflight receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 120 / Overwatch Module Cycle 119 / Turn 1; branch community-development. Branch-head SHA is NOT_EXPOSED_BY_FILE_FETCH.
+- **Task/pointer:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001; parent TASK-OW2-SRC-005 remains OPEN.
+- **Current task state:** Stage 3 mathematical decomposition is recorded in the latest handoff and queue. The root footer top-level state remains stale at Stage 2; reconciliation is required in final persistence. The checklist summary row also remains stale at Stage 1; its append-only execution history includes Stage 3.
+- **Blockers reviewed:** OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate MatchingGraph plan); OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate search-cap decision); OW2-BLK-003 RESOLVED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate read-only script evidence); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (separate matching-oracle execution evidence); OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS real/private assets, rights, evidence truth, training, empirical transfer, redistribution, production, and permission claims, but does not block offline synthetic tests of the adapter contract.
+- **Decision:** PROCEED_WITH_LIMITS for local deterministic synthetic tests only; no real assets, external provider data, game/account/network, bridge, device, or actuation.
+- **Timing deviation:** The current blocker register and queue were read before local Stage 4 test execution, but this phase-change receipt was appended after the initial local RED run rather than before it. The prior Stage 3 preflight was not silently treated as a new Stage 4 receipt. No repository code or test file had been written at the time of the RED run. Record as a process deviation; no claim of preflight-before-test.
+- **Current source blobs:** adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive `10ec495200a62c0a2fb7357b008810ecfceb5ed3`; current canonical envelope tests `9615c34e30a5384f88ad08e41ac8657f1c302e61`.
+- **Stage 4 local result:** new contract suite executed against exact local copies of adapter/primitive whose Git blob hashes match the current branch; 13 tests, 8 passed and 5 expected assertion failures identifying missing F1/F2/trust result interfaces. One fixture-construction ERROR in the first run was corrected; the rerun had zero errors. The suite has not yet been committed.
+- **Next:** persist the test-first contract suite and raw output; no adapter implementation in Stage 4.
