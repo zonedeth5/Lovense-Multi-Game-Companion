@@ -1450,3 +1450,13 @@ Pair-level acceptance is conjunctive:
 - Missing stable IDs: 0; duplicate IDs: 0; orphan dotted children: 0.
 - Result: PASS_WITH_OPEN_WORK; structural audit only. No checklist checkbox changed.
 - Stage 4 status: PARTIALLY_COMPLETE_WITH_LIMITS; isolated F7 comparator reproduction documented; repository suite NOT_RUN; F7 remains open.
+
+## Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 4 F7 exact-revision verification execution record
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 comparator-domain hardening only.
+- **TDD RED:** test-only commit 95a24d2b031ce8c532751dedb4eb8614e41696d7; current test blob 57ebf72a5976c37596e9888ceb4dcac2519be377; Actions runs 49769002084 and 49769002123 failed at the v2 regression step. Stage 4 report records the exact assertion ValueError not raised; v1 compatibility tests passed before the expected failure.
+- **GREEN:** source-fix commit 643cc9472ff1a166d92aeb66b2477becbd393b9c; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob unchanged. _required_text now requires exact built-in str.
+- **Verification:** Actions run 49769116338 SUCCESS (50 targeted tests + v1/v2 compile); run 49769116346 SUCCESS (40 v1 tests + 38 v2 tests + six source/test files compiled); CPython 3.12.16. Targeted synthetic suites only, not the entire repository.
+- **Disposition:** Stage 4 COMPLETE_WITH_LIMITS for F7 comparator-domain hardening; no acceptance checkbox toggled. Parent remediation remains OPEN; F8/F9 remain separate; no rights, production, or live-use conclusion.
+- **Structural checklist snapshot:** 75 active rows; 23 checked; 52 open; zero missing/duplicate/orphan IDs in the latest structural audit. This entry does not change those counts.
+- **Next:** Stage 5 adversarial review of the F7 hardening only.
