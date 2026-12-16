@@ -572,3 +572,14 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance:** exact global/component schema, atomic result/evidence traceability, recomputation, missing/duplicate rejection, permutation invariance, purpose/revision binding, N/A conservatism, and trust-gate separation must be tested in Stage 4.
 - **Evidence:** DEFINITION + DERIVATION; no implementation, tests, real assets, or empirical validation.
 - **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. Parent ADAPT-OW2-030 unchanged.
+
+
+### ADAPT-OW2-030 — Stage 4 synthetic contract-verification supplement
+
+- **Origin:** Run 3 / Global Cycle 120 / Overwatch Module Cycle 119 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 4.
+- **Verification artifact:** test_stage4_contract.py, blob 8dcbaacf034508faf9d7cab3bce96a88fcb39d6e; normalized result transcript blob b83c8f1aa8e2c1878da18398e416dcb9cbf68c43.
+- **Result:** 13 tests executed; 8 passed, 5 expected assertion failures, zero errors on final RED run. The failures show missing global/component predicate separation, global predicate records, atomic result/evidence mapping, and distinct trust/content result dimensions.
+- **Passing controls:** existing timezone-aware/future-evidence/malformed-UNKNOWN-reference checks, empty inventory rejection, non-authorization semantics, digest mutation/permutation checks, and exhaustive seven-atom strong-Kleene primitive.
+- **Disposition:** Stage 4 COMPLETE_WITH_ACCEPTANCE_GAPS; this is a test-first gap demonstration, not implementation acceptance. Full repository suite/CI NOT_RUN.
+- **Boundary:** no adapter implementation, assets, permissions, product integration, or empirical transfer. F3 remains externally blocked.
+- **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. Parent ADAPT-OW2-030 unchanged.
