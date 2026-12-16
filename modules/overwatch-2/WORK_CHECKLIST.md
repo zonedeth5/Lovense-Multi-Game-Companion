@@ -1394,3 +1394,15 @@ Pair-level acceptance is conjunctive:
 - **Evidence:** workflow `49746523657` COMPLETED / SUCCESS; 40 v1 tests, 26 v2 tests, v1/v2 compile step; source/test exact fetchback verified. No checklist checkbox toggled by this reconciliation.
 - **Preservation:** v1 four source/test blobs unchanged; synthetic/offline only; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED.
 - **Next:** Stage 5 serialization/reconstruction, cross-version digest reproducibility, and schema invariants.
+
+
+## Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 architecture adaptation proposal
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; one bounded Stage 8 architecture-adaptation decision.
+- **Proposal:** `research/OW2-SRC-005-REMEDIATION-STAGE8-ARCHITECTURE-ADAPTATION-PROPOSAL-2026-12-16.md`, blob `144e435ddd8afbb924a28767cfb440206f18fc64`.
+- **Disposition:** PROPOSED / USER_DESIGN_APPROVAL_PENDING. This execution-log entry does not mark any existing checklist acceptance item complete.
+- **Selected slice:** F13 two-case test-contract proposal only: exact-reference permutation → complete result and digest equality with duplicate multiplicity; equivalent-instant offset reassignment across status-distinct references → normalized semantic projection and digest equality while preserving raw strings and associations.
+- **Preservation:** no source/test/workflow change; v1 unchanged; no result-schema expansion; trust gates U; authorization NOT_EVALUATED.
+- **Verification:** report fetchback verified; tests/compile/current CI/benchmark NOT_RUN; current-blob CI remains open.
+- **Separate Stage 8 lanes:** blocker-processing turn OW2-BLK-001 next; promotion-candidate turn OW2-PROMO-CAND-001 after the blocker turn. These are not combined with this architecture proposal.
+- **Safety:** offline/synthetic documentation only; no real/private assets, live game/provider/account/network, bridge, device, or actuation.
