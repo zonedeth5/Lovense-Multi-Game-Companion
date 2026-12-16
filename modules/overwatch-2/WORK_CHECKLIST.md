@@ -1775,3 +1775,12 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. No test, implementation, rights, production or live-use acceptance is implied.
 - **Mutation:** append-only audit record; no checkbox or acceptance state changed.
 - **Next:** Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1 — Stage 2 orthogonal research into provenance-preserving video segmentation and multi-worker orchestration; no code, fork or media acquisition.
+
+
+### Governance execution record — Run 6 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1
+
+- **Item:** OW2-GOV-009.b — process exactly one blocker per dedicated bounded turn.
+- **Processed:** OW2-BLK-002 only.
+- **Outcome:** DEFERRED_WITH_REASON; blocker remains EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY. The explicit user approval of the 6×6 cap is already recorded; measured performance evidence remains required.
+- **Evidence:** `research/OW2-BLK-002-PROCESSING-2026-12-16.md`; blocker register, issue pointer registry, queue, handoff and architecture audit updated with exact readback.
+- **Status:** parent OW2-GOV-009 and child OW2-GOV-009.b remain open because other blockers still require separate dedicated turns. No checkbox marked complete.
