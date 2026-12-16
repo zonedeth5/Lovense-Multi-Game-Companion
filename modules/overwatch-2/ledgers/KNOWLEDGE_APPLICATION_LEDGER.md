@@ -622,3 +622,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** STATIC_REVIEW + DEFINITION/DERIVATION from existing project artifacts; no new empirical evidence.
 - **Limitations:** No tests, implementation, external research, real/private assets, rights determination, evidence-truth validation, host trust resolution, production, or live use.
 - **Claim state:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+
+
+### Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — NO_NEW_SCIENTIFIC_CLAIM / Stage 8 continuation
+
+- **Scope:** synthetic v2 digest canonicalization and test evidence; no new scientific or external claim.
+- **Existing derivation:** Stage 3 defines canonical digest invariance under irrelevant evidence-reference ordering; the v2 implementation initially violated this property.
+- **Observation:** CI run `49740395015` failed the newly added evidence-reference permutation test with distinct digests; after sorting evidence references canonically, CI run `49740466462` passed 11/11 v2 tests and compilation.
+- **Limitations:** synthetic fixtures only; no evidence truth, rights, inventory completeness, policy authority, production transfer, or operational authorization established. v1 compatibility execution remains pending.
+- **Claim state:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
