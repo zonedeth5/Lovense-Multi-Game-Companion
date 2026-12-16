@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 from typing import Tuple
 
 from eligibility_oracle import conjunction
@@ -39,6 +40,9 @@ def _required_text(value, field):
 
 def _timestamp(value, field):
     _required_text(value, field)
+    fraction = re.search(r"[T ]\\d{2}:\\d{2}:\\d{2}[.,](\\d+)", value, re.IGNORECASE)
+    if fraction and len(fraction.group(1)) > 6:
+        raise ValueError(f"{field} precision cannot exceed microseconds")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
@@ -197,18 +201,22 @@ def _evidence_payload(ref):
     }
 
 
-def _canonical_evidence_payloads(references):
-    ordered = sorted(
-        references,
-        key=lambda ref: (
-            ref.evidence_id,
-            ref.source_id,
-            ref.source_revision,
-            ref.observed_at,
-            ref.status,
-        ),
+def _evidence_sort_key(ref):
+    return (
+        ref.evidence_id,
+        ref.source_id,
+        ref.source_revision,
+        _canonical_timestamp(ref.observed_at),
+        ref.status,
     )
-    return [_evidence_payload(ref) for ref in ordered]
+
+
+def _canonical_evidence_references(references):
+    return tuple(sorted(references, key=_evidence_sort_key))
+
+
+def _canonical_evidence_payloads(references):
+    return [_evidence_payload(ref) for ref in _canonical_evidence_references(references)]
 
 
 def _canonical_payload(request, evaluations):
@@ -306,7 +314,7 @@ def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Resul
             state=_effective_state(item),
             applicability=item.applicability,
             not_applicable_reason=item.not_applicable_reason,
-            evidence_references=item.evidence_references,
+            evidence_references=_canonical_evidence_references(item.evidence_references),
         ))
 
     for component in request.components:
