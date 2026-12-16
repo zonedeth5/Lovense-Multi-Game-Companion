@@ -655,3 +655,18 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Separate Stage 8 lanes:** blocker processing and promotion-candidate processing remain separate dedicated turns; neither is performed in this architecture-adaptation turn.
 - **Decision:** PROCEED_WITH_LIMITS for one additive F13 test-contract proposal; no blocker status changed, no candidate assessed or promoted.
 - **Safety:** offline/synthetic documentation only; no game/provider/account/network/bridge/device/actuation or private assets.
+
+
+## Preflight receipt — Run 4 / Global Cycle 141 / OW2-MATCHING-ORACLE-001 / OW2-BLK-001
+
+- **Pointer:** OW2-PTR-MATCHING-BOUNDARY; related governance pointer OW2-PTR-GOV-009.
+- **Scope:** Process only OW2-BLK-001: reconcile explicit approval for the corrected MatchingGraphInputBoundary implementation plan. No implementation, test execution, or promotion-candidate assessment.
+- **Branch:** community-development; branch head remains NOT_EXPOSED_BY_FILE_FETCH. Exact plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8 fetched and inspected. Current blocker register prior blob 022a6fd9abe208e6c75dd4dc9b5e84ec17819d5a; shared knowledge blob e8b6f28ebb6d87ba84996fcc392cfdbaee40128b; Atomic Read Map blob 396e6f9b7ff7964eac54d8db387843f285ed03ca.
+- **OW2-BLK-001:** USER_APPROVAL_RECEIVED; RESOLVED for the missing-approval condition. Explicit user decision at 2026-12-16T08:39:40Z approved the corrected plan, including the 6×6 cap.
+- **OW2-BLK-002:** USER_APPROVAL_PRESENT_IN_SAME_DECISION; not processed/closed in this turn because the protocol requires one blocker per dedicated turn. Its separate status/evidence reconciliation remains pending.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; unrelated.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no read-only script evidence claim.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; RELATED_NOT_BLOCKING to the user-approval decision; still gates committed-revision execution evidence.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to offline synthetic plan approval; remains a hard gate for real/private assets, rights, annotation truth, empirical transfer, production, and live use.
+- **Decision:** PROCEED_WITH_LIMITS for recording the explicit user decision and closing OW2-BLK-001 only. No code/test changes, no test/compile/CI/benchmark, no promotion.
+- **Reviewed before disposition:** YES. One bounded blocker processed; promotion candidate not assessed.
