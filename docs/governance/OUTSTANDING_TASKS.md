@@ -1561,3 +1561,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Bounded scope:** reconcile Stage 8 checklist/queue mismatch against canonical adapter/report, then adversarially test only canonical `eligibility_envelope.py` for malformed applicability evidence, timestamp consistency, policy substitution, component/predicate binding, result traceability, and authorization confusion.
 - **Expected output:** Stage 9 adversarial review report, narrowly scoped fixes/tests for deterministic structural defects, final acceptance/persistence audit, and complete YAML footer.
 - **Preflight:** STATE_CONSTITUTION v1.3 and foundational instructions v1.1 unchanged; module governance v1.0 protected; BLK-006 continues to block real/private data, evidence-truth, training, transfer, production, and permission claims. PROCEED_WITH_LIMITS for synthetic-only review.
+
+### TASK-OW2-SRC-005 Stage 9 — Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1
+
+- **Stage:** 9 of 9 — adversarial review and persistence audit; REVIEW COMPLETE, ACCEPTANCE NOT PASSED.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`; exact fetchback recorded in the final handoff.
+- **Canonical target:** Stage 8 `eligibility_envelope.py` / `test_eligibility_envelope.py`; duplicate candidate `typed_envelope.py` remains NOT_CANONICAL / NOT_INTEGRATED.
+- **Findings:** F1 missing global predicate dimensions; F2 result omits atomic states and predicate-to-evidence mapping; F3 caller-controlled policy and incomplete component-inventory authority; F4 timezone-naive timestamps accepted; F5 malformed evidence_ref accepted for UNKNOWN applicability; F6 substitution test does not exercise changed requests.
+- **Disposition:** Stage 8 is complete only for its narrower declared structure and isolated suite. Full Stage 3 eligibility contract is NOT_ACCEPTED. TASK-OW2-SRC-005 remains OPEN; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
+- **Limits:** Stage 8's 27/27 and py_compile results are reported by its report and were not independently rerun in this Stage 9 turn. No real/private assets, rights determination, annotation truth, training, production, live game/provider/account/network, bridge, device, or actuation.
+- **Next bounded action:** New run, Stage 1 — create a remediation acceptance plan and fresh preflight for F1–F6 before modifying the canonical adapter.
