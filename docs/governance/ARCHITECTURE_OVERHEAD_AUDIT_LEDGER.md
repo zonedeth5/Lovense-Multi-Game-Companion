@@ -1768,3 +1768,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture effect:** approval changes the authorization state for the isolated synthetic oracle plan only; it introduces no new component or production coupling.
 - **Measured overhead:** NOT_MEASURED. No implementation, tests, compile, CI, benchmark, or runtime measurement this turn.
 - **Remaining gates:** BLK-002 performance evidence, BLK-005 exact committed-revision test evidence, BLK-006 external evidence/rights/real-data gates remain independent.
+
+
+### Superseding audit correction — Run 4 / Global Cycle 141 / OW2-BLK-001
+
+- A later recovery of prior conversation context established explicit user approval of the exact MatchingGraphInputBoundary plan (blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8), including the 6×6 cap, at 2026-12-16T08:39:40Z. This supersedes earlier same-cycle audit notes that reported the approval absent.
+- The correction is governance-state only. No source, test, workflow, production, provider, network, bridge, or device architecture changed.
+- Runtime, latency, memory, CI duration, and compute overhead remain NOT_MEASURED. No tests/compile/CI/benchmark run.
