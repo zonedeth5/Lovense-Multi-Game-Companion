@@ -552,10 +552,6 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_evaluator_revalidates_request_fields_after_frozen_dataclass_bypass(self):
         request = fixture()
         object.__setattr__(request, "asset_id", None)
@@ -576,3 +572,82 @@ if __name__ == "__main__":
         object.__setattr__(ref, "evidence_id", None)
         with self.assertRaises(ValueError):
             m.evaluate_envelope_v2(request)
+
+    def test_global_and_component_aggregate_truth_table(self):
+        request = fixture()
+        states = ("T", "F", "U")
+        for global_state in states:
+            for component_state in states:
+                with self.subTest(global_state=global_state, component_state=component_state):
+                    global_item = dataclasses.replace(
+                        request.global_predicates[0],
+                        state=global_state,
+                        evidence_references=(evidence("aggregate-global"),),
+                    )
+                    component = request.components[0]
+                    component_item = dataclasses.replace(
+                        component.predicates[0],
+                        state=component_state,
+                        evidence_references=(evidence("aggregate-component"),),
+                    )
+                    changed_component = dataclasses.replace(
+                        component,
+                        predicates=(component_item,) + component.predicates[1:],
+                    )
+                    candidate = dataclasses.replace(
+                        request,
+                        global_predicates=(global_item,) + request.global_predicates[1:],
+                        components=(changed_component, request.components[1]),
+                    )
+                    result = m.evaluate_envelope_v2(candidate)
+                    expected = (
+                        "F" if "F" in (global_state, component_state)
+                        else "T" if global_state == component_state == "T"
+                        else "U"
+                    )
+                    self.assertEqual(result.content_eligibility, expected)
+                    self.assertEqual(result.trusted_eligibility, "U")
+                    self.assertEqual(result.authorization, "NOT_EVALUATED")
+
+    def test_not_applicable_is_unknown_in_aggregate_and_false_still_dominates(self):
+        request = fixture()
+        not_applicable = dataclasses.replace(
+            request.global_predicates[0],
+            state="T",
+            applicability="NOT_APPLICABLE",
+            not_applicable_reason="synthetic fixture only",
+        )
+        false_component_item = dataclasses.replace(
+            request.components[0].predicates[0],
+            state="F",
+            evidence_references=(evidence("aggregate-false"),),
+        )
+        changed_component = dataclasses.replace(
+            request.components[0],
+            predicates=(false_component_item,) + request.components[0].predicates[1:],
+        )
+        candidate = dataclasses.replace(
+            request,
+            global_predicates=(not_applicable,) + request.global_predicates[1:],
+            components=(changed_component, request.components[1]),
+        )
+        result = m.evaluate_envelope_v2(candidate)
+        self.assertEqual(result.content_eligibility, "F")
+        self.assertEqual(result.trusted_eligibility, "U")
+        self.assertEqual(result.authorization, "NOT_EVALUATED")
+
+    def test_result_identity_metadata_matches_request_and_digest_is_stable(self):
+        request = fixture()
+        first = m.evaluate_envelope_v2(request)
+        second = m.evaluate_envelope_v2(request)
+        self.assertEqual(first.asset_id, request.asset_id)
+        self.assertEqual(first.asset_revision, request.asset_revision)
+        self.assertEqual(first.purpose_id, request.purpose_id)
+        self.assertEqual(first.schema_id, m.SCHEMA_ID)
+        self.assertEqual(first.predicate_baseline_id, m.PREDICATE_BASELINE_ID)
+        self.assertEqual(first.evaluation_digest, second.evaluation_digest)
+        self.assertEqual(first.predicate_evaluations, second.predicate_evaluations)
+
+
+if __name__ == "__main__":
+    unittest.main()
