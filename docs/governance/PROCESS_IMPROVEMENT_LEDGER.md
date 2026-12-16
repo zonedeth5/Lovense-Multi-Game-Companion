@@ -671,3 +671,9 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 7 classified existing engineering findings and corrected/verified provenance; it did not demonstrate a reusable process-performance gain.
 - **Candidate measurement:** review rework due to incorrect historical blob/path attribution is observed as a one-off documentation error; no recurrence baseline or measured time/cost benefit exists. Preserve append-only correction behavior; do not claim quantified improvement.
 - **Measurement:** review latency, error recurrence, exact-current-blob CI coverage, context/compute savings, and process-quality change NOT_MEASURED. No adoption or promotion.
+
+### Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The F13 regression contract is a product test-contract clarification, not a demonstrated reusable agent/workflow improvement.
+- **Candidate state:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** review latency, duplicate-write rate, defect recurrence, current-blob CI coverage, context/compute savings, and process-quality change NOT_MEASURED. No process-efficiency or quality gain claimed.
