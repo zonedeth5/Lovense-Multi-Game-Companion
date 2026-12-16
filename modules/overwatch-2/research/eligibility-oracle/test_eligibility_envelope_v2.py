@@ -425,5 +425,62 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             )
 
 
+    def test_timestamp_parser_rejects_non_profile_spellings(self):
+        invalid = (
+            "2026-12-16",
+            "2026-12-16T00:00:00",
+            "2026-12-16t00:00:00Z",
+            "2026-12-16T00:00:00z",
+            "2026-12-16 00:00:00Z",
+            "2026-12-16T00:00:00,1Z",
+            "2026-12-16T00:00:00+05:00:30",
+            "2026-12-16T00:00Z",
+            "2026-12-16T00:00:00.1234567Z",
+        )
+        for value in invalid:
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    m.EvidenceReference(
+                        evidence_id="bad-time",
+                        source_id="synthetic-source",
+                        source_revision="r1",
+                        observed_at=value,
+                        status="CURRENT",
+                    )
+
+    def test_mixed_status_unknown_predicate_remains_unknown_and_preserves_refs(self):
+        request = fixture()
+        original = request.global_predicates[0]
+        refs = (evidence("mixed-current", "CURRENT"), evidence("mixed-revoked", "REVOKED"))
+        changed = dataclasses.replace(original, state="U", evidence_references=refs)
+        candidate = dataclasses.replace(
+            request, global_predicates=(changed,) + request.global_predicates[1:]
+        )
+        result = m.evaluate_envelope_v2(candidate)
+        atomic = next(x for x in result.predicate_evaluations if x.predicate_name == "asset_identity")
+        self.assertEqual(atomic.state, "U")
+        self.assertEqual(atomic.evidence_references, tuple(sorted(refs, key=m._evidence_sort_key)))
+        self.assertEqual(result.content_eligibility, "U")
+        self.assertEqual(result.trusted_eligibility, "U")
+        self.assertEqual(result.authorization, "NOT_EVALUATED")
+
+    def test_duplicate_evidence_references_are_preserved_and_digest_bound(self):
+        request = fixture()
+        original = request.global_predicates[0]
+        single = dataclasses.replace(original, evidence_references=(evidence("duplicate"),))
+        duplicate = dataclasses.replace(original, evidence_references=(evidence("duplicate"), evidence("duplicate")))
+        single_request = dataclasses.replace(
+            request, global_predicates=(single,) + request.global_predicates[1:]
+        )
+        duplicate_request = dataclasses.replace(
+            request, global_predicates=(duplicate,) + request.global_predicates[1:]
+        )
+        single_result = m.evaluate_envelope_v2(single_request)
+        duplicate_result = m.evaluate_envelope_v2(duplicate_request)
+        atomic = next(x for x in duplicate_result.predicate_evaluations if x.predicate_name == "asset_identity")
+        self.assertEqual(len(atomic.evidence_references), 2)
+        self.assertNotEqual(single_result.evaluation_digest, duplicate_result.evaluation_digest)
+
+
 if __name__ == "__main__":
     unittest.main()
