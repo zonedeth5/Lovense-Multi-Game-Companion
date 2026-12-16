@@ -911,3 +911,13 @@ Pair-level acceptance is conjunctive:
 - Adaptation: ADAPT-OW2-028 revised; PROPOSED only.
 - Certification corrections: audit/model separation is the invariant; train/eval are separate eligibility branches; eligibility is revocable; append-only transition history; nominal types optional if equivalent enforcement is proven.
 - No code or tests. Active checklist checkboxes remain unchanged; no feature completion inferred.
+
+### Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1 — Stage 8 execution record
+
+- Task: CANONICAL-FEATURE-IO-001; Stage 8 architecture adaptation.
+- Artifact: research/CANONICAL-FEATURE-IO-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-15.md.
+- Claim: OW2-KNOW-023 assessed; NO_NEW_CLAIM. ADAPT-OW2-028 refined; PROPOSED only.
+- Design: immutable canonical audit record plus boundary-local purpose-bound admission proof/view; separate feature/inference, training, and evaluation purposes; proof bound to record digest, purpose, policy/schema version, evidence references, and eligibility revision; stale/revoked proofs rejected at adapter use.
+- Minimization: no mandatory five-state linear chain, duplicated full record, middleware hop, or new runtime service. Language-specific enforcement remains unresolved pending actual schema/adapter inspection.
+- Evidence: static design derivation only. No implementation, tests, CI, benchmark, real/private data, training, Colab/GPU, or live operations. Rights UNKNOWN / DEFERRED.
+- Next: Stage 9 persistence and recursive audit.
