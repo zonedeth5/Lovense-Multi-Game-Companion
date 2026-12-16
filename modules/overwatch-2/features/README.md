@@ -54,3 +54,19 @@ python -m unittest discover -s features/tests -v
 ```
 
 The feature branch CI runs this suite together with the existing dataset-audit and provider-status parser regressions, then compiles the offline Python modules.
+
+
+## Map / mode / queue context projection
+
+`match_context.py` projects the candidate fields `map`, `game_mode`,
+`game_type`, and `game_queue_type` from normalized offline envelopes.
+Each field is KNOWN only when its source value is a non-empty string and a
+field-level provenance mapping is present. Missing, null, malformed, or
+unprovenanced fields remain UNKNOWN. Source strings are preserved verbatim;
+unrecognized values are not mapped to invented enums or defaults.
+
+The projection requires schema `0.1`, game ID `overwatch_2`, an allowed
+offline source class, ready source health, and `OFFLINE_ONLY` or
+`LIVE_DISABLED` disposition. This is not evidence that Overwolf currently
+supplies these fields for the Overwatch 2 retail client, nor does it authorize
+live use. No provider, game, bridge, or device connection is implemented.
