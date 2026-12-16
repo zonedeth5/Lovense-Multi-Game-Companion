@@ -2095,3 +2095,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Revised synthesis: exact concrete-type checks for all nested records plus exact built-in strings are minimal under the ordinary frozen-record/subclass-polymorphism threat model; immutable internal snapshotting is needed if hostile same-process/concurrent mutation is in scope. Sort-only projection is insufficient.
 - OW2-KNOW-028 and ADAPT-OW2-033 receive append-only scope-correction addenda. No source/test changes; tests/compile/CI/benchmark NOT_RUN.
 - F7 remains OPEN. Stage 7 must certify both counterexample classes and explicit threat-model limits before implementation.
+
+
+### Run 5 / Global Cycle 150 / Stage 6 scope-corrected closeout — Queue
+
+- **Stage:** 6 of 9 — COMPLETE_WITH_LIMITS; dialectic synthesis only. F7 remains OPEN / ACCEPTANCE_NOT_PASSED; parent remediation remains OPEN.
+- **Authoritative Stage 5 input:** report blob 872615046de0a5ff39c10010bdb583cf86323e84. Final Stage 5 disposition: COMPLETE_WITH_FALSIFYING_COUNTEREXAMPLES. It records both the EvidenceReference.status subclass comparator and the nested-record stateful attribute-read analogue. Stage 5 executed no repository tests/compile/CI.
+- **Current Stage 6 report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md; supplemental commit d0ff0d06342d8f0638f5d42ab519b1309d8e1eb2; latest blob 2d780383a2dbb4cc468cfa9e1f8bedde93957838.
+- **Corrected synthesis:** prefer exact built-in strings for all caller-controlled canonical sort-key fields, exact concrete nested EvidenceReference / PredicateInput / ComponentInput types at composition and evaluator revalidation, and no use of subclass-overridden attributes downstream. This is conditional on no documented subclass-compatibility requirement. Alternative: one-time immutable validated snapshot, reconstructed from captured scalars and used exclusively for evaluation/sorting/digest/output, if compatibility must be preserved. Sort-key-only projection and status-only hardening are incomplete.
+- **Tests-first later-stage criteria:** direct allowed-status subclass rejected; object.__setattr__ status mutation caught by evaluator revalidation; nested dataclass subclasses rejected at all composition boundaries; stateful nested-record analogue cannot affect later reads; ordinary CURRENT/REVOKED/UNKNOWN preserved; evidence-reference permutation invariance; existing component-ID regression remains green; targeted v2/v1 suites, compile and exact fetchback pass.
+- **Evidence:** DERIVATION + STATIC_REVIEW; the nested-read analogue is SIMULATION, not repository execution. Stage 6 performed no code/test edits, tests, compile, CI, benchmark or runtime measurement.
+- **Claim/adaptation:** OW2-KNOW-028 scope correction appended; ADAPT-OW2-032/033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No claim promoted.
+- **Architecture:** no new service, dependency, sorting layer or middleware. Snapshot-copy cost and all runtime/resource overhead remain NOT_MEASURED.
+- **Limits:** F7 remains open pending Stage 7 certification and later authorized test-first implementation. F8/F9 remain excluded; trust gates UNKNOWN, authorization NOT_EVALUATED, rights UNKNOWN / DEFERRED; no live operations.
+- **Next:** Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028, including both comparator counterexamples and the threat-model limits. No implementation in Stage 7.
