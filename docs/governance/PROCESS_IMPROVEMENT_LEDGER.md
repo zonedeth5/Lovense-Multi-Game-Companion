@@ -601,3 +601,9 @@ Every candidate receives a stable ID and records:
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED. This single collision check is not evidence of a measurable improvement in throughput or state consistency.
 - **Measurement:** duplicate task claims prevented: 1 observed; workflow latency, turn count saved, compute/time, and recurrence rate NOT_MEASURED. This is a process observation, not an efficacy benchmark.
 - **Status:** NO_NEW_ADAPTATION; candidate and history retained.
+
+### Run 3 / Global Cycle 124 / Overwatch Module Cycle 123 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 7 corrected the scope of an existing claim and separated content eligibility from authorization; this improves project evidence clarity but does not demonstrate a reusable workflow improvement.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** workflow latency, duplicate-write avoidance, context/compute savings, and recurrence rate NOT_MEASURED. No efficiency or quality gain claimed.
