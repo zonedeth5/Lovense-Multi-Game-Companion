@@ -40,7 +40,7 @@ def _required_text(value, field):
 
 def _timestamp(value, field):
     _required_text(value, field)
-    fraction = re.search(r"[T ]\\d{2}:\\d{2}:\\d{2}[.,](\\d+)", value, re.IGNORECASE)
+    fraction = re.search(r"[T ]\d{2}:\d{2}:\d{2}[.,](\d+)", value, re.IGNORECASE)
     if fraction and len(fraction.group(1)) > 6:
         raise ValueError(f"{field} precision cannot exceed microseconds")
     try:
