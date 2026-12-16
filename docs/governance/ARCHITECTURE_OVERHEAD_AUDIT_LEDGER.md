@@ -1649,3 +1649,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. The CI compatibility workflow and exact blob comparison close a task acceptance requirement; one instance does not demonstrate a reusable agent-process improvement.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** workflow latency, compute/time, duplicate-write rate, review overhead, and recurrence rate NOT_MEASURED. No efficiency or quality gain claimed.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE8-COMPATIBILITY-003
+
+- **Scope:** Stage 8 compatibility and acceptance audit for additive synthetic eligibility-envelope v2.
+- **Repository evidence:** GitHub Actions run `49741151936` passed v1 primitive + typed-envelope suites (40 tests), v2 contract suite (11 tests), and compilation. Job SUCCESS. These are CI test results, not runtime performance measurements.
+- **Preservation:** Four v1 source/test blob identities match baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60` exactly.
+- **Architecture impact:** No dependency, provider, network, bridge, device, or product-runtime path added. v2 remains isolated, synthetic-only. Performance overhead NOT_MEASURED.
+- **Disposition:** Stage 8 acceptance closed within the approved synthetic schema/traceability boundary. F3 remains EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED; full repository CI NOT_RUN. Stage 9 adversarial review required.
+- **Evidence class:** OBSERVATION (CI logs and Git blob/tree identities) + STATIC_REVIEW. No EMPIRICAL/live-game claim.
