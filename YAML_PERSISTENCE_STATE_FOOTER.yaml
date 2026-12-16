@@ -6849,3 +6849,13 @@ run_3_global_cycle_132_turn_1:
     stage: "1 of 9 — state extraction and governance initialization"
     action: "Reconcile F7/F8/F9 and supplemental candidates into one tests-first remediation plan; decide status and timestamp semantics; obtain required approval before source edits."
     status: "READY_FOR_STAGE1; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+
+
+persistence_reconciliation_run_3_global_cycle_132_turn_1:
+  checklist_audit_id: "CHK-AUDIT-2026-12-16-OW2-C132-T1-STAGE9-RECONCILE-CORR1"
+  checklist_audit_blob: "76f5703a47e85121fb3565ae463cdc6310ef6d74"
+  checklist_audit_result: "75 rows; 23 checked; 52 open; 0 duplicate IDs; 0 orphan child IDs; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK"
+  parser_correction: "Supersedes initial duplicate count caused by lowercase dotted-child suffix truncation; corrected case-preserving parser verified zero duplicates."
+  canonical_stage9_report_blob: "b31efc6b56235d5d56d503cc0b4d353e3b213de2"
+  supplemental_stage9_report_blob: "0286d43878356715a9da939eca6d9e8295f7187a"
+  final_footer_commit: "SELF_REFERENCE_NOT_AVAILABLE; see GitHub commit history for this footer update"
