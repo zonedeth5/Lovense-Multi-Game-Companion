@@ -1,0 +1,75 @@
+Command: python -S -m unittest test_stage4_contract -v
+Python: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Working directory: /mnt/data/ow2-stage4
+Exit code: 1
+
+STDOUT:
+
+STDERR:
+test_atomic_evaluation_type_preserves_scope_state_and_evidence (test_stage4_contract.Stage4ContractTests.test_atomic_evaluation_type_preserves_scope_state_and_evidence) ... FAIL
+test_authorization_remains_not_evaluated (test_stage4_contract.Stage4ContractTests.test_authorization_remains_not_evaluated) ... ok
+test_binding_digest_changes_for_each_real_input_mutation (test_stage4_contract.Stage4ContractTests.test_binding_digest_changes_for_each_real_input_mutation) ... ok
+test_digest_is_stable_under_component_and_predicate_permutation (test_stage4_contract.Stage4ContractTests.test_digest_is_stable_under_component_and_predicate_permutation) ... ok
+test_empty_component_inventory_is_rejected (test_stage4_contract.Stage4ContractTests.test_empty_component_inventory_is_rejected) ... ok
+test_envelope_carries_global_predicate_records (test_stage4_contract.Stage4ContractTests.test_envelope_carries_global_predicate_records) ... FAIL
+test_future_evidence_is_rejected (test_stage4_contract.Stage4ContractTests.test_future_evidence_is_rejected) ... ok
+test_policy_separates_global_and_component_predicate_sets (test_stage4_contract.Stage4ContractTests.test_policy_separates_global_and_component_predicate_sets) ... FAIL
+test_result_preserves_atomic_predicate_evaluations (test_stage4_contract.Stage4ContractTests.test_result_preserves_atomic_predicate_evaluations) ... FAIL
+test_result_separates_content_eligibility_from_trust_gates (test_stage4_contract.Stage4ContractTests.test_result_separates_content_eligibility_from_trust_gates) ... FAIL
+test_strong_kleene_primitive_exhaustive_seven_atoms (test_stage4_contract.Stage4ContractTests.test_strong_kleene_primitive_exhaustive_seven_atoms) ... ok
+test_timezone_naive_evidence_is_rejected (test_stage4_contract.Stage4ContractTests.test_timezone_naive_evidence_is_rejected) ... ok
+test_unknown_applicability_rejects_malformed_reference (test_stage4_contract.Stage4ContractTests.test_unknown_applicability_rejects_malformed_reference) ... ok
+
+======================================================================
+FAIL: test_atomic_evaluation_type_preserves_scope_state_and_evidence (test_stage4_contract.Stage4ContractTests.test_atomic_evaluation_type_preserves_scope_state_and_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ow2-stage4/test_stage4_contract.py", line 71, in test_atomic_evaluation_type_preserves_scope_state_and_evidence
+    self.assertTrue(hasattr(m, "PredicateEvaluation"), "PredicateEvaluation record type is missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : PredicateEvaluation record type is missing
+
+======================================================================
+FAIL: test_envelope_carries_global_predicate_records (test_stage4_contract.Stage4ContractTests.test_envelope_carries_global_predicate_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ow2-stage4/test_stage4_contract.py", line 48, in test_envelope_carries_global_predicate_records
+    self.assertIn("global_predicates", names)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'global_predicates' not found in {'asset_id', 'asset_revision', 'components', 'schema_version', 'policy_version', 'purpose_id', 'evaluated_at'}
+
+======================================================================
+FAIL: test_policy_separates_global_and_component_predicate_sets (test_stage4_contract.Stage4ContractTests.test_policy_separates_global_and_component_predicate_sets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ow2-stage4/test_stage4_contract.py", line 41, in test_policy_separates_global_and_component_predicate_sets
+    self.assertIn("required_global_predicate_names", names)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'required_global_predicate_names' not found in {'schema_version', 'required_predicate_names', 'supported_purpose_ids', 'policy_version', 'required_component_ids'}
+
+======================================================================
+FAIL: test_result_preserves_atomic_predicate_evaluations (test_stage4_contract.Stage4ContractTests.test_result_preserves_atomic_predicate_evaluations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ow2-stage4/test_stage4_contract.py", line 53, in test_result_preserves_atomic_predicate_evaluations
+    self.assertIn("predicate_evaluations", names)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'predicate_evaluations' not found in {'asset_revision', 'eligibility', 'component_ids', 'evidence_ids', 'schema_version', 'authorization', 'evaluation_digest', 'policy_version', 'asset_id', 'evaluated_at', 'evidence_references', 'purpose_id'}
+
+======================================================================
+FAIL: test_result_separates_content_eligibility_from_trust_gates (test_stage4_contract.Stage4ContractTests.test_result_separates_content_eligibility_from_trust_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ow2-stage4/test_stage4_contract.py", line 66, in test_result_separates_content_eligibility_from_trust_gates
+    self.assertTrue(required.issubset(names), f"missing trust/result fields: {sorted(required - names)}")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing trust/result fields: ['content_eligibility', 'inventory_authenticity', 'inventory_completeness', 'policy_authenticity', 'subject_binding', 'trusted_eligibility']
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.005s
+
+Compile verification:
+Command: python -S -m py_compile eligibility_oracle.py eligibility_envelope.py test_stage4_contract.py
+Exit code: 0
+STDOUT: empty
+STDERR: empty
