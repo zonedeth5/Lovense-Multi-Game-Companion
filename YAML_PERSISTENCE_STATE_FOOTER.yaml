@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 5
-  cycle: 149
+  cycle: 151
   turn: "1"
-  current_step: "Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Stage 5 F7 adversarial review identified residual EvidenceReference.status comparator gap"
-  status: "RUN5_STAGE5_INCOMPLETE_WITH_FALSIFYING_COUNTEREXAMPLE; F7_OPEN; PARENT_REMEDIATION_OPEN; NO_SOURCE_TEST_CHANGES; NO_TESTS_RUN"
+  current_step: "Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028 complete with limits; F7 remains open"
+  status: "RUN5_STAGE7_COMPLETE_WITH_LIMITS; OW2_KNOW_028_CERTIFIED_BOUNDED_DERIVATION; F7_OPEN; PARENT_REMEDIATION_OPEN; NO_SOURCE_TEST_CHANGES; NO_TESTS_COMPILE_CI_BENCHMARK_OR_RUNTIME; NO_PROMOTION; READ_ORDER_DEVIATION_RECORDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,19 +28,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 4
-    current_stage_title: "Stage 4 — F7 test-first boundary hardening verified by red-green repository CI; F7 resolved for synthetic v2 scope"
-    stage_status: "STAGE4_COMPLETE_WITH_LIMITS; TDD_RED_OBSERVED; V1_40_V2_38_PASS; V1_V2_COMPILE_PASS; F7_RESOLVED_FOR_SYNTHETIC_V2_SCOPE; PARENT_REMEDIATION_OPEN; F8_F9_OPEN; NO_BENCHMARK; F3_EXTERNALLY_BLOCKED"
-    stage_position: "4 of 9"
+    current_stage: 7
+    current_stage_title: "Stage 7 — OW2-KNOW-028 bounded claim certification complete; F7 implementation remains open"
+    stage_status: "STAGE7_COMPLETE_WITH_LIMITS; OW2-KNOW-028_CERTIFIED_AS_BOUNDED_DERIVATION; F7_OPEN_NOT_IMPLEMENTED; NO_TESTS_COMPILE_CI_BENCHMARK_OR_RUNTIME; NO_PROMOTION; PARENT_REMEDIATION_OPEN; F8_F9_EXCLUDED; READ_ORDER_DEVIATION_RECORDED"
+    stage_position: "7 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 5
-    next_stage_title: "Stage 5 — adversarially review F7 implementation, validated comparator fields, and regression sufficiency; keep F8/F9 separate; no scope expansion without a falsifier"
+    next_stage: 8
+    next_stage_title: "Stage 8 — F7-only tests-first architecture adaptation covering status subclass, mutation/revalidation, nested-record subclass boundaries, and permutation invariance; F8/F9 excluded"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; child transferred to Manual Integrated Coding Agent by prior explicit user authorization; Stage 4 F7 verified for synthetic v2 scope; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f remain open/untouched"
-    claim_status: "OW2-KNOW-026 remains limited to isolated comparator counterexample; UNPROMOTED; no new scientific claim; F7 synthetic v2 implementation/test verified"
-    claim_record: "OW2-KNOW-026; comparator counterexample was independently reproduced in isolation; strict built-in-str boundary now passes exact regression and v1/v2 CI; no scientific promotion"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 5 Stage 7 claim certification OW2-KNOW-028 complete with limits; F7 OPEN; parent remediation OPEN; OW2-PAIR-001.e/.f ownership unchanged"
+    claim_status: "OW2-KNOW-028 CERTIFIED AS BOUNDED DERIVATION + STATIC_REVIEW; Stage 5 analogue SIMULATION; UNPROMOTED; F7 NOT_IMPLEMENTED / NOT_TESTED"
+    claim_record: "OW2-KNOW-028; every caller-controlled canonical sort-key field needs a fixed comparator contract; covers status subclass and nested-record attribute-read divergence; threat-model bounded; see Stage 7 certification report"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1: Stage 4 test-first F7 boundary hardening in progress; regression test added; RED not observed; source unchanged; execution environment unavailable."
+    current_task: "Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1: Stage 7 claim certification of OW2-KNOW-028 complete; F7 remains OPEN; no source/test changes or tests."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Manual Integrated Coding Agent owns TASK-OW2-SRC-005-REMEDIATION-001 after explicit user-authorized transfer; Run 5 Stage 4 added test-only regression rejecting custom str subclasses in component IDs; RED not observed; production source unchanged pending RED; repository execution unavailable; parent and .e/.f unchanged."
+    module_current_task: "MOD-OW2 / Manual Integrated Coding Agent continues user-authorized TASK-OW2-SRC-005-REMEDIATION-001; Stage 7 OW2-KNOW-028 certified as bounded design derivation; F7 OPEN; no implementation/tests; parent and OW2-PAIR-001.e/.f ownership unchanged."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Continue Stage 4: run focused regression test RED on exact branch revision; then implement strict built-in str guard and run full suite/compile only after RED is observed."
+    module_next_task: "Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7-only tests-first boundary adaptation; cover status subclass, post-construction mutation/revalidation, nested-record subclass boundaries, and permutation invariance; F8/F9 excluded; stop if scope/authorization insufficient."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -8370,9 +8370,79 @@ yaml_persistence_state_footer:
       root_footer_fetchback: "VERIFIED_ON_FINAL_FETCHBACK"
     next_turn:
       run: 5
-      global_cycle: 151
-      module_cycle: 150
+      global_cycle: 152
+      module_cycle: 151
       turn: 1
-      stage: "7 of 9 — claim certification"
-      action: "Certify OW2-KNOW-028 across both status-subclass and nested-record attribute-read counterexamples; state threat-model limits, evidence classes, falsifiers, uncertainty, and non-promotion. Keep F8/F9 excluded."
+      stage: "8 of 9 — architecture adaptation"
+      action: "Perform F7-only tests-first boundary adaptation: add regressions for status subclass, post-construction status mutation, nested EvidenceReference/PredicateInput/ComponentInput subclasses at composition/evaluator boundaries, and permutation invariance; observe RED on exact revision before minimal fix; run targeted v2/v1 suites and compile; stop if authorization/scope is insufficient. Keep F8/F9 excluded."
+      status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
+
+
+  run_5_global_cycle_151_turn_1:
+    module: "Overwatch 2"
+    run: 5
+    global_cycle: 151
+    module_cycle: 150
+    turn: 1
+    stage: "7 of 9 — claim certification"
+    task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+    claim_id: "OW2-KNOW-028"
+    sign_in_id: "SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C151-T1-001"
+    status: "STAGE7_COMPLETE_WITH_LIMITS; BOUNDED_DERIVATION_CERTIFIED; F7_OPEN; PARENT_REMEDIATION_OPEN; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+    branch: "community-development"
+    artifacts:
+      stage7_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-F7-CLAIM-CERTIFICATION-2026-12-16.md"
+      stage7_report_blob: "9df5c1c5041803cfe534a8de99efddf58f0997b0"
+      stage7_report_commit: "40cbf40eba27b3fe9c8727bfeb6769564cea3247"
+      knowledge_ledger_blob: "00f25a4d9f11cf0bea80f7d66be06f3bfd10a8ed"
+      adaptations_ledger_blob: "f5a62f2879767fedc88b11bcf5fb40ed24d43441"
+      architecture_audit_blob: "e2217b078ad237d9ef8e31d8f9a67af3c22cdfbb"
+      task_handoff_blob: "755324f2e4c5eef02b1aa005f32dc7b5520bf2f9"
+      outstanding_tasks_blob: "cb19571822a73422918cd49649ce323225883843"
+      work_checklist_blob: "21bd1f4d622ccc456f118f550f5375cdd49056bc"
+      sign_in_register_blob: "1df1b775e194647358c13f45aa41b2ff78426b6a"
+      stage6_final_report_blob: "2d780383a2dbb4cc468cfa9e1f8bedde93957838"
+      source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+      test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+    evidence:
+      claim_class: "DERIVATION + STATIC_REVIEW"
+      supporting_analogue: "SIMULATION; not repository execution"
+      empirical: "NONE"
+      external: "NONE"
+      uncertainty: "No documented subclass compatibility contract found; absence of documentation does not prove none exists. Exact-type checks do not prevent low-level mutation/concurrency of exact instances."
+      falsifiers: "Documented subclass requirement; subclass/dynamic read reaching sort key; permutation-dependent output; invalid mutation surviving revalidation; no canonical-ordering requirement."
+    checklist_audit:
+      source_blob: "21bd1f4d622ccc456f118f550f5375cdd49056bc"
+      active_rows: 75
+      checked: 23
+      open: 52
+      missing_ids: 0
+      duplicate_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    execution:
+      source_changes: "NONE"
+      test_changes: "NONE"
+      repository_tests: "NOT_RUN"
+      compilation: "NOT_RUN"
+      current_ci: "NOT_RUN"
+      benchmark_runtime_resources: "NOT_MEASURED"
+      promotion: "NONE; promoted ledger unchanged"
+      blockers_changed: "NONE"
+    process_deviation:
+      id: "RUN5-C151-T1-LATE-SIGNIN"
+      description: "Constitution fetched first; Atomic Read Map sign-in-before-substantive-reads requirement missed at turn opening. Late sign-in appended before Stage 7 artifact mutations; no implementation/test occurred before sign-in."
+    trust_and_safety:
+      rights: "UNKNOWN / DEFERRED"
+      trust_gates: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    next_turn:
+      run: 5
+      global_cycle: 152
+      module_cycle: 151
+      turn: 1
+      stage: "8 of 9 — architecture adaptation"
+      action: "F7-only tests-first boundary adaptation; cover direct status subclass, post-construction mutation/revalidation, nested-record subclasses at each composition/evaluator boundary, and evidence permutation invariance; observe exact-revision RED before minimal correction; run targeted v2/v1 suites and compile; do not touch F8/F9; stop if authorization/scope insufficient."
       status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
