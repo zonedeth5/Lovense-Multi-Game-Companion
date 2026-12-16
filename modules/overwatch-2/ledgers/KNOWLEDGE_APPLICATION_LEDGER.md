@@ -681,3 +681,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Verified application:** the explicit timestamp grammar in v2 addresses the prior parser's permissive alternate-separator behavior within the synthetic adapter. The accepted profile is narrower than every string accepted by Python's datetime parser.
 - **Evidence class:** OBSERVATION (repository blobs and CI logs) + local parser probe; no live-game or external evidence.
 - **Limits:** no trusted clock, evidence truth, freshness, source-owner authority, rights, production, or authorization is established. No claim promotion.
+
+
+### Run 4 / Global Cycle 137 / Overwatch Module Cycle 136 / Turn 1 — knowledge application record
+
+- **Disposition:** NO_NEW_CLAIM. Scope checked: current v2 implementation/test blobs, Stage 4 closure report, targeted workflow configuration, and module governance/hand-off records. No external full-text paper or new external source was ingested in this bounded code-review turn.
+- **Repository observations:** current v2 source structurally canonicalizes nested evidence-reference output and sorts using canonical UTC timestamps. Current tests include request JSON reconstruction and a stable digest vector, but the exact F11 multi-reference tie/permutation case is absent. The targeted workflow currently specifies Python 3.12 only.
+- **Local probe:** Python standard-library conversion of valid year-boundary offset timestamps to UTC raises OverflowError; this is not a repository test or evidence of runtime frequency.
+- **Evidence class:** OBSERVATION (repository paths/blob identities) + DERIVATION + local standard-library OBSERVATION. No EMPIRICAL game/device evidence.
+- **Limits:** no cross-version reproducibility, trusted clock, evidence truth, freshness, source-owner authority, rights, production readiness, or authorization established. No claim promotion.
