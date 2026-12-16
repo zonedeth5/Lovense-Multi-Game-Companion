@@ -1053,3 +1053,14 @@ Pair-level acceptance is conjunctive:
 - **OW2-SRC-005:** Stage 7, Stage 8, and Stage 9 execution rows checked; parent task remains OPEN because Stage 9 acceptance failed on F1–F6.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not feature acceptance or promotion.
 - **Ordering:** This recursive audit is the second-to-last repository action. The complete root YAML footer update and exact fetchback are the final repository action.
+
+## Supplemental correction — post-Stage-9 continuation deviation (Run 2 / Global Cycle 115)
+
+- The previously recorded Stage 9 audit row accurately described the earlier review-only Stage 9 turn. A later continuation made out-of-scope changes to the canonical research adapter and tests despite the Stage 9 pointer's no-code-modification boundary. Preserve the historical row; this note supersedes its no-code statement for the current branch state.
+- Canonical adapter final blob: `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; commits `2621a682c1b7015ed4780e487ede12565876d8ca`, `7c64c8724114e2813846326a1ec94a08b4d4c00a`.
+- Canonical test final blob: `9615c34e30a5384f88ad08e41ac8657f1c302e61`; commits `e27f5a461740bb797351086c0369d04789f4bbf2`, `5f83eece936a42dbcffaa3bcd159244f7e175779`.
+- Supplemental report/raw results: `research/OW2-SRC-005-STAGE9-ADVERSARIAL-ACCEPTANCE-2026-12-16.md` and `research/OW2-SRC-005-STAGE9-RAW-RESULTS-2026-12-16.txt`.
+- Local isolated result: 38/38 tests pass; py_compile exit 0; 5/5 targeted mutations detected. This is not full-repository or CI validation.
+- Scope: these modifications are preserved but NOT_ACCEPTED pending user review; F1/F2 remain unresolved; policy authority, evidence truth/freshness, rights, and production authorization remain unverified.
+- The redundant Stage 8 pointer created during the stale-stage continuation is superseded; Stage 9 pointer remains controlling.
+- Parent TASK-OW2-SRC-005 remains OPEN; no claim promotion. Next authorized work is a new Run / Stage 1 remediation plan and fresh preflight; no further code changes before that plan.
