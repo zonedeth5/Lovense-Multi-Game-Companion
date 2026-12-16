@@ -2022,3 +2022,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Residual boundary:** arbitrary same-process code, concurrent mutation, and unrestricted low-level mutation of exact built-in records remain outside the authorized F7 threat claim; no broader guarantee inferred.
 - **Measured overhead:** CI test durations are not product runtime benchmarks. Runtime latency, CPU, memory, allocation, I/O, synchronization, package size, and benchmark overhead remain NOT_MEASURED.
 - **Next:** Stage 9 recursive audit; no architecture expansion unless a separately authorized, evidence-backed requirement emerges.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-C166-T1 — offline replay-diff feature selection
+
+- **Task/pipeline:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a. Synthetic fixture JSON → `replay_fixture` validation/deduplication/sequence checks → normalized `LOCAL_SIMULATION` / `OFFLINE_ONLY` envelopes → `compare_replays` event-ID indexing and deterministic diff. `reduce_lifecycle` is an adjacent independent reducer path exercised by the combined regression suite, not an extra comparator dependency.
+- **Static finding:** existing implementation reuses the current standard-library-only replay artifacts; no new process, service, dependency, provider subscription, data-copy stage, middleware, queue, bridge, or device path is proposed in Stage 1.
+- **Potential cost surface to verify later:** per-input envelope validation and canonical JSON representation for duplicate detection; comparator maps/sets keyed by event ID and deterministic output sorting. No asymptotic or constant-factor claim is made without code-level and measured analysis.
+- **Measured:** none this turn. Runtime latency, CPU, memory, allocation, I/O, peak working set, and package-size overhead are NOT_MEASURED. Historical 12/12 focused unit tests are not runtime benchmarks and were not re-executed in this turn.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; verify the existing combined replay/lifecycle/comparator suite first. If a later stage proposes a new copy, index, snapshot, or dependency, quantify it separately before adoption.
+- **Next:** Stage 2 research only; no source change or performance claim.
