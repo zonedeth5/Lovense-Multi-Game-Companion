@@ -1236,3 +1236,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** No runtime path or production hop changed. 0.001-second single test-run duration is not a benchmark; all runtime/resource overhead remains NOT_MEASURED.
 - **Footer reconciliation:** The prior root footer represented Turn 4 in its main state fields but lacked a dedicated Turn 4 run-history record. This turn's final footer update will record the gap and preserve Turn 4 state as reconstructed from this verified handoff, without inventing artifact hashes.
 - **Next bounded action:** Stage 5 of 9 — adversarially challenge the canonical feature I/O contract and Stage 4 oracle with nested target metadata, manifest/record disagreement, incomplete/transitive dependency edges, conflicting/unknown splits, lossy dtype/unit/shape mappings, train/test contamination, serializer ambiguity, and incomplete result metadata. No production implementation.
+
+## Run 2 / Global Cycle 104 / Overwatch Module Cycle 103 / Turn 1 — CANONICAL-FEATURE-IO-001 Stage 5 adversarial review
+
+- Worker: Checklist Worker 03 / MOD-OW2; assigned identity per module AGENT_INSTRUCTIONS.md.
+- Turn-open receipt: constitution v1.3 PASS; atomic read map and foundational instructions fetched; module governance v1.0 and AGENT_INSTRUCTIONS.md fetched; checklist, queue, root footer and latest handoff fetched; current task and Stage 4 artifacts resolved; applicable skill routing reviewed; blocker preflight completed; next bounded action identified.
+- Active task claim retained: CLAIM-CANONICAL-FEATURE-IO-001-R2-C103-T5. No conflicting new claim taken; this is the next numbered stage of the same task.
+- Stage 5 result: static adversarial review completed; artifact research/CANONICAL-FEATURE-IO-STAGE5-ADVERSARIAL-REVIEW-2026-12-15.md, blob 59f7b743380567cb89d6d0da4033cbe2b09eb8cf.
+- Main findings: incomplete dependency inventory can be misrepresented as independence; arbitrary split values can pass; manifest type/version/cardinality validation is absent; label-state/value eligibility is unchecked; result lineage omits model/code/dataset/environment/output identity; canonical JSON profile is incomplete.
+- Knowledge: OW2-KNOW-022 recorded; ADAPT-OW2-027 proposed; both unpromoted.
+- Execution: static review only; tests NOT_RUN; CI NOT_RUN; production schema/adapter NOT_IMPLEMENTED; rights UNKNOWN / DEFERRED; no real/private data, training, Colab/GPU, Windows, live game/provider/account/network, bridge, device, or actuation.
+- Architecture audit: static only; measured overhead NOT_MEASURED.
+- Next: Stage 6 of 9 — dialectic synthesis. Compare strict fail-closed validation with permissive partial-record audit handling, define separation invariants, preserve alternatives, and make no implementation change.
