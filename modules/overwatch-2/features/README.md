@@ -55,7 +55,6 @@ python -m unittest discover -s features/tests -v
 
 The feature branch CI runs this suite together with the existing dataset-audit and provider-status parser regressions, then compiles the offline Python modules.
 
-
 ## Match context projection
 
 `context_projection.py` projects the normalized `map`, `game_mode`,
@@ -73,7 +72,6 @@ The feature branch CI runs this suite together with the existing dataset-audit a
 The field names are candidate normalized keys only. This component does not
 establish current Overwatch 2 retail GEP compatibility or live-use permission.
 
-
 ## Context snapshot/update reducer
 
 `context_snapshot_reducer.py` applies successive `ContextProjection` results
@@ -82,7 +80,6 @@ without inferring timestamps, ordering, or missing values. Each field reports
 or `UNKNOWN`. Value equality is separate from provenance changes; when values
 are unchanged, the newest accepted snapshot's provenance is retained. An
 abstained projection is a no-op and preserves the previous state object.
-
 
 ## Context quality / eligibility classification
 
@@ -102,3 +99,18 @@ missing values or interpreting map/mode/queue vocabulary.
 
 This classifier is an offline eligibility signal only. It does not establish
 provider compatibility, live-use permission, or production readiness.
+
+## Combat event candidate policy gate
+
+`combat_event_policy.py` classifies already-normalized `combat.kill`,
+`combat.assist`, and `combat.death` candidates. Only an explicitly
+`SELF_CONFIRMED` recipient scope can be labelled `OFFLINE_CANDIDATE`;
+`OTHER` is `EXCLUDED`, and `UNKNOWN` abstains. Unsupported event types,
+non-offline sources, unhealthy sources, and policy dispositions that do not
+explicitly remain offline also abstain.
+
+Every result carries `policy_status="LIVE_DISABLED"`. The classifier emits
+no player identity fields, does not parse provider payloads, does not establish
+that an event is true, and does not authorize haptic mapping, collection, or
+actuation. Exact source field mapping and publisher permission remain
+unresolved; this is a normalized synthetic contract only.
