@@ -367,6 +367,9 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 |---|---|---|---|---|
 | OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 | Remediate Stage 9 findings F1–F6 in the canonical synthetic eligibility envelope | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | STATE_CONSTITUTION.md; ATOMIC_READ_MAP.md; MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; OUTSTANDING_TASKS.md; Stage 3 decomposition; Stage 9 review; current canonical adapter/tests; remediation plan | PROCEED_WITH_LIMITS for synthetic-only design, tests, and implementation; no real asset or product authorization |
 
+| OW2-PTR-TASK-OW2-TEST-001-REPLAY-002 | Implement deterministic offline session-lifecycle reduction over normalized synthetic replay envelopes | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | STATE_CONSTITUTION.md; docs/SAFETY.md; MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; OUTSTANDING_TASKS.md; SHARED_AGENT_KNOWLEDGE.md; ATOMIC_READ_MAP.md; replay.py; event envelope draft; offline test plan | PROCEED_WITH_LIMITS for synthetic-only local reducer; no live provider, bridge, device, real asset, or authorization |
+
+
 ### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
 
 - **Run:** 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1; branch community-development; branch head at opening `862ea80c85a72e220ff477b4b0f48306705515ba`.
@@ -408,3 +411,19 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Reviewed before work:** YES.
 - **Stage 3 artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
 - **Next:** Stage 4 synthetic technical verification; rerun preflight if task scope, branch state, or phase changes.
+
+
+### Preflight receipt — OW2-PTR-TASK-OW2-TEST-001-REPLAY-002
+
+- **Run/turn:** Run 3 / Global Cycle 119 / Overwatch Module Cycle 118 / Turn 1; branch `community-development`; opening branch head `165157bf38e270957ad1d53b9054ecb8e360bf2d`.
+- **Task:** TASK-OW2-TEST-001-REPLAY-002 — deterministic local session-lifecycle reducer consuming only normalized synthetic replay envelopes.
+- **Foundations:** STATE_CONSTITUTION v1.3 (blob `30997c74d967e44928452b6bff6d5010cd786617`); FOUNDATIONAL_AGENT_INSTRUCTIONS v1.1; module governance v1.0; SHARED_AGENT_KNOWLEDGE blob `2d29d7153350194658297467be9362f1c6e1526d`; Atomic Read Map blob `396e6f9b7ff7964eac54d8db387843f285ed03ca`.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT — separate matching boundary plan.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT — separate exhaustive-search cap.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT to local lifecycle reduction.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate read-only script result.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching oracle.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to synthetic fixtures and local deterministic state reduction; remains active for real/private data, rights, annotation truth, training, transfer, production, and permission claims.
+- **Safety boundary:** no game/process/account/provider/network/bridge/device access; no command or actuation output; all inputs and outputs remain LOCAL_SIMULATION / OFFLINE_ONLY.
+- **Decision:** PROCEED_WITH_LIMITS for one synthetic-only reducer feature. Re-run preflight if scope expands beyond offline fixtures.
+- **Architecture:** reducer is downstream of the replay envelope and upstream of no bridge/action path. Unknown state values must degrade/abstain; sequence conflicts must not produce a confident lifecycle state.
