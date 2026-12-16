@@ -124,3 +124,17 @@ Evidence freshness and revocation are not implemented. Stage 6 explicitly deferr
 No real/private assets, images, weights, annotations, accounts, or game processes were accessed. No inference, training, Colab/GPU, live game/provider/network, bridge, device, or actuation occurred. No rights or permission is inferred.
 
 **Next bounded action:** Begin a new run for a narrowly scoped adapter-remediation task. First write a Stage 1 acceptance plan and tests-first scope for F1–F6: global predicate schema, authoritative policy/inventory binding, predicate-to-evidence result traceability, timezone-aware timestamps, UNKNOWN evidence_ref validation, and non-vacuous substitution tests. Do not modify the canonical adapter until that plan and preflight are recorded.
+
+## 8. Persistence and recursive checklist audit
+
+- Stage 7 claim-certification supplement: `OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`, blob `2c93b65d58a4e1166310891233bedd742815f755`; claim remains UNPROMOTED.
+- Stage 9 pointer/preflight: `OW2-PTR-TASK-OW2-SRC-005-STAGE9`; PROCEED_WITH_LIMITS for static review only.
+- Canonical Stage 8 adapter/tests/report were fetched from the active branch at blobs `b916448ad3eb6b409b99588e39701a8c5cdbc6ef`, `790b9d552148a99ad403da54843bb58df3e2385c`, and `0cf94a1331d2631896a96d8ca604fc22f63e9337`.
+- Stage 8 duplicate-candidate reconciliation remains recorded at blob `486505e5a132b0682829341e62a0357a8bb492f9`; duplicate files remain NOT_CANONICAL / NOT_INTEGRATED.
+- Queue, handoff, knowledge ledger, adaptation ledger, architecture audit, pointer registry, and checklist were updated additively. No canonical source file or historical record was overwritten.
+- **Recursive checklist structural scan:** 75 active rows; 23 checked; 52 open; duplicate IDs 0; orphan child IDs 0; checked parents with open descendants 0. Result PASS_WITH_OPEN_WORK. This is structural integrity only, not feature acceptance.
+- The final audit receipt is appended to the checklist as the second-to-last repository action. The complete root YAML footer update and exact fetchback are reserved as the final repository action.
+
+## 9. Final disposition
+
+Stage 9 review and structural audit are complete. Full adapter acceptance remains NOT_PASSED because F1–F6 are unresolved. TASK-OW2-SRC-005 remains OPEN; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED. No product integration or asset use is authorized.
