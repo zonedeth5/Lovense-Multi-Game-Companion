@@ -1775,3 +1775,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - A later recovery of prior conversation context established explicit user approval of the exact MatchingGraphInputBoundary plan (blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8), including the 6×6 cap, at 2026-12-16T08:39:40Z. This supersedes earlier same-cycle audit notes that reported the approval absent.
 - The correction is governance-state only. No source, test, workflow, production, provider, network, bridge, or device architecture changed.
 - Runtime, latency, memory, CI duration, and compute overhead remain NOT_MEASURED. No tests/compile/CI/benchmark run.
+
+### Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — Stage 8 candidate-002 architecture audit
+
+- **Scope:** static review of the isolated synthetic matching oracle's all_matchings path and exact combinatorial candidate-count model.
+- **Structural observation:** recursion visits each prediction once, explores an unmatched branch and admissible unused truth branches, then appends one matching at each terminal state. The output list is materialized. This supports source-to-model correspondence for the exact inspected blob only.
+- **Architecture implication:** dense complete p×t inputs yield M(p,t) possible matching outputs; the number grows rapidly. This count alone does not quantify latency, peak memory, recursion calls, or resource safety. A 6×6 cap is not certified as performant by this audit.
+- **Measured overhead:** runtime, memory, CPU, latency, CI duration, and context cost NOT_MEASURED.
+- **Disposition:** no source/test/workflow change; no runtime claim; no product/production inference. Report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2.
