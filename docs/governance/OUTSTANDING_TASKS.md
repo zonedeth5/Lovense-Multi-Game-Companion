@@ -2072,3 +2072,18 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Checklist: no acceptance checkbox changed; structural audit follows in the checklist execution record.
 - Safety: offline/documentary only; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
 - Next: Stage 6 dialectic synthesis of the minimal correction versus explicit canonicalization alternatives, keeping F8/F9 out of scope. Do not edit source until the applicable implementation stage and test-first gate.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 F7 dialectic synthesis
+
+- Owner: ChatGPT / Manual Integrated Coding Agent (MOD-OW2), continuing the user-authorized remediation-child transfer only; not a scheduled worker.
+- Claim/ownership: existing task claim continued under sign-in SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C150-T1-001; parent TASK-OW2-SRC-005 and unrelated child ownership unchanged.
+- Stage result: COMPLETE_WITH_LIMITS — design synthesis only; F7 OPEN; parent acceptance NOT_PASSED.
+- Report: modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md; commit 70b05406d8b155d6e4116b591a70a114e99d68cc.
+- Synthesis: exact built-in-string validation at EvidenceReference construction is preferred over implicit subclass canonicalization or sort-key-only projection, conditional on no documented subclass-compatibility contract. No implementation or test execution in this stage.
+- Evidence: DERIVATION + STATIC_REVIEW; source/test baseline c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 5 report fecb222fb5560779c4adee36f2fb47d25cc146ad.
+- Claim/adaptation: OW2-KNOW-028 and ADAPT-OW2-033 appended; unpromoted / proposed.
+- Checklist: no acceptance checkbox changed. Tests, compile, CI, benchmark NOT_RUN this turn.
+- Process: NO_NEW_PROCESS_ADAPTATION; overhead NOT_MEASURED.
+- Safety/rights: offline/documentary only; no live operations; rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
+- Next: Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028; keep F8/F9 excluded.
