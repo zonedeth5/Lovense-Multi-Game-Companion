@@ -1447,3 +1447,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Decision:** Preserve safely parsed partial observations as AUDIT_RECORD; require explicit typed, evidence-backed transitions to FEATURE_ELIGIBLE_RECORD, TRAIN_ELIGIBLE_RECORD, and EVAL_ELIGIBLE_RECORD. Strict fail-closed behavior applies at model-facing boundaries; audit-only records are never model-projectable.
 - **Evidence:** Stage 6 synthesis artifact; exact source artifacts listed there. No tests, CI, benchmark, Colab, GPU, dataset ingestion, training, or live operations.
 - **Next:** Stage 7 claim certification; test logical support, minimality, and falsifier decisiveness.
+
+### CANONICAL-FEATURE-IO-001 — Run 2 / Global Cycle 106 / Overwatch Module Cycle 105 / Turn 1 — Stage 7 claim certification
+
+- **Stage:** 7 of 9 COMPLETE for bounded logical certification.
+- **Artifact:** `modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md`.
+- **Claim:** OW2-KNOW-023 assessed; certified for bounded design use only after narrowing; remains UNPROMOTED. One existing claim assessed; NO_NEW_CLAIM.
+- **Key corrections:** Train/eval are purpose-specific eligibility branches, not a mandatory linear state chain. Eligibility can be revoked; transition history is append-only. Distinct nominal types are optional; enforceable consumer-boundary admission is the invariant.
+- **Adaptation:** ADAPT-OW2-028 remains PROPOSED; revised wording recorded; no implementation authorization.
+- **Evidence:** Repository static review + DERIVATION/SYNTHESIS. No tests, CI, benchmark, real data, training, or empirical transfer.
+- **Next:** Stage 8 — smallest additive design adaptation for one representative record/adapter; implementation remains separately gated.
