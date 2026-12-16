@@ -1695,3 +1695,16 @@ Pair-level acceptance is conjunctive:
 - **Disposition:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. The child has an existing parent; all active IDs are unique; no orphan child or checked parent with an open descendant. The audit does not establish test execution, implementation acceptance, rights, production readiness, or live authorization.
 - **Acceptance:** parent `OW2-TEST-003` remains open; child `OW2-TEST-003.a` remains unchecked pending later exact focused and combined regression evidence.
 - **Next:** Stage 2 of 9 — full-text research on deterministic event replay or differential testing; no code/tests during Stage 2.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C167-STAGE3-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1 — Stage 3 replay-diff formal decomposition.
+- **Scope/method:** active structural checkbox tree from file start through the line immediately before `## Per-item record`; historical per-item records and audit narratives excluded. Parsed checkbox rows and stable IDs; checked parent/child integrity and duplicates.
+- **Exact pre-audit checklist blob:** `67728339b2c8ca909c24cf90c546fcdc6551d3de`.
+- **Counts:** 48 top-level rows; 29 nested rows; 77 total; 24 checked; 53 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Task reconciliation:** `OW2-TEST-003.a` exists as an unchecked child under `OW2-TEST-003`; it remains open pending later exact focused and combined replay/lifecycle/comparator verification. Parent remains open.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This confirms checklist structure only, not implementation correctness, test execution, rights, production readiness, or live authorization.
+- **Mutation:** no acceptance checkbox changed. Stage 3 was documentation/formalization only.
+- **Next:** Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 test-only execution plan and runner/CI feasibility review; no source/test edit unless the later stage gate is satisfied.
