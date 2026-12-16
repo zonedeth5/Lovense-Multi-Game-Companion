@@ -18,3 +18,25 @@ python -m unittest -v
 - Output marks every event `LOCAL_SIMULATION`, `source_health=UNKNOWN`, and `live_use_disposition=OFFLINE_ONLY`. It cannot be used as a live provider or bridge input.
 
 No game, provider, network, account, bridge, or device is accessed.
+
+## Session lifecycle reduction
+
+`lifecycle.py` exposes `reduce_lifecycle(envelopes)`, a deterministic state-only reducer for the replay output.
+
+```powershell
+python -m unittest -v test_replay test_lifecycle
+```
+
+The reducer recognizes these synthetic source states:
+
+| Source state | Reduced session status |
+|---|---|
+| `MATCH_STARTED` | `ACTIVE` |
+| `MATCH_PAUSED` | `PAUSED` |
+| `MATCH_RESUMED` | `ACTIVE` |
+| `MATCH_ENDED` | `ENDED` |
+| `LOBBY`, `MENU` | `NOT_IN_MATCH` |
+
+It tracks map/mode/queue context without inferring session state from context alone. Unknown states, unsupported events, invalid transitions, conflicting duplicate IDs, and sequence regressions produce `DEGRADED` with diagnostic codes. Exact duplicate IDs are suppressed. A later explicit known state anchor may restore `HEALTHY`.
+
+Only `LOCAL_SIMULATION` / `OFFLINE_ONLY` Overwatch envelopes are accepted. The result is `SESSION_STATE_ONLY`; it exposes no command, bridge-intent, or device-control interface.
