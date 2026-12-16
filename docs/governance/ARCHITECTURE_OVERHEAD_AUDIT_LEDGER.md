@@ -2012,3 +2012,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture disposition:** minimal boundary correction; no architectural expansion justified. F7 remains open pending permutation-invariance coverage audit; F8/F9 excluded.
 - **Safety:** synthetic/offline only; bridge/device boundary not entered; rights UNKNOWN / DEFERRED; no live or production evidence.
 - **Next:** audit permutation-invariance coverage in the existing exact-revision test suite; add only a missing test if necessary.
+
+
+### Run 6 / Global Cycle 162 / Overwatch Module Cycle 161 / Turn 1 — F7 combined permutation verification audit
+
+- **Pipeline reviewed:** synthetic request construction → exact nested-record/scalar revalidation → atomic predicate evaluation → evidence canonicalization → digest/returned evaluations. Bridge boundary not entered.
+- **Observed:** exact test-only commit 34670239383d9abd6032a57e19e64a0efa2c7a96 passed Actions runs 49792197864 (57 targeted tests + compile) and 49792191004 (v1 40/40, v2 45/45 + compile). Combined multi-axis permutation regression is present in both raw logs.
+- **Static architecture finding:** existing single-pass evaluation/canonicalization pipeline remains; no new component, dependency, copy/snapshot layer, middleware, queue, or transport. Exact nested types and sort-key strings are checked before sort-key reads.
+- **Residual boundary:** arbitrary same-process code, concurrent mutation, and unrestricted low-level mutation of exact built-in records remain outside the authorized F7 threat claim; no broader guarantee inferred.
+- **Measured overhead:** CI test durations are not product runtime benchmarks. Runtime latency, CPU, memory, allocation, I/O, synchronization, package size, and benchmark overhead remain NOT_MEASURED.
+- **Next:** Stage 9 recursive audit; no architecture expansion unless a separately authorized, evidence-backed requirement emerges.
