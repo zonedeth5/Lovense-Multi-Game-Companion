@@ -1522,3 +1522,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Task status:** CLAIMED / IN_PROGRESS; Stage 5 closed, parent task remains OPEN.
 - **Limits:** no code changes, tests, CI, data acquisition, private data, training, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Stage 6 — dialectic synthesis and minimal remediation plan.
+
+
+### TASK-OW2-SRC-005 progress — Run 2 / Global Cycle 112 / Overwatch Module Cycle 111 / Turn 1
+- **Stage:** 6 of 9 — dialectic synthesis; design decision COMPLETE.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; commit `62e8a66d75d733377c2c2d9b46cb1a887225ccba`; exact fetchback verified.
+- **Decision:** retain pure three-valued primitive and build a separate typed purpose/component/asset-revision-bound synthetic adapter. No rights or operational authorization engine.
+- **Remediation:** primitive input hardening; typed envelope; evidence-backed NOT_APPLICABLE; exact scope/provenance binding; adversarial tests; independent authorization boundary.
+- **Status:** parent task OPEN; design decision complete; implementation not started. No code/test execution in this stage.
+- **Next:** Stage 7 — tests-first implementation of primitive hardening and first typed synthetic envelope.
