@@ -109,6 +109,15 @@ class SessionTimelineTests(unittest.TestCase):
         self.assertEqual(result.reason, "UNSUPPORTED_EVENT_TYPE")
         self.assertEqual(result.entries, ())
 
+    def test_duplicate_event_id_across_event_types_rejects_batch(self):
+        result = build_session_timeline([
+            event(1, "same-id", "match.started", round_id=None),
+            event(2, "same-id", "round.started"),
+        ])
+        self.assertEqual(result.disposition, "REJECTED")
+        self.assertEqual(result.reason, "DUPLICATE_EVENT_ID_IN_BATCH")
+        self.assertEqual(result.entries, ())
+
     def test_input_events_are_not_mutated(self):
         original = event(1, "e1", "match.started", round_id=None)
         before = dict(original)
