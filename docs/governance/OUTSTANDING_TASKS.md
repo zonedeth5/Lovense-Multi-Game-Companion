@@ -1727,3 +1727,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **No tests/code:** no implementation, tests, resolver, registry, keys, or product integration created in Stage 6.
 - **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Next:** Stage 7 claim certification; no implementation.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 124 / Overwatch Module Cycle 123 / Turn 1 — Stage 7 result
+
+- **Status:** STAGE_7_CLAIM_CERTIFICATION_COMPLETE; NO_NEW_SCIENTIFIC_CLAIM; ACCEPTANCE_NOT_PASSED; parent TASK-OW2-SRC-005 remains OPEN.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `d933e3980da689d6257c3a54471477e0c64da977`; exact fetchback verified.
+- **Certification:** OW2-KNOW-025 remains certified only for strong-Kleene logic semantics and UNPROMOTED. Correct its scope: seven predicate types, n(m)=5+2m instances; content aggregate T is not operational authorization. GK-001/002 are external-standard distinctions/analogies; GK-003/004 are derivations; GK-005 is a user decision; GK-006 is a synthetic-interface observation.
+- **F1/F2:** OPEN; specified but not implemented. **F3:** EXTERNALLY_BLOCKED; host trust owner, registry/bootstrap, resolver, inventory producer/attester and source-owner authority remain unidentified; trust states U. **F4/F5:** structural checks previously pass; freshness/truth not established. **F6:** targeted non-vacuous mutation/permutation tests exist; not rerun in Stage 7.
+- **Promotion:** NOT_MET. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No promoted-claims entry added.
+- **Execution:** no tests/code/resolver/registry/keys/assets/live systems in Stage 7; full CI NOT_RUN; rights and permission UNKNOWN.
+- **Next:** Stage 8 of 9 — offline/synthetic architecture adaptation, tests-first, F1/F2 and explicit U trust behavior only; no production trust claim or authorization.
