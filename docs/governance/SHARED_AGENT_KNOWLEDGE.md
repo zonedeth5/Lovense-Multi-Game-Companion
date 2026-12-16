@@ -114,3 +114,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Exact evidence:** RED commit 95a24d2b031ce8c532751dedb4eb8614e41696d7 failed the new regression with the expected “ValueError not raised” assertion. GREEN source-fix commit 643cc9472ff1a166d92aeb66b2477becbd393b9c passed Actions runs 49769116338 (50 targeted tests + compile) and 49769116346 (40 v1 tests + 38 v2 tests + compile); both used CPython 3.12.16. Source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377.
 - **Evidence class/status:** OBSERVATION from exact repository CI logs + DEFINITION/DERIVATION for the narrowed accepted comparator domain. SYNTHETIC/OFFLINE; no empirical game evidence. GK-008's comparator-gap finding is mitigated within this Python adapter contract; F7 remains subject to Stage 5 adversarial review and full remediation acceptance.
 - **Limitations:** The two workflows cover the adapter's v1/v2 targeted compatibility tests, not the entire repository. Cross-version/platform behavior, cross-language collation/Unicode normalization, benchmark/performance, rights, production, and live use remain unverified. No promotion.
+
+
+### GK-009 — Comparator validation must cover every field in every canonical sort key
+
+- Date/source: 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 5, OW2-KNOW-027.
+- Scope: Python canonical sorting of typed evidence and evaluation records.
+- Claim: Hardening one sort-key field does not establish a fixed comparator domain for the entire key. Every caller-controlled field included in a sort key must be validated or converted under an explicit compatibility contract. In the OW2 v2 adapter, EvidenceReference.status still uses isinstance(str) and is included in _evidence_sort_key, so a comparison-overriding str subclass remains admissible despite exact-type checks on other text fields.
+- Evidence: STATIC_REVIEW + DERIVATION; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 5 report commit c9c85b720495295606a61287d352594b755023b4.
+- Status: SUPPORTED as a static counterexample; not executed as a test/exploit and not a production claim. F7 remains open for the residual field.
+- Limitations: The observation concerns one synthetic Python adapter; no runtime behavior, rights, authorization, or live-game conclusion.
+- Falsifier/review trigger: A validated boundary for every sort-key field plus exact-revision adversarial tests and fetchback would close this gap. Re-audit when sort-key composition changes.
