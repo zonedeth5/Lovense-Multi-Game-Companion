@@ -1233,3 +1233,11 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness or task acceptance.
 - **Stage 6:** design synthesis complete; GK-005 hybrid selected as architecture direction; F3 remains externally blocked; no implementation or tests.
 - **Next:** Stage 7 claim certification of remediation design and evidence boundaries; no implementation.
+
+### Per-item status reconciliation — TASK-OW2-SRC-005-REMEDIATION-001 Stage 7
+
+- **Status:** DONE_LOCALLY — claim-certification record created and exact Git fetchback verified; no implementation.
+- **Artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `d933e3980da689d6257c3a54471477e0c64da977`.
+- **Certification:** NO_NEW_SCIENTIFIC_CLAIM. OW2-KNOW-025 certified only for strong-Kleene logic semantics, with seven-type / n(m)=5+2m scope and no authorization implication; remains UNPROMOTED. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Open findings:** F1/F2 OPEN; F3 EXTERNALLY_BLOCKED; F4/F5 structural checks previously pass but freshness/truth remain unverified; F6 targeted mutation/permutation checks present. No tests run in Stage 7.
+- **Next:** Stage 8 offline/synthetic architecture adaptation, tests-first; no production trust owner, registry, resolver, keys or authorization inferred.
