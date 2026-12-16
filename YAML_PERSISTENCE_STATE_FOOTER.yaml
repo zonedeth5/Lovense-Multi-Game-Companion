@@ -7911,3 +7911,21 @@ yaml_persistence_state_footer:
         turn: 2
         stage: "4 of 9 — continue test-first verification"
         action: "Acquire authorized repository execution environment; run focused custom-str-subclass regression RED before any source edit."
+
+  final_readback_run5_cycle147:
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "5781f6e007671756b0832044a34c06579751c924"
+      blob: "c61b69eae02028cfbe0a9da5eaa8703867ddeade"
+      status: "FETCHBACK_VERIFIED; 75 rows; 23 checked; 52 open; zero missing/duplicate/orphan IDs"
+    architecture_audit:
+      path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      commit: "37021ccc13b94b0d5d5950360f5c3b3900d94f98"
+      blob: "fcac8145eee2cf50f778bf210be294fdaeb01f06"
+      status: "FETCHBACK_VERIFIED"
+    sign_in_register:
+      path: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
+      commit: "e025a13167b62011074f5d18117838bd77a05296"
+      blob: "0ae709d8f0bcfcbcc5fb77af8bb112b4b954192e"
+      status: "SIGN_OUT_FETCHBACK_VERIFIED"
+    yaml_validation: "STRUCTURAL_SINGLE_ROOT_CHECK_PASS; INDEPENDENT_YAML_1_2_PARSER_NOT_RUN"
