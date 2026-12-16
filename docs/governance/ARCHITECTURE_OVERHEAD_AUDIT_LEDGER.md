@@ -2143,3 +2143,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/counterexamples:** virtual seeks can contend; physical segments can drift to keyframes or reset local timestamps; stale leases/duplicate deliveries can create conflicting results; API-based cross-owner indexing may be policy-incompatible. Preserve both virtual and physical chunking candidates until comparable evidence exists.
 - **Measured:** storage amplification, throughput, p50/p95 latency, CPU/GPU/RAM, disk I/O, cache churn, retry/recovery time, queue bottlenecks and reviewer time all NOT_MEASURED.
 - **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; design-only; no fork, vote or merge. Stage 3 should formalize contracts and measurement plan.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE3-BATCH2 — transfer and clip extraction repository scan
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 176 / Overwatch Module Cycle 175 / Turn 1.
+- **Task/report:** TASK-OW2-VIDEO-INGEST-001; Stage 3 batch 2 report commit dcea64f5370634efbe9a2689b3f7ee5c089557cb; report blob d3a602ad4263b11401b8ad21d599472782e5a533.
+- **Pipeline reviewed:** authorized source intake → transfer/resume → immutable source file → PTS/timebase inventory → clip/segment extraction → worker scheduling.
+- **Static findings:** (1) aria2 exposes both cross-file concurrency and per-file range concurrency, plus resumable control/session state; this could add downloader configuration complexity and may be ineffective where HTTP range requests are unsupported or server limits dominate. (2) FFmpeg segment muxer can produce multiple files and a segment manifest in one pass; stream-copy avoids transcoding but keyframe boundaries and container constraints can shift/limit cuts. (3) PySceneDetect's inspected default splitter starts a separate FFmpeg process per scene and re-encodes; this adds process and encoding work rather than proving a faster chopping path.
+- **Architecture choice:** NONE ADOPTED. aria2 and FFmpeg remain benchmark candidates only; PySceneDetect rejected for this adaptation filter. Existing metadata-first selective acquisition remains unbenchmarked.
+- **Measured vs inferred:** no measured throughput, process startup cost, CPU/GPU utilization, storage amplification, I/O contention, retry overhead, or time-to-first-usable-clip. Potential reduction in repeated encoding and potential transfer speedups are hypotheses, not results.
+- **Complexity/overhead:** aria2 adds an external downloader and its concurrency/recovery configuration; FFmpeg segment mode adds a segment manifest and keyframe/timebase validation; no new canonical service, queue, dependency, worker, or runtime hop proposed.
+- **Safety/policy:** OW2-BLK-006 active; static public source inspection only; no media/data acquisition, tests, compilation, CI, benchmark, runtime or rights determination.
+- **Next measurement:** on an authorized local fixture and compliant HTTP test object, compare sequential vs aria2 bounded parallel/resume; compare per-clip re-encode vs one-pass FFmpeg segment stream-copy. Capture raw timings, bytes, CPU, disk writes, segment boundary error, output integrity, retries and restart recovery. No execution authorized by this audit entry.
