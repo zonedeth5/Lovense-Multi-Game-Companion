@@ -87,11 +87,14 @@ class LogTailer:
         if size == self.offset:
             return []
         events: list[WorkshopEvent] = []
-        # Standard Python open() on Windows uses _SH_DENYNO (shared read/write/delete).
-        with self.path.open("r", encoding="utf-8", errors="replace") as fh:
-            fh.seek(self.offset)
-            chunk = fh.read()
-            self.offset = fh.tell()
+        try:
+            with self.path.open("r", encoding="utf-8", errors="replace") as fh:
+                fh.seek(self.offset)
+                chunk = fh.read()
+                self.offset = fh.tell()
+        except PermissionError:
+            # Overwatch.exe may hold an exclusive file lock while running on Windows.
+            return []
         for line in chunk.splitlines():
             ev = parse_inspector_line(line)
             if ev is not None:
