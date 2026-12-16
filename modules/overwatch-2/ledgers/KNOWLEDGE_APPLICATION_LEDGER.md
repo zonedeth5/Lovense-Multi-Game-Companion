@@ -902,3 +902,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Execution:** NOT_RUN. Actions lookup returned no workflow runs; no local repository execution surface was available. Expected RED is NOT_ESTABLISHED. No source fix, v2/v1 suite, compile, CI, benchmark, or runtime.
 - **Status:** OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, UNPROMOTED. ADAPT-OW2-033 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. F7 acceptance OPEN.
 - **Next:** execute the exact focused regression and observe the expected RED before source changes.
+
+
+### Run 6 / Global Cycle 157 / Stage 8 F7 exact RED and minimal source correction — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 only.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This is the authorized implementation of the existing OW2-KNOW-028 / ADAPT-OW2-033 design; it adds no new scientific proposition.
+- **RED evidence:** GitHub Actions runs 49785459950 and 49785459954 on test commit f29c531707f9aaa44ecbf07733dff50cafb55853. The focused test failed as expected with `ValueError not raised`; v1 compatibility passed 40 tests in run 49785459954; v2 failed one regression (39 tests in that job). Raw logs fetched and inspected.
+- **Source correction:** exact-type check `type(self.status) is str` replaces permissive `isinstance`; source commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; blob 94fa0b94173fb795d77b5697818ca00fd0be5576; fetched back.
+- **GREEN:** NOT_RUN / NOT_VERIFIED. Two push-workflow lookups for the fix commit returned no runs. No claim of acceptance.
+- **Claim state:** OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted. ADAPT-OW2-033 remains PROPOSED / NOT_PROMOTED pending complete verification. F7 acceptance OPEN.
+- **Limits:** no F8/F9, real assets, rights determination, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** inspect exact-fix-commit Actions once a run exists; require focused regression, v2, v1 compatibility, and compile to pass.
