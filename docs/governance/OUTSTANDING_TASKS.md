@@ -2058,3 +2058,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Checklist:** no state mutation; structural count remains 75 rows / 23 checked / 52 open / 0 missing / 0 duplicate / 0 orphan.
 - **Claim/promotion:** NO_NEW_SCIENTIFIC_CLAIM; no promotion.
 - **Next:** Stage 5 adversarial review of the F7 implementation/test boundary and residual comparator-key paths. Keep F8/F9 outside scope.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Stage 5 F7 adversarial review
+
+- Owner: ChatGPT / Manual Integrated Coding Agent (MOD-OW2); manual continuation, not a scheduled worker. Existing user-authorized remediation-child transfer remains in force; parent TASK-OW2-SRC-005 and unrelated child ownership unchanged.
+- Stage result: INCOMPLETE_WITH_FALSIFYING_COUNTEREXAMPLE. F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- Exact artifacts: source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 5 report commit c9c85b720495295606a61287d352594b755023b4.
+- Finding: _required_text now enforces exact built-in str for ordinary text/key fields, but EvidenceReference.status still uses isinstance(self.status, str) and is included in _evidence_sort_key. A str subclass with allowed equality/hash semantics and custom __lt__ can therefore remain in a canonical sort key. Current regression covers component_id only, not status.
+- Evidence: STATIC_REVIEW + DERIVATION. No exploit script, repository tests, compile, CI, benchmark, or runtime executed this turn. Stage 4 targeted CI remains valid only for the earlier covered cases.
+- Blocker preflight: OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 resolved; latest pointer description discrepancy remains documentary. For this synthetic-only F7 review, BLK-006 remains an external gate and does not block the bounded static review; no blocker status changed. BLK-001/002/003/004/005 were not changed or closed by this turn.
+- Adaptation: OW2-KNOW-027 / ADAPT-OW2-032; proposed exact built-in-string validation for status plus focused regression. NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- Checklist: no acceptance checkbox changed; structural audit follows in the checklist execution record.
+- Safety: offline/documentary only; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
+- Next: Stage 6 dialectic synthesis of the minimal correction versus explicit canonicalization alternatives, keeping F8/F9 out of scope. Do not edit source until the applicable implementation stage and test-first gate.
