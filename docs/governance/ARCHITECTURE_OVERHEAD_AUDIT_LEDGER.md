@@ -2111,3 +2111,9 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/counterexamples:** virtual chunks may be poor when source files are on slow/remote media or workers repeatedly seek non-local intervals; physical chunking may improve throughput but multiply storage. A centralized queue may become a bottleneck; per-loop queues increase coordination and duplication. Retain both candidates until comparable measurements exist.
 - **Disposition:** NO_RUNTIME_ARCHITECTURE_CHANGE. Create design and measurement tasks; no implementation choice promoted.
 - **Next:** Stage 2 orthogonal research; evaluate video segmentation and distributed work-queue concepts against the project's provenance and failure-recovery requirements.
+
+ 
+### ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE1 — counter reconciliation
+
+- Effective turn: Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. The earlier 171/170 label collided with a concurrent Run 6 / Stage 7 global-cycle record; preserve it as historical metadata only.
+- No architecture finding or measurement status changes.
