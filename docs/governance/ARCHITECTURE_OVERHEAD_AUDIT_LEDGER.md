@@ -1553,3 +1553,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. CI wall time is not a runtime benchmark; no memory, latency, throughput, storage, maintenance-time, or production overhead baseline was measured.
 - **Process deviation:** Supplemental test/workflow writes occurred before the Stage 5 read receipt/preflight; the deviation is documented and artifacts are preserved as noncanonical.
 - **Claim:** NO_NEW_CLAIM. No process adaptation promoted.
+
+## Architecture overhead audit — Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 6
+
+- **Scope:** Static architecture comparison of four policy/inventory trust-boundary options; no code/runtime change.
+- **Selected direction:** hybrid package-owned immutable baseline + host-resolved concrete policy instances, with separately resolved inventory provenance/completeness and pure primitive + typed adapter.
+- **Static complexity delta:** introduces conceptual package-schema, resolver, policy-manifest, inventory-manifest/attestation, and atomic-result boundaries. It adds maintenance/version coordination and a host trust configuration dependency. This is a design-level inference, not measured runtime overhead.
+- **Risk reduction rationale:** removes caller-controlled policy as an authority source; prevents mandatory predicate weakening; makes missing trust inputs explicitly U; preserves evidence mapping and independent aggregation.
+- **Residual risk:** host trust owner, registry/bootstrap, resolver, inventory producer/attester, source-owner authority, signing/rotation/freshness rules, and package update trust remain unidentified. A trusted signature does not establish rights or inventory truth.
+- **Measured overhead:** NOT_MEASURED. No benchmark, memory, latency, throughput, storage, power, or maintenance-time measurement was performed.
+- **Execution:** no code/tests/resolver/registry/keys or network dependency added. No real assets/live game/provider/account/bridge/device accessed.
+- **Claim:** NO_NEW_SCIENTIFIC_CLAIM; no adaptation promoted.
