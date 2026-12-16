@@ -2370,3 +2370,15 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claim/adaptation:** OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted. ADAPT-OW2-033 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. F7 acceptance OPEN / NOT_PASSED.
 - **Safety:** offline synthetic only. No real/private assets, training, live game/provider/account/network, bridge, device, or actuation. F8/F9 untouched.
 - **Next bounded action:** execute the focused status-subclass regression against commit `f29c531707f9aaa44ecbf07733dff50cafb55853` and observe the expected RED. No source edits before that observation.
+
+
+## Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — F7 execution retry
+
+- **User direction:** “go ahead” — continue the previously approved F7-only RED execution step.
+- **Attempt:** read-only local clone of `zonedeth5/Lovense-Multi-Game-Companion`, then checkout exact test-only commit `f29c531707f9aaa44ecbf07733dff50cafb55853`.
+- **Result:** container could not resolve `github.com`; clone failed before creating a repository checkout. No local test execution occurred.
+- **Actions:** exact push commit lookup previously returned no workflow runs. The available GitHub connector has no workflow-dispatch or shell execution action. No workflow was added because it would expand the approved two-file F7 scope.
+- **Exact verified blobs:** source `c71dc36ed431f707ed11b880d68f2739fe856cc7`; test `c598ce213337bf76b059036bc0511cf33e097668`.
+- **Gate:** focused RED NOT_RUN / NOT_ESTABLISHED; source remains unchanged. No v2/v1 suites, compile, CI, benchmark, or runtime. Do not implement until expected RED is observed.
+- **Safety:** F7 only, offline synthetic; F8/F9 and real/private assets, live game/provider/account/network, bridge, device, and actuation remain excluded.
+- **Next:** obtain a permitted runner with repository access, execute the exact test revision, preserve raw command/output/exit status, and only then proceed.
