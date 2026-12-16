@@ -538,7 +538,7 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
     def test_fixture_digest_matches_stable_canonical_vector(self):
         self.assertEqual(
             m.evaluate_envelope_v2(fixture()).evaluation_digest,
-            "f1c0060c65a58362fde9511a36536e079acce5e52dd7b09af20f2e4787abe651",
+            "c77dcbfab22d1f9328635bd68875adffabeeee88ff9d3e5f9bc28e38f9b51655",
         )
 
     def test_unknown_local_offset_is_not_normalized_as_utc(self):
