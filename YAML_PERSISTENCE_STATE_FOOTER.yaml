@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 168
+  cycle: 169
   turn: "1"
-  current_step: "Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 test-only execution plan and runner feasibility review; plan complete, execution blocked; no source/test changes"
-  status: "RUN6_STAGE4_PLAN_COMPLETE_EXECUTION_BLOCKED; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; NO_SOURCE_OR_TEST_CHANGES; TESTS_COMPILE_CLI_CI_NOT_RUN; STAGE5_NEXT"
+  current_step: "Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1 — Stage 5 adversarial review of replay-diff relations and accepted-input boundary; complete with domain limits; no source/test changes"
+  status: "RUN6_STAGE5_COMPLETE_WITH_DOMAIN_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; FOUR_RELATIONS_RETAINED_WITH_RESTRICTED_JSON_PRECONDITIONS; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; CHECKLIST_AUDIT_INCONCLUSIVE; STAGE6_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,19 +28,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 4
-    current_stage_title: "Stage 4 — test-only execution plan and runner/CI feasibility review"
-    stage_status: "STAGE4_PLAN_COMPLETE; EXECUTION_BLOCKED_NO_RUNNER_OR_MATCHING_CI; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI"
-    stage_position: "4 of 9"
+    current_stage: 5
+    current_stage_title: "Stage 5 — adversarial review of metamorphic relations and accepted-input boundary"
+    stage_status: "STAGE5_COMPLETE_WITH_DOMAIN_LIMITS; MR1_TO_MR4_CONDITIONAL_ON_RESTRICTED_JSON_DOMAIN; DIRECT_CALL_DOMAIN_UNDER_SPECIFIED; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI"
+    stage_position: "5 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 5
-    next_stage_title: "Stage 5 — adversarial review of metamorphic relations and accepted-input boundary"
+    next_stage: 6
+    next_stage_title: "Stage 6 — reconcile strict JSON-domain contract with feature acceptance and prioritize minimal tests"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one synthetic offline replay-diff feature; Stage 4 execution plan complete but exact-revision runner unavailable"
-    claim_status: "OW2-KNOW-031 UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
-    claim_record: "OW2-KNOW-031 — four conditional comparator metamorphic laws; not tested or promoted; direct-call event_id str-subclass boundary flagged for Stage 5 challenge"
+    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic replay comparator; Stage 5 formal relations retained conditionally; direct-call accepted domain requires contract decision; runner unavailable"
+    claim_status: "OW2-KNOW-031 UNPROMOTED/NOT_TESTED; OW2-KNOW-032 DERIVATION_PLUS_STATIC_REVIEW/UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/ADVERSARIALLY_REFINED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
+    claim_record: "OW2-KNOW-032 — metamorphic laws require a restricted JSON-safe accepted domain; current isinstance checks and shallow payload validation do not enforce it; static only, no reproduction"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -9920,8 +9920,8 @@ run6_stage3_compliance:
     global_cycle: 168
     module_cycle: 167
     turn: 1
-    stage: "5 of 9"
-    action: "Adversarially review MR-1..MR-4 preconditions and the direct-call event_id str-subclass boundary, including ordering and serialization counterexamples; no source/test edits."
+    stage: "6 of 9"
+    action: "Reconcile the proposed strict JSON-safe input domain with existing feature acceptance and prioritize the minimal useful test set; preserve runner blocker and make no source/test changes."
 
 manual_turn_run6_global_cycle_167_ow2_stage3:
   run: 6
@@ -10087,3 +10087,132 @@ manual_turn_run6_global_cycle_168_ow2_stage4:
     turn: 1
     stage: "5 of 9"
     action: "Adversarially review MR-1..MR-4 preconditions and the direct-call event_id str-subclass boundary, including ordering and serialization counterexamples; no source/test edits."
+
+
+run6_stage5_compliance:
+  run: 6
+  global_cycle: 169
+  module_cycle: 168
+  turn: 1
+  stage: "5 of 9 — adversarial review of metamorphic relations and accepted-input boundary"
+  task: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a"
+  opening_head: "68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  sign_in_commit: "a055a660674f9ce4414d7d48674c246ebd8ca9bf"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  sign_out_commit: "5021c8d13b8ce580626b33dcd8df4482a7dda6c1"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md"
+    commit: "8dcc427b58c12a1c498e2fea03b85dae765bf5ea"
+    blob: "2a0cfd0a824aeb0435ccc61254f5434808199b14"
+    fetched_back: true
+  exact_sources:
+    comparator_blob: "5ceee9033973ed8f0cb54c231999e13dea294d27"
+    focused_tests_blob: "6658e19af610c31c38ab006488430dacaff17606"
+  formal_review:
+    MR1: "RETAINED; non-empty identity candidate; restricted-domain preconditions"
+    MR2: "RETAINED; exact direction reversal mapping; highest-priority independent relation"
+    MR3: "RETAINED; shared extension requires IDs disjoint from both original ID sets; sorted unchanged-ID union"
+    MR4: "RETAINED_NARROWED; mutation must change compact sorted-key JSON representation; exact snapshots and sequence mutation recommended"
+    existing_array_order_test: "ALREADY_PRESENT; distinct from semantic sequence mutation"
+  accepted_domain:
+    current_api: "isinstance list/dict/str; shallow payload dict validation; recursive JSON safety not enforced"
+    static_hazards: "str/list/dict subclasses; mixed nested mapping keys; custom objects; cycles; non-finite floats; Python json.loads accepts NaN/Infinity by default"
+    proposed_domain: "exact built-in list/dict/str; recursive JSON-safe values; string keys; finite floats; no cycles/custom objects; unique IDs; stable inputs"
+    event_id_policy: "opaque exact strings; no case/Unicode/whitespace normalization beyond rejecting whitespace-only IDs"
+    status: "PROPOSED_CONTRACT_ONLY; NOT_IMPLEMENTED; NO_DYNAMIC_REPRODUCTION"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    dynamic_reproduction: "NOT_RUN"
+    tests: "NOT_RUN"
+    compile: "NOT_RUN"
+    cli: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    source_changes: "NONE"
+    test_changes: "NONE"
+    workflow_schema_dependency_changes: "NONE"
+    checklist_acceptance_changes: "NONE"
+  claims:
+    OW2_KNOW_031: "UNPROMOTED / NOT_TESTED"
+    OW2_KNOW_032: "DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED"
+    ADAPT_OW2_035: "PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  runner:
+    exact_revision_execution: "BLOCKED; Stage 4 findings unchanged"
+  checklist_audit:
+    source_blob: "4b86f11213cfad66443d0cb41920d24d7dce781b"
+    parsed_checkbox_rows: 125
+    checked: 52
+    open: 73
+    unique_ids_parsed: 86
+    duplicate_candidates: "18 repeated identifiers under parser; requires dedicated review; no checklist edits; audit INCONCLUSIVE"
+    target_OW2_TEST_003_a: "OPEN / UNCHECKED"
+  architecture:
+    runtime_change: "NONE"
+    validation_traversal_cost: "NOT_MEASURED"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 170
+    module_cycle: 169
+    turn: 1
+    stage: "6 of 9"
+    action: "Reconcile the proposed strict JSON-safe input domain with existing feature acceptance and prioritize the minimal useful test set; preserve runner blocker and make no source/test changes."
+
+manual_turn_run6_global_cycle_169_ow2_stage5:
+  run: 6
+  global_cycle: 169
+  module: "Overwatch 2"
+  module_cycle: 168
+  turn: 1
+  stage: "5 of 9 — adversarial review of metamorphic relations and accepted-input boundary"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md"
+    commit: "8dcc427b58c12a1c498e2fea03b85dae765bf5ea"
+    blob: "2a0cfd0a824aeb0435ccc61254f5434808199b14"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    source_test_execution: "NOT_RUN"
+    compile_cli_ci_benchmark_runtime: "NOT_RUN"
+    no_code_or_test_changes: true
+  claims:
+    new_claim: "OW2-KNOW-032; UNPROMOTED / NOT_TESTED"
+    prior_claim: "OW2-KNOW-031; UNPROMOTED / NOT_TESTED"
+    adaptation: "ADAPT-OW2-035; PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  checklist_audit:
+    status: "INCONCLUSIVE"
+    rows: 125
+    checked: 52
+    open: 73
+    repeated_identifier_candidates: 18
+    target: "OW2-TEST-003.a OPEN"
+  architecture:
+    change: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    offline_synthetic_only: true
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 170
+    module_cycle: 169
+    turn: 1
+    stage: "6 of 9"
+    action: "Reconcile the proposed strict JSON-safe input domain with existing feature acceptance and prioritize the minimal useful test set; preserve runner blocker and make no source/test changes."
