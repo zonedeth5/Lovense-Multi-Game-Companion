@@ -958,3 +958,21 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - Initial preflight receipt used Global Cycle 171 / Module Cycle 170 while a concurrent Run 6 / Stage 7 turn occupied Global Cycle 171.
 - Effective task initialization: Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. Original receipt and blocker dispositions remain unchanged; only the counter labels are superseded.
 - Current blocker decision remains PROCEED_WITH_LIMITS for documentation/metadata-only research and offline synthetic design; HOLD unauthorized media acquisition and all real-data/production/live claims.
+
+
+### Stage 8 issue-scoped blocker preflight — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1; Stage 8 of 9. Sign-in: SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE172-TURN1-001; sign-in commit 50d0020c7807e45a65beeb041262bb5c239d2b18.
+- **Issue / pointer:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001; mapping unchanged.
+- **Current blocker register:** blob f36c4d9ab77447b35dcab0694f5cde58759436a7.
+  - OW2-BLK-001 — RESOLVED; NOT_RELEVANT.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT to comparator test-architecture proposal.
+  - OW2-BLK-003 — RESOLVED; NOT_RELEVANT.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT; no read-only script evidence claimed.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; RELATED_NOT_BLOCKING for static/test-architecture proposal; it blocks execution and verification claims. Separate replay-diff Stage 4 runner-feasibility blocker remains unresolved.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to offline synthetic proposal, but remains active for rights, truth, real/private data, training, transfer, production, and live use.
+  - OW2-BLK-007 — RESOLVED for its exact F7 scope; NOT_RELEVANT.
+- **Freshness:** blocker register, pointer registry, checklist, queue, handoff and Stage 7 report were fetched from current community-development branch in this turn. No blocker status changed.
+- **Decision:** PROCEED_WITH_LIMITS for one documentary/test-architecture adaptation proposal only; HOLD source/test edits, execution, production/live inference, and all external-evidence claims.
+- **Permitted scope:** preserve pure comparator boundary; propose only test-layer organization within previously synthesized P0 scope. No code, test, workflow, dependency, schema, or acceptance-checkbox mutation.
+- **Reviewed before substantive work:** YES.
