@@ -110,6 +110,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 |---|---|---|---|---|---|
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 | TASK-OW2-SRC-005-REMEDIATION-001 | IN_PROGRESS | VERIFIED | DERIVATION | Stage 1 remediation plan recorded; no code/test changes; F1/F2 open, F3 external trust boundary, F4/F5 current fixes need re-verification, F6 test quality needs closure | Stage 2 trusted policy/inventory provenance research |
+| TASK-OW2-TEST-001-REPLAY-001 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only CLI replay implemented; 9/9 unit tests, CLI fixture output, and py_compile pass; exact Git blobs match tested local files | Next: deterministic session lifecycle reducer; full TASK-OW2-TEST-001 remains blocked on its stated contract dependency |
 
 
 - [x] OW2-CLAIM-004 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-042; OW2-LIT-004; ADAPT-OW2-004. Venue and peer-review status recorded separately from arXiv version facts. Adaptation remains PROPOSED / NOT_PROMOTED.
@@ -1134,3 +1135,11 @@ Pair-level acceptance is conjunctive:
 - **Evidence:** DEFINITION + DERIVATION; no tests, implementation, assets, or live operations in this stage.
 - **Status:** F1/F2 specified but not implemented/verified; F4/F5 exact-blob verification pending; F6 test replacement pending; parent TASK-OW2-SRC-005 remains OPEN.
 - **Next:** Stage 4 synthetic verification only; no real assets or product integration.
+
+
+### Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 — TASK-OW2-TEST-001-REPLAY-001
+- [x] Added deterministic offline synthetic fixture replay CLI and example fixture.
+- [x] Added 9 unit tests covering normalization, sequence order, exact duplicate suppression, conflicting duplicate rejection, sequence regression, unsupported event types, malformed event-type types, timezone-aware timestamps, payload allowlisting, and game-profile isolation.
+- [x] Verified test-first failures before implementation for missing replay module and malformed non-string event type.
+- [x] Verified exact fetched-back Git blob hashes against local test inputs; 9/9 tests pass, CLI emits two OFFLINE_ONLY envelopes, and py_compile exits 0.
+- Scope remains offline only; this does not complete the full provider/bridge test harness.
