@@ -245,5 +245,15 @@ class TypedEnvelopeContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.PredicateRecord("license", "T", evidence_ref=revoked)
 
+    def test_unknown_applicability_rejects_untyped_evidence_reference(self):
+        m = self.require_adapter()
+        with self.assertRaises(ValueError):
+            m.PredicateRecord("license", "U", applicability="UNKNOWN", evidence_ref="not-an-evidence-reference")
+
+    def test_evaluation_timestamp_requires_explicit_timezone(self):
+        m = self.require_adapter()
+        with self.assertRaises(ValueError):
+            m.replace(self.valid_fixture()[1], evaluated_at="2026-12-16T00:02:00")
+
 if __name__ == "__main__":
     unittest.main()
