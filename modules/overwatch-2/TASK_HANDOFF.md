@@ -1980,3 +1980,23 @@ User selects the remediation approach. After selection, write the short design d
 - **Claim/process:** NO_NEW_SCIENTIFIC_CLAIM; NO_NEW_PROCESS_ADAPTATION. Architecture overhead measured NOT_MEASURED.
 - **Disposition:** Stage 5 review complete; task acceptance not passed. F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; v1 untouched.
 - **Next bounded action:** Stage 6 dialectic synthesis of the four unresolved engineering choices: UTC boundary contract, F11 regression design, supported Python version policy, and Stage 4 artifact lineage. No implementation until synthesis/approval gates are met.
+
+
+## Run 4 / Global Cycle 138 / Overwatch Module Cycle 137 / Turn 1 — Stage 6 dialectic synthesis
+
+### Stage disposition
+- Stage 6 complete: competing approaches for UTC boundary behavior, multi-reference ordering regression, Python support policy, artifact lineage, and result serialization scope compared.
+- Canonical report: `research/OW2-SRC-005-REMEDIATION-STAGE6-SERIALIZATION-DIALECTIC-SYNTHESIS-2026-12-16.md`, commit `691cffb107ede534390f80e4f6358d15f91cfab2`.
+- F12 recommendation: reject UTC instants outside Python's UTC datetime range with stable field-specific ValueError; do not clamp or truncate.
+- F13 recommendation: preserve original timestamp spelling in returned evidence refs; distinguish exact input permutation invariance (full result equality + digest equality) from equivalent-offset spelling reassignment (semantic projection + digest equality); preserve duplicate multiplicity.
+- F14: CPython 3.12.16 is the only observed CI baseline; supported range remains formally UNDECLARED pending owner decision.
+- F15 correction: Stage 5's alleged test-path mismatch is withdrawn. Stage 4 run 49746523657 checked commit `fc5ff52a706305846ca59a60bae8c71971c3d64b`; exact historical v2 source/test blobs match the Stage 4 report. Run logs show 40 v1 tests, 26 v2 tests, and successful compile step. Current branch source/test blobs differ, so current-blob CI remains open.
+- F16: public result serialization deferred absent a declared cross-process/file/network requirement.
+
+### Verification and limits
+- Independently inspected Actions job 153247386160 and raw logs; Stage 4 historical commit and exact source/test blobs fetched back.
+- No source/test changes, repository tests, compile, new CI, benchmark, or runtime integration this turn.
+- Four trust gates remain U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no rights/real-data/production/live-use claim.
+
+### Next
+Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertainty, and non-promotion status for these recommendations. Do not implement.
