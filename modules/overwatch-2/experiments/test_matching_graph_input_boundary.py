@@ -8,6 +8,9 @@ These tests intentionally import the planned API before its implementation exist
 from dataclasses import FrozenInstanceError
 from fractions import Fraction
 import unittest
+from unittest.mock import patch
+
+import verify_matching_objectives as objective_solver
 
 from matching_graph_input_boundary import (
     CandidateEdge,
@@ -246,6 +249,78 @@ class MatchingGraphInputBoundaryTests(unittest.TestCase):
         self.assertEqual(left.truth_ids, right.truth_ids)
         self.assertEqual(left.edges, right.edges)
         self.assertNotEqual(left.raw_snapshot, right.raw_snapshot)
+
+
+
+class MatchingObjectiveSharedGraphTests(unittest.TestCase):
+    def objective_fixture_graph(self):
+        predictions = (
+            IntervalNode("P1", 100, 200, PARTITION),
+            IntervalNode("P2", 30, 130, PARTITION),
+        )
+        truths = (
+            IntervalNode("T1", 105, 205, PARTITION),
+            IntervalNode("T2", 180, 280, PARTITION),
+        )
+        edges = (
+            CandidateEdge("P1", "T1", Fraction(19, 21)),
+            CandidateEdge("P1", "T2", Fraction(1, 9)),
+            CandidateEdge("P2", "T1", Fraction(1, 7)),
+        )
+        return normalize_matching_graph(
+            MatchingGraphInput(predictions, truths, edges, Fraction(1, 10))
+        )
+
+    def test_all_objectives_receive_the_identical_graph_instance(self):
+        graph = self.objective_fixture_graph()
+        originals = (
+            objective_solver.solve_maximum_cardinality,
+            objective_solver.solve_maximum_total_iou,
+            objective_solver.solve_lexicographic_cardinality_then_iou,
+        )
+        with (
+            patch.object(objective_solver, "solve_maximum_cardinality", wraps=originals[0]) as mc,
+            patch.object(objective_solver, "solve_maximum_total_iou", wraps=originals[1]) as mt,
+            patch.object(objective_solver, "solve_lexicographic_cardinality_then_iou", wraps=originals[2]) as lc,
+        ):
+            objective_solver.compare_objectives(graph)
+        for spy in (mc, mt, lc):
+            self.assertEqual(spy.call_count, 1)
+            self.assertIs(spy.call_args.args[0], graph)
+
+    def test_objective_separation_retains_exact_rational_results(self):
+        graph = self.objective_fixture_graph()
+        mc, mt, lc = objective_solver.compare_objectives(graph)
+        self.assertEqual(mc.objective_name, "maximum_cardinality")
+        self.assertEqual(mc.objective_optimum, 2)
+        self.assertEqual(mc.selected_pairs, (("P1", "T2"), ("P2", "T1")))
+        self.assertEqual(mc.selected_cardinality, 2)
+        self.assertEqual(mc.selected_total_iou, Fraction(16, 63))
+
+        self.assertEqual(mt.objective_name, "maximum_total_iou")
+        self.assertEqual(mt.objective_optimum, Fraction(19, 21))
+        self.assertEqual(mt.selected_pairs, (("P1", "T1"),))
+        self.assertEqual(mt.selected_cardinality, 1)
+        self.assertEqual(mt.selected_total_iou, Fraction(19, 21))
+
+        self.assertEqual(lc.objective_name, "lexicographic_cardinality_then_iou")
+        self.assertEqual(lc.objective_optimum, (2, Fraction(16, 63)))
+        self.assertEqual(lc.selected_pairs, (("P1", "T2"), ("P2", "T1")))
+        self.assertEqual(lc.selected_cardinality, 2)
+        self.assertEqual(lc.selected_total_iou, Fraction(16, 63))
+
+    def test_unmatched_ids_are_reported_by_stable_identity(self):
+        graph = self.objective_fixture_graph()
+        _, mt, _ = objective_solver.compare_objectives(graph)
+        self.assertEqual(mt.unmatched_prediction_ids, ("P2",))
+        self.assertEqual(mt.unmatched_truth_ids, ("T2",))
+
+    def test_optimal_matching_count_is_reported_separately(self):
+        graph = self.objective_fixture_graph()
+        mc, mt, lc = objective_solver.compare_objectives(graph)
+        self.assertEqual(mc.optimal_matching_count, 1)
+        self.assertEqual(mt.optimal_matching_count, 1)
+        self.assertEqual(lc.optimal_matching_count, 1)
 
 
 if __name__ == "__main__":
