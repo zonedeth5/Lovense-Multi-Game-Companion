@@ -687,3 +687,11 @@ No adaptation records created by this file initialization. Existing research cla
 - **Scope correction:** Adaptation covers both exact built-in comparator scalar validation (including `EvidenceReference.status`) and exact concrete nested record types at composition/evaluator revalidation boundaries. Status-only validation is insufficient.
 - **Alternative:** A one-time immutable validated internal snapshot is stronger where subclass-compatible callers or hostile same-process/concurrent mutation are in scope; conversion and allocation semantics require separate design review.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Certification of the source claim is not implementation approval or acceptance. F8/F9 remain excluded.
+
+
+### ADAPT-OW2-033 — Stage 7 final certification report identity
+
+- Initial certification report revision: `5bd635f4db925e9178d06f38dc3ea0c5568af85e` (commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`).
+- Current authoritative report revision: `9df5c1c5041803cfe534a8de99efddf58f0997b0`, after report-lineage correction commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247`.
+- Final Stage 6 input: `2d780383a2dbb4cc468cfa9e1f8bedde93957838`; source/test blobs unchanged: `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- Status unchanged: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Certification is not implementation approval; F8/F9 excluded.
