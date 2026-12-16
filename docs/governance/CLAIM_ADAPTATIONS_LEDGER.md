@@ -593,3 +593,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Supplemental reference model:** 18/18 CI pass is a specification-model result only. It does not import the adapter; its policy/trust inputs remain caller-controlled, so it cannot establish F3.
 - **Design boundary:** user-selected GK-005 hybrid remains preferred: immutable package-owned baseline plus host-resolved concrete policy. Trust owner, registry/resolver, trusted root, and inventory attester remain unidentified. No keys or authority are invented.
 - **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No production change or authorization implication.
+
+### ADAPT-OW2-030 — Stage 6 dialectic synthesis
+
+- **Source task:** TASK-OW2-SRC-005-REMEDIATION-001; Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`.
+- **Decision:** retain the user-selected GK-005 hybrid: immutable package-owned schema/mandatory baseline plus host-resolved concrete policy instances; retain pure T/F/U primitive + separate typed adapter.
+- **Approach disposition:** caller-supplied arbitrary policy/inventory rejected as a trust-bearing interface; host-resolved instances required but external trust owner/bootstrap absent; embedded baseline accepted as structural floor but insufficient for asset-specific authority/completeness; hybrid selected as architecture direction.
+- **Required boundary:** separate policy authenticity, inventory attester/provenance, exact subject binding, inventory completeness, content eligibility, and operational authorization. Return atomic predicate/evidence records and recompute aggregate. Caller-provided digests/CURRENT/COMPLETE/signer/N/A/trust values cannot establish T.
+- **Unresolved:** host trust owner, registry authority/bootstrap, policy publisher/revocation, resolver deployment, inventory producer/attester, source-owner authority, cryptographic mechanism, freshness policy/trusted clock, and package update trust path.
+- **Status:** DESIGN_DIRECTION_SELECTED; NOT_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED. No production authority or rights implied.
