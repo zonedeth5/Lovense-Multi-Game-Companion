@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 110
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 2 — Stage 4 synthetic truth-table verification for TASK-OW2-SRC-005"
-  status: "STAGE_4_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
+  cycle: 113
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1 — Stage 7 primitive hardening for TASK-OW2-SRC-005"
+  status: "STAGE_7_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,17 +24,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 4
-    current_stage_title: "Technical verification — synthetic truth-table oracle"
-    stage_status: "STAGE_4_COMPLETE; SYNTHETIC_TRUTH_TABLE_ORACLE_7_TESTS_PASS; 2187_CASES_CHECKED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION"
-    stage_position: "4 of 9"
+    current_stage: 7
+    current_stage_title: "Primitive hardening — input validation and non-authorization semantics"
+    stage_status: "STAGE_7_COMPLETE; 12_UNIT_TESTS_PASS; 2187_CASES_CHECKED; TDD_RED_GREEN_RECORDED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION"
+    stage_position: "7 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 5
-    next_stage_title: "Adversarial review"
+    next_stage: 8
+    next_stage_title: "Typed synthetic envelope and binding validation"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 4 synthetic truth-table oracle complete; Stage 5 adversarial review next; acceptance remains open"
+    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 7 primitive hardening complete; Stage 8 typed synthetic envelope next; acceptance remains open"
     claim_status: "OW2-KNOW-025 DERIVATION UNPROMOTED; ADAPT-OW2-030 PROPOSED; SYNTHETIC_ORACLE_VERIFIED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-024; component-level conjunctive rights eligibility; EXTERNAL + DERIVATION; UNPROMOTED"
   governance:
@@ -87,7 +87,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 2: TASK-OW2-SRC-005 Stage 4; synthetic three-valued eligibility oracle added; 7 unit tests and 2,187 combinations pass; no asset access."
+    current_task: "Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1: TASK-OW2-SRC-005 Stage 7; primitive input hardening and non-authorization semantics; 12 unit tests pass; no asset access."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
