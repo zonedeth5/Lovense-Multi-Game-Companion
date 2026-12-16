@@ -556,3 +556,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence:** STATIC_REVIEW of current adapter/test blobs `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `9615c34e30a5384f88ad08e41ac8657f1c302e61`; historical Stage 9 report reviewed against its earlier blob baseline.
 - **Disposition:** F1/F2 remain open; F3 policy authenticity remains an external host trust boundary; F4/F5 have fixes in current source and require fresh exact-blob verification; F6 has stronger digest tests but retains a vacuous legacy test. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
 - **Limits:** no code/tests/CI, real assets, private data, evidence-truth validation, rights determination, training, empirical transfer, production, or authorization.
+
+
+### Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 — NO_NEW_SCIENTIFIC_CLAIM
+
+- **Scope:** orthogonal concept research on trusted policy metadata, attestations, provenance, signer identity, and component-inventory completeness.
+- **External observations:** TUF uses a separately provisioned root and role/threshold metadata to secure distribution and detect rollback/freeze/mix-and-match; in-toto binds authenticated statements to artifact subjects and passes extracted claims to a policy engine; SLSA provenance records build definition and builder/run details; Sigstore signatures bind an identity at a time but do not prove that the identity should be authorized; CycloneDX models component inventories and explicit composition completeness.
+- **Sources:** TUF v1.0.37; in-toto Attestation Framework v1.2; SLSA Provenance v1.1; Sigstore threat model; CycloneDX v1.7. Full official references are recorded in the Stage 2 research artifact.
+- **Limits:** these are software supply-chain standards and analogies. They do not prove media rights, evidence truth, source-owner authority, or actual inventory completeness. No trust root or authority owner was identified.
+- **Evidence class:** EXTERNAL + DERIVATION. No empirical validation and no new scientific claim.
+- **Disposition:** OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
