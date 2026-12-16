@@ -782,3 +782,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class/status:** OBSERVATION (exact Actions logs and blob fetchback) + DERIVATION (fixed built-in string comparator domain); SYNTHETIC / OFFLINE; F7 comparator precondition verified for the declared Python adapter contract.
 - **Limits:** These workflows are targeted adapter tests, not the entire repository suite. No cross-version/platform matrix, real data, real game, Windows runtime, benchmark, rights, production, bridge, device, or actuation claim. Cross-language collation/Unicode contract remains unspecified. Parent remediation acceptance remains OPEN pending the remaining numbered stages.
 - **Promotion:** existing OW2-KNOW-026 remains UNPROMOTED; no promoted-claims ledger change.
+
+### Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — NO_NEW_CLAIM
+
+- **Scope:** Stage 4 exact-revision F7 remediation verification.
+- **Search/review scope:** Current constitution, atomic read map, shared agent knowledge, module governance/instructions, task queue, blocker register, issue pointer, handoff, checklist, source/test blobs, workflow definition, Actions run/job metadata, Stage 4 report, and existing OW2-KNOW-026/GK-008.
+- **Disposition:** NO_NEW_CLAIM. This turn verifies and appends evidence to existing OW2-KNOW-026 and GK-008; it does not establish a distinct scientific/domain claim. No new source literature claim or adaptation.
+- **Evidence:** OBSERVATION from exact source/test blob fetchback and Actions job metadata; DERIVATION for the restricted built-in-string comparison domain. Synthetic/offline only.
+- **Limits:** Two targeted workflows, not the entire repository suite; no cross-version/platform matrix, Windows, benchmark, real data, live game, bridge/device, rights, or production verification. Existing claim remains UNPROMOTED.
