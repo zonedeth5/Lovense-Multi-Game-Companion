@@ -1919,3 +1919,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **BLK-002:** remains open for separate processing; user cap decision recovered, but performance evidence still absent. No measured runtime claim.
 - **Implementation:** plan approved; implementation remains NOT_STARTED in this turn; no tests/compile/CI/benchmark run.
 - **Next:** Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001; BLK-002 remains its own blocker turn.
+
+
+### TASK-POC-TLS-001 progress — Run 2 / Global Cycle 98 / Turn 35
+
+- Stage 5 adversarial review completed and persisted at `poc/tls-diagnostic/STAGE5-ADVERSARIAL-REVIEW.md` (blob `9b91906e6762555524d54a56a863a2ac5e44bc52`).
+- Task 1 tests authored first at `poc/tls-diagnostic/tests/Test-DiagnosticCore.ps1` (blob `2116153a673f216d6507bf48b3bd6b4df4977084`).
+- Status remains CLAIMED / PARTIALLY_COMPLETE; PowerShell tests NOT_RUN and DiagnosticCore.ps1 NOT_CREATED.
+- Next: Windows PowerShell 5.1 red-test execution; then implement only the Task 1 result-model and strict-certificate-policy functions.
+- Safety: no live endpoint, HTTP, account/game/provider, bridge, device, or actuation.
