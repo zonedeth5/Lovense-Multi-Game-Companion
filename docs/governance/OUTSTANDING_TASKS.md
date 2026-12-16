@@ -1996,3 +1996,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Recommended minimal repair:** require `type(value) is str` in the shared text validator; add a focused regression test for a custom `str` subclass component ID. No production code/test edits yet.
 - **Verification boundary:** repository tests/compile/CI NOT_RUN. Container cannot resolve github.com; GitHub connector has no workflow-dispatch/run facility. Isolated reproduction is not repository test evidence.
 - **Next:** Stage 4 is BLOCKED_PENDING_AUTHORIZED_EXECUTION_ENVIRONMENT. Resume TDD only where a focused RED test and full suite can be run against the exact branch revision. No live-game or device access.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 adversarial correction
+
+- **Supersedes:** prior Stage 3 claim that current Python tuple/string comparison is a total order over the entire accepted key domain.
+- **Finding:** isinstance(value, str) accepts subclasses. A component-ID subclass can override __lt__, making tuple-key comparison caller-order dependent. The updated Stage 3 report records an isolated reproduction with reversed input producing reversed output.
+- **Corrected status:** key uniqueness DERIVED; comparator totality NOT_ESTABLISHED for all accepted objects; F7 NOT_CLOSED; ACCEPTANCE_NOT_PASSED.
+- **Proposed minimal hardening:** require type(value) is str at the shared text boundary (preferred), or normalize subclasses to built-in str if compatibility requires it; add a regression test expecting a comparison-overriding str subclass component ID to be rejected. Proposal only; no source/test edit.
+- **Evidence:** Stage 3 report latest blob ff3744fafa7a2ebcc7ab9f3352026f506b764204; source blob 3b753461b58d0c23562a89f8cd61d93b7af817d2. This turn did not independently execute the isolated reproduction or repository tests.
+- **Execution blocker:** connected repository execution environment unavailable; Stage 4 must not claim tests/compile/CI until an authorized environment can execute exact-revision checks.
+- **Next:** Stage 4 technical verification, first establish a runnable authorized environment and reproduce the subclass regression on exact current blobs; no source fix before a failing test is observed.
