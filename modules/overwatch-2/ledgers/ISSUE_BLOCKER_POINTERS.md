@@ -492,3 +492,13 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Blockers:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (MatchingGraph plan); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate search cap); BLK-003 RESOLVED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (read-only script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching oracle); BLK-006 EXTERNAL_EVIDENCE_GATE — constrains real/private assets, evidence truth, rights, training, transfer, production, and permission claims; NOT_RELEVANT to this synthetic fixture utility.
 - **Decision:** PROCEED_WITH_LIMITS for offline-only comparison. No external source, live game/provider/account/network, bridge, device, or actuation. All envelope inputs must remain `LOCAL_SIMULATION` / `OFFLINE_ONLY` / `overwatch_2`.
 - **Acceptance:** deterministic event-ID keyed diff; added/removed/changed/unchanged categories; strict envelope identity validation; duplicate IDs rejected; stable JSON output; focused tests and existing replay/lifecycle regression tests.
+
+### Stage 6 dialectic synthesis result — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`; exact fetchback verified.
+- **Decision:** D / GK-005 hybrid selected as architecture direction: immutable package-owned mandatory baseline + host-resolved concrete policy; separate inventory authority/completeness; pure primitive + typed adapter.
+- **Alternative dispositions:** A rejected as authority-bearing input; B required but trust owner/bootstrap absent; C retained as structural floor only.
+- **Preflight:** BLK-001/002/004/005 NOT_RELEVANT to this design-only synthesis; BLK-003 RESOLVED; BLK-006 CONSTRAINS any rights, real-asset, empirical, product, or live-use claims. PROCEED_WITH_LIMITS.
+- **Unresolved:** host trust owner, registry/bootstrap, policy publisher/revocation, resolver, inventory producer/attester, source-owner authority, cryptographic scheme, freshness policy, package update trust path. Trust gates remain U; F3 remains externally blocked.
+- **Disposition:** Stage 6 DESIGN_SYNTHESIS_COMPLETE; no implementation/tests/resolver/registry/keys; no new claim; F1/F2 not implemented; acceptance not passed.
+- **Next:** Stage 7 claim certification; no implementation.
