@@ -73,7 +73,10 @@ def classify_context_quality(projection: ContextProjection) -> ContextQualityAss
         value = getattr(context, field, None)
         provenance = context.provenance.get(field)
         if value == "UNKNOWN" or value is None or (isinstance(value, str) and not value.strip()):
-            missing.append(field)
+            if isinstance(provenance, FieldProvenance) and provenance.status == "INVALID_VALUE":
+                invalid.append(field)
+            else:
+                missing.append(field)
             continue
         if (
             not _nonblank_text(value)
