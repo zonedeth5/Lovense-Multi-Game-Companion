@@ -760,3 +760,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 
 - The current Run 4 / Global Cycle 142 assessment report is blob 2b32ed36639c472f9ec38719654fdefbe75fe53b (commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c), superseding the earlier same-turn report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 for current reference.
 - Linked ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED; the mathematical claim does not promote the adaptation or certify cap performance.
+### OW2-KNOW-026 — Runtime subtype behavior can invalidate a nominally deterministic sort key
+
+- Scope: F7 canonical ordering in the synthetic OW2 eligibility-envelope adapter.
+- Claim: A validator that accepts arbitrary subclasses of Python str via isinstance does not guarantee ordinary string comparison semantics. A subclass overriding __lt__ can make tuple sorting depend on input permutation, even when visible string values and composite keys are distinct.
+- Provenance: exact adapter blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; exact test blob 4d11bbacd2b6e996e6fe1209f53310edcfced997; Stage 4 isolated verification report modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-ISOLATED-VERIFICATION-2026-12-16.md, blob 48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454.
+- Evidence: OBSERVATION + SIMULATION + STATIC_REVIEW. An isolated Python reproduction was executed and showed different sort outputs for forward/reversed inputs. The repository module and repository test suite were not executed.
+- Status: VERIFIED for the isolated Python comparator counterexample; F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- Limitations: Does not prove a production exploit or any real-world failure. The actual adapter's full test suite, compile, CI and runtime remain NOT_RUN.
+- Falsifier/review trigger: Exact-revision repository test shows the subclass cannot enter the component ID/sort-key path, or a strict input boundary is verified and all focused/full tests pass.
+- Proposed adaptation: require exact built-in strings (type(value) is str) or explicitly canonicalize subclasses; add a focused regression test. UNPROMOTED.
