@@ -684,3 +684,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **BLK-002:** separate 6×6 cap decision remains open; not processed here.
 - **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`.
 - **Safety:** documentation-only; no implementation, tests, compile, CI, benchmark, live/provider/account/network/bridge/device/actuation, or private assets.
+
+
+### OW2-BLK-001 disposition reconciliation — explicit plan approval recovered
+
+- **Disposition:** RESOLVED — USER_APPROVAL_RECEIVED.
+- **User decision:** explicit “Yes” at 2026-12-16T08:39:40Z (03:39:40 America/New_York), in direct response to a request approving the corrected MatchingGraphInputBoundary plan including the proposed 6×6 cap.
+- **Exact plan:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`, fetched and matched.
+- **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; updated blob `5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61`.
+- **Audit:** earlier provisional pending disposition is retained as contemporaneous evidence; this addendum supersedes it after prior-context retrieval recovered the explicit approval.
+- **BLK-002:** separate blocker remains queued because performance evidence is still required; the 13,327 combinatorial count is not runtime evidence. Do not close BLK-002 here.
+- **Implementation:** plan approval established; implementation/tests/compile/CI not performed in this turn. No source changes.
