@@ -941,3 +941,12 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 6; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Corrected result:** FAIL_REQUIRES_RECONCILIATION; structural audit only. No checkbox state changed.
 - **Audit source:** current checklist blob before this correction: 893dfb2f082e52b3950da02a5c5fecf0305b4548.
+
+### Recursive checklist audit correction 2 — CHK-AUDIT-2026-12-15-OW2-C107-T1-R2
+
+- **Correction:** The preceding audit corrections did not require whitespace after the full stable ID, allowing the regex to truncate dotted child IDs to their parent token. Those parser results are superseded; no checklist content changed.
+- **Corrected method:** Parse the complete ID token and require whitespace immediately after its final alphanumeric segment; audit only rows before the exact `## Per-item record` heading.
+- **Rows:** 48; checked: 12; open: 36.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Corrected result:** PASS_WITH_OPEN_WORK; structural audit only. No checkbox state changed.
+- **Audit source:** current checklist blob before this correction: 4d99875e0aec15342c48dba348a11580231209b1.
