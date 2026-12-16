@@ -543,3 +543,11 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS. No runtime integration, trust authority, resolver, registry, keys, assets, live provider/account/network, bridge, device, or actuation.
 - **CI:** run `49741151936`, job `153229896710`, SUCCESS. v1 suites 40/40; v2 suite 11/11; six-module `py_compile` step SUCCESS. Raw test output stored at `modules/overwatch-2/research/ci-results/OW2-SRC-005-STAGE8-V1-COMPATIBILITY-CI-2026-12-16.md`.
 - **Trust/claims:** F1/F2 remain synthetic closure candidates pending Stage 8 acceptance matrix; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no new scientific claim; no promotion.
+
+
+## Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — Stage 8 closure record
+
+- **Source:** Pre-audit checklist blob `3b86e2d9fd9268e9d65b7112eef6c6f414a6faa4`; current active checklist structure was not modified by this acceptance-only turn.
+- **Audit:** Stage 8 acceptance report blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`; CI run `49741151936` confirms 40 v1 tests + 11 v2 tests and v1/v2 compile pass. Four v1 blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
+- **Stage state:** Stage 8 COMPLETE for synthetic v2 schema/traceability only; Stage 9 adversarial review next. F3 external block and all trust/authorization limits remain.
+- **Structural checklist:** No active checkbox toggled; this record does not claim unrelated feature completion or module checklist closure.
