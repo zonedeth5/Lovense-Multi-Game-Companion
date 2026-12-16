@@ -286,3 +286,22 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for metadata/terms documentation only. No acquisition, no legal clearance, no publisher permission.
 - **Claim accounting:** OW2-KNOW-024; EXTERNAL + DERIVATION; UNPROMOTED.
 - **Reviewed before work:** YES.
+
+## Stage 8 pointer — TASK-OW2-SRC-005 typed synthetic envelope
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-SRC-005-STAGE8 | TASK-OW2-SRC-005 Stage 8 — typed synthetic eligibility envelope bound to asset revision, purpose, component inventory, evidence references, and version metadata | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; WORK_CHECKLIST.md Stage 8 row; Stage 6 synthesis; Stage 7 primitive/report/tests; Stage 3 decomposition | PROCEED_WITH_LIMITS for isolated synthetic-only structure/validation tests; no real asset inspection, rights determination, acquisition, training, redistribution, production, or live use |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-STAGE8
+
+- **Branch:** community-development; exact branch-head SHA unavailable through the fetched-file interface. Current governing files and all referenced source artifacts were fetched from this branch immediately before work.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT. Separate MatchingGraphInputBoundary plan approval; no matching-plan implementation here.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT. Separate 6x6 search-cap decision; no matching search here.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to synthetic envelope structure.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT. User-reported read-only script evidence is outside this scope.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; RELATED_NOT_BLOCKING. Applies to a separate matching-oracle execution; this stage uses a new isolated eligibility-envelope test suite and does not claim matching-oracle evidence.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS any claim about actual rights, source-owner authority, privacy compliance, annotation truth, real-data transfer, acquisition, training, redistribution, production, or permission. It does not block synthetic structural validation.
+- **Decision:** PROCEED_WITH_LIMITS for one synthetic-only typed envelope and deterministic local tests.
+- **Constraints:** no real/private asset, media, model, annotation, provider, account, live game, network, Lovense bridge, device, or actuation; no legal or operational authorization conclusion.
+- **Reviewed before work:** YES.
