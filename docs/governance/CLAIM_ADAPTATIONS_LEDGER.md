@@ -636,3 +636,18 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance:** focused test observed RED before source change; exact minimal validator change; focused test GREEN; v2 contract suite, v1 compatibility suite, and compilation pass on exact source/test blobs; fetchback verifies revisions. No performance claim.
 - **Risk/limits:** Strict type narrowing may reject undocumented callers passing str subclasses. Do not silently normalize without an explicit compatibility contract. No changes to F8/F9, trust states, rights, or authorization.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 5 did not edit source or tests.
+
+
+### ADAPT-OW2-033 — Close the residual canonical sort-key comparator boundary
+
+- **Source claim ID:** OW2-KNOW-028; source ledger `modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md`.
+- **Target:** MOD-OW2; synthetic v2 eligibility adapter; typed evidence-reference construction and canonical evidence ordering.
+- **Project hypothesis:** Require `type(status) is str` in `EvidenceReference.__post_init__`, matching the exact built-in-string rule already used by the shared text validator. Do not silently coerce subclasses; if an actual compatibility contract requires them, define and test explicit normalization before implementation.
+- **Not transferred:** This does not establish a general Python security boundary against malicious same-process code, cross-language collation, Unicode normalization, production integrity, or any live-game/bridge/device permission.
+- **Alternatives:** Explicit conversion to a built-in string under a fully specified conversion contract; sort-key-only canonical projection (not preferred because invalid values remain stored and policy is duplicated).
+- **Assumptions/dependencies:** No subclass-support requirement is documented in the inspected module contract. Stage 7 certification and the subsequent test-first implementation stage remain required.
+- **Counterevidence/falsifiers:** A documented caller requirement to preserve subclasses; any accepted subclass reaching the sort key; permutation-dependent output; or a revalidation bypass.
+- **Acceptance criteria:** built-in allowed status accepted unchanged; invalid built-in status rejected; comparison-overriding subclass rejected; ordinary evidence-list permutation invariance; existing component-ID regression remains green; mutation/revalidation path covered; v1 compatibility and v2 suites plus compile pass on exact revisions.
+- **Evidence:** DERIVATION + STATIC_REVIEW. Stage 6 synthesis only; NOT_IMPLEMENTED / NOT_TESTED.
+- **Risk/policy:** offline synthetic only; no change to bridge, consent, target, intensity, duration, cooldown, queue, emergency-stop, privacy, or live-use gates.
+- **Promotion:** NOT_APPLICABLE to an adaptation record; source claim OW2-KNOW-028 remains unpromoted.
