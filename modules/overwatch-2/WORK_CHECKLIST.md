@@ -1282,3 +1282,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not imply semantic acceptance, implementation correctness, or empirical validation.
 - **Stage state:** Stage 7 certification complete; Stage 8 plan prepared and awaiting explicit user approval; no implementation or tests in this turn.
 - **Next:** after user approval, execute the v2 plan tests-first; otherwise keep implementation unstarted.
+
+
+## Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — Stage 8 evidence-order regression
+
+- **Status:** bounded Stage 8 hardening step complete; overall Stage 8 acceptance remains IN_PROGRESS.
+- **Tests added first:** evidence-reference permutation invariance and component-identity digest binding. Test blob `0a91408455b81850e70069688ed517ac4dcef931`.
+- **RED:** GitHub Actions run `49740395015`; evidence-reference permutation test failed with unequal digests, exposing order-sensitive canonical serialization.
+- **GREEN:** v2 source blob `e429d71712771530e859d94ac63480632eeadcea`; CI run `49740466462`; 11/11 v2 tests and py_compile passed.
+- **Compatibility:** v1 blobs match pre-implementation baseline; v1 regression execution still open.
+- **Next:** run v1 primitive and typed-envelope regression suites; do not mark Stage 8 complete until the acceptance matrix is closed.
