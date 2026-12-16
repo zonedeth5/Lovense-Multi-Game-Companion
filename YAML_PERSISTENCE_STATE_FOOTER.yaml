@@ -5082,7 +5082,7 @@ run_2_global_cycle_106_turn_1:
     measured_overhead: "NOT_MEASURED"
     rights: "UNKNOWN / DEFERRED"
   checklist_audit:
-    result: "NOT_RUN_THIS_TURN; checkbox states unchanged; Stage 9 audit required"
+    result: "PASS_WITH_OPEN_WORK; 75 structural rows; 23 checked; 52 open; 0 duplicate IDs; 0 missing IDs; 0 orphan children; 0 checked parents with open descendants"
   next_turn:
     stage: 8
     action: "Propose the smallest additive design adaptation for one representative canonical record/adapter, incorporating revocable purpose-specific eligibility gates; no implementation without separate authorization."
