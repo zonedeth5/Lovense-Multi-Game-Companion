@@ -2642,3 +2642,18 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claims/adaptation:** OW2-KNOW-032 remains DERIVATION + STATIC_REVIEW / UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / SCOPE_SYNTHESIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new claim.
 - **Architecture:** NO_ARCHITECTURE_CHANGE; no measured overhead. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
 - **Next:** Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification for OW2-KNOW-032 and ADAPT-OW2-035; preserve runner and safety gates.
+
+## Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification
+
+- Owner/sign-in: ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE171-TURN1-001; manual continuation, not scheduled Worker 03.
+- Task: TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic event-ID keyed replay comparator.
+- Opening evidence: constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; shared knowledge blob 23e7fa82b8e29c7088fb2bfa7a1f1cff98692001; Stage 6 report blob 3fd46f351c218a224b9df528d4e2da1690e1fe2e.
+- Issue preflight: fresh Stage 7 receipt in ISSUE_BLOCKER_POINTERS.md; PROCEED_WITH_LIMITS for static claim certification only. No blocker closed.
+- Certification report: research/OW2-TEST-002-REPLAY-DIFF-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md; commit df18c40044503c1c4887dae2a9d1a1c3c69d181b; blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655.
+- Claim: OW2-KNOW-032 CERTIFIED_WITH_LIMITS for the static direct-call/CLI accepted-domain claim; DERIVATION + STATIC_REVIEW only; no reproduced failure or empirical result.
+- Adaptation: ADAPT-OW2-035 source lineage OW2-SRC-080 → OW2-KNOW-030 → project-specific derivation. MR-1/MR-2/MR-4 remain P0 candidates; MR-3 deferred; recursive JSON hardening separate prerequisite child. External paper results do not transfer.
+- Promotion: DEFERRED_WITH_GAPS / NOT_PROMOTED. No candidate registered; no promoted-ledger entry. Acceptance evidence and incremental detection NOT_ESTABLISHED.
+- Verification: comparator/test blobs 5ceee9033973ed8f0cb54c231999e13dea294d27 / 6658e19af610c31c38ab006488430dacaff17606; static fetchback only. Tests, mutation probes, compile, CLI, CI, benchmark, runtime NOT_RUN. No source/test/schema/dependency/workflow/checklist acceptance change.
+- Architecture: ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-007; no runtime change; validation traversal and maintenance cost NOT_MEASURED.
+- Safety: offline synthetic/documentary only; rights UNKNOWN/DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
+- Next: Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 minimal additive architecture adaptation proposal; no implementation while execution gate remains blocked.
