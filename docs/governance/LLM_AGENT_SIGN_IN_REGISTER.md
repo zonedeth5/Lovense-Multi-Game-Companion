@@ -37,3 +37,9 @@
 - Atomic read map: docs/governance/ATOMIC_READ_MAP.md, blob 396e6f9b7ff7964eac54d8db387843f285ed03ca
 - Foundational instructions: docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md, blob 5717a88e13def88ae8267c54ddc81fc9c8e9ed00
 - Purpose: authenticate worker turn and record exact governance revisions before substantive Stage 6 work.
+
+## SIGN_IN IDENTITY CORRECTION — 2026-12-16T04:43:00-05:00
+- Supersedes the preceding Run 2 / Global Cycle 105 sign-in identity label only.
+- Executing context is a manual ChatGPT continuation; it is NOT authenticated as Checklist Worker 01, 02, or 03 and must not impersonate an automation.
+- The earlier label "Checklist Worker 03" was an incorrect inference from module assignment and is void. No Worker03 automation claim or task ownership is asserted by this manual continuation.
+- Repository inspection remains read-only apart from the sign-in record and this correction. No task claim or product work was performed.
