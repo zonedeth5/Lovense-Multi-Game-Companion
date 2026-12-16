@@ -949,3 +949,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** OBSERVATION for exact repository artifacts and blob identities; historical test counts remain repository-recorded observations, not fresh execution.
 - **Existing claim state:** OW2-KNOW-028 remains certified as bounded DERIVATION + STATIC_REVIEW and UNPROMOTED; OW2-KNOW-029 remains bounded EXTERNAL + STATIC_REVIEW and UNPROMOTED. No claim promotion or adaptation proposal changed.
 - **Next:** Stage 2 full-text research on deterministic event replay or differential testing; keep the scope narrow and do not infer transfer beyond synthetic Overwatch replay envelopes.
+
+### OW2-KNOW-030 — Event-sequence metamorphic relations can supplement example-based tests, with relation-specific sensitivity
+
+- **Source:** OW2-SRC-080; Chen, Wang, Guo & Jiang (2019), “A metamorphic testing approach for event sequences,” PLOS ONE 14(2):e0212476, DOI 10.1371/journal.pone.0212476.
+- **Claim:** In the studied business-process systems, metamorphic relations across source/follow-up event sequences, inputs and outputs can expose faults without requiring a complete expected output for every individual test. Relation effectiveness varies by scenario and mutant type; the paper reports that richer and more varied relations often detect more faults, but simple permutation/addition relations can miss some off-by-one faults.
+- **Evidence class:** EXTERNAL full-text literature; peer-reviewed publisher full text read through methods, all case studies/results, discussion, limitations and validity threats.
+- **Bounded domain:** The paper's three studied systems (two simplified transaction/billing systems and one cloud autoscaling system). This does not establish effectiveness for the OW2 comparator or any game/provider behavior.
+- **Project relevance:** A proposed, not yet tested, transfer is to specify identity, direction-reversal, shared-disjoint-extension and field-mutation relations for the offline event-ID keyed replay comparator. Existing array-order permutation test is not treated as sufficient or as a proven gap.
+- **Counterevidence/limitations:** Direct expected-output assertions are feasible for the small comparator cases; metamorphic relations can preserve systematic faults; relations require correct semantic preconditions; construction/test costs rise with sequence complexity; generated mutants are not real faults and have restricted fault models.
+- **Falsifiers:** Any counterexample under documented comparator semantics; mutation testing showing no incremental detection; relation redundancy; or complexity/cost exceeding measured benefit.
+- **Status:** CERTIFIED_AS_BOUNDED_EXTERNAL_OBSERVATION; UNPROMOTED. No project-level claim or empirical transfer is asserted.
+- **Provenance:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`; report commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
