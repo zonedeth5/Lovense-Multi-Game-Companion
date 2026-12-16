@@ -1570,3 +1570,14 @@ Pair-level acceptance is conjunctive:
 - **Mutation:** no acceptance checkbox changed. Tier and governance task states preserved exactly.
 - **Stage 7 disposition:** OW2-KNOW-028 remains CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; F7 implementation OPEN / ACCEPTANCE_NOT_PASSED; parent remediation OPEN; no promotion. F8/F9 excluded.
 - **Next bounded action:** Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7-only implementation-scope/authorization preflight and tests-first boundary adaptation; do not touch F8/F9.
+
+
+## Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7 authorization preflight
+
+- **Result:** preflight complete with limits; source/test changes BLOCKED_PENDING_USER_DECISION.
+- **Scope:** Existing child pointer and Stage 1 plan authorize F1–F6. F7 comparator-boundary code/test work is a later scope extension; transfer of task ownership does not establish explicit approval for that extension.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-IMPLEMENTATION-AUTHORIZATION-PREFLIGHT-2026-12-16.md; commit 1aed473bbb5430fcb5a347455f530ceb0abba21b.
+- **Blocker/pointer:** OW2-BLK-007 USER_DECISION_PENDING; OW2-PTR-F7-COMPARATOR-BOUNDARY-001 added; original F1–F6 pointer retained.
+- **Evidence:** STATIC_REVIEW; no source/test change, tests, compile, CI, benchmark, or acceptance checkbox mutation.
+- **Claim:** NO_NEW_CLAIM; OW2-KNOW-028 remains certified/unpromoted. ADAPT-OW2-033 remains proposed.
+- **Next:** explicit user approval of the exact F7 source/test scope; focused RED regression only after approval.
