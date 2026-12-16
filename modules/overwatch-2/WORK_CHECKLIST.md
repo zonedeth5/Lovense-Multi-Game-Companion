@@ -1009,3 +1009,6 @@ Pair-level acceptance is conjunctive:
 - Oracle preserves T/F/U; only T permits; F and U deny but remain distinguishable; invalid and empty inputs reject.
 - Files exact-fetchback verified. No assets accessed, downloaded, processed, or adjudicated. No CI/full repository suite, production integration, live game/provider/account, bridge, or device test.
 - Next: Stage 5 adversarial review. Rights UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no permission inferred.
+
+- [ ] OW2-SRC-005 Stage 7 — Harden the pure synthetic eligibility primitive and clarify non-authorization semantics. **Stage status:** DONE_LOCALLY / SYNTHETICALLY_CHECKED. Evidence: `research/OW2-SRC-005-STAGE7-PRIMITIVE-HARDENING-2026-12-16.md`; 12/12 local unit tests pass; 2,187 truth-table combinations retained. Parent OW2-SRC-005 remains open.
+- [ ] OW2-SRC-005 Stage 8 — Add typed synthetic envelope bound to asset revision, purpose, component inventory, evidence references, policy/schema version, and evidence-backed NOT_APPLICABLE. **Next.**
