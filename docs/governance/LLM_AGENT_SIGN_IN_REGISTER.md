@@ -25,3 +25,11 @@ A sign-in is an ownership/coordination record, not evidence that tests passed, t
 ## Sign-out entries
 
 Append one row per completed/interrupted turn. Keep the original sign-in entry unchanged.
+
+
+### Sign-in metadata correction and sign-out — 2026-12-16
+
+| Entry ID | Event | References | Corrected run / global cycle / module cycle / turn | Read receipts | Outcome / artifacts / tests | Next action / status |
+|---|---|---|---|---|---|---|
+| SIGNIN-CORR-2026-12-16-OW2-GOV-001 | CORRECTION | SIGNIN-2026-12-16-OW2-GOV-001 | Run 3 / Cycle 119 / Module cycle 118 / Turn 1 | Constitution blob `30997c74d967e44928452b6bff6d5010cd786617`; shared knowledge blob `2d29d7153350194658297467be9362f1c6e1526d`; Atomic Read Map blob `396e6f9b7ff7964eac54d8db387843f285ed03ca`; module instructions blob `18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7` | Initial sign-in row inherited stale cycle values from the root footer; corrected here after reconciling the Stage 3 artifact and current branch records. No earlier row rewritten. | Use corrected counters for this turn; CLOSED_METADATA_CORRECTION |
+| SIGNOUT-2026-12-16-OW2-GOV-001 | SIGN_OUT | SIGNIN-2026-12-16-OW2-GOV-001 | Run 3 / Cycle 119 / Module cycle 118 / Turn 1 | Shared knowledge fully read; Atomic Read Map fully read; required constitution invariants #2/#3/#4/#12/#14 read; module instructions read. | Created `LLM_AGENT_SIGN_IN_REGISTER.md` and `SHARED_AGENT_KNOWLEDGE.md`; updated Atomic Read Map, OW2 AGENT_INSTRUCTIONS, task queue, handoff, and architecture audit. No product code changed. Tests/CI NOT_RUN. | Recursive checklist audit, then final root YAML update/readback; COMPLETE_PENDING_FINAL_PERSISTENCE |
