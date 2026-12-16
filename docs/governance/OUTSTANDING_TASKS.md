@@ -1545,7 +1545,7 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Limits:** normalized synthetic contract only. No GEP payload mapping, event-truth validation, current retail-client compatibility, publisher permission, live use, haptic mapping, bridge, or device operation is established.
 
 
-| TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 | P2 | Implement offline aggregate-only roster summary projection with identifier minimization. | IN_PROGRESS — implementation committed; exact-commit GitHub Actions run 49743462477 IN_PROGRESS | OW2-FEAT-004.a; OW2-PTR-TASK-OW2-FEAT-ROSTER-MINIMIZATION-001; features/roster_minimization.py | Read only payload.player_count; missing count remains UNKNOWN; malformed counts abstain; no roster-member iteration or identity output; every result LIVE_DISABLED. |
+| TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 | P2 | Implement offline aggregate-only roster summary projection with identifier minimization. | SYNTHETICALLY_CHECKED — GitHub Actions run 49743462477 SUCCESS | OW2-FEAT-004.a; OW2-PTR-TASK-OW2-FEAT-ROSTER-MINIMIZATION-001; features/roster_minimization.py | Read only payload.player_count; missing count remains UNKNOWN; malformed counts abstain; no roster-member iteration or identity output; every result LIVE_DISABLED. |
 
 ### TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 progress — Run 3 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1
 
@@ -1557,3 +1557,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Verification:** GitHub Actions run 49743462477 on commit 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2 was observed IN_PROGRESS; final result pending.
 - **Safety:** no GEP payload parsing, real roster data, provider/game/account/process/network access, OCR/identity extraction, bridge call, haptic mapping, or device actuation. No current retail schema or publisher permission is established.
 - **Next:** inspect exact-commit Actions, repair any bounded failure, exact-fetchback changed files, then persist checklist/handoff/architecture audit and root footer. Keep parent OW2-FEAT-004 open.
+
+
+### TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 result — Run 3 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1
+
+- **Status:** SYNTHETICALLY_CHECKED for OW2-FEAT-004.a only; parent OW2-FEAT-004 remains OPEN.
+- **Exact-commit CI:** GitHub Actions run 49743462477 on commit 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2 — SUCCESS. Offline feature tests 66/66, dataset-audit 107/107, provider-status parser 5/5, and py_compile all PASS.
+- **Roster tests:** 11/11 PASS, including a non-iterable member-collection sentinel proving the projector does not enumerate roster members.
+- **Implementation:** `features/roster_minimization.py`; only aggregate `payload.player_count` is read. Missing/null remains UNKNOWN; invalid/bool/negative counts abstain. No per-player identifiers, member collections, team assignments, event IDs, timestamps, or raw payload are emitted. Every result remains LIVE_DISABLED.
+- **Limits:** synthetic normalized contract only. No current retail-client schema mapping, real roster collection, publisher permission, or live use is established.
