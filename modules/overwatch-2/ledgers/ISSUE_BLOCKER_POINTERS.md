@@ -987,3 +987,18 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** event-time/processing-time separation, idempotent at-least-once jobs, append-only result revisions and manifest-based finite-source completeness are proposed design requirements. Virtual PTS chunks and local SQLite WAL remain candidates, not adopted. YouTube MVP is reference-only; API-based multi-owner aggregation and audiovisual copies are HOLD pending specific policy/authority review.
 - **No implementation:** no media, source/test/workflow/dependency/runtime changes, fork, merge, vote or claim promotion. Tests/compile/CI/benchmark/runtime NOT_RUN.
 - **Next:** Stage 3 architecture synthesis and contract decomposition; preserve all gates.
+
+
+### Stage 3 repository inspection batch 2 preflight and outcome — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 176 / Overwatch Module Cycle 175 / Turn 1.
+- **Sign-in:** SIGNIN-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-STAGE3-REPO-SCAN-002; sign-in commit 9ff62ef176702adb066736e49c17ea91b18344c2.
+- **Opening HEAD:** fca929dd46cfdc9fcdc0f12becd4dab5e54cce3f; branch community-development. Sign-in was appended before repository inspection.
+- **Shared knowledge:** complete current Shared Agent Knowledge read; blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01. Atomic Read Map 396e6f9b7ff7964eac54d8db387843f285ed03ca; constitution v1.3 30997c74d967e44928452b6bff6d5010cd786617; module governance 3644d8a5780838f58139512e09662043c1ee7ff8; task handoff 98656b709347d898b0d33f29045fdaeda0d21b01; checklist e3594d17d53cc9f9935cdcebc88b22fa21f080d4; blocker register f36c4d9ab77447b35dcab0694f5cde58759436a7; pointer registry preflight source blob 3cb568efe1769b63519d3c4cdafaf77c8ef6afbe.
+- **Blocker snapshot:** OW2-BLK-006 remains EXTERNAL_EVIDENCE_GATE. It constrains media-byte acquisition/processing, rights, annotation truth, training, empirical transfer, production and live-use claims. No other blocker is relevant to static public-repository inspection.
+- **Decision:** PROCEED_WITH_LIMITS for documentation/static inspection of exactly three public repositories; HOLD media acquisition, downloads, code reuse, implementation, benchmark on media, production and live claims.
+- **Inspected:** aria2/aria2; FFmpeg/FFmpeg; Breakthrough/PySceneDetect. Exact blobs and findings are in report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-BATCH2-2026-12-16.md (community-development commit dcea64f5370634efbe9a2689b3f7ee5c089557cb; fetched report blob d3a602ad4263b11401b8ad21d599472782e5a533).
+- **Result:** aria2 resumable/concurrent transfer and FFmpeg single-pass segment/stream-copy are retained as benchmark candidates only. PySceneDetect rejected for this filter: per-scene FFmpeg invocation and default re-encoding; no demonstrated speed advantage or OW2 gameplay metadata.
+- **No implementation/adoption:** no code copied, no dependency, source/test/schema/worker/queue/chunk-setting change, no media/API data, no test/compile/CI/benchmark/runtime execution, no fork/merge/vote, no claim promotion. No pipeline behavior or acceptance item changed.
+- **Rights:** UNKNOWN / DEFERRED; OW2-BLK-006 active.
+- **Next:** Continue Stage 3 by inspecting exactly three more repositories using the same speed/data-from-intake filter; keep all candidates unadopted pending authorized reproducible benchmarks and the charter's evidence/promotion/majority-vote gates.
