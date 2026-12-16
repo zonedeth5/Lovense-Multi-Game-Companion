@@ -1315,3 +1315,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/falsifiers:** Actual schema may differ; dependency edges may be incomplete; metadata/nested targets may leak; serializer may be noncanonical; type/unit/shape transforms may be lossy; runtime nondeterminism may be hidden.
 - **Disposition:** Keep the reference oracle as a design-level test seed only. No optimization or production-performance claim.
 - **Next:** Stage 5 adversarial review; no production implementation in that stage.
+
+## ARCH-AUDIT-2026-12-15-OW2-C104-T1 — Canonical feature I/O Stage 5
+
+- Scope: Static review of the Stage 3 contract, Stage 4 test oracle, and focused tests.
+- Pipeline: dataset manifest → source/feature mapping → canonical record → allowlisted algorithm projection + separate target channel → canonical result.
+- Finding: The reference oracle's low runtime footprint is not the main risk; false certification from underspecified metadata is. Empty dependency lists and arbitrary split strings can pass without proving dependency inventory completeness or declared split semantics. Result lineage also omits artifact/environment identities.
+- Minimal architecture response: strengthen boundary validation metadata before adding runtime middleware. Keep manifest, per-record contract, algorithm projection, and result record distinct. Preserve a separate audit-only partial-record path if permissive ingestion is required; never feed it into training/evaluation.
+- Evidence: STATIC_REVIEW / OBSERVATION. No code or tests executed.
+- Measured overhead: NOT_MEASURED. No timing, memory, latency, or benchmark.
+- Limitations: No production schema exists yet; findings are reference-oracle coverage gaps, not runtime failures. Rights UNKNOWN / DEFERRED; no live systems used.
+- Next: Stage 6 dialectic synthesis of strict fail-closed versus permissive audit-only handling.
