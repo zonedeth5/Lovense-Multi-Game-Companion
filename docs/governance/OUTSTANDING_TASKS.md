@@ -2398,3 +2398,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** EXTERNAL FULL-TEXT RESEARCH + DEFINITION + DERIVATION + STATIC_REVIEW. No code, media, tests, compile, CI, benchmark or runtime. OW2-KNOW-033 / ADAPT-OW2-036 proposed and unpromoted.
 - **Architecture:** no canonical change; no measurements. 50 GB remains a planning objective.
 - **Next:** Run 7 / Global Cycle 175 / Overwatch Module Cycle 174 / Turn 1 — Stage 3 architecture synthesis and formal contract decomposition.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 175 — Stage 3 repository inspection progress
+
+- **Status:** CLAIMED / STAGE_3_IN_PROGRESS_WITH_LIMITS; no acceptance item closed.
+- **Scope completed this turn:** exactly three public repositories statically inspected for download/chopping speed or immediate structured-data yield: EgoCS-400K, Esports World Model Dataset, and ORA.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-2026-12-16.md; commit 758f8fcc7613a0c3fa89c67989aa2504fd77f192.
+- **Source register:** OW2-SRC-088..090 appended.
+- **Filtered outcome:** no direct code or dataset reuse; one metadata-first selective-acquisition candidate retained for independent evaluation on an authorized corpus. No throughput evidence or data-use approval. OW2-BLK-006 remains active.
+- **No code/media/tests/benchmark/runtime execution.** No fork/merge/vote or canonical change.
+- **Next:** Run 7 / Global Cycle 176 / Overwatch Module Cycle 175 / Turn 1 — inspect the next three repositories for download acceleration/resumable transfer/selective acquisition/clip extraction only.
