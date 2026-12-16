@@ -1810,3 +1810,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Supplemental review:** blob `0286d43878356715a9da939eca6d9e8295f7187a` is a duplicate-path supplemental static review discovered after the canonical review had already been persisted. It is not a second stage completion. Additional candidates: future-dated evidence acceptance; REVOKED evidence still supporting T/F; missing schema-version digest binding; missing direct tests for component extra/duplicate, duplicate component IDs, and empty component inventory; same-process module monkeypatchability as a trust-boundary limitation.
 - **Status:** Stage 9 review COMPLETE; acceptance NOT_PASSED pending F7/F8/F9 and supplemental candidate reconciliation. F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN.
 - **Next:** Run 4 / Stage 1 — reconcile findings into one bounded tests-first plan; decide timestamp semantics and status semantics before source edits; obtain approval under the task protocol.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 issue reconciliation
+- **Status:** STAGE_1_RECONNAISSANCE_COMPLETE; DESIGN_APPROACH_SELECTION_PENDING; NO_SOURCE_OR_TEST_CHANGES.
+- **Issue set:** F7 canonical output order; F8 evidence status semantics; F9 timestamp canonicalization; supplemental future-observed-at validation, schema/baseline digest binding, component validation test coverage, and explicit same-process trust-boundary documentation.
+- **Proposed direction (not approved):** additive v2 contract tightening; preserve v1 byte-identically; keep trust gates U and authorization NOT_EVALUATED.
+- **Governance note:** Atomic Read Map requests module governance §§1–8, but current module governance has §§1–7 only; record pointer mismatch, do not edit protected governance.
+- **Next:** obtain user selection of implementation approach; then create and approve design doc before writing the implementation plan or code.
