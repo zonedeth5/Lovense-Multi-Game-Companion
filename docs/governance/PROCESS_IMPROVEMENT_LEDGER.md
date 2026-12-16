@@ -702,3 +702,10 @@ Every candidate receives a stable ID and records:
 - Disposition: NO_NEW_PROCESS_ADAPTATION. The comparison of exact-type validation, canonicalization, and sort-only projection is a product-contract design decision, not demonstrated reusable agent-workflow improvement.
 - Existing candidate PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - Measurement: synthesis latency, implementation rework, defect recurrence, duplicate-write rate, context/compute savings, and process-quality delta NOT_MEASURED. No process efficiency or quality gain claimed.
+
+
+### Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 7 certified an existing bounded claim; it did not test a reusable process change or demonstrate a workflow efficiency/quality gain.
+- **Preservation:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED. No new PI record or promotion.
+- **Measurement:** duplicate-write rate, claim-review latency, certification rework, context/compute savings, and process-quality delta NOT_MEASURED.
