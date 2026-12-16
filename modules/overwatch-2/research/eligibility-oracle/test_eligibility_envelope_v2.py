@@ -941,5 +941,21 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
                 self.assertEqual(keys, tuple(sorted(keys)))
 
 
+
+    def test_evaluator_revalidates_status_subclass_after_frozen_bypass(self):
+        class NonTotalOrderStr(str):
+            def __lt__(self, other):
+                raise RuntimeError("caller-controlled status comparator reached")
+
+            __hash__ = str.__hash__
+
+        request = fixture()
+        ref = request.global_predicates[0].evidence_references[0]
+        # Model deliberate mutation of an otherwise valid frozen nested record.
+        object.__setattr__(ref, "status", NonTotalOrderStr("CURRENT"))
+        with self.assertRaisesRegex(ValueError, "status must be CURRENT, REVOKED, or UNKNOWN"):
+            m.evaluate_envelope_v2(request)
+
+
 if __name__ == "__main__":
     unittest.main()
