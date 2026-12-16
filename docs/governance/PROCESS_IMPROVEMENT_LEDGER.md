@@ -658,3 +658,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. The timestamp-boundary finding and regression/compatibility gaps concern the product adapter and its verification contract, not a demonstrated reusable agent-workflow improvement.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** review latency, duplicate-write rate, defect recurrence, CI matrix coverage, context/compute savings, and process-quality change NOT_MEASURED. No process-efficiency or quality gain claimed.
+
+
+### Run 4 / Global Cycle 138 / Overwatch Module Cycle 137 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The Stage 6 work corrected a task-specific evidence-lineage error and clarified product-contract test semantics; neither demonstrates a reusable agent-workflow improvement.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** review latency, duplicate-write rate, defect recurrence, current-blob CI coverage, context/compute savings, and process-quality change NOT_MEASURED. No process-efficiency or quality gain claimed.
