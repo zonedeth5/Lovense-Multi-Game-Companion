@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 169
+  cycle: 170
   turn: "1"
-  current_step: "Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1 — Stage 5 adversarial review of replay-diff relations and accepted-input boundary; complete with domain limits; no source/test changes"
-  status: "RUN6_STAGE5_COMPLETE_WITH_DOMAIN_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; FOUR_RELATIONS_RETAINED_WITH_RESTRICTED_JSON_PRECONDITIONS; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; CHECKLIST_AUDIT_INCONCLUSIVE; STAGE6_NEXT"
+  current_step: "Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1 — Stage 6 contract scope synthesis; strict JSON domain assigned to bounded hardening child; no source/test changes"
+  status: "RUN6_STAGE6_COMPLETE_WITH_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; JSON_DOMAIN_HARDENING_CHILD_REQUIRED_FOR_PUBLIC_API_ACCEPTANCE; P0_MR2_MR4_MR1_PRIORITIZED; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; CHECKLIST_STRUCTURAL_AUDIT_PASS_WITH_OPEN_WORK; STAGE7_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,18 +28,18 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 5
-    current_stage_title: "Stage 5 — adversarial review of metamorphic relations and accepted-input boundary"
-    stage_status: "STAGE5_COMPLETE_WITH_DOMAIN_LIMITS; MR1_TO_MR4_CONDITIONAL_ON_RESTRICTED_JSON_DOMAIN; DIRECT_CALL_DOMAIN_UNDER_SPECIFIED; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI"
-    stage_position: "5 of 9"
+    current_stage: 6
+    current_stage_title: "Stage 6 — contract scope and acceptance synthesis"
+    stage_status: "STAGE6_COMPLETE_WITH_LIMITS; STRICT_JSON_DOMAIN_PART_OF_PUBLIC_CONTRACT; HARDENING_CHILD_PREREQUISITE_FOR_PUBLIC_API_ACCEPTANCE; P0_MR2_MR4_MR1; MR3_DEFERRED; RUNNER_BLOCKED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI"
+    stage_position: "6 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 6
-    next_stage_title: "Stage 6 — reconcile strict JSON-domain contract with feature acceptance and prioritize minimal tests"
+    next_stage: 7
+    next_stage_title: "Stage 7 — certify claim scope and evidence status for OW2-KNOW-032 and ADAPT-OW2-035"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic replay comparator; Stage 5 formal relations retained conditionally; direct-call accepted domain requires contract decision; runner unavailable"
-    claim_status: "OW2-KNOW-031 UNPROMOTED/NOT_TESTED; OW2-KNOW-032 DERIVATION_PLUS_STATIC_REVIEW/UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/ADVERSARIALLY_REFINED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
+    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; Stage 6 concluded strict JSON domain is part of public comparator contract; hardening child required before public API acceptance; runner unavailable"
+    claim_status: "OW2-KNOW-031 UNPROMOTED/NOT_TESTED; OW2-KNOW-032 DERIVATION_PLUS_STATIC_REVIEW/UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/ADVERSARIALLY_REFINED/SCOPE_SYNTHESIZED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
     claim_record: "OW2-KNOW-032 — metamorphic laws require a restricted JSON-safe accepted domain; current isinstance checks and shallow payload validation do not enforce it; static only, no reproduction"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; full-text event-sequence metamorphic testing research complete; no implementation/test changes; Stage 3 formal decomposition next"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; Stage 6 contract scope synthesized; no implementation/test changes; Stage 7 claim certification next"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 3 formal decomposition of replay-diff metamorphic relations and preconditions; no code/tests until plan is explicit"
+    module_next_task: "Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification for OW2-KNOW-032 and ADAPT-OW2-035; preserve runner and safety gates"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -10340,3 +10340,71 @@ manual_turn_run6_global_cycle_169_ow2_stage5:
     turn: 1
     stage: "6 of 9"
     action: "Synthesize strict JSON-domain contract scope and minimal tests; no source/test edits while runner remains blocked."
+
+
+manual_turn_run6_global_cycle_170_ow2_stage6:
+  run: 6
+  global_cycle: 170
+  module: "Overwatch 2"
+  module_cycle: 169
+  turn: 1
+  stage: "6 of 9 — contract scope and acceptance synthesis"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  opening_head: "dd40c4d7e46b6b28cc129def84aa176ee17fba6c"
+  synthesis_head: "6f16a47255555f8e533c4f99cab6e405dd88784d"
+  sign_in: "SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-C170-STAGE6-001"
+  sign_in_commit: "ff6d41647fc0e9aa8eb6f85865113184a17d2d9f"
+  sign_out: "SIGNOUT-2026-12-16-CHATGPT-MOD-OW2-RUN6-C170-STAGE6-001"
+  preflight:
+    pointer: "OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001"
+    decision: "PROCEED_WITH_LIMITS"
+    blockers: ["OW2-BLK-005 execution gate retained", "OW2-BLK-006 external evidence gate retained"]
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE6-CONTRACT-SCOPE-SYNTHESIS-2026-12-16.md"
+    commit: "3b02c4e73e4762dde33a1f14e76bdc76bd1f1374"
+    blob: "3fd46f351c218a224b9df528d4e2da1690e1fe2e"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    dynamic_reproduction: "NOT_RUN"
+    tests_compile_cli_ci_benchmark_runtime: "NOT_RUN"
+    source_test_schema_dependency_workflow_changes: "NONE"
+    claim_status: "OW2-KNOW-032 UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 PROPOSED / SCOPE_SYNTHESIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  artifacts:
+    knowledge_ledger_blob: "5006c63c80c97febcea1d8047c42c959660ceb4d"
+    adaptation_ledger_blob: "c09c493eebccf2f58c412137051c36fe6cce1a45"
+    architecture_audit_blob: "2785b416c503fc344ad3f4aac655fd32ebcd12b1"
+    handoff_blob: "bee9443a0f75f405ed2f06bc1b86532caa15d82a"
+    queue_blob: "019079188191d576db80f9703ea21247d75b43f2"
+    pointer_registry_blob: "38becbf04996a0f8ac786f92c54b2d6931a67732"
+    checklist_audit_commit: "8cd6a563c5a1e66f31b2a7679e46c452d801af47"
+    checklist_audit_blob: "e082bc06e9464c19d6647cc6e83691eab0dd0f1b"
+  runner:
+    status: "BLOCKED; NO_AUTHORIZED_RUNNER_OR_MATCHING_WORKFLOW"
+  checklist:
+    active_rows: 77
+    checked: 24
+    open: 53
+    duplicate_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
+    OW2_TEST_003_a: "UNCHECKED; acceptance not passed"
+    audit: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+  architecture:
+    change: "NONE"
+    recursive_validation_complexity: "O(total nested JSON values), static estimate only"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    offline_synthetic_only: true
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 171
+    module_cycle: 170
+    turn: 1
+    stage: "7 of 9"
+    action: "Certify the scope and evidence status of OW2-KNOW-032 and ADAPT-OW2-035; preserve the execution and safety gates."
