@@ -526,3 +526,9 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - Scope: implemented Stage 7 primitive hardening selected by OW2-KNOW-025/ADAPT-OW2-030; no new external or scientific claim was established.
 - Evidence: five new tests failed against the previous implementation (2 failures, 1 error); after implementation, 12/12 tests passed, including 2,187 exhaustive T/F/U combinations.
 - Limits: synthetic software behavior only; no real asset, rights, evidence truth, or authorization conclusion. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PROPOSED / NOT_PROMOTED.
+
+
+### Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — NO_NEW_CLAIM
+- Scope: Stage 8 typed-envelope implementation and isolated synthetic regression verification, using only the already selected OW2-KNOW-025 / ADAPT-OW2-030 design. No new external source or scientific claim was established.
+- Evidence: TDD red phase observed 13 failing tests while the adapter was absent; two later malformed-input tests also failed against the first implementation. Final isolated suite: 27/27 passing, including 15 envelope tests and 2,187 primitive truth-table combinations; py_compile passed.
+- Limits: synthetic software behavior only. No evidence truth, legal rights, asset eligibility, or authorization was established. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
