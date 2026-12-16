@@ -109,7 +109,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
-| TASK-OW2-SRC-005-REMEDIATION-001 | IN_PROGRESS | VERIFIED | DERIVATION | Stage 1 remediation plan recorded; no code/test changes; F1/F2 open, F3 external trust boundary, F4/F5 current fixes need re-verification, F6 test quality needs closure | Stage 2 trusted policy/inventory provenance research |
+| TASK-OW2-SRC-005-REMEDIATION-001 | STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS | VERIFIED_LOCAL_SYNTHETIC | DERIVATION / OBSERVATION | Stage 3 decomposition complete; Stage 4 contract suite committed; 13 tests: 8 pass, 5 expected RED failures for absent global predicates, atomic result mapping, and trust-gate fields; py_compile exit 0; no adapter implementation | Stage 5 adversarial review of Stage 4 contract and unresolved F1–F6 |
 | TASK-OW2-TEST-001-REPLAY-001 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only CLI replay implemented; 9/9 unit tests, CLI fixture output, and py_compile pass; exact Git blobs match tested local files | Next: deterministic session lifecycle reducer; full TASK-OW2-TEST-001 remains blocked on its stated contract dependency |
 
 
@@ -1155,3 +1155,12 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not imply task acceptance or implementation correctness.
 - **Governance amendment:** GOV-LLM-COORD-001 was documented in the shared register, Atomic Read Map, module instructions, queue, handoff, and architecture ledger. It does not add active module checklist rows or alter product feature status.
 - **Next:** Worker03 resumes TASK-OW2-SRC-005-REMEDIATION-001 at Stage 4 synthetic technical verification after a fresh sign-in and blocker preflight. Other workers' queued feature tasks remain intact.
+
+
+### Per-item status reconciliation — TASK-OW2-SRC-005-REMEDIATION-001
+
+- Superseded summary row (preserved here): IN_PROGRESS / Stage 1 plan recorded / next Stage 2 research.
+- Corrected current summary: Stage 3 mathematical decomposition COMPLETE; Stage 4 synthetic contract verification COMPLETE_WITH_ACCEPTANCE_GAPS; implementation remains NOT_DONE.
+- Stage 4 evidence: `test_stage4_contract.py` blob `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`; raw-result transcript blob `e1d4e867a4b39ec7b0f206be4eaa0c61f5d14724`; adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive blob `10ec495200a62c0a2fb7357b008810ecfceb5ed3`.
+- 13 tests executed: 8 passed, 5 expected assertion failures, 0 test errors on the final RED run; py_compile exit 0. Full repository suite/CI NOT_RUN.
+- Next numbered stage: Stage 5 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
