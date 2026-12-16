@@ -2345,3 +2345,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. Static conclusions do not satisfy dynamic acceptance.
 - **No changes:** no source/test/schema/dependency/workflow/checklist acceptance mutation; no claim promotion. Runner blocker remains unresolved; OW2-BLK-006 remains active for real/private rights/truth/training/production/live gates.
 - **Next:** Stage 7 claim certification only; no implementation unless a later authorized stage establishes an exact-revision runner.
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification
+
+- Task: OW2-TEST-003.a; offline synthetic event-ID keyed replay comparator.
+- Stage 7 result: OW2-KNOW-032 and linked ADAPT-OW2-035 lineage certified with limits. Claim class DERIVATION + STATIC_REVIEW; external source OW2-SRC-080 remains EXTERNAL within its studied systems only.
+- Certification: CERTIFIED_WITH_LIMITS / UNPROMOTED / NOT_TESTED. Exact comparator/test blobs 5ceee9033973ed8f0cb54c231999e13dea294d27 / 6658e19af610c31c38ab006488430dacaff17606; Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655.
+- Promotion: gate not passed; no promotion candidate or promoted-ledger entry. No dynamic acceptance evidence or incremental fault-detection evidence.
+- Execution: Stage 4 runner-feasibility blocker remains unresolved; tests/compile/CLI/CI/mutation probes/benchmark NOT_RUN. No source/test/schema/dependency/workflow/checklist acceptance changes.
+- Safety: offline synthetic/documentary only; rights UNKNOWN/DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; no real/private assets, game/provider/account/network/process/bridge/device/actuation.
+- Next: Stage 8 — propose one smallest additive architecture adaptation within Stage 6 scope; no implementation or source/test changes while runner remains unavailable.
