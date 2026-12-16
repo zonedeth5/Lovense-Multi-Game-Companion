@@ -1982,3 +1982,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** direct tool observation of clone error; exact GitHub source/test blob fetchback remains verified. No repository test was executed.
 - **Overhead:** no runtime/source change; no performance or resource measurement.
 - **Next:** execute in an authorized environment with repository access; require raw output and exit status before source edits.
+
+
+### Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — F7 comparator-domain source correction
+
+- **Scope:** one-line validation change in the synthetic eligibility envelope; no new component or dependency.
+- **Observed evidence:** exact-commit CI RED: runs 49785459950/49785459954; focused subclass regression failed with `ValueError not raised`; v1 compatibility 40/40 passed in run 49785459954. Source fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e, blob 94fa0b94173fb795d77b5697818ca00fd0be5576, fetched back.
+- **Static architecture finding:** exact built-in type validation blocks subclass-defined comparison behavior before the status membership check. No new adapter, middleware, dependency, queue, or transport was introduced.
+- **Measured overhead:** NOT_MEASURED. No runtime latency, memory, CPU, I/O, synchronization, or benchmark data. Fix-commit GREEN CI is NOT_RUN / NOT_VERIFIED because no Actions runs appeared at two lookups.
+- **Next:** verify the exact fix commit on CI before any further source changes.
