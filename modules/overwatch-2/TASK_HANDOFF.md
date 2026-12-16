@@ -2325,3 +2325,16 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Architecture/process:** no new layer/dependency; overhead NOT_MEASURED; NO_NEW_PROCESS_ADAPTATION.
 - **Safety:** offline/documentary only; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; F7 source/test authorization NOT_ESTABLISHED.
 - **Next bounded action:** obtain explicit user approval of the exact F7 source/test scope in the Stage 8 report. If approved, next turn begins with focused RED test only.
+
+
+## Run 5 / Global Cycle 153 / Overwatch Module Cycle 152 / Turn 1 — Stage 9 recursive checklist audit
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not a scheduled worker.
+- **Stage:** 9 of 9 — COMPLETE_WITH_LIMITS. Recursive checklist structural audit passed; parent remediation remains OPEN; F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **Audit report:** `research/OW2-RUN5-C153-STAGE9-RECURSIVE-CHECKLIST-AUDIT-2026-12-16.md`; commit `6a6eea2e78f9990aaef518accc7ce5e8ca4593cc`.
+- **Exact checklist audit:** active tree lines 7–106, blob `a572e557385b53fc6f8d021149b6f2f850848044`; 75 active rows / 23 checked / 52 open; 0 missing IDs / 0 duplicate IDs / 0 orphan dotted children / 0 checked parents with open descendants. Structural-only; no acceptance checkbox changed.
+- **Authorization:** OW2-BLK-007 remains USER_DECISION_PENDING. F7 source/test scope expansion remains unapproved; source/test files unchanged. F8/F9 excluded. Parent TASK-OW2-SRC-005 and unrelated OW2-PAIR-001.e/.f ownership unchanged.
+- **Evidence:** OBSERVATION from exact checklist text; no repository tests, compile, CI, benchmark, or runtime executed. NO_NEW_CLAIM; no new paper intake/search. OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted; ADAPT-OW2-033 remains proposed.
+- **Process/architecture:** NO_NEW_PROCESS_ADAPTATION. Governance-only update; no new pipeline component; all runtime/resource overhead NOT_MEASURED.
+- **Safety:** offline/documentary only; no live game/provider/account/network/bridge/device/private assets/training/actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; operational authorization NOT_EVALUATED.
+- **Next bounded action:** Run 6 / Stage 1 — perform a fresh queue and blocker preflight, then select one eligible non-blocked Overwatch 2 task. Keep F7 source/test edits on hold pending explicit user approval of the exact paths/change set.
