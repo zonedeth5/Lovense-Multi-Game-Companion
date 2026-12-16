@@ -1438,3 +1438,11 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Evidence:** static source/test review and derivation. No new external research or claim. No real/private assets, annotation review, inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation.
 - **Architecture overhead:** no production path changed; runtime/memory/latency/storage/developer-time costs NOT_MEASURED.
 - **Next bounded action:** Start a new run, Stage 1 — define a bounded remediation plan and fresh preflight for F1–F6; do not modify the canonical adapter before that plan is recorded.
+
+### Stage 9 sequence reconciliation — code remediation deferred
+
+- The task-queue Stage 9 expected-output note mentions narrow fixes/tests. The controlling Atomic Read Map defines Stage 9 as persistence and recursive audit, and the Stage 9 pointer preflight records a review-only/no-code-modification boundary. This turn follows the governing sequence; F1–F6 fixes/tests are deferred to a new Stage 1 remediation plan and preflight.
+- The Stage 8 checklist mismatch is resolved: Stage 7 and Stage 8 rows now match their canonical artifacts. The queue and handoff already recorded Stage 8 complete; parent acceptance remains open.
+- Supplemental Stage 7 certification artifact and pointer are preserved; OW2-KNOW-025 remains UNPROMOTED.
+- Duplicate Stage 8 candidate files remain NOT_CANONICAL / NOT_INTEGRATED and were not reviewed as substitutes.
+- Recursive checklist audit is the second-to-last repository action; root YAML footer update and exact fetchback are the final repository action.
