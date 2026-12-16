@@ -474,3 +474,16 @@ No adaptation records created by this file initialization. Existing research cla
 - Acceptance: Add adversarial fixtures for each false-certification path; test strict training eligibility and permissive audit-only representation; mutation-test missing dependency completeness, undeclared splits, manifest type/version conflict, invalid label-state/value pair, and omitted result identity; preserve exact raw output and commit. No production change before Stage 6 synthesis and later implementation gate.
 - Risks/falsifiers: Metadata becomes redundant or unverifiable; strict mode rejects useful records unnecessarily; audit-only partial records leak into algorithm projection; or existing production schemas already enforce these conditions.
 - Evidence: OBSERVATION + DERIVATION; static review only. NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED.
+
+## ADAPT-OW2-028 — Separate audit representability from model eligibility
+
+- Origin: Run 2 / Global Cycle 105 / Overwatch Module Cycle 104 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 6.
+- Source claim: OW2-KNOW-023.
+- Target: One representative canonical feature schema and its algorithm adapter.
+- Proposal: Preserve safely parsed partial observations as AUDIT_RECORD variants; require explicit validated conversion to FEATURE_ELIGIBLE_RECORD before algorithm projection. Add separate TRAIN_ELIGIBLE_RECORD and EVAL_ELIGIBLE_RECORD gates with declared split provenance, complete dependency coverage, target eligibility, and artifact lineage. Eligibility advances only with evidence and reason codes; contradictory new evidence can downgrade it.
+- Selected boundary: Permissive ingestion for audit preservation; fail-closed model-facing transitions. Never pass generic audit records to model adapters.
+- Alternatives retained: Narrow strict-only schema when audit preservation is not needed; feature-specific typed extension when generic fields lose semantics; quarantine as storage disposition or distinct type provided it is not model-projectable.
+- Acceptance: type/API-level negative tests; unknown/incomplete dependency coverage rejection; invalid label/split rejection; target noninterference; evidence-backed monotonic transitions; audit-only noninterference with training/evaluation; serializer profile and full result lineage checks.
+- Risks/falsifiers: Partial records reach model adapters; eligibility booleans can be forged; audit and training state are conflated; added type system creates unjustified duplication or semantic loss.
+- Evidence: DERIVATION + SYNTHESIS; Stage 3/5 repository artifacts. No implementation, tests, CI, Colab, training, or empirical validation.
+- Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
