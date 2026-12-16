@@ -939,3 +939,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for documentation and offline synthetic design; HOLD acquisition/processing of media without source-specific authorization and all real-data/production/live claims.
 - **Evidence freshness:** current blocker register blob f36c4d9ab77447b35dcab0694f5cde58759436a7; current checklist blob e082bc06e9464c19d6647cc6e83691eab0dd0f1b; current task handoff blob bee9443a0f75f405ed2f06bc1b86532caa15d82a.
 - **Reviewed before substantive task work:** true. No blocker status changed.
+
+
+### Stage 2 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / turn:** Run 7 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 2 orthogonal research. Opening HEAD at preflight: 2868bb157a30d006d0d49d81b9f7008537ed3b74.
+- **Sign-in:** SIGNIN-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-001; opening HEAD recorded as 3248ac8260f6f3310243d89d60d12c9c428ce641c. Complete Shared Agent Knowledge re-read this turn; blob b63ffadb53103c01e994f091a1a98a6c5604b5be.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry blob 0723ed2783393bdebad027591eacf1aa7e6957bd.
+- **Blocker snapshot:** f36c4d9ab77447b35dcab0694f5cde58759436a7. BLK-001 RESOLVED / unrelated; BLK-002 USER_DECISION_PENDING / unrelated; BLK-003 RESOLVED / unrelated; BLK-004 EVIDENCE_PENDING / unrelated; BLK-005 NOT_RUN_OR_NOT_RECORDED / unrelated; BLK-006 EXTERNAL_EVIDENCE_GATE / CONSTRAINS any YouTube audiovisual bytes, other media rights, annotation truth, training, empirical transfer, production and live use; BLK-007 RESOLVED / unrelated. No blocker status changed.
+- **Current work evidence:** checklist blob 4cec89ff9456f8ed349fcdafc0a40fa1dd65eae7; handoff blob 3bd03ea7c7993658b92a78bef411974ecf31d620; queue blob bdac9a9da6dd0989d370dcde666e6fe4985ed95b.
+- **Decision:** PROCEED_WITH_LIMITS for official-doc and full-text research, static architecture synthesis, and synthetic contract planning. HOLD all media-byte acquisition/processing, API client implementation, scraping, fork/merge, model training, rights/ground-truth/production/live claims.
+- **Stage boundary:** investigate one orthogonal technical concept (event-time/dataflow semantics for out-of-order chunk/worker processing) and its interaction with timestamp-preserving segmentation and idempotent job delivery. No code or test changes.
+- **Reviewed before substantive research:** YES.
