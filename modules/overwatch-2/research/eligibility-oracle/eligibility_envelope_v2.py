@@ -228,7 +228,10 @@ def _canonical_payload(request, evaluations):
                 "not_applicable_reason": e.not_applicable_reason,
                 "evidence_references": [_evidence_payload(r) for r in e.evidence_references],
             }
-            for e in evaluations
+            for e in sorted(
+                evaluations,
+                key=lambda item: (item.scope, item.scope_id, item.predicate_name),
+            )
         ],
         "trust_gates": {
             "policy_authenticity": "U",
