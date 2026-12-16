@@ -1619,3 +1619,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static inference:** One redundant sign-in/read cycle was incurred because the latest branch already contained the Stage 8 plan and approval hold. The sign-out records this as a coordination duplicate; no product behavior impact is inferred.
 - **Safety:** Offline/synthetic v2 design only. F3 remains EXTERNALLY_BLOCKED; trust states U; rights/evidence truth/permission UNKNOWN; authorization NOT_EVALUATED.
 - **Next:** Obtain explicit user approval of the exact v2 plan; only then perform the plan's tests-first implementation.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE8-IMPLEMENTATION-001
+
+- **Scope:** additive synthetic eligibility-envelope v2 adapter; no product-runtime integration.
+- **Changes:** added `eligibility_envelope_v2.py`, its 9-test contract suite, and a dedicated GitHub Actions workflow. Existing v1 adapter and v1 contract test files were not edited.
+- **Tests-first evidence:** first workflow run failed as expected because the v2 module did not exist. First implementation run exposed a digest-ordering defect; canonical effective evaluations were then sorted by scope, scope ID, and predicate name.
+- **Verification:** exact triggering commit `e236bc0748aaa4204bd94bceb2c68e0e888f6e48`; GitHub Actions run `49739922239`; 9/9 v2 tests passed; v2 source/test py_compile step passed. Exact fetchback and v1 blob identity check remain next-turn acceptance actions.
+- **Trust boundary:** policy authenticity U; inventory authenticity U; inventory completeness U; subject binding U; trusted eligibility U unless content is F; authorization NOT_EVALUATED. N/A maps to effective U. No rights, evidence-truth, production, live-use, or operational authorization claim.
+- **Unresolved:** F3 remains externally blocked; Stage 9 adversarial review required. Runtime/production integration is not performed or implied.
+- **Architecture impact:** one isolated adapter module and one isolated test workflow; no dependencies, shared bridge, provider, device, or runtime path added.
