@@ -1422,3 +1422,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + SYNTHETIC; isolated suite 27/27 pass, py_compile pass. No benchmark or empirical product validation.
 - **Risk/falsifier:** caller-supplied policy authority and evidence truth remain unverified; future freshness/revocation rules require an authoritative versioned policy. Structural validity must not be interpreted as rights or authorization.
 - **Next:** Stage 9 adversarial review and acceptance audit; no product integration until independently authorized.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-STAGE8-DUPLICATE-COLLISION
+- **Scope:** reconciliation of an accidental duplicate typed-envelope implementation after canonical Stage 8 artifacts were found on the branch.
+- **Canonical path:** `eligibility_envelope.py` remains the Stage 8 adapter recorded by the original report/handoff. Duplicate `typed_envelope.py` is not integrated.
+- **Architecture divergence:** duplicate implementation hard-codes one purpose/component/predicate policy and rejects all repeated evidence IDs; canonical adapter accepts an explicit versioned EnvelopePolicy, supports UNKNOWN applicability, and allows identical evidence references to be reused across component records.
+- **Unsupported assumption:** duplicate candidate adds STALE/REVOKED evidence statuses and rejection without an authoritative versioned freshness policy. Do not promote this behavior.
+- **Runtime impact:** no production/runtime path changed; duplicate candidate is not imported by product code. Runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
+- **Evidence:** repository fetch of canonical Stage 8 files + isolated candidate tests (27/27 pass) and py_compile (exit 0). Candidate tests are not canonical adapter verification.
+- **Disposition:** preserve duplicate files for audit; UNREVIEWED / NOT_CANONICAL / NOT_INTEGRATED. Stage 9 should target canonical adapter only.
