@@ -987,3 +987,14 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** a valid strict-domain counterexample to any relation; proof that current public API contract explicitly excludes non-JSON Python objects; or measured hardening cost exceeding the justified reliability benefit.
 - **Project implication:** Stage 6 must decide whether strict JSON-safe validation is within this feature's acceptance or should be tracked as a separate contract-hardening task. No code/test change authorized or implemented.
 - **Status:** UNPROMOTED / NOT_TESTED.
+
+
+
+### OW2-KNOW-032 — Stage 6 contract-scope synthesis addendum
+
+- **Run/task:** Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- **Decision:** The JSON-safe domain is part of the replay comparator's public contract and eventual acceptance boundary. Its implementation is a separate bounded hardening child task, but a prerequisite for closing public Python API acceptance; it is not a separate product feature and must not be folded into the metamorphic-test change set.
+- **Contract candidate:** exact built-in JSON containers/scalars; recursive JSON-safe tree; string keys; finite floats; no cycles/custom objects; unique non-empty opaque IDs per replay; stable inputs; reject NaN/Infinity in CLI parsing. No ID normalization.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; comparator blob 5ceee9033973ed8f0cb54c231999e13dea294d27; tests blob 6658e19af610c31c38ab006488430dacaff17606; Stage 6 report 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374.
+- **Limitations:** no dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. This is not a reproduced defect or empirical reliability result. OW2-KNOW-032 remains UNPROMOTED / NOT_TESTED.
+- **Falsifier/review trigger:** documented private-caller contract that guarantees JSON-only values and narrows public API; valid JSON-domain counterexample; validator bypass; or measured hardening cost disproportionate to benefit.
