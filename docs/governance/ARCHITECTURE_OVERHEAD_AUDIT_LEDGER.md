@@ -1792,3 +1792,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime, latency, memory, CPU, I/O, test-duration, or benchmark data collected.
 - **Safety/coupling:** Offline/documentary only; trust gates remain U, authorization NOT_EVALUATED, F3 EXTERNALLY_BLOCKED. No live/provider/account/network/bridge/device/actuation path accessed.
 - **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; NO_NEW_CLAIM. Stage 1 preflight complete with limits. Parent remediation remains OPEN; no source/test/workflow change. F7 is the first technical candidate only after explicit ownership release/transfer for the existing remediation task.
+
+### Run 5 / Global Cycle 145 / Overwatch Module Cycle 144 / Turn 1 — Stage 2 F7 architecture audit
+
+- **Scope:** Static review of deterministic ordering for the v2 eligibility envelope's returned atomic predicate evaluations.
+- **Pipeline observation:** The current source already sorts the emitted evaluation records by the stable tuple `(scope, scope_id, predicate_name)` before aggregate/digest/result construction. The returned list is not being sorted only at serialization time; the result object itself receives the canonical order.
+- **Contract implication:** RFC 8785 canonicalizes JSON object properties but preserves array element order. The application-level evaluation array therefore needs an explicit order contract. The existing stable-key sort is the minimal architecture; no extra service, middleware, queue, registry, provider, or dependency is justified.
+- **Research distinction:** Causal ordering of replicated operations (version trees/CRDT histories) encodes happens-before and version semantics. It is not required for an unordered finite set of already-formed evaluation records.
+- **Residual:** Current Python string ordering is locally deterministic for identical input strings. Cross-language comparator/Unicode normalization requirements are not established. Static inspection only; no tests, compile, CI, benchmark, runtime, latency, memory, CPU, or I/O measurement.
+- **Disposition:** F7 code and regression test are present in current blobs; execution and acceptance remain NOT_RUN / NOT_PASSED. No source/test/workflow changes; no new claim or promotion. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
