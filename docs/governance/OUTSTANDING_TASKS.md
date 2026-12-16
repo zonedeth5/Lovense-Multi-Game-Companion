@@ -2288,3 +2288,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Current evidence:** comparator blob 5ceee9033973ed8f0cb54c231999e13dea294d27; focused test blob 6658e19af610c31c38ab006488430dacaff17606; replay blob f404c31d2e98e988111107fb7ac2a6acb9d8ff80; lifecycle reducer blob caf3786e18a4286e9e63d41a751c6a169b2fb72e; replay tests blob 326d7439bfd8e0e74a16b6dda47c8a9a42073d46; lifecycle tests blob b64988464cc8371ed756567a90be479306f77bf8. Historical focused result 12/12, CLI smoke and py_compile PASS; combined replay/lifecycle regression NOT_RUN. No fresh execution this Stage 1.
 - **Checklist mapping:** add `OW2-TEST-003.a` beneath `OW2-TEST-003` for this single feature; parent remains open.
 - **Status:** CLAIMED; Stage 1 state/governance only; no implementation/test execution in this turn. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED.
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 2 full-text research progress
+
+- **Status:** CLAIMED / STAGE_2_COMPLETE / STAGE_3_NEXT.
+- **Stage 2 report:** `modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`; commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
+- **External source:** OW2-SRC-080 — Chen et al. (2019), PLOS ONE 14(2):e0212476; complete publisher full text inspected.
+- **Claim/adaptation:** OW2-KNOW-030 bounded EXTERNAL observation / UNPROMOTED; ADAPT-OW2-035 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Result:** Stage 2 research complete. Proposed metamorphic relations: identity, direction reversal, shared-disjoint extension, and field-mutation sensitivity. Paper limitations and relation-specific sensitivity recorded; no efficacy transfer.
+- **No product changes:** no source/test/schema/dependency/checklist change; no fresh tests, compile, CI, or benchmark in this stage. Historical 12/12 focused tests remain historical only.
+- **Next:** Stage 3 formal decomposition of relations, preconditions, expected transformations, counterexamples and falsifiers; no implementation/test edits until formal plan is complete.
