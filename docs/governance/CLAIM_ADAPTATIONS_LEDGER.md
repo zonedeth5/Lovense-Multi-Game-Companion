@@ -603,3 +603,12 @@ No adaptation records created by this file initialization. Existing research cla
 - **Required boundary:** separate policy authenticity, inventory attester/provenance, exact subject binding, inventory completeness, content eligibility, and operational authorization. Return atomic predicate/evidence records and recompute aggregate. Caller-provided digests/CURRENT/COMPLETE/signer/N/A/trust values cannot establish T.
 - **Unresolved:** host trust owner, registry authority/bootstrap, policy publisher/revocation, resolver deployment, inventory producer/attester, source-owner authority, cryptographic mechanism, freshness policy/trusted clock, and package update trust path.
 - **Status:** DESIGN_DIRECTION_SELECTED; NOT_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED. No production authority or rights implied.
+
+### ADAPT-OW2-030 — Stage 7 claim-certification supplement
+
+- **Origin:** Run 3 / Global Cycle 124 / Overwatch Module Cycle 123 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 7.
+- **Certification artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `d933e3980da689d6257c3a54471477e0c64da977`.
+- **Scope correction:** seven predicate types correspond to n(m)=5+2m instances. The aggregate content result is not operational authorization; authorization remains NOT_EVALUATED. Caller-provided trust, CURRENT, COMPLETE, digest, signer or N/A values cannot establish T.
+- **Design direction:** user-selected GK-005 hybrid remains selected; Stage 6 synthesis is design-only. Host trust owner, registry/bootstrap, resolver, inventory producer/attester, source-owner authority, key mechanism and freshness policy remain unidentified.
+- **Acceptance:** F1/F2 remain unimplemented; F3 externally blocked; F4/F5 structural checks previously pass but do not establish freshness or evidence truth; F6 targeted tests present. No Stage 7 tests run.
+- **Status:** PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No legal rights, production authority, or live permission inferred.
