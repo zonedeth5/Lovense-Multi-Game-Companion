@@ -1604,3 +1604,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Dependencies:** Stage 9 review complete; canonical current adapter/tests fetched; external host-owned policy/inventory trust source is not yet established.
 - **Safety:** synthetic-only. BLK-006 remains active for real/private assets, rights/evidence truth, training, empirical transfer, redistribution, production, and permission claims.
 - **Next:** Stage 2 of 9 — orthogonal concept research on trusted policy distribution/registry trust anchors and asset-inventory provenance; no cryptographic mechanism or trust root assumed.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 update
+
+- **Status:** CLAIMED / STAGE_2_COMPLETE; parent TASK-OW2-SRC-005 remains OPEN.
+- **Owner/pointer:** Checklist Worker 03 / MOD-OW2; OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- **Stage 2 artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-ORTHOGONAL-CONCEPT-RESEARCH-2026-12-16.md`; commit `b402dc597dbf66dbaeaf25d3b88fd12d2489fac4`; blob `c2a9ad8d13d2e8a31edb8372b0a0cf704a5d4c06`.
+- **Research result:** TUF, in-toto, SLSA, Sigstore, and CycloneDX provide separate patterns for metadata trust, subject binding, provenance, signer identity, and component inventory completeness. None establishes media rights or source-owner authority.
+- **Disposition:** No cryptographic trust root, registry owner, key algorithm, external service, or expiry interval selected. No code or tests modified.
+- **Open:** F1/F2; F3 pending host trust owner and authoritative inventory source; F4/F5 exact-current-blob tests; F6 non-vacuous test replacement; evidence status semantics deferred.
+- **Next:** Stage 3 mathematical decomposition of the policy/inventory bindings and seven-dimension aggregation. No implementation.
