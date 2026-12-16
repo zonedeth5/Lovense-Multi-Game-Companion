@@ -951,3 +951,10 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for official-doc and full-text research, static architecture synthesis, and synthetic contract planning. HOLD all media-byte acquisition/processing, API client implementation, scraping, fork/merge, model training, rights/ground-truth/production/live claims.
 - **Stage boundary:** investigate one orthogonal technical concept (event-time/dataflow semantics for out-of-order chunk/worker processing) and its interaction with timestamp-preserving segmentation and idempotent job delivery. No code or test changes.
 - **Reviewed before substantive research:** YES.
+
+ 
+#### Counter reconciliation — OW2-PTR-TASK-OW2-VIDEO-INGEST-001
+
+- Initial preflight receipt used Global Cycle 171 / Module Cycle 170 while a concurrent Run 6 / Stage 7 turn occupied Global Cycle 171.
+- Effective task initialization: Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. Original receipt and blocker dispositions remain unchanged; only the counter labels are superseded.
+- Current blocker decision remains PROCEED_WITH_LIMITS for documentation/metadata-only research and offline synthetic design; HOLD unauthorized media acquisition and all real-data/production/live claims.
