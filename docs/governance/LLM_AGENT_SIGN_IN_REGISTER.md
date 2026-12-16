@@ -169,3 +169,6 @@
 ### SIGNIN hash correction — SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C153-T1-001
 
 The foundational agent-instructions blob SHA in the sign-in row above was malformed by a transcription error. Correct SHA: `5717a88e13def88ae8267c54ddc81fc9c8e9ed00`. The exact current file was fetched from `community-development` and its returned blob SHA matched this correction. The other recorded SHAs remain unchanged.
+
+
+| STALE-2026-12-16-OW2-CODING-AGENT-RUN4-C143-001 | STALE_DETERMINATION | SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-CYCLE143-001 | Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1 — Stage 9 persistence and recursive audit | TASK-OW2-SRC-005-REMEDIATION-001 | community-development / current branch head 846ad4da47876ef8578c4020e8c8425c659726ea | 2026-12-16; wall-clock timestamp NOT_RECORDED | Root footer history records Run 4 / Global Cycle 143 / Stage 9 audit complete; current queue/handoff have advanced to Run 5 / Global Cycle 152 / Stage 8 F7 authorization preflight; latest prior manual owner signed out at C152. | STALE: original Run 4 Stage 9 assignment was completed and superseded by later committed runs; no active task ownership or unfinished action remains under that sign-in. This determination does not close or impersonate any scheduled worker. | Documentary coordination only; no source/test change or test execution | STALE |
