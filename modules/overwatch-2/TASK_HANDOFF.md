@@ -1446,3 +1446,12 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Supplemental Stage 7 certification artifact and pointer are preserved; OW2-KNOW-025 remains UNPROMOTED.
 - Duplicate Stage 8 candidate files remain NOT_CANONICAL / NOT_INTEGRATED and were not reviewed as substitutes.
 - Recursive checklist audit is the second-to-last repository action; root YAML footer update and exact fetchback are the final repository action.
+
+### Stage 9 pre-audit verification receipt — OW2-SRC-005
+
+- **Stage 9 report:** commit `fe1e361b944cdf7c719a68156ea05d995d4a2334`; blob `6d3cf1d17713ba78aaecdd709c9e1ed035e07acc`; exact fetchback verified.
+- **Stage 7 claim-certification report:** blob `2c93b65d58a4e1166310891233bedd742815f755`; exact fetchback verified.
+- **Pre-audit checklist blob:** `736b8bd5640dde7f61deb32acb42ca2046383423`.
+- **Structural scan:** 75 active rows; 23 checked / 52 open; duplicate IDs 0; orphan child IDs 0; checked parents with open descendants 0; PASS_WITH_OPEN_WORK. The recorded recursive audit receipt is appended to the checklist as the second-to-last repository action.
+- **Exact fetchback:** Stage 7/9 reports, checklist, handoff, queue, knowledge ledger, adaptation ledger, architecture audit, and pointer registry all matched their expected Git blob IDs before the final checklist audit.
+- **Final action:** complete YAML footer update and exact fetchback only.
