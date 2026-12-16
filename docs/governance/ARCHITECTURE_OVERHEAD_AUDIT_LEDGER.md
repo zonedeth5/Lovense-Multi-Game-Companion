@@ -1503,3 +1503,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks:** append-only register growth; simultaneous agents may race when updating the same register. The current GitHub contents workflow has no atomic append primitive; agents must fetch the latest blob before each sequential update and retry on SHA conflicts. This register is coordination metadata, not a distributed lock.
 - **Mitigation:** one stable worker alias per loop, unique entry IDs, append-only events, queue claims remain authoritative, and stale entries require explicit reconciliation. A future concurrency test may be useful if parallel loops collide.
 - **Disposition:** IMPLEMENTED AS DOCUMENTATION; SYNTHETICALLY/EMPIRICALLY UNTESTED; NO PRODUCT RUNTIME CHANGE.
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-REMEDIATION-STAGE4
+
+- **Run/cycle/turn:** Run 3 / Global Cycle 120 / Overwatch Module Cycle 119 / Turn 1.
+- **Scope:** offline synthetic test-contract verification only.
+- **Pipeline inspected:** declared asset revision and component inventory -> policy/schema contract -> global and component predicate records -> per-predicate evidence references -> three-valued aggregate -> separate trust/readiness/authorization outputs.
+- **Finding:** current adapter validates component-local predicate sets and returns an aggregate plus a deduplicated evidence index, but does not expose the five global predicates, per-predicate result records, or separate policy/inventory trust and completeness fields. Stage 4 RED tests reproduce these gaps.
+- **Test artifacts:** test blob 8dcbaacf034508faf9d7cab3bce96a88fcb39d6e; normalized result transcript blob b83c8f1aa8e2c1878da18398e416dcb9cbf68c43.
+- **Verification:** 13 tests, 8 pass, 5 expected assertion failures, zero test errors on final RED run; py_compile exit 0. Full repository suite/CI NOT_RUN.
+- **Architecture impact:** adds an isolated test module only. No production runtime component, middleware, service, network hop, data-ingestion path, bridge/device path, or product code was added.
+- **Overhead:** runtime/memory/latency/storage/developer-time costs NOT_MEASURED. Test-maintenance burden is one new 169-line test module; no performance claim.
+- **Evidence:** OBSERVATION of local synthetic test execution + DEFINITION/DERIVATION for intended contract. No empirical asset/game/provider validation.
+- **Disposition:** Stage 4 COMPLETE_WITH_ACCEPTANCE_GAPS; F1/F2 and trust-output contract remain unimplemented; no promotion.
+- **Next:** Stage 5 adversarial review; no code implementation in that stage.
