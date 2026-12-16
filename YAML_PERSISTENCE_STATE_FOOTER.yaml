@@ -10533,3 +10533,80 @@ manual_turn_run6_global_cycle172_ow2_stage8:
   next_turn:
     step: "Dedicated blocker-processing turn"
     scope: "Reconcile current blocker register and process exactly one eligible blocker; do not combine with promotion-candidate processing."
+
+
+manual_turn_run6_global_cycle173_ow2_blocker002:
+  run: 6
+  global_cycle: 173
+  module: "Overwatch 2"
+  module_cycle: 172
+  turn: 1
+  stage: "Stage 8 allocation — dedicated blocker-processing substep"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "NOT_EXPOSED_BY_FILE_FETCH"
+  sign_in: "SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE173-TURN1-001"
+  sign_out: "SIGNOUT-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE173-TURN1-001"
+  task:
+    id: "OW2-GOV-009.b"
+    pointer_id: "OW2-PTR-GOV-009"
+    selected_blocker: "OW2-BLK-002"
+    scope: "Process exactly one blocker; do not process promotion candidates in this turn."
+  preflight:
+    decision: "PROCEED_WITH_LIMITS"
+    constitution_blob: "30997c74d967e44928452b6bff6d5010cd786617"
+    atomic_read_map_blob: "396e6f9b7ff7964eac54d8db387843f285ed03ca"
+    shared_agent_knowledge_blob: "ebe5e3cb53119488ef46a4e0bac601f41dc95e01"
+    blocker_register_opening_blob: "f36c4d9ab77447b35dcab0694f5cde58759436a7"
+    pointer_registry_after_outcome_blob: "f71c1571285f60ea123cd4bacd590f5d609cb0d2"
+  disposition:
+    blocker: "OW2-BLK-002"
+    result: "DEFERRED_WITH_REASON — PERFORMANCE_EVIDENCE_NOT_AVAILABLE"
+    active_status: "EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY"
+    user_decision: "VERIFIED from recorded user approval of exact plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8, including 6x6 cap"
+    performance_evidence: "NOT_AVAILABLE; no implementation, benchmark, raw timing or memory profile"
+    combinatorial_count: "13,327 partial matchings for complete 6x6 graph; DERIVATION only, not runtime evidence"
+  report:
+    path: "modules/overwatch-2/research/OW2-BLK-002-PROCESSING-2026-12-16.md"
+    commit: "706ee9e13b361c1f1b6278d95099d6b34d7d1c93"
+    blob: "effbabd64cc2a1e212c72db6d9d0b0a5e4980b43"
+  artifacts:
+    blocker_register_blob: "09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5"
+    pointer_registry_blob: "f71c1571285f60ea123cd4bacd590f5d609cb0d2"
+    queue_blob: "2365f8978d59c86b7e16daf785f1c1fae037003f"
+    checklist_blob: "7af76e88f7eab99464a55889ffc3f439721891ee"
+    architecture_audit_blob: "660c313aab806bb42fd18bc3710705e0f9673639"
+    handoff_blob: "49bb0d41e1f51dea76da0acec89368c6ad972b3c"
+    sign_in_register_blob: "71a3d57e40f58c5be1edfe6e0a941db1a2c57a53"
+  evidence:
+    classes: "USER_DECISION + DEFINITION + DERIVATION + STATIC_REVIEW"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    live_verification: "NOT_RUN"
+    implementation: "NOT_PERFORMED"
+  architecture:
+    change: "NO_CANONICAL_ARCHITECTURE_CHANGE"
+    measured_overhead: "NOT_MEASURED"
+    required_next_evidence: "Approved boundary implementation; pre-enumeration cap tests; exact-revision offline sparse/dense benchmark; predeclared thresholds; raw latency/memory distributions and adverse tails"
+  safety:
+    scope: "DOCUMENTARY_STATIC_REVIEW_AND_SYNTHETIC_OFFLINE_PLANNING_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    real_private_data_game_provider_account_network_process_bridge_device_actuation: "NOT_ACCESSED"
+  checklist:
+    OW2_GOV_009: "OPEN"
+    OW2_GOV_009_b: "OPEN; one blocker processed; parent remains open"
+    checkbox_changes: "NONE"
+  status: "BLOCKER_002_DEFERRED_WITH_REASON; PERFORMANCE_EVIDENCE_PENDING; NO_IMPLEMENTATION_OR_TESTS"
+  next_turn:
+    run: 6
+    global_cycle: 174
+    module_cycle: 173
+    turn: 1
+    stage: "Stage 8 allocation — dedicated blocker-processing substep"
+    action: "Reconcile the current blocker register and process exactly one next blocker; do not combine with promotion-candidate processing."
