@@ -718,3 +718,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** EXTERNAL + STATIC_REVIEW; DERIVATION for the proposed project adaptation. Public code/docs inspected at pinned revisions; no code executed, cloned, forked, copied, or installed.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No dependency selected and no fork created.
 - **Falsifiers/review triggers:** pinned application runtime incompatible with Python >=3.12; core event contract incompatible; no demonstrated need beyond current standard-library replay; dependency/latency/maintenance cost exceeds value; exact-type and retry semantics cannot be made safe; any proposal to route device commands through this adapter.
+
+### ADAPT-OW2-035 — Metamorphic contract tests for offline replay comparison
+
+- **Source lineage:** OW2-SRC-080 / OW2-KNOW-030; Chen et al. (2019), PLOS ONE 14(2):e0212476.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a.
+- **Proposal:** Supplement direct category assertions with a small, preconditioned set of metamorphic relations for the event-ID keyed comparator: identity diff; direction reversal (added↔removed, before↔after for changed, unchanged preserved); shared-disjoint extension; and single-field mutation sensitivity. Preserve the existing JSON-array permutation invariant but distinguish it from changing semantic event sequence values.
+- **Mechanism:** Use algebraic relations between comparator outputs to check consistency across paired inputs without relying exclusively on one hand-authored expected diff. Direct expected-output tests remain the primary oracle for basic category behavior.
+- **Expected benefit:** Detect inconsistent diff behavior across symmetric or transformed inputs; potential improvement in regression coverage. Benefit is unmeasured.
+- **Risks/assumptions:** Relations depend on unique disjoint IDs, identical shared records, exact snapshot semantics and the comparator's current schema. A wrong relation could encode a false invariant. Metamorphic tests can preserve systematic bugs and have fault-class-specific sensitivity.
+- **Acceptance proposal:** Formalize preconditions and expected transformations; tests-first exact RED/GREEN; include a small mutation set (e.g., swap set differences, omit changed fields, reverse before/after snapshots, unstable ordering) and retain raw results; reject if no incremental detection over existing tests. No broad mutation score is presumed.
+- **Falsifiers:** Counterexample under documented semantics; no additional mutant detection; redundant coverage; or test maintenance cost exceeding demonstrated value.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 2 research only; no code/test changes or implementation permission.
+- **Report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`, commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
