@@ -1884,3 +1884,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Evidence: STATIC_REVIEW + DERIVATION; exact source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377. No test, compile, CI, benchmark, or runtime executed this turn.
 - Measured overhead: runtime, latency, memory, CPU, I/O, and test duration NOT_MEASURED. No optimization claim.
 - Limits: no cross-language collation, production, real-asset, rights, policy authority, or live-use conclusion. F8/F9 excluded. F7 remains OPEN pending the uncovered status-field regression and exact-revision verification.
+
+
+### Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Stage 5 F7 nested-object boundary audit — addendum
+
+- Pipeline: caller-owned nested dataclass instances → constructor validation → evaluator revalidation → later scalar-field reads → evidence and returned-record sorts → digest/result.
+- Finding: isinstance acceptance of nested record subclasses leaves a time-of-check/time-of-use gap when subclasses can override attribute access. A minimal isolated analogue reproduced a component ID that was built-in during validation and a custom str subclass during the later sort-key read. This is SIMULATION of the analogous sequence, not repository execution.
+- Architecture options: exact concrete-type checks on nested records plus exact built-in-string status validation, or a one-time immutable internal snapshot. The latter adds a copy/construction step; the former is likely the smaller change but should be compared for complete boundary coverage and compatibility. No new service/dependency is indicated.
+- Evidence: STATIC_REVIEW + DERIVATION + SIMULATION. Exact source/test blobs unchanged. No repository tests, compile, CI, benchmark, or runtime measurements this turn.
+- Measured overhead: NOT_MEASURED. No optimization claim. F7 remains OPEN pending Stage 6 synthesis, focused tests-first correction, and exact-revision verification.
