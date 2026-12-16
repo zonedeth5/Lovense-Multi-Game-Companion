@@ -8446,3 +8446,96 @@ yaml_persistence_state_footer:
       stage: "8 of 9 — architecture adaptation"
       action: "F7-only tests-first boundary adaptation; cover direct status subclass, post-construction mutation/revalidation, nested-record subclasses at each composition/evaluator boundary, and evidence permutation invariance; observe exact-revision RED before minimal correction; run targeted v2/v1 suites and compile; do not touch F8/F9; stop if authorization/scope insufficient."
       status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
+
+  latest_turn_reconciliation_run5_global151:
+    run: 5
+    global_cycle: 151
+    module_cycle: 150
+    turn: 1
+    stage: "7 of 9 — F7 claim certification"
+    current_step: "Certify OW2-KNOW-028 as a bounded canonical-sort comparator-domain design derivation, including direct status-subclass and nested-record attribute-read counterexamples."
+    status: "COMPLETE_WITH_LIMITS; F7_OPEN; PARENT_REMEDIATION_OPEN; CLAIM_UNPROMOTED"
+    branch: "community-development"
+    branch_head_before_footer_update: "e96cec602f4bd8f381ae87abda6124e87c246d87"
+    task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+      owner: "Manual Integrated Coding Agent (MOD-OW2); user-authorized remediation-child transfer only"
+      parent_task: "TASK-OW2-SRC-005 remains OPEN and is not transferred"
+    foundations:
+      constitution: "STATE_CONSTITUTION.md v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
+      atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; blob 396e6f9b7ff7964eac54d8db387843f285ed03ca"
+      foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1; blob 5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md v1.0; blob 3644d8a5780838f58139512e09662043c1ee7ff8"
+      module_agent_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7"
+      shared_agent_knowledge: "docs/governance/SHARED_AGENT_KNOWLEDGE.md; fully read at blob 9151b48bdf69651fd6a579c2f7a35c019e8153b1"
+    claim:
+      id: "OW2-KNOW-028"
+      certified_scope: "Bounded design invariant: all caller-controlled canonical sort-key fields must be validated or normalized at a defined boundary into one fixed comparator domain."
+      evidence_class: "DERIVATION + STATIC_REVIEW; prior nested-read analogue separately SIMULATION"
+      status: "CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED"
+      counterexample_1: "EvidenceReference.status accepts str subclasses and is included in _evidence_sort_key."
+      counterexample_2: "Nested EvidenceReference, PredicateInput, and ComponentInput subclasses admitted via isinstance can expose different values on validation and later sort-key reads in an isolated analogue."
+      threat_model_limit: "Exact concrete types and exact built-in comparator scalars are the minimal design under the current no-subclass-compatibility assumption; exact-type checks do not protect deliberate low-level mutation or concurrent same-process mutation. A private immutable validated snapshot is stronger if those actors or subclass-compatible callers are in scope."
+      falsifiers: "A documented subclass-preservation contract; subclass or overridden attribute reaching a key after validation; permutation-dependent results; evaluator revalidation admitting invalid replacement/mutation; or no canonical-ordering requirement."
+    findings:
+      F7: "OPEN; ACCEPTANCE_NOT_PASSED; implementation remains outstanding"
+      F8: "OPEN; EXCLUDED_FROM_THIS_STAGE"
+      F9: "OPEN; EXCLUDED_FROM_THIS_STAGE"
+      trust_gates: "UNKNOWN / U"
+      authorization: "NOT_EVALUATED"
+      f3: "EXTERNALLY_BLOCKED"
+    evidence:
+      stage7_report: "EXACT_FETCHBACK_VERIFIED; current final blob 9df5c1c5041803cfe534a8de99efddf58f0997b0; initial report commit 23f3bd8d324fbbb21ddc78de6774b19ba0eecff9"
+      report_lineage: "Revision-reconciliation addendum commit 40cbf40eba27b3fe9c8727bfeb6769564cea3247 supersedes the earlier Stage 7 report blob 5bd635f4db925e9178d06f38dc3ea0c5568af85e for current content identity"
+      tests: "NOT_RUN_IN_STAGE7"
+      compile: "NOT_RUN_IN_STAGE7"
+      ci: "NOT_RUN_IN_STAGE7; Stage 4 historical CI does not cover these counterexamples"
+      benchmark_runtime: "NOT_RUN; NOT_MEASURED"
+      empirical_external: "NONE_ASSERTED"
+      live_validation: "NOT_RUN; NOT_AUTHORIZED"
+    artifacts:
+      stage5_report_blob: "872615046de0a5ff39c10010bdb583cf86323e84"
+      stage6_final_report_blob: "2d780383a2dbb4cc468cfa9e1f8bedde93957838"
+      stage7_report_path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-F7-CLAIM-CERTIFICATION-2026-12-16.md"
+      stage7_report_current_blob: "9df5c1c5041803cfe534a8de99efddf58f0997b0"
+      stage7_initial_report_blob_historical: "5bd635f4db925e9178d06f38dc3ea0c5568af85e"
+      source_blob_unchanged: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+      test_blob_unchanged: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+      knowledge_ledger_blob: "00f25a4d9f11cf0bea80f7d66be06f3bfd10a8ed"
+      adaptation_ledger_blob: "f5a62f2879767fedc88b11bcf5fb40ed24d43441"
+      task_handoff_blob: "755324f2e4c5eef02b1aa005f32dc7b5520bf2f9"
+      task_queue_blob: "cb19571822a73422918cd49649ce323225883843"
+      checklist_blob: "21bd1f4d622ccc456f118f550f5375cdd49056bc"
+      sign_in_register_blob: "1df1b775e194647358c13f45aa41b2ff78426b6a"
+      architecture_audit_blob: "e2217b078ad237d9ef8e31d8f9a67af3c22cdfbb"
+      blocker_register_blob: "39c2c83a9f70bf27fb49957ed037859b07dd066c"
+      root_footer_preupdate_blob: "966bb1c3a2fe9a9b4a56e4c864e4294acbf6c107"
+    governance:
+      blocker_preflight: "PROCEED_WITH_LIMITS for offline documentary certification; no blocker state changed"
+      blockers: "BLK-001 RESOLVED; BLK-002 USER_DECISION_PENDING; BLK-003 RESOLVED; BLK-004 EVIDENCE_PENDING; BLK-005 NOT_RUN_OR_NOT_RECORDED for separate matching-oracle task; BLK-006 EXTERNAL_EVIDENCE_GATE"
+      checklist_delta: "No acceptance checkbox changed; structural audit not repeated in Stage 7"
+      process_improvement: "NO_NEW_PROCESS_ADAPTATION; actual compute/time and workflow benefit NOT_MEASURED"
+      read_order_deviation: "Constitution was fetched first, but sign-in-before-substantive-reads was missed at turn opening; late sign-in was appended before Stage 7 artifact mutations and the deviation is preserved."
+      sign_out: "APPENDED; SIGNOUT-2026-12-16-OW2-MANUAL-RUN5-C151-T1-001"
+    trust_and_safety:
+      rights_truth_permission: "UNKNOWN / DEFERRED"
+      policy_authenticity: "UNKNOWN"
+      inventory_authenticity: "UNKNOWN"
+      inventory_completeness: "UNKNOWN"
+      subject_binding: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    verification:
+      changed_artifact_fetchback: "Stage 7 report and governance records fetched from current branch; current report SHA recorded above"
+      source_test_fetchback: "VERIFIED; UNCHANGED"
+      sign_out_fetchback: "VERIFIED_IN_REGISTER_BLOB_1df1b775e194647358c13f45aa41b2ff78426b6a"
+      root_footer_fetchback: "PENDING_THIS_UPDATE"
+    next_turn:
+      run: 5
+      global_cycle: 152
+      module_cycle: 151
+      turn: 1
+      stage: "8 of 9 — F7 architecture adaptation"
+      action: "Perform F7-only implementation-scope/authorization preflight, then tests-first correction for status-subclass and nested-record boundaries if the existing child-task authorization covers the exact proposed change; otherwise record the precise blocker. Keep F8/F9 excluded."
+      status: "READY_FOR_PREFLIGHT; IMPLEMENTATION_NOT_STARTED; F8_F9_EXCLUDED"
