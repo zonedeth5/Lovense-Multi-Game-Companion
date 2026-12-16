@@ -8622,3 +8622,108 @@ yaml_persistence_state_footer:
       stage: "8 of 9 — F7 architecture adaptation"
       action: "Perform F7-only implementation-scope/authorization preflight. If existing child-task authorization covers the exact proposed boundary changes, construct exact-revision RED tests for status subclass, post-construction mutation/revalidation, nested-record subclasses at each composition/evaluator boundary, and evidence permutation invariance; implement only after expected RED. Otherwise record the precise blocker. Run targeted v2/v1 suites and compilation after any authorized fix; keep F8/F9 excluded."
       status: "READY_FOR_PREFLIGHT; IMPLEMENTATION_NOT_STARTED"
+
+
+  latest_turn_reconciliation_run5_global152:
+    run: 5
+    global_cycle: 152
+    module_cycle: 151
+    turn: 1
+    stage: "8 of 9 — F7 architecture adaptation"
+    current_step: "F7 implementation-scope and authorization preflight; exact change set specified; source/test edits held"
+    status: "COMPLETE_WITH_LIMITS; PREFLIGHT_COMPLETE; SOURCE_TEST_MODIFICATION_BLOCKED_USER_DECISION; F7_OPEN"
+    branch: "community-development"
+    branch_head_before_footer_update: "580f2abbd21f71c2a972c8877024a9a2ac53101b"
+    task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer_original: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer_original_scope: "F1-F6 only; preserved unchanged"
+      new_f7_pointer: "OW2-PTR-F7-COMPARATOR-BOUNDARY-001"
+      owner: "Manual Integrated Coding Agent (MOD-OW2); user-authorized child ownership transfer only"
+      parent_task: "TASK-OW2-SRC-005 remains OPEN and outside this transfer"
+      authorization: "F7 source/test scope expansion NOT_EXPLICITLY_APPROVED"
+      authorization_decision: "HOLD SOURCE/TEST MUTATION; USER_DECISION_REQUIRED"
+    foundations:
+      constitution: "STATE_CONSTITUTION.md v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
+      atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; blob 396e6f9b7ff7964eac54d8db387843f285ed03ca"
+      foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1; blob 5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md v1.0; blob 3644d8a5780838f58139512e09662043c1ee7ff8"
+      module_agent_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7"
+      shared_agent_knowledge_read: "blob 9151b48bdf69651fd6a579c2f7a35c019e8153b1"
+      shared_agent_knowledge_updated: "blob 3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0; GK-010 appended"
+    findings:
+      F7:
+        status: "OPEN; ACCEPTANCE_NOT_PASSED; IMPLEMENTATION_NOT_STARTED"
+        issue_1: "EvidenceReference.status accepts str subclasses and enters _evidence_sort_key."
+        issue_2: "Nested EvidenceReference / PredicateInput / ComponentInput subclasses may override attribute reads between validation and later sort-key/evaluation reads."
+        proposed_change: "Exact built-in status scalar and exact concrete nested record types at composition and evaluator revalidation; tests-first; no silent coercion."
+        scope_authorization: "BLOCKED_PENDING_USER_DECISION"
+      F8: "OPEN; NOT_PROCESSED; EXCLUDED"
+      F9: "OPEN; NOT_PROCESSED; EXCLUDED"
+    artifacts:
+      stage8_report_path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-IMPLEMENTATION-AUTHORIZATION-PREFLIGHT-2026-12-16.md"
+      stage8_report_blob: "11e17fb4705ed0da473fdbb62db2392bd5284574"
+      blocker_register_blob: "8a09341652cc720966c2807d1080834854e2f411"
+      issue_blocker_pointer_blob: "8f9b991032d71ff5ee7530bf9146064d4e535d7f"
+      outstanding_tasks_blob: "2aff97745c8c694329b1800151faf8f828ba39a9"
+      task_handoff_blob: "0a162cb2aebbaef2301808062050cb6c89f0367c"
+      checklist_blob: "a572e557385b53fc6f8d021149b6f2f850848044"
+      architecture_audit_blob: "e072a57e1bda24cd3b64c4b14abb5597e9e4d9fb"
+      process_improvement_ledger_blob: "5af134d4d593645706b1e213a88152d272621305"
+      knowledge_application_ledger_blob: "ceb64772d6189365cb47fecb394751c3cf0104cb"
+      adaptations_ledger_blob: "8ae2bae1ce30ae9cb4fc342413605d152f295f07"
+      shared_agent_knowledge_blob: "3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0"
+      sign_in_register_blob: "58ae5933c8781bfcdbb34565499cafddfd3cfca2"
+      source_blob_unchanged: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+      test_blob_unchanged: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+    evidence:
+      class: "USER_DECISION_CONTEXT + STATIC_REVIEW"
+      source_test_static_inspection: "VERIFIED"
+      tdd_skill: "READ"
+      tests: "NOT_RUN"
+      compile: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      runtime_overhead: "NOT_MEASURED"
+      source_test_mutation: "NONE"
+      all_changed_artifact_fetchback: "VERIFIED"
+    claims:
+      disposition: "NO_NEW_CLAIM"
+      existing_claim: "OW2-KNOW-028; CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; UNPROMOTED"
+      adaptation: "ADAPT-OW2-033; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+      process_improvement: "NO_NEW_PROCESS_ADAPTATION"
+    blockers:
+      OW2-BLK-007: "USER_DECISION_PENDING — exact F7 source/test scope expansion not explicitly authorized"
+      OW2-BLK-001: "RESOLVED; unrelated"
+      OW2-BLK-002: "USER_DECISION_PENDING; unrelated matching-oracle cap/performance"
+      OW2-BLK-003: "RESOLVED; unrelated"
+      OW2-BLK-004: "EVIDENCE_PENDING; unrelated"
+      OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED; unrelated matching-oracle task"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; real/private assets, rights, truth, production, live claims"
+      preflight: "PROCEED_WITH_LIMITS for documentation/design; HOLD source/test mutation"
+      unrelated_blocker_status_changes: "NONE"
+    checklist:
+      acceptance_checkbox_changes: false
+      prior_recursive_audit: "75 active rows / 23 checked / 52 open / 0 missing / 0 duplicate / 0 orphan; C151 structural audit only"
+      stage8_structural_audit: "NOT_RUN; no checkbox mutation; next recursive audit remains Stage 9"
+    trust_and_safety:
+      rights: "UNKNOWN / DEFERRED"
+      trust_gates: "UNKNOWN"
+      operational_authorization: "NOT_EVALUATED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    sign_in:
+      id: "SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C152-T1-001"
+      sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-RUN5-C152-T1-001"
+      read_order_deviation: "READ-ONLY PREFLIGHT READS PRECEDED SIGN-IN; NO SOURCE/TEST CHANGE OR EXECUTION PRECEDED SIGN-IN; RECORDED"
+    verification:
+      changed_artifact_fetchback: "VERIFIED"
+      source_test_fetchback: "VERIFIED_UNCHANGED"
+      root_footer_fetchback: "PENDING_FINAL_READBACK"
+    next_turn:
+      run: 5
+      global_cycle: 153
+      module_cycle: 152
+      turn: 1
+      stage: "8 of 9 — F7 architecture adaptation; approval gate pending"
+      action: "Obtain explicit user approval of the exact F7 source/test change set in the Stage 8 report. If approved, run only the focused exact-revision RED regression first; do not edit source until the expected RED is observed. Keep F8/F9 excluded."
+      status: "BLOCKED_USER_DECISION_PENDING; IMPLEMENTATION_NOT_STARTED"
