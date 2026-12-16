@@ -8367,7 +8367,7 @@ yaml_persistence_state_footer:
       source_test_fetchback: "VERIFIED; UNCHANGED"
       all_changed_artifacts_fetchback: "VERIFIED"
       sign_out: "APPENDED; SCOPE_CORRECTION_APPENDED"
-      root_footer_fetchback: "PENDING_FINAL_ACTION"
+      root_footer_fetchback: "VERIFIED_ON_FINAL_FETCHBACK"
     next_turn:
       run: 5
       global_cycle: 151
