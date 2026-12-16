@@ -2433,3 +2433,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claimed scope:** verify whether the explicit user decision on the exact approved plan resolves the decision component; inspect the bounded algorithm/implementation evidence for an actual runtime basis; if no measured performance evidence exists, record DEFERRED_WITH_REASON and the exact evidence needed. No implementation, tests, benchmark, or promotion-candidate processing.
 - **Safety:** documentary/static review only; synthetic offline scope; no live game/provider/account/network, bridge, device, or actuation.
 - **Claim status:** IN_PROGRESS; exactly one blocker; no status transition yet.
+
+
+### Run 6 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1 — OW2-BLK-002 blocker-processing outcome
+
+- **Checklist:** OW2-GOV-009.b; one blocker processed, parent remains open for other blockers.
+- **Status:** COMPLETED_WITH_LIMITS / DEFERRED_WITH_REASON. OW2-BLK-002 active status corrected to EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; explicit user approval of the 6×6 cap is already recorded for exact plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`.
+- **Report:** `modules/overwatch-2/research/OW2-BLK-002-PROCESSING-2026-12-16.md`; blob `effbabd64cc2a1e212c72db6d9d0b0a5e4980b43`.
+- **Finding:** the exact plan is approved but not implemented; reference oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d` has recursive exhaustive enumeration without the planned cap or resource instrumentation. The planned boundary/test paths are absent. 13,327 is a derived count for a complete 6×6 graph, not measured runtime or memory.
+- **Required next evidence:** approved boundary implementation, pre-enumeration cap tests, exact-revision offline benchmark with predeclared latency/memory thresholds, raw distributions/adverse tails, declared environment, and exact fetchback.
+- **No execution:** no source/test change, tests, compile, CI, benchmark, runtime, or promotion-candidate processing.
+- **Next blocker lane:** OW2-GOV-009.b remains open; reconcile the current register and process exactly one next blocker in a separate turn. Do not process a promotion candidate in that turn.
