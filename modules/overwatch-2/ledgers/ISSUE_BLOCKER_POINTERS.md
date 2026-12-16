@@ -483,3 +483,12 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS — compare four trust-boundary designs and synthesize a minimal defensible architecture only. Preserve host trust owner, registry authority/bootstrap, inventory producer/attester, signer, cryptographic mechanism, and freshness policy as UNIDENTIFIED / NOT_SELECTED.
 - **Sequencing note:** sign-in was appended after initial shared-knowledge/Atomic Read Map fetches; no substantive synthesis occurred before sign-in. Deviation recorded in sign-in row.
 - **Next:** produce Stage 6 synthesis report; no code, tests, keys, resolver, registry, or product integration.
+
+| OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001 | TASK-OW2-TEST-002-REPLAY-DIFF-001 — deterministic comparison of two normalized synthetic Overwatch replay envelope sets | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; offline replay contract and tests; current queue/handoff | PROCEED_WITH_LIMITS for local synthetic envelope comparison only; no real/private assets, live game/provider/account/network, bridge, device, or actuation |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001
+- **Run/turn:** Run 3 / Global Cycle 123 / Overwatch Module Cycle 122 / Turn 1; branch `community-development`; opening revision `41e389f026fa5abffe56eaae69aae9df78f30b43`.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001; compare only normalized synthetic Overwatch replay envelopes.
+- **Blockers:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (MatchingGraph plan); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate search cap); BLK-003 RESOLVED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (read-only script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching oracle); BLK-006 EXTERNAL_EVIDENCE_GATE — constrains real/private assets, evidence truth, rights, training, transfer, production, and permission claims; NOT_RELEVANT to this synthetic fixture utility.
+- **Decision:** PROCEED_WITH_LIMITS for offline-only comparison. No external source, live game/provider/account/network, bridge, device, or actuation. All envelope inputs must remain `LOCAL_SIMULATION` / `OFFLINE_ONLY` / `overwatch_2`.
+- **Acceptance:** deterministic event-ID keyed diff; added/removed/changed/unchanged categories; strict envelope identity validation; duplicate IDs rejected; stable JSON output; focused tests and existing replay/lifecycle regression tests.
