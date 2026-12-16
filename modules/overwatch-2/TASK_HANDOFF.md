@@ -1380,3 +1380,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** design/artifact analysis only. No code or tests run in Stage 6; no data access, live game/provider/account/network, bridge, device, or actuation.
 - **Task status:** parent TASK-OW2-SRC-005 remains OPEN; Stage 6 design decision closed; implementation not started.
 - **Next bounded action:** Stage 7 of 9 — implement primitive input hardening and the first typed synthetic envelope tests-first.
+
+
+## Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1 — TASK-OW2-SRC-005 Stage 7
+
+- **Turn-open:** Current branch constitution v1.3, Overwatch custom instructions, task queue, checklist, Stage 6 synthesis, primitive source/tests, blocker context, and root footer reviewed. Existing task claim retained.
+- **Preflight:** Synthetic-only remediation. BLK-006 continues to block real/private asset use, annotation truth, training, redistribution, empirical transfer, production, and permission claims. PROCEED_WITH_LIMITS for isolated primitive hardening.
+- **Stage 7 artifact:** `research/OW2-SRC-005-STAGE7-PRIMITIVE-HARDENING-2026-12-16.md`; report commit 1a0190d9fbfa61b4f17a34a7de1cd4eb80332fe9.
+- **Implementation:** hardened scalar str/bytes and non-iterable input validation; retained generator support; renamed misleading `permitted` output to `all_supplied_predicates_true`; added `authorization: NOT_EVALUATED` to make the boundary explicit. No typed envelope yet.
+- **TDD:** five new tests run against the prior implementation: RED, exit 1 (2 failures, 1 error). After implementation, `python -m unittest -v`: GREEN, exit 0, 12/12 tests including 2,187 exhaustive combinations. Runtime emitted a spreadsheet warmup diagnostic at interpreter startup; unittest itself passed. py_compile, full repository suite, and CI NOT_RUN.
+- **Persistence:** oracle commit 09dc243ac5ee3cb38ef80050dd75e1a58f97a26d; blob 10ec495200a62c0a2fb7357b008810ecfceb5ed3. Test commit 741bd2b7ea2083c2e630552976dea5ba4f5a1df9; blob bb00d58a22de9966c27b2c98e14bf3401fc25165. Both exact paths fetched back; content matches the intended implementation/tests.
+- **Claim accounting:** NO_NEW_CLAIM; stage is bounded implementation of the previously selected remediation. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains proposed/unimplemented/unpromoted pending complete adapter and review.
+- **Architecture overhead:** no production path or runtime service added. Primitive validation is a local boundary check; runtime/resource overhead NOT_BENCHMARKED. Typed envelope overhead remains to be assessed in Stage 8.
+- **Safety:** no real assets, private data, training, live game/provider/account/network, Lovense bridge, device, or actuation.
+- **Next:** Stage 8 of 9 — typed synthetic envelope and purpose/component/asset-revision binding tests-first.
