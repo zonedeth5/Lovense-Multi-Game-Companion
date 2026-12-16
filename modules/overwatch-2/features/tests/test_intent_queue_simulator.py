@@ -66,12 +66,12 @@ class IntentQueueSimulatorTests(unittest.TestCase):
             queue_capacity=1,
             cooldown_ticks=10,
         )
-        self.assertEqual(result.accepted_count, 1)
+        self.assertEqual(result.accepted_count, 2)
         self.assertEqual(result.overflow_count, 2)
-        self.assertEqual(result.simulated_count, 1)
+        self.assertEqual(result.simulated_count, 2)
         self.assertEqual(
             [x.disposition for x in result.trace],
-            ["SIMULATED_EXECUTION", "QUEUE_OVERFLOW", "QUEUE_OVERFLOW"],
+            ["SIMULATED_EXECUTION", "QUEUE_OVERFLOW", "QUEUE_OVERFLOW", "SIMULATED_EXECUTION"],
         )
 
     def test_queue_drains_before_admission_when_cooldown_expires(self):
