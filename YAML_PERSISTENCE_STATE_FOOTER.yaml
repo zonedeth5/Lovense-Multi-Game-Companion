@@ -2,9 +2,9 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 109
-  turn: "2"
-  current_step: "Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2 — Stage 2 orthogonal concept/source research for TASK-OW2-SRC-005"
+  cycle: 110
+  turn: "1"
+  current_step: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1 — Stage 3 mathematical decomposition for TASK-OW2-SRC-005"
   status: "STAGE_2_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_024_UNPROMOTED; ADAPT_OW2_029_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; NO_ASSET_ACQUISITION; NO_TESTS_OR_IMPLEMENTATION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
   branch: "community-development"
   two_lane_workflow:
@@ -24,18 +24,18 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "Orthogonal concept/source research"
-    stage_status: "STAGE_2_COMPLETE; PUBLIC_SOURCE_RESEARCH_COMPLETE_WITH_LIMITS; OW2_KNOW_024_UNPROMOTED; ADAPT_OW2_029_PROPOSED; NO_ASSET_ACQUISITION"
-    stage_position: "2 of 9"
+    current_stage: 3
+    current_stage_title: "Mathematical decomposition"
+    stage_status: "STAGE_3_COMPLETE; MULTIVALUED_ELIGIBILITY_DERIVATION; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION_OR_TESTS"
+    stage_position: "3 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Mathematical decomposition"
+    next_stage: 4
+    next_stage_title: "Synthetic truth-table oracle"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005 / checklist OW2-SRC-005; Stage 2 source/terms research complete; Stage 3 multi-valued eligibility predicate decomposition next; acceptance remains open"
-    claim_status: "OW2-KNOW-024 EXTERNAL+DERIVATION UNPROMOTED; ADAPT-OW2-029 PROPOSED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
+    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 3 multi-valued eligibility decomposition complete; Stage 4 synthetic truth-table oracle next; acceptance remains open"
+    claim_status: "OW2-KNOW-025 DERIVATION UNPROMOTED; ADAPT-OW2-030 PROPOSED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-024; component-level conjunctive rights eligibility; EXTERNAL + DERIVATION; UNPROMOTED"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -87,7 +87,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 1: TASK-OW2-SRC-005; Stage 1 intake and blocker preflight; Stage 2 source research next; no asset acquisition or implementation."
+    current_task: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1: TASK-OW2-SRC-005 Stage 3; formal multi-valued eligibility decomposition; no asset access or implementation."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -99,10 +99,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-SRC-005 (OW2-SRC-005); Stage 1 intake/preflight complete; public source licensing, version, privacy, and retention review is the active single task."
+    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-SRC-005 (OW2-SRC-005); Stage 3 formal eligibility decomposition complete; Stage 4 synthetic truth-table oracle next."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 2 of 9 — Orthogonal concept/source research for TASK-OW2-SRC-005: inspect primary license/terms, ownership/revision, privacy, and retention statements for the inventoried datasets/models; no downloads or inference."
+    module_next_task: "Stage 4 of 9 — implement a pure synthetic truth-table oracle for the seven-predicate eligibility gate; verify 2,187 combinations and invariants; no real assets."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
