@@ -974,7 +974,7 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         self.assertEqual(str(hostile_state), "X")
         self.assertIn(hostile_state, m._STATES)
         with self.assertRaisesRegex(ValueError, "state must be exactly T, F, or U"):
-            predicate("hostile-state-subclass", state=hostile_state)
+            predicate("hostile-state-subclass", state=hostile_state, key="hostile-state")
 
     def test_predicate_applicability_rejects_str_subclass_with_hostile_hash_and_equality(self):
         class AllowedLookingStr(str):
@@ -993,7 +993,7 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         self.assertEqual(str(hostile_applicability), "X")
         self.assertIn(hostile_applicability, m._APPLICABILITY)
         with self.assertRaisesRegex(ValueError, "unsupported applicability"):
-            predicate("hostile-applicability-subclass", applicability=hostile_applicability)
+            predicate("hostile-applicability-subclass", state="U", applicability=hostile_applicability)
 
 
 if __name__ == "__main__":
