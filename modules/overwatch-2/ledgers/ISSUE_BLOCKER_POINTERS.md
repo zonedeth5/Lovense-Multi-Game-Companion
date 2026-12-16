@@ -463,3 +463,13 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Timing deviation:** Two supplemental files were committed after the Stage 5 sign-in was present but before its shared-read receipt and this preflight: `research/test_remediation_stage4_reference_model.py` (blob `fcb84ea0b52f3f29722997512e9c8f95cffddb79`) and `.github/workflows/ow2-remediation-stage4.yml` (blob `2c1b538fc0f9669d7426c53354871a331b45169f`). They are noncanonical synthetic specification artifacts, not adapter implementation or acceptance evidence. Their CI run `49735253610` passed 18 tests and py_compile; this does not close F1–F3 or prove adapter conformance.
 - **Canonical source identities:** Stage 3 derivation `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`; adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; Stage 4 tests `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`.
 - **Next:** finish one static adversarial review report against the canonical Stage 4 adapter/tests; no code/test changes.
+
+### Stage 5 adversarial review result — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Review report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`; exact fetchback verified.
+- **Canonical inputs:** Stage 3 derivation `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`; adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; Stage 4 tests `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`.
+- **Finding disposition:** F1/F2/F3 OPEN; F4/F5 structural checks pass; F6 non-vacuous mutation/permutation tests present. F3 remains CRITICAL because caller-supplied policy/inventory do not establish authority/completeness; N/A T is caller-controlled.
+- **Supplemental model:** blob `fcb84ea0b52f3f29722997512e9c8f95cffddb79`; workflow blob `2c1b538fc0f9669d7426c53354871a331b45169f`; Actions run 49735253610 SUCCESS, 18/18 tests and py_compile. Noncanonical reference model only; no adapter conformance claim.
+- **Process deviation:** supplemental model/workflow commits preceded Stage 5 read receipt/preflight; preserved and documented. No canonical adapter or Stage 4 canonical tests changed during Stage 5 review.
+- **Blockers:** BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 remains active external evidence/rights/authority gate.
+- **Decision:** Stage 5 REVIEW_COMPLETE; acceptance NOT_PASSED; parent TASK-OW2-SRC-005 OPEN. Next Stage 6 dialectic synthesis; no implementation.
