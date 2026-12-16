@@ -242,5 +242,146 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         )
 
 
+
+    def test_returned_atomic_evaluations_have_canonical_order(self):
+        request = fixture()
+        reversed_request = dataclasses.replace(
+            request,
+            global_predicates=tuple(reversed(request.global_predicates)),
+            components=tuple(
+                dataclasses.replace(c, predicates=tuple(reversed(c.predicates)))
+                for c in reversed(request.components)
+            ),
+        )
+        first = m.evaluate_envelope_v2(request).predicate_evaluations
+        second = m.evaluate_envelope_v2(reversed_request).predicate_evaluations
+        self.assertEqual(first, second)
+        self.assertEqual(
+            tuple((x.scope, x.scope_id, x.predicate_name) for x in first),
+            tuple(sorted((x.scope, x.scope_id, x.predicate_name) for x in first)),
+        )
+
+    def test_revoked_or_unknown_evidence_cannot_support_tf_predicates(self):
+        request = fixture()
+        for status in ("REVOKED", "UNKNOWN"):
+            with self.subTest(status=status):
+                original = request.global_predicates[0]
+                changed = dataclasses.replace(
+                    original,
+                    evidence_references=(evidence("status-" + status, status),),
+                )
+                candidate = dataclasses.replace(
+                    request,
+                    global_predicates=(changed,) + request.global_predicates[1:],
+                )
+                with self.assertRaises(ValueError):
+                    m.evaluate_envelope_v2(candidate)
+
+    def test_future_evidence_is_rejected(self):
+        request = fixture()
+        future_ref = dataclasses.replace(
+            evidence("future"),
+            observed_at="2026-12-16T00:00:01Z",
+        )
+        changed = dataclasses.replace(
+            request.global_predicates[0],
+            evidence_references=(future_ref,),
+        )
+        candidate = dataclasses.replace(
+            request,
+            global_predicates=(changed,) + request.global_predicates[1:],
+        )
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(candidate)
+
+    def test_equivalent_timestamp_offsets_have_equal_digests(self):
+        request = fixture()
+        shifted_refs = tuple(
+            dataclasses.replace(
+                p,
+                evidence_references=tuple(
+                    dataclasses.replace(ref, observed_at="2026-12-16T05:00:00+05:00")
+                    for ref in p.evidence_references
+                ),
+            )
+            for p in request.global_predicates
+        )
+        shifted_components = tuple(
+            dataclasses.replace(
+                component,
+                predicates=tuple(
+                    dataclasses.replace(
+                        p,
+                        evidence_references=tuple(
+                            dataclasses.replace(ref, observed_at="2026-12-16T05:00:00+05:00")
+                            for ref in p.evidence_references
+                        ),
+                    )
+                    for p in component.predicates
+                ),
+            )
+            for component in request.components
+        )
+        shifted = dataclasses.replace(
+            request,
+            global_predicates=shifted_refs,
+            components=shifted_components,
+            evaluated_at="2026-12-16T05:00:00+05:00",
+        )
+        self.assertEqual(
+            m.evaluate_envelope_v2(request).evaluation_digest,
+            m.evaluate_envelope_v2(shifted).evaluation_digest,
+        )
+
+    def test_result_exposes_package_owned_schema_and_baseline_ids(self):
+        result = m.evaluate_envelope_v2(fixture())
+        self.assertEqual(result.schema_id, m.SCHEMA_ID)
+        self.assertEqual(result.predicate_baseline_id, m.PREDICATE_BASELINE_ID)
+        self.assertTrue(result.schema_id)
+        self.assertTrue(result.predicate_baseline_id)
+
+    def test_digest_is_domain_separated_by_schema_and_baseline_ids(self):
+        from unittest.mock import patch
+        baseline = m.evaluate_envelope_v2(fixture()).evaluation_digest
+        with patch.object(m, "SCHEMA_ID", "test-alternate-schema"):
+            schema_digest = m.evaluate_envelope_v2(fixture()).evaluation_digest
+        with patch.object(m, "PREDICATE_BASELINE_ID", "test-alternate-baseline"):
+            baseline_digest = m.evaluate_envelope_v2(fixture()).evaluation_digest
+        self.assertNotEqual(baseline, schema_digest)
+        self.assertNotEqual(baseline, baseline_digest)
+
+    def test_component_inventory_rejects_extra_duplicate_predicates_and_duplicate_ids(self):
+        request = fixture()
+        component = request.components[0]
+        extra = dataclasses.replace(
+            component,
+            predicates=component.predicates + (predicate("unexpected", key="extra-component"),),
+        )
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(dataclasses.replace(
+                request, components=(extra, request.components[1])
+            ))
+        duplicate_predicate = dataclasses.replace(
+            component,
+            predicates=component.predicates + (component.predicates[0],),
+        )
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(dataclasses.replace(
+                request, components=(duplicate_predicate, request.components[1])
+            ))
+        duplicate_id = dataclasses.replace(
+            request.components[1], component_id=request.components[0].component_id
+        )
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(dataclasses.replace(
+                request, components=(request.components[0], duplicate_id)
+            ))
+
+    def test_empty_component_inventory_is_rejected(self):
+        request = fixture()
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(dataclasses.replace(request, components=()))
+
+
 if __name__ == "__main__":
     unittest.main()
