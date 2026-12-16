@@ -2266,3 +2266,11 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Checklist:** no acceptance checkbox changed; structural audit not repeated in this stage.
 - **Safety:** no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
 - **Next bounded action:** Stage 7 claim certification of OW2-KNOW-028; keep F8/F9 excluded.
+
+
+### Stage 6 scope correction — nested-record stateful attribute access
+
+- A final reconciliation found the Stage 5 ADAPT-OW2-032 addendum and architecture audit had already recorded a second comparator-boundary bypass: nested dataclass subclasses admitted by `isinstance` can use stateful `__getattribute__` to return a built-in string during validation and a custom comparator subclass during later key reads. The first Stage 6 synthesis did not include this finding; the Stage 6 report was extended by an explicit addendum rather than rewriting the earlier record.
+- Revised comparison: exact concrete-type checks for EvidenceReference, PredicateInput, and ComponentInput plus exact built-in strings are the minimal defense against subclass polymorphism; immutable internal snapshotting is stronger if hostile same-process or concurrent mutation is in scope, but adds copy/construction overhead that is not measured. Sort-key-only projection remains insufficient.
+- Stage 6 remains design-only. No code/tests/compile/CI/benchmark. F7 remains OPEN.
+- Stage 7 certification must certify both counterexample classes and preserve the threat-model boundary. Next implementation design must choose exact types under the narrow threat model or snapshotting under the stronger threat model; do not claim general same-process isolation.
