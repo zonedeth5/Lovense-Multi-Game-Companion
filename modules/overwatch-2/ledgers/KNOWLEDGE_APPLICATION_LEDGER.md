@@ -770,3 +770,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - Limitations: Does not prove a production exploit or any real-world failure. The actual adapter's full test suite, compile, CI and runtime remain NOT_RUN.
 - Falsifier/review trigger: Exact-revision repository test shows the subclass cannot enter the component ID/sort-key path, or a strict input boundary is verified and all focused/full tests pass.
 - Proposed adaptation: require exact built-in strings (type(value) is str) or explicitly canonicalize subclasses; add a focused regression test. UNPROMOTED.
+
+
+### OW2-KNOW-026 — Stage 4 exact-revision mitigation verification addendum
+
+- **Scope:** F7 comparator-domain hardening in the synthetic OW2 eligibility-envelope v2 adapter.
+- **Correction/mitigation:** _required_text now requires type(value) is str; the test test_component_id_rejects_str_subclasses_with_custom_ordering rejects a comparison-overriding subclass at ComponentInput construction.
+- **Exact revisions:** source fix commit 643cc9472ff1a166d92aeb66b2477becbd393b9c; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- **TDD evidence:** corrected test-only RED commit 95a24d2b031ce8c532751dedb4eb8614e41696d7 failed as expected (ValueError not raised); the v1 compatibility tests passed. The source-fix revision then passed the focused and compatibility workflows.
+- **Repository observations:** Actions run 49769116338 passed 50 targeted tests and compiled the v1/v2 modules. Actions run 49769116346 passed 40 v1 tests and 38 v2 tests and compiled all six v1/v2 source/test files. Both used CPython 3.12.16; job logs were fetched and inspected.
+- **Evidence class/status:** OBSERVATION (exact Actions logs and blob fetchback) + DERIVATION (fixed built-in string comparator domain); SYNTHETIC / OFFLINE; F7 comparator precondition verified for the declared Python adapter contract.
+- **Limits:** These workflows are targeted adapter tests, not the entire repository suite. No cross-version/platform matrix, real data, real game, Windows runtime, benchmark, rights, production, bridge, device, or actuation claim. Cross-language collation/Unicode contract remains unspecified. Parent remediation acceptance remains OPEN pending the remaining numbered stages.
+- **Promotion:** existing OW2-KNOW-026 remains UNPROMOTED; no promoted-claims ledger change.
