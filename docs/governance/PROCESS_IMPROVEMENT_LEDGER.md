@@ -592,3 +592,12 @@ Every candidate receives a stable ID and records:
 - **Process deviation:** blocker register and queue were read before the local RED run, but the new phase-change preflight receipt was appended afterward. The sequence deviation is recorded in the pointer registry and handoff; no repository code/test file was written before the receipt.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED. This turn is not evidence of effectiveness because the phase-change receipt timing was late.
 - **Measurement:** duplicate-path attempts, out-of-scope writes, compute/time, and workflow latency NOT_MEASURED. No efficiency or quality gain claimed.
+
+
+### Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — process-improvement screen
+
+- **Scope:** Evaluate whether the snapshot-task intake and the independently repeated replay/lifecycle verification justified a distinct workflow adaptation.
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The handoff already identified the next bounded feature; the active same-worker Stage 5 sign-in made a second task claim inappropriate. Deferring the unclaimed snapshot candidate preserved the one-task/one-worker boundary rather than adding a new method.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED. This single collision check is not evidence of a measurable improvement in throughput or state consistency.
+- **Measurement:** duplicate task claims prevented: 1 observed; workflow latency, turn count saved, compute/time, and recurrence rate NOT_MEASURED. This is a process observation, not an efficacy benchmark.
+- **Status:** NO_NEW_ADAPTATION; candidate and history retained.
