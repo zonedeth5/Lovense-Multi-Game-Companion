@@ -551,3 +551,10 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Audit:** Stage 8 acceptance report blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`; CI run `49741151936` confirms 40 v1 tests + 11 v2 tests and v1/v2 compile pass. Four v1 blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
 - **Stage state:** Stage 8 COMPLETE for synthetic v2 schema/traceability only; Stage 9 adversarial review next. F3 external block and all trust/authorization limits remain.
 - **Structural checklist:** No active checkbox toggled; this record does not claim unrelated feature completion or module checklist closure.
+
+
+### Stage 8 acceptance audit — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+- **Disposition:** Stage 8 COMPLETE for additive synthetic v2 schema/traceability only. Acceptance report: `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-ACCEPTANCE-AUDIT-2026-12-16.md`, blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`.
+- **Evidence:** CI run `49741151936` on commit `4f14da064aea6561f4496cbc138b0807819a5b03`: 40 v1 tests + 11 v2 tests pass; v1/v2 compile step passes; job SUCCESS. Four v1 source/test blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
+- **Limits:** F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no rights/evidence truth/live/runtime inference; full repository CI NOT_RUN.
+- **Next:** Stage 9 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
