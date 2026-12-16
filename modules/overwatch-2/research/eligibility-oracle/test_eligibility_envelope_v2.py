@@ -383,5 +383,55 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             m.evaluate_envelope_v2(dataclasses.replace(request, components=()))
 
 
+
+    def test_returned_evidence_references_are_canonical_across_input_order(self):
+        request = fixture()
+        original = request.global_predicates[0]
+        refs = (evidence("ref-z"), evidence("ref-a"))
+        changed = dataclasses.replace(original, evidence_references=refs)
+        forward = dataclasses.replace(
+            request, global_predicates=(changed,) + request.global_predicates[1:]
+        )
+        reversed_predicate = dataclasses.replace(
+            original, evidence_references=tuple(reversed(refs))
+        )
+        reverse = dataclasses.replace(
+            request,
+            global_predicates=(reversed_predicate,) + request.global_predicates[1:],
+        )
+        first = m.evaluate_envelope_v2(forward).predicate_evaluations
+        second = m.evaluate_envelope_v2(reverse).predicate_evaluations
+        self.assertEqual(first, second)
+
+    def test_submicrosecond_timestamp_precision_is_rejected_not_truncated(self):
+        with self.assertRaises(ValueError):
+            m.EvidenceReference(
+                evidence_id="submicro",
+                source_id="synthetic-source",
+                source_revision="r1",
+                observed_at="2026-12-16T00:00:00.0000009Z",
+                status="CURRENT",
+            )
+
+    def test_submicrosecond_future_evidence_cannot_collapse_to_evaluation_time(self):
+        request = fixture()
+        future = m.EvidenceReference(
+            evidence_id="future-submicro",
+            source_id="synthetic-source",
+            source_revision="r1",
+            observed_at="2026-12-16T00:00:00.0000009Z",
+            status="CURRENT",
+        )
+        changed = dataclasses.replace(
+            request.global_predicates[0], evidence_references=(future,)
+        )
+        candidate = dataclasses.replace(
+            request,
+            global_predicates=(changed,) + request.global_predicates[1:],
+        )
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope_v2(candidate)
+
+
 if __name__ == "__main__":
     unittest.main()
