@@ -351,3 +351,11 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - The existing Stage 9 adversarial review report and the later supplemental deviation report are distinct artifacts; the latter does not replace the former.
 - Current blockers are unchanged: BLK-001/002/004/005 are unrelated to this bounded research adapter; BLK-003 remains resolved; BLK-006 continues to block real/private data, rights, annotation truth, training, transfer, redistribution, production, and permission claims.
 - **Next:** new Run / Stage 1 remediation acceptance plan against the current branch blobs; no further code changes until a fresh preflight authorizes them.
+
+## Pointer correction — post-Stage-9 continuation
+
+- `OW2-PTR-TASK-OW2-SRC-005-STAGE8` was added during a stale-stage continuation after canonical Stage 8 was already complete. It is REDUNDANT / SUPERSEDED and must not be used to reopen Stage 8 or authorize another Stage 8 implementation.
+- `OW2-PTR-TASK-OW2-SRC-005-STAGE9` remains the controlling Stage 9 pointer. Its explicit no-code-modification boundary was not respected by a later continuation; the canonical adapter/test commits listed in the supplemental Stage 9 acceptance report are therefore OUT_OF_SCOPE / NOT_ACCEPTED pending user review.
+- The existing Stage 9 adversarial review report and the later supplemental deviation report are distinct artifacts; the latter does not replace the former.
+- Current blockers are unchanged: BLK-001/002/004/005 are unrelated to this bounded research adapter; BLK-003 remains resolved; BLK-006 continues to block real/private data, rights, annotation truth, training, transfer, redistribution, production, and permission claims.
+- **Next:** new Run / Stage 1 remediation acceptance plan against the current branch blobs; no further code changes until a fresh preflight authorizes them.
