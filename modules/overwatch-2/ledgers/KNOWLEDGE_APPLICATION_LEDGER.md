@@ -889,3 +889,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** No measurable need beyond current replay path; incompatible runtime/core contract; inability to harden exact scalar/nested value handling; non-regression failures; maintenance/dependency burden greater than measured benefit; any attempt to route commands/device actions through the bus.
 - **Adaptation:** ADAPT-OW2-034 — proposed isolated observation-event adapter; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Disposition:** CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; UNPROMOTED. No product or live-use claim.
+
+
+### Run 6 / Global Cycle 156 / Stage 8 F7 first RED-test step — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 only.
+- **Review scope:** current F7 pointer/blocker state, exact v2 adapter and test blobs, Stage 8 authorization preflight, and user decision.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This turn begins the previously certified OW2-KNOW-028 adaptation; it does not add a new technical proposition.
+- **User decision:** “You may begin f7.” Recorded as explicit approval for the exact F7 source/test scope enumerated in the Stage 8 preflight; no F8/F9 or live/product scope.
+- **Action:** appended one focused test-only regression rejecting a comparator-overriding str subclass in EvidenceReference.status.
+- **Evidence:** OBSERVATION from exact GitHub fetchback; test commit f29c531707f9aaa44ecbf07733dff50cafb55853; test blob c598ce213337bf76b059036bc0511cf33e097668. Source remains c71dc36ed431f707ed11b880d68f2739fe856cc7.
+- **Execution:** NOT_RUN. Actions lookup returned no workflow runs; no local repository execution surface was available. Expected RED is NOT_ESTABLISHED. No source fix, v2/v1 suite, compile, CI, benchmark, or runtime.
+- **Status:** OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, UNPROMOTED. ADAPT-OW2-033 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. F7 acceptance OPEN.
+- **Next:** execute the exact focused regression and observe the expected RED before source changes.
