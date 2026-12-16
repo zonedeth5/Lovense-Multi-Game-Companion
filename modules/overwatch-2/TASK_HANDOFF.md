@@ -1339,3 +1339,26 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Dependencies still open:** exact current Overwatch client/GEP source compatibility and health; shared core bridge contract/task; later provider lifecycle subscription/health integration; user-facing UI. This implementation is not connected to the bridge and cannot actuate.
 - **Promotion:** no research claim or product promotion; implementation status is SYNTHETICALLY_CHECKED.
 - **Next bounded feature:** begin one adjacent user-facing capability in a separate task. Preferred next slice: normalized map/mode/queue context projection with explicit UNKNOWN values and source/version checks, still offline/synthetic and without live provider attachment.
+
+
+## Run 3 / Global Cycle 111 / Overwatch Module Cycle 110 / Turn 1 — TASK-OW2-FEAT-CONTEXT-001
+
+### Scope
+One new feature only: offline projection of map, game_mode, game_type, and game_queue_type from an already-normalized Overwatch 2 envelope. No live provider, game, account, bridge, or device access.
+
+### Implementation
+- `modules/overwatch-2/features/match_context.py`: immutable field/projection records; schema/game/source/health/live-disposition gates; source value preserved verbatim; field provenance required for KNOWN; missing/null/empty/invalid/unprovenanced fields remain UNKNOWN.
+- `modules/overwatch-2/features/tests/test_match_context.py`: 8 synthetic tests.
+- `features/__init__.py` exports the new API; feature README and CI workflow updated.
+- RED: placeholder API produced 6 assertion failures (not import/runtime failures) across the initial 7 tests. GREEN: 8/8 tests passed after adding provenance-negative case; py_compile passed locally.
+
+### Evidence limits
+- Local Python 3.13 environment only. GitHub Actions run not observed at handoff time.
+- No exact current Overwolf field-name/payload mapping, Overwatch 2 retail-client support, source health, policy permission, Windows behavior, real dataset, live provider, bridge, or device behavior established.
+- Unrecognized strings are retained as source observations, not interpreted as canonical enums.
+
+### Process deviation
+The issue pointer/blocker receipt was appended after the first feature commits because the active task-selection amendment and previous next-task pointer conflicted. The sequence deviation is explicit; no claim of preflight-before-work is made. Future turn begins with pointer preflight.
+
+### Next bounded action
+Run exact-commit GitHub Actions verification for the context projection branch; if no run exists, diagnose workflow trigger/branch state without changing feature scope.
