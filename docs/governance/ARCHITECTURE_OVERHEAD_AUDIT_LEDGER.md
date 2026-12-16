@@ -1365,3 +1365,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Runtime/memory/latency/storage overhead:** NOT_MEASURED; no runtime execution.
 - **Evidence:** Repository observation (fetchback) + static structural validation. No code, tests, CI, benchmarks, or empirical evaluation.
 - **Next:** New bounded task cycle; select one Overwatch feature/task and perform pointer/blocker preflight before work.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-C109-T1 — SRC-005 Stage 1 intake
+
+- **Scope:** Repository state extraction, source-task selection, and issue-scoped blocker preflight only.
+- **Pipeline/architecture change:** NONE. No product runtime component, adapter, model, service, event path, or device boundary changed.
+- **Governance path:** one pointer lookup plus six-blocker fallback scan; additive pointer/queue/handoff registration. This is static workflow work, not an added production runtime hop.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, or benchmark was executed.
+- **Evidence:** repository observation from exact-branch fetches; no empirical or simulation claim.
+- **Next:** Stage 2 source/terms research for OW2-SRC-005; keep research-source acquisition, annotation truth, and production permission separate.
