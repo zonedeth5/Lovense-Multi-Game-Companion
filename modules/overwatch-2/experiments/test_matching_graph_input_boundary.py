@@ -495,5 +495,17 @@ class MatchingObjectiveAdversarialTests(unittest.TestCase):
         self.assertEqual(result.optimal_matching_count, 720)
 
 
+
+    def test_legacy_enumerator_enforces_vertex_cap_before_edge_iteration(self):
+        class ExplodingEdges:
+            def __contains__(self, identity):
+                raise AssertionError("edge iteration began before the size guard")
+
+        with self.assertRaises(MatchingGraphValidationError) as caught:
+            objective_solver.all_matchings(ExplodingEdges(), 7, 1)
+        self.assertEqual(caught.exception.code, "GRAPH_SIZE_LIMIT_EXCEEDED")
+        self.assertEqual(caught.exception.input_path, "predictions")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
