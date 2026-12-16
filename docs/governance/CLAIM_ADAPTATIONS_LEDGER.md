@@ -487,3 +487,13 @@ No adaptation records created by this file initialization. Existing research cla
 - Risks/falsifiers: Partial records reach model adapters; eligibility booleans can be forged; audit and training state are conflated; added type system creates unjustified duplication or semantic loss.
 - Evidence: DERIVATION + SYNTHESIS; Stage 3/5 repository artifacts. No implementation, tests, CI, Colab, training, or empirical validation.
 - Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+## ADAPT-OW2-028 — Stage 7 certification correction
+
+- **Certification source:** OW2-KNOW-023 Stage 7 artifact `research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md`.
+- **Disposition:** PROPOSED; revise before any implementation review.
+- **Corrected design:** Separate audit retention from model-facing admission. Enforce purpose-specific gates for feature/inference, training, and evaluation at each consumer boundary. These are branches/predicates, not a mandatory five-state linear record lifecycle.
+- **Transition semantics:** Grants require evidence and reason codes; revocations/downgrades must be equally explicit and auditable. Append-only transition history is required; eligibility itself is revocable.
+- **Enforcement options:** Distinct types/APIs, validated constructors, immutable wrappers, capability gates, or equivalent mechanisms. A mutable boolean alone is insufficient. Select the simplest enforceable design for the actual language/schema.
+- **Acceptance additions:** Audit-to-model escape tests; invalidation/revocation tests; separate train/eval gates; audit-path noninterference; evidence-backed grants/revocations; verify no mandatory runtime middleware is introduced.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
