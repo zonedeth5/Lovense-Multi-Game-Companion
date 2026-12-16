@@ -1222,3 +1222,14 @@ Pair-level acceptance is conjunctive:
 - **Execution:** no code or tests changed/run; no registry, resolver, keys, or product integration. No real/private assets or live system accessed.
 - **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 NOT_PROMOTED.
 - **Next:** Stage 7 claim certification; no implementation.
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C121-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1. Stage 6 synthesis report, pointer preflight/result, sign-in/out, handoff, queue, adaptation, knowledge, and architecture audit records were written and exact-fetchback verified. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `bd62b9db75e81b03aa6552bae50e672b9d5db099`.
+- **Scope/method:** Active checkbox tree before `## Per-item record`; parse stable IDs, check uniqueness, require exact parent IDs for dotted children, and verify no checked parent has open descendants. Historical records and per-item table rows excluded.
+- **Rows:** 75; checked 23; open 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan child IDs 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness or task acceptance.
+- **Stage 6:** design synthesis complete; GK-005 hybrid selected as architecture direction; F3 remains externally blocked; no implementation or tests.
+- **Next:** Stage 7 claim certification of remediation design and evidence boundaries; no implementation.
