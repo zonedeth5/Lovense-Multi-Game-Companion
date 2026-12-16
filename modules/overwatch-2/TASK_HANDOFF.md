@@ -1621,3 +1621,38 @@ Implement a deterministic local session-lifecycle reducer consuming these replay
 - Sign-in register was fetched back at blob `3d9d0c117ee8af48bad9895781dec0378c62800e`; its sign-out event records the correction to stale opening counters.
 - All governance artifact paths were fetched back and their expected entries confirmed. This handoff update is the final documentation closure before the checklist audit and root-footer write.
 - **Status:** COMPLETE; no product code/tests/CI; no live systems or assets used.
+
+## Run 3 / Global Cycle 120 / Overwatch Module Cycle 119 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 4
+
+### Turn-open and coordination
+
+- **Worker:** ChatGPT / Checklist Worker 03 (MOD-OW2).
+- **Sign-in:** `SIGNIN-2026-12-16-OW2-SRC005-STAGE4-001`; appended before substantive work. Shared knowledge fully read at blob `2d29d7153350194658297467be9362f1c6e1526d`; Atomic Read Map fully read at blob `396e6f9b7ff7964eac54d8db387843f285ed03ca`.
+- **Constitution:** v1.3; invariant sections 2, 3, 4, 12, 14 read. Module governance v1.0 remains protected. Current module instructions and task acceptance read.
+- **Task/pointer:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- **Current task reconciliation:** root footer at turn open records Run 3 / Cycle 119 / Module cycle 118 / Turn 1 GOV-LLM-COORD-001 complete and points to Stage 4; Stage 3 completion is in the latest handoff and queue. Checklist table row had stale Stage 1 summary; preserved its old wording in an appended reconciliation note and updated the current row to Stage 4 status.
+- **Blockers:** BLK-001/002 user decisions pending but unrelated; BLK-003 resolved; BLK-004 evidence pending but unrelated; BLK-005 not run/not recorded but unrelated; BLK-006 remains an external gate for real/private assets, rights, evidence truth, training, transfer, redistribution, production, and permission claims. It does not block synthetic tests.
+- **Preflight timing deviation:** the current blocker register and queue were reviewed before local RED execution, but the Stage 4 phase-change receipt was persisted after the initial RED run. This is recorded accurately in the pointer registry; no repository code/test file was written before the receipt.
+- **Decision:** PROCEED_WITH_LIMITS for offline synthetic test authoring/execution only. No real assets, live game/provider/account/network, bridge, device, or actuation.
+- **Skill:** Superpowers TDD and writing-good-tests references read; verification-before-completion read. Stage 4 is test-first and does not authorize production-code changes.
+- **One bounded action:** create/run the Stage 4 synthetic contract tests; no adapter implementation.
+
+### Test artifacts
+
+- **Test file:** `research/eligibility-oracle/test_stage4_contract.py`; blob `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`; exact fetchback verified.
+- **Results transcript:** `research/eligibility-oracle/STAGE4-RAW-RESULTS-2026-12-16.txt`; blob `b83c8f1aa8e2c1878da18398e416dcb9cbf68c43`; exact fetchback verified. Repository copy is a normalized transcript, not a byte-identical copy of the local captured output.
+- **Local source identity:** adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive `10ec495200a62c0a2fb7357b008810ecfceb5ed3`; test file `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`. Local adapter/primitive Git blob identities match current branch files; committed test blob matches local test file.
+- **RED run:** `python -S -m unittest test_stage4_contract -v`; 13 tests, 8 passed, 5 expected assertion failures, 0 test errors. The failures identify missing global/component policy separation, global predicate records, atomic result/evidence mapping, and separate trust/content result fields.
+- **Passing controls:** timezone-naive evidence rejection; future evidence rejection; malformed UNKNOWN reference rejection; empty inventory rejection; authorization remains NOT_EVALUATED; actual digest changes under revision/purpose/component/evidence mutations; digest invariance under component/predicate permutation; exhaustive 3^7 primitive truth-table check.
+- **Compile:** `python -S -m py_compile eligibility_oracle.py eligibility_envelope.py test_stage4_contract.py`; exit 0.
+- **First-run correction:** initial draft used the same evidence ID for changed evidence contents while another component still referenced the original; current validator correctly rejected this conflict. Test fixture was corrected to use a distinct evidence ID and rerun; final run had zero errors.
+- **Full repository suite/CI:** NOT_RUN. No adapter implementation or product integration.
+- **Stage disposition:** COMPLETE_WITH_ACCEPTANCE_GAPS. RED failures are intentional evidence of the current adapter's missing contract, not a green acceptance result.
+
+### Claims, architecture, and next stage
+
+- **Claim:** NO_NEW_SCIENTIFIC_CLAIM. OW2-KNOW-025 remains limited to the narrow synthetic strong-Kleene primitive and UNPROMOTED.
+- **Adaptation:** ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Architecture overhead:** test-only addition; no production/runtime path, service, network hop, asset ingestion, or device path. Runtime/memory/latency/storage overhead NOT_MEASURED.
+- **Parent task:** TASK-OW2-SRC-005 remains OPEN; BLK-006 remains active.
+- **Next:** Stage 5 of 9 — adversarial review of the mathematical contract, test sufficiency, trust boundaries, and counterexamples. Keep F1/F2 implementation gaps open; do not implement in Stage 5.
