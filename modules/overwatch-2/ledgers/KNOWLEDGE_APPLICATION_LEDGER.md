@@ -435,3 +435,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers / next checks:** Nested target metadata leaks into the projection; a transitive or omitted dependency edge allows cross-split records; a transform reads validation/test values; a mapping is guessed by name or loses type/unit/shape; unknown states collapse; or result identity omits an input/algorithm/adapter/config/runtime component.
 - **Status:** UNPROMOTED; Stage 4 synthetic verification only.
 - **Adaptation:** ADAPT-OW2-026 PROPOSED; carry the checked behaviors into a later implementation acceptance suite only after the actual schema and adapter exist.
+
+### OW2-KNOW-022 — Stage 4 reference oracle leaves material false-certification gaps
+
+- Origin: Run 2 / Global Cycle 104 / Overwatch Module Cycle 103 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 5.
+- Claim: The 14-case Stage 4 test-only oracle is a useful partial verification seed but cannot certify the canonical I/O contract. Static inspection identifies false-certification paths: empty dependency lists are accepted as known independence without completeness evidence; arbitrary same-valued split strings pass without a declared split enum; manifest Field-ID mappings omit semantic-type/version consistency; label-state/value eligibility is unchecked; and result lineage omits model/code/dataset/environment/output identity.
+- Provenance: Stage 3 formal decomposition blob 4a655a2ba7a110e8c89437c190c23e4fefc4ff7f; Stage 4 oracle blob 2e38f5513e916e544c5b1b42d27ec557e38d435b; tests blob a4008a9427b817ccd05d8535711bbd972cbde596; Stage 5 review blob 59f7b743380567cb89d6d0da4033cbe2b09eb8cf.
+- Method/evidence: OBSERVATION + DERIVATION; static source/test inspection. No tests executed this turn.
+- Assumptions: Current test-only oracle is representative of the intended minimum contract; future implementation can expose dependency coverage and artifact identities explicitly.
+- Counterevidence/limits: These are design coverage gaps and possible false-certification paths, not observed production failures. Stage 4 tests did detect two targeted mutants within their narrow test model.
+- Falsifiers: Future schema/adapter validates dependency completeness, split enums/provenance, manifest type/version consistency, label-state/value eligibility, and complete artifact lineage; adversarial tests fail closed on each case.
+- I/P/V/E: I=exact repository artifacts; P=static review of 170-line oracle and 112-line tests; V=NOT_RUN; E=OBSERVATION + DERIVATION.
+- Module implication: Extend the implementation acceptance suite before feature closure; keep schema/adapter implementation separate from this reference oracle.
+- Status: UNPROMOTED. Adaptation ADAPT-OW2-027 PROPOSED; no implementation or promotion.
