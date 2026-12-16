@@ -2130,3 +2130,17 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Verification:** Static inspection and exact blob comparison only. Tests, compile, CI, benchmark, and runtime NOT_RUN in Stage 2. F7 is IMPLEMENTED_IN_CURRENT_SOURCE / TEST_PRESENT / EXECUTION_NOT_RUN / ACCEPTANCE_NOT_PASSED.
 - **No changes:** No source/test/workflow/checklist/blocker edits; no new scientific claim or promotion. F8/F9 remain outside this stage's scope. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no live/provider/account/network/bridge/device/actuation.
 - **Next bounded action:** Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 mathematical decomposition of F7 only; formalize key uniqueness, comparator assumptions, permutation invariance, and adversarial counterexamples. No source edits in Stage 3.
+
+
+## Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 mathematical decomposition for F7
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2), following explicit user-authorized transfer of remediation child TASK-OW2-SRC-005-REMEDIATION-001; not Checklist Worker 03. Worker03 history preserved; parent source-rights task and OW2-PAIR-001.e/.f not transferred.
+- **Stage:** 3 of 9 — COMPLETE_WITH_LIMITS; F7 only.
+- **Preflight:** current branch head at opening 8a323de3a2216c9cfa78cc18fd298a9fbf517fdd; constitution v1.3 and atomic map unchanged; shared knowledge fully read. Issue pointer resolves but its description remains stale (F1–F6). Blocker register reviewed; no blocker status changed. PROCEED_WITH_LIMITS for formal synthetic derivation.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE3-F7-MATHEMATICAL-DECOMPOSITION-2026-12-16.md; blob 358c519c8f25b35d7735e616f99ac25931be142c.
+- **Source/test basis:** adapter blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; test blob 4d11bbacd2b6e996e6fe1209f53310edcfced997. Static proof: schema validation makes (scope, scope_id, predicate_name) injective; Python tuple/string comparison provides a deterministic total order for exact strings; unique keys make sort stability irrelevant and imply permutation-invariant returned tuples. Complexity O(n log n), n=5+2m; no performance conclusion.
+- **Adversarial boundaries:** duplicate full keys, incomplete sort key, omitted scope, locale-dependent comparison, cross-language collation, Unicode normalization, causal/event-log semantics, and duplicate multiplicity are enumerated as counterexamples/falsifiers.
+- **Verification:** derivation + static review only. No tests, compile, CI, benchmark, runtime or live operations. Existing source/test predates this turn; no code was authored or modified here.
+- **Claim:** GK-007 appended to docs/governance/SHARED_AGENT_KNOWLEDGE.md; DERIVATION, not empirical; Stage 4 execution remains required.
+- **Architecture audit:** no additional service/dependency/hop justified; runtime/latency/memory/CPU/I/O NOT_MEASURED.
+- **Next:** Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 technical verification of F7 against exact current blobs, capture raw results/environment; no source edits unless a falsifier is observed and separately authorized.
