@@ -1848,3 +1848,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - The latest fetched test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`, containing a focused constructor-level test that rejects a custom `str` subclass as a component ID. This is the current test artifact; the intermediate blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` is superseded.
 - OW2-KNOW-026 and the isolated Stage 4 report are concurrent append-only evidence records; they do not imply repository test execution.
 - No production source changes. RED remains NOT_OBSERVED, and repository tests/compile/CI remain NOT_RUN.
+
+
+### Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 verification and architecture-overhead audit
+
+- **Pipeline:** typed request → shared text validation → inventory uniqueness checks → atomic evaluation construction → stable tuple sort → aggregation/digest/result return.
+- **Change:** one shared validation predicate now rejects str subclasses by requiring exact built-in str. This closes the custom-comparator gap at the common text boundary without adding a component, dependency, service, middleware hop, or serialization path.
+- **Regression/verification:** constructor-level custom-str-subclass test was observed RED on commit 95a24d2b031ce8c532751dedb4eb8614e41696d7, then GREEN after fix commit 643cc9472ff1a166d92aeb66b2477becbd393b9c. Source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- **Actions evidence:** run 49769116338: 50 targeted tests + v1/v2 module compilation, SUCCESS. Run 49769116346: 40 v1 tests + 38 v2 tests + compilation of six v1/v2 source/test files, SUCCESS. CPython 3.12.16; logs inspected.
+- **Architecture conclusion:** strict boundary avoids arbitrary caller comparison behavior reaching the sort key. The existing tuple ordering remains the one productionless/synthetic adapter ordering rule. Cross-language collation/Unicode normalization and wider runtime compatibility remain unspecified.
+- **Measured overhead:** test durations are CI observations only, not a performance benchmark. Runtime, memory, CPU, I/O, latency, and production impact NOT_MEASURED.
+- **Disposition:** Stage 4 F7 technical verification COMPLETE_WITH_LIMITS; parent task remains OPEN pending Stage 5 adversarial review and later stages. No F8/F9 work, no production or live-use inference, no process adaptation or promotion. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
