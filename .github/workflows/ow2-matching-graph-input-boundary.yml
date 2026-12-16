@@ -1,5 +1,5 @@
 name: Overwatch 2 matching graph boundary tests
-# Re-run on each approved contract-test revision; final review fix verification: all exhaustive enumerators honor the approved size cap.
+# Re-run on each approved contract-test revision; final review fix verification: all exhaustive enumerator entry points honor the approved size cap.
 
 on:
   push:
