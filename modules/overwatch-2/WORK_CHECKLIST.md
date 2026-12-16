@@ -1669,3 +1669,18 @@ Pair-level acceptance is conjunctive:
 - Initial test-authoring commit `6a35225c89cd008276b92d8d1cc00558a8f2e931` had downstream fixture failures and is not counted as valid RED evidence; tests were corrected before the intended RED run.
 - Current branch later advanced to `ca3bf31d6cdf4122636f44f308bbcec264389859`; source/test blobs remained unchanged at the verified GREEN versions.
 - **Stage 8 F7 scalar boundary:** GREEN_VERIFIED. **Parent remediation:** remains OPEN pending Stage 9 recursive checklist/acceptance reconciliation. No acceptance checkbox changed in this turn; no F8/F9 source/test scope added.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C165-STAGE9-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 165 / Overwatch Module Cycle 164 / Turn 1 — Stage 9 persistence and parent acceptance reconciliation.
+- **Scope:** active structural checkbox tree, lines 1–108 before the per-item record section; historical per-item records and prior audit narratives excluded.
+- **Exact pre-audit checklist blob:** `a7f3ab9df8394c3cd090c802cd7313a0f9220284`.
+- **Counts:** 48 active checkbox rows; 12 checked; 36 open.
+- **Integrity:** 0 duplicate stable IDs; 0 missing stable IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. The audit confirms stable-ID and parent/child structure only; it does not establish module or parent-task acceptance.
+- **F7 reconciliation:** exact source/test blobs `19edcf3d1223b8cde51936e0d24ad2989327388f` / `78e2265e3853aad843e2122ab6f3469554589989`; exact GREEN Actions runs `49793794133` (60/60 + compile) and `49793794035` (v1 40/40, v2 48/48 + compile). F7 is GREEN_VERIFIED_WITH_LIMITS for the offline synthetic adapter.
+- **Parent disposition:** TASK-OW2-SRC-005-REMEDIATION-001 remains OPEN / PARENT_ACCEPTANCE_NOT_PASSED. OW2-BLK-006 remains active for unresolved host trust/registry/inventory authority, rights, evidence truth, and real-data/live-use gates. F8/F9 remain outside this audit.
+- **Mutation:** no acceptance checkbox changed. No source/test file changed during Stage 9.
+- **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-PERSISTENCE-ACCEPTANCE-2026-12-16.md`; report blob `02aa0ead358d2d84722a3ccd32929e134ccb9cc5`; creation commit `2167f7a316859ce19b76c49a9322441814b598e2`.
+- **Next bounded action:** Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh issue-pointer/blocker preflight and selection of one eligible non-blocked Overwatch 2 task.
