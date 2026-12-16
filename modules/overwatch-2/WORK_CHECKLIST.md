@@ -1018,3 +1018,15 @@ Pair-level acceptance is conjunctive:
 
 - Parent OW2-FEAT-002 remains open for provider/schema reconciliation, user-facing integration, and full module acceptance.
 - Field strings are preserved as PRESENT_UNVALIDATED; no canonical map/mode/queue vocabulary is asserted.
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C113-T1-SCOPED
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1. All implementation, task queue, pointer, handoff, and architecture-audit records were written and exact-fetchback checked first. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** modules/overwatch-2/WORK_CHECKLIST.md; branch ow2/match-session-lifecycle; pre-audit blob e90eaec92e6579711094fd10102be0dfb97fe706.
+- **Scope:** active checkbox tree before the exact `## Per-item record` heading; historical execution/audit records excluded.
+- **Method:** parse first token after each checkbox marker as stable ID; verify duplicate IDs, exact parent existence for dotted children, and checked parents with open descendants.
+- **Rows:** 79; checked: 26; open: 53; dotted child rows: 31.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; checked parents with open descendants 0.
+- **Scoped item:** OW2-FEAT-002.c appears 1 time(s), currently open; parent OW2-FEAT-002 exists and remains open.
+- **Result:** ISSUE_SCOPED_PASS; structural integrity only. No semantic feature completion or live validation is inferred.
+- **Handling:** no historical checklist rows or statuses changed by this audit.
