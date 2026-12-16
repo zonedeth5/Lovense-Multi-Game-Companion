@@ -1507,3 +1507,14 @@ Pair-level acceptance is conjunctive:
 - Result: PASS_WITH_OPEN_WORK; structural-only; no checkbox state changed.
 - F7 remains OPEN pending the EvidenceReference.status comparator boundary correction and exact-revision verification.
 - Root YAML footer write is the sole next repository mutation.
+
+
+## Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 execution record
+
+- Stage: 6 of 9 — dialectic synthesis; COMPLETE_WITH_LIMITS (design synthesis only).
+- Task: TASK-OW2-SRC-005-REMEDIATION-001; F7 residual EvidenceReference.status comparator gap.
+- Report: modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md; commit 70b05406d8b155d6e4116b591a70a114e99d68cc.
+- Result: exact built-in-string constructor validation preferred conditionally over implicit canonicalization or sort-only projection. No source/test change; no acceptance checkbox changed.
+- Evidence: DERIVATION + STATIC_REVIEW; tests/compile/CI/benchmark NOT_RUN this stage.
+- Claim/adaptation: OW2-KNOW-028 / ADAPT-OW2-033; unpromoted / proposed.
+- Next: Stage 7 certification of OW2-KNOW-028.
