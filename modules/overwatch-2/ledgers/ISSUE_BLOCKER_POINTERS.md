@@ -288,3 +288,24 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS.
 - **Permitted work:** pure reducer over already-normalized synthetic event dictionaries; deterministic unit tests; no external I/O.
 - **Reviewed before implementation:** YES.
+
+
+## Canonical pointer — TASK-OW2-FEAT-CONTEXT-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-FEAT-CONTEXT-001 | TASK-OW2-FEAT-CONTEXT-001 / OW2-FEAT-002.a — offline normalized map/mode/queue context projection | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-FEAT-002; MODULE_PRIMARY_GOVERNANCE.md Sections 2, 6; AGENT_INSTRUCTIONS.md; features/context_projection.py and tests/test_context_projection.py | PROCEED_WITH_LIMITS for deterministic offline projection and synthetic tests; HOLD provider attachment, live use, shared bridge, and device output |
+
+### Preflight receipt — TASK-OW2-FEAT-CONTEXT-001 / Run 3 Global Cycle 111 Turn 1
+
+- Pointer resolved: OW2-PTR-TASK-OW2-FEAT-CONTEXT-001.
+- OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT to offline field projection.
+- OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT to offline field projection.
+- OW2-BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT.
+- OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; no user-reported script evidence is used.
+- OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; no matching-oracle execution is in scope.
+- OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS any live/provider, real-data, annotation-truth, permission, or production claim; does not block isolated synthetic envelope projection.
+- Evidence freshness: blocker register fetched from current feature branch at turn open.
+- Decision: PROCEED_WITH_LIMITS.
+- Allowed: offline projection of four normalized candidate keys; preserve source lineage; explicit UNKNOWN/INVALID_VALUE; deterministic synthetic tests.
+- Prohibited/deferred: provider connection, claims of current GEP field support, live game/account/process access, shared bridge/device output, or actuation.
