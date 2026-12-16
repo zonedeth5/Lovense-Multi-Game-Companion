@@ -747,3 +747,19 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; CONSTRAINS any real-data, rights, annotation-truth, production, or live-use claims; none made.
 - Evidence freshness: current blocker register blob 39c2c83a9f70bf27fb49957ed037859b07dd066c; pointer registry blob 51d08cd1ea7b71541ba4dd12cb35577e6fedff2f.
 - Decision: PROCEED_WITH_LIMITS for offline/documentary synthesis only. No blocker status changed. Reviewed before synthesis.
+
+
+### F7-specific pointer — OW2-PTR-F7-COMPARATOR-BOUNDARY-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-F7-COMPARATOR-BOUNDARY-001 | OW2-KNOW-028 / ADAPT-OW2-033 — F7 canonical comparator-domain boundary in the synthetic v2 adapter; direct status subclass and nested-record attribute-read paths | OW2-BLK-007, OW2-BLK-006 | STATE_CONSTITUTION.md; ATOMIC_READ_MAP.md; MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; Stage 5 adversarial report; Stage 6 synthesis; Stage 7 certification; current v2 source/test; BLOCKER_REGISTER.md; user approval record | PROCEED_WITH_LIMITS for documentation/design; HOLD source/test modification until explicit F7 scope approval; no live/real-data/product authorization |
+
+#### Preflight receipt — OW2-PTR-F7-COMPARATOR-BOUNDARY-001
+
+- Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1; branch `community-development`; branch head at preflight reconciliation `f1b898e03fcaeb7aa8dad37c07a908e2c5227498`.
+- Existing pointer `OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001` remains unchanged and continues to map the F1–F6 child task. It is not silently repurposed for F7.
+- Current F7 source/test blobs: `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- Blockers reviewed: BLK-001 RESOLVED (unrelated); BLK-002 USER_DECISION_PENDING (unrelated matching cap/performance); BLK-003 RESOLVED (unrelated f3/f4 traceability); BLK-004 EVIDENCE_PENDING (unrelated read-only script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED (unrelated matching oracle); BLK-006 EXTERNAL_EVIDENCE_GATE (constrains real/private assets, rights, truth, production, live claims); BLK-007 USER_DECISION_PENDING (directly blocks F7 source/test scope expansion).
+- Decision: PROCEED_WITH_LIMITS for documentation/design; HOLD code/test mutation pending explicit user approval of the exact Stage 8 proposal.
+- No blocker status changed; no source/test change or test run.
