@@ -10461,3 +10461,75 @@ manual_turn_run6_global_cycle171_ow2_stage7:
     turn: 1
     stage: "8 of 9"
     action: "Propose one smallest additive architecture adaptation within Stage 6 scope; preserve runner blocker and do not modify source/tests."
+
+
+manual_turn_run6_global_cycle172_ow2_stage8:
+  run: 6
+  global_cycle: 172
+  module: "Overwatch 2"
+  module_cycle: 171
+  turn: 1
+  stage: "8 of 9 — minimal additive architecture adaptation proposal"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  sign_in: "SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE172-TURN1-001"
+  sign_out: "SIGNOUT-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE172-TURN1-001"
+  task:
+    id: "TASK-OW2-TEST-002-REPLAY-DIFF-001"
+    checklist_id: "OW2-TEST-003.a"
+    pointer_id: "OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001"
+    status: "CLAIMED / STAGE_8_COMPLETE_WITH_LIMITS"
+    claim: "OW2-KNOW-032 — CERTIFIED_WITH_LIMITS / DERIVATION + STATIC_REVIEW / UNPROMOTED / NOT_TESTED"
+    adaptation: "ADAPT-OW2-035 — PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  preflight:
+    decision: "PROCEED_WITH_LIMITS"
+    pointer_registry_blob: "d5ff82da9fb6dcedb38ea6d0d80cccd1215270d8"
+    blocker_register_blob: "f36c4d9ab77447b35dcab0694f5cde58759436a7"
+    blockers:
+      OW2-BLK-001: "RESOLVED / NOT_RELEVANT"
+      OW2-BLK-002: "USER_DECISION_PENDING / NOT_RELEVANT"
+      OW2-BLK-003: "RESOLVED / NOT_RELEVANT"
+      OW2-BLK-004: "EVIDENCE_PENDING / NOT_RELEVANT"
+      OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED / execution gate retained"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE / rights, truth, real-data, transfer, production and live-use restrictions retained"
+      OW2-BLK-007: "RESOLVED for exact F7 scope / NOT_RELEVANT"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-16.md"
+    commit: "dd85bf7e146890c8f1e1770cdefa4bd8fa2541db"
+    blob: "836c240229cd7c5195f683656cb9f6127c4adb52"
+  artifacts:
+    adaptation_ledger_blob: "88b5ab12ac53ecf85843f57e5dc770edaefbfd25"
+    architecture_audit_blob: "f67adc47dff1804b2137cf9ba328bd37fa203b5f"
+    pointer_registry_blob: "d5ff82da9fb6dcedb38ea6d0d80cccd1215270d8"
+    queue_blob: "7e3f3373e86eb1879f25a0157c497a3ae781272d"
+    handoff_blob: "df3507cf4583b91baefb14a51e382951f91741b1"
+    sign_in_register_blob: "d917e04ca7c703545f873958ad80a5dc6b3007a1"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    status: "DOCUMENTARY_PROPOSAL_ONLY"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    cli: "NOT_RUN"
+    ci: "NOT_RUN"
+    mutation_probes: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    live_verification: "DEFERRED"
+  architecture:
+    proposal: "Test-only MR-1 non-empty identity, MR-2 exact direction reversal, MR-4 valid serialization-distinct mutation at existing pure comparator boundary; small strict-JSON fixture builder; MR-3 deferred."
+    runtime_change: "NONE"
+    new_dependencies_or_hops: "NONE"
+    maintenance_and_incremental_detection: "NOT_MEASURED"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_AND_DOCUMENTARY_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  checklist:
+    acceptance_checkbox_changes: "NONE"
+    OW2_TEST_003_a: "UNCHECKED"
+  next_turn:
+    step: "Dedicated blocker-processing turn"
+    scope: "Reconcile current blocker register and process exactly one eligible blocker; do not combine with promotion-candidate processing."
