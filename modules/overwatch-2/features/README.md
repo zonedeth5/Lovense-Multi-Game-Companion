@@ -133,3 +133,17 @@ Test: `python -m unittest discover -s features/tests -p "test_*.py" -v`.
 `offline_roster_replay.py` connects the roster privacy projector to a finite synthetic fixture stream. It returns fixture-level totals only: events seen/applied/abstained, participants counted, malformed entries, identifier fields removed, and unrecognized fields discarded. It does not retain raw events or return per-event metadata, participant records, or identity values. Input fixtures are not mutated; iterable inputs are consumed once; processing is bounded to 10,000 events. Every result remains `LIVE_DISABLED`.
 
 This is an offline fixture adapter only. It is not connected to a live event bus, provider, application UI, persistence layer, Lovense bridge, or device. Test with `python -m unittest discover -s features/tests -p "test_*.py" -v`.
+
+## Round lifecycle reducer
+
+`round_lifecycle.py` reduces the normalized synthetic event types
+`round.started` and `round.ended`. Both `match_id` and `round_id` are
+required; missing identity is rejected rather than inferred. Conflicting
+starts, orphan ends, and mismatched end identities abstain without replacing
+the accepted state. Exact event IDs and semantic duplicate starts are handled
+idempotently, with recent event-ID retention bounded to 512 entries.
+
+This is a normalized offline contract only. It does not establish that the
+current Overwatch 2 provider emits these event names or identity fields, and
+it does not infer round ordering from timestamps or sequence numbers. All
+results remain offline-only; no provider, game, bridge, UI, or device is used.
