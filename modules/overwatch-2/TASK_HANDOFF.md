@@ -2192,3 +2192,18 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - This is the current test contract to execute. The earlier intermediate test blob remains in Git history; do not revert the newer simpler test.
 - A separate Stage 4 isolated verification report and OW2-KNOW-026 ledger entry were also added on the branch. They correctly classify the comparator demonstration as isolated Python evidence, not repository-module/test evidence. Preserve those artifacts.
 - **Correction:** an earlier Stage 4 queue addendum contains a malformed intermediate hash before the exact test hash. The authoritative current test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`; the previous exact test blob was `f831708ad97f1e4a322fe224d7b62f14b0c7ab61`. No source code has changed and RED remains NOT_OBSERVED.
+
+
+## Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 exact-revision technical verification
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2), under the explicit user-authorized transfer of remediation child TASK-OW2-SRC-005-REMEDIATION-001 only. Worker03 history is preserved; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f remain untouched.
+- **Stage result:** COMPLETE_WITH_LIMITS for F7's Python comparator-domain hardening. The parent remediation remains OPEN / ACCEPTANCE_NOT_PASSED; F8/F9 were not processed.
+- **TDD RED:** corrected test-only commit 95a24d2b031ce8c532751dedb4eb8614e41696d7, test blob 57ebf72a5976c37596e9888ceb4dcac2519be377. Actions run 49769002084 and 49769002123 failed exactly at test_component_id_rejects_str_subclasses_with_custom_ordering, with AssertionError: ValueError not raised. CPython 3.12.16; v1 compatibility tests passed before the expected v2 regression failure.
+- **Minimal implementation:** commit 643cc9472ff1a166d92aeb66b2477becbd393b9c; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7. The shared _required_text validator now enforces type(value) is str and raises a field-specific ValueError mentioning built-in str. Test blob remains 57ebf72a5976c37596e9888ceb4dcac2519be377. No unrelated implementation change.
+- **GREEN targeted workflow:** run 49769116338, job 153323034540, COMPLETED / SUCCESS; CPython 3.12.16; 50 tests passed; v1/v2 module compilation passed.
+- **GREEN compatibility workflow:** run 49769116346, job 153323034941, COMPLETED / SUCCESS; CPython 3.12.16; 40 v1 tests and 38 v2 tests passed; all six v1/v2 source/test files compiled.
+- **Evidence:** workflow-run and job records fetched; decoded raw logs inspected; final source and test blobs fetched back. Tests are targeted synthetic adapter tests, not the entire repository suite.
+- **Boundaries:** no cross-version/platform matrix, Windows, benchmark, real/private assets, training, live game/provider/account/network, bridge, device, actuation, rights, or production verification. Cross-language collation/Unicode normalization remains unspecified. Runtime/resource overhead NOT_MEASURED.
+- **Claim handling:** OW2-KNOW-026 receives a verification addendum; shared GK-008 receives an evidence update. Both remain UNPROMOTED. No new claim ID, no promoted-ledger change, no process adaptation.
+- **Checklist:** no acceptance checkbox changed; module checklist structural snapshot remains 75 active rows / 23 checked / 52 open. The parent remediation is not complete.
+- **Next numbered stage:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the F7 hardening only. Challenge constructor/evaluator revalidation, bypass boundaries, ordinary-string ordering/permutation behavior, and regressions. No F8/F9 work or unrelated feature.
