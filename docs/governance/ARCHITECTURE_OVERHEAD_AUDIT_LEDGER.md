@@ -1375,3 +1375,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, or benchmark was executed.
 - **Evidence:** repository observation from exact-branch fetches; no empirical or simulation claim.
 - **Next:** Stage 2 source/terms research for OW2-SRC-005; keep research-source acquisition, annotation truth, and production permission separate.
+
+## ARCH-AUDIT-2026-12-16-OW2-C109-T2 — SRC-005 rights/provenance research
+
+- **Scope:** Static source and platform-policy review for OW2-SRC-048..056; no product/runtime architecture work.
+- **Pipeline review:** source inventory → component/version identity → license/authority → platform access → privacy/publicity → retention → purpose decision. This is a documentation/policy gate, not a runtime service or middleware component.
+- **Architecture effect:** NONE. No event provider, normalizer, model adapter, bridge, queue, or device path changed. No runtime hop, data copy, cache, or dependency added.
+- **New constraint:** Current Roboflow terms require authorized bulk access methods and prohibit unauthorized scraping/automated collection. Future acquisition must not use an unauthorized crawler or scripted bulk export.
+- **Potential benefit:** Separating code/model/annotation/media/database and platform/privacy layers prevents a single license badge from being misread as blanket reuse permission.
+- **Potential cost:** More metadata rows and source-version maintenance; authoring/maintenance effort NOT_MEASURED.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, benchmark, or developer-time measurement.
+- **Evidence:** EXTERNAL + DERIVATION; public terms, policy, project cards, and repository README/LICENSE inspection. No data or binaries downloaded.
+- **Next:** Stage 3 mathematical decomposition of the rights/eligibility predicate; preserve multi-valued UNKNOWN and do not authorize use.
