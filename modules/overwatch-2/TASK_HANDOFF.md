@@ -2765,3 +2765,21 @@ The report was initially created through the GitHub contents API without an expl
 - **Execution status:** no source/test implementation, tests, compilation, CI, benchmark, runtime, real/private data, live game/provider/account/network, bridge, device, or actuation.
 - **Architecture:** NO_CANONICAL_ARCHITECTURE_CHANGE; measured overhead NOT_MEASURED.
 - **Next:** Run 6 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1 — dedicated blocker-processing turn; reconcile current blocker register and process exactly one next blocker. Promotion-candidate processing remains a separate later turn.
+
+
+## Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1 — video-ingestion Stage 3 repository inspection batch 3
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO); SIGNIN-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-STAGE3-REPO-SCAN-003; sign-in commit 1dbc07dc51b2936c964d77d72213c46639f99e68.
+- **Turn-open state:** community-development opening HEAD 7c845bf21bd5b2f2ac383cedec83445746a62f1c; constitution v1.3; Atomic Read Map; complete Shared Agent Knowledge blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01; module governance v1.0; module instructions; current queue/checklist/handoff; source/blocker/pointer registers; charter v0.1.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static public-repository inspection only. BLK-006 remains active and constrains media bytes, rights, annotation truth, training, empirical transfer, production and live use. Other blockers are unrelated to this repository-only inspection.
+- **Inspected exactly three repositories:** dmlc/decord (VideoReader, batched get_batch, timestamps/keyframe access, threaded decoder and multi-video loader); NVIDIA/DALI (GPU video decode, frame indexing, batching/prefetch and NVDEC); PyAV-Org/PyAV (FFmpeg container/packet/frame access, stream timebase and keyframe-oriented seek).
+- **Result:** Decord retained as frame-batch benchmark candidate; DALI retained as conditional GPU-batch candidate only; PyAV retained as timestamp/seek correctness-reference candidate. No speed winner established. Stage 3's three batches are complete.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-BATCH3-2026-12-16.md; commit 29e49c1d9f39b7edb5e5a82b1f9f6dd9ecb0b36d; blob 0e636d60aa1a95f303d9cf46d18b4b7a646d0e1f.
+- **Source register:** OW2-SRC-094..096; commit 6407a7cb3c7ceccfed491406c7ef65c71312c095; blob 47caa8f590c950e0ab0246fb72b8b13c1da348a1.
+- **Queue:** Stage 3 completion and Stage 4 next action recorded; commit 8d2c6324277842a74617d30f76aa5b67c9028670; blob ff8caf035872c2f2a6170b6311ef5dc04aa0e5a2.
+- **Architecture direction for Stage 4:** reference-only YouTube metadata boundary; source-specific authorization before media bytes; immutable source and 50 GB accounting; PyAV/FFprobe timestamp map; virtual PTS chunks by default; FFmpeg stream-copy segmentation alternative; Decord batched frame reader; DALI only if actual GPU/codec compatibility and measurements justify it; independent loop outputs and revision-aware aggregation. These are benchmark/design candidates, not canonical selections.
+- **Cross-loop execution boundary:** local worker processes may share a same-host queue only under its selected contract; remote ChatGPT loops exchange immutable, versioned GitHub artifacts, not local SQLite or filesystem state. Loop roster/quorum remains unpinned; no vote.
+- **No implementation/adoption:** no source/test/workflow/dependency/schema/worker/queue/chunk changes; no media/API data, tests, compilation, CI, benchmark, inference or runtime; no fork, merge, vote or promotion. No checklist checkbox changed.
+- **Storage/performance:** 50 GB remains a planning target; availability, throughput, latency, CPU/GPU/RAM, I/O, storage amplification and quality are NOT_MEASURED.
+- **Rights/safety:** rights UNKNOWN / DEFERRED; OW2-BLK-006 ACTIVE; no live-use authorization. Public repository inspection is not media permission.
+- **Next:** Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — Stage 4 end-to-end architecture synthesis and formal contract decomposition; pre-register authorized local-fixture benchmark criteria without changing canonical pipeline.
