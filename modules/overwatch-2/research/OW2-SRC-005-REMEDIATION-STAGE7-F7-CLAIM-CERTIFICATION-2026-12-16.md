@@ -115,3 +115,11 @@ Runtime, latency, CPU, memory, I/O, allocation, and benchmark overhead are **NOT
 **Source/test changes:** NONE. **Tests/compile/CI/benchmark:** NOT_RUN. **Promotion:** NONE.
 
 **Next bounded action:** Stage 8 architecture adaptation for F7 only — tests-first correction covering both nested-record subclass admission and the status comparator field; do not touch F8/F9. If plan or execution authorization is insufficient for this scope, record the exact blocker and stop implementation rather than assuming permission.
+
+## Revision reconciliation addendum
+
+The first certification draft recorded the immediately preceding Stage 6 and ledger blobs before a concurrent Stage 6 scope-correction append completed. The authoritative final Stage 6 report is blob `2d780383a2dbb4cc468cfa9e1f8bedde93957838` (commit `d0ff0d06342d8f0638f5d42ab519b1309d8e1eb2`), and it supersedes the earlier Stage 6 report revision cited above. The final Stage 6 report explicitly includes both the direct status-subclass path and nested-record subclass/stateful-attribute-read path.
+
+The final pre-Stage-7 knowledge ledger blob fetched during certification was `fe534dda6d134af8843b15e1839f6537179c8cca`; the final pre-Stage-7 adaptations ledger blob was `089c27996bad4bdb18aae1a0b39cd54a153e7da4`. These supersede the earlier provisional ledger SHAs in Section 2 for the final pre-certification snapshot. The source and test blobs remain unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7` and `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+
+This addendum corrects artifact lineage only; it does not change the claim scope, evidence classification, certification disposition, or implementation status.
