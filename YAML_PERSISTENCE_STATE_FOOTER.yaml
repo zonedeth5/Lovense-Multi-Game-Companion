@@ -8827,3 +8827,37 @@ yaml_persistence_state_footer:
       action: "Fetch current constitution first, then reconcile queue, active sign-ins, blockers, module checklist and handoff; select one eligible non-blocked Overwatch 2 task. Keep F7 source/test mutation blocked until exact user approval."
       status: "READY_FOR_PREFLIGHT; F7_USER_DECISION_PENDING"
 
+
+
+  run6_global_cycle154_stage1_step1:
+    run: 6
+    global_cycle: 154
+    module_cycle: 153
+    turn: 1
+    stage: "1 of 9 — state extraction and governance initialization"
+    step: "1 — mandatory sign-in and shared-knowledge gate"
+    status: "STEP_COMPLETE_WITH_LIMITS; STAGE_1_IN_PROGRESS"
+    branch: "community-development"
+    branch_head_at_turn_open: "fec0b069d68e3fbf1d3100755136982e56318e93"
+    sign_in_id: "SIGNIN-2026-12-16-OW2-MANUAL-RUN6-C154-T1-001"
+    sign_in_commit: "fdbf7f429538c84ff43f30f16682b23c3be8543d"
+    sign_out_id: "SIGNOUT-2026-12-16-OW2-MANUAL-RUN6-C154-T1-001"
+    sign_out_commit: "3554c832f78cccd7541c0fdb4cf5cd16b450f0d6"
+    read_evidence:
+      constitution: "v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617; fetched before sign-in to establish protocol"
+      atomic_read_map: "blob 396e6f9b7ff7964eac54d8db387843f285ed03ca; read in full"
+      shared_agent_knowledge: "blob 3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0; complete 20,470-character document read after sign-in"
+      sign_in_register_readback: "blob 10a3f4d57ccf59301c265ef955dd43b55cda457a; SIGNIN exact ID present"
+    read_order_deviation: "Constitution and Atomic Read Map fetched before sign-in; recorded explicitly. No substantive task work, implementation, or tests occurred before sign-in."
+    source_test_mutation: "NONE"
+    tests_compile_ci: "NOT_RUN"
+    blockers: "F7 source/test scope remains blocked by OW2-BLK-007 user decision; not processed in this step"
+    next_turn:
+      run: 6
+      global_cycle: 155
+      module_cycle: 154
+      turn: 1
+      stage: "1 of 9 — state extraction and governance initialization"
+      step: "2 — read constitution invariant sections #2, #3, #4, #12, and #14"
+      action: "Read the required current constitution sections; record compliance receipt; do not select or mutate a product task yet"
+      status: "READY"
