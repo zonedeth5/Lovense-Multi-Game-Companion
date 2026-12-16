@@ -2093,3 +2093,21 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Risk/maintenance: acceptance boundary currently differs between direct Python objects and JSON-decoded CLI values; parser non-finite constants and nested serialization edge cases require explicit tests. Test relation maintenance cost and incremental detection remain unmeasured.
 - Disposition: NO_ARCHITECTURE_CHANGE; retain separate hardening child; do not optimize or implement while execution gate is blocked.
 - Next: Stage 8 one minimal additive adaptation proposal only; no source/test edits.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE1
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1.
+- **Branch/revision:** community-development; preflight baseline HEAD 79907a336c4259dd739ca364db3ff0148f3e33b1.
+- **Scope:** YouTube discovery/metadata -> acquisition eligibility -> immutable source registry -> chunk manifest -> shared job queue -> parallel visual/HUD/temporal/verification workers -> cross-loop aggregation -> dataset/review output.
+- **Evidence:** STATIC_REVIEW + USER_DECISION. No runtime, storage, throughput, latency, memory, CPU/GPU, I/O or audit-time measurements.
+- **Findings:**
+  1. A single source registry and immutable source identity can prevent each worker from independently discovering, downloading or naming the same video. This is a proposed reduction in duplicated intake, not measured savings.
+  2. Timestamp-range virtual chunks can let workers seek into one immutable source object rather than storing duplicate clip files. This may reduce storage amplification; it can also increase concurrent random-read contention. Both effects require measurement.
+  3. A shared queue/job ID can centralize retry, lease, idempotency and crash-recovery state. It also creates a coordination dependency and potential bottleneck; queue backend and failure model are not yet selected.
+  4. Independent worker outputs should remain separate until aggregation. Cross-loop agreement over the same frames is correlated evidence, not independent ground truth.
+  5. The 50 GB working-set target changes the scale assumption from the prior 15 GB proposal, but no actual disk capacity or dataset size was observed.
+- **Unmeasured:** storage amplification, average source size, frame/preview expansion, queue throughput, worker contention, p50/p95 processing latency, CPU/GPU/RAM, disk I/O, cache churn, retention cost, recovery time, and operator review time.
+- **Risks/counterexamples:** virtual chunks may be poor when source files are on slow/remote media or workers repeatedly seek non-local intervals; physical chunking may improve throughput but multiply storage. A centralized queue may become a bottleneck; per-loop queues increase coordination and duplication. Retain both candidates until comparable measurements exist.
+- **Disposition:** NO_RUNTIME_ARCHITECTURE_CHANGE. Create design and measurement tasks; no implementation choice promoted.
+- **Next:** Stage 2 orthogonal research; evaluate video segmentation and distributed work-queue concepts against the project's provenance and failure-recovery requirements.
