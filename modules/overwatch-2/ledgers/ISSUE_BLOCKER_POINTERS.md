@@ -976,3 +976,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for one documentary/test-architecture adaptation proposal only; HOLD source/test edits, execution, production/live inference, and all external-evidence claims.
 - **Permitted scope:** preserve pure comparator boundary; propose only test-layer organization within previously synthesized P0 scope. No code, test, workflow, dependency, schema, or acceptance-checkbox mutation.
 - **Reviewed before substantive work:** YES.
+
+
+### Stage 2 counter correction and outcome — TASK-OW2-VIDEO-INGEST-001
+
+- **Supersession:** The immediately preceding Stage 2 preflight receipt in this registry used Global Cycle 172 / Module Cycle 171. That label was written before the Stage 1 report's counter-reconciliation addendum was fully reconciled. Preserve that row as history; it is superseded for this turn by **Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1**.
+- **Effective task counters:** Stage 1's original 171/170 label was already superseded by Run 7 / Global Cycle 173 / Module Cycle 172; Stage 2 is 174/173. Concurrent Run 6 cycles remain separate and are not claimed.
+- **Preflight decision:** PROCEED_WITH_LIMITS for official documentation/full-text research and static synthesis only. OW2-BLK-006 remains active and constrains actual YouTube audiovisual copies, other media rights, annotation truth, training, empirical transfer, production and live use. Other blocker statuses remain unchanged and unrelated to this bounded research.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE2-ORTHOGONAL-RESEARCH-2026-12-16.md; commit 20544a7ec210e7b72d58a20c8ed2997a7b41e219; blob d5f1c5962e51d7fc10a7b63db751c515d3546623.
+- **Decision:** event-time/processing-time separation, idempotent at-least-once jobs, append-only result revisions and manifest-based finite-source completeness are proposed design requirements. Virtual PTS chunks and local SQLite WAL remain candidates, not adopted. YouTube MVP is reference-only; API-based multi-owner aggregation and audiovisual copies are HOLD pending specific policy/authority review.
+- **No implementation:** no media, source/test/workflow/dependency/runtime changes, fork, merge, vote or claim promotion. Tests/compile/CI/benchmark/runtime NOT_RUN.
+- **Next:** Stage 3 architecture synthesis and contract decomposition; preserve all gates.
