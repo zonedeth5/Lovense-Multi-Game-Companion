@@ -84,6 +84,18 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [ ] OW2-EXP-001.i Run expanding-window walk-forward backtest and sealed chronological holdout; retain raw outputs, uncertainty, and adverse tails.
   - [ ] OW2-EXP-001.j Produce coverage, drift, reliability, resource, and limitations report; submit for user review.
 
+### H. Automated video ingestion and multi-loop processing pipeline
+
+- [ ] OW2-VIDEO-INGEST-001 Build an authorized offline video discovery/intake, chunking, and multi-loop processing pipeline. Parent remains open until all child acceptance criteria pass and the change-control gates are satisfied.
+  - [ ] OW2-VIDEO-INGEST-001.a Define source registry, YouTube metadata discovery boundary, source identity, provenance, and acquisition eligibility; distinguish URL/metadata discovery from permission to acquire media bytes.
+  - [ ] OW2-VIDEO-INGEST-001.b Define the 50 GB aggregate storage budget, quotas, retention, cache lifecycle, deduplication, and capacity/cleanup behavior.
+  - [ ] OW2-VIDEO-INGEST-001.c Define timestamp-preserving virtual chunk manifests, scene-boundary refinement, overlap, frame/audio sampling, and deterministic chunk identities.
+  - [ ] OW2-VIDEO-INGEST-001.d Define shared queue/job schema, idempotency, worker leases, retry limits, crash recovery, concurrency, and observability.
+  - [ ] OW2-VIDEO-INGEST-001.e Define independent visual, HUD/OCR, temporal/event, and verification worker contracts with provenance-preserving outputs and abstention.
+  - [ ] OW2-VIDEO-INGEST-001.f Define cross-loop aggregation, disagreement retention, event identity, deduplication, and human adjudication without treating model agreement as ground truth.
+  - [ ] OW2-VIDEO-INGEST-001.g Build deterministic offline synthetic acceptance and resource/quality evaluation; record exact revisions, raw results, rights/policy gates, and no-regression evidence before any fork candidate can enter promotion review.
+  - [ ] OW2-VIDEO-INGEST-001.h Apply immutable change-control charter: isolate candidate in fork/branch, certify evidence through prior-turn ledgers, pin registered loop electorate/quorum, require strict majority before reviewed merge, and preserve rejected candidates.
+
 ## Tier 3 — First-run governance/bootstrap
 - [x] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
 - [x] OW2-BOOT-002 Custom agent instructions created.
@@ -110,6 +122,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
+| OW2-VIDEO-INGEST-001 | CLAIMED / STAGE1_COMPLETE | USER_DECISION + STATIC_REPOSITORY_REVIEW | DEFINITION | Immutable-by-default video pipeline charter v0.1; 50 GB planning target; new task/pointer and stage1 report. No media, fork, code or runtime changes. | Stage 2 orthogonal research |
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 | TASK-OW2-SRC-005-REMEDIATION-001 | STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS | VERIFIED_LOCAL_SYNTHETIC | DERIVATION / OBSERVATION | Stage 3 decomposition complete; Stage 4 contract suite committed; 13 tests: 8 pass, 5 expected RED failures for absent global predicates, atomic result mapping, and trust-gate fields; py_compile exit 0; no adapter implementation | Stage 5 adversarial review of Stage 4 contract and unresolved F1–F6 |
 | TASK-OW2-TEST-001-REPLAY-001 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only CLI replay implemented; 9/9 unit tests, CLI fixture output, and py_compile pass; exact Git blobs match tested local files | Next: deterministic session lifecycle reducer; full TASK-OW2-TEST-001 remains blocked on its stated contract dependency |
@@ -1721,3 +1734,10 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This verifies active checklist structure only, not implementation correctness, test execution, rights, production readiness, or live authorization.
 - **Mutation:** append-only audit record; no checkbox or acceptance change.
 - **Next:** Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification for OW2-KNOW-032 and ADAPT-OW2-035.
+
+
+## Run 7 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — OW2-VIDEO-INGEST-001 Stage 1
+
+- [x] Stage 1 task initialization completed: separate queue item, checklist parent/children, atomic blocker pointer, immutable-by-default change-control charter v0.1, and handoff/report created. The new pipeline parent and all implementation children remain unchecked.
+- [ ] Stage 2 orthogonal research is next. No YouTube media, private clips, model weights, or datasets downloaded; no code, tests, compile, CI, fork, benchmark, inference, or live operation.
+- 50 GB is a planning target, not a measured capacity limit. Rights UNKNOWN / DEFERRED; OW2-BLK-006 constrains actual media acquisition and empirical transfer.
