@@ -2166,3 +2166,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Verification:** Source fetchback VERIFIED. PowerShell test execution NOT_RUN; Windows PowerShell 5.1 and `pwsh` unavailable in this execution environment. No Actions push run was returned for the initial source commit. Runtime behavior remains unverified.
 - **Scope:** No network probe, endpoint handshake, HTTP/API, account/game/provider/bridge/device interaction, or actuation.
 - **Next:** Execute `tests/Test-DiagnosticCore.ps1` on Windows PowerShell 5.1; preserve raw output and correct observed failures before moving to the bounded probe.
+
+
+### TASK-OW2-POC-001 / OW2-EXP-001.f1b claim — Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1
+
+- **Claimant:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not a scheduled worker. Claim scoped to public repository/documentation inspection only.
+- **Bounded slice:** compare current open-source event-delivery and Overwatch replay-analysis implementations for an isolated future module fork; inspect exact revisions, license, runtime/dependencies, architecture, and failure semantics.
+- **Pointer/preflight:** OW2-PTR-OW2-EXP-001-F1B-001; OW2-BLK-006 does not block public code/documentation review but continues to constrain real/private assets, rights, annotation truth, production, and live-use claims. OW2-BLK-007 remains unrelated and unchanged.
+- **Report:** `modules/overwatch-2/research/OW2-IMPLEMENTATION-SCAN-2026-12-16.md`; commit `afaeb1c2440f5477fed569a6ed1ce18414d16678`.
+- **Sources:** OW2-SRC-076..079; existing ORA OW2-SRC-054 remains legacy GPL-3.0 reference.
+- **Finding:** `maxxab/modkit-events` (MIT, v0.2.0, Python >=3.12, pinned commit `34b0843a43aca73f5b770421de3c1bc8cd5c2dab`) is the preferred isolated review candidate for immutable envelopes, bounded JSON, FIFO dispatch, and duplicate-aware processing. It must not be imported wholesale: inspected scalar checks use `isinstance`; lease expiry can allow overlapping handlers; exactly-once side effects are not guaranteed. `browser-use/bubus` is a heavier MIT alternative. Two OW2-specific repos have no detected license; one also describes tactical live-overlay behavior. No direct fork selected.
+- **Adaptation/claim:** ADAPT-OW2-034 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED; OW2-KNOW-029 bounded EXTERNAL + STATIC_REVIEW observation, UNPROMOTED.
+- **Safety/verification:** no fork/clone/code copy/package install/code execution; no datasets/models/videos/weights downloaded; no tests/compile/CI/benchmark; no live game/provider/account/network/bridge/device/actuation.
+- **Parent status:** TASK-OW2-POC-001 remains IN_PROGRESS. This completes only the external implementation scan slice; it does not complete POC-1, asset staging, inference, dataset audit, or temporal evaluation.
+- **Next:** retain existing `OW2-EXP-001.f2` as the next POC slice; any fork/evaluation branch remains deferred until the companion runtime and shared core event contract are pinned.
