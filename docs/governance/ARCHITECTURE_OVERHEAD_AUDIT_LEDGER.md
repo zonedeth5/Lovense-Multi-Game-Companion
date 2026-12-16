@@ -1827,3 +1827,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Corrected architecture conclusion:** uniqueness of the three-field key remains supported; comparator totality is not guaranteed over the full accepted object domain. The smallest proposed correction is exact built-in-string validation or canonicalization at construction, plus a regression test. No code/test change in this turn.
 - **Execution:** repository tests, compile, CI, benchmark, runtime and resource measurements NOT_RUN. The execution environment is a blocker for Stage 4; do not claim verification.
 - **Disposition:** F7 remains OPEN / NOT_CLOSED; no additional architecture component or dependency is justified. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+
+### Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 test-first boundary hardening
+
+- **Change:** one test-only regression was added for a custom `str` subclass overriding `__lt__` as a component ID. The contract requires rejection at construction/evaluation with a built-in-string validation error.
+- **Implementation:** none. Production source blob remains `3b753461b58d0c23562a89f8cd61d93b7af817d2`.
+- **Verification:** test blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` fetched from GitHub after write. RED NOT_OBSERVED; no test, compile, CI, benchmark, or runtime executed. Current implementation is expected to fail the new assertion because `_required_text` accepts subclasses, but this has not been run.
+- **Architecture:** no new component or dependency. The minimal proposed implementation is a strict built-in-string type check in the shared validator; do not apply before observing RED. Execution blocked by unavailable local/network runner and absent GitHub Actions dispatch tool.
