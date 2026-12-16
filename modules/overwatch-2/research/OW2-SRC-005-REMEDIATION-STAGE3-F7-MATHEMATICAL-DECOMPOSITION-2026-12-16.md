@@ -120,3 +120,44 @@ This is STATIC_REVIEW only. No tests, compilation, CI, benchmark, or runtime com
 ## 9. Next bounded action
 
 Stage 4 — technical verification of F7 only: run the existing deterministic permutation/order regression and any minimal missing-key adversarial cases against the exact inspected adapter/test revision, capture raw outputs and environment, and verify exact repository revision before claiming results. No live-game/account/device activity.
+
+
+## Stage 3 supplemental adversarial review — custom string subclasses
+
+**Added after the initial derivation; this supersedes the assumption in Sections 3–4 that every accepted text field necessarily has ordinary built-in `str` comparison semantics.**
+
+The source's `_required_text` validator uses `isinstance(value, str)`. That admits user-defined subclasses of `str`. Component IDs are unrestricted non-empty text and are included directly in the F7 sort key. A subclass can override `__lt__`, making the key comparator inconsistent even though the visible string values are distinct.
+
+Isolated Python reproduction:
+
+```python
+class Weird(str):
+    def __lt__(self, other):
+        return True
+    __hash__ = str.__hash__
+
+a, b = Weird("component-a"), Weird("component-b")
+items = [
+    ("component", a, "license_permission"),
+    ("component", b, "license_permission"),
+]
+print(sorted(items))
+print(sorted(items[::-1]))
+```
+
+Observed output:
+
+```text
+[('component', 'component-b', 'license_permission'),
+ ('component', 'component-a', 'license_permission')]
+[('component', 'component-a', 'license_permission'),
+ ('component', 'component-b', 'license_permission')]
+```
+
+This proves the comparator is not a strict total order over the full Python object domain currently admitted by the constructor. The output changes when the input order is reversed. It is an isolated reproduction of the exact tuple-sort pattern, not a run of the repository module or suite.
+
+**Correction to prior conclusion:** key uniqueness remains proven for the validated schema. Permutation invariance is proven only if the key fields use ordinary built-in strings (or otherwise obey a fixed total order). The current validator does not enforce that precondition. F7 is therefore not fully closed over the accepted input domain.
+
+**Recommended minimal repair:** make the shared text primitive require `type(value) is str` (or explicitly canonicalize all accepted subclasses to built-in strings at construction, if compatibility is required). Prefer strict built-in strings because it avoids silently changing caller object types and creates one clear boundary for identifiers, digest fields, and sort keys. Add a regression test that passes a `str` subclass as a component ID and expects `ValueError`.
+
+**Stage 4 execution constraint:** the repository execution environment is not currently available through the connected GitHub tools. A direct `git ls-remote` attempt from the local container failed because DNS/network access to github.com is unavailable. No repository tests, compilation, or CI have been run. Do not write the production fix before a failing regression test can be run. Obtain an authorized execution environment or keep the test-first implementation blocked; do not report the isolated reproduction as repository test evidence.
