@@ -1424,3 +1424,12 @@ Pair-level acceptance is conjunctive:
 - **No acceptance checkboxes changed:** this resolves only the missing plan-approval blocker, not implementation, test, CI, or module acceptance.
 - **BLK-002:** remains separate because runtime/performance evidence is outstanding; 13,327 remains combinatorial only.
 - **No source/test changes or execution in this turn.
+
+## Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — OW2-PROMO-CAND-002 processing
+
+- **Governance allocation:** OW2-GOV-010.b executed for exactly one candidate, OW2-PROMO-CAND-002 / OW2-KNOW-014. Existing checkbox states remain unchanged; the governance parent remains open until Stage 9 closeout.
+- **Preflight:** OW2-PTR-GOV-010 reviewed all six blockers; receipt appended. Candidate 001 was already assessed in Run 2 / Global Cycle 96 / Turn 25; no repeat.
+- **Disposition:** READY_FOR_PROMOTION_REVIEW — NOT_PROMOTED. Mathematical scope only; promoted ledger unchanged pending independent reviewer/owner decision.
+- **Report:** research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md, blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2.
+- **Verification:** exact integer formula and independent DP recurrence cross-check; static source review only. No repository tests/compile/CI/benchmark or committed oracle execution.
+- **No checkbox marked complete:** this turn records candidate assessment only; it does not close module acceptance or unrelated blocker work.
