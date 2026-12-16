@@ -2155,3 +2155,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claims/process:** NO_NEW_CLAIM after bounded review of current checklist, queue, handoff and blocker/pointer records; no literature search/new paper intake in this structural audit. OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted; ADAPT-OW2-033 remains proposed. NO_NEW_PROCESS_ADAPTATION; process/performance metrics NOT_MEASURED.
 - **Architecture:** governance-only change; no new runtime layer/dependency/copy. Runtime/resource overhead NOT_MEASURED.
 - **Next bounded action:** Run 6 / Stage 1 — fresh queue and blocker preflight, then select one eligible non-blocked Overwatch 2 task. Preserve OW2-BLK-007 as a hard hold on F7 source/test changes until explicit user approval of the exact change set.
+
+
+### TASK-POC-TLS-001 — Run 2 / Global Cycle 143 / Turn 2 — Task 1 core source implementation
+
+- **Status:** IN_PROGRESS; Task 1 pure helper source authored, offline test execution pending.
+- **Branch:** `community-development`.
+- **Source:** `poc/tls-diagnostic/DiagnosticCore.ps1`; fetched-back blob `435a4031b1662a9693da74601307598dd389ba72`; latest source update commit `f84e1111065b48fe3d13b108db205ae37941e993`.
+- **Functions:** `New-DiagnosticResult`, fail-closed `Test-CertificatePolicy`, and `Get-CertificateSummary` with DNS SAN extraction from extension OID `2.5.29.17`.
+- **Verification:** Source fetchback VERIFIED. PowerShell test execution NOT_RUN; Windows PowerShell 5.1 and `pwsh` unavailable in this execution environment. No Actions push run was returned for the initial source commit. Runtime behavior remains unverified.
+- **Scope:** No network probe, endpoint handshake, HTTP/API, account/game/provider/bridge/device interaction, or actuation.
+- **Next:** Execute `tests/Test-DiagnosticCore.ps1` on Windows PowerShell 5.1; preserve raw output and correct observed failures before moving to the bounded probe.
