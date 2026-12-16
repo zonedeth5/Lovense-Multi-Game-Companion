@@ -7515,6 +7515,7 @@ run_4_global_cycle_143_turn_1:
   artifacts:
     stage9_report: "modules/overwatch-2/research/OW2-STAGE9-PERSISTENCE-RECURSIVE-AUDIT-2026-12-16.md"
     stage9_report_commit: "8e27af18c63a4feb95031bb4abc2cb534743ebf3"
+    stage9_report_blob: "7987aedaa955aa2841eb857f60940d4e8a3bd810"
     handoff_commit: "ca607c1c7a0409e8889a07cbfabadba0c811ca8a"
     handoff_blob: "f26dd1ced2755db5d3816bc503dc333888fc16a5"
     outstanding_tasks_commit: "64989c1f63dc38ae5c9ae9e540b8abcc5e94479c"
@@ -7547,8 +7548,8 @@ run_4_global_cycle_143_turn_1:
     foundation_read: "VERIFIED"
     exact_artifact_readbacks_before_update: "VERIFIED"
     checklist_structure: "75 rows; 23 checked; 52 open; zero duplicate/orphan/checked-parent violations"
-    stage9_report_fetchback: "PENDING_AT_FOOTER_WRITE"
-    handoff_queue_checklist_fetchback: "PENDING_AT_FOOTER_WRITE"
+    stage9_report_fetchback: "VERIFIED; blob 7987aedaa955aa2841eb857f60940d4e8a3bd810"
+    handoff_queue_checklist_fetchback: "VERIFIED; handoff f26dd1ced2755db5d3816bc503dc333888fc16a5; queue 5429a2533dba63498a31dcc0f453e848da8d8b55; checklist a3ea950830f16eb93235e5dedd28d37cdede7f59"
     repository_tests: "NOT_RUN"
     compilation: "NOT_RUN"
     current_blob_ci: "NOT_RUN"
