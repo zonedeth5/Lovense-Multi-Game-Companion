@@ -512,3 +512,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Artifact:** Stage 7 certification report blob `d933e3980da689d6257c3a54471477e0c64da977`; exact fetchback verified.
 - **Disposition:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED and scope-restricted; ADAPT-OW2-030 remains NOT_PROMOTED; F1/F2 OPEN; F3 EXTERNALLY_BLOCKED; F4/F5 prior structural checks pass; F6 targeted tests present.
 - **Next:** Stage 8 offline/synthetic architecture adaptation; rerun preflight before implementation/testing.
+
+
+### Stage 8 architecture-adaptation preflight — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1; branch `community-development`; opening branch head UNKNOWN because branch advanced after the prior recorded head.
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; Stage 8 architecture adaptation. Scope for this turn: create a testable implementation plan only; no production adapter, resolver, registry, keys, or authorization.
+- **Canonical state:** Stage 7 claim-certification report exists (blob `d933e3980da689d6257c3a54471477e0c64da977`); Stage 7 is complete and Stage 8 is next. The Stage 6 hybrid architecture remains the user-selected design direction. F1/F2 remain open; F3 remains externally blocked.
+- **Blocker review:** OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT to offline schema planning; OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; OW2-BLK-003 RESOLVED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS any real/private asset, rights, source-owner authority, evidence-truth, empirical transfer, training, production, and live-use claim. It does not block a synthetic-only plan that makes no such claims.
+- **Decision:** PROCEED_WITH_LIMITS for additive, offline/synthetic adapter design and tests only. Preserve the existing v1 adapter unchanged; use a separate versioned v2 module. Fixed package baseline: five global predicate types and two component predicate types per component. Atomic result records preserve exact evidence associations and permit independent aggregate recomputation. Because no host trust owner, registry, resolver, inventory producer/attester, or trusted applicability authority is identified, policy authenticity, inventory authenticity, inventory completeness, and subject binding remain U; N/A cannot map to T; authorization remains NOT_EVALUATED.
+- **Sequencing:** Stage 8 design/plan only this turn. Implementation requires plan approval; then tests-first. Stage 9 remains persistence and recursive audit after implementation/review.
+- **Limits:** No real/private assets, live game/provider/account/network, bridge, device, actuation, rights determination, or operational authorization.
