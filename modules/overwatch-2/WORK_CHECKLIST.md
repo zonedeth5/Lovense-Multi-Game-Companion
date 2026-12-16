@@ -1064,3 +1064,17 @@ Pair-level acceptance is conjunctive:
 | OW2-FEAT-004.a | SYNTHETICALLY_CHECKED | GitHub Actions run 49743462477 SUCCESS on 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2; 11 focused roster tests included in 66 feature tests | SIMULATION + DERIVATION | Aggregate-only `player_count` projection; missing remains UNKNOWN; malformed values abstain; member collections are not iterated; identifiers are not emitted; all results LIVE_DISABLED. No live schema/publisher authorization claim. |
 
 - Parent OW2-FEAT-004 remains open pending integration and any additional child requirements.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C115-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1. Implementation, pointer, queue, handoff, architecture audit, and checklist child status are persisted and exact-fetchback checked; root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source branch:** `ow2/match-session-lifecycle`.
+- **Pre-audit checklist blob:** `548d3bdeccf1ac603cfe7b5c0db259e37610afbe`.
+- **Scope:** active checkbox tree before exact `## Per-item record` heading; historical audit records excluded.
+- **Method:** parse checkbox rows at all indentation levels; preserve dotted child IDs; check unique IDs, ancestor existence, and checked parents with open descendants.
+- **Rows:** 81; checked: 29; open: 52; dotted child rows: 33.
+- **Integrity:** duplicate IDs: 0; missing parent IDs: 0; orphan children: 0; checked parents with open descendants: 0.
+- **Scoped items:** OW2-FEAT-004.a checked based on exact-commit CI run 49743462477; parent OW2-FEAT-004 remains open. Prior children OW2-FEAT-002.c and OW2-FEAT-003.a remain checked with parents open.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic parent completion, live schema compatibility, publisher permission, or live validation is inferred.
+- **Handling:** no historical checklist rows or statuses changed.
