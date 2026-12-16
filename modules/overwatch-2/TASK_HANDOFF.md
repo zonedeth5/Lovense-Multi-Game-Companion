@@ -1405,3 +1405,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **OW2-FEAT-002.c:** same exact-commit workflow included its tests and compile target; this supplies the previously missing independent CI evidence. Child OW2-FEAT-002.c can now be marked SYNTHETICALLY_CHECKED; parent OW2-FEAT-002 remains open.
 - **User confirmation:** user's earlier "verified" is preserved separately as USER_REPORTED, not substituted for the CI evidence.
 - **Next bounded feature:** OW2-FEAT-004 — roster handling and identifier minimization. Begin with a synthetic-only minimal-field policy contract; do not parse BattleTags or implement identity extraction.
+
+
+## Run 3 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — TASK-OW2-FEAT-ROSTER-MINIMIZATION-001
+
+- **Feature slice:** OW2-FEAT-004.a — aggregate-only offline roster summary projection.
+- **Pointer/preflight:** `tasks/OW2-PTR-TASK-OW2-FEAT-ROSTER-MINIMIZATION-001.md`; BLK-001/002/004/005 do not govern this bounded privacy projection; BLK-003 is resolved for its separate traceability scope; BLK-006 remains active for real/private data, annotation truth, transfer, and production claims. PROCEED_WITH_LIMITS for synthetic-only work.
+- **Test-first:** test file committed first at `63191b20048632d72c3e0bd54b52f5536685f8c9`; implementation committed at `333030a2a52a96c74582525464f91368a3f40870`.
+- **Implementation:** `features/roster_minimization.py` reads only normalized `payload.player_count`; it never accesses per-player roster collections. Missing/null count remains UNKNOWN; zero is valid; booleans, negative values, floats, strings, and other non-integers abstain. It emits only count/status, source adapter/version/evidence provenance, disposition, and LIVE_DISABLED.
+- **Privacy:** no names, BattleTags, account/player IDs, team assignments, roster arrays, event IDs, timestamps, or raw payload fields are emitted. A hostile non-iterable roster fixture is included to ensure no member iteration.
+- **Tests:** 11 deterministic tests committed; focused/full execution pending. No test result is claimed yet.
+- **CI:** workflow commit `7257b474796215490d263d6a50a9b9dda54e1d02`; exact workflow run 49743462477 on commit `2eb5de8c60b25b33c886e3562f3d5f768cd7afa2` was observed IN_PROGRESS; final result pending.
+- **Limits:** normalized synthetic contract only. No live roster, provider mapping, retail schema compatibility, publisher permission, bridge, or device operation is established.
+- **Next:** verify Actions and fetch back source/tests/exports/workflow/README/pointer. Keep parent OW2-FEAT-004 open; do not merge.
