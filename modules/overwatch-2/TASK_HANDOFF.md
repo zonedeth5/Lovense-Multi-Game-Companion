@@ -1469,3 +1469,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Claim/adaptation:** NO_NEW_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Parent task:** TASK-OW2-SRC-005 remains OPEN; BLK-006 remains a hard gate for rights/real-data/production/permission claims.
 - **Next authorized action:** New Run / Stage 1 — produce a remediation acceptance plan against current blobs, distinguish F1/F2 still open from the out-of-scope partial changes, and complete a fresh preflight before any further code changes.
+
+
+## Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1 — TASK-OW2-SRC-005-RM-001 Stage 1
+
+- **Task:** TASK-OW2-SRC-005-RM-001; parent TASK-OW2-SRC-005 remains OPEN. Existing Overwatch feature remains the only active feature.
+- **Stage:** 1 of 9 — state extraction and governance initialization; COMPLETE for repository state, blocker preflight, current-code drift assessment, and remediation acceptance plan. No implementation authorized.
+- **Branch:** ow2-src-005-remediation-run3-2026-12-16 (based on community-development).
+- **Plan:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-PLAN-RUN3-2026-12-16.md`; commit `3f192c93b3978219967448b5046f1bf3a29bd0a7`; blob `cac59f1d39d4e0f9f34d8e2491b31456174f966a`; exact fetchback verified.
+- **Current canonical adapter/test blobs:** `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `9615c34e30a5384f88ad08e41ac8657f1c302e61`. These are newer than the blobs named by the Stage 9 report; Stage 9 findings must be reconciled against these exact revisions before acceptance.
+- **F1–F3:** remain open — missing global predicate dimensions; result omits atomic predicate/evidence associations; caller-supplied policy and inventory are not authenticated or proven complete.
+- **F4–F5:** timezone-aware timestamps and UNKNOWN evidence_ref type checks appear in the newer source; NOT_VERIFIED until tests run on the exact current blobs.
+- **F6:** newer digest tests exercise changed revision/purpose/component/evidence and ordering, but the earlier vacuous test remains and should be replaced/refactored.
+- **F7:** newer caller-supplied CURRENT/REVOKED/UNKNOWN evidence-status field is not grounded in a separately versioned authoritative status policy; defer/remove before acceptance.
+- **Preflight:** OW2-BLK-001/002/004/005 NOT_RELEVANT; OW2-BLK-003 RESOLVED; OW2-BLK-006 constrains real/private asset use, rights, source-owner authority, annotation truth, transfer, training, production, and permission claims. PROCEED_WITH_LIMITS for synthetic planning only.
+- **No code/tests run in Stage 1.** No asset acquisition, private data, live game/provider/account/network, bridge, device, actuation, inference, training, Colab/GPU, or Windows runtime.
+- **Claim/adaptation:** NO_NEW_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+- **Next bounded action:** Stage 2 orthogonal concept research on content-addressed policy manifests, trusted local registries, attestation/provenance, and component-inventory completeness. No implementation until user approval of the selected trust model.
