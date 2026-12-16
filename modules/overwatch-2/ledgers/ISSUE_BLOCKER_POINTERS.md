@@ -849,3 +849,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Disposition:** STAGE3_FORMAL_SPEC_COMPLETE_WITH_LIMITS. No source/test/schema/dependency/checklist acceptance mutation; no test, compile, CI, benchmark, or runtime execution. Historical focused 12/12 is not fresh evidence.
 - **Next:** Stage 4 test-only execution plan and runner/CI feasibility review; no source/test edits unless a later stage explicitly permits them.
 - **Safety:** offline synthetic only; OW2-BLK-006 continues to constrain real/private assets, rights, evidence truth, training, production, and live-use claims. No F8/F9 or live activity.
+
+
+### Stage 4 execution-plan receipt — OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1; Stage 4 of 9.
+- **Opening HEAD:** c5a1b310918491e1fdaca446021d78ded217bcbd; sign-in commit 19819a633d5974b176cbcc80b2274d2db479a9f7.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE4-TEST-EXECUTION-PLAN-2026-12-16.md; commit cd326835815a1c86ec6ebe539f0661a868bcc70b.
+- **Runner assessment:** no existing workflow targets modules/overwatch-2/poc/offline-replay/**; zero Actions runs were returned for the Stage 3 final commit; no arbitrary execution or workflow-dispatch capability is available through the connected GitHub tools; no local Python runner was available. TEST_PLAN.md is absent (404).
+- **Decision:** BLOCKED_FOR_EXECUTION. Stage 4 produced the exact proposed command/test sequence and future CI outline, but did not run tests/compile/CLI/CI and did not edit source/tests/workflow/checklist.
+- **Additional adversarial pointer:** event_id accepts isinstance(str), so direct Python calls may admit str subclasses although JSON CLI parsing yields built-in strings. Stage 5 must challenge the formal relation domain; no reproduction was run and no fix is authorized here.
+- **Claims:** OW2-KNOW-031 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Next:** Stage 5 adversarial review; preserve offline synthetic-only boundary and all OW2-BLK-006 restrictions.
