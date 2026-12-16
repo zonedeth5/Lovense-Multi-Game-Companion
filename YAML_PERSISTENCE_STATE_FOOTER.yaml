@@ -6893,3 +6893,32 @@ run_4_global_cycle_133_turn_1:
   F3: "EXTERNALLY_BLOCKED"
   checklist_audit: "75 rows; 23 checked; 52 open; 0 duplicate IDs; 0 orphan child IDs; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK"
   next_action: "USER_SELECTS_REMEDIATION_APPROACH; THEN DESIGN_DOCUMENT_REVIEW_AND_APPROVAL"
+
+run_4_global_cycle_135_turn_1:
+  task: TASK-OW2-SRC-005-REMEDIATION-001
+  stage: "3 of 9 — adversarial review"
+  status: DESIGN_APPROVAL_PENDING_F10_F11
+  branch: community-development
+  sign_in: SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE3-ADVERSARIAL-001
+  stage2:
+    test_commit: fbf45476520392018a8482043e6c5b4c0a57f558
+    implementation_commit: 8a665420b9b13e31b1e02ace0f5be5e615b6d648
+    targeted_ci_run: "49744156353: COMPLETED / SUCCESS"
+    report_blob: 9e6e2ae1875ac9a5dc7f2d877de9e26d569828ad
+  stage3:
+    review_blob: 57eda4e19f503fb506a3b0ecec28246fae955971
+    F10: NESTED_EVIDENCE_REFERENCE_OUTPUT_ORDER_OPEN
+    F11: RAW_TIMESTAMP_SORT_BEFORE_NORMALIZATION_OPEN
+    repository_tests: NOT_RUN
+    compile: NOT_RUN
+    full_ci: NOT_RUN
+  design:
+    path: docs/superpowers/specs/2026-12-16-ow2-eligibility-envelope-v2-canonicalization-design.md
+    blob: 50b0ee7ba2ce1120231c250b1564316986b600e6
+    status: USER_APPROVAL_PENDING
+  source_changes_this_turn: NONE
+  v1_preservation: REQUIRED_BYTE_IDENTICAL
+  trust_gates: U
+  authorization: NOT_EVALUATED
+  F3: EXTERNALLY_BLOCKED
+  next_action: USER_REVIEWS_AND_APPROVES_DESIGN_RECORD
