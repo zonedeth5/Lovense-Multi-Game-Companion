@@ -33,6 +33,8 @@ Quick review is not a blocker-closure exercise. It does not resolve blockers, gr
 | OW2-PTR-GOV-009 | OW2-GOV-009 — blocker processing | All currently active OW2-BLK-* rows | BLOCKER_REGISTER.md; linked evidence for the single selected blocker | Process exactly one blocker per turn; never self-close without evidence |
 | OW2-PTR-GOV-010 | OW2-GOV-010 — promotion-candidate processing | Candidate-specific blockers, at minimum OW2-BLK-005 and OW2-BLK-006 where applicable | PROMOTION_CANDIDATE_REGISTER.md; promoted-claims gate; linked blocker rows | Process one candidate per turn; no promotion while applicable blocker gates remain open |
 
+| OW2-PTR-TASK-OW2-SRC-005 | TASK-OW2-SRC-005 / checklist OW2-SRC-005 — source licensing, version, privacy, and retention review for inventoried research assets | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-SRC-005; SOURCE_REGISTER.md OW2-SRC-048..060; OW2-POC-RESEARCH-ASSET-INVENTORY.md; existing policy/retention records | PROCEED_WITH_LIMITS for public-source terms and privacy documentation only; no asset download, private-data processing, annotation adjudication, training, redistribution, production, or live-use authorization |
+
 ## Fallback for unmapped or newly created issues
 
 - Search the active blocker register by affected acceptance criterion, dependency, data/source, approval, test, implementation, and transfer boundary.
@@ -240,3 +242,25 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - Reviewed before adversarial work: YES.
 
 | OW2-PTR-CANONICAL-FEATURE-IO-001 | CANONICAL-FEATURE-IO-001 — one representative canonical feature I/O schema and adapter | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; Stage 3 formal decomposition; Stage 5 adversarial review; current feature task handoff | PROCEED_WITH_LIMITS for design/certification only; production implementation requires a fresh preflight and explicit implementation gate; real/private data, training, annotation truth, and empirical transfer remain blocked by BLK-006 |
+
+
+## Canonical pointer — TASK-OW2-SRC-005
+
+| Canonical issue ID | Pointer ID | Scope | Required blockers | Read targets | Default gate |
+|---|---|---|---|---|---|
+| TASK-OW2-SRC-005 | OW2-PTR-TASK-OW2-SRC-005 | Record current source/revision/licensing, privacy, and data-retention constraints for inventoried Overwatch research datasets/models/media; this stage is intake/preflight only | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-SRC-005; SOURCE_REGISTER.md OW2-SRC-048..060; OW2-POC-RESEARCH-ASSET-INVENTORY.md; existing source/policy notes | PROCEED_WITH_LIMITS for public-source documentation; preserve UNKNOWN / UNREVIEWED_RESEARCH_ONLY where terms are absent; no data acquisition or use authorization |
+
+### Preflight receipt — TASK-OW2-SRC-005 / Run 2 Global Cycle 109 / Turn 1
+
+- **Branch head reviewed:** `fe29378b3341970897fbddb268e0f49b9357451e` (`community-development`); blocker register, checklist, source register, asset inventory, queue, handoff, and pointer map fetched from the same branch before this receipt.
+- **Blockers reviewed against the latest branch state:**
+  - OW2-BLK-001 — USER_DECISION_PENDING; NOT_RELEVANT. It concerns the separate MatchingGraphInputBoundary implementation plan.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT. It concerns a separate matching-oracle search cap.
+  - OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to source-rights documentation.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT. It concerns a separate user-reported script result.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT. It concerns committed matching-oracle test evidence.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; CONSTRAINS any annotation-truth, real-data transfer, training, production, and permission claims. It does not block a public-source terms/privacy inventory if all unresolved rights remain explicitly unknown.
+- **Scope restriction:** Public source pages, public dataset/model metadata, and existing repository records only. No binary download, private data, annotation inspection, training, model inference, redistribution, live game/provider/account/network, bridge, or device operation.
+- **Decision:** PROCEED_WITH_LIMITS — Stage 1 state extraction and task registration only. Stage 2 source research has not started.
+- **Claim accounting:** NO_NEW_CLAIM; the task is intake/setup only.
+- **Reviewed before substantive work:** YES.
