@@ -13,5 +13,6 @@ First game-specific module in Local Multi-Game Lovense Companion.
 - Architecture: [OVERVIEW.md](architecture/OVERVIEW.md).
 - Policy: [POLICY_ASSESSMENT.md](safety/POLICY_ASSESSMENT.md).
 - Tests: [TEST_PLAN.md](tests/TEST_PLAN.md).
+- Offline feature components: [features/README.md](features/README.md).
 
 No live-game/account testing or device actuation is performed by this module bootstrap.
