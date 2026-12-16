@@ -2193,3 +2193,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md`; commit d11f2a4c025381a833d2d2197e1108f507586a31.
 - **Scope:** F7 only. F8/F9, parent task, product integration, real data, live game/provider/account/network, bridge, device, and actuation excluded.
 - **Next:** execute the focused RED regression against f29c531707f9aaa44ecbf07733dff50cafb55853; after observed RED, implement the minimal source boundary fix and run the exact v2/v1/compile acceptance suite.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 157 — F7 RED execution retry
+
+- **Status:** STAGE_8_IN_PROGRESS / BLOCKED_ON_TEST_EXECUTION_ENVIRONMENT.
+- **User direction:** “go ahead”; continuation of previously approved F7-only test execution.
+- **Attempt:** read-only git clone followed by checkout of exact test-only commit f29c531707f9aaa44ecbf07733dff50cafb55853.
+- **Outcome:** clone failed before checkout because the execution container could not resolve github.com. No local repository checkout or test execution.
+- **Actions:** exact push lookup returned no workflow runs; no workflow-dispatch or shell execution action is available through the GitHub connector. No CI workflow added because that expands the approved two-file scope.
+- **Verified blobs:** source c71dc36ed431f707ed11b880d68f2739fe856cc7; test c598ce213337bf76b059036bc0511cf33e097668.
+- **RED:** NOT_RUN / NOT_ESTABLISHED. Source unchanged. No v2/v1 tests, compile, CI, benchmark, runtime.
+- **Next:** use a permitted repository runner to execute the exact regression and capture raw output/exit status; hold all source edits until expected RED.
