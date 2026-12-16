@@ -768,3 +768,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Architecture:** no runtime component/dependency added. Recursive validation has O(total nested values) traversal cost by static complexity only; measured overhead NOT_MEASURED.
 - **Status:** PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / SCOPE_SYNTHESIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Falsifiers:** valid JSON-domain counterexample; hardening bypass; no incremental fault detection for a proposed test; or measured validation/test maintenance cost exceeding reliability benefit.
+
+### ADAPT-OW2-035 — Stage 7 claim certification addendum
+
+- Run/task: Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- Certification: defensible but unvalidated proposal. MR-1 identity, MR-2 direction reversal, and MR-4 valid serialization-distinct mutation remain minimal P0 candidates; MR-3 is deferred absent evidence of incremental fault detection. Direct expected-output tests remain primary.
+- Source boundary: OW2-SRC-080 / OW2-KNOW-030 is EXTERNAL evidence about the paper's studied business-process/cloud systems only. Its findings motivate a method, not comparator correctness or transferred effectiveness.
+- Contract boundary: recursive strict JSON-domain validation and CLI NaN/Infinity rejection are a separate hardening child and prerequisite for public API acceptance; do not mix them into the metamorphic-test patch.
+- Evidence: DEFINITION + DERIVATION + STATIC_REVIEW; Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655. No exact-revision tests, mutation probes, compile, CLI, CI, or benchmark executed; incremental fault detection and cost NOT_MEASURED.
+- Promotion: DEFERRED_WITH_GAPS; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No entry in promoted ledger.
+- Falsifiers: valid-domain counterexample to a relation; no additional fault detection beyond existing tests; redundancy; or measured maintenance/validation cost exceeding demonstrated benefit.
