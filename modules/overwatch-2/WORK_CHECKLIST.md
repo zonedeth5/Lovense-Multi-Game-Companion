@@ -921,3 +921,14 @@ Pair-level acceptance is conjunctive:
 - Minimization: no mandatory five-state linear chain, duplicated full record, middleware hop, or new runtime service. Language-specific enforcement remains unresolved pending actual schema/adapter inspection.
 - Evidence: static design derivation only. No implementation, tests, CI, benchmark, real/private data, training, Colab/GPU, or live operations. Rights UNKNOWN / DEFERRED.
 - Next: Stage 9 persistence and recursive audit.
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C107-T1
+
+- **Timing:** Second-to-last repository action for Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1. Stage 8 artifact, knowledge/adaptation ledgers, queue, handoff, architecture audit, and Stage 8 checklist execution record were written and exact-fetchback verified first. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Checklist source:** modules/overwatch-2/WORK_CHECKLIST.md; branch community-development; pre-audit blob 5d1aa9630611e3a515c287f427ab8f69aabf27cc.
+- **Scope:** Active checkbox tree before the Per-item record section; dated execution records and prior audit receipts excluded.
+- **Method:** Parse leading checkbox-row IDs only; dotted child IDs require a parent row. References embedded in descriptions are not treated as checkbox IDs.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate IDs 6; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** FAIL_REQUIRES_RECONCILIATION; structural audit only. No checkbox state changed and no semantic acceptance or empirical validation is inferred.
+- **Next:** Stage 9 persistence/audit closure for CANONICAL-FEATURE-IO-001.
