@@ -763,3 +763,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - Blockers reviewed: BLK-001 RESOLVED (unrelated); BLK-002 USER_DECISION_PENDING (unrelated matching cap/performance); BLK-003 RESOLVED (unrelated f3/f4 traceability); BLK-004 EVIDENCE_PENDING (unrelated read-only script evidence); BLK-005 NOT_RUN_OR_NOT_RECORDED (unrelated matching oracle); BLK-006 EXTERNAL_EVIDENCE_GATE (constrains real/private assets, rights, truth, production, live claims); BLK-007 USER_DECISION_PENDING (directly blocks F7 source/test scope expansion).
 - Decision: PROCEED_WITH_LIMITS for documentation/design; HOLD code/test mutation pending explicit user approval of the exact Stage 8 proposal.
 - No blocker status changed; no source/test change or test run.
+
+
+### Implementation-scan pointer — OW2-PTR-OW2-EXP-001-F1B-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-OW2-EXP-001-F1B-001 | OW2-EXP-001.f1b — public open-source implementation scan for offline event delivery/replay patterns; OW2-KNOW-029 / ADAPT-OW2-034 | OW2-BLK-006 | STATE_CONSTITUTION.md; ATOMIC_READ_MAP.md; FOUNDATIONAL_AGENT_INSTRUCTIONS.md; SHARED_AGENT_KNOWLEDGE.md; OUTSTANDING_TASKS.md; MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; SOURCE_REGISTER.md; OW2-POC-RESEARCH-ASSET-INVENTORY.md; BLOCKER_REGISTER.md; exact external repository README/pyproject/license/source/test files | PROCEED_WITH_LIMITS for public source/documentation review; HOLD any asset acquisition, fork integration, runtime dependency, real-data, production, live-game, bridge, or device use until their separate gates pass |
+
+#### Preflight receipt — OW2-PTR-OW2-EXP-001-F1B-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1; branch `community-development`; starting branch head `eb5b60083c44815fda67e7563cded145cb84996b`.
+- **Scope:** read-only public repository inspection and implementation-pattern comparison. No clone/fork, code copy, package install, code execution, dataset/model/media download, or product source change.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE. Does not block public code/documentation inspection. Continues to block real/private asset use, annotation truth, rights, production, and live-use claims.
+- **OW2-BLK-007:** USER_DECISION_PENDING for unrelated F7 source/test scope expansion; not relevant to this research slice and remains unchanged.
+- **Dependencies:** TASK-CORE-002/shared event contract and actual companion runtime are not complete/pinned; therefore any fork or runtime integration is deferred.
+- **Decision:** PROCEED_WITH_LIMITS for public source review and a proposed offline-only adaptation; HOLD code import/fork integration until runtime, contract, license, and acceptance gates are reviewed.
+- **Read-order deviation:** initial public source discovery and module reads preceded the current sign-in; deviation is recorded in SIGNIN-2026-12-16-OW2-MANUAL-RUN6-C155-T1-001. No source/test mutation or execution preceded sign-in.
