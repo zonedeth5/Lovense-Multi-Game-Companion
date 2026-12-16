@@ -1895,3 +1895,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claims/promotion:** NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; no candidate assessed in this architecture turn. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
 - **Stage 8 overlay:** dedicated blocker-processing and promotion-candidate-processing turns remain pending and separate. Next blocker turn: OW2-BLK-001; next promotion turn after blocker turn: OW2-PROMO-CAND-001. Parent task remains OPEN.
 - **Safety:** offline/synthetic documentation only; no real/private assets, game/provider/account/network/bridge/device/actuation.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — Stage 8 dedicated blocker processing: OW2-BLK-001
+
+- **Status:** PROCESSED_WITHOUT_RESOLUTION; USER_DECISION_PENDING; IMPLEMENTATION_NOT_AUTHORIZED.
+- **Report:** `modules/overwatch-2/research/OW2-BLK-001-PROCESSING-2026-12-16.md`; commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`; exact blob fetchback pending.
+- **Exact evidence:** corrected MatchingGraphInputBoundary plan `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`, blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`, fetched and matched.
+- **Finding:** earlier approval was for design only. Latest “Yes the blockers sounds good” authorizes blocker-processing workflow, not approval of this exact plan. User remains decision owner; coding agent cannot self-approve.
+- **Required next evidence:** explicit approval or requested revisions tied to the exact corrected plan blob. No source/test work before approval and all other gates.
+- **Separation:** OW2-BLK-002 cap decision remains open and unprocessed; OW2-PROMO-CAND-001 remains its own later promotion turn.
+- **Verification:** no tests/compile/CI/benchmark run; no source/test changes; no status transition.
+- **Safety:** documentation-only; no private assets or live/provider/account/network/bridge/device/actuation.
