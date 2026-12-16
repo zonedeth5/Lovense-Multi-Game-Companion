@@ -378,3 +378,24 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching oracle.
 - **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; constrains real/private assets, evidence truth, rights, training, transfer, redistribution, production, and permission claims; does not block synthetic schema remediation.
 - **Decision:** PROCEED_WITH_LIMITS for a plan-only Stage 1. No code modification or real-asset use.
+
+
+## Remediation pointer — TASK-OW2-SRC-005-RM-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-SRC-005-RM-001 | TASK-OW2-SRC-005-RM-001 — Stage 1 remediation acceptance plan for canonical eligibility adapter findings F1–F7 | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; current canonical eligibility_envelope.py and test_eligibility_envelope.py; Stage 3 decomposition; Stage 8 implementation report; Stage 9 adversarial report; current task queue, checklist, handoff, and root footer | PROCEED_WITH_LIMITS for repository-only planning and synthetic schema/test design; no implementation until explicit user approval of policy/inventory trust model |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-RM-001
+
+- **Run/turn:** Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1; branch ow2-src-005-remediation-run3-2026-12-16.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT — separate MatchingGraphInputBoundary plan approval.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT — separate matching-oracle cap decision.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate user-reported read-only script evidence.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching-oracle execution evidence.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS real/private asset use, rights, source-owner authority, annotation truth, real-data transfer, training, redistribution, production, and permission claims; does not block synthetic planning.
+- **Decision:** PROCEED_WITH_LIMITS for repository-state review and synthetic remediation planning only.
+- **Constraints:** no source asset acquisition/inspection, private data, annotation adjudication, inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation. No rights or authorization conclusion.
+- **Current-code drift:** Stage 9 report reviewed earlier blobs; current adapter/test blobs are newer. F4/F5 appear mitigated in current code but remain UNVERIFIED until exact-current-blob tests run. F1–F3 remain open; F6 is only partially mitigated; F7 is a new status-semantics concern.
+- **Reviewed before work:** YES.
