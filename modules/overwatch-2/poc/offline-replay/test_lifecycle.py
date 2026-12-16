@@ -1,6 +1,7 @@
 import unittest
 
 from lifecycle import reduce_lifecycle
+from replay import replay_fixture
 
 
 def envelope(event_id, event_type, sequence, payload):
@@ -114,6 +115,41 @@ class LifecycleReducerTests(unittest.TestCase):
         event["game_id"] = "fortnite_zero_build"
         with self.assertRaisesRegex(ValueError, "overwatch_2"):
             reduce_lifecycle([event])
+
+    def test_replay_to_lifecycle_pipeline_is_deterministic(self):
+        fixture = {
+            "fixture_version": "1.0",
+            "game_profile": "overwatch_2",
+            "events": [
+                {
+                    "event_id": "pipe-1",
+                    "event_type": "session.state_changed",
+                    "sequence": 1,
+                    "observed_at": "2026-12-16T00:00:00Z",
+                    "payload": {"state": "MATCH_STARTED"},
+                },
+                {
+                    "event_id": "pipe-2",
+                    "event_type": "match.context_updated",
+                    "sequence": 2,
+                    "observed_at": "2026-12-16T00:00:02Z",
+                    "payload": {"map": "SYNTHETIC_MAP", "mode": "SYNTHETIC_MODE"},
+                },
+                {
+                    "event_id": "pipe-3",
+                    "event_type": "session.state_changed",
+                    "sequence": 3,
+                    "observed_at": "2026-12-16T00:00:04Z",
+                    "payload": {"state": "MATCH_ENDED"},
+                },
+            ],
+        }
+        replayed = replay_fixture(fixture)
+        result = reduce_lifecycle(replayed)
+        self.assertEqual(result["session_status"], "ENDED")
+        self.assertEqual(result["context"]["map"], "SYNTHETIC_MAP")
+        self.assertEqual(result["processed_event_count"], 3)
+        self.assertEqual(result["live_use_disposition"], "OFFLINE_ONLY")
 
     def test_result_contains_no_device_or_bridge_intent(self):
         result = reduce_lifecycle([
