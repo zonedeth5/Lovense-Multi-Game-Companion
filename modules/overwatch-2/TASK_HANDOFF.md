@@ -1394,3 +1394,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** no production path or runtime service added. Primitive validation is a local boundary check; runtime/resource overhead NOT_BENCHMARKED. Typed envelope overhead remains to be assessed in Stage 8.
 - **Safety:** no real assets, private data, training, live game/provider/account/network, Lovense bridge, device, or actuation.
 - **Next:** Stage 8 of 9 — typed synthetic envelope and purpose/component/asset-revision binding tests-first.
+
+
+## Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — TASK-OW2-SRC-005 Stage 8
+
+- **Task/pointer:** TASK-OW2-SRC-005 / OW2-SRC-005; existing claim retained; no duplicate task created.
+- **Stage:** 8 of 9 — typed synthetic envelope and binding validation; COMPLETE for implementation and isolated synthetic verification.
+- **Artifacts:**
+  - `research/eligibility-oracle/eligibility_envelope.py`; commit `da65f10960657a15ab65fb84625ca475c56c780d`; blob `b916448ad3eb6b409b99588e39701a8c5cdbc6ef`; exact fetchback verified.
+  - `research/eligibility-oracle/test_eligibility_envelope.py`; commit `bff4c0bd90bc5c1b7527598f67668384182b8557`; blob `790b9d552148a99ad403da54843bb58df3e2385c`; exact fetchback verified.
+  - `research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md`; commit `75f284c4809b1905286d8c807121fda9c30dcd8e`; blob `0cf94a1331d2631896a96d8ca604fc22f63e9337`; exact fetchback verified.
+- **Implementation:** frozen typed records bind asset ID/revision, purpose, component inventory, required predicates, evidence source/revision/timestamp, schema/policy versions, and evaluation timestamp. Rejects unsupported purposes, missing/duplicate component or predicate records, missing T/F evidence, conflicting evidence IDs, policy-version mismatch, malformed scalar collections, and invalid states. NOT_APPLICABLE requires a reason and evidence reference before mapping to T; UNKNOWN remains U. Result preserves exact bindings and `authorization=NOT_EVALUATED`.
+- **TDD/verification:** RED observed 13 explicit failures before adapter implementation; two additional malformed-input tests failed against the first implementation. GREEN `python -m unittest -v`: 27/27 pass, including 15 envelope tests, 12 primitive tests, and 2,187 exhaustive T/F/U combinations. `python -m py_compile eligibility_oracle.py eligibility_envelope.py test_eligibility_oracle.py test_eligibility_envelope.py`: exit 0. Isolated Python 3.13 workspace.
+- **Limits:** evidence truth, policy authority, rights, freshness/revocation, and operational authorization are not evaluated. No arbitrary freshness interval created. No asset acquisition, private data, annotation review, training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation. Full repo suite/CI NOT_RUN; benchmarks NOT_RUN.
+- **Claim accounting:** NO_NEW_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
+- **Architecture overhead:** one pure in-process validation boundary; no service/network/runtime game path added. Resource and maintenance costs NOT_MEASURED.
+- **Task status:** parent TASK-OW2-SRC-005 remains OPEN.
+- **Next bounded action:** Stage 9 of 9 — adversarial review of typed-envelope bypasses, purpose/revision/component/evidence substitution, N/A handling, result binding, and non-authorization semantics; then final acceptance/persistence audit.
