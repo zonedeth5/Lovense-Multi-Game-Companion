@@ -2071,3 +2071,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Potential hardening cost:** exact built-in type checks plus recursive JSON-safe validation add validation traversal proportional to input tree size; no benchmark or baseline exists. A separate parse_constant rejection is constant-path overhead but also unmeasured. Do not assert performance effect.
 - **Runtime architecture:** no added component/dependency or code modification. No latency, CPU, memory, I/O, or test maintenance measurement. Runner remains blocked.
 - **Disposition:** STATIC REVIEW ONLY; no implementation. Stage 6 should decide whether strict JSON domain is within this feature's declared acceptance or a separate contract-hardening task.
+
+
+
+### ARCH-AUDIT-2026-12-16-OW2-C170-T1-STAGE6 — replay-diff contract scope synthesis
+
+- **Pipeline reviewed:** fixture JSON → replay validation/normalization → LOCAL_SIMULATION/OFFLINE_ONLY envelopes → event-ID keyed comparator; lifecycle reducer remains an adjacent independent regression path.
+- **Decision:** no runtime architecture change. Recursive JSON-domain validation is a boundary-hardening child task at the existing comparator API/CLI boundary, not a new service or pipeline stage. It is required before claiming public Python API acceptance for the proposed JSON-safe contract.
+- **Test cost:** MR-2 requires one paired comparator invocation; MR-4 snapshot/sequence assertions reuse existing synthetic fixtures; MR-1 requires one non-empty fixture. MR-3 is deferred pending evidence of incremental detection. Hardening negative tests can be table-driven.
+- **Static complexity:** recursive validation traverses total nested JSON values (O(N)); no constant-factor estimate is justified. CLI parse-constant rejection adds no separate runtime component. No new dependency, queue, middleware, copy layer, provider, bridge, or device path.
+- **Measured:** none. Runtime latency, CPU, memory, allocations, I/O, peak working set, package size, test duration, and maintenance cost remain NOT_MEASURED. No benchmark or tests were run.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; runner remains BLOCKED; no source/test/workflow/schema edits.
+- **Next:** Stage 7 claim certification only; do not implement until the runner and exact-revision execution gate are resolved.
