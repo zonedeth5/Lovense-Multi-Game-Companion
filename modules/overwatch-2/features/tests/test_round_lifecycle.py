@@ -132,11 +132,8 @@ class RoundLifecycleTests(unittest.TestCase):
             ({"schema": "9.9"}, "UNSUPPORTED_SCHEMA_VERSION"),
         ]
         for overrides, reason in cases:
-            kwargs = dict(overrides)
-            if "disposition" in kwargs:
-                kwargs["disposition"] = kwargs.pop("disposition")
             result = reduce_round_lifecycle(
-                RoundLifecycleState(), event("E1", "round.started", **kwargs)
+                RoundLifecycleState(), event("E1", "round.started", **overrides)
             )
             self.assertEqual(result.disposition, "ABSTAINED")
             self.assertEqual(result.reason, reason)
@@ -153,18 +150,14 @@ class RoundLifecycleTests(unittest.TestCase):
         state = RoundLifecycleState()
         for index in range(MAX_PROCESSED_EVENT_IDS + 5):
             result = reduce_round_lifecycle(
-                state, event(f"E{index}", "round.started",
-                             match_id=f"M{index}", round_id=f"R{index}")
+                state,
+                event(f"E{index}", "round.started", match_id="MATCH-1", round_id="ROUND-1"),
             )
             state = result.state
-            # The first event starts; later conflicting starts abstain, so
-            # advance the state only with the accepted event ID using semantic
-            # duplicates for a single active round.
-            if index > 0:
-                state = reduce_round_lifecycle(
-                    state, event(f"D{index}", "round.started")
-                ).state
         self.assertLessEqual(len(state.processed_event_ids), MAX_PROCESSED_EVENT_IDS)
+        self.assertEqual(len(state.processed_event_ids), MAX_PROCESSED_EVENT_IDS)
+        self.assertNotIn("E0", state.processed_event_ids)
+
 
 
 if __name__ == "__main__":
