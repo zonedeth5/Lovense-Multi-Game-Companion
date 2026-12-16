@@ -8,7 +8,10 @@ from fractions import Fraction
 from itertools import combinations
 import unittest
 
-from matching_graph_input_boundary import NormalizedMatchingGraph
+from matching_graph_input_boundary import (
+    MatchingGraphValidationError,
+    NormalizedMatchingGraph,
+)
 
 
 def temporal_iou(left, right):
@@ -133,6 +136,10 @@ class MatchingObjectiveFixtures(unittest.TestCase):
 
 
 
+MAX_PREDICTION_NODES = 6
+MAX_TRUTH_NODES = 6
+
+
 @dataclass(frozen=True)
 class ObjectiveResult:
     objective_name: str
@@ -173,10 +180,26 @@ def _enumerate_graph_matchings(graph: NormalizedMatchingGraph):
     return tuple(output), weights
 
 
+def _validate_graph_size(graph: NormalizedMatchingGraph) -> None:
+    if len(graph.prediction_ids) > MAX_PREDICTION_NODES:
+        raise MatchingGraphValidationError(
+            "GRAPH_SIZE_LIMIT_EXCEEDED",
+            "predictions",
+            f"prediction vertex count exceeds the synthetic oracle cap of {MAX_PREDICTION_NODES}",
+        )
+    if len(graph.truth_ids) > MAX_TRUTH_NODES:
+        raise MatchingGraphValidationError(
+            "GRAPH_SIZE_LIMIT_EXCEEDED",
+            "truths",
+            f"truth vertex count exceeds the synthetic oracle cap of {MAX_TRUTH_NODES}",
+        )
+
+
 def _solve_graph_objective(
     graph: NormalizedMatchingGraph,
     objective_name: str,
 ) -> ObjectiveResult:
+    _validate_graph_size(graph)
     matchings, weights = _enumerate_graph_matchings(graph)
     scored = tuple(
         (
