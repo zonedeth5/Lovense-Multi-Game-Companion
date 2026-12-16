@@ -639,3 +639,19 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Evidence:** Stage 5/6 reports; current v2 source/test/workflow; historical Stage 4 Actions logs and exact checkout file blobs.
 - **Constraints:** no source/test changes; no current-blob CI; no live/provider/account/network/bridge/device/actuation; no rights or trust claims.
 - **Reviewed before substantive certification:** YES.
+
+
+## Preflight receipt — TASK-OW2-SRC-005-REMEDIATION-001 / Run 4 Stage 8 architecture adaptation
+
+- **Pointer:** OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001; current pointer register fetched at blob 27007fff628bf3a639852dba3e029ca00506b934.
+- **Bounded action:** propose one additive F13 regression-contract/test-plan note only. No source/test implementation, test execution, compile, or CI.
+- **Branch:** community-development; starting branch head NOT_EXPOSED_BY_FILE_FETCH. Current v2 source/test/workflow blobs independently fetched as 3b753461b58d0c23562a89f8cd61d93b7af817d2 / 4d11bbacd2b6e996e6fe1209f53310edcfced997 / 2bc9c8021dfe16bb5f706dd268625eb926b0de93.
+- **OW2-BLK-001:** USER_DECISION_PENDING — NOT_RELEVANT to documentation-only F13 contract proposal; no matching-oracle implementation.
+- **OW2-BLK-002:** USER_DECISION_PENDING — NOT_RELEVANT; no exhaustive-search cap work.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT; no prerequisite-chain change.
+- **OW2-BLK-004:** EVIDENCE_PENDING — NOT_RELEVANT; no user script evidence asserted.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING; no matching-oracle execution claim and no test execution in this turn.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE — does not block this synthetic documentation proposal; continues to block real/private assets, evidence truth, rights, source-owner authority, empirical transfer, production, and live-use claims.
+- **Separate Stage 8 lanes:** blocker processing and promotion-candidate processing remain separate dedicated turns; neither is performed in this architecture-adaptation turn.
+- **Decision:** PROCEED_WITH_LIMITS for one additive F13 test-contract proposal; no blocker status changed, no candidate assessed or promoted.
+- **Safety:** offline/synthetic documentation only; no game/provider/account/network/bridge/device/actuation or private assets.
