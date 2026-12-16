@@ -657,3 +657,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Findings:** Canonical F7/F8/F9 remain open. Supplemental candidates cover future evidence timestamps, REVOKED status, schema-version digest binding, component-specific test gaps, and same-process trust-boundary assumptions.
 - **Limitations:** No evidence truth, rights, policy authenticity, inventory completeness, source-owner authority, production transfer, or authorization established. F3 remains EXTERNALLY_BLOCKED; all trust gates U; authorization NOT_EVALUATED.
 - **Claim state:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+
+
+### Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — NO_NEW_CLAIM
+
+- **Search/review scope:** Internal-only reconciliation of the exact v1/v2 adapter and test blobs, canonical/supplemental Stage9 reports, Stage3 mathematical decomposition, Stage6 trust-boundary design, current task queue, and governance pointers. No external literature search was performed because this turn only resolves an internal synthetic adapter contract; no suitable external paper is needed to decide the deterministic input/output semantics.
+- **Result:** NO_NEW_SCIENTIFIC_CLAIM. Stage9 findings remain implementation/contract defects and do not alter OW2-KNOW-025's formal strong-Kleene scope.
+- **Evidence:** STATIC_REVIEW + DEFINITION/DERIVATION only; prior Stage8 CI remains inherited OBSERVATION, not rerun. No new test, benchmark, live data, rights evidence, or empirical result.
+- **Claim state:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED; ADAPT-OW2-031 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Falsifier/review trigger:** A user-selected alternate status/timestamp contract or test demonstrating a contrary v2 behavior requires revising the proposed design before implementation.
