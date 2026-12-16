@@ -1975,3 +1975,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Research artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-F7-DETERMINISTIC-ORDERING-RESEARCH-2026-12-16.md`; created in this turn, exact fetchback to be recorded in the handoff/footer.
 - **No changes:** No source/test/workflow/checklist/blocker changes; no new scientific claim or promotion; no change to trust gates or authorization.
 - **Next:** Stage 3 mathematical decomposition of F7's key uniqueness, total-order comparator assumptions, permutation-invariance property, and adversarial counterexamples; no source edits in Stage 3.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 F7 mathematical decomposition
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2), following explicit user-authorized transfer of this remediation child only; Worker03 history retained. Parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f remain untouched.
+- **Status:** STAGE_3_DERIVATION_COMPLETE_WITH_LIMITS; F7 only; ACCEPTANCE_NOT_PASSED; no source/test changes.
+- **Preflight:** branch head at opening 8a323de3a2216c9cfa78cc18fd298a9fbf517fdd; all six blocker rows reviewed. BLK-001 resolved; BLK-002 user-decision/performance issue unrelated to F7; BLK-003 resolved; BLK-004 pending but unrelated; BLK-005 matching-oracle execution evidence unrelated; BLK-006 external rights/truth/real-data gate not applicable to formal synthetic derivation. No blocker status changed. Pointer description stale (F1–F6); noted for later metadata reconciliation.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE3-F7-MATHEMATICAL-DECOMPOSITION-2026-12-16.md; blob 358c519c8f25b35d7735e616f99ac25931be142c.
+- **Derivation:** key (scope, scope_id, predicate_name) is injective under validated fixed scopes, unique component IDs, and unique predicate names per scope; Python tuple/string order is deterministic and total for exact strings; unique-key sorting yields a permutation-invariant sequence. n=5+2m; sorting O(n log n); no measured performance claim.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. Current source/test blobs 3b753461b58d0c23562a89f8cd61d93b7af817d2 / 4d11bbacd2b6e996e6fe1209f53310edcfced997; test execution NOT_RUN.
+- **Knowledge:** GK-007 appended to shared knowledge; no promoted-claims ledger change.
+- **Next:** Stage 4 technical verification of F7 only against exact current blobs; preserve raw results and environment; no source edits unless a falsifier is observed and separately authorized.
