@@ -8275,3 +8275,104 @@ yaml_persistence_state_footer:
       stage: "6 of 9 — dialectic synthesis"
       action: "Compare exact nested-record type enforcement plus exact status validation against one-time immutable validated snapshots; preserve compatibility risks and falsifiers; no implementation or tests."
       status: "READY; F7_OPEN; F8_F9_EXCLUDED"
+
+
+  latest_turn_reconciliation_run5_global150:
+    run: 5
+    global_cycle: 150
+    module_cycle: 149
+    turn: 1
+    current_step: "Stage 6 of 9 — F7 dialectic synthesis, including nested-record attribute-read reconciliation"
+    status: "COMPLETE_WITH_LIMITS; DESIGN_ONLY; F7_OPEN; PARENT_REMEDIATION_OPEN"
+    branch: "community-development"
+    branch_head_before_footer_update: "UNKNOWN_NOT_EXPOSED_BY_FILE_FETCH"
+    task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+      owner: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2; not a scheduled worker)"
+      transfer: "USER_AUTHORIZED; REMEDIATION CHILD ONLY; PRIOR HISTORY PRESERVED"
+    foundations:
+      constitution_version: "1.3"
+      constitution_blob: "30997c74d967e44928452b6bff6d5010cd786617"
+      atomic_read_map_blob: "396e6f9b7ff7964eac54d8db387843f285ed03ca"
+      foundational_instructions_blob: "5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      shared_agent_knowledge_blob: "abc319f30e57de01c1e3ef64a8de5fd6d9b8276c"
+      module_governance_blob: "3644d8a5780838f58139512e09662043c1ee7ff8"
+      module_agent_instructions_blob: "18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7"
+    findings:
+      F7:
+        status: "OPEN; TWO_COMPARATOR_BOUNDARY_CLASSES_IDENTIFIED; DESIGN_SYNTHESIS_COMPLETE"
+        source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+        test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+        counterexample_1: "EvidenceReference.status accepts str subclasses and enters _evidence_sort_key."
+        counterexample_2: "Nested dataclass subclasses accepted through isinstance may return different values between validation and sort-key reads via stateful __getattribute__."
+        design_choice: "Exact concrete types for nested records plus exact built-in strings under the ordinary frozen-record/subclass-polymorphism threat model; immutable internal snapshot if hostile same-process or concurrent mutation is in scope."
+        implementation: "NOT_STARTED"
+      F8: "OPEN; NOT_PROCESSED"
+      F9: "OPEN; NOT_PROCESSED"
+      F3: "EXTERNALLY_BLOCKED"
+    artifacts:
+      stage6_report_path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md"
+      stage6_report_blob: "2d780383a2dbb4cc468cfa9e1f8bedde93957838"
+      knowledge_claim: "OW2-KNOW-028; blob 4775c91bee9a68dd17e1537d32369057032ec1de"
+      adaptation: "ADAPT-OW2-033; blob 0b89275c0c96f0acb59f81189d22dea957858ab0"
+      task_handoff_blob: "8832ba8122eca020976b77b9adc93c58882cd4b9"
+      task_queue_blob: "f7f8fc986a0aaf2d11bc8258850824de295d7c32"
+      architecture_audit_blob: "f76294e411370cd0f989e5d4bdeb2016b40ee280"
+      checklist_blob: "0b75b22d88f638c01933b628f2ca0e0bbe00e467"
+      issue_blocker_pointer_blob: "f8225d9cff008edfc84eb315f68d4a2f1d47a7de"
+      sign_in_register_blob: "559e4187e142af52c068ec26b9b2d35c2e452391"
+      process_improvement_ledger_blob: "75c71d3b55365b496ed563145a0ae395c2184427"
+    evidence:
+      class: "DERIVATION + STATIC_REVIEW + BOUNDED_SIMULATION_RECONCILIATION"
+      tests: "NOT_RUN"
+      compile: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      runtime_overhead: "NOT_MEASURED"
+      stage4_prior_ci: "49769116338 and 49769116346; valid only for prior component-id coverage, not new status/nested-record cases"
+      stage6_report_fetchback: "VERIFIED"
+      changed_artifact_fetchback: "VERIFIED"
+    claims:
+      new_claim: "OW2-KNOW-028; UNPROMOTED"
+      adaptation: "ADAPT-OW2-033; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+      process_improvement: "NO_NEW_PROCESS_ADAPTATION"
+      promoted_claims_ledger: "UNCHANGED"
+    checklist_audit:
+      acceptance_checkboxes_changed: false
+      structural_audit: "NOT_REPEATED_THIS_STAGE"
+      prior_structural_snapshot: "75 rows / 23 checked / 52 open / 0 missing / 0 duplicate / 0 orphan; prior audit only"
+    blocker_preflight:
+      pointer: "RESOLVED; DESCRIPTION_DISCREPANCY_DOCUMENTED"
+      decision: "PROCEED_WITH_LIMITS"
+      BLK_001: "RESOLVED; NOT_RELEVANT"
+      BLK_002: "USER_DECISION_PENDING; NOT_RELEVANT"
+      BLK_003: "RESOLVED; NOT_RELEVANT"
+      BLK_004: "EVIDENCE_PENDING; NOT_RELEVANT"
+      BLK_005: "NOT_RUN_OR_NOT_RECORDED FOR SEPARATE MATCHING-ORACLE TASK; NOT_RELEVANT"
+      BLK_006: "EXTERNAL_EVIDENCE_GATE; CONSTRAINS REAL-DATA/RIGHTS/PRODUCTION/LIVE CLAIMS"
+      blocker_status_changes: "NONE"
+    architecture_overhead:
+      disposition: "NO_NEW_LAYER_SERVICE_DEPENDENCY_OR_SORTING_MECHANISM"
+      runtime_latency_memory_cpu_io_benchmark: "NOT_MEASURED"
+    trust_and_safety:
+      policy_authenticity: "UNKNOWN"
+      inventory_authenticity: "UNKNOWN"
+      inventory_completeness: "UNKNOWN"
+      subject_binding: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      rights_truth_permission: "UNKNOWN / DEFERRED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    verification:
+      source_test_fetchback: "VERIFIED; UNCHANGED"
+      all_changed_artifacts_fetchback: "VERIFIED"
+      sign_out: "APPENDED; SCOPE_CORRECTION_APPENDED"
+      root_footer_fetchback: "PENDING_FINAL_ACTION"
+    next_turn:
+      run: 5
+      global_cycle: 151
+      module_cycle: 150
+      turn: 1
+      stage: "7 of 9 — claim certification"
+      action: "Certify OW2-KNOW-028 across both status-subclass and nested-record attribute-read counterexamples; state threat-model limits, evidence classes, falsifiers, uncertainty, and non-promotion. Keep F8/F9 excluded."
+      status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
