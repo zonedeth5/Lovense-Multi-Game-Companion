@@ -2461,3 +2461,14 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claims/process:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted; ADAPT-OW2-033 remains proposed/unpromoted. NO_NEW_PROCESS_ADAPTATION. Runtime/resource overhead NOT_MEASURED.
 - **Safety/trust:** offline synthetic only; F8/F9 excluded; rights UNKNOWN / DEFERRED; trust gates UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 unchanged.
 - **Next bounded action:** obtain exact-commit execution of the 45-test v2 suite, v1 compatibility suite, targeted combined suite, and compile on commit 34670239383d9abd6032a57e19e64a0efa2c7a96. If Actions remain absent, record the runner/workflow blocker and do not advance F7 acceptance or modify source.
+
+
+### F7 combined permutation regression — exact-commit GREEN addendum
+
+- The earlier note that Actions had no runs was an interim poll result. Subsequent polling found two completed workflows for exact test-only commit 34670239383d9abd6032a57e19e64a0efa2c7a96:
+  - Run 49792197864, OW2 Eligibility Oracle Targeted Tests: SUCCESS. Raw job log confirms 57 tests ran and OK; this includes the new combined permutation test and all prior targeted v2 tests. Compile step completed successfully.
+  - Run 49792191004, OW2 eligibility envelope v2 contract tests: SUCCESS. Raw job log confirms v1 compatibility 40/40, v2 contract 45/45, and compile of v1/v2 source and test modules completed successfully.
+- The new test name appears in both raw logs: test_digest_and_returned_evaluations_are_invariant_under_combined_multi_axis_permutation.
+- This is exact-commit OBSERVATION from GitHub Actions. It verifies the tested synthetic Python adapter contract only; it does not establish production/live-game, rights, trust, or authorization claims.
+- **Disposition:** combined permutation-invariance regression GREEN_VERIFIED; no source change; F7 overall remains OPEN pending final acceptance-matrix and residual mutation-boundary reconciliation. No checklist checkbox changed and no claim promoted.
+- **Next bounded action:** reconcile the complete F7 acceptance matrix against the current exact source/tests/CI, including whether low-level mutation of exact built-in records is in scope. Do not broaden into F8/F9 or production/live use.
