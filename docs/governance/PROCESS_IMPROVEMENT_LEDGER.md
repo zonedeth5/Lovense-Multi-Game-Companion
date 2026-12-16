@@ -615,3 +615,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. Existing pre-write branch-state reconciliation and exact-blob checks were followed; one compliant turn does not establish reduced duplication, latency, or error rate.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** duplicate-path attempts, out-of-scope writes, workflow latency, compute/time, and recurrence rate NOT_MEASURED. No efficiency or quality gain claimed.
+
+
+### Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — bounded process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The evidence-order test exposed a product digest invariant gap and the RED→GREEN cycle corrected it; this is product implementation/verification work, not evidence of a reusable agent-process improvement.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** workflow latency, duplicate writes, review overhead, context/compute savings, and recurrence rate NOT_MEASURED. No process-efficiency claim.
