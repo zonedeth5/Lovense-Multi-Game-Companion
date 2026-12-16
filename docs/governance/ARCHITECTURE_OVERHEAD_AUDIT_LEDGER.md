@@ -1608,3 +1608,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW of v1 adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`, Stage 3/6/7 design artifacts, and the exact-fetched v2 plan blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`.
 - **Claim:** NO_NEW_SCIENTIFIC_CLAIM. No adaptation promoted; ADAPT-OW2-030 remains partially implemented and not promoted.
 - **Next:** after user approval, implement the planned v2 synthetic-only adapter tests-first; keep all unprovisioned trust states U.
+
+## Architecture overhead audit — Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Stage 8 approval handoff
+
+- **Scope:** Reconcile user request to advance Stage 8 against the current branch's implementation-plan approval gate. No product/runtime architecture change.
+- **Observed state:** The additive v2 plan already exists at `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md`, blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`; handoff and queue both mark it `STAGE_8_PLAN_READY_FOR_USER_REVIEW`, implementation not started.
+- **Decision:** Do not implement before explicit user approval of the plan. This turn only closed a duplicate provisional Stage 8 sign-in as HANDOFF.
+- **Architecture delta:** None. No source/test/workflow/manifest/dependency/runtime file changed.
+- **Measured overhead:** NOT_MEASURED. No tests, compile, CI, benchmark, latency, memory, CPU, I/O or runtime profiling executed.
+- **Static inference:** One redundant sign-in/read cycle was incurred because the latest branch already contained the Stage 8 plan and approval hold. The sign-out records this as a coordination duplicate; no product behavior impact is inferred.
+- **Safety:** Offline/synthetic v2 design only. F3 remains EXTERNALLY_BLOCKED; trust states U; rights/evidence truth/permission UNKNOWN; authorization NOT_EVALUATED.
+- **Next:** Obtain explicit user approval of the exact v2 plan; only then perform the plan's tests-first implementation.
