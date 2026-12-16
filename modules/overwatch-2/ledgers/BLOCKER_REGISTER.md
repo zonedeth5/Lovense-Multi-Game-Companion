@@ -17,7 +17,7 @@ Do not block independent safe work merely because a separate decision is pending
 | OW2-BLK-002 | Proposed 6×6 exhaustive-search cap required explicit approval; runtime performance remains unmeasured. | P1 | RESOLVED — CAP_APPROVED; PERFORMANCE_NOT_MEASURED | User explicitly approved 6×6 cap 2026-12-16; 13,327 maximum partial one-to-one matchings is a combinatorial count, not runtime evidence. | Enforce cap before enumeration; retain runtime/latency/memory as NOT_MEASURED. |
 | OW2-BLK-003 | OW2-PAIR-001.c/.d/.e prerequisite traceability to OW2-EXP-001.f3/.f4 work was not reconciled. | P1 | RESOLVED — TRACEABILITY_RECONCILED | Exact checklist rows, current source/test blob IDs, dependency chain, and historical synthetic CI evidence recorded in Turn 24 closure receipt. | No further traceability action; canonical .c/.d/.e checkboxes remain open until the conjunctive pair acceptance gate passes. |
 | OW2-BLK-004 | User-reported read-only script execution has no captured command, output, exit code, or artifact identity in the repository record. | P2 | EVIDENCE_PENDING | User-provided or repository-stored read-only run result; do not infer write capability or implementation. | Request/import the exact read-only result and classify what it verified. |
-| OW2-BLK-005 | Committed matching-oracle script execution and exact committed-revision test evidence remain unverified. | P1 | NOT_RUN_OR_NOT_RECORDED | Exact commit/file identity, raw case results, test command, exit status, environment, and reproducible fetchback. | Inspect test harness and run only the authorized offline/synthetic verification after plan gate is satisfied. |
+| OW2-BLK-005 | Committed matching-oracle script execution and exact committed-revision test evidence were unverified. | P1 | RESOLVED — EXACT_COMMIT_SYNTHETIC_TESTS_VERIFIED | Exact commit 78cbb906ce6d5fd9e766a9501400bd2abbe0d1f1; Actions run 49756828412/job 153281607891; CPython 3.11.18; py_compile PASS; 49/49 tests PASS; raw output retained in MATCHING_GRAPH_BOUNDARY_TEST_RESULTS.txt. | Reopen only if the recorded source, test, or CI evidence is invalidated; performance and real-data gates remain separate. |
 | OW2-BLK-006 | Annotation truth / metric policy and real-data transfer remain unestablished. | P1 | EXTERNAL_EVIDENCE_GATE | Authorized annotation policy, provenance, truth adjudication, and predeclared evaluation protocol. | Keep project/production promotion blocked; document exact evidence needed without using real/private data. |
 
 ## Closure rules
@@ -73,3 +73,16 @@ Do not block independent safe work merely because a separate decision is pending
 - **TDD state:** Failing boundary tests added first at `modules/overwatch-2/experiments/test_matching_graph_input_boundary.py`; test commit `a89c35b8aa33f659ff51533a861ac5ff2b7a3e3f`. Implementation module does not yet exist.
 - **Execution environment ruling:** The connected GitHub interface provides repository operations but no local shell/worktree. A dedicated remote feature branch is used for isolation. A narrowly scoped GitHub Actions workflow will be added to execute the approved Python unittest command; this is verification infrastructure only, not product runtime functionality.
 - **Limits:** Offline/synthetic only; production evaluator untouched; no real/private data, game/provider/account/network, bridge, device, actuation, rights, or authorization inference.
+
+
+## Run 4 / Global Cycle 141 / Turn 2 — OW2-BLK-005 closure
+
+- **Disposition:** RESOLVED — EXACT_COMMIT_SYNTHETIC_TESTS_VERIFIED. This closes only the committed matching-oracle execution/evidence gap.
+- **Exact tested commit:** `78cbb906ce6d5fd9e766a9501400bd2abbe0d1f1` on `ow2-matching-graph-input-boundary`.
+- **GitHub Actions:** run `49756828412`, job `153281607891`, completed SUCCESS.
+- **Compile:** `python -m py_compile matching_graph_input_boundary.py verify_matching_objectives.py test_matching_graph_input_boundary.py` — SUCCESS.
+- **Tests:** `python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py` — 49 tests, 0 failures, 0 errors.
+- **Exact source/test blobs:** boundary `65b356db2bcfea2763b4441f02dcd3cfbf1cf811`; objective solver `572db8ad79c8be254d141c3ea1bea9ee9a42dca3`; tests `0914f44150b29d2372c1798a4b5508b5e7a902d8`.
+- **Raw result artifact:** `modules/overwatch-2/experiments/MATCHING_GRAPH_BOUNDARY_TEST_RESULTS.txt`, current blob `6398d08b3c7f4d601729c3c2f4a1d26ad38844b1`.
+- **Limits:** synthetic/structural only; no full-repository CI, runtime performance benchmark, real annotation truth, rights, production integration, or live-game/device authorization is established.
+- **Closure review:** static source/CI artifact reconciliation by the implementing assistant; not an independent reviewer.
