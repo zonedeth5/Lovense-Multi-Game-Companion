@@ -109,6 +109,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
+| TASK-OW2-SRC-005-REMEDIATION-001 | IN_PROGRESS | VERIFIED | DERIVATION | Stage 1 remediation plan recorded; no code/test changes; F1/F2 open, F3 external trust boundary, F4/F5 current fixes need re-verification, F6 test quality needs closure | Stage 2 trusted policy/inventory provenance research |
 
 
 - [x] OW2-CLAIM-004 — Inspect one complete arXiv-hosted full-text paper and append source/adaptation lineage. Evidence: OW2-SRC-042; OW2-LIT-004; ADAPT-OW2-004. Venue and peer-review status recorded separately from arXiv version facts. Adaptation remains PROPOSED / NOT_PROMOTED.
