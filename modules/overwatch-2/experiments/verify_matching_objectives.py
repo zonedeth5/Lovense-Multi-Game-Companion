@@ -3,9 +3,12 @@
 This is an isolated experiment. It does not import or modify the production evaluator.
 Run: python verify_matching_objectives.py
 """
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 import unittest
+
+from matching_graph_input_boundary import NormalizedMatchingGraph
 
 
 def temporal_iou(left, right):
@@ -127,6 +130,129 @@ class MatchingObjectiveFixtures(unittest.TestCase):
         for matching in all_matchings(edges, len(predictions), len(truths)):
             self.assertEqual(len({i for i, _ in matching}), len(matching))
             self.assertEqual(len({j for _, j in matching}), len(matching))
+
+
+
+@dataclass(frozen=True)
+class ObjectiveResult:
+    objective_name: str
+    objective_optimum: tuple[int, Fraction] | int | Fraction
+    optimal_matching_count: int
+    selected_pairs: tuple[tuple[str, str], ...]
+    selected_cardinality: int
+    selected_total_iou: Fraction
+    unmatched_prediction_ids: tuple[str, ...]
+    unmatched_truth_ids: tuple[str, ...]
+
+
+def _enumerate_graph_matchings(graph: NormalizedMatchingGraph):
+    """Enumerate all partial one-to-one matchings from the shared graph."""
+    weights = {
+        (edge.prediction_id, edge.truth_id): edge.iou
+        for edge in graph.edges
+    }
+    output = []
+
+    def visit(prediction_index, used_truth_ids, selected):
+        if prediction_index == len(graph.prediction_ids):
+            output.append(tuple(selected))
+            return
+
+        prediction_id = graph.prediction_ids[prediction_index]
+        visit(prediction_index + 1, used_truth_ids, selected)
+        for truth_id in graph.truth_ids:
+            identity = (prediction_id, truth_id)
+            if truth_id not in used_truth_ids and identity in weights:
+                visit(
+                    prediction_index + 1,
+                    used_truth_ids | {truth_id},
+                    selected + [identity],
+                )
+
+    visit(0, set(), [])
+    return tuple(output), weights
+
+
+def _solve_graph_objective(
+    graph: NormalizedMatchingGraph,
+    objective_name: str,
+) -> ObjectiveResult:
+    matchings, weights = _enumerate_graph_matchings(graph)
+    scored = tuple(
+        (
+            matching,
+            len(matching),
+            sum((weights[pair] for pair in matching), Fraction(0, 1)),
+        )
+        for matching in matchings
+    )
+
+    if objective_name == "maximum_cardinality":
+        optimum = max(item[1] for item in scored)
+        optimal = tuple(item for item in scored if item[1] == optimum)
+        objective_optimum = optimum
+    elif objective_name == "maximum_total_iou":
+        optimum = max(item[2] for item in scored)
+        optimal = tuple(item for item in scored if item[2] == optimum)
+        objective_optimum = optimum
+    elif objective_name == "lexicographic_cardinality_then_iou":
+        optimum = max((item[1], item[2]) for item in scored)
+        optimal = tuple(
+            item for item in scored if (item[1], item[2]) == optimum
+        )
+        objective_optimum = optimum
+    else:
+        raise ValueError(f"unsupported matching objective: {objective_name}")
+
+    # This is only a final representative rule among equal primary-objective
+    # optima. In particular, MT does not acquire a cardinality secondary goal.
+    selected_pairs, selected_cardinality, selected_total_iou = min(
+        optimal, key=lambda item: item[0]
+    )
+    matched_predictions = {prediction_id for prediction_id, _ in selected_pairs}
+    matched_truths = {truth_id for _, truth_id in selected_pairs}
+
+    return ObjectiveResult(
+        objective_name=objective_name,
+        objective_optimum=objective_optimum,
+        optimal_matching_count=len(optimal),
+        selected_pairs=selected_pairs,
+        selected_cardinality=selected_cardinality,
+        selected_total_iou=selected_total_iou,
+        unmatched_prediction_ids=tuple(
+            node_id for node_id in graph.prediction_ids
+            if node_id not in matched_predictions
+        ),
+        unmatched_truth_ids=tuple(
+            node_id for node_id in graph.truth_ids
+            if node_id not in matched_truths
+        ),
+    )
+
+
+def solve_maximum_cardinality(graph: NormalizedMatchingGraph) -> ObjectiveResult:
+    return _solve_graph_objective(graph, "maximum_cardinality")
+
+
+def solve_maximum_total_iou(graph: NormalizedMatchingGraph) -> ObjectiveResult:
+    return _solve_graph_objective(graph, "maximum_total_iou")
+
+
+def solve_lexicographic_cardinality_then_iou(
+    graph: NormalizedMatchingGraph,
+) -> ObjectiveResult:
+    return _solve_graph_objective(graph, "lexicographic_cardinality_then_iou")
+
+
+def compare_objectives(
+    graph: NormalizedMatchingGraph,
+) -> tuple[ObjectiveResult, ObjectiveResult, ObjectiveResult]:
+    """Run all objective alternatives against the identical graph instance."""
+    return (
+        solve_maximum_cardinality(graph),
+        solve_maximum_total_iou(graph),
+        solve_lexicographic_cardinality_then_iou(graph),
+    )
 
 
 if __name__ == "__main__":
