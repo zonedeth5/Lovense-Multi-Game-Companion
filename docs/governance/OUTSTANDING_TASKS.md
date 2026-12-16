@@ -1790,3 +1790,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Acceptance report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-ACCEPTANCE-AUDIT-2026-12-16.md`, blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`.
 - **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; rights/evidence truth UNKNOWN; full repository CI NOT_RUN.
 - **Next:** Stage 9 adversarial review.
+
+
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 130 / Overwatch Module Cycle 129 / Turn 1 — Stage 9 v2 adversarial review
+
+- **Status:** STAGE_9_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; ADDITIVE_REMEDIATION_REQUIRED; parent remains OPEN.
+- **Review artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`.
+- **Findings:** F7 output atomic-record ordering follows caller input order while digest canonicalizes; F8 evidence-reference status has no defined effect on predicate state; F9 timezone-aware timestamps are not normalized before digest serialization.
+- **Execution:** static review only; no code/tests/compile/CI run this turn. Stage 8 CI run `49741151936` remains the recorded 40 v1 + 11 v2 + compile evidence, not rerun.
+- **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; rights/evidence truth UNKNOWN; authorization NOT_EVALUATED; no real/private assets, live systems, bridge, device, or product-runtime integration.
+- **Adaptation:** `ADAPT-OW2-031` PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new scientific claim; `OW2-KNOW-025` remains UNPROMOTED.
+- **Next:** New Run / Stage 1 — reconcile ownership and prepare a tests-first remediation plan for F7/F8; make an explicit contract decision for F9. Preserve v1; do not begin source edits before the required stage/approval gate.
