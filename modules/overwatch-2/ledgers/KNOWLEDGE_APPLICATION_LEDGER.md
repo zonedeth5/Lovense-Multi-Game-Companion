@@ -712,3 +712,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **F16:** STATIC_REVIEW + bounded scope analysis; no public result codec requirement found in reviewed scope; conditional, not universal absence claim.
 - **Promotion:** no new claim; no promoted ledger entry; no candidate opened.
 - **Limits:** current-blob CI NOT_RUN; no cross-version, empirical game/device, rights, authority, freshness, production, or authorization claim; trust gates U; F3 EXTERNALLY_BLOCKED.
+
+### Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — NO_NEW_CLAIM / Stage 8 architecture adaptation
+
+- **Disposition:** NO_NEW_CLAIM. Scope: Stage 5–7 F12–F16 findings, current v2 source/test/workflow identities, and the proposed F13 two-case regression contract.
+- **Adaptation proposal:** document-only F13 contract; no external source or new scientific claim. Exact-reference permutation requires full result + digest equality and duplicate preservation. Equivalent-instant offset spelling reassignment across status-distinct refs requires normalized semantic-projection + digest equality while raw strings remain preserved in returned records.
+- **Evidence class:** STATIC_REVIEW + DERIVATION based on repository artifacts; no new OBSERVATION from test execution, no SIMULATION, no EMPIRICAL evidence.
+- **Status:** proposal recorded; user design approval pending; not implemented, not tested, not promoted.
+- **Limits:** F12 behavior remains unapproved; F14 support policy undeclared; F15 historical lineage only; F16 codec deferred. Current-blob CI NOT_RUN. No rights, evidence truth, freshness, authority, production, or authorization claim.
