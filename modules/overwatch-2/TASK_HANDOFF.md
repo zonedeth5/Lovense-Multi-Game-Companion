@@ -2080,3 +2080,7 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Other artifacts:** promotion register blob 39c6ff369d99013ac3bcca27d91871eefc05ff4c; knowledge ledger 6e070a0ba0030cfd59e2acac5549a2e31fff76fb; architecture audit 6d28896ccfb656d090bcac16c6bc74665c37b985; process ledger 5c944dfef705a3f89fa651c56d3fe9ed24c89345.
 - **Execution:** no repository tests, compile, CI, benchmark, or committed-oracle execution; no source/test/workflow changes; no live or private data access.
 - **Next:** Stage 9 persistence/recursive audit and governance closeout. After closeout, hand off to the next bounded Overwatch POC feature. Keep BLK-002 performance-evidence processing separate.
+### OW2-PROMO-CAND-002 report identity addendum
+
+- Current assessment report blob is 2b32ed36639c472f9ec38719654fdefbe75fe53b (commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c); this supersedes the earlier report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 for current reference.
+- ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED. The mathematical claim assessment does not promote or implement the adaptation.
