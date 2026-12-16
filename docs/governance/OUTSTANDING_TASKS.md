@@ -2180,3 +2180,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Safety/verification:** no fork/clone/code copy/package install/code execution; no datasets/models/videos/weights downloaded; no tests/compile/CI/benchmark; no live game/provider/account/network/bridge/device/actuation.
 - **Parent status:** TASK-OW2-POC-001 remains IN_PROGRESS. This completes only the external implementation scan slice; it does not complete POC-1, asset staging, inference, dataset audit, or temporal evaluation.
 - **Next:** retain existing `OW2-EXP-001.f2` as the next POC slice; any fork/evaluation branch remains deferred until the companion runtime and shared core event contract are pinned.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — Stage 8 F7 authorization and first RED regression
+
+- **Status:** CLAIMED / STAGE_8_IN_PROGRESS; user approval received for F7-only source/test scope.
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2).
+- **Pointer:** OW2-PTR-F7-COMPARATOR-BOUNDARY-001; existing F1–F6 pointer remains unchanged.
+- **Decision:** user stated “You may begin f7,” explicitly approving the exact bounded change set in the Stage 8 authorization preflight. OW2-BLK-007 resolved for approval only; BLK-006 remains active for real/private asset, rights, truth, training, production, and live-use gates.
+- **First test:** added `test_evidence_status_rejects_str_subclasses_with_custom_comparator`; test-only commit f29c531707f9aaa44ecbf07733dff50cafb55853; test blob c598ce213337bf76b059036bc0511cf33e097668; exact fetchback verified. Source unchanged at c71dc36ed431f707ed11b880d68f2739fe856cc7.
+- **Execution:** NOT_RUN / RED NOT_ESTABLISHED. GitHub Actions lookup returned no workflow runs; no local execution surface available. Do not edit source until focused RED is observed on exact test revision.
+- **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md`; commit d11f2a4c025381a833d2d2197e1108f507586a31.
+- **Scope:** F7 only. F8/F9, parent task, product integration, real data, live game/provider/account/network, bridge, device, and actuation excluded.
+- **Next:** execute the focused RED regression against f29c531707f9aaa44ecbf07733dff50cafb55853; after observed RED, implement the minimal source boundary fix and run the exact v2/v1/compile acceptance suite.
