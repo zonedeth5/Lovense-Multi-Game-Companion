@@ -71,3 +71,16 @@ test_below_threshold_edge_is_rejected_not_silently_filtered (test_matching_graph
 2026-12-16T08:46:38.5980354Z OK
 2026-12-16T08:46:38.6230199Z
 ```
+
+
+## Supplemental exact-head verification
+
+- GitHub Actions run: 49756828412
+- Job: 153281607891
+- Exact tested commit: 78cbb906ce6d5fd9e766a9501400bd2abbe0d1f1
+- Compile command: `python -m py_compile matching_graph_input_boundary.py verify_matching_objectives.py test_matching_graph_input_boundary.py`
+- Compile result: SUCCESS (exit 0)
+- Test command: `python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py`
+- Test result: SUCCESS — 49 tests, 0 failures, 0 errors (exit 0)
+- Runtime: CPython 3.11.18 / ubuntu-latest.
+- This run verifies the exact branch-head source and test files. It remains synthetic/structural evidence; no performance benchmark or production/live-use claim is made.
