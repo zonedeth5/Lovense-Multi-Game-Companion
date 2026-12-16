@@ -1310,3 +1310,19 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** repository metadata/source reads and additive task registration only. No code, assets, datasets, private data, tests, CI, model inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation used.
 - **Architecture overhead:** static repository/governance path only; no production runtime path changed. Runtime, memory, latency, and resource overhead NOT_MEASURED.
 - **Next bounded action:** Stage 2 of 9 — inspect primary license/terms and privacy/retention statements for the exact sources already in `OW2-POC-RESEARCH-ASSET-INVENTORY.md`; record source-specific scope and falsifiers, with no downloads or inference.
+
+## Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2 — TASK-OW2-SRC-005 Stage 2
+
+- **Turn-open compliance:** STATE_CONSTITUTION v1.3 and branch community-development verified; atomic read map and foundational instructions read; MOD-OW2 governance template v1.0 and module instructions unchanged; task queue, checklist, handoff, process-ledger index, source register, asset inventory, blocker register, pointer registry, claim/adaptation ledgers, architecture audit, and root footer consulted.
+- **Task:** TASK-OW2-SRC-005 / OW2-SRC-005. Existing Checklist Worker 03 claim retained; no duplicate claim created.
+- **Stage 2 result:** COMPLETE for public-source research. New artifact `research/OW2-SRC-005-STAGE2-RIGHTS-PROVENANCE-RESEARCH-2026-12-16.md`; exact fetchback verified.
+- **Core concept:** conjunctive authorization / zero-trust policy evaluation. Asset eligibility must distinguish component license scope, licensor authority, platform access, privacy/publicity, retention, and intended purpose. UNKNOWN is not TRUE.
+- **Critical discovery:** Roboflow Terms current 2026-12-11 require authorized methods such as documented APIs for bulk public data access and prohibit unauthorized scraping/automated collection. No automated access, bulk download, or dataset acquisition occurred.
+- **Source outcomes:** OW2-SRC-048 CC BY 4.0 applies to annotations only; underlying Blizzard imagery excluded; player gamertags visible/unredacted. OW2-SRC-049 declares AGPL-3.0, which does not clear training images. OW2-SRC-050/051/053 display CC BY 4.0; OW2-SRC-052 displays CC BY-NC-SA 4.0; source rights/privacy/retention still incomplete. OW2-SRC-054 GPL-3.0 code only. OW2-SRC-055 MIT software/docs only, dataset rights UNKNOWN, hashed IDs treated as pseudonymous. OW2-SRC-056 no inspected root license/README grant; default copyright.
+- **Platform policy:** Roboflow Privacy Policy last updated 2025-06-01; Hugging Face Terms effective 2022-09-15 and Privacy Policy effective 2023-03-28; GitHub licensing guidance says no license means default copyright. These platform policies do not replace asset-owner rights/retention.
+- **New records:** OW2-SRC-063..069 added; OW2-KNOW-024 added as EXTERNAL + DERIVATION / UNPROMOTED; ADAPT-OW2-029 proposed, not implemented/tested/promoted.
+- **Preflight:** OW2-PTR-TASK-OW2-SRC-005; BLK-001/002/003/004/005 remain not relevant; BLK-006 remains hard gate. PROCEED_WITH_LIMITS for metadata-only research.
+- **Claim accounting:** one new narrow claim OW2-KNOW-024; no promoted claim.
+- **Execution:** no asset download, annotation inspection, inference, training, tests, CI, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no legal conclusion or publisher permission.
+- **Architecture overhead:** no runtime architecture changed; no runtime/memory/latency/developer-time measurement.
+- **Next bounded action:** Stage 3 of 9 — mathematically decompose the multi-valued asset/purpose eligibility predicate, preserving UNKNOWN distinctly from FALSE and TRUE.
