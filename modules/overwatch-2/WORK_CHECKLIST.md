@@ -1000,3 +1000,12 @@ Pair-level acceptance is conjunctive:
 - Stage 3 derivation artifact: `research/OW2-SRC-005-STAGE3-MULTIVALUED-ELIGIBILITY-DECOMPOSITION-2026-12-16.md`.
 - OW2-SRC-005 remains open; stage 3 design complete, no code/tests/assets/live operations.
 - Next: Stage 4 synthetic truth-table oracle.
+
+## Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 2 — OW2-SRC-005 Stage 4
+
+- OW2-SRC-005 remains OPEN; this stage verifies only the mathematical truth-table implementation, not source rights or real-asset eligibility.
+- Added research/eligibility-oracle/eligibility_oracle.py and research/eligibility-oracle/test_eligibility_oracle.py; Stage 4 report: research/OW2-SRC-005-STAGE4-TECHNICAL-VERIFICATION-2026-12-16.md.
+- TDD red phase: placeholder implementation produced 6 assertion failures and 3 errors; green phase: 7 tests passed, including exhaustive verification of 2,187 seven-predicate combinations. Python 3.13; py_compile passed.
+- Oracle preserves T/F/U; only T permits; F and U deny but remain distinguishable; invalid and empty inputs reject.
+- Files exact-fetchback verified. No assets accessed, downloaded, processed, or adjudicated. No CI/full repository suite, production integration, live game/provider/account, bridge, or device test.
+- Next: Stage 5 adversarial review. Rights UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no permission inferred.
