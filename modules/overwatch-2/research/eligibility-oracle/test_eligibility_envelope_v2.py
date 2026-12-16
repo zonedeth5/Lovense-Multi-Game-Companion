@@ -886,5 +886,60 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             m.evaluate_envelope_v2(request)
 
 
+    def test_digest_and_returned_evaluations_are_invariant_under_combined_multi_axis_permutation(self):
+        request = fixture()
+
+        # Give one global predicate and one component predicate multiple
+        # references so evidence ordering is exercised at both scopes.
+        global_original = request.global_predicates[0]
+        global_multi = dataclasses.replace(
+            global_original,
+            evidence_references=(evidence("global-ref-z"), evidence("global-ref-a")),
+        )
+        global_predicates = (global_multi,) + request.global_predicates[1:]
+
+        component_a = request.components[0]
+        component_a_first = component_a.predicates[0]
+        component_a_multi = dataclasses.replace(
+            component_a_first,
+            evidence_references=(
+                evidence("component-ref-z"),
+                evidence("component-ref-a"),
+            ),
+        )
+        component_a = dataclasses.replace(
+            component_a,
+            predicates=(component_a_multi,) + component_a.predicates[1:],
+        )
+        components = (component_a, request.components[1])
+
+        forward = dataclasses.replace(
+            request,
+            global_predicates=global_predicates,
+            components=components,
+        )
+        reverse = dataclasses.replace(
+            request,
+            global_predicates=tuple(reversed(global_predicates)),
+            components=tuple(
+                dataclasses.replace(component, predicates=tuple(reversed(component.predicates)))
+                for component in reversed(components)
+            ),
+        )
+
+        forward_result = m.evaluate_envelope_v2(forward)
+        reverse_result = m.evaluate_envelope_v2(reverse)
+
+        self.assertEqual(forward_result.evaluation_digest, reverse_result.evaluation_digest)
+        self.assertEqual(
+            forward_result.predicate_evaluations,
+            reverse_result.predicate_evaluations,
+        )
+        for result in (forward_result, reverse_result):
+            for atomic in result.predicate_evaluations:
+                keys = tuple(m._evidence_sort_key(ref) for ref in atomic.evidence_references)
+                self.assertEqual(keys, tuple(sorted(keys)))
+
+
 if __name__ == "__main__":
     unittest.main()
