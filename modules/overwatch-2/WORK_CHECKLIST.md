@@ -1110,3 +1110,16 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No active Tier 1–3 checkbox state changed; no semantic completion or empirical validation inferred.
 - **Next:** Stage 3 mathematical decomposition under TASK-OW2-SRC-005-REMEDIATION-001.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C117-T1-R2
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1, following Stage 2 source-register/version reconciliation and exact fetchback. Root YAML footer update plus exact fetchback is reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `333fe138990647e80a096a9935d6b5d578e8ef81`; branch head before audit `908467195abc3dc0c58758e017388d71877bd2c0`.
+- **Scope:** Active checkbox tree from `## Tier 1 — Module outcome` through the line before the exact `## Per-item record` heading. Historical records and the per-item table are excluded.
+- **Method:** Parse each active checkbox row's first non-whitespace token as its stable ID; require unique IDs; for dotted child IDs require the exact parent token; ensure no checked parent has an unchecked descendant.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No checkbox states were changed; semantic feature acceptance and empirical validation are not inferred.
+- **Stage 2 reconciliation:** Source-register rows OW2-SRC-070..075 and the SLSA v1.2 correction are documented outside the active checkbox tree. TASK-OW2-SRC-005-REMEDIATION-001 remains IN_PROGRESS; parent TASK-OW2-SRC-005 remains OPEN.
+- **Next:** Stage 3 of 9 — mathematical decomposition of policy/inventory binding, completeness, atomic global/component predicates, and deterministic result aggregation.
