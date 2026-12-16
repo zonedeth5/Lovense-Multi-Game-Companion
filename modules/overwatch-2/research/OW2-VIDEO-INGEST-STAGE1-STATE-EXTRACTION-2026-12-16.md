@@ -91,3 +91,29 @@ Stage 2 — investigate one orthogonal technical concept relevant to reliable, p
 - To preserve globally unique turn numbering, this pipeline task's effective initialization record is superseded to **Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1**. The earlier counter values remain as contemporaneous history, not deleted.
 - The current task remains Stage 1 COMPLETE; next is Stage 2 at Global Cycle 174 / Module Cycle 173. The concurrent Run 6 Stage 8 task remains separately recorded in the existing handoff; this correction does not claim or complete it.
 - The branch's concurrent checklist audit used a pre-audit blob that predates the pipeline checklist addition. Its counts are not adopted as the pipeline task's final audit; a fresh structural audit will be recorded for the current checklist revision.
+
+
+## 9. Final counter and concurrency reconciliation
+
+- Effective turn: **Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1 — Stage 1 initialization**. Initial 171/170 labels are preserved in prior entries and superseded by correction addenda because a concurrent Run 6 / Stage 7 turn occupied Global Cycle 171 and its Stage 8 was scheduled at Global Cycle 172.
+- The concurrent Run 6 Stage 7 certification and its Stage 8 handoff remain separate. This pipeline task did not change its source, test, workflow, or claim state.
+- Another loop updated an F7 GitHub Actions workflow during this turn; it was not touched by this task.
+
+## 10. Exact artifact fetchback
+
+The following current branch blobs were fetched after writes and checked for the expected task markers:
+
+| Artifact | Current blob | Fetchback result |
+|---|---|---|
+| Immutable change-control charter v0.1 | db4c688086d2a922f9dab21986301d21eda52924 | PASS |
+| Task queue | 06829a67e760fe4c57b197ae36b51c16afaf2bac | PASS |
+| Work checklist | e3edc95065f06f0adcc12992d4f1b89059efaf1c | PASS; all new implementation children remain unchecked |
+| Issue/blocker pointer registry | e7aa8d75a28374291ca7b3620619d84899a66392 | PASS |
+| Task handoff | 8b986cf145b1e7efa0f1d14e2f04a3ec9e018695 | PASS |
+| Architecture-overhead ledger | db1c92ef06c6e66e1fe387e3a4f8957d616a4f5f | PASS |
+| Shared Agent Knowledge (GK-012) | b63ffadb53103c01e994f091a1a98a6c5604b5be | PASS |
+| Sign-in register and counter corrections | 78298e91b1a9e13b2f29cb6207b7cbbbcadb4339 | PASS |
+| Stage 1 report before this addendum | e1467a4bf5f30070457fb2c653e8a26031ff7f77 | PASS; current report readback follows its final update |
+
+- Root footer at this checkpoint remained the concurrent Run 6 / Stage 7 state, blob 4401ac510fb6c713305030d0fa9ff83543b5dd9d; it will be updated as the final repository action for this user-directed pipeline turn.
+- No tests, compilation, CI, benchmark, media acquisition, inference, or runtime processing were performed.
