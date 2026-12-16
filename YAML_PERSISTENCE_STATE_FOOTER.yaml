@@ -5035,3 +5035,54 @@ run_2_global_cycle_105_turn_1:
   next_turn:
     stage: 7
     action: "Certify OW2-KNOW-023: independently assess logical support, scope minimality, assumptions, counterevidence and falsifier decisiveness; no implementation."
+
+run_2_global_cycle_106_turn_1:
+  task_id: "CANONICAL-FEATURE-IO-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "7 of 9 — Claim certification"
+  status: "COMPLETE_FOR_BOUNDED_DESIGN_CERTIFICATION; CLAIM_NARROWED; UNPROMOTED; NO_IMPLEMENTATION"
+  branch: "community-development"
+  preflight:
+    constitution: "STATE_CONSTITUTION.md v1.3; verified blob 30997c74d967e44928452b6bff6d5010cd786617"
+    atomic_read_map: "Verified; nine-stage sequence and blocker/promotion overlays inspected"
+    module_governance: "v1.0 protected; exact fetchback verified"
+    pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+    blockers: "BLK-003 RESOLVED; BLK-006 remains external-evidence gate; BLK-001/002 separate user decisions; BLK-004/005 not relevant to static certification"
+    decision: "PROCEED_WITH_LIMITS"
+  claim_certification:
+    claim: "OW2-KNOW-023"
+    disposition: "CERTIFIED FOR BOUNDED DESIGN USE ONLY AFTER NARROWING"
+    promotion: "UNPROMOTED"
+    new_claim_this_turn: "NO_NEW_CLAIM"
+    corrections:
+      - "Audit retention separated from model-facing admission"
+      - "Training and evaluation are purpose-specific eligibility branches, not a required linear state chain"
+      - "Eligibility grants and revocations require explicit evidence/reasons; history is append-only"
+      - "Distinct nominal types are optional if equivalent enforceable boundary controls are proven"
+  adaptation:
+    id: "ADAPT-OW2-028"
+    status: "PROPOSED; revised; NOT_IMPLEMENTED; NOT_TESTED"
+  artifacts:
+    certification: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md"
+    knowledge_ledger: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+    adaptation_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+    queue: "docs/governance/OUTSTANDING_TASKS.md"
+    handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+    checklist: "modules/overwatch-2/WORK_CHECKLIST.md"
+    architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+  verification:
+    repository_writes: "EXACT_FETCHBACK_VERIFIED"
+    code_changes: "NONE"
+    tests: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmarks: "NOT_RUN"
+    real_private_data_training: "NOT_USED"
+    colab_gpu: "NOT_RUN"
+    live_operations: "NOT_USED"
+    measured_overhead: "NOT_MEASURED"
+    rights: "UNKNOWN / DEFERRED"
+  checklist_audit:
+    result: "NOT_RUN_THIS_TURN; checkbox states unchanged; Stage 9 audit required"
+  next_turn:
+    stage: 8
+    action: "Propose the smallest additive design adaptation for one representative canonical record/adapter, incorporating revocable purpose-specific eligibility gates; no implementation without separate authorization."
