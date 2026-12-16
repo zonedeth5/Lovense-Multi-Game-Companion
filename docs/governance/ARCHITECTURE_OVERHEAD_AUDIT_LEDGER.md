@@ -1715,3 +1715,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No benchmark, runtime, memory, CPU, or CI-duration comparison was performed.
 - **Coupling/safety:** No provider, resolver, network, game, account, bridge, or device dependency introduced; trust gates remain U and authorization NOT_EVALUATED.
 - **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; record F12/F13/F14/F15/F16 for Stage 6 synthesis.
+
+
+### Run 4 / Global Cycle 138 / Overwatch Module Cycle 137 / Turn 1 — Stage 6 architecture-overhead audit
+
+- **Scope:** Synthetic v2 timestamp parsing/UTC normalization, evidence-reference sorting and returned representation, canonical digest, targeted CI workflow, and historical Stage 4 artifact lineage.
+- **Static observations:** F12 correction should be a narrow normalization-range validation, avoiding a second time representation. Evidence sorting remains O(r log r) per predicate; canonical payload construction/JSON encoding remains O(payload size). The F13 test split clarifies two distinct invariants without requiring result-schema expansion: same-object permutation invariance versus semantic equivalence across raw offset spellings.
+- **Lineage overhead:** Exact Stage 4 checkout commit and file blobs are now reconciled; no need for speculative full history rewrite. Current-blob targeted CI remains necessary.
+- **Measured overhead:** NOT_MEASURED. No runtime benchmark, memory/CPU, latency, or test-duration comparison was performed this turn.
+- **Coupling/safety:** No resolver, provider, network, game, account, bridge, device, or actuation dependency added. F16 wire codec remains deferred.
+- **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; recommendations remain design-level and unapproved for implementation.
