@@ -740,3 +740,11 @@ Every candidate receives a stable ID and records:
 - **Evidence:** RED runs 49785459950/49785459954; fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; exact source fetchback verified; GREEN not yet run.
 - **Existing candidate PI-2026-12-16-OW2-010:** remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** workflow latency, review time, duplicate-write rate, defect recurrence, CI resource use, and context/compute savings NOT_MEASURED.
+
+
+### Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The test-authoring correction (moving newly added test methods above the module main guard) is a task-specific test-file placement correction, not yet evidence of a reusable workflow improvement.
+- **Observation:** an initial test-only commit placed new methods after the `unittest.main()` guard; the first CI result did not discover them. The corrected test commit moved the guard to EOF, after which exact CI discovered all five new tests and produced the intended RED.
+- **Candidate:** retain this as a one-off defect-prevention lesson; do not promote a process rule without recurrence or measured impact.
+- **Measurement:** missed-test recurrence, CI false-green rate, review latency, rework time, and process-quality gain NOT_MEASURED. No quantified process improvement claimed.
