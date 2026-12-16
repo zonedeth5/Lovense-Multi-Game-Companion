@@ -1522,7 +1522,7 @@ These assignments apply to the three existing Checklist Worker automations. They
 | TASK-OW2-FEAT-CONTEXT-QUALITY-001 | P2 | Implement deterministic offline quality/eligibility classification for projected Overwatch map/mode/queue context. | IN_PROGRESS — implementation committed; 8 focused local tests PASS; GitHub Actions result NOT_OBSERVED | OW2-FEAT-002.c; OW2-PTR-TASK-OW2-FEAT-CONTEXT-QUALITY-001; features/context_projection.py; features/context_snapshot_reducer.py | Classify UNUSABLE / PARTIAL / COMPLETE_UNVALIDATED; preserve UNKNOWN, INVALID_VALUE, PRESENT_UNVALIDATED and field provenance; complete means structurally populated only, never vocabulary-validated; no defaults/inference/provider/live/bridge/device integration. |
 
 
-| TASK-OW2-FEAT-COMBAT-POLICY-001 | P2 | Implement offline-only policy classification for normalized Overwatch kill/assist/death candidates. | IN_PROGRESS — implementation committed; 12 focused local synthetic tests PASS; exact-commit Actions run pending | OW2-FEAT-003.a; OW2-PTR-TASK-OW2-FEAT-COMBAT-POLICY-001; features/combat_event_policy.py | Only explicitly SELF_CONFIRMED normalized recipients can become OFFLINE_CANDIDATE; OTHER excluded; UNKNOWN and unsupported/unsafe inputs abstain; every result LIVE_DISABLED; no player identifiers or output authorization. Exact provider mapping and publisher permission remain unresolved. |
+| TASK-OW2-FEAT-COMBAT-POLICY-001 | P2 | Implement offline-only policy classification for normalized Overwatch kill/assist/death candidates. | SYNTHETICALLY_CHECKED — GitHub Actions run 49742568283 SUCCESS | OW2-FEAT-003.a; OW2-PTR-TASK-OW2-FEAT-COMBAT-POLICY-001; features/combat_event_policy.py | Only explicitly SELF_CONFIRMED normalized recipients can become OFFLINE_CANDIDATE; OTHER excluded; UNKNOWN and unsupported/unsafe inputs abstain; every result LIVE_DISABLED; no player identifiers or output authorization. Exact provider mapping and publisher permission remain unresolved. |
 
 ### TASK-OW2-FEAT-COMBAT-POLICY-001 progress — Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1
 
@@ -1534,3 +1534,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Safety:** no GEP payload parsing, provider/game/account/process/network access, OCR/identity extraction, bridge call, haptic mapping, or device actuation. This does not establish event truth, publisher permission, source authorization, or live-use eligibility.
 - **Prior user attestation:** the user's message "verified" is recorded as USER_REPORTED confirmation of the preceding context-quality component only. It is not independent CI evidence; OW2-FEAT-002.c remains machine-verification-open pending exact-commit evidence.
 - **Next:** inspect the exact-commit Actions result; if successful, complete scoped checklist audit and final footer persistence. Keep OW2-FEAT-003 parent open.
+
+
+### TASK-OW2-FEAT-COMBAT-POLICY-001 result — Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1
+
+- **Status:** SYNTHETICALLY_CHECKED for OW2-FEAT-003.a only; parent OW2-FEAT-003 remains OPEN.
+- **Exact-commit CI:** GitHub Actions run 49742568283 on commit 2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58 — SUCCESS. Offline feature tests 55/55, dataset-audit 107/107, provider-status parser 5/5, and py_compile all PASS.
+- **Local focused suite:** 12/12 synthetic tests PASS in reconstructed harness.
+- **Implementation:** `features/combat_event_policy.py`; explicit SELF_CONFIRMED only → OFFLINE_CANDIDATE; OTHER → EXCLUDED; UNKNOWN → ABSTAINED; all outputs LIVE_DISABLED; no player identity fields emitted.
+- **Limits:** normalized synthetic contract only. No GEP payload mapping, event-truth validation, current retail-client compatibility, publisher permission, live use, haptic mapping, bridge, or device operation is established.
