@@ -1038,3 +1038,5 @@ Pair-level acceptance is conjunctive:
 - Stage 8 is complete for isolated synthetic implementation and verification only; Stage 9 adversarial review remains open.
 - The duplicate Stage 8 candidate files remain NOT_CANONICAL / NOT_INTEGRATED; canonical adapter paths are unchanged.
 - Parent TASK-OW2-SRC-005 remains OPEN. No rights, real-asset eligibility, or operational authorization is inferred.
+
+- [x] OW2-SRC-005-STAGE9 — Adversarial review and persistence audit of the canonical typed envelope. **Stage status:** REVIEW_COMPLETE / ACCEPTANCE_NOT_PASSED / REMEDIATION_REQUIRED. Evidence: `research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`; F1–F6 recorded; no code changes in Stage 9. Parent TASK-OW2-SRC-005 remains OPEN.
