@@ -720,3 +720,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** STATIC_REVIEW + DERIVATION based on repository artifacts; no new OBSERVATION from test execution, no SIMULATION, no EMPIRICAL evidence.
 - **Status:** proposal recorded; user design approval pending; not implemented, not tested, not promoted.
 - **Limits:** F12 behavior remains unapproved; F14 support policy undeclared; F15 historical lineage only; F16 codec deferred. Current-blob CI NOT_RUN. No rights, evidence truth, freshness, authority, production, or authorization claim.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — NO_NEW_CLAIM / OW2-BLK-001 approval reconciliation
+
+- **Disposition:** NO_NEW_CLAIM. Scope: explicit user approval of the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6×6 exhaustive-search cap; no external scientific source or new technical derivation was introduced.
+- **Evidence class:** USER_DECISION for approval; OBSERVATION for exact plan-blob inspection. Plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8.
+- **Status:** OW2-BLK-001 resolved for the missing-approval condition. OW2-BLK-002 approval evidence is present but remains for its separate blocker-processing turn. No implementation or tests were run.
+- **Limitations:** User approval does not establish correctness, runtime performance, production suitability, rights, annotation truth, or authorization. OW2-BLK-005 and OW2-BLK-006 remain open gates.
