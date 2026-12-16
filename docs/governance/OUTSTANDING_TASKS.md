@@ -1512,3 +1512,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE3-MULTIVALUED-ELIGIBILITY-DECOMPOSITION-2026-12-16.md`; commit `f50a8be52252d31094fcf463c9777858b89aa34d`.
 - **Claim:** OW2-KNOW-025 DERIVATION / UNPROMOTED; adaptation ADAPT-OW2-030 PROPOSED only.
 - **Next child/stage:** Stage 4 — pure synthetic truth-table oracle; 2,187 combinations for seven predicates; no real asset access.
+
+
+### TASK-OW2-SRC-005 progress — Run 2 / Global Cycle 111 / Overwatch Module Cycle 110 / Turn 1
+- **Stage:** 5 of 9 — adversarial review; COMPLETE for static review only.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; commit `6672f0c8cf6e19c683c157cfad9895ba94752c51`; exact fetchback verified.
+- **Material findings:** predicate mapping does not bind asset revision/component/purpose; `permitted` can be misread as authorization; NOT_APPLICABLE lacks evidence-backed handling; scalar-string iterable behavior needs an explicit contract/test. The strong-Kleene truth-table implementation is consistent by inspection; Stage 5 did not rerun tests.
+- **Decision:** retain a narrow synthetic logic primitive; purpose-bound typed adapter and independent authorization boundary required before product use. No real asset or rights authorization.
+- **Task status:** CLAIMED / IN_PROGRESS; Stage 5 closed, parent task remains OPEN.
+- **Limits:** no code changes, tests, CI, data acquisition, private data, training, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 6 — dialectic synthesis and minimal remediation plan.
