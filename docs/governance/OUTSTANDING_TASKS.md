@@ -2043,3 +2043,18 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim/promotion:** OW2-KNOW-026 and GK-008 received verification addenda; no new claim ID and no promotion. Promoted claims ledger unchanged.
 - **Checklist:** no acceptance checkbox changed; structural audit snapshot remains 75 active rows / 23 checked / 52 open.
 - **Next:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the F7 hardening only. Challenge constructor/evaluator revalidation, bypass boundaries, ordinary-string ordering/permutation behavior, and regressions; no F8/F9 or unrelated work.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 147 / Stage 4 F7 CI closeout
+
+- **Status:** Stage 4 COMPLETE_WITH_LIMITS; F7 RESOLVED_FOR_SYNTHETIC_V2_SCOPE; parent task remains OPEN.
+- **Correction to prior queue entries:** the earlier Stage 4 records saying repository execution/CI were unavailable predate the workflow runs and are superseded by this verified evidence.
+- **TDD RED:** commit `95a24d2b031ce8c532751dedb4eb8614e41696d7`, run `49769002084`; v2 regression failed specifically because `ValueError` was not raised. The unchanged v1 compatibility suite passed.
+- **Fix:** commit `643cc9472ff1a166d92aeb66b2477becbd393b9c`; shared `_required_text` now requires exact built-in `str`.
+- **GREEN:** run `49769116346`, job `153323034941`: v1 40/40, v2 38/38, source/test py_compile SUCCESS. Second workflow run `49769116338`, job `153323034540`: combined v1/v2 50-test step and module compile SUCCESS.
+- **Current exact source/test blobs:** `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`; both match the successful commit's content and were fetched back from current `community-development`.
+- **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-CI-VERIFICATION-2026-12-16.md`, blob `68431f5ffd02159693c1bf75d6d4e8754f526c25`.
+- **Limits:** synthetic v2 boundary only; no benchmark, full production integration, live game, provider/account/network/bridge/device/actuation or real-asset/rights verification. No unrelated blocker was closed. F8/F9 remain separate; F3 and trust/authorization gates remain as recorded.
+- **Checklist:** no state mutation; structural count remains 75 rows / 23 checked / 52 open / 0 missing / 0 duplicate / 0 orphan.
+- **Claim/promotion:** NO_NEW_SCIENTIFIC_CLAIM; no promotion.
+- **Next:** Stage 5 adversarial review of the F7 implementation/test boundary and residual comparator-key paths. Keep F8/F9 outside scope.
