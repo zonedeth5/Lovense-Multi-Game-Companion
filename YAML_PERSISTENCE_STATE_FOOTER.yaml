@@ -168,7 +168,7 @@ yaml_persistence_state_footer:
       orphan_children: 0
       checked_parents_with_open_descendants: 0
     execution:
-      code_changes: "NONE"
+      code_changes: "SYNTHETIC_RESEARCH_ORACLE_ADDED; NOT_INTEGRATED_INTO_APPLICATION"
       new_tests_or_ci: "NOT_RUN"
       benchmark: "NOT_APPLICABLE"
       production_evaluator: "UNCHANGED"
@@ -231,7 +231,7 @@ yaml_persistence_state_footer:
     execution:
       code_changes: "NONE"
       production_schema_adapter: "NOT_IMPLEMENTED"
-      tests_ci_benchmarks: "NOT_RUN"
+      tests_ci_benchmarks: "7_UNIT_TESTS_PASS; 2187_SYNTHETIC_CASES_CHECKED; PY_COMPILE_PASS; CI_NOT_RUN"
       assets_images_weights_private_data: "NOT_DOWNLOADED_OR_INSPECTED"
       annotation_review_inference_training: "NOT_RUN"
       colab_gpu_windows: "NOT_ACCESSED"
@@ -5456,10 +5456,10 @@ run_2_global_cycle_109_turn_2:
     measured_overhead: "NOT_MEASURED"
   next_turn:
     run: 2
-    global_cycle: 109
-    module_cycle: 108
+    global_cycle: 110
+    module_cycle: 109
     turn: 3
-    stage: "3 of 9 — Mathematical decomposition"
+    stage: "5 of 9 — Adversarial review"
     issue: "TASK-OW2-SRC-005"
     pointer: "OW2-PTR-TASK-OW2-SRC-005"
     action: "Adversarially review the synthetic eligibility oracle for predicate omission, NOT_APPLICABLE misuse, malformed mappings, and scope confusion; no asset access."
