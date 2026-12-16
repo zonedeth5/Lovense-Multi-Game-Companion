@@ -6607,7 +6607,11 @@ run_3_global_cycle_127_turn_2:
   reconciliation:
     handoff_blob: "2ba672ebca38c11039abc06770d5cd70ddaf2e89"
     queue_blob: "c9027d559912daea3d6a588b235e368b1dd4a71e"
-    checklist_blob: "bbe04df7f61e84ddf724fdc421f840137b164667"
+    checklist_blob: "525b0991d21e7d4463927bdcaed42d5a40e49ac5"
+    checklist_audit: "CHK-AUDIT-2026-12-16-OW2-C127-T1; 75 rows; 23 checked; 52 open; 0 duplicate IDs; 0 missing parents; 0 orphan children; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK; structural only"
+    pointer_registry_blob: "299f3a37c502fe46c83170f05485e7e55d17db1c"
+    knowledge_ledger_blob: "6739faee97caa4c40ea06359964b612ae2d71289"
+    process_ledger_blob: "9ae55d3f121e4efb251ad0df51ef1799c58761be"
     sign_in_register_blob: "caeafa30c68b853ca84ef60214de1e2ceaacdae6"
     architecture_audit_blob: "51f5e939c97d4ffca7ac7e4f57aafa15f00936f9"
     sign_in_id: "SIGNIN-2026-12-16-OW2-SRC005-STAGE8-001"
