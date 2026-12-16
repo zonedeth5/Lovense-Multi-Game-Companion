@@ -606,7 +606,9 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
                         else "U"
                     )
                     self.assertEqual(result.content_eligibility, expected)
-                    self.assertEqual(result.trusted_eligibility, "U")
+                    self.assertEqual(
+                        result.trusted_eligibility, "F" if expected == "F" else "U"
+                    )
                     self.assertEqual(result.authorization, "NOT_EVALUATED")
 
     def test_not_applicable_is_unknown_in_aggregate_and_false_still_dominates(self):
@@ -633,7 +635,7 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         )
         result = m.evaluate_envelope_v2(candidate)
         self.assertEqual(result.content_eligibility, "F")
-        self.assertEqual(result.trusted_eligibility, "U")
+        self.assertEqual(result.trusted_eligibility, "F")
         self.assertEqual(result.authorization, "NOT_EVALUATED")
 
     def test_result_identity_metadata_matches_request_and_digest_is_stable(self):
