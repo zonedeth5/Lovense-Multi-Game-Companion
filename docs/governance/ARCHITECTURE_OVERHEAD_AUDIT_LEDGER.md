@@ -1834,3 +1834,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Implementation:** none. Production source blob remains `3b753461b58d0c23562a89f8cd61d93b7af817d2`.
 - **Verification:** test blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` fetched from GitHub after write. RED NOT_OBSERVED; no test, compile, CI, benchmark, or runtime executed. Current implementation is expected to fail the new assertion because `_required_text` accepts subclasses, but this has not been run.
 - **Architecture:** no new component or dependency. The minimal proposed implementation is a strict built-in-string type check in the shared validator; do not apply before observing RED. Execution blocked by unavailable local/network runner and absent GitHub Actions dispatch tool.
+
+## Run 5 / Global Cycle 147 / Stage 4 architecture-overhead audit
+
+- Pipeline reviewed: request validation → schema validation → atomic predicate evaluation → canonical ordering → digest serialization → result return.
+- Finding: The same accepted component identifier participates in validation, canonical payload ordering, and returned-record ordering. A strict built-in-string boundary at the shared text validator is the smallest single-point correction; no new middleware/service is justified.
+- Risk: narrowing accepted Python object types may affect callers that supply str subclasses. No compatibility requirement was found in the inspected contract; focused regression and full suite must verify.
+- Evidence: STATIC_REVIEW + DERIVATION. Runtime, memory, latency, CPU, I/O and benchmark NOT_MEASURED.
+- No source/test changes. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
