@@ -1604,3 +1604,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Dependencies:** Stage 9 review complete; canonical current adapter/tests fetched; external host-owned policy/inventory trust source is not yet established.
 - **Safety:** synthetic-only. BLK-006 remains active for real/private assets, rights/evidence truth, training, empirical transfer, redistribution, production, and permission claims.
 - **Next:** Stage 2 of 9 — orthogonal concept research on trusted policy distribution/registry trust anchors and asset-inventory provenance; no cryptographic mechanism or trust root assumed.
+
+
+### TASK-OW2-SRC-005-RM-001 — Stage 1 remediation acceptance plan (Run 3 / Global Cycle 116)
+
+- **Parent:** TASK-OW2-SRC-005 (OPEN; Stage 9 review complete; full Stage 3 eligibility contract NOT_ACCEPTED).
+- **Owner:** Checklist Worker 03 / Overwatch 2.
+- **Claim:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+- **Status:** Stage 1 COMPLETE for repository state extraction, blocker preflight, current-code drift assessment, and proposed F1–F7 remediation acceptance plan. No implementation authorized.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-PLAN-RUN3-2026-12-16.md`.
+- **Current baseline:** canonical adapter/test blobs are `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `9615c34e30a5384f88ad08e41ac8657f1c302e61`; these differ from the blobs reviewed by the Stage 9 report. F4/F5 appear mitigated but are not independently verified on these exact blobs. F1–F3 remain open; F6 is partially mitigated; F7 flags caller-supplied evidence-status semantics without an authoritative policy.
+- **Plan:** add global predicates, atomic result traceability, trusted policy and inventory bindings, exact-current-blob tests, and remove/defer unsupported evidence-status semantics. Tests-first; synthetic-only.
+- **Preflight:** OW2-BLK-001/002/004/005 NOT_RELEVANT to this bounded plan; OW2-BLK-003 RESOLVED; OW2-BLK-006 constrains real/private data, rights, annotation truth, transfer, training, production, and permission claims but does not block synthetic planning. Decision PROCEED_WITH_LIMITS.
+- **Safety:** no real/private assets, network/provider/account/game, bridge, device, actuation, inference, training, Colab/GPU, or Windows runtime.
+- **Next:** Stage 2 orthogonal concept research on content-addressed policy manifests and trusted local registry/inventory provenance. No code until user approval of the selected trust model.
