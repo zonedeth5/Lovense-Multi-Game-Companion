@@ -2626,3 +2626,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Verification:** no dynamic reproduction; tests/compile/CLI/CI/benchmark/runtime NOT_RUN. Stage 4 runner blocker remains unresolved. No source/test/schema/dependency/workflow/checklist acceptance changes.
 - **Architecture:** no runtime change; runtime and test maintenance overhead unmeasured. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
 - **Next:** Stage 6 reconcile proposed strict JSON domain with existing acceptance and decide minimal tests/contract scope; no source/test changes while runner blocked.
+
+
+
+## Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1 — Stage 6 contract scope synthesis
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-C170-STAGE6-001; manual continuation, not scheduled Worker 03.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic event-ID keyed replay comparator.
+- **Opening HEAD for synthesis:** 6f16a47255555f8e533c4f99cab6e405dd88784d; sign-in commit ff6d41647fc0e9aa8eb6f85865113184a17d2d9f; Stage 6 blocker-preflight commit 6f16a47255555f8e533c4f99cab6e405dd88784d.
+- **Stage 6 report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE6-CONTRACT-SCOPE-SYNTHESIS-2026-12-16.md; commit 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374.
+- **Decision:** strict JSON-safe domain belongs to the comparator's public contract and eventual acceptance. Implement recursive validation/parser rejection as a separate bounded child task, but treat it as prerequisite for public Python API acceptance. Keep it out of the metamorphic-test patch.
+- **Minimal tests:** P0 MR-2 reversal; strengthen MR-4 full before/after snapshots; add valid sequence mutation; add non-empty MR-1. Keep existing outer-array permutation. Defer MR-3 until incremental fault detection justifies cost. P1 hardening negative tests: subclasses, recursive invalid values, non-string keys, cycles/custom objects, NaN/Infinity direct API and CLI.
+- **Static/dynamic boundary:** equations, current test coverage, ID semantics, architecture impact, and O(N) validation traversal are static conclusions. Exact-revision RED/GREEN, rejection behavior, CLI exit/stderr, combined replay/lifecycle tests, compile, and performance require dynamic execution.
+- **Verification:** no tests, dynamic reproduction, compile, CLI, CI, benchmark, or runtime executed. Stage 4 runner blocker remains. Source/test/schema/dependency/workflow/checklist acceptance unchanged.
+- **Claims/adaptation:** OW2-KNOW-032 remains DERIVATION + STATIC_REVIEW / UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / SCOPE_SYNTHESIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new claim.
+- **Architecture:** NO_ARCHITECTURE_CHANGE; no measured overhead. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
+- **Next:** Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 7 claim certification for OW2-KNOW-032 and ADAPT-OW2-035; preserve runner and safety gates.
