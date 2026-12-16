@@ -748,3 +748,11 @@ Every candidate receives a stable ID and records:
 - **Observation:** an initial test-only commit placed new methods after the `unittest.main()` guard; the first CI result did not discover them. The corrected test commit moved the guard to EOF, after which exact CI discovered all five new tests and produced the intended RED.
 - **Candidate:** retain this as a one-off defect-prevention lesson; do not promote a process rule without recurrence or measured impact.
 - **Measurement:** missed-test recurrence, CI false-green rate, review latency, rework time, and process-quality gain NOT_MEASURED. No quantified process improvement claimed.
+
+
+### Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The test-discovery correction and exact-commit RED/GREEN sequence apply existing TDD and verification requirements; this turn does not demonstrate a reusable process improvement.
+- **Evidence:** test-only RED commit a565ce736937cbf728e1c3606b48efb165824383; source-fix commit e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; successful Actions runs 49788477511 and 49788477599.
+- **Existing candidate PI-2026-12-16-OW2-010:** remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** test discovery defect recurrence, workflow latency, review time, CI resource use, defect recurrence, context savings, and process-quality delta NOT_MEASURED. No efficiency or quality gain claimed.
