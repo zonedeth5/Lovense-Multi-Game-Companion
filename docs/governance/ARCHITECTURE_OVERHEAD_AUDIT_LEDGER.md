@@ -1760,3 +1760,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** review latency, runtime, memory, CI duration, and compute overhead NOT_MEASURED.
 - **Disposition:** blocker remains USER_DECISION_PENDING. No source/test changes; no tests/compile/CI/benchmark run.
 - **Safety:** production evaluator remains out of scope; real/private assets and live operations not accessed.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 approval reconciliation audit
+
+- **Disposition:** RESOLVED — USER_APPROVAL_RECEIVED after prior-context retrieval recovered the explicit approval of exact plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`.
+- **Architecture effect:** approval changes the authorization state for the isolated synthetic oracle plan only; it introduces no new component or production coupling.
+- **Measured overhead:** NOT_MEASURED. No implementation, tests, compile, CI, benchmark, or runtime measurement this turn.
+- **Remaining gates:** BLK-002 performance evidence, BLK-005 exact committed-revision test evidence, BLK-006 external evidence/rights/real-data gates remain independent.
