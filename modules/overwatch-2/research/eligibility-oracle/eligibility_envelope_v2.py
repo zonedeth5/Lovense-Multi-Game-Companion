@@ -92,9 +92,9 @@ class PredicateInput:
 
     def __post_init__(self):
         _required_text(self.predicate_name, "predicate_name")
-        if not isinstance(self.state, str) or self.state not in _STATES:
+        if type(self.state) is not str or self.state not in _STATES:
             raise ValueError("state must be exactly T, F, or U")
-        if not isinstance(self.applicability, str) or self.applicability not in _APPLICABILITY:
+        if type(self.applicability) is not str or self.applicability not in _APPLICABILITY:
             raise ValueError("unsupported applicability")
         if isinstance(self.evidence_references, (str, bytes)):
             raise ValueError("evidence_references must be a sequence")
