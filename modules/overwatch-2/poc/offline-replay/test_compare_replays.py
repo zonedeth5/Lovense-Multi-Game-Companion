@@ -1,5 +1,10 @@
 import importlib
+import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 
 
 def envelope(event_id, sequence, payload=None, **overrides):
@@ -26,9 +31,58 @@ def envelope(event_id, sequence, payload=None, **overrides):
 class ReplayDiffTests(unittest.TestCase):
     def setUp(self):
         try:
-            self.compare_replays = importlib.import_module("compare_replays").compare_replays
+            module = importlib.import_module("compare_replays")
+            self.compare_replays = module.compare_replays
+            self.main = module.main
         except (ModuleNotFoundError, AttributeError) as exc:
             self.fail(f"compare_replays feature API is missing: {exc}")
+
+
+    def _run_cli(self, before, after, *options):
+        with tempfile.TemporaryDirectory() as directory:
+            before_path = Path(directory) / "before.json"
+            after_path = Path(directory) / "after.json"
+            before_path.write_text(json.dumps(before), encoding="utf-8")
+            after_path.write_text(json.dumps(after), encoding="utf-8")
+            output = StringIO()
+            with redirect_stdout(output):
+                exit_code = self.main(
+                    [str(before_path), str(after_path), *options]
+                )
+            return exit_code, json.loads(output.getvalue())
+
+    def test_cli_fail_on_change_exits_one_for_added_removed_and_changed(self):
+        before = [
+            envelope("changed", 1, {"state": "MATCH_STARTED"}),
+            envelope("removed", 2),
+        ]
+        after = [
+            envelope("changed", 1, {"state": "MATCH_ENDED"}),
+            envelope("added", 3),
+        ]
+
+        exit_code, output = self._run_cli(
+            before, after, "--fail-on-change"
+        )
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(output["counts"]["added"], 1)
+        self.assertEqual(output["counts"]["removed"], 1)
+        self.assertEqual(output["counts"]["changed"], 1)
+
+    def test_cli_fail_on_change_exits_zero_for_identical_replays(self):
+        records = [envelope("same", 1)]
+        exit_code, output = self._run_cli(
+            records, records, "--fail-on-change"
+        )
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(output["counts"]["unchanged"], 1)
+
+    def test_cli_default_exit_code_remains_zero_when_diff_exists(self):
+        before = [envelope("same", 1)]
+        after = [envelope("same", 2)]
+        exit_code, output = self._run_cli(before, after)
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(output["counts"]["changed"], 1)
 
     def test_classifies_added_removed_changed_and_unchanged(self):
         before = [

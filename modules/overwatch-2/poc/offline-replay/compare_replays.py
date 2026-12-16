@@ -140,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path, help="first normalized replay JSON array")
     parser.add_argument("after", type=Path, help="second normalized replay JSON array")
+    parser.add_argument(
+        "--fail-on-change",
+        action="store_true",
+        help="exit with status 1 when any events are added, removed, or changed",
+    )
     args = parser.parse_args(argv)
     try:
         before = json.loads(args.before.read_text(encoding="utf-8"))
@@ -150,6 +155,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     json.dump(result, sys.stdout, indent=2, sort_keys=True)
     sys.stdout.write("\n")
+    if args.fail_on_change and any(
+        result["counts"][category] for category in ("added", "removed", "changed")
+    ):
+        return 1
     return 0
 
 
