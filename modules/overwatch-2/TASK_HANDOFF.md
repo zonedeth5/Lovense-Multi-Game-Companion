@@ -1656,3 +1656,37 @@ Implement a deterministic local session-lifecycle reducer consuming these replay
 - **Architecture overhead:** test-only addition; no production/runtime path, service, network hop, asset ingestion, or device path. Runtime/memory/latency/storage overhead NOT_MEASURED.
 - **Parent task:** TASK-OW2-SRC-005 remains OPEN; BLK-006 remains active.
 - **Next:** Stage 5 of 9 — adversarial review of the mathematical contract, test sufficiency, trust boundaries, and counterexamples. Keep F1/F2 implementation gaps open; do not implement in Stage 5.
+
+
+## Run 3 / Global Cycle 119 / Overwatch Module Cycle 118 / Turn 1 — TASK-OW2-TEST-001-REPLAY-002
+
+### Objective
+Implement the next single Overwatch 2 feature: deterministic local session-lifecycle reduction over normalized synthetic replay envelopes.
+
+### Implementation
+- Added `poc/offline-replay/lifecycle.py` with pure `reduce_lifecycle(events)`.
+- Added `poc/offline-replay/test_lifecycle.py` and extended README usage/contract documentation.
+- Known source states map to ACTIVE, PAUSED, ENDED, or NOT_IN_MATCH. Map/mode/queue context is tracked separately; context-only events do not infer session state.
+- Unknown source states, unsupported event types/context fields, malformed state payloads, invalid transitions, conflicting duplicate IDs, and sequence regressions degrade the result and preserve diagnostic codes.
+- Exact duplicate IDs are idempotently suppressed. A later explicit recognized state anchor can re-synchronize the reducer.
+- The reducer accepts only Overwatch 2 `LOCAL_SIMULATION` / `OFFLINE_ONLY` envelopes and returns `SESSION_STATE_ONLY`; no command, bridge-intent, or device-command interface exists.
+
+### TDD and verification
+- RED: tests-first import failed because `lifecycle.py` did not yet exist.
+- GREEN: 13 lifecycle tests plus 9 existing replay tests passed (22/22 total).
+- Integration: replay fixture → normalized envelopes → lifecycle reducer produced ENDED with synthetic map context.
+- Compile: `python -m py_compile replay.py lifecycle.py test_replay.py test_lifecycle.py` exited 0.
+- Exact local Git blob matches:
+  - lifecycle.py `caf3786e18a4286e9e63d41a751c6a169b2fb72e`
+  - test_lifecycle.py `b64988464cc8371ed756567a90be479306f77bf8`
+  - replay.py `f404c31d2e98e988111107fb7ac2a6acb9d8ff80`
+  - test_replay.py `326d7439bfd8e0e74a16b6dda47c8a9a42073d46`
+- README blob `01eb70ee31d600d37efe725bdf8e64d288bee00f`.
+- No full repository CI. No live game, provider, account, network, bridge, device, or real/private asset accessed.
+
+### Limits
+- State vocabulary and transition rules are an explicit synthetic POC contract, not validated Overwatch provider semantics.
+- This does not complete TASK-OW2-TEST-001, provider lifecycle integration, live event collection, bridge integration, or physical-device verification.
+
+### Next feature
+Build a deterministic session-context snapshot API that combines the reducer's lifecycle and context into a versioned read-only snapshot, with stale/unknown semantics and no command output. Keep it offline-only and tests-first.
