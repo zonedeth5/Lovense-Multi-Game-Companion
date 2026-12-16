@@ -2680,3 +2680,11 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Verification:** no tests, compile, CI, benchmark, inference, runtime or media acquisition. No code/source/test/workflow/dependency changes. No fork or vote. Storage capacity and processing performance NOT_MEASURED.
 - **Architecture audit:** static only; virtual chunk references may reduce per-worker duplication, but this remains an unmeasured hypothesis.
 - **Next bounded action:** Run 7 / Global Cycle 172 / Module Cycle 171 / Turn 1 — Stage 2 orthogonal research into provenance-preserving video segmentation and multi-worker job orchestration; no code, fork or media acquisition.
+
+ 
+### Run 7 video-ingestion Stage 1 — global-cycle reconciliation
+
+- The first Stage 1 record used Global Cycle 171 / Module Cycle 170. A concurrent Run 6 / Stage 7 turn was already recorded at Global Cycle 171; Run 6 Stage 8 was next at Global Cycle 172.
+- Effective counters for this separate video-ingestion task are therefore Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. Preserve the earlier counter record as history; do not reuse Global Cycle 171.
+- The concurrent Run 6 task remains separate and is not claimed, completed, or modified here.
+- Next: Run 7 / Global Cycle 174 / Module Cycle 173 / Turn 1 — Stage 2 orthogonal research for the video-ingestion pipeline.
