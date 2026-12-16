@@ -118,3 +118,16 @@ Do not block independent safe work merely because a separate decision is pending
 - **Next action:** Hold source/test edits. After explicit approval, run the focused exact-revision RED regression first; only then implement the minimal change and verify v2/v1 suites and compilation.
 - **Limitations:** Does not block documentation-only preflight or unrelated safe work. BLK-006 remains a separate external gate for real/private assets, rights, truth, production, and live use.
 - **Resolution:** NONE. No user approval inferred; no source/test mutation or test execution.
+
+
+### OW2-BLK-007 closure addendum — explicit F7 user approval
+
+- **Date / task:** 2026-12-16; Run 6 / Global Cycle 156; TASK-OW2-SRC-005-REMEDIATION-001, F7 only.
+- **Superseding status:** **RESOLVED — USER_APPROVAL_RECEIVED**, limited strictly to the F7 source/test paths and change set enumerated in the Stage 8 authorization preflight.
+- **User decision:** “You may begin f7.” The decision was given directly in response to the pending F7 authorization gate; the immediately preceding preflight enumerated the exact two paths, exact nested-type/status validation changes, required tests-first RED, and explicit exclusions.
+- **Authorized paths:** `modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py`; `modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py`.
+- **Boundaries:** F7 only; no F8/F9, parent task, product integration, real data, live game/provider/account/network, bridge, device, or actuation. BLK-006 remains active for real/private assets, rights, truth, training, production, and live-use claims.
+- **Evidence:** USER_DECISION, verified from the current conversation; report `OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md`.
+- **Implementation state:** One test-only regression committed (test blob `c598ce213337bf76b059036bc0511cf33e097668`); exact fetchback verified. Test execution NOT_RUN; expected RED NOT_ESTABLISHED; source unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7`.
+- **Closure meaning:** only the user-approval blocker is resolved. F7 acceptance remains OPEN / NOT_PASSED until the required RED/GREEN and regression verification gates pass.
+- **Next:** execute the focused RED regression against commit `f29c531707f9aaa44ecbf07733dff50cafb55853`; do not edit source before observed RED.
