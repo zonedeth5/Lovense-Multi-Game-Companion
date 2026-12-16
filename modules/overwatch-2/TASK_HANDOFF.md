@@ -1717,3 +1717,33 @@ Build a deterministic session-context snapshot API that combines the reducer's l
 
 ### Next stage
 Stage 6 of 9 — dialectic synthesis: compare caller-supplied policy, embedded immutable baseline, host-resolved policy, and the user-selected hybrid; preserve unidentified trust-owner and inventory-producer dependencies. No implementation in Stage 6.
+
+## Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 6
+
+### Objective and boundary
+- Completed the design-only dialectic synthesis of caller-supplied policy/inventory (A), host-resolved instances (B), immutable package baseline (C), and the user-selected hybrid (D).
+- The controlling user decision is GK-005: immutable package-owned schema and mandatory baseline plus host-resolved concrete policy instances. Stage 6 selects D as the architecture direction, not as an implementation or permission grant.
+- Preserved the prior decision: pure strong-Kleene primitive + separate typed adapter.
+
+### Synthesis
+- Reject A as a trust-bearing interface; retain caller data only as explicitly untrusted test input.
+- Retain C as the non-weakenable structural floor: five global predicate types and two component predicate types for every inventoried component.
+- Require B for concrete policy authority: caller selects only an allowed policy identifier/purpose; a host-controlled resolver obtains the manifest from a separately provisioned trust configuration.
+- Keep inventory authority/completeness separate from policy authority. Inventory must bind exact asset ID/revision; producer/attester recognition and completeness remain separate gates.
+- Return subject binding explicitly, preserve every atomic global/component state and exact predicate-to-evidence mapping, and independently recompute the content aggregate.
+- Caller-supplied CURRENT labels, digests, signer names, completeness flags, N/A booleans, or trust states cannot establish T.
+- Keep `authorization=NOT_EVALUATED` on every result path.
+
+### Unresolved trust dependencies
+Host trust owner, registry authority/bootstrap, policy publisher/revocation authority, resolver deployment identity, inventory producer/attester, source-owner authority, signature/key system, freshness interval/trusted clock, and package update trust path remain UNIDENTIFIED / NOT_SELECTED. Policy authenticity, inventory provenance, inventory completeness, and subject binding remain U unless independently established. Stage 6 does not close F3.
+
+### Artifact and disposition
+- Stage 6 report: `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`; exact fetchback verified.
+- No code, tests, resolver, registry, keys, signatures, or product integration were added. No tests were run in Stage 6.
+- Stage 4 supplemental 18/18 CI remains noncanonical and is not adapter conformance evidence.
+- Stage status: DESIGN_SYNTHESIS_COMPLETE; F1/F2 specified but not implemented; F3 externally blocked; acceptance NOT_PASSED.
+- NO_NEW_SCIENTIFIC_CLAIM. OW2-KNOW-025 remains UNPROMOTED. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- No real/private assets, live game/provider/account/network, bridge, device, or actuation accessed. Rights/permission UNKNOWN. Runtime overhead NOT_MEASURED.
+
+### Next stage
+Stage 7 of 9 — claim certification of the remediation design and evidence boundaries. No implementation in Stage 7.
