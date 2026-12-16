@@ -1396,3 +1396,12 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **TDD and local verification:** test file committed before implementation. Twelve focused synthetic tests PASS in a reconstructed local harness using the implementation logic; this is not a full repository checkout. Exact-commit GitHub Actions run 49742568283 was observed IN_PROGRESS after workflow commit 2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58; final result pending.
 - **Commits:** test-first `6bcb43df3aa7d44a21d4fa776e1e2e535b33f5d1`; implementation `ce01f24da671169d2eb2812be60275c1217c5990`; package export `a6a90e7eed414f0ed9042b774c0badb4b4b76c02`; workflow `ff6078f212cb0fd8017709b7bbdaa295f33e4ede`; README `2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58`; task pointer `31ce5cf2f8eb9f152900cec3aa5158778823422c`.
 - **Next:** verify the Actions run and fetch back every changed file. Keep parent OW2-FEAT-003 open; do not merge.
+
+
+### Verification result — OW2-FEAT-003.a
+
+- **GitHub Actions:** run 49742568283 SUCCESS on commit `2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58`. Job `match-lifecycle` completed all steps successfully: 55/55 offline feature tests, 107/107 dataset-audit tests, 5/5 provider-status parser tests, and Python compilation.
+- **Disposition:** OW2-FEAT-003.a SYNTHETICALLY_CHECKED. Parent OW2-FEAT-003 remains open; exact GEP mapping, publisher policy, source authorization, integration, and live use are not established.
+- **OW2-FEAT-002.c:** same exact-commit workflow included its tests and compile target; this supplies the previously missing independent CI evidence. Child OW2-FEAT-002.c can now be marked SYNTHETICALLY_CHECKED; parent OW2-FEAT-002 remains open.
+- **User confirmation:** user's earlier "verified" is preserved separately as USER_REPORTED, not substituted for the CI evidence.
+- **Next bounded feature:** OW2-FEAT-004 — roster handling and identifier minimization. Begin with a synthetic-only minimal-field policy contract; do not parse BattleTags or implement identity extraction.
