@@ -229,3 +229,12 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Blocker snapshot:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-boundary approval); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate matching-oracle cap); BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate user-reported script result); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution evidence); BLK-006 EXTERNAL_EVIDENCE_GATE — remains a hard gate for real/private data, annotation truth, training, empirical transfer and production claims; it does not block synthetic reference-oracle checks.
 - **Decision:** PROCEED_WITH_LIMITS — test-only reference oracle and hand-authored synthetic records. No schema/production adapter implementation, real/private data, dataset ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Preflight timing:** Pointer and blocker review completed before the test harness was written and executed.
+
+### Preflight receipt — CANONICAL-FEATURE-IO-001 / Stage 5 / Run 2 / Global Cycle 104 / Turn 1
+
+- Pointer: OW2-PTR-CANONICAL-FEATURE-IO-001; scope unchanged.
+- Worker: Checklist Worker 03 (Automation_f1d88319d0bc81918eebea3a307973c8); 2026-12-15T20:55:00-05:00.
+- Blocker snapshot: BLK-001/002/004/005 NOT_RELEVANT to static adversarial review; BLK-003 RESOLVED; BLK-006 remains a hard gate for real/private data, annotation truth, training, empirical transfer and production claims, but does not block static review of synthetic oracle code.
+- Decision: PROCEED_WITH_LIMITS — static code/test challenge and additive research note only. No code, tests, data ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
+- Evidence read: Stage 3 decomposition blob 4a655a2ba7a110e8c89437c190c23e4fefc4ff7f; Stage 4 oracle blob 2e38f5513e916e544c5b1b42d27ec557e38d435b; focused test blob a4008a9427b817ccd05d8535711bbd972cbde596; I/O standard blob 5c99d873d3637edadfc733d88131f0e2cb3dd555.
+- Reviewed before adversarial work: YES.
