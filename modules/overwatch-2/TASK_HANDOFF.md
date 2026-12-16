@@ -1747,3 +1747,27 @@ Host trust owner, registry authority/bootstrap, policy publisher/revocation auth
 
 ### Next stage
 Stage 7 of 9 — claim certification of the remediation design and evidence boundaries. No implementation in Stage 7.
+
+## Run 3 / Global Cycle 124 / Overwatch Module Cycle 123 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 7
+
+### Objective and result
+- Completed Stage 7 claim certification of the remediation design and evidence boundaries; documentary review only.
+- Certification artifact: `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `d933e3980da689d6257c3a54471477e0c64da977`; exact fetchback verified.
+- **NO_NEW_SCIENTIFIC_CLAIM.** OW2-KNOW-025 remains certified only for the formal strong-Kleene logic primitive and UNPROMOTED. Its wording is scoped: seven predicate types, with n(m)=5+2m instances; aggregate T is not operational authorization.
+- GK-001/002 remain external-standard distinctions/analogies, not rights or truth evidence. GK-003/004 remain formal design derivations. GK-005 remains a USER_DECISION design direction, not empirical evidence. GK-006 remains an observation of the inspected synthetic interface gap.
+
+### Findings and disposition
+- F1 global predicate schema/records: OPEN.
+- F2 atomic predicate/evidence result mapping: OPEN.
+- F3 host trust owner, registry/bootstrap, resolver, inventory producer/attester and source-owner authority: EXTERNALLY_BLOCKED; trust states U.
+- F4/F5 structural checks previously passed; freshness-age/revocation policy and evidence truth remain unverified.
+- F6 non-vacuous mutation/permutation checks are present; no Stage 7 rerun.
+- Promotion gate NOT_MET. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No promoted-ledger entry added.
+
+### Verification and limits
+- Report and all referenced Stage 2–6 artifacts were fetched from the current branch; no tests, code, resolver, registry, keys, real assets, live game/provider/account/network, bridge, device or actuation were used in Stage 7.
+- Full repository CI NOT_RUN; runtime overhead NOT_MEASURED; rights, evidence truth, inventory completeness and operational permission UNKNOWN.
+- Sign-in/read receipt and issue-scoped preflight recorded; Stage 7 is complete as a claim-certification record only.
+
+### Next
+Stage 8 of 9 — architecture adaptation: tests-first, implement the smallest offline/synthetic F1/F2 contract changes and explicit U trust behavior. Fixture resolvers must remain SYNTHETIC/UNTRUSTED; do not invent a production trust owner or set trust gates T; authorization remains NOT_EVALUATED.
