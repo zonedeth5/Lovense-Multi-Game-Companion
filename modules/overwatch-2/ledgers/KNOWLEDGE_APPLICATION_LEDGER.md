@@ -998,3 +998,14 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; comparator blob 5ceee9033973ed8f0cb54c231999e13dea294d27; tests blob 6658e19af610c31c38ab006488430dacaff17606; Stage 6 report 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374.
 - **Limitations:** no dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. This is not a reproduced defect or empirical reliability result. OW2-KNOW-032 remains UNPROMOTED / NOT_TESTED.
 - **Falsifier/review trigger:** documented private-caller contract that guarantees JSON-only values and narrows public API; valid JSON-domain counterexample; validator bypass; or measured hardening cost disproportionate to benefit.
+
+### OW2-KNOW-032 — Stage 7 claim certification addendum
+
+- Run/task: Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- Certification: CERTIFIED_WITH_LIMITS for a static Python direct-call/CLI accepted-domain claim only. Evidence class remains DERIVATION + STATIC_REVIEW; no dynamic reproduction or empirical result.
+- Exact evidence: comparator blob 5ceee9033973ed8f0cb54c231999e13dea294d27; focused tests blob 6658e19af610c31c38ab006488430dacaff17606; Stage 5 report blob 2a0cfd0a824aeb0435ccc528d4e2da1690e1fe2e; Stage 6 report blob 3fd46f351c218a224b9df528d4e2da1690e1fe2e; Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655.
+- Bounded statement: current comparator shallow/broad input validation does not enforce JSON-safe preconditions needed for total deterministic reasoning across arbitrary direct Python inputs; CLI parsing also accepts non-finite constants by default. This is a static contract gap, not an executed failure.
+- Lineage: OW2-SRC-080 → OW2-KNOW-030 (external method claim in the paper's studied systems only) → ADAPT-OW2-035 (project-specific derivation). No paper result or fault-detection percentage is transferred to this comparator.
+- Counterevidence/limits: current CLI callers usually provide JSON-decoded values, but json.loads admits NaN/Infinity absent parse_constant; direct Python callers can supply broader objects. No runtime or mutation evidence exists. Proposed validation traversal cost remains unmeasured.
+- Falsifiers/review triggers: documented enforced JSON-only caller boundary; valid-domain counterexample; validator bypass; or measured hardening/test maintenance cost disproportionate to benefit.
+- Promotion gate: acceptance evidence FAIL/NOT_RUN; adaptation incremental value NOT_ESTABLISHED; no promotion candidate registered. Status: CERTIFIED_WITH_LIMITS / UNPROMOTED / NOT_TESTED.
