@@ -29,6 +29,7 @@ jobs:
       - name: Run Python integration & experiment tests
         run: |
           python -m unittest discover -s prototype/integrations -p "test_*.py" -v
+          python -m unittest discover -s prototype/dl -p "test_*.py" -v
           if [ -d prototype/experiments ]; then
             python -m unittest discover -s prototype/experiments -p "test_*.py" -v
           fi

@@ -1,0 +1,83 @@
+{
+  "row_semantics": {
+    "onnx_path": "C:\\Users\\zone\\Downloads\\ow2-public-gameplay\\models\\ow2_row_semantics.onnx",
+    "onnx_bytes": 571140,
+    "params": 119886,
+    "val_best_acc": 1.0,
+    "test": {
+      "total": 168,
+      "accuracy": 0.9524,
+      "macro_f1": 0.8638,
+      "per_class": {
+        "not_kill_row": {
+          "support": 107,
+          "tp": 106,
+          "fp": 1,
+          "fn": 1,
+          "f1": 0.9907
+        },
+        "ally_elimination": {
+          "support": 27,
+          "tp": 26,
+          "fp": 5,
+          "fn": 1,
+          "f1": 0.8966
+        },
+        "ultimate_or_crit_elim": {
+          "support": 11,
+          "tp": 8,
+          "fp": 0,
+          "fn": 3,
+          "f1": 0.8421
+        },
+        "enemy_kill": {
+          "support": 19,
+          "tp": 18,
+          "fp": 2,
+          "fn": 1,
+          "f1": 0.9231
+        },
+        "environmental_or_self_fall": {
+          "support": 4,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "f1": 0.6667
+        }
+      }
+    },
+    "ort_p50_ms": 0.25,
+    "onnx_max_abs_diff": 2.086162567138672e-07
+  },
+  "fast_detector": {
+    "onnx_path": "C:\\Users\\zone\\Downloads\\ow2-public-gameplay\\models\\ow2_fast_detector.onnx",
+    "onnx_bytes": 282056,
+    "params": 68437,
+    "val_best_f1": 0.9836,
+    "fast_detector_test": {
+      "images": 45,
+      "tp": 58,
+      "fp": 6,
+      "fn": 3,
+      "precision": 0.9062,
+      "recall": 0.9508,
+      "f1": 0.928,
+      "p50_ms": 6.27,
+      "p95_ms": 12.96,
+      "tuned_threshold": 0.28
+    },
+    "yolov8s_baseline_test": {
+      "images": 45,
+      "tp": 60,
+      "fp": 5,
+      "fn": 1,
+      "precision": 0.9231,
+      "recall": 0.9836,
+      "f1": 0.9524,
+      "p50_ms": 161.9,
+      "p95_ms": 186.75,
+      "onnx_bytes": 45394567
+    },
+    "onnx_max_abs_diff": 3.0994415283203125e-06
+  }
+}

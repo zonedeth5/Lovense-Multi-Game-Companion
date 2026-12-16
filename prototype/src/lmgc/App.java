@@ -214,7 +214,7 @@ public final class App {
         tabs.addTab("Device", deviceTab());
         tabs.addTab("Events", eventsTab());
         tabs.addTab("Screen Watch", screenTab());
-        tabs.addTab("YouTube / VOD Test", youtubeTab());
+        tabs.addTab("YouTube / VOD & DL", youtubeTab());
         tabs.addTab("Integrations", integrationsTab());
 
         logArea.setEditable(false);
@@ -588,18 +588,50 @@ public final class App {
         return configKey;
     }
 
-    private Path resolveVodScript() {
-        String[] candidates = {
-            "integrations/ow2_youtube_vod_runner.py",
-            "app/integrations/ow2_youtube_vod_runner.py",
-            "prototype/integrations/ow2_youtube_vod_runner.py",
-            "../integrations/ow2_youtube_vod_runner.py"
-        };
+    private Path resolveRelativeScript(String... candidates) {
         for (String c : candidates) {
             Path p = Path.of(c).toAbsolutePath().normalize();
             if (Files.isRegularFile(p)) return p;
         }
         return null;
+    }
+
+    private Path resolveVodScript() {
+        return resolveRelativeScript(
+                "integrations/ow2_youtube_vod_runner.py",
+                "app/integrations/ow2_youtube_vod_runner.py",
+                "prototype/integrations/ow2_youtube_vod_runner.py",
+                "../integrations/ow2_youtube_vod_runner.py");
+    }
+
+    private Path resolveDlPipelineScript() {
+        return resolveRelativeScript(
+                "dl/ow2_dl_pipeline.py",
+                "app/dl/ow2_dl_pipeline.py",
+                "prototype/dl/ow2_dl_pipeline.py",
+                "../dl/ow2_dl_pipeline.py");
+    }
+
+    private Path resolvePullScript() {
+        return resolveRelativeScript(
+                "dl/pull_public_gameplay.py",
+                "app/dl/pull_public_gameplay.py",
+                "prototype/dl/pull_public_gameplay.py",
+                "../dl/pull_public_gameplay.py");
+    }
+
+    private static List<String> listPulledVideos(Path videosDir) {
+        List<String> out = new java.util.ArrayList<>();
+        if (Files.isDirectory(videosDir)) {
+            try (var stream = Files.list(videosDir)) {
+                stream.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp4"))
+                        .sorted()
+                        .forEach(p -> out.add(p.toAbsolutePath().toString()));
+            } catch (IOException ignored) {
+                // ignore
+            }
+        }
+        return out;
     }
 
     private JComponent youtubeTab() {
@@ -637,6 +669,14 @@ public final class App {
             }
         });
 
+        Path videosDir = Path.of(userHome, "Downloads", "ow2-public-gameplay", "videos");
+        JComboBox<String> localVideosBox = new JComboBox<>(listPulledVideos(videosDir).toArray(new String[0]));
+        JComboBox<String> engineBox = new JComboBox<>(new String[] {
+            "cascade (Fast 6ms + YOLOv8s + Semantics)",
+            "fast (275KB 6ms + Semantics)",
+            "yolov8s (44MB + Semantics)"
+        });
+
         JTextField pyField = new JTextField(defPy, 36);
         JTextField modelField = new JTextField(defModel, 36);
         JTextField bboxField = new JTextField(cfg.get("vod.bbox") == null ? "" : cfg.get("vod.bbox"), 18);
@@ -669,46 +709,73 @@ public final class App {
             }
         });
 
-        vodToggleBtn = new JButton("2. Start ONNX VOD Watcher");
+        String engineMode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+        vodToggleBtn = new JButton("2. Start 2-Stage DL Watcher (YouTube)");
         vodToggleBtn.addActionListener(e -> {
             if (vodProcess != null && vodProcess.isAlive()) {
                 stopVodWatcher();
             } else {
+                String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
                 startVodWatcher(urlField.getText(), (Integer) startSec.getValue(),
-                        pyField.getText().trim(), modelField.getText().trim(), bboxField.getText().trim());
+                        pyField.getText().trim(), modelField.getText().trim(), bboxField.getText().trim(), mode);
             }
         });
+
+        JButton replayMp4Btn = new JButton("Replay Selected MP4 -> Bridge (realtime)");
+        replayMp4Btn.addActionListener(e -> {
+            if (vodProcess != null && vodProcess.isAlive()) {
+                stopVodWatcher();
+                return;
+            }
+            String selected = (String) localVideosBox.getSelectedItem();
+            if (selected == null || selected.isBlank()) {
+                JOptionPane.showMessageDialog(frame, "No pulled .mp4 found in " + videosDir + ". Click Pull Videos first.");
+                return;
+            }
+            String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+            startLocalMp4Replay(selected, pyField.getText().trim(), modelField.getText().trim(), mode);
+        });
+
+        JButton pullBtn = new JButton("Pull / Refresh Public Videos");
+        pullBtn.addActionListener(e -> runPullVideos(pyField.getText().trim(), videosDir, localVideosBox));
+
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         actionRow.add(openBtn);
         actionRow.add(vodToggleBtn);
 
+        JPanel localRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        localRow.add(replayMp4Btn);
+        localRow.add(pullBtn);
+
         row(p, 0, "Public OW2 Preset:", presetBox);
         row(p, 1, "YouTube URL / ID:", urlField);
         row(p, 2, "Start at (sec):", startSec);
-        row(p, 3, "Video ROI:", roiRow);
-        row(p, 4, "Python (.venv):", pyField);
-        row(p, 5, "ONNX Model:", modelField);
-        row(p, 6, "Run:", actionRow);
+        row(p, 3, "DL Engine:", engineBox);
+        row(p, 4, "Video ROI:", roiRow);
+        row(p, 5, "Python (.venv):", pyField);
+        row(p, 6, "YOLOv8s ONNX:", modelField);
+        row(p, 7, "YouTube Mode:", actionRow);
+        row(p, 8, "Pulled MP4s:", localVideosBox);
+        row(p, 9, "Local Replay:", localRow);
 
         JTextArea note = new JTextArea("""
-                Zero Overwatch 2 Ban Risk & YouTube ToS Safe:
-                 • Overwatch 2 and Battle.net stay completely closed; no YouTube video files are downloaded or saved.
-                 • Works in Dry Run (no toy) OR with your real Lovense toy (Device tab -> Check -> ARM).
-                 • Easiest setup: click (1) Open YouTube Video, make it Fullscreen (press F), then click (2) Start ONNX VOD Watcher.
-                 • Side-by-side setup: position your browser window, click 'Pick Windowed Box (3s)', drag a box around the top-right killfeed, then Start.
-                 • Frame-free JSONL event telemetry is saved under %APPDATA%\\LMGC\\vod-runs\\.
+                Two-Stage Multi-Class Deep Learning + Public Gameplay VODs (Zero Overwatch 2 Ban Risk):
+                 • Stage 1 localizes killfeed rows (Ow2FastKillfeedDetector 275KB 6.3ms / YOLOv8s); Stage 2 classifies ally_elimination -> elimination,
+                   ultimate_or_crit_elim -> final_blow, enemy_kill -> death (disabled by default so enemy kills don't vibrate!), and drops false positives.
+                 • Pulled public MP4 clips live in %USERPROFILE%\\Downloads\\ow2-public-gameplay\\videos\\ — pick one and click 'Replay Selected MP4 -> Bridge'.
+                 • Or watch YouTube in your browser (press F for Fullscreen, then Start 2-Stage DL Watcher).
                 """);
         note.setEditable(false);
         note.setOpaque(false);
         note.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 7;
+        c.gridy = 10;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;
         c.weightx = 1;
         c.weighty = 1;
-        c.insets = new Insets(10, 4, 4, 4);
+        c.insets = new Insets(8, 4, 4, 4);
         p.add(note, c);
         return p;
     }
@@ -745,12 +812,7 @@ public final class App {
         }, "vod-box").start();
     }
 
-    private void startVodWatcher(String urlInput, int startSec, String pyExe, String modelPath, String bbox) {
-        Path script = resolveVodScript();
-        if (script == null) {
-            JOptionPane.showMessageDialog(frame, "Could not locate integrations/ow2_youtube_vod_runner.py");
-            return;
-        }
+    private void startVodWatcher(String urlInput, int startSec, String pyExe, String modelPath, String bbox, String engineMode) {
         URI uri;
         try {
             uri = buildSafeYouTubeUri(urlInput, startSec);
@@ -763,22 +825,105 @@ public final class App {
         cfg.set("vod.bbox", bbox);
         saveConfig();
 
+        Path semModel = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "models", "ow2_row_semantics.onnx");
+        Path dlScript = resolveDlPipelineScript();
         List<String> cmd = new java.util.ArrayList<>();
         cmd.add(pyExe.isBlank() ? "python" : pyExe);
-        cmd.add(script.toString());
-        cmd.add("--youtube");
-        cmd.add(uri.toString());
-        cmd.add("--countdown");
-        cmd.add("3");
-        if (!modelPath.isBlank()) {
-            cmd.add("--model");
-            cmd.add(modelPath);
+        if (dlScript != null && Files.isRegularFile(semModel)) {
+            cmd.add(dlScript.toString());
+            cmd.add("--detector");
+            cmd.add(engineMode);
+            if (!modelPath.isBlank()) {
+                cmd.add("--yolov8-model");
+                cmd.add(modelPath);
+            }
+            cmd.add("--youtube");
+            cmd.add(uri.toString());
+            cmd.add("--countdown");
+            cmd.add("3");
+        } else {
+            Path script = resolveVodScript();
+            if (script == null) {
+                JOptionPane.showMessageDialog(frame, "Could not locate VOD runner script");
+                return;
+            }
+            cmd.add(script.toString());
+            cmd.add("--youtube");
+            cmd.add(uri.toString());
+            cmd.add("--countdown");
+            cmd.add("3");
+            if (!modelPath.isBlank()) {
+                cmd.add("--model");
+                cmd.add(modelPath);
+            }
         }
         if (!bbox.isBlank()) {
             cmd.add("--bbox");
             cmd.add(bbox);
         }
+        launchVodSubprocess(cmd, "Started YouTube VOD watcher (" + uri + ", mode=" + engineMode + ")");
+    }
 
+    private void startLocalMp4Replay(String mp4Path, String pyExe, String modelPath, String engineMode) {
+        Path dlScript = resolveDlPipelineScript();
+        if (dlScript == null) {
+            JOptionPane.showMessageDialog(frame, "Could not locate dl/ow2_dl_pipeline.py");
+            return;
+        }
+        cfg.set("vod.python", pyExe);
+        cfg.set("vod.model", modelPath);
+        saveConfig();
+
+        List<String> cmd = new java.util.ArrayList<>();
+        cmd.add(pyExe.isBlank() ? "python" : pyExe);
+        cmd.add(dlScript.toString());
+        cmd.add("--detector");
+        cmd.add(engineMode);
+        if (!modelPath.isBlank()) {
+            cmd.add("--yolov8-model");
+            cmd.add(modelPath);
+        }
+        cmd.add("--video-file");
+        cmd.add(mp4Path);
+        cmd.add("--sample-fps");
+        cmd.add("5");
+        cmd.add("--realtime");
+        cmd.add("--post");
+        launchVodSubprocess(cmd, "Replaying MP4 via 2-stage DL -> Bridge: " + Path.of(mp4Path).getFileName());
+    }
+
+    private void runPullVideos(String pyExe, Path videosDir, JComboBox<String> localVideosBox) {
+        Path pullScript = resolvePullScript();
+        if (pullScript == null) {
+            JOptionPane.showMessageDialog(frame, "Could not locate dl/pull_public_gameplay.py");
+            return;
+        }
+        List<String> cmd = List.of(pyExe.isBlank() ? "python" : pyExe, pullScript.toString(), "--skip-large");
+        log("Refreshing public OW2 videos & dataset...");
+        new Thread(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(cmd);
+                pb.redirectErrorStream(true);
+                pb.environment().put("PYTHONUNBUFFERED", "1");
+                Process p = pb.start();
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        log("[pull] " + line);
+                    }
+                }
+                p.waitFor();
+                SwingUtilities.invokeLater(() -> {
+                    localVideosBox.removeAllItems();
+                    for (String v : listPulledVideos(videosDir)) localVideosBox.addItem(v);
+                });
+            } catch (Exception ex) {
+                log("Pull videos failed: " + ex.getMessage());
+            }
+        }, "pull-videos").start();
+    }
+
+    private void launchVodSubprocess(List<String> cmd, String startMsg) {
         ProcessBuilder pb = new ProcessBuilder(cmd);
         pb.redirectErrorStream(true);
         pb.environment().put("PYTHONUNBUFFERED", "1");
@@ -787,20 +932,20 @@ public final class App {
         try {
             Process proc = pb.start();
             vodProcess = proc;
-            if (vodToggleBtn != null) vodToggleBtn.setText("Stop ONNX VOD Watcher");
-            log("Started YouTube ONNX VOD watcher (" + uri + ")");
+            if (vodToggleBtn != null) vodToggleBtn.setText("Stop Watcher / Replay");
+            log(startMsg);
             new Thread(() -> {
                 try (BufferedReader br = new BufferedReader(
                         new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
                     String line;
                     while ((line = br.readLine()) != null) {
-                        log("[vod] " + line);
+                        log("[dl] " + line);
                     }
                 } catch (IOException ignored) {
                     // process closed
                 } finally {
                     SwingUtilities.invokeLater(() -> {
-                        if (vodToggleBtn != null) vodToggleBtn.setText("2. Start ONNX VOD Watcher");
+                        if (vodToggleBtn != null) vodToggleBtn.setText("2. Start 2-Stage DL Watcher (YouTube)");
                     });
                 }
             }, "vod-log").start();
@@ -814,10 +959,10 @@ public final class App {
         vodProcess = null;
         if (p != null && p.isAlive()) {
             p.destroyForcibly();
-            log("Stopped ONNX VOD watcher");
+            log("Stopped DL watcher / replay");
         }
         if (vodToggleBtn != null) {
-            SwingUtilities.invokeLater(() -> vodToggleBtn.setText("2. Start ONNX VOD Watcher"));
+            SwingUtilities.invokeLater(() -> vodToggleBtn.setText("2. Start 2-Stage DL Watcher (YouTube)"));
         }
     }
 

@@ -38,6 +38,7 @@ if ($Package) {
         --description 'Lovense Multi-Game Companion prototype'
     if ($LASTEXITCODE) { throw 'jpackage failed' }
     Copy-Item -Recurse -Force (Join-Path $PSScriptRoot 'integrations') (Join-Path "$out\app\LMGC" 'integrations')
+    Copy-Item -Recurse -Force (Join-Path $PSScriptRoot 'dl') (Join-Path "$out\app\LMGC" 'dl')
     Write-Host "Packaged $out\app\LMGC\LMGC.exe"
 }
 

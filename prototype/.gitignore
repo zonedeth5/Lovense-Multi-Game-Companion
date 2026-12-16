@@ -1,7 +1,13 @@
 build/
 *.jar
 *.exe
-integrations/models/*.onnx
-integrations/models/*.pt
+*.onnx
+*.pt
+*.pth
+*.mp4
+*.mkv
+*.webm
+integrations/models/
+dl/weights/
 __pycache__/
 *.pyc
