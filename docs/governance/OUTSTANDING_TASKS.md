@@ -1648,3 +1648,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Behavior:** accepts only synthetic Overwatch 2 session-state and match-context events; exact duplicate IDs are idempotently suppressed; conflicting duplicates, sequence regression, unknown event types/fields, malformed event types, and timezone-naive timestamps reject.
 - **Output:** source_class LOCAL_SIMULATION; source_health UNKNOWN; live_use_disposition OFFLINE_ONLY. No provider, game, account, network, bridge, or device is accessed.
 - **Limit:** this is a local fixture utility, not a live GEP adapter, full provider test harness, shared event contract, or bridge integration. TASK-OW2-TEST-001 remains READY and incomplete.
+
+
+### GOV-LLM-COORD-001 — Mandatory LLM sign-in and shared group knowledge
+
+- **Priority:** P1 — cross-loop coordination and persistence integrity.
+- **Status:** IMPLEMENTED / EXACT_FETCHBACK_PENDING; documentation/governance only.
+- **User decision:** Every LLM/agent/worker must sign in at the start of every turn, read the mandatory shared knowledge document, and sign out with a durable handoff. Important reusable group knowledge and user decisions must be posted to that shared document.
+- **Artifacts:** `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md`; `docs/governance/SHARED_AGENT_KNOWLEDGE.md`; `docs/governance/ATOMIC_READ_MAP.md` mandatory-turn gate; `modules/overwatch-2/AGENT_INSTRUCTIONS.md` module enforcement.
+- **Protocol:** append-only SIGN_IN/SIGN_OUT events; exact document blob SHAs; stable worker alias; task/run/turn; branch/revision; compliance receipt; outcome, tests actually run, blockers, and one next action. OPEN entries remain active until sign-out or reasoned stale reconciliation.
+- **Shared knowledge:** append-only GK-001..GK-005. GK-005 records the user-directed hybrid policy design: immutable versioned baseline schema plus host-resolved trusted policy instances. Host trust owner, registry, root, and inventory authority remain unidentified.
+- **Scope:** documentation and agent coordination only. No product code, adapter, policy authority, trust root, permissions, or safety gates changed.
+- **Evidence:** USER_DECISION + OBSERVATION of exact repository artifacts. No runtime or concurrency benchmark.
+- **Acceptance:** each new turn must record sign-in, read both mandatory documents, and sign out; missing read/write is a stop condition. Cross-loop knowledge entries require provenance, evidence class, limitations, and falsifier/review trigger.
+- **Next:** apply the mandatory protocol on subsequent turns and continue the active remediation task at its current stage.
