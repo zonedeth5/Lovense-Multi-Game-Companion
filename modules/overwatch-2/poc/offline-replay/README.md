@@ -40,3 +40,14 @@ The reducer recognizes these synthetic source states:
 It tracks map/mode/queue context without inferring session state from context alone. Unknown states, unsupported events, invalid transitions, conflicting duplicate IDs, and sequence regressions produce `DEGRADED` with diagnostic codes. Exact duplicate IDs are suppressed. A later explicit known state anchor may restore `HEALTHY`.
 
 Only `LOCAL_SIMULATION` / `OFFLINE_ONLY` Overwatch envelopes are accepted. The result is `SESSION_STATE_ONLY`; it exposes no command, bridge-intent, or device-control interface.
+
+## Deterministic replay comparison
+
+`compare_replays.py` compares two JSON arrays produced by the offline replay utility. It matches records by `event_id` and reports unchanged IDs plus complete added, removed, and changed envelope records. Output ordering is stable regardless of input-array order.
+
+```powershell
+python compare_replays.py baseline.json candidate.json
+python -m unittest -v test_compare_replays
+```
+
+The comparator rejects duplicate IDs, unsupported envelope fields/types, non-Overwatch records, and anything not marked `LOCAL_SIMULATION` / `OFFLINE_ONLY`. It does not compare live data, infer event meaning, or produce bridge/device commands.
