@@ -163,11 +163,17 @@ def run_offline_haptic_replay(
             combat_abstained=abstained,
         )
 
-    simulation = simulate_intent_queue(
-        intents, queue_capacity=queue_capacity, cooldown_ticks=cooldown_ticks
-    )
-    queue_stage = _stage(simulation.disposition, simulation.reason)
-    if simulation.disposition != "APPLIED":
+    try:
+        simulation = simulate_intent_queue(
+            intents, queue_capacity=queue_capacity, cooldown_ticks=cooldown_ticks
+        )
+    except (TypeError, ValueError):
+        simulation = None
+    if simulation is None:
+        queue_stage = _stage("REJECTED", "INVALID_QUEUE_CONFIGURATION")
+    else:
+        queue_stage = _stage(simulation.disposition, simulation.reason)
+    if simulation is None or simulation.disposition != "APPLIED":
         return _report(
             disposition="REJECTED", reason="QUEUE_STAGE_FAILED",
             lifecycle=lifecycle_stage, correlation=correlation_stage,
