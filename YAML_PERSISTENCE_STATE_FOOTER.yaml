@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 2
-  cycle: 113
+  cycle: 115
   turn: "1"
-  current_step: "Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1 — Stage 7 primitive hardening for TASK-OW2-SRC-005"
-  status: "STAGE_7_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
+  current_step: "Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — Stage 9 adversarial review and persistence audit for TASK-OW2-SRC-005"
+  status: "STAGE_9_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1_F6_REMEDIATION_REQUIRED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_NOT_PROMOTED; NO_NEW_CLAIM; SYNTHETIC_REVIEW_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,19 +24,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 7
-    current_stage_title: "Primitive hardening — input validation and non-authorization semantics"
-    stage_status: "STAGE_7_COMPLETE; 12_UNIT_TESTS_PASS; 2187_CASES_CHECKED; TDD_RED_GREEN_RECORDED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION"
-    stage_position: "7 of 9"
+    current_stage: 9
+    current_stage_title: "Canonical typed-envelope adversarial review and persistence audit"
+    stage_status: "STAGE_9_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1_F6_REMEDIATION_REQUIRED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PARTIALLY_IMPLEMENTED; NO_NEW_CLAIM"
+    stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 8
-    next_stage_title: "Typed synthetic envelope and binding validation"
+    next_stage: 1
+    next_stage_title: "Run 3 / Stage 1 — adapter-remediation acceptance plan and fresh preflight"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 7 primitive hardening complete; Stage 8 typed synthetic envelope next; acceptance remains open"
-    claim_status: "OW2-KNOW-025 DERIVATION UNPROMOTED; ADAPT-OW2-030 PROPOSED; SYNTHETIC_ORACLE_VERIFIED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
-    claim_record: "OW2-KNOW-024; component-level conjunctive rights eligibility; EXTERNAL + DERIVATION; UNPROMOTED"
+    current_task_claim: "TASK-OW2-SRC-005 remains OPEN; Stage 9 review complete; canonical Stage 8 adapter acceptance NOT_PASSED; F1-F6 remediation required"
+    claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
+    claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -87,22 +87,25 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1: TASK-OW2-SRC-005 Stage 7; primitive input hardening and non-authorization semantics; 12 unit tests pass; no asset access."
+    current_task: "Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1: TASK-OW2-SRC-005 Stage 9; canonical typed-envelope adversarial review; F1-F6 findings; acceptance not passed; no code changes or asset access."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
     stage5_compliance: "CONSTITUTION_V1.3_PASS; STAGE5_ADVERSARIAL_REVIEW_ARTIFACT_AND_CLAIM_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION_OR_TESTS"
     stage6_compliance: "CONSTITUTION_V1.3_PASS; GOVERNING_ATOMIC_READ_MAP_STAGE6_DIALECTIC_SYNTHESIS_FOLLOWED; STAGE_ORDER_CONFLICT_WITH_TURN12_HANDOFF_RECORDED; MC_MT_LC_SYNTHESIZED; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
+    stage7_compliance: "CONSTITUTION_V1.3_PASS; PURE_PRIMITIVE_INPUT_HARDENING; 12_EXACT_BLOB_TESTS_PASS; 2187_COMBINATIONS; PY_COMPILE_PASS; CLAIM_OW2_KNOW_025_CERTIFIED_FOR_SYNTHETIC_LOGIC_ONLY; UNPROMOTED"
+    stage8_compliance: "CANONICAL_TYPED_ENVELOPE_AND_15_TESTS_FETCHBACK_VERIFIED; STAGE8_REPORT_RECORDS_27_OF_27_AND_PY_COMPILE_PASS; DUPLICATE_CANDIDATE_PRESERVED_NOT_CANONICAL_NOT_INTEGRATED"
+    stage9_compliance: "STAGE9_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; STATIC_ADVERSARIAL_REVIEW_COMPLETE; F1_GLOBAL_PREDICATES_MISSING; F2_RESULT_TRACEABILITY_MISSING; F3_POLICY_INVENTORY_AUTHORITY_UNBOUND; F4_NAIVE_TIMESTAMPS; F5_UNKNOWN_EVIDENCE_REF_TYPE_GAP; F6_WEAK_SUBSTITUTION_TEST; CHECKLIST_AUDIT_75_ROWS_23_CHECKED_52_OPEN_ZERO_DUPLICATES_ORPHANS_OR_PARENT_DESCENDANT_ERRORS; ACCEPTANCE_NOT_PASSED; NO_NEW_CLAIM; NO_CODE_CHANGES"
     current_knowledge_claim: "OW2-KNOW-018; DEFINITION + DERIVATION; STATIC_REVIEW; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     stage6_artifacts: "SYNTHESIS e0b814044c454a3cf7eaa2158f94e9a28f056f5f / blob 4e4be2583b1f19994ae1b5ff1dbc72877fae6e3e; KNOWLEDGE ledger 3738af3ae70d0d5f1ebaf0fc7ae29b4a36657f19 / blob b5820d440af1e5d4018b360f1b12d977265ccd44; PROCESS ledger 528ef4e70f0986b11e2242218535d36dabc261e5 / blob 96e35ad2cd010e59f94d715c1b33feee4a994605; ARCH audit 33b31b855a9087966be05e96bbc2d585b2b76fb1 / blob 805aa55aead15d11befb2febdca132a7b46c28a6; HANDOFF c92abb381a5761bfda7d5ffd37183ca37da2e600 / blob 76a4095c90a3733120513828f492190e7c5da4cf; CHECKLIST 9c139289046839d433105538bf736698d23128bc / blob 6c010051ad54dc85cf2f8fc49095db7f7dbbdc04; all exact suffix readbacks verified"
-    current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
+    current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-SRC-005 (OW2-SRC-005); Stage 4 synthetic truth-table oracle complete; Stage 5 adversarial review next."
+    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-SRC-005; Stage 9 canonical typed-envelope review complete; acceptance NOT_PASSED; F1-F6 remediation required."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 5 of 9 — adversarially review the synthetic eligibility oracle for predicate omission, NOT_APPLICABLE misuse, malformed mappings, and scope confusion; no asset access."
+    module_next_task: "Run 3 / Stage 1 of 9 — write a bounded tests-first remediation plan and fresh preflight for F1-F6; do not modify the canonical adapter before the plan is recorded."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -186,7 +189,7 @@ yaml_persistence_state_footer:
       issue: "TASK-POC-TLS-001"
       pointer: "poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md#Testable-project-adaptation-candidate"
       action: "Formalize the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures; no tests or code."
-  current_turn_state:
+  historical_current_turn_state_run2_global109_stage2:
     run: 2
     cycle: 109
     module_cycle: 108
@@ -247,6 +250,121 @@ yaml_persistence_state_footer:
       issue: "TASK-OW2-SRC-005"
       pointer: "OW2-PTR-TASK-OW2-SRC-005"
       action: "Formalize the multi-valued asset/purpose eligibility predicate over identity, component license, licensor authority, platform access, privacy/publicity, retention, and intended purpose; preserve UNKNOWN distinctly from FALSE and TRUE; no asset-use authorization."
+  current_turn_state:
+    run: 2
+    cycle: 115
+    module_cycle: 114
+    turn: 1
+    stage: "9 of 9 — Canonical typed-envelope adversarial review and persistence audit"
+    issue: "TASK-OW2-SRC-005"
+    pointer: "OW2-PTR-TASK-OW2-SRC-005-STAGE9"
+    preflight: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_PASS; MOD_OW2_GOVERNANCE_CHECKED; CANONICAL_STAGE8_SOURCE_TEST_REPORT_FETCHED; DUPLICATE_CANDIDATE_EXCLUDED; BLK_001_002_003_004_005_NOT_RELEVANT; BLK_006_EXTERNAL_EVIDENCE_GATE_RETAINED; PROCEED_WITH_LIMITS; REVIEW_ONLY_NO_CODE_MODIFICATION"
+    blocker_snapshot:
+      OW2-BLK-001: "USER_DECISION_PENDING; unrelated MatchingGraphInputBoundary plan"
+      OW2-BLK-002: "USER_DECISION_PENDING; unrelated matching-oracle cap"
+      OW2-BLK-003: "RESOLVED — TRACEABILITY_RECONCILED"
+      OW2-BLK-004: "EVIDENCE_PENDING; unrelated user-reported script result"
+      OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED; unrelated matching-objective oracle"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; real/private asset, rights, annotation truth, empirical transfer, training, redistribution, production, and permission claims remain gated"
+    claim_scope: "Adversarial review of canonical Stage 8 typed synthetic eligibility envelope; no real asset, evidence truth, legal rights, or operational authorization assessment"
+    new_claim: "NO_NEW_CLAIM"
+    existing_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED"
+    adaptation: "ADAPT-OW2-030; PARTIALLY_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; NOT_PROMOTED"
+    evidence_class: "OBSERVATION + DERIVATION; static source/test review; Stage 8 test outcomes reported by prior artifact, not independently rerun in Stage 9"
+    promotion_disposition: "OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 NOT_PROMOTED; TASK-OW2-SRC-005 OPEN"
+    artifacts:
+      stage7_claim_certification:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md"
+        blob: "2c93b65d58a4e1166310891233bedd742815f755"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      stage9_adversarial_review:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md"
+        commit: "fe1e361b944cdf7c719a68156ea05d995d4a2334"
+        blob: "6d3cf1d17713ba78aaecdd709c9e1ed035e07acc"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      canonical_stage8_adapter:
+        path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py"
+        blob: "b916448ad3eb6b409b99588e39701a8c5cdbc6ef"
+        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY"
+      canonical_stage8_tests:
+        path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py"
+        blob: "790b9d552148a99ad403da54843bb58df3e2385c"
+        status: "EXACT_FETCHBACK_VERIFIED; 27_OF_27_REPORTED_BY_STAGE8_ARTIFACT; NOT_RERUN_IN_STAGE9"
+      stage8_report:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md"
+        blob: "0cf94a1331d2631896a96d8ca604fc22f63e9337"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      checklist:
+        path: "modules/overwatch-2/WORK_CHECKLIST.md"
+        blob: "108909399e6be73eabb6ade7e2d9ea85a49115f1"
+        status: "EXACT_FETCHBACK_VERIFIED; 75_ACTIVE_ROWS; STAGE7_STAGE8_STAGE9_CHECKED; PARENT_TASK_OPEN"
+      handoff:
+        path: "modules/overwatch-2/TASK_HANDOFF.md"
+        blob: "9aa88895e8287b0826c77d53b62acfb8159891cb"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      task_queue:
+        path: "docs/governance/OUTSTANDING_TASKS.md"
+        blob: "613b2352a540fec465c9aab75c1b621348da25d7"
+        status: "EXACT_FETCHBACK_VERIFIED"
+      knowledge_ledger:
+        path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+        blob: "6c2cf697524429dbc5e6f0028c9f3a4351f9b54e"
+        status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_CLAIM"
+      adaptation_ledger:
+        path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+        blob: "b424a69276f322b877059367a821da24645812e5"
+        status: "EXACT_FETCHBACK_VERIFIED; ADAPT_OW2_030_NOT_PROMOTED"
+      architecture_audit:
+        path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+        blob: "1d9f0133a5d13465d1e63b5e1c88f60b5c7d934c"
+        status: "EXACT_FETCHBACK_VERIFIED; OVERHEAD_NOT_MEASURED"
+      pointer_registry:
+        path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+        blob: "6037d3efbfbf1f69336e36ee83073ed6d4d4ef85"
+        status: "EXACT_FETCHBACK_VERIFIED; STAGE7_CERT_AND_STAGE9_PREFLIGHT_RECORDED"
+      duplicate_candidate_reconciliation:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md"
+        blob: "486505e5a132b0682829341e62a0357a8bb492f9"
+        status: "PRESERVED; DUPLICATE_CANDIDATE_NOT_CANONICAL_NOT_INTEGRATED"
+    execution:
+      code_changes: "NONE_IN_STAGE9; CANONICAL_ADAPTER_NOT_MODIFIED"
+      stage7_tests: "12_OF_12_PASS; 2187_COMBINATIONS; EXACT_PRIMITIVE_AND_TEST_BLOBS_REPRODUCED; PY_COMPILE_PASS"
+      stage8_tests: "27_OF_27_AND_PY_COMPILE_PASS_REPORTED_BY_STAGE8_ARTIFACT; NOT_RERUN_IN_STAGE9"
+      stage9_review: "STATIC_ADVERSARIAL_REVIEW; F1_F6_RECORDED; NO_RUNTIME_TEST_CLAIM"
+      assets_images_weights_private_data: "NOT_DOWNLOADED_OR_INSPECTED"
+      annotation_review_inference_training: "NOT_RUN"
+      colab_gpu_windows: "NOT_ACCESSED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+      rights: "UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no permission inferred"
+      measured_overhead: "NOT_MEASURED"
+    checklist_audit:
+      rows: 75
+      checked: 23
+      open: 52
+      duplicate_ids: 0
+      missing_parent_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; structural only"
+      checklist_blob: "108909399e6be73eabb6ade7e2d9ea85a49115f1"
+    unresolved:
+      - "F1: global asset identity, platform access, privacy/publicity, retention, and purpose predicates are absent from canonical Stage 8 schema."
+      - "F2: result omits atomic predicate states and predicate-to-evidence associations; aggregate is not reproducible from result alone."
+      - "F3: caller-supplied policy/version and required-component subset do not establish authoritative policy or complete inventory."
+      - "F4: timezone-naive timestamps are accepted."
+      - "F5: malformed evidence_ref is not validated in UNKNOWN applicability branch."
+      - "F6: substitution test does not construct changed requests and is vacuous."
+      - "Stage 8 acceptance is incomplete; TASK-OW2-SRC-005 remains OPEN."
+      - "Evidence freshness/revocation remains deferred until a separately versioned authoritative policy exists."
+    next_turn:
+      run: 3
+      global_cycle: 116
+      module_cycle: 115
+      turn: 1
+      stage: "Stage 1 of 9 — Adapter remediation acceptance plan and fresh preflight"
+      issue: "TASK-OW2-SRC-005"
+      pointer: "Create a new Stage 1 remediation pointer for F1-F6 before implementation"
+      action: "Write a tests-first bounded remediation plan for global predicate schema, authoritative policy/inventory binding, predicate-to-evidence result traceability, timezone-aware timestamps, UNKNOWN evidence_ref validation, and non-vacuous substitution tests. Run a fresh blocker preflight. Do not modify the canonical adapter until the plan and preflight are recorded."
   persistence_integrity:
     rule: "Preserve the complete original footer and all prior turn records; append new turn state; update only current-state summary fields when the active turn advances."
     original_footer_preserved: true
@@ -5509,13 +5627,19 @@ run_2_global_cycle_114_turn_1:
     checked_parents_with_open_descendants: 0
     result: "PASS_WITH_OPEN_WORK; structural only"
   unresolved:
-    - "Checklist still marks Stage 8 as next while canonical handoff/report mark Stage 8 complete and Stage 9 next."
-    - "Duplicate candidate hard-codes purpose/component/predicate policy and invents STALE/REVOKED rejection without an authoritative freshness policy."
-    - "Duplicate candidate evidence-ID behavior differs from canonical adapter."
+    - "F1: global asset identity, platform access, privacy/publicity, retention, and purpose predicates are absent from canonical Stage 8 schema."
+    - "F2: result omits atomic predicate states and predicate-to-evidence associations."
+    - "F3: caller-supplied policy/version and required-component subset do not establish authoritative policy or complete inventory."
+    - "F4: timezone-naive timestamps are accepted."
+    - "F5: malformed evidence_ref is not validated in UNKNOWN applicability branch."
+    - "F6: substitution test does not construct changed requests and is vacuous."
+    - "Stage 8 acceptance remains incomplete; TASK-OW2-SRC-005 stays OPEN."
+    - "Evidence freshness/revocation remains deferred pending a separately versioned authoritative policy."
   claim:
     new_claim: "NO_NEW_CLAIM"
+    claim_id: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED"
     promotion: "NONE"
-    adaptation: "NO_NEW_ADAPTATION"
+    adaptation: "ADAPT-OW2-030 PARTIALLY_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; NOT_PROMOTED"
   execution_limits:
     real_private_assets: "NOT_ACCESSED"
     network_provider_account_game: "NOT_USED"
@@ -5525,9 +5649,79 @@ run_2_global_cycle_114_turn_1:
     production_integration: "NOT_DONE"
     runtime_overhead: "NOT_MEASURED"
   next_turn:
-    run: 2
-    global_cycle: 115
-    module_cycle: 114
+    run: 3
+    global_cycle: 116
+    module_cycle: 115
     turn: 1
-    stage: "Stage 9 of 9 — adversarial review of canonical typed envelope"
-    action: "First reconcile checklist and queue to canonical Stage 8 evidence; then adversarially test canonical eligibility_envelope.py for policy substitution, asset/revision/purpose/component/evidence binding, N/A and UNKNOWN handling, malformed inputs, and authorization confusion. Do not integrate duplicate candidate."
+    stage: "Stage 1 of 9 — Adapter remediation acceptance plan and fresh preflight"
+    issue: "TASK-OW2-SRC-005"
+    pointer: "Create a new Stage 1 remediation pointer for F1-F6 before implementation"
+    action: "Write a tests-first bounded remediation plan for global predicate schema, authoritative policy/inventory binding, predicate-to-evidence result traceability, timezone-aware timestamps, UNKNOWN evidence_ref validation, and non-vacuous substitution tests. Run a fresh blocker preflight. Do not modify the canonical adapter until the plan and preflight are recorded."
+
+run_2_global_cycle_115_turn_1:
+  module: "Overwatch"
+  module_cycle: 114
+  turn: 1
+  task_id: "TASK-OW2-SRC-005"
+  stage: "Stage 9 of 9 — Canonical typed-envelope adversarial review and persistence audit"
+  status: "REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1_F6_REMEDIATION_REQUIRED; NO_NEW_CLAIM; NO_CODE_CHANGES"
+  branch: "community-development"
+  pointer: "OW2-PTR-TASK-OW2-SRC-005-STAGE9"
+  stage9_report:
+    path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md"
+    commit: "fe1e361b944cdf7c719a68156ea05d995d4a2334"
+    blob: "6d3cf1d17713ba78aaecdd709c9e1ed035e07acc"
+  stage7_certification:
+    path: "modules/overwatch-2/research/OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md"
+    blob: "2c93b65d58a4e1166310891233bedd742815f755"
+    claim: "OW2-KNOW-025; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED"
+  canonical_stage8:
+    adapter_blob: "b916448ad3eb6b409b99588e39701a8c5cdbc6ef"
+    tests_blob: "790b9d552148a99ad403da54843bb58df3e2385c"
+    report_blob: "0cf94a1331d2631896a96d8ca604fc22f63e9337"
+    tests: "27_OF_27_AND_PY_COMPILE_PASS_REPORTED; NOT_RERUN_IN_STAGE9"
+  duplicate_candidate:
+    status: "PRESERVED; NOT_CANONICAL; NOT_INTEGRATED"
+    reconciliation_blob: "486505e5a132b0682829341e62a0357a8bb492f9"
+  findings:
+    - "F1 missing global predicates"
+    - "F2 missing predicate/evidence result traceability"
+    - "F3 policy substitution and incomplete component inventory authority"
+    - "F4 timezone-naive timestamps accepted"
+    - "F5 malformed UNKNOWN evidence_ref accepted"
+    - "F6 vacuous substitution test"
+  checklist_audit:
+    rows: 75
+    checked: 23
+    open: 52
+    duplicate_ids: 0
+    missing_parent_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
+    result: "PASS_WITH_OPEN_WORK; structural only"
+    checklist_blob: "108909399e6be73eabb6ade7e2d9ea85a49115f1"
+  artifacts:
+    handoff_blob: "9aa88895e8287b0826c77d53b62acfb8159891cb"
+    task_queue_blob: "613b2352a540fec465c9aab75c1b621348da25d7"
+    knowledge_ledger_blob: "6c2cf697524429dbc5e6f0028c9f3a4351f9b54e"
+    adaptation_ledger_blob: "b424a69276f322b877059367a821da24645812e5"
+    architecture_audit_blob: "1d9f0133a5d13465d1e63b5e1c88f60b5c7d934c"
+    pointer_registry_blob: "6037d3efbfbf1f69336e36ee83073ed6d4d4ef85"
+  execution:
+    code_changes: "NONE_IN_STAGE9; canonical adapter unchanged"
+    assets_private_data: "NOT_ACCESSED"
+    inference_training_gpu: "NOT_RUN"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+    rights: "UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no permission inferred"
+    runtime_overhead: "NOT_MEASURED"
+  claim:
+    new_claim: "NO_NEW_CLAIM"
+    existing_claim: "OW2-KNOW-025; DERIVATION; UNPROMOTED"
+    adaptation: "ADAPT-OW2-030; PARTIALLY_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; NOT_PROMOTED"
+  next_turn:
+    run: 3
+    global_cycle: 116
+    module_cycle: 115
+    turn: 1
+    stage: "Stage 1 of 9 — Adapter remediation acceptance plan and fresh preflight"
+    action: "Create a bounded tests-first remediation plan and fresh blocker preflight for F1-F6 before changing the canonical adapter."
