@@ -114,3 +114,16 @@ This amendment supersedes the 2026-12-14 focus-pair amendments as the ACTIVE tas
 **Current module focus:** Continue within this worker's assigned module, but select one feature only. For Worker01, do not treat session-snapshot admission and dispatch revalidation as a mandatory active pair; choose the next single feature/task under existing safety dependencies. For Worker02, do not treat lifecycle and mode/context as a mandatory active pair; choose one feature and preserve mode/lifecycle dependency checks where relevant. For Worker03, do not treat f3 source-group integrity and f4 temporal grouping as a mandatory active pair; select one feature and retain data leakage and label-truth controls where relevant.
 
 **Knowledge/persistence:** Keep exactly one new claim per completed turn, or an explicit NO_NEW_CLAIM with actual search scope. Keep source claims, adaptations, and promotions separate. Update task handoff and root YAML footer every turn. Preserve the recursive checklist audit as the second-to-last action and root footer update plus exact fetch-back as the final repository action. Record one next bounded feature action.
+
+
+## User-directed mandatory LLM sign-in and shared knowledge amendment — 2026-12-16
+
+This additive module instruction implements the repository-wide coordination requirement. It does not alter protected module governance, product scope, or safety permissions.
+
+- Before substantive work on every turn, append a SIGN_IN event to `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md`.
+- Read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` and current `docs/governance/ATOMIC_READ_MAP.md` every turn. Record exact blob SHAs in the sign-in record or linked handoff.
+- Continue all existing constitution, module governance, task queue, checklist, blocker-preflight, safety, skill, and acceptance reads. The new reads supplement rather than replace them.
+- Append a separate SIGN_OUT event at turn completion with outcome, commit/artifacts, actual tests, unresolved blockers, and exactly one next bounded action. Preserve prior entries.
+- If a required register/document cannot be read or written, stop substantive work and record the blocker; do not bypass the gate.
+- When a durable finding, user decision, reusable method, or cross-loop warning materially affects other agents, append one evidence-labelled entry to `SHARED_AGENT_KNOWLEDGE.md` with source, scope, limitations, status, and falsifier/review trigger. Do not copy secrets, personal data, or private assets.
+- The current user-directed hybrid policy design is recorded as GK-005. Apply it as a design preference only: immutable versioned baseline schema plus host-resolved trusted policy instances. Host trust owner, registry, trust root, and inventory authority remain unidentified; do not invent them.
