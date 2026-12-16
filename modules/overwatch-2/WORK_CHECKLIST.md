@@ -1623,3 +1623,13 @@ Pair-level acceptance is conjunctive:
 - **Stage 8 disposition:** F7 remains OPEN / ACCEPTANCE_NOT_PASSED; user approval received; focused RED execution NOT_RUN due unavailable runner; source unchanged; F8/F9 excluded.
 - **Execution evidence:** local clone attempt failed before checkout because container DNS could not resolve `github.com`; GitHub Actions push lookup returned no runs; no workflow dispatch or shell execution action is exposed.
 - **Next bounded action:** run the exact F7 regression in an authorized environment with repository access; preserve command, environment, raw output, exit code, and exact source/test blob identities before any source edit.
+
+
+## Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — Stage 8 F7 exact-revision correction record
+
+- Task: TASK-OW2-SRC-005-REMEDIATION-001 / F7 only.
+- RED: VERIFIED on exact test commit f29c531707f9aaa44ecbf07733dff50cafb55853; runs 49785459950 and 49785459954. The status-subclass regression failed with ValueError not raised as expected. Run 49785459954 also reports v1 compatibility 40/40 passed.
+- Source correction: EvidenceReference.__post_init__ now requires type(self.status) is str; source commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e, blob 94fa0b94173fb795d77b5697818ca00fd0be5576; exact fetchback verified.
+- Acceptance: GREEN NOT_RUN / NOT_VERIFIED; fix-commit Actions lookup returned no runs twice. F7 remains OPEN / ACCEPTANCE_NOT_PASSED. Do not mark checkbox complete.
+- Boundaries: F8/F9 excluded; no real data, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; BLK-006 unchanged.
+- Next: poll exact fix commit Actions; require regression, full v2, v1 compatibility and compile to pass before closing F7.
