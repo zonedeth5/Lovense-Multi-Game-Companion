@@ -9239,3 +9239,34 @@ manual_turn_run6_global_cycle_161_overwatch_module_cycle_160:
     stage: "8 of 9"
     action: "Obtain exact-commit execution of the 45-test v2 suite, v1 compatibility suite, combined targeted suite, and compile for 34670239383d9abd6032a57e19e64a0efa2c7a96. If Actions remain absent, record the runner/workflow blocker; do not modify source or advance F7 acceptance without evidence."
     status: "STAGE8_IN_PROGRESS; F7_OPEN; EXECUTION_PENDING"
+
+
+manual_turn_run6_global_cycle_161_ci_green_addendum:
+  test_commit: "34670239383d9abd6032a57e19e64a0efa2c7a96"
+  workflows:
+    targeted:
+      run_id: 49792197864
+      result: "SUCCESS"
+      raw_log: "57 tests ran; OK; includes combined multi-axis permutation regression; compile step passed"
+    contract:
+      run_id: 49792191004
+      result: "SUCCESS"
+      raw_log: "v1 compatibility 40/40; v2 contract 45/45; v1/v2 source and test compile passed"
+  evidence_class: "OBSERVATION — exact-commit GitHub Actions logs"
+  test_fetchback_blob: "7faf9ed49bee8a98d217a4c166c4f3b5b678d4c1"
+  source_blob_unchanged: "1b033b3db3953b54d1e3946f98dfa42bcbbf07f4"
+  handoff_blob: "a36855980bc6633190b5b7370979b97676e6eb73"
+  disposition:
+    combined_permutation_regression: "GREEN_VERIFIED"
+    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED pending complete acceptance-matrix and residual mutation-boundary reconciliation"
+    source_change: "NONE"
+    checklist_acceptance_checkbox_mutation: "NONE"
+    claim_promotion: "NONE"
+  next_turn:
+    run: 6
+    global_cycle: 162
+    module_cycle: 161
+    turn: 1
+    stage: "8 of 9"
+    action: "Reconcile the complete F7 acceptance matrix against current exact source, tests, and CI; explicitly decide whether low-level mutation of exact built-in records is in scope. Keep F8/F9 and production/live use excluded."
+    status: "STAGE8_IN_PROGRESS; F7_OPEN; PERMUTATION_GREEN_VERIFIED"
