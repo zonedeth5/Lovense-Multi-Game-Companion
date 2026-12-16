@@ -612,15 +612,19 @@ public final class App {
                 "../dl/" + fileName);
     }
 
-    private static List<String> listPulledVideos(Path videosDir) {
+    private volatile Process pipelineProcess;
+
+    private static List<String> listPulledVideos(Path... dirs) {
         List<String> out = new java.util.ArrayList<>();
-        if (Files.isDirectory(videosDir)) {
-            try (var stream = Files.list(videosDir)) {
-                stream.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp4"))
-                        .sorted()
-                        .forEach(p -> out.add(p.toAbsolutePath().toString()));
-            } catch (IOException ignored) {
-                // ignore
+        for (Path dir : dirs) {
+            if (dir != null && Files.isDirectory(dir)) {
+                try (var stream = Files.list(dir)) {
+                    stream.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp4"))
+                            .sorted()
+                            .forEach(p -> out.add(p.toAbsolutePath().toString()));
+                } catch (IOException ignored) {
+                    // ignore
+                }
             }
         }
         return out;
@@ -732,6 +736,7 @@ public final class App {
         pullBtn.addActionListener(e -> runPullVideos(pyField.getText().trim(), videosDir, localVideosBox));
 
         Path processedDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "processed_videos");
+        Path clipsDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "clips");
         JButton processBtn = new JButton("Process Videos (Render Annotated MP4s)");
         processBtn.addActionListener(e -> {
             String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
@@ -739,6 +744,44 @@ public final class App {
         });
         JButton openProcessedBtn = new JButton("Open Processed Videos Folder");
         openProcessedBtn.addActionListener(e -> openFolder(processedDir));
+
+        JComboBox<String> chopModeBox = new JComboBox<>(new String[]{
+                "highlights (Virtual Chunks + High-Novelty Clips)",
+                "virtual_only (Virtual Chunks + Cue Sheets, 0 Segment Bytes)",
+                "fixed (Physical 15s Chunks + Annotated MP4s)",
+                "benchmark (Run Exp A/B/C Chunking Decision Sweep)"
+        });
+        JCheckBox harvestBox = new JCheckBox("Harvest DL Crops", false);
+        JButton oneClickBtn = new JButton("One-Click Ingest, Chop & Process");
+        oneClickBtn.addActionListener(e -> {
+            if (pipelineProcess != null && pipelineProcess.isAlive()) {
+                pipelineProcess.destroyForcibly();
+                pipelineProcess = null;
+                oneClickBtn.setText("One-Click Ingest, Chop & Process");
+                log("Stopped One-Click pipeline");
+                return;
+            }
+            String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+            String chopChoice = ((String) chopModeBox.getSelectedItem()).split(" ")[0];
+            runOneClickPipeline(pyField.getText().trim(), mode, chopChoice, harvestBox.isSelected(),
+                    List.of(), videosDir, clipsDir, localVideosBox, oneClickBtn);
+        });
+        JButton addFilesChopBtn = new JButton("Add Video Files/Folder & Chop...");
+        addFilesChopBtn.addActionListener(e -> {
+            JFileChooser fc = new JFileChooser();
+            fc.setMultiSelectionEnabled(true);
+            fc.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
+            if (fc.showOpenDialog(frame) == JFileChooser.APPROVE_OPTION) {
+                List<Path> chosen = new java.util.ArrayList<>();
+                for (File f : fc.getSelectedFiles()) chosen.add(f.toPath());
+                String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+                String chopChoice = ((String) chopModeBox.getSelectedItem()).split(" ")[0];
+                runOneClickPipeline(pyField.getText().trim(), mode, chopChoice, harvestBox.isSelected(),
+                        chosen, videosDir, clipsDir, localVideosBox, oneClickBtn);
+            }
+        });
+        JButton openClipsBtn = new JButton("Open Clips Folder");
+        openClipsBtn.addActionListener(e -> openFolder(clipsDir));
 
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         actionRow.add(openBtn);
@@ -752,6 +795,12 @@ public final class App {
         processedRow.add(processBtn);
         processedRow.add(openProcessedBtn);
 
+        JPanel oneClickRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        oneClickRow.add(oneClickBtn);
+        oneClickRow.add(addFilesChopBtn);
+        oneClickRow.add(openClipsBtn);
+        oneClickRow.add(harvestBox);
+
         row(p, 0, "Public OW2 Preset:", presetBox);
         row(p, 1, "YouTube URL / ID:", urlField);
         row(p, 2, "Start at (sec):", startSec);
@@ -763,6 +812,8 @@ public final class App {
         row(p, 8, "Pulled MP4s:", localVideosBox);
         row(p, 9, "Local Replay:", localRow);
         row(p, 10, "Annotated MP4s:", processedRow);
+        row(p, 11, "Chop Mode:", chopModeBox);
+        row(p, 12, "One-Click Pipeline:", oneClickRow);
 
         JTextArea note = new JTextArea("""
                 Two-Stage Multi-Class Deep Learning + HUD Telemetry Hooks (Zero Overwatch 2 Ban Risk):
@@ -770,13 +821,14 @@ public final class App {
                    ultimate_or_crit_elim -> final_blow, enemy_kill -> death (disabled by default so enemy kills don't vibrate!), and drops false positives.
                  • HUD Hooks (pixels-only): self_elim_banner, ultimate_meter (ult_ready + ultimate cast), multikill_combo, on_fire_portrait,
                    plus optional low_health_warning, overtime_objective, and user plugins under prototype/dl/hooks_custom/.
-                 • Click 'Process Videos (Render Annotated MP4s)' to render bounding boxes + telemetry dashboard MP4s into processed_videos/.
+                 • One-Click Ingest, Chop & Process: deduplicates inputs (SHA-256), runs half-open [start_pts, end_pts) virtual chunks with a 50 GB cap,
+                   cuts high-novelty highlight clips + haptic cue sheets into clips/, and renders annotated MP4s into processed_videos/.
                 """);
         note.setEditable(false);
         note.setOpaque(false);
         note.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 11;
+        c.gridy = 13;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;
@@ -964,6 +1016,76 @@ public final class App {
                 log("Process videos failed: " + ex.getMessage());
             }
         }, "process-videos").start();
+    }
+
+    private void runOneClickPipeline(
+            String pyExe,
+            String detectorMode,
+            String chopChoice,
+            boolean harvestCrops,
+            List<Path> inputs,
+            Path videosDir,
+            Path clipsDir,
+            JComboBox<String> localVideosBox,
+            JButton oneClickBtn) {
+        Path script = resolveDlScript("ingest_and_chop.py");
+        if (script == null) {
+            JOptionPane.showMessageDialog(frame, "ingest_and_chop.py not found in prototype/dl/.");
+            return;
+        }
+        String mode = (detectorMode != null && (detectorMode.equals("cascade") || detectorMode.equals("fast") || detectorMode.equals("yolov8s")))
+                ? detectorMode
+                : "cascade";
+        List<String> cmd = new java.util.ArrayList<>();
+        cmd.add(pyExe.isBlank() ? "python" : pyExe);
+        cmd.add(script.toString());
+        if ("benchmark".equals(chopChoice)) {
+            cmd.add("--benchmark");
+        } else {
+            cmd.add("--chop-mode");
+            cmd.add(chopChoice);
+            cmd.add("--detector");
+            cmd.add(mode);
+            if ("fixed".equals(chopChoice)) {
+                cmd.add("--chunk-sec");
+                cmd.add("15");
+            }
+            if (harvestCrops) {
+                cmd.add("--harvest-crops");
+            }
+            if (!inputs.isEmpty()) {
+                cmd.add("--inputs");
+                for (Path p : inputs) cmd.add(p.toString());
+            }
+        }
+        SwingUtilities.invokeLater(() -> oneClickBtn.setText("Stop One-Click Pipeline"));
+        log("Starting One-Click Ingest, Chop & Process (" + chopChoice + ")...");
+        new Thread(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(cmd);
+                pb.redirectErrorStream(true);
+                pb.environment().put("PYTHONUNBUFFERED", "1");
+                Process p = pb.start();
+                pipelineProcess = p;
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        log("[pipeline] " + line);
+                    }
+                }
+                int code = p.waitFor();
+                log("One-Click pipeline finished (exit=" + code + ")");
+            } catch (Exception ex) {
+                log("One-Click pipeline failed: " + ex.getMessage());
+            } finally {
+                pipelineProcess = null;
+                SwingUtilities.invokeLater(() -> {
+                    oneClickBtn.setText("One-Click Ingest, Chop & Process");
+                    localVideosBox.removeAllItems();
+                    for (String v : listPulledVideos(videosDir, clipsDir)) localVideosBox.addItem(v);
+                });
+            }
+        }, "one-click-pipeline").start();
     }
 
     private void openFolder(Path dir) {
