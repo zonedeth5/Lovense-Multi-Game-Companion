@@ -491,3 +491,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Existing claim/adaptation:** OW2-KNOW-023 remains bounded-design certified but UNPROMOTED. ADAPT-OW2-028 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Evidence:** Exact GitHub fetchback of Stage 8 artifact and ledgers plus static structural checklist audit. No semantic or empirical feature acceptance inferred.
 - **Status:** Stage 9 persistence audit complete; current nine-stage design/persistence run closed. Production schema/adapter remains unimplemented and separately gated.
+
+### OW2-KNOW-024 — Public asset eligibility requires conjunctive, component-level rights evidence
+
+- **Origin:** Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2; TASK-OW2-SRC-005 Stage 2.
+- **Claim:** A public dataset/model listing or a single displayed license is insufficient to establish eligibility for a proposed reuse purpose. Evaluate the exact asset revision and each component (code, model, annotations, underlying media, database contents) against license scope, licensor authority, platform access rules, privacy/publicity constraints, retention, and intended purpose. A critical UNKNOWN must remain UNKNOWN and cannot be promoted to an affirmative use authorization.
+- **Evidence:** EXTERNAL + DERIVATION. OW2-SRC-048 dataset card distinguishes CC BY 4.0 annotations from Blizzard-owned imagery and discloses unredacted gamertags; OW2-SRC-050..053 display Roboflow project licenses while current Roboflow terms separately regulate uploader authority and platform access; OW2-SRC-055 MIT file does not expressly license the separately linked dataset; OW2-SRC-056 has no inspected root license or README license grant; OW2-SRC-069 documents default copyright absent a license.
+- **Structural derivation:** Asset/purpose eligibility is a conjunction of identity/version, component license, source-rights authority, platform access, privacy/publicity, retention, and purpose constraints. Unknown is not equivalent to true. This is a research-control model, not a legal conclusion.
+- **Assumptions:** Source pages and platform terms retrieved on 2026-12-16 are accurate for the observed revisions; no hidden license, separate agreement, permission, or statutory exception was established.
+- **Counterevidence/alternatives:** One comprehensive license or rights instrument may cover all relevant components and purposes; separate checks are an audit structure, not a claim that each always requires a separate document.
+- **Falsifiers:** An asset marked eligible while a critical component/authority/access/privacy/retention field is UNKNOWN; an undiscovered rights layer that materially restricts use; or a complete verified grant showing the conjunctive checks add no independent condition.
+- **Limits:** No binary acquisition, sample inspection, annotation truth review, training, model inference, redistribution, or legal opinion. No Overwatch publisher authorization is inferred.
+- **I/P/V/E:** I=primary platform terms, asset cards, GitHub README/LICENSE blobs, source register; P=source-by-source rights-layer comparison; V=NOT_RUN; E=EXTERNAL + DERIVATION.
+- **Status:** UNPROMOTED. Adaptation ADAPT-OW2-029 PROPOSED; no implementation or promotion.
