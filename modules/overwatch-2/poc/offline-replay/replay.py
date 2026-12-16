@@ -42,7 +42,7 @@ def _validate_event(event: Any, index: int) -> None:
         {"event_id", "event_type", "sequence", "observed_at", "payload"},
         label,
     )
-    if not isinstance(event["event_id"], str) or not event["event_id"].strip():
+    if type(event["event_id"]) is not str or not event["event_id"].strip():
         raise ValueError(f"{label}.event_id must be a non-empty string")
     if not isinstance(event["event_type"], str):
         raise ValueError(f"{label}.event_type must be a string")

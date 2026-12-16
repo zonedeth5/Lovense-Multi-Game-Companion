@@ -1,0 +1,29 @@
+name: OW2 offline replay event-ID boundary tests
+
+on:
+  push:
+    branches:
+      - work/ow2-offline-replay-event-id-boundary
+    paths:
+      - "modules/overwatch-2/poc/offline-replay/**"
+      - ".github/workflows/ow2-offline-replay-event-id-boundary.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-replay-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run complete offline replay test suite
+        working-directory: modules/overwatch-2/poc/offline-replay
+        run: python -S -m unittest -v
+      - name: Compile offline replay modules and tests
+        working-directory: modules/overwatch-2/poc/offline-replay
+        run: python -S -m py_compile replay.py test_replay.py lifecycle.py test_lifecycle.py compare_replays.py test_compare_replays.py test_event_id_boundary.py

@@ -44,7 +44,7 @@ def _validate_envelope(record: Any, index: int, label: str) -> None:
         raise ValueError(f"{prefix}.source_adapter must be synthetic_fixture_replay")
     if record["source_health"] != "UNKNOWN":
         raise ValueError(f"{prefix}.source_health must remain UNKNOWN")
-    if not isinstance(record["event_id"], str) or not record["event_id"].strip():
+    if type(record["event_id"]) is not str or not record["event_id"].strip():
         raise ValueError(f"{prefix}.event_id must be a non-empty string")
     if not isinstance(record["event_type"], str) or record["event_type"] not in ALLOWED_EVENT_TYPES:
         raise ValueError(f"{prefix}.event_type is unsupported")

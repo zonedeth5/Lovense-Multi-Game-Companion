@@ -63,7 +63,7 @@ def _validate_envelope(event: Any, index: int) -> None:
         raise ValueError(f"{label} live_use_disposition must be OFFLINE_ONLY")
     if event["game_id"] != GAME_ID:
         raise ValueError(f"{label} game_id must be overwatch_2")
-    if not isinstance(event["event_id"], str) or not event["event_id"].strip():
+    if type(event["event_id"]) is not str or not event["event_id"].strip():
         raise ValueError(f"{label} event_id must be a non-empty string")
     if not isinstance(event["event_type"], str):
         raise ValueError(f"{label} event_type must be a string")
