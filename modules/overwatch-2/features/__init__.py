@@ -5,6 +5,11 @@ or device side effects.
 """
 
 from .combat_event_policy import CombatEventCandidate, classify_combat_event_candidate
+from .combat_event_correlation import (
+    CombatCorrelation,
+    CombatCorrelationBatch,
+    correlate_combat_candidates,
+)
 from .context_quality import ContextQualityAssessment, classify_context_quality
 from .context_snapshot_reducer import (
     ContextSnapshotReduction,
@@ -28,6 +33,9 @@ from .session_lifecycle import (
 __all__ = [
     "CombatEventCandidate",
     "classify_combat_event_candidate",
+    "CombatCorrelation",
+    "CombatCorrelationBatch",
+    "correlate_combat_candidates",
     "ContextQualityAssessment",
     "classify_context_quality",
     "ContextSnapshotReduction",
