@@ -133,3 +133,14 @@ Stage 3 of 9 — mathematically decompose the strict policy predicate and negati
 - **Execution/safety:** No PowerShell/Pester test, production code, Windows execution, DNS/TCP/TLS request, HTTP/API request, account/game/provider/bridge/device access, or actuation.
 - **Checklist audit:** 26 stable primary checklist IDs; 0 duplicate IDs; 0 missing IDs; 0 dotted-child rows; 0 orphan children; 0 checked parents with open descendants. Structural audit only; implementation/test items remain open.
 - **Next:** Stage 5 of 9 — adversarially challenge the matrix and seams for false positives, hidden state, missing evidence, stage-order violations, and test/production divergence. No production implementation or endpoint request.
+
+
+## Run 2 / Global Cycle 98 / Turn 35 — Stage 5 and Task 1 test-first progress
+
+- Stage 5 adversarial review: COMPLETE; report `poc/tls-diagnostic/STAGE5-ADVERSARIAL-REVIEW.md`, fetched-back blob `9b91906e6762555524d54a56a863a2ac5e44bc52`.
+- Task 1 tests-first slice: `poc/tls-diagnostic/tests/Test-DiagnosticCore.ps1` created and fetched back; blob `2116153a673f216d6507bf48b3bd6b4df4977084`.
+- Tests cover result shape, strict `SslPolicyErrors` acceptance/rejection, absent-certificate behavior, certificate subject/issuer/SAN/validity formatting, and rejection status.
+- Test execution: NOT_RUN; Windows PowerShell 5.1 is not available in the current execution environment. No passing test claim is made.
+- Production `DiagnosticCore.ps1`: NOT_CREATED. Network probe and UI remain out of scope for this slice.
+- No HTTP/API request, DNS/TCP/TLS endpoint request, game/account/provider access, bridge, device, or actuation.
+- Next: execute the exact test script under Windows PowerShell 5.1 to establish RED against the absent core file, then implement only the three Task 1 functions and rerun.
