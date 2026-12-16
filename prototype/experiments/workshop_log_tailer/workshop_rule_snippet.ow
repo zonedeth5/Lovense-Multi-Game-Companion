@@ -1,0 +1,41 @@
+// Paste into Overwatch 2 Custom Game -> Workshop -> Rules (Inspector Recording enabled)
+rule("LMGC: Emit Elimination Event to Inspector Log")
+{
+    event
+    {
+        Player Earned Elimination;
+        All;
+        All;
+    }
+
+    conditions
+    {
+        Event Player == Host Player;
+    }
+
+    actions
+    {
+        Enable Inspector Recording;
+        Log To Inspector(Custom String("LMGC:EVENT:elimination:1.0"));
+    }
+}
+
+rule("LMGC: Emit Final Blow Event to Inspector Log")
+{
+    event
+    {
+        Player Dealt Final Blow;
+        All;
+        All;
+    }
+
+    conditions
+    {
+        Event Player == Host Player;
+    }
+
+    actions
+    {
+        Log To Inspector(Custom String("LMGC:EVENT:final_blow:1.0"));
+    }
+}
