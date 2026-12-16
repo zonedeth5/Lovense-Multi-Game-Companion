@@ -2367,3 +2367,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Existing TASK-OW2-POC-001 and replay-diff task remain separate; no ownership transfer or acceptance change.
 - No media acquired, fork created, runtime/source/test/workflow changes, tests, compile, CI, benchmark or inference. Rights UNKNOWN / DEFERRED; OW2-BLK-006 constrains actual media use.
 - Next: Stage 2 orthogonal research into provenance-preserving segmentation and multi-worker orchestration; no code or media acquisition.
+
+ 
+### TASK-OW2-VIDEO-INGEST-001 — counter reconciliation addendum
+
+- Supersedes the initial counter labels in the Stage 1 progress note only: effective task initialization is Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1.
+- Reason: a concurrent Run 6 / Stage 7 turn was already recorded at Global Cycle 171 and Stage 8 was next at Global Cycle 172. Preserve that task's history and avoid reusing its cycle number.
+- Stage 1 remains complete; next bounded action is Stage 2 at Global Cycle 174 / Module Cycle 173. No task scope, user decision, evidence status, or artifact content changes.
