@@ -1939,3 +1939,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim start:** 2026-12-16; UTC time NOT_RECORDED. Branch community-development; starting branch head NOT_EXPOSED_BY_FILE_FETCH.
 - **Expected output:** one candidate assessment report, promotion-register disposition, evidence-ledger receipt, architecture/process audit, handoff and exact root-footer persistence.
 - **Status at claim:** IN_PROGRESS; OW2-KNOW-014 remains UNPROMOTED pending assessment. Candidate 001 already assessed in Run 2 / Global Cycle 96 / Turn 25 and is not repeated.
+
+### Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — candidate-002 claim closeout
+
+- **Claim:** TASK-OW2-SRC-005-REMEDIATION-001 Stage 8 promotion-candidate substep, OW2-PROMO-CAND-002 / OW2-KNOW-014.
+- **Status:** COMPLETED_WITH_LIMITS; READY_FOR_PROMOTION_REVIEW; NOT_PROMOTED.
+- **Report:** modules/overwatch-2/research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md; blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2.
+- **Evidence:** independent exact-integer formula and DP recurrence agree for all p,t pairs in 0..4 and balanced n=6,7,8; exact oracle source blob 2ad16cb9260ecb20db1be24fc0673c407841046d statically inspected.
+- **Candidate 001:** already assessed in Run 2 / Global Cycle 96 / Turn 25; remains DEFERRED_WITH_GAPS / UNPROMOTED. The stale root-footer next pointer was corrected conceptually; no duplicate review.
+- **Limits:** no runtime/memory/performance/production transfer; no committed oracle execution or repository tests/CI/benchmark; promoted ledger unchanged; BLK-002/005/006 remain open as applicable.
+- **Next:** Stage 9 persistence/recursive audit and governance closeout; then hand off to the next bounded Overwatch POC feature.
