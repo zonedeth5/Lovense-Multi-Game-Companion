@@ -164,3 +164,8 @@
 
 
 | SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C153-T1-001 | SIGN_IN | ChatGPT / Manual Integrated Coding Agent (MOD-OW2; not Checklist Worker 01/02/03) | Run 5 / Global Cycle 153 / Overwatch Module Cycle 152 / Turn 1 — Stage 9 recursive checklist audit and closeout | TASK-OW2-SRC-005-REMEDIATION-001; OW2-PTR-F7-COMPARATOR-BOUNDARY-001; Stage 9 recursive audit | community-development / starting branch head 7337f024e01297f129e7542115755fc36ec7a4a1 | 2026-12-16; wall-clock timestamp NOT_RECORDED | Constitution v1.3 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map 396e6f9b7ff7964eac54d8db387843f285ed03ca; Shared Agent Knowledge 3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0; foundations 5717a88e13def88ae8267c54dd81? | OPENING_WITH_READ_ORDER_DEVIATION: read-only constitution/queue/handoff/checklist/footer/register and module governance/instructions/shared knowledge were fetched before this sign-in due resumed-turn reconciliation; no write, source/test mutation, or execution preceded sign-in. Current Stage 8 F7 blocker OW2-BLK-007 remains USER_DECISION_PENDING; Stage 9 is documentation/checklist closeout only. | Offline/documentary only; no live game/provider/account/network/bridge/device/private assets/actuation; rights UNKNOWN / DEFERRED; trust gates UNKNOWN; no F7 source/test authorization inferred | OPEN |
+
+
+### SIGNIN hash correction — SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C153-T1-001
+
+The foundational agent-instructions blob SHA in the sign-in row above was malformed by a transcription error. Correct SHA: `5717a88e13def88ae8267c54ddc81fc9c8e9ed00`. The exact current file was fetched from `community-development` and its returned blob SHA matched this correction. The other recorded SHAs remain unchanged.
