@@ -231,3 +231,32 @@ Only `APPLIED` batches marked `LIVE_DISABLED` and intents marked
 not a hardware scheduler or an authorization for live output.
 
 Test with `python -m unittest discover -s features/tests -p "test_*.py" -v`.
+
+
+## End-to-end aggregate-only offline haptic replay
+
+`offline_haptic_replay.py` composes the session timeline, combat correlation,
+abstract haptic mapping, and logical queue simulator into one bounded offline
+fixture pipeline. Supply lifecycle events and combat candidates as separate
+iterables. Both are consumed once and copied; the combined event count is
+limited to 10,000.
+
+The lifecycle batch must build successfully and end with an active match and
+round. The existing correlation component compares combat candidates only
+against that final active snapshot. Therefore every combat candidate must
+carry an explicit `timeline_order` greater than the maximum lifecycle order.
+This pipeline does not support historical interleaving of lifecycle and combat
+events or infer state at earlier points.
+
+The report contains stage statuses/reasons and aggregate counts only. It does
+not expose event IDs, raw payloads, participant identity, or individual trace
+entries. Per-event `OTHER` and `UNKNOWN` recipient outcomes are counted as
+excluded/abstained and do not create intents. Queue overflow and duplicate
+suppression are reported as aggregate counts.
+
+All stages remain `LIVE_DISABLED`. The queue uses logical simulation ticks
+only. This pipeline has no provider subscription, UI integration, persistence,
+network, Lovense bridge, hardware scheduler, or device actuation. It is a
+synthetic offline integration test harness, not a live feature.
+
+Test with `python -m unittest discover -s features/tests -p "test_*.py" -v`.
