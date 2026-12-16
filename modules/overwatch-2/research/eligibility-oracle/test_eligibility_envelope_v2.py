@@ -714,5 +714,24 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         self.assertEqual(len(component.predicates), 2)
 
 
+    def test_component_id_rejects_str_subclasses_with_custom_ordering(self):
+        class NonTotalOrderStr(str):
+            def __lt__(self, other):
+                return True
+
+            __hash__ = str.__hash__
+
+        request = fixture()
+        components = tuple(
+            dataclasses.replace(
+                component,
+                component_id=NonTotalOrderStr(component.component_id),
+            )
+            for component in request.components
+        )
+        with self.assertRaisesRegex(ValueError, "built-in str"):
+            m.evaluate_envelope_v2(dataclasses.replace(request, components=components))
+
+
 if __name__ == "__main__":
     unittest.main()
