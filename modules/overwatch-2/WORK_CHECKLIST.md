@@ -42,9 +42,9 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-FEAT-002 Map/mode/queue metadata.
   - [x] OW2-FEAT-002.a Implement offline normalized projection of map, game_mode, game_type, and game_queue_type with explicit UNKNOWN/INVALID_VALUE states, per-field source provenance, schema/game/source/policy gates, and deterministic synthetic tests. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49730629211: 25 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. No provider/live/bridge/device integration.
   - [x] OW2-FEAT-002.b Implement deterministic offline context snapshot/update reducer over OW2-FEAT-002.a projections; report per-field initialization/change/unchanged/unknown transitions, preserve provenance changes separately, and keep abstained inputs as no-ops. **SYNTHETICALLY CHECKED** — local focused tests 10/10 PASS; GitHub Actions run 49738823630: 35 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS; no provider/live/bridge/device integration.
-  - [ ] OW2-FEAT-002.c Implement deterministic offline context quality/eligibility classification; distinguish UNUSABLE, PARTIAL, and COMPLETE_UNVALIDATED; preserve UNKNOWN/INVALID_VALUE/PRESENT_UNVALIDATED and provenance; no vocabulary validation or inference. **IN_PROGRESS** — 8 focused local synthetic tests PASS; final GitHub Actions verification NOT_OBSERVED.
+  - [x] OW2-FEAT-002.c Implement deterministic offline context quality/eligibility classification; distinguish UNUSABLE, PARTIAL, and COMPLETE_UNVALIDATED; preserve UNKNOWN/INVALID_VALUE/PRESENT_UNVALIDATED and provenance; no vocabulary validation or inference. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49742568283: 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. Parent OW2-FEAT-002 remains open.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
-  - [ ] OW2-FEAT-003.a Implement offline normalized kill/assist/death candidate policy classifier; require explicit SELF_CONFIRMED recipient scope, exclude OTHER, abstain UNKNOWN, preserve LIVE_DISABLED, and emit no player identity. **IN_PROGRESS** — 12 focused local synthetic tests PASS; exact-commit GitHub Actions result pending.
+  - [x] OW2-FEAT-003.a Implement offline normalized kill/assist/death candidate policy classifier; require explicit SELF_CONFIRMED recipient scope, exclude OTHER, abstain UNKNOWN, preserve LIVE_DISABLED, and emit no player identity. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49742568283: 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. Parent OW2-FEAT-003 remains open.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
 - [ ] OW2-UI-001 Source status and degraded/unavailable states.
 - [ ] OW2-UI-002 User mapping controls, enable/disable, consent and emergency stop.
@@ -1040,3 +1040,17 @@ Pair-level acceptance is conjunctive:
 | OW2-FEAT-003.a | IN_PROGRESS | 12 focused local synthetic tests PASS in reconstructed harness; GitHub Actions run 49742568283 observed IN_PROGRESS | SIMULATION + DERIVATION | Offline normalized candidate classifier for kill/assist/death; only SELF_CONFIRMED can be an offline candidate; OTHER excluded; UNKNOWN abstains; all outcomes LIVE_DISABLED. No GEP mapping, event-truth, publisher permission, live use, bridge, or device behavior claimed. |
 
 - Parent OW2-FEAT-003 remains open pending exact provider/source mapping, policy disposition, integration, and broader acceptance.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C114-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1. All implementation, task queue, pointer, handoff, and architecture-audit records were written and exact-fetchback checked first. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source branch:** `ow2/match-session-lifecycle`.
+- **Pre-audit checklist blob:** `cf5f25227d3e3b92fd9ce7a7759f879e4edcaab1`.
+- **Scope:** active checkbox tree before the exact `## Per-item record` heading; historical execution/audit records excluded.
+- **Method:** parse the first stable ID after each checkbox; verify unique IDs, exact parent IDs for dotted children, and no checked parents with open descendants.
+- **Rows:** 48; checked: 12; open: 36; dotted child rows: 0.
+- **Integrity:** duplicate IDs: 0; missing parent IDs: 0; orphan children: 0; checked parents with open descendants: 0.
+- **Scoped items:** OW2-FEAT-002.c checked based on exact-commit CI run 49742568283; parent OW2-FEAT-002 remains open. OW2-FEAT-003.a checked based on the same run; parent OW2-FEAT-003 remains open.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic parent completion, provider compatibility, publisher permission, or live validation is inferred.
+- **Handling:** no historical checklist rows or statuses changed.
