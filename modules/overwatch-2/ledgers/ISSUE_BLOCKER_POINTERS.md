@@ -873,3 +873,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Claim:** OW2-KNOW-032 DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains proposed and unimplemented.
 - **No code/test edits; no tests/compile/CLI/CI/benchmark.** Runner blocker remains from Stage 4.
 - **Next:** Stage 6 contract/acceptance reconciliation; preserve offline-only and OW2-BLK-006.
+
+
+### Stage 6 issue-scoped blocker preflight — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1; Stage 6 of 9. Opening HEAD before sign-in: dd40c4d7e46b6b28cc129def84aa176ee17fba6c; sign-in commit ff6d41647fc0e9aa8eb6f85865113184a17d2d9f.
+- **Issue / pointer:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001; mapping and scope unchanged.
+- **Blockers reviewed against current register blob:** f36c4d9ab77447b35dcab0694f5cde58759436a7.
+  - OW2-BLK-001 — RESOLVED; NOT_RELEVANT to static contract synthesis.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT; no exhaustive-search cap or matching-oracle scope.
+  - OW2-BLK-003 — RESOLVED; NOT_RELEVANT to replay comparator contract synthesis.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT; no read-only script execution claim.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; RELATED_NOT_BLOCKING for static design; it blocks test-execution/verification claims and is preserved.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to offline synthetic contract synthesis, but remains active and constrains real/private data, rights, truth, training, production, transfer, and live-use claims.
+- **Decision:** PROCEED_WITH_LIMITS.
+- **Permitted scope:** static contract/acceptance synthesis for the one offline synthetic replay comparator feature; no implementation, test edits, CI/workflow changes, production/live inference, or rights/truth claim.
+- **Execution gate:** Stage 4 runner blocker remains; no authorized runner or matching workflow established. Preserve NOT_RUN for tests/compile/CLI/CI/benchmark/runtime.
+- **Reviewed before substantive synthesis:** YES.
