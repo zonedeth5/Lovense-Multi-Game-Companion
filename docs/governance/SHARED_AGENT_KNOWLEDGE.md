@@ -94,3 +94,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** DERIVED under current Python string/tuple comparison semantics; implementation and regression test are present in inspected blobs; test execution NOT_RUN; F7 acceptance NOT_PASSED.
 - **Limitations:** Does not establish cross-language collation/Unicode-normalization equivalence, performance, or correctness for causal event logs. No runtime or empirical result is claimed.
 - **Falsifier / review trigger:** Any accepted duplicate full key, or any two permutations of the same accepted records producing different returned evaluation tuples, falsifies conformance. Stage 4 exact-revision synthetic tests are required before verification.
+
+
+### GK-008 — F7 comparator precondition is not enforced for str subclasses (supersedes the current-implementation conclusion in GK-007)
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 3 adversarial correction.
+- **Scope:** F7 returned atomic evaluation ordering in the synthetic OW2 eligibility-envelope v2 adapter.
+- **Correction:** GK-007's conditional theorem remains valid when each key field obeys one fixed total order, and key uniqueness remains supported by the schema. However, the current _required_text check uses isinstance(value, str), so a str subclass is accepted. A subclass may override __lt__; component IDs are used directly in the sort key. The current accepted object domain therefore does not guarantee a fixed total comparator. An isolated reported reproduction with a comparison-overriding str subclass produced different sorted output after input reversal.
+- **Evidence:** STATIC_REVIEW of source blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; adversarial reproduction recorded in Stage 3 report blob ff3744fafa7a2ebcc7ab9f3352026f506b764204. This assistant did not independently execute the reproduction or repository tests in this turn.
+- **Status:** F7 NOT_CLOSED; key uniqueness DERIVED; permutation invariance CONDITIONAL / NOT_ESTABLISHED over the full accepted input domain. Minimal proposed hardening: require exact built-in str (type(value) is str) or normalize to built-in str at construction; prefer exact type unless compatibility requires normalization. Add a regression test that supplies a str subclass as a component ID and expects rejection.
+- **Limitations:** No source/test fix, repository test, compile, CI, benchmark, or runtime verification has been performed. Stage 4 execution remains blocked until an authorized execution environment is available; no production or live-use conclusion.
+- **Falsifier / review trigger:** A corrected exact-type/canonicalization boundary plus a passing exact-revision regression test would close this comparator precondition only; broader F7 permutation tests remain required.
