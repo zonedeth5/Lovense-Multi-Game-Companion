@@ -1406,3 +1406,12 @@ Pair-level acceptance is conjunctive:
 - **Verification:** report fetchback verified; tests/compile/current CI/benchmark NOT_RUN; current-blob CI remains open.
 - **Separate Stage 8 lanes:** blocker-processing turn OW2-BLK-001 next; promotion-candidate turn OW2-PROMO-CAND-001 after the blocker turn. These are not combined with this architecture proposal.
 - **Safety:** offline/synthetic documentation only; no real/private assets, live game/provider/account/network, bridge, device, or actuation.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 processing
+
+- **Execution record only:** blocker investigated; existing checklist acceptance criteria are unchanged and none are marked complete.
+- **Disposition:** USER_DECISION_PENDING; exact corrected plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` requires explicit user approval or requested revisions.
+- **No implementation authorization:** previous design approval is not plan approval; current blocker-processing approval is not plan approval.
+- **No source/test changes, tests, compile, CI, or benchmark.**
+- **BLK-002 cap decision and promotion candidate remain separate turns.**
