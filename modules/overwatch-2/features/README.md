@@ -187,3 +187,27 @@ only event ID/type/order and disposition/reason; raw payloads and player
 identity fields are not retained. Processing is bounded to 10,000 events.
 Every result remains `LIVE_DISABLED`; no haptic mapping, Lovense bridge,
 provider subscription, or device actuation is implemented.
+
+
+## Offline abstract haptic intent mapping
+
+`haptic_intent_mapping.py` maps only `CORRELATED_OFFLINE` combat results to
+fixed abstract profile tokens:
+
+| Event | Abstract profile | Intensity class | Duration |
+|---|---|---|---:|
+| `combat.kill` | `OW2_KILL_CONFIRM` | MEDIUM | 180 ms |
+| `combat.assist` | `OW2_ASSIST_CONFIRM` | LOW | 120 ms |
+| `combat.death` | `OW2_DEATH_NOTICE` | LOW | 240 ms |
+
+These values are proposed offline fixture defaults, not calibrated device
+settings or recommendations for any specific Lovense model. The output has
+no device identifier, recipient address, transport command, scheduling
+instruction, or bridge call. The original event is matched against the
+correlation result by ID, type, and explicit order, and the self-scope policy
+is revalidated before an intent is emitted. Excluded and abstained events
+produce no intent.
+
+Every batch and intent remains `LIVE_DISABLED` / `PROPOSED_OFFLINE_ONLY`.
+This component does not connect to Lovense, send commands, or actuate hardware.
+It is an abstract mapping layer only; live output remains out of scope.
