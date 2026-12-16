@@ -83,3 +83,11 @@ STATIC_REVIEW only. A single source registry and shared chunk/job identity can p
 ## 8. Next bounded action
 
 Stage 2 — investigate one orthogonal technical concept relevant to reliable, provenance-preserving video segmentation and multi-worker job orchestration. Use authoritative documentation/full-text technical sources where available; no media acquisition, code, fork, or canonical pipeline change.
+
+ 
+## Counter reconciliation addendum — concurrent loop coordination
+
+- The initial Stage 1 entry used Global Cycle 171 / Module Cycle 170. A concurrent Run 6 / Stage 7 turn was already using Global Cycle 171, and its handoff advanced the next available global cycle to 172 for Stage 8.
+- To preserve globally unique turn numbering, this pipeline task's effective initialization record is superseded to **Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1**. The earlier counter values remain as contemporaneous history, not deleted.
+- The current task remains Stage 1 COMPLETE; next is Stage 2 at Global Cycle 174 / Module Cycle 173. The concurrent Run 6 Stage 8 task remains separately recorded in the existing handoff; this correction does not claim or complete it.
+- The branch's concurrent checklist audit used a pre-audit blob that predates the pipeline checklist addition. Its counts are not adopted as the pipeline task's final audit; a fresh structural audit will be recorded for the current checklist revision.
