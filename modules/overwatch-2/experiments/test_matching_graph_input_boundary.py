@@ -353,7 +353,7 @@ class MatchingObjectiveAdversarialTests(unittest.TestCase):
         self.assertEqual(result.selected_cardinality, 1)
 
     def test_repeated_solver_runs_are_deterministic(self):
-        graph = MatchingGraphSharedGraphTests().objective_fixture_graph(self)
+        graph = MatchingObjectiveSharedGraphTests().objective_fixture_graph()
         first = objective_solver.compare_objectives(graph)
         for _ in range(5):
             self.assertEqual(objective_solver.compare_objectives(graph), first)
