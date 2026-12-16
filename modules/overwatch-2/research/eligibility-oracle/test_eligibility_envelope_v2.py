@@ -957,5 +957,44 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             m.evaluate_envelope_v2(request)
 
 
+    def test_predicate_state_rejects_str_subclass_with_hostile_hash_and_equality(self):
+        class AllowedLookingStr(str):
+            def __new__(cls, value, accepted):
+                instance = super().__new__(cls, value)
+                instance.accepted = accepted
+                return instance
+
+            def __hash__(self):
+                return hash(self.accepted)
+
+            def __eq__(self, other):
+                return other == self.accepted
+
+        hostile_state = AllowedLookingStr("X", "T")
+        self.assertEqual(str(hostile_state), "X")
+        self.assertIn(hostile_state, m._STATES)
+        with self.assertRaisesRegex(ValueError, "state must be exactly T, F, or U"):
+            predicate("hostile-state-subclass", state=hostile_state)
+
+    def test_predicate_applicability_rejects_str_subclass_with_hostile_hash_and_equality(self):
+        class AllowedLookingStr(str):
+            def __new__(cls, value, accepted):
+                instance = super().__new__(cls, value)
+                instance.accepted = accepted
+                return instance
+
+            def __hash__(self):
+                return hash(self.accepted)
+
+            def __eq__(self, other):
+                return other == self.accepted
+
+        hostile_applicability = AllowedLookingStr("X", "APPLICABLE")
+        self.assertEqual(str(hostile_applicability), "X")
+        self.assertIn(hostile_applicability, m._APPLICABILITY)
+        with self.assertRaisesRegex(ValueError, "unsupported applicability"):
+            predicate("hostile-applicability-subclass", applicability=hostile_applicability)
+
+
 if __name__ == "__main__":
     unittest.main()
