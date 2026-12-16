@@ -1564,3 +1564,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No benchmark, memory, latency, throughput, storage, power, or maintenance-time measurement was performed.
 - **Execution:** no code/tests/resolver/registry/keys or network dependency added. No real assets/live game/provider/account/bridge/device accessed.
 - **Claim:** NO_NEW_SCIENTIFIC_CLAIM; no adaptation promoted.
+
+## Architecture overhead audit — Run 3 / Global Cycle 124 / Overwatch Module Cycle 123 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 7
+
+- **Scope:** Static audit of the remediation claim/evidence pipeline from Stage 2 source register through Stage 3 decomposition, Stage 4 synthetic adapter/tests, Stage 5 adversarial review, and Stage 6 trust-boundary synthesis.
+- **Finding:** Stage 7 added one documentary certification artifact and one set of append-only ledger/handoff updates. No runtime component, service, network hop, resolver, registry, cryptographic dependency, data acquisition, or bridge/device path was added.
+- **Consistency risk:** Historical OW2-KNOW-025 wording could be read as seven atomic instances for all inventories and as an operational permission gate. Stage 7 narrows this to seven predicate types, n(m)=5+2m instances, and a content aggregate that never authorizes operations. This is a documentation-level clarification; historical records remain preserved.
+- **Residual architectural gaps:** F1/F2 remain unimplemented; F3 trust ownership/inventory authority remains external. Stage 6 hybrid adds conceptual boundaries and future maintenance/version coordination, but no runtime overhead can be measured before implementation.
+- **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, throughput, storage, power, or developer-time benchmark was run.
+- **Evidence:** STATIC_REVIEW + DERIVATION + prior OBSERVATION. No new scientific claim; no tests or code changed.
+- **Next:** Stage 8 tests-first offline/synthetic architecture adaptation; keep trust gates U and authorization NOT_EVALUATED.
