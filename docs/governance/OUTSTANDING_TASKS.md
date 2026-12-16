@@ -2007,3 +2007,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** Stage 3 report latest blob ff3744fafa7a2ebcc7ab9f3352026f506b764204; source blob 3b753461b58d0c23562a89f8cd61d93b7af817d2. This turn did not independently execute the isolated reproduction or repository tests.
 - **Execution blocker:** connected repository execution environment unavailable; Stage 4 must not claim tests/compile/CI until an authorized environment can execute exact-revision checks.
 - **Next:** Stage 4 technical verification, first establish a runnable authorized environment and reproduce the subclass regression on exact current blobs; no source fix before a failing test is observed.
+
+### Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 regression test added
+
+- **Status:** IN_PROGRESS_WITH_EXECUTION_BLOCKER; F7 OPEN / ACCEPTANCE_NOT_PASSED.
+- **Test-only change:** added `test_component_id_rejects_str_subclasses_with_custom_ordering` to the v2 test file; blob `f831708ad97f1e4a322fe2245ed1a65fca0f737`? The exact test-file blob is `f831708ad97f1e4a322fe224d7b62f14b0c7ab61`.
+- **TDD state:** RED NOT_OBSERVED; production source NOT_CHANGED. The current validator accepts `str` subclasses by `isinstance`; focused test expected to fail because no `ValueError` is raised, but this remains a prediction until executed.
+- **Blocker:** no repository execution runner available through connected tools; local Git DNS lookup for github.com failed; no GitHub Actions dispatch capability/run exists for the current branch head.
+- **Next:** obtain an authorized test environment and run the focused test on the exact branch revision; only after expected RED may the strict built-in `str` guard be implemented. Then run full suite and compile.
