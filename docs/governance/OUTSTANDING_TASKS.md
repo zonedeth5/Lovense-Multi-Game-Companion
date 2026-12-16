@@ -2422,3 +2422,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **No adoption or execution:** no code/data reuse, dependency, pipeline/source/test/schema/worker/queue/chunk change, media/API data, tests, compile, CI, benchmark or runtime. No fork/merge/vote or promotion. Throughput, extraction speed and storage metrics NOT_MEASURED.
 - **Safety:** OW2-BLK-006 active; rights UNKNOWN / DEFERRED; no media-byte acquisition or real-data/production/live inference.
 - **Next:** Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1 — inspect exactly three further repositories for download acceleration, fast clip extraction or immediate structured gameplay data only.
+
+
+### Run 6 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1 — blocker-processing claim: OW2-BLK-002
+
+- **Checklist item:** OW2-GOV-009.b — process exactly one blocker per dedicated bounded turn.
+- **Pointer:** OW2-PTR-GOV-009; all current blocker IDs reconciled before selection.
+- **Selected blocker:** OW2-BLK-002 only — 6×6 exhaustive-search cap performance evidence.
+- **Worker:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2).
+- **Claimed scope:** verify whether the explicit user decision on the exact approved plan resolves the decision component; inspect the bounded algorithm/implementation evidence for an actual runtime basis; if no measured performance evidence exists, record DEFERRED_WITH_REASON and the exact evidence needed. No implementation, tests, benchmark, or promotion-candidate processing.
+- **Safety:** documentary/static review only; synthetic offline scope; no live game/provider/account/network, bridge, device, or actuation.
+- **Claim status:** IN_PROGRESS; exactly one blocker; no status transition yet.
