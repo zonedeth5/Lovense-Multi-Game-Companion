@@ -625,3 +625,14 @@ No adaptation records created by this file initialization. Existing research cla
 - **Verification plan:** tests-first adversarial cases for permuted returned records, T + sole REVOKED reference, and equivalent instants with distinct offsets. Run exact v1/v2 regression CI and py_compile after approved implementation.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 9 static review only; no code or tests changed this turn.
 - **Falsifier/review trigger:** If downstream contract explicitly defines output ordering as caller-order-preserving and evidence status as non-authoritative metadata, F7/F8 may be narrowed or closed by documented contract and tests. F9 closes when exact-string or normalized-instant semantics are explicitly accepted and tested.
+
+
+### ADAPT-OW2-032 — Close the remaining evidence-status comparator boundary
+
+- **Origin:** Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 5.
+- **Source claim:** OW2-KNOW-027.
+- **Observed path:** EvidenceReference.status is accepted via isinstance(str) plus membership in _EVIDENCE_STATUSES, then participates directly as the final element of _evidence_sort_key. This leaves a custom string comparator outside the exact-type boundary introduced for other fields.
+- **Smallest proposed adaptation:** Require exact built-in str for status before membership validation; add a constructor-level regression using a str subclass with allowed equality/hash and overridden __lt__. Audit all canonical sort key fields for equivalent boundary enforcement.
+- **Acceptance:** focused test observed RED before source change; exact minimal validator change; focused test GREEN; v2 contract suite, v1 compatibility suite, and compilation pass on exact source/test blobs; fetchback verifies revisions. No performance claim.
+- **Risk/limits:** Strict type narrowing may reject undocumented callers passing str subclasses. Do not silently normalize without an explicit compatibility contract. No changes to F8/F9, trust states, rights, or authorization.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 5 did not edit source or tests.
