@@ -507,5 +507,19 @@ class MatchingObjectiveAdversarialTests(unittest.TestCase):
         self.assertEqual(caught.exception.input_path, "predictions")
 
 
+
+    def test_internal_graph_enumerator_also_enforces_vertex_cap(self):
+        other_partition = ("source-B", "frames", "clock-A", "kill")
+        predictions = tuple(IntervalNode(f"P{i}", i * 10, i * 10 + 5, PARTITION)
+                            for i in range(7))
+        truths = tuple(IntervalNode(f"T{i}", i * 10 + 5, i * 10 + 10, other_partition)
+                       for i in range(6))
+        graph = self.build_graph(predictions, truths)
+        with self.assertRaises(MatchingGraphValidationError) as caught:
+            objective_solver._enumerate_graph_matchings(graph)
+        self.assertEqual(caught.exception.code, "GRAPH_SIZE_LIMIT_EXCEEDED")
+        self.assertEqual(caught.exception.input_path, "predictions")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
