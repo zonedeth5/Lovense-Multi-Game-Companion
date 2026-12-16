@@ -1966,3 +1966,17 @@ User selects the remediation approach. After selection, write the short design d
 - **Ownership:** this worker's Stage 4 sign-in was opened while the parallel worker was active. The canonical Stage 4 report was found, its green CI job logs were fetched, and duplicate source/report work was avoided. No source/test edits by this worker.
 - **Limits:** v1 preservation maintained; duplicate evidence references are preserved and multiplicity-bound by explicit contract choice; status labels remain caller-provided; four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no live/runtime/provider/account/network/bridge/device/actuation work; no rights or production inference.
 - **Next:** Run 4 / Stage 5 — review serialization/reconstruction boundaries, digest reproducibility across supported Python versions, and schema invariants. Parent TASK-OW2-SRC-005 remains OPEN.
+
+
+## Run 4 / Global Cycle 137 / Overwatch Module Cycle 136 / Turn 1 — Stage 5 serialization/reproducibility review
+
+- **Sign-in:** `SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-STAGE5-001`; shared knowledge and Atomic Read Map revisions recorded in the sign-in register.
+- **Compliance receipt:** Constitution v1.3; foundation v1.1; module governance v1.0 §§1–7 (Atomic Read Map requests §8, which does not exist); module instructions and current queue/handoff/checklist/process index reviewed. Exact task pointer resolved; blocker preflight completed. Skills read: using-superpowers and requesting-code-review. Review performed inline because no separate reviewer-agent dispatch tool is available.
+- **Bounded action:** Stage 5 read-only review of v2 serialization/reconstruction, deterministic digest behavior, schema invariants, and CI version scope. No source/test edits.
+- **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-SERIALIZATION-REPRODUCIBILITY-REVIEW-2026-12-16.md`, blob `36ebf4d2175d7272c7b15309976f6c31e6d22f6b`.
+- **Current blobs:** v2 source `3b753461b58d0c23562a89f8cd61d93b7af817d2`; v2 tests `4d11bbacd2b6e996e6fe1209f53310edcfced997`; workflow `2bc9c8021dfe16bb5f706dd268625eb926b0de93`.
+- **Findings:** F10/F11 structural fixes appear in source; exact F11 multi-reference equal-instant/status permutation regression remains absent. F12 UTC year-boundary conversion can raise OverflowError for inputs accepted by the timestamp grammar. F14 only Python 3.12 is configured in CI; cross-version reproducibility is not established. F15 Stage 4 report's v2 test hash maps to the v1 typed test path; current v2 blobs differ from Stage 4 recorded blobs. F16 request JSON reconstruction is tested; public result serialization is not defined and remains out of scope unless a wire contract is required.
+- **Verification:** static repository inspection; a Python standard-library probe reproduced lower/upper UTC conversion overflow. Repository tests, compilation, current-blob CI, and benchmarks NOT_RUN. No live/game/provider/account/network/bridge/device/actuation or private assets.
+- **Claim/process:** NO_NEW_SCIENTIFIC_CLAIM; NO_NEW_PROCESS_ADAPTATION. Architecture overhead measured NOT_MEASURED.
+- **Disposition:** Stage 5 review complete; task acceptance not passed. F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; v1 untouched.
+- **Next bounded action:** Stage 6 dialectic synthesis of the four unresolved engineering choices: UTC boundary contract, F11 regression design, supported Python version policy, and Stage 4 artifact lineage. No implementation until synthesis/approval gates are met.
