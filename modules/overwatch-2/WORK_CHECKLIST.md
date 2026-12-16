@@ -1609,3 +1609,17 @@ Pair-level acceptance is conjunctive:
 - **Mutation:** no other checkbox state changed in this audit.
 - **Stage 2 disposition:** research complete with limits; no fork/clone/code copy/package install/code execution; no source/test changes; no tests/compile/CI/benchmark/runtime; no claim promotion; ADAPT-OW2-034 remains proposed.
 - **Next bounded action:** Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — continue `TASK-OW2-POC-001` at `OW2-EXP-001.f2` only when the required private sample and execution environment are available; otherwise preserve the blocker and do not create a fork until runtime and TASK-CORE-002 contract are pinned.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C157-STAGE8-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — Stage 8 F7 exact-revision execution retry.
+- **Scope:** active structural checklist tree only, lines 7–102 before the per-item record section; historical per-item records, execution logs, and prior audit narratives excluded.
+- **Exact source blob audited:** `cc626aab3371a7a2ba2e81d8421f34005e51d592`.
+- **Counts:** 76 active structural rows; 24 checked; 52 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate stable IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This verifies checklist structure only; it does not establish F7 implementation acceptance, test execution, permissions, or module completion.
+- **Mutation:** no acceptance checkbox changed. Existing task states preserved.
+- **Stage 8 disposition:** F7 remains OPEN / ACCEPTANCE_NOT_PASSED; user approval received; focused RED execution NOT_RUN due unavailable runner; source unchanged; F8/F9 excluded.
+- **Execution evidence:** local clone attempt failed before checkout because container DNS could not resolve `github.com`; GitHub Actions push lookup returned no runs; no workflow dispatch or shell execution action is exposed.
+- **Next bounded action:** run the exact F7 regression in an authorized environment with repository access; preserve command, environment, raw output, exit code, and exact source/test blob identities before any source edit.
