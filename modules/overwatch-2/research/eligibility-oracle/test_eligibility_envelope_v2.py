@@ -651,5 +651,68 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         self.assertEqual(first.predicate_evaluations, second.predicate_evaluations)
 
 
+    def test_constructors_reject_malformed_types_sequences_enum_casing_and_blank_ids(self):
+        valid_ref = evidence("valid")
+        with self.assertRaises(ValueError):
+            m.PredicateInput(predicate_name="bool-state", state=True)
+        with self.assertRaises(ValueError):
+            m.EvidenceReference(
+                evidence_id="wrong-case",
+                source_id="source",
+                source_revision="r1",
+                observed_at=STAMP,
+                status="current",
+            )
+        with self.assertRaises(ValueError):
+            m.PredicateInput(
+                predicate_name="string-sequence",
+                state="U",
+                evidence_references="not-a-sequence-of-records",
+            )
+        with self.assertRaises(ValueError):
+            m.PredicateInput(
+                predicate_name="wrong-member",
+                state="U",
+                evidence_references=("not-an-evidence-record",),
+            )
+        with self.assertRaises(ValueError):
+            m.ComponentInput(component_id="component", predicates=("not-a-predicate",))
+        with self.assertRaises(ValueError):
+            m.EnvelopeRequest(
+                asset_id="asset",
+                asset_revision="r1",
+                purpose_id="purpose",
+                global_predicates="not-a-predicate-sequence",
+                components=(),
+                evaluated_at=STAMP,
+            )
+        with self.assertRaises(ValueError):
+            m.EvidenceReference(
+                evidence_id="   ",
+                source_id="source",
+                source_revision="r1",
+                observed_at=STAMP,
+                status="CURRENT",
+            )
+        with self.assertRaises(ValueError):
+            m.ComponentInput(component_id="   ", predicates=())
+        self.assertEqual(valid_ref.status, "CURRENT")
+
+    def test_nested_mutable_sequences_are_snapshotted_as_tuples(self):
+        ref = evidence("mutable-sequence")
+        ref_list = [ref]
+        item = m.PredicateInput(
+            predicate_name="snapshot",
+            state="T",
+            evidence_references=ref_list,
+        )
+        ref_list.clear()
+        self.assertEqual(item.evidence_references, (ref,))
+        predicate_list = [predicate(name, key=f"snapshot-{name}") for name in COMPONENT_NAMES]
+        component = m.ComponentInput(component_id="snapshot-component", predicates=predicate_list)
+        predicate_list.clear()
+        self.assertEqual(len(component.predicates), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
