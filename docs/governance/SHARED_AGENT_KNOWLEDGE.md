@@ -1,0 +1,74 @@
+# Shared Agent Knowledge — Mandatory Cross-Loop Context
+
+**Version:** 1.0  
+**Status:** Active, append-only shared knowledge register  
+**Scope:** Every LLM/agent/worker, module, automation, and manual continuation in this repository.  
+**Read requirement:** This complete document must be read at the start of every turn, after sign-in and before substantive work. The Atomic Read Map is the enforcement pointer.  
+**Purpose:** Preserve important group knowledge and decisions across parallel loops so they do not depend on private chat history or get repeatedly rediscovered.
+
+## Operating rules
+
+1. Read this document on every turn. Record the exact blob/revision in `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md`. If unavailable or unread, do not begin substantive work.
+2. Entries are append-only. Correct an entry by adding a superseding entry with an explicit `supersedes` reference; do not silently rewrite history.
+3. Promote only durable, relevant knowledge: decisions, invariants, verified repository facts, reusable technical findings, blockers, and lessons that materially affect other loops.
+4. Every entry must state scope, evidence class, source/provenance, confidence/status, limitations, and a falsifier or review trigger. Distinguish USER_DECISION, DEFINITION, DERIVATION, OBSERVATION, SIMULATION, EMPIRICAL, and EXTERNAL evidence.
+5. Do not copy secrets, credentials, personal data, private media, or sensitive account data into this document. Use stable repository IDs and file references.
+6. This register informs work; it does not override the constitution, foundations, module governance, task acceptance criteria, safety gates, or user decisions.
+7. Keep entries concise enough to read every turn. Detailed derivations remain in their canonical source artifacts.
+
+## Group knowledge entries
+
+### GK-001 — Integrity, authenticity, authority, and authorization are distinct
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 2.
+- **Scope:** Cross-loop security and provenance reasoning; applied to the OW2 synthetic eligibility adapter.
+- **Claim:** A content digest can bind exact content but does not authenticate who supplied it. A valid signature or authenticated identity can establish a signer/identity relationship under a configured trust policy, but does not itself establish source-owner authority, truth of the assertion, rights, or authorization for a requested purpose.
+- **Evidence:** EXTERNAL + DERIVATION. TUF 1.0.37; in-toto Attestation Framework 1.2; SLSA Build Provenance v1.2; Sigstore threat model. Project synthesis recorded in `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-ORTHOGONAL-CONCEPT-RESEARCH-2026-12-16.md` (source artifact blob `c2a9ad8d13d2e8a31edb8372b0a0cf704a5d4c06`; version correction for SLSA v1.2 in queue/handoff).
+- **Status:** SUPPORTED architectural distinction; not a legal determination or proof that any particular signer is authorized.
+- **Limitations:** Transfer from software supply-chain standards to media/asset rights is an analogy. A configured trust policy still requires a separately identified owner and valid authority.
+- **Falsifier / review trigger:** A source standard or validated domain policy demonstrating that the same primitive necessarily establishes both identity and domain authority would require revisiting the decomposition; do not infer that from a signature alone.
+
+### GK-002 — Inventory integrity does not establish inventory completeness
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 2 and Stage 3.
+- **Scope:** Asset/component inventory, dataset manifests, package inventories, and provenance records.
+- **Claim:** A digest can commit to a declared inventory, including an incomplete one. Completeness is a separate claim about whether all relevant components for the exact subject/revision have been enumerated; it requires an identified producer/process and an independently justified completeness basis.
+- **Evidence:** EXTERNAL + DERIVATION. CycloneDX 1.7 composition semantics and the Stage 2 synthesis; Stage 3 mathematical decomposition blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
+- **Status:** SUPPORTED as a data-integrity distinction; any particular inventory's completeness remains UNKNOWN until verified.
+- **Limitations:** A producer-declared COMPLETE state is still a claim. No external trusted inventory producer has been identified for the current OW2 adapter.
+- **Falsifier / review trigger:** Independent enumeration or an authoritative producer contract may validate a particular inventory; absent that, completeness must remain UNKNOWN or INCOMPLETE.
+
+### GK-003 — Preserve atomic predicate/evidence traceability and abstain on unknowns
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 3.
+- **Scope:** Synthetic eligibility and policy-evaluation records.
+- **Claim:** A reproducible aggregate must preserve every required atomic predicate state, its evidence reference(s), and the exact policy/inventory identity used. For strong-Kleene conjunction, any F yields F; all T yields T; otherwise U. Missing required inputs or untrusted policy/inventory gates must not silently collapse to T. An aggregate is not operational authorization.
+- **Evidence:** DEFINITION + DERIVATION. Stage 3 mathematical decomposition artifact `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`, blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
+- **Status:** FORMALIZED; NOT_IMPLEMENTED / NOT_TESTED in the current remediation task.
+- **Limitations:** The model does not establish truth of evidence, policy authority, asset rights, or production suitability.
+- **Falsifier / review trigger:** Stage 4 synthetic tests or later implementation showing non-deterministic aggregation, omitted required predicate states, or loss of evidence lineage would falsify implementation conformance.
+
+### GK-004 — Seven predicate types scale with component count
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 3.
+- **Scope:** OW2 eligibility envelope schema.
+- **Claim:** The current seven-dimension contract consists of five global predicate types plus two component-scoped predicate types. With m inventoried components, the required atomic predicate-instance count is n(m)=5+2m; it is seven only when m=1.
+- **Evidence:** DEFINITION + DERIVATION; Stage 3 artifact blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
+- **Status:** FORMALIZED; awaiting Stage 4 synthetic verification.
+- **Limitations:** The predicate taxonomy is the current project contract, not a claim that all possible legal or policy dimensions are exhausted.
+- **Falsifier / review trigger:** A user-approved schema change or a documented required predicate category absent from the model requires a versioned schema update and new tests.
+
+### GK-005 — User-selected hybrid policy architecture (between resolver and embedded baseline)
+
+- **Date / source:** User direction, 2026-12-16, in the active ChatGPT project conversation.
+- **Scope:** TASK-OW2-SRC-005-REMEDIATION-001 policy/inventory trust boundary.
+- **Decision:** Use a hybrid of approach B and C. The adapter/package owns a versioned, immutable **policy schema and mandatory baseline constraints** (C-like: known structure and non-weakenable required predicates). Concrete policy instances, authority/identity, version, and any purpose-specific additions are resolved by a host-controlled resolver from a separately provisioned trusted registry (B-like). Callers may select an allowed policy identifier/purpose but may not pass an arbitrary policy object or redefine required predicates. The evaluator validates the resolved manifest against the embedded schema/baseline, binds the exact manifest identity/digest and trust result into the output, and preserves every atomic predicate/evidence mapping.
+- **Trust boundary:** The host trust owner, registry authority, trusted-root bootstrap, inventory producer, signer, and any cryptographic mechanism remain UNIDENTIFIED / NOT_SELECTED. No digest, caller-provided label, or signature alone establishes rights or source-owner authority. If the resolver cannot establish a trusted manifest, policy trust is U and the evaluator abstains. A missing external trust owner is not solved by hardcoding an agent-selected key or policy.
+- **Evidence:** USER_DECISION for the architecture preference; DERIVATION for the proposed separation. Not implemented or tested.
+- **Status:** USER_DIRECTED_DESIGN / PENDING_STAGE_4_SYNTHETIC_TESTS_AND_LATER_IMPLEMENTATION.
+- **Limitations:** This is a design choice for the synthetic adapter, not a production authorization architecture or legal policy.
+- **Falsifier / review trigger:** If the host cannot provision a trusted registry/resolver, the trusted gate remains U and no positive trust result may be returned. Any attempt to pass caller-controlled policy objects or weaken the embedded required schema violates this decision.
+
+## Maintenance and supersession
+
+Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: GK-NNN` when correcting an earlier entry. Preserve historical entries and link the authoritative source artifact. Do not duplicate the entire task handoff here.
