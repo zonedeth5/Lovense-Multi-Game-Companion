@@ -72,3 +72,13 @@ The feature branch CI runs this suite together with the existing dataset-audit a
 
 The field names are candidate normalized keys only. This component does not
 establish current Overwatch 2 retail GEP compatibility or live-use permission.
+
+
+## Context snapshot/update reducer
+
+`context_snapshot_reducer.py` applies successive `ContextProjection` results
+without inferring timestamps, ordering, or missing values. Each field reports
+`INITIALIZED`, `CHANGED`, `UNCHANGED`, `BECAME_KNOWN`, `BECAME_UNKNOWN`,
+or `UNKNOWN`. Value equality is separate from provenance changes; when values
+are unchanged, the newest accepted snapshot's provenance is retained. An
+abstained projection is a no-op and preserves the previous state object.
