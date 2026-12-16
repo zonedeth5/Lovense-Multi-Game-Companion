@@ -1801,3 +1801,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Research distinction:** Causal ordering of replicated operations (version trees/CRDT histories) encodes happens-before and version semantics. It is not required for an unordered finite set of already-formed evaluation records.
 - **Residual:** Current Python string ordering is locally deterministic for identical input strings. Cross-language comparator/Unicode normalization requirements are not established. Static inspection only; no tests, compile, CI, benchmark, runtime, latency, memory, CPU, or I/O measurement.
 - **Disposition:** F7 code and regression test are present in current blobs; execution and acceptance remain NOT_RUN / NOT_PASSED. No source/test/workflow changes; no new claim or promotion. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+
+
+### Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 F7 architecture-overhead audit
+
+- **Scope:** static review of current v2 evaluation construction, validation, canonical ordering, digest projection, and return path.
+- **Finding:** One in-place list sort by the three-field stable key occurs after all evaluation records are constructed and before aggregation, digest, and result return. Canonical payload construction independently sorts source collections. This avoids an additional sorting service, serialization-only patch, queue, middleware hop, or dependency.
+- **Complexity:** with m components, n=5+2m evaluations; sorting O(n log n). This is an asymptotic derivation, not a runtime/resource measurement.
+- **Risk boundary:** key uniqueness is established only under current schema validation. Cross-language comparator and Unicode-normalization contracts remain unspecified; causal event ordering is a different semantic problem.
+- **Measured overhead:** runtime, latency, memory, CPU, I/O, CI duration, and context cost NOT_MEASURED.
+- **Disposition:** no architecture/source/test/workflow change; F7 derivation report blob 358c519c8f25b35d7735e616f99ac25931be142c; Stage 4 exact-revision execution remains required. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
