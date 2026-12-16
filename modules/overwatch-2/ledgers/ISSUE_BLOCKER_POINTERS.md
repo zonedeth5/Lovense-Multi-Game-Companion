@@ -1020,3 +1020,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for documentary/static review of the single selected blocker only.
 - **Constraints:** no implementation, execution, benchmark, runtime claim, real/private data, live game/provider/account/network, bridge, device, or actuation; do not process any promotion candidate.
 - **Reviewed before bounded blocker investigation:** YES.
+
+
+## Blocker-processing outcome — OW2-BLK-002 / Run 6 / Global Cycle 173 / Turn 1
+
+- **Pointer:** OW2-PTR-GOV-009; dedicated lane OW2-GOV-009.b.
+- **Selected blocker:** OW2-BLK-002 only.
+- **Outcome:** DEFERRED_WITH_REASON — the user decision for the exact 6×6 cap is already recorded; only measured performance evidence remains. The active status is corrected to EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY.
+- **Report:** `modules/overwatch-2/research/OW2-BLK-002-PROCESSING-2026-12-16.md`, blob `effbabd64cc2a1e212c72db6d9d0b0a5e4980b43`.
+- **Evidence:** approved plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`; reference oracle blob `2ad16cb9260ecb20db1be24fc0673c407841046d`; test design blob `1779b818d80ff4e33fd4e22a2a32befbd47d9f3b`. Planned implementation and test files are absent at their exact paths. No benchmark/tests/compile/CI/runtime executed.
+- **Decision:** no user follow-up needed for the already approved cap; implementation and exact-revision synthetic benchmark remain required before closure.
+- **Scope discipline:** no other blocker and no promotion candidate processed.
