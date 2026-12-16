@@ -1292,3 +1292,13 @@ Pair-level acceptance is conjunctive:
 - **GREEN:** v2 source blob `e429d71712771530e859d94ac63480632eeadcea`; CI run `49740466462`; 11/11 v2 tests and py_compile passed.
 - **Compatibility:** v1 blobs match pre-implementation baseline; v1 regression execution still open.
 - **Next:** run v1 primitive and typed-envelope regression suites; do not mark Stage 8 complete until the acceptance matrix is closed.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE8-COMPATIBILITY-003
+
+- **Scope:** Stage 8 compatibility and acceptance audit for additive synthetic eligibility-envelope v2.
+- **Measured repository evidence:** GitHub Actions run `49741151936` passed the v1 primitive + typed-envelope suites (40 tests), v2 contract suite (11 tests), and compile step. Job status SUCCESS. These are CI test counts/results, not runtime performance measurements.
+- **Preservation:** Four v1 source/test blob identities match baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60` exactly.
+- **Architecture impact:** No dependency, provider, network, bridge, device, or product-runtime path added. v2 remains isolated, synthetic-only. Static complexity remains unchanged from prior audit; performance overhead NOT_MEASURED.
+- **Disposition:** Stage 8 acceptance closed within the approved synthetic schema/traceability boundary. F3 remains EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED; full repository CI NOT_RUN. Stage 9 adversarial review required.
+- **Evidence class:** OBSERVATION (CI logs and Git blob/tree identities) + STATIC_REVIEW. No EMPIRICAL/live-game claim.
