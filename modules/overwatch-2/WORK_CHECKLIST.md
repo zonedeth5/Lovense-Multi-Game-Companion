@@ -1596,3 +1596,16 @@ Pair-level acceptance is conjunctive:
 - **Stage 9 disposition:** COMPLETE_WITH_LIMITS; F7 remains OPEN / ACCEPTANCE_NOT_PASSED; OW2-BLK-007 USER_DECISION_PENDING; F8/F9 excluded.
 - **Report:** `research/OW2-RUN5-C153-STAGE9-RECURSIVE-CHECKLIST-AUDIT-2026-12-16.md`; commit `6a6eea2e78f9990aaef518accc7ce5e8ca4593cc`.
 - **Next:** Run 6 / Stage 1 — fresh queue/blocker preflight and select one eligible non-blocked Overwatch 2 task; no F7 source/test mutation without exact user approval.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C155-STAGE2-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1 — Stage 2 orthogonal implementation research.
+- **Scope:** active structural checklist tree only, lines 7–107 before this audit entry; historical per-item records, execution logs, and prior audit narratives excluded.
+- **Exact source blob audited:** `d27b0db6f5a70fd084a22d190a890a3dd3741c51`.
+- **Counts:** 76 active structural rows; 24 checked; 52 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. The scan child `OW2-EXP-001.f1b` is checked as completed research only; parent POC remains IN_PROGRESS and .f2 remains open.
+- **Mutation:** no other checkbox state changed in this audit.
+- **Stage 2 disposition:** research complete with limits; no fork/clone/code copy/package install/code execution; no source/test changes; no tests/compile/CI/benchmark/runtime; no claim promotion; ADAPT-OW2-034 remains proposed.
+- **Next bounded action:** Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — continue `TASK-OW2-POC-001` at `OW2-EXP-001.f2` only when the required private sample and execution environment are available; otherwise preserve the blocker and do not create a fork until runtime and TASK-CORE-002 contract are pinned.
