@@ -1775,3 +1775,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - CI: GitHub Actions run `49741151936`, job `153229896710`, SUCCESS. v1 40/40, v2 11/11, six-module py_compile SUCCESS. Raw output: `modules/overwatch-2/research/ci-results/OW2-SRC-005-STAGE8-V1-COMPATIBILITY-CI-2026-12-16.md`, commit `2dd4d30b180dec37eec1729d3967e8d555da4136`.
 - v1 implementation/tests were not edited. Stage 8 remains IN_PROGRESS pending acceptance matrix; F1/F2 synthetic closure candidates; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN. No new scientific claim or promotion.
 - Next: complete Stage 8 acceptance matrix against approved plan; then Stage 9 adversarial review.
+
+
+### Stage 8 acceptance audit — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+- **Disposition:** Stage 8 COMPLETE for the additive synthetic v2 schema/traceability adaptation only. Acceptance report: `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-ACCEPTANCE-AUDIT-2026-12-16.md`, blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`.
+- **Evidence:** CI run `49741151936` on commit `4f14da064aea6561f4496cbc138b0807819a5b03`: 40 v1 tests + 11 v2 tests pass; v1/v2 compile step passes; job SUCCESS. Four v1 source/test blobs are byte-identical to pre-v2 baseline `b9c3b222d7114d51e7308befebb8231c6282dc60`.
+- **Limits:** F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no rights/evidence truth/live/runtime inference; full repository CI NOT_RUN.
+- **Next:** Stage 9 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
