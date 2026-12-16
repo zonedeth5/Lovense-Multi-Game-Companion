@@ -1953,3 +1953,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 
 - Current report blob: 2b32ed36639c472f9ec38719654fdefbe75fe53b; commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c. This supersedes earlier candidate-002 report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 as the current report identity.
 - ADAPT-OW2-019 remains proposed, unimplemented, and unbenchmarked; promotion scope remains the mathematical count only.
+
+### Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1 — Stage 9 governance closeout
+
+- **Task:** `TASK-OW2-SRC-005-REMEDIATION-001`; Stage 9 persistence/recursive audit.
+- **Status:** Stage 9 COMPLETE_WITH_LIMITS; Run 4 nine-stage cycle CLOSED; parent remediation remains OPEN; acceptance NOT_PASSED.
+- **Report:** `modules/overwatch-2/research/OW2-STAGE9-PERSISTENCE-RECURSIVE-AUDIT-2026-12-16.md`; commit `8e27af18c63a4feb95031bb4abc2cb534743ebf3`; exact blob fetchback pending.
+- **Candidate:** OW2-PROMO-CAND-002 / OW2-KNOW-014 remains READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; current report blob `2b32ed36639c472f9ec38719654fdefbe75fe53b`; promoted ledger unchanged; ADAPT-OW2-019 remains proposed/unimplemented/unbenchmarked.
+- **Checklist:** 75 active rows; 23 checked; 52 open; zero duplicate IDs, orphan children, or checked parents with open descendants. Structural PASS_WITH_OPEN_WORK only; no checkbox state changed.
+- **Blockers:** OW2-BLK-002 performance evidence open; OW2-BLK-005 committed-oracle execution NOT_RUN_OR_NOT_RECORDED; OW2-BLK-006 external gate. Trust gates U; authorization NOT_EVALUATED.
+- **Ownership:** OW2-PAIR-001.e and OW2-PAIR-001.f remain separately claimed. Do not duplicate or silently reassign. No new task claimed in closeout.
+- **Next:** Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — constitution-first preflight; reconcile active claim owners/dependencies; select exactly one unowned, dependency-ready Overwatch feature. Keep BLK-002 separate. No live/game/device activity.
