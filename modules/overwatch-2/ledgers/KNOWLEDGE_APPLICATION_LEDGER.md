@@ -728,3 +728,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** USER_DECISION for approval; OBSERVATION for exact plan-blob inspection. Plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8.
 - **Status:** OW2-BLK-001 resolved for the missing-approval condition. OW2-BLK-002 approval evidence is present but remains for its separate blocker-processing turn. No implementation or tests were run.
 - **Limitations:** User approval does not establish correctness, runtime performance, production suitability, rights, annotation truth, or authorization. OW2-BLK-005 and OW2-BLK-006 remain open gates.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — NO_NEW_CLAIM / OW2-BLK-001 processing
+
+- **Disposition:** NO_NEW_CLAIM. This turn processed a user-decision blocker; it generated no scientific, mathematical, empirical, or product-performance claim.
+- **Evidence class:** REPOSITORY_RECORD + STATIC_REVIEW. Exact corrected plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` fetched and matched. Prior user design approval is distinguished from plan approval.
+- **Decision:** USER_DECISION_PENDING; no blocker closure. Current user instruction authorizes blocker processing only, not approval of the plan.
+- **Limits:** no implementation, tests, compile, CI, benchmark, promotion, rights, truth, freshness, authority, or live-use claim.
