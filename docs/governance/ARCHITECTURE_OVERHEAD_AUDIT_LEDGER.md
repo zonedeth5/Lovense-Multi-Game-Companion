@@ -1951,3 +1951,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** latency, memory, CPU, I/O, synchronization, allocation, and maintenance cost NOT_MEASURED. No optimization claim.
 - **Safety/scope:** no bridge, device, game, provider, account, network, or live operation accessed. F7 source/test changes remain blocked by OW2-BLK-007; F8/F9 excluded.
 - **Next:** retain the current pipeline; take measurements only when a bounded implementation baseline exists.
+
+
+### Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1 — external event-delivery architecture scan
+
+- **Scope:** static comparison of modkit-events, bubus, two Overwatch replay/kill-feed repositories, existing ORA reference, and current OW2 replay-envelope architecture.
+- **Finding:** a minimal local observation-event adapter is a plausible adjacent capability, but current shared core event contract TASK-CORE-002 and application runtime are not yet pinned. Direct dependency/fork integration is premature.
+- **Candidate:** modkit-events MIT v0.2.0 at commit 34b0843a43aca73f5b770421de3c1bc8cd5c2dab; alternative bubus MIT v1.5.6 at commit dc2b3b53a129cbe1037f561a68c84ba68be4a653.
+- **Architecture boundary:** any future adapter remains observation-only and offline. It cannot own Lovense transport, authorization, safety limits, command scheduling, or device actions. No Redis/SQL/background worker/network component is justified at this stage.
+- **Overhead:** no component/dependency was added. Runtime latency, memory, CPU, I/O, synchronization, storage, and maintenance costs are NOT_MEASURED. No efficiency claim.
+- **Next:** after runtime/core contract pinning, compare a minimal fork/clean-room adapter against the standard-library replay baseline on matched synthetic fixtures.
