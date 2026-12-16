@@ -238,3 +238,5 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - Decision: PROCEED_WITH_LIMITS — static code/test challenge and additive research note only. No code, tests, data ingestion, training, Colab, Windows, live game/provider/account/network, bridge, device, or actuation.
 - Evidence read: Stage 3 decomposition blob 4a655a2ba7a110e8c89437c190c23e4fefc4ff7f; Stage 4 oracle blob 2e38f5513e916e544c5b1b42d27ec557e38d435b; focused test blob a4008a9427b817ccd05d8535711bbd972cbde596; I/O standard blob 5c99d873d3637edadfc733d88131f0e2cb3dd555.
 - Reviewed before adversarial work: YES.
+
+| OW2-PTR-CANONICAL-FEATURE-IO-001 | CANONICAL-FEATURE-IO-001 — one representative canonical feature I/O schema and adapter | OW2-BLK-003, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; Stage 3 formal decomposition; Stage 5 adversarial review; current feature task handoff | PROCEED_WITH_LIMITS for design/certification only; production implementation requires a fresh preflight and explicit implementation gate; real/private data, training, annotation truth, and empirical transfer remain blocked by BLK-006 |
