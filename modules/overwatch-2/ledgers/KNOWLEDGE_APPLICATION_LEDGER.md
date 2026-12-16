@@ -973,3 +973,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** Any counterexample on valid exact-revision inputs to identity, reversal, shared extension, or field mutation; any output that violates the disjoint ID partition/count equations; or a source change to validator/equality/output semantics that invalidates the preconditions.
 - **Project implication:** Four candidate metamorphic tests are formally specified. Array-order invariance is already represented by one test and is distinct from changing the semantic `sequence` field. No implementation/test edits or acceptance checkbox changes were made.
 - **Report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md`; commit `6fe1746770496d586820ec03975dc968141ad559`.
+
+
+### OW2-KNOW-032 — Comparator metamorphic laws require a restricted JSON-safe accepted domain
+
+- **Task/run:** TASK-OW2-TEST-002-REPLAY-DIFF-001; Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1.
+- **Claim:** The four comparator metamorphic laws (identity, direction reversal, shared-disjoint extension, single-field mutation) are sound under explicit valid-input preconditions, but the current Python callable's accepted object domain is broader than the JSON-safe domain needed to establish total deterministic behavior. `isinstance` checks admit list/dict/str subclasses; payload validation is shallow; mixed mapping keys, custom objects, cycles and non-finite numeric values can create serialization ambiguity/failure. Python `json.loads` accepts NaN/Infinity unless parse_constant rejects them.
+- **Evidence class:** DERIVATION + STATIC_REVIEW; exact source comparator blob 5ceee9033973ed8f0cb54c231999e13dea294d27 and tests blob 6658e19af610c31c38ab006488430dacaff17606; Stage 5 report 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
+- **Scope:** Python implementation's direct-call boundary and CLI JSON parsing semantics only; not a reproduced failure, not an empirical reliability result, and not evidence of a live/game/provider issue.
+- **Proposed preconditions:** exact built-in list/dict/str; recursive JSON-safe built-in tree; string object keys; finite floats; no cycles/custom objects; unique IDs per replay; stable inputs. Keep event IDs opaque exact strings with no normalization.
+- **Relation refinements:** MR-2 swaps exact added/removed arrays and counts, swaps changed snapshots, preserves sorted order and unchanged IDs; MR-3 requires appended IDs disjoint from both original sets and appends them to sorted unchanged-ID union; MR-4 requires a valid mutation that changes compact sorted-key JSON representation. Existing array-order test remains distinct from semantic sequence mutation.
+- **Counterevidence/limits:** CLI inputs from ordinary JSON files are narrower than arbitrary direct Python objects, though standard Python JSON parser accepts NaN/Infinity by default. No dynamic reproduction was run. Strict validation may add traversal cost; no benchmark exists.
+- **Falsifiers:** a valid strict-domain counterexample to any relation; proof that current public API contract explicitly excludes non-JSON Python objects; or measured hardening cost exceeding the justified reliability benefit.
+- **Project implication:** Stage 6 must decide whether strict JSON-safe validation is within this feature's acceptance or should be tracked as a separate contract-hardening task. No code/test change authorized or implemented.
+- **Status:** UNPROMOTED / NOT_TESTED.
