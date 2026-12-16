@@ -34,6 +34,7 @@ from .context_projection import (
     project_match_context,
 )
 from .session_timeline import SessionTimeline, TimelineEntry, build_session_timeline
+from .offline_haptic_replay import OfflineHapticReplayReport, ReplayStage, run_offline_haptic_replay
 from .session_lifecycle import (
     MatchLifecycleState,
     MatchLifecycleTransition,
@@ -68,4 +69,7 @@ __all__ = [
     "SessionTimeline",
     "TimelineEntry",
     "build_session_timeline",
+    "OfflineHapticReplayReport",
+    "ReplayStage",
+    "run_offline_haptic_replay",
 ]
