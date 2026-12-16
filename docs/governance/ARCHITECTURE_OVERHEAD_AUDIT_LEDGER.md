@@ -1412,3 +1412,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + SYNTHETIC; 12/12 local unit tests pass, including 2,187 combinations. Runtime performance/resource costs NOT_MEASURED; py_compile/full suite/CI NOT_RUN.
 - **Risk/falsifier:** direct callers can still omit required predicates or misstate evidence. Stage 8 typed envelope must reject incomplete scope; it must not claim evidence truth or authorization.
 - **Disposition:** no production integration; proceed to Stage 8 only.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-STAGE8
+- **Run/cycle/turn:** Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1; branch community-development.
+- **Pipeline:** typed synthetic request -> frozen schema/policy/component/predicate/evidence records -> structural and provenance validation -> existing pure T/F/U conjunction -> immutable non-authorizing result.
+- **Architecture change:** one in-process pure validation boundary and immutable value records. No new service, network hop, persistence system, cache, provider integration, game event path, bridge path, or device path.
+- **Potential cost:** schema/policy authoring and validation metadata increase maintenance burden; runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
+- **Evidence:** STATIC_REVIEW + SYNTHETIC; isolated suite 27/27 pass, py_compile pass. No benchmark or empirical product validation.
+- **Risk/falsifier:** caller-supplied policy authority and evidence truth remain unverified; future freshness/revocation rules require an authoritative versioned policy. Structural validity must not be interpreted as rights or authorization.
+- **Next:** Stage 9 adversarial review and acceptance audit; no product integration until independently authorized.
