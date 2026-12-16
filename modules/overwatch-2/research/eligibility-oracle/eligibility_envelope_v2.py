@@ -291,10 +291,31 @@ def _canonical_payload(request, evaluations):
     }
 
 
+def _revalidate_request(request):
+    """Re-run constructor invariants at the evaluator boundary.
+
+    Frozen dataclasses prevent ordinary assignment, not deliberate mutation via
+    object.__setattr__. Revalidation ensures such malformed objects cannot
+    bypass the input contract before digest construction or aggregation.
+    """
+    EnvelopeRequest.__post_init__(request)
+    for item in request.global_predicates:
+        PredicateInput.__post_init__(item)
+        for ref in item.evidence_references:
+            EvidenceReference.__post_init__(ref)
+    for component in request.components:
+        ComponentInput.__post_init__(component)
+        for item in component.predicates:
+            PredicateInput.__post_init__(item)
+            for ref in item.evidence_references:
+                EvidenceReference.__post_init__(ref)
+
+
 def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Result:
     """Validate fixed synthetic schema, emit atomic records, and bind a digest."""
-    if not isinstance(request, EnvelopeRequest):
+    if type(request) is not EnvelopeRequest:
         raise ValueError("request must be an EnvelopeRequest")
+    _revalidate_request(request)
 
     evaluation_time = _timestamp(request.evaluated_at, "evaluated_at")
     all_predicates = list(request.global_predicates)
