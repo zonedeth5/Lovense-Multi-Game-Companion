@@ -729,5 +729,16 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             )
 
 
+    def test_evidence_status_rejects_str_subclasses_with_custom_comparator(self):
+        class NonTotalOrderStr(str):
+            def __lt__(self, other):
+                return True
+
+            __hash__ = str.__hash__
+
+        with self.assertRaisesRegex(ValueError, "status must be CURRENT, REVOKED, or UNKNOWN"):
+            evidence("status-subclass", NonTotalOrderStr("CURRENT"))
+
+
 if __name__ == "__main__":
     unittest.main()
