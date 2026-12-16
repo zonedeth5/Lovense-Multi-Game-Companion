@@ -2207,3 +2207,18 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claim handling:** OW2-KNOW-026 receives a verification addendum; shared GK-008 receives an evidence update. Both remain UNPROMOTED. No new claim ID, no promoted-ledger change, no process adaptation.
 - **Checklist:** no acceptance checkbox changed; module checklist structural snapshot remains 75 active rows / 23 checked / 52 open. The parent remediation is not complete.
 - **Next numbered stage:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the F7 hardening only. Challenge constructor/evaluator revalidation, bypass boundaries, ordinary-string ordering/permutation behavior, and regressions. No F8/F9 work or unrelated feature.
+
+
+## Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 CI verification closeout
+
+- **Supersedes earlier Stage 4 blocker statements:** GitHub Actions did execute the exact test-first sequence after those stale handoff notes were written. The environment blocker is resolved for this synthetic F7 check.
+- **Test-first RED:** commit `95a24d2b031ce8c532751dedb4eb8614e41696d7`, workflow run [49769002084](https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/49769002084), job `153322656082`. The current constructor-boundary regression failed with `AssertionError: ValueError not raised`; the v1 compatibility suite passed.
+- **Implementation:** commit `643cc9472ff1a166d92aeb66b2477becbd393b9c` changed only `_required_text` to require `type(value) is str` and emit a built-in-string validation error. No algorithm, dependency, service, workflow or runtime layer changed.
+- **GREEN:** workflow run [49769116346](https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/49769116346), job `153323034941`, SUCCESS. v1 compatibility 40/40; v2 contract 38/38; v1/v2 source and test compilation SUCCESS. Independent targeted workflow [49769116338](https://github.com/zonedeth5/Lovense-Multi-Game-Companion/actions/runs/49769116338), job `153323034540`, also passed its combined 50-test and compile steps.
+- **Exact current blobs, fetchback verified:** source `c71dc36ed431f707ed11b880d68f2739fe856cc7`; test `57ebf72a5976c37596e9888ceb4dcac2519be377`. Both equal the blobs present at the successful implementation commit; later branch commits inspected here changed governance records only.
+- **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE4-F7-CI-VERIFICATION-2026-12-16.md`, blob `68431f5ffd02159693c1bf75d6d4e8754f526c25`.
+- **Stage disposition:** STAGE4_VERIFIED_WITH_LIMITS; F7 RESOLVED_FOR_SYNTHETIC_V2_SCOPE. Exact built-in strings restore a stable comparator domain for the validated key fields; existing canonical-ordering tests pass. No performance benchmark or external caller-compatibility audit was run.
+- **Still open:** parent `TASK-OW2-SRC-005-REMEDIATION-001); F8/F9; F3 and all trust/authorization gates. OW2-BLK-001/002/003/004/005/006 remain at their separately recorded statuses; this F7 CI pass changes none of them. No live operations, real assets, rights, policy, evidence-truth or production eligibility claim.
+- **Checklist:** no checkbox toggled; existing structural audit remains 75 rows, 23 checked, 52 open, 0 missing/duplicate/orphan IDs (PASS_WITH_OPEN_WORK).
+- **Claim accounting:** NO_NEW_SCIENTIFIC_CLAIM; no promotion. The report is implementation verification, not a new scientific claim.
+- **Next bounded action:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the current F7 implementation and regression sufficiency, keeping F8/F9 separate.
