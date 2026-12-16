@@ -5031,7 +5031,7 @@ run_2_global_cycle_105_turn_1:
     rights: "UNKNOWN / DEFERRED"
     evidence: "REPOSITORY_FETCHBACK + DERIVATION + SYNTHESIS + STATIC_REVIEW"
   checklist_audit:
-    result: "NOT_RUN_THIS_TURN; active checkbox tree unchanged except appended execution record"
+    result: "PASS_WITH_OPEN_WORK; 75 structural rows; 23 checked; 52 open; 0 duplicate IDs; 0 missing IDs; 0 orphan children; 0 checked parents with open descendants"
   next_turn:
     stage: 7
     action: "Certify OW2-KNOW-023: independently assess logical support, scope minimality, assumptions, counterevidence and falsifier decisiveness; no implementation."
