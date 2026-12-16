@@ -1518,3 +1518,15 @@ Pair-level acceptance is conjunctive:
 - Evidence: DERIVATION + STATIC_REVIEW; tests/compile/CI/benchmark NOT_RUN this stage.
 - Claim/adaptation: OW2-KNOW-028 / ADAPT-OW2-033; unpromoted / proposed.
 - Next: Stage 7 certification of OW2-KNOW-028.
+
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C149-T1-MANUAL-FINAL
+
+- Scope: active checkbox tree only, from Tier 1 through Governance queue processing; historical per-item and execution logs excluded.
+- Method: extracted the first stable ID from each active checkbox row; checked missing/duplicate IDs, dotted-child parent existence, and checked parents with open descendants.
+- Counts: 75 active rows; 23 checked; 52 open.
+- Integrity: 0 missing IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- Result: PASS_WITH_OPEN_WORK; structural only; no implementation acceptance implied.
+- Mutation: no acceptance checkbox changed. F7 remains OPEN; F8/F9 remain outside this turn.
+- This audit is the second-to-last repository action for this Stage 5 closeout; the root YAML footer update and exact fetchback follow.
