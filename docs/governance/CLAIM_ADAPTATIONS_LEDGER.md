@@ -463,3 +463,14 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** Reference behavior diverges from actual schema semantics; tests are tautological or fail to detect realistic mutations; canonical serialization is underspecified; dependency graph inputs are incomplete; or the generic contract loses dtype/shape/unit meaning.
 - **Evidence:** SIMULATION + DERIVATION; 14/14 test-only reference checks passed after RED; two targeted mutants detected. No project implementation, real data, training, or production integration.
 - **Status:** PROPOSED / NOT_IMPLEMENTED_IN_PRODUCTION / NOT_PROMOTED.
+
+## ADAPT-OW2-027 — Close canonical I/O false-certification gaps exposed by Stage 5
+
+- Origin: Run 2 / Global Cycle 104 / Overwatch Module Cycle 103 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 5.
+- Source claim: OW2-KNOW-022.
+- Target: One representative canonical feature schema and its algorithm adapter.
+- Proposal: Add explicit dependency-coverage status (KNOWN_COMPLETE / UNKNOWN / INCOMPLETE) so an empty dependency list cannot imply independence unless coverage is attested; validate split enum and assignment provenance; enforce manifest Field-ID semantic-type/version/cardinality consistency; validate label status/value/source/training eligibility; and extend result lineage to immutable model/code/dataset/environment/output/decision identities. Define a complete canonical serialization profile before cross-language digest claims.
+- Alternatives: (A) strict fail-closed rejection/quarantine for incomplete dependency or metadata; (B) permit partial records for non-training display/audit while marking leakage safety NOT_CERTIFIED and excluding them from fitting/evaluation. These alternatives may coexist across use cases.
+- Acceptance: Add adversarial fixtures for each false-certification path; test strict training eligibility and permissive audit-only representation; mutation-test missing dependency completeness, undeclared splits, manifest type/version conflict, invalid label-state/value pair, and omitted result identity; preserve exact raw output and commit. No production change before Stage 6 synthesis and later implementation gate.
+- Risks/falsifiers: Metadata becomes redundant or unverifiable; strict mode rejects useful records unnecessarily; audit-only partial records leak into algorithm projection; or existing production schemas already enforce these conditions.
+- Evidence: OBSERVATION + DERIVATION; static review only. NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED.
