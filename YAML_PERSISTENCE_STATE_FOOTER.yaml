@@ -6037,3 +6037,61 @@ run_3_global_cycle_117_turn_1:
       checked_parents_with_open_descendants: 0
       result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
     next_action: "Stage 3 mathematical decomposition of policy/inventory binding, completeness, atomic predicate results, and deterministic aggregation; no implementation."
+
+
+run_3_global_cycle_118_turn_1:
+  module: "Overwatch"
+  module_cycle: 117
+  turn: 1
+  task_id: "TASK-OW2-TEST-001-REPLAY-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "Feature 1 — deterministic offline synthetic event replay"
+  status: "DONE_LOCALLY; 9_OF_9_TESTS_PASS; CLI_FIXTURE_PASS; PY_COMPILE_EXIT_0; EXACT_FETCHBACK_VERIFIED"
+  branch: "community-development"
+  branch_head_before_footer: "ba4637f45e243c035f732d0cc6040a82236e7e24"
+  artifacts:
+    implementation:
+      path: "modules/overwatch-2/poc/offline-replay/replay.py"
+      blob: "f404c31d2e98e988111107fb7ac2a6acb9d8ff80"
+      commit: "5b0fe087ac873ea63ccd2e52acc28b77ec7163ab"
+    tests:
+      path: "modules/overwatch-2/poc/offline-replay/test_replay.py"
+      blob: "326d7439bfd8e0e74a16b6dda47c8a9a42073d46"
+      commit: "fad0202cd33818ab19e7da9852054c61ad478145"
+    fixture:
+      path: "modules/overwatch-2/poc/offline-replay/example_fixture.json"
+      blob: "4ef750be67a820bafeda9c38650423df2742812e"
+      commit: "92b57dbb7e6cae93485e2c706873517f10f602c0"
+    readme:
+      path: "modules/overwatch-2/poc/offline-replay/README.md"
+      blob: "b1eeda3bfccd133b2ddcbe0dbb82ca58b1913a7d"
+      commit: "fbbabc58971f378c9b39fe92cab875a5d8aaa4f2"
+  verification:
+    tdd_red:
+      - "Missing replay module caused expected import failure before implementation."
+      - "Malformed non-string event_type caused TypeError before explicit validation."
+    tests: "9/9 PASS"
+    cli: "2 ordered envelopes emitted; both LOCAL_SIMULATION and OFFLINE_ONLY"
+    py_compile: "EXIT_0"
+    exact_git_blob_match: true
+    full_repository_ci: "NOT_RUN"
+  scope:
+    supported_events: ["session.state_changed", "match.context_updated"]
+    duplicate_policy: "Exact duplicate IDs suppressed; conflicting duplicates rejected."
+    ordering: "Strictly increasing unique-event sequence required."
+    source_health: "UNKNOWN"
+    live_use_disposition: "OFFLINE_ONLY"
+    game_provider_network_bridge_device: "NOT_ACCESSED"
+  governance:
+    queue_commit: "d00737e79f6e3aa7259db5ff0ffc85b4e7614bd9"
+    checklist_commit: "41b59313b2fef34bda2a3dc4a11c587f93883a28"
+    handoff_commit: "dfa82386d1ec1c4776f48e8697f5f96f727bdb91"
+    parent_task: "TASK-OW2-TEST-001 remains READY and incomplete."
+  next_turn:
+    run: 3
+    global_cycle: 119
+    module_cycle: 118
+    turn: 1
+    stage: "Feature 2 — deterministic local session-lifecycle reducer"
+    issue: "TASK-OW2-TEST-001-REPLAY-002"
+    action: "Build a synthetic-only reducer consuming replay envelopes; cover lifecycle transitions, duplicate/out-of-order inputs, unknown/degraded states, and no command/bridge output. Use tests-first."
