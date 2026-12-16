@@ -1064,3 +1064,15 @@ Pair-level acceptance is conjunctive:
 - Scope: these modifications are preserved but NOT_ACCEPTED pending user review; F1/F2 remain unresolved; policy authority, evidence truth/freshness, rights, and production authorization remain unverified.
 - The redundant Stage 8 pointer created during the stale-stage continuation is superseded; Stage 9 pointer remains controlling.
 - Parent TASK-OW2-SRC-005 remains OPEN; no claim promotion. Next authorized work is a new Run / Stage 1 remediation plan and fresh preflight; no further code changes before that plan.
+
+### Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C115-T1-POST-DEVIATION
+
+- **Timing:** Second-to-last repository action for the Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 supplemental deviation record. All report, raw results, queue, handoff, architecture, process, adaptation, and pointer records were written first. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `381f8472380cc5dcd9fc282fb36b427b24614a7e`.
+- **Scope/method:** Active primary checkbox tree before the exact `## Per-item record` heading; stable ID is the first token after the checkbox; dotted child IDs require an exact parent token. Historical execution notes below that heading are excluded.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate stable IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not establish feature acceptance, rights, authorization, or promotion.
+- **Deviation accounted:** historical Stage 9 row remains preserved; the supplemental correction note records later out-of-scope adapter/test commits and marks them NOT_ACCEPTED pending user review. The redundant Stage 8 pointer is marked SUPERSEDED.
+- **Task state:** TASK-OW2-SRC-005 remains OPEN; F1/F2 remain unresolved; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED; BLK-006 remains active.
+- **Next:** New Run 3 / Stage 1 — prepare a bounded remediation acceptance plan and fresh preflight against current branch blobs. No further code changes before that plan and authorization.
