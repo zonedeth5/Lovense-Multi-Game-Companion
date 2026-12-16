@@ -246,3 +246,21 @@ The full arXiv text for “Efficient Deduplication and Leakage Detection in Larg
 - Result SUCCESS; 17/17 repository tests PASS; Python 3.12.16 / Pillow 13.0.0; py_compile PASS.
 - Local v0.5 package separately passes 19/19 tests.
 - Windows and real dataset execution remain NOT_RUN; dHash threshold remains uncalibrated.
+
+## Rights, privacy, and retention supplement — OW2-SRC-005 Stage 2 (2026-12-16)
+
+The complete source-by-source evidence matrix, platform policy comparison, orthogonal authorization analogy, falsifiers, and open questions are recorded in `research/OW2-SRC-005-STAGE2-RIGHTS-PROVENANCE-RESEARCH-2026-12-16.md`. This supplement preserves the historical inventory and does not authorize acquisition.
+
+Key corrections and dispositions:
+- OW2-SRC-048: Hugging Face card explicitly says CC BY 4.0 covers annotations only; Overwatch UI/hero imagery is © Blizzard and excluded. The same card confirms unredacted player gamertags. Do not OCR or retain those handles.
+- OW2-SRC-049: model card declares AGPL-3.0; that declaration does not license underlying Blizzard imagery or resolve the training-data rights/privacy layer.
+- OW2-SRC-050/051/053: Roboflow project pages display CC BY 4.0; source uploader authority, third-party media rights, sample privacy exposure, and source-owner retention remain UNKNOWN.
+- OW2-SRC-052: Roboflow dataset/model pages display CC BY-NC-SA 4.0; NonCommercial and ShareAlike conditions are recorded; uploader authority over underlying game media remains UNKNOWN.
+- OW2-SRC-054: GPL-3.0 applies to ORA code/binaries as declared; it is not a license for user-supplied replay videos or derived player data.
+- OW2-SRC-055: repository MIT license covers the stated software/documentation; separately linked SQL/CSV dataset rights remain UNKNOWN. Hashed player/team identifiers are treated as pseudonymous, not proven anonymous.
+- OW2-SRC-056: no root LICENSE or README license grant was found; default copyright applies per GitHub guidance. The separately referenced PUBG Mobile video has its own CC BY 3.0 attribution and is not an Overwatch asset.
+- Platform rules: current Roboflow terms prohibit unauthorized scraping/automated bulk collection and require authorized access methods; no automated download or dataset acquisition occurred.
+- No asset-owner-specific retention/deletion schedule was located for OW2-SRC-048..056. Platform privacy policies do not substitute for one.
+- OW2-SRC-057..060 remain literature references, not data/model/media assets in this POC inventory.
+
+**Stage 2 evidence:** EXTERNAL + DERIVATION; public primary source pages, terms, README/LICENSE files, and existing source register. No binaries, images, model weights, private data, or annotations were downloaded or inspected. All unresolved rights remain UNKNOWN / UNREVIEWED_RESEARCH_ONLY.
