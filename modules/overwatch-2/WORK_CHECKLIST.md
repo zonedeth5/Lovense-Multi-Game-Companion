@@ -902,3 +902,12 @@ Pair-level acceptance is conjunctive:
 - Claim: OW2-KNOW-023; adaptation ADAPT-OW2-028; both unpromoted/proposed.
 - Result: partial observations may be preserved for audit, but only evidence-backed typed eligible records may enter feature projection, training, or evaluation. Stage 7 certification remains open.
 - Evidence: DERIVATION + SYNTHESIS; no implementation or tests. Existing active checklist checkboxes were not closed by design-only synthesis.
+
+## Run 2 / Global Cycle 106 / Overwatch Module Cycle 105 / Turn 1 — Stage 7 execution record
+
+- Task: CANONICAL-FEATURE-IO-001; Stage 7 claim certification.
+- Artifact: research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md.
+- Claim: OW2-KNOW-023; certified for bounded design use only after narrowing; remains UNPROMOTED. NO_NEW_CLAIM this turn.
+- Adaptation: ADAPT-OW2-028 revised; PROPOSED only.
+- Certification corrections: audit/model separation is the invariant; train/eval are separate eligibility branches; eligibility is revocable; append-only transition history; nominal types optional if equivalent enforcement is proven.
+- No code or tests. Active checklist checkboxes remain unchanged; no feature completion inferred.
