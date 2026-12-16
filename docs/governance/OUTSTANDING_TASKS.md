@@ -2029,3 +2029,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - The current exact v2 test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`; it contains `test_component_id_rejects_str_subclasses_with_custom_ordering` as a constructor-level rejection test. Intermediate test blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` is retained in history but superseded for current execution.
 - Separate Stage 4 isolated report blob `48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454` and knowledge claim OW2-KNOW-026 were added concurrently. They document an isolated Python reproduction only; they do not establish repository test execution.
 - Current test has NOT been run; RED NOT_OBSERVED; production source unchanged. The malformed intermediate hash in the previous Stage 4 queue note is superseded by the exact blob above.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 exact-revision verification
+
+- **Owner:** Manual Integrated Coding Agent (MOD-OW2), under explicit user-authorized transfer of this remediation child only. Prior Worker03 history is retained. Parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f remain separately owned and unchanged.
+- **Stage status:** STAGE_4_COMPLETE_WITH_LIMITS for F7 comparator-domain hardening; parent task remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **TDD RED:** corrected test-only commit 95a24d2b031ce8c532751dedb4eb8614e41696d7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377. Actions runs 49769002084 and 49769002123 failed on the intended assertion, ValueError not raised for a custom str subclass overriding __lt__. CPython 3.12.16.
+- **GREEN fix:** source commit 643cc9472ff1a166d92aeb66b2477becbd393b9c; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob 57ebf72a5976c37596e9888ceb4dcac2519be377. Shared _required_text now requires exact built-in str.
+- **GREEN verification:** run 49769116338 COMPLETED / SUCCESS: 50 targeted tests and v1/v2 module compilation pass. Run 49769116346 COMPLETED / SUCCESS: 40 v1 tests + 38 v2 tests + compilation of all six v1/v2 source/test files pass. Both CPython 3.12.16; job logs fetched and inspected.
+- **Evidence boundary:** targeted synthetic adapter tests, not the entire repository suite. No cross-version/platform matrix, Windows, benchmark, real/private assets, training, live game/provider/account/network, bridge, device, actuation, rights, or production verification. Runtime/resource overhead NOT_MEASURED.
+- **Disposition:** F7 comparator-domain precondition is hardened and verified for this Python adapter contract; do not mark the parent remediation accepted until the remaining numbered stages and all parent acceptance criteria pass. F8/F9 remain OPEN and outside this Stage 4 slice. F3 external; trust gates U; authorization NOT_EVALUATED.
+- **Claim/promotion:** OW2-KNOW-026 and GK-008 received verification addenda; no new claim ID and no promotion. Promoted claims ledger unchanged.
+- **Checklist:** no acceptance checkbox changed; structural audit snapshot remains 75 active rows / 23 checked / 52 open.
+- **Next:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the F7 hardening only. Challenge constructor/evaluator revalidation, bypass boundaries, ordinary-string ordering/permutation behavior, and regressions; no F8/F9 or unrelated work.
