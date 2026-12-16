@@ -2657,3 +2657,10 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Architecture: ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-007; no runtime change; validation traversal and maintenance cost NOT_MEASURED.
 - Safety: offline synthetic/documentary only; rights UNKNOWN/DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
 - Next: Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 minimal additive architecture adaptation proposal; no implementation while execution gate remains blocked.
+
+
+### Stage 7 report citation correction
+
+- The initial Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655 was superseded by a citation-only correction.
+- Current Stage 7 report blob: 5cc579291693be965d7cd1e04d82fd024a793e9e; commit af9739f16b2065a917d3cf2de16c82b7624c3744.
+- Correct Stage 5 report blob: 2a0cfd0a824aeb0435ccc61254f5434808199b14. No substantive finding changed.
