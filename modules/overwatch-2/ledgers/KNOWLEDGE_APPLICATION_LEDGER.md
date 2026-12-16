@@ -612,3 +612,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **F1/F2:** OPEN; F3 EXTERNALLY_BLOCKED; F4/F5 structural checks previously passed but freshness/truth remain unverified; F6 targeted mutation/permutation tests present. No Stage 7 tests run.
 - **Promotion:** NOT_MET; OW2-KNOW-025 and ADAPT-OW2-030 remain UNPROMOTED / NOT_PROMOTED. No new promoted record.
 - **Limitations:** no real assets, legal determination, empirical transfer, product authorization, or operational validation.
+
+
+### Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1 — NO_NEW_SCIENTIFIC_CLAIM / Stage 8 planning
+
+- **Scope:** Prepare a bounded implementation plan for the already-selected synthetic eligibility-envelope architecture; no new scientific or external claim was established.
+- **Sources:** Stage 3 mathematical decomposition blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`; Stage 6 synthesis blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`; Stage 7 certification blob `d933e3980da689d6257c3a54471477e0c64da977`; current v1 adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; plan blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`.
+- **Disposition:** Preserve v1 unchanged; plan an additive v2 module with fixed five-global/two-per-component predicate baseline, atomic result/evidence traceability, independent content recomputation, and fixed-U trust gates. F1/F2 are planned, not implemented. F3 remains externally blocked.
+- **Evidence class:** STATIC_REVIEW + DEFINITION/DERIVATION from existing project artifacts; no new empirical evidence.
+- **Limitations:** No tests, implementation, external research, real/private assets, rights determination, evidence-truth validation, host trust resolution, production, or live use.
+- **Claim state:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
