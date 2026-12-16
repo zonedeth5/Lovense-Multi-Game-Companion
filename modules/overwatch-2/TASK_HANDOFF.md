@@ -1324,3 +1324,18 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **TDD:** RED test for the first observable reducer behavior will be committed and executed before implementation. All source and tests will be fetched back after GitHub commits.
 - **Checklist:** OW2-FEAT-001 remains unchecked until its complete acceptance gate passes. No production integration or feature acceptance claimed.
 - **Next bounded action:** create and run the failing offline unit tests for match start/end projection, duplicate suppression, and conflicting identity before writing production code.
+
+
+### TASK-OW2-FEAT-SESSION-001 implementation and verification — Run 3 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1
+
+- **User direction:** Work directly on the Overwatch module and new features; stop the prior licensing/source investigation. SRC-005 was released to READY; prior notes/history remain preserved.
+- **Feature slice:** `OW2-FEAT-001.a` — offline normalized match lifecycle reducer.
+- **Files:** `features/session_lifecycle.py`; `features/tests/test_session_lifecycle.py`; `features/__init__.py`; `features/README.md`; workflow `.github/workflows/ow2-match-session-lifecycle-tests.yml`.
+- **Behavior:** consumes only schema 0.1 normalized Overwatch `match.started`/`match.ended` envelopes. Emits immutable state plus `APPLIED`, `DUPLICATE_IGNORED`, or `ABSTAINED` and a reason. Handles exact event-ID duplicates, semantic replay starts/ends, orphan ends, conflicting/overlapping matches, missing or mismatched identity, wrong game, unsupported schema/source, unhealthy source, and non-offline disposition. State returns UNKNOWN rather than guessing on conflicting identity.
+- **TDD evidence:** initial placeholder API produced 16/16 expected assertion failures. The implementation was then added. The final suite has 17 tests.
+- **GitHub Actions:** run `49729103217` — SUCCESS (17 lifecycle tests + compile); expanded regression run `49729184777` — SUCCESS (17 lifecycle + 107 dataset-audit + 5 provider-status parser tests + compilation); repeat run `49729211523` — SUCCESS with the same counts. No failures recorded.
+- **Checklist:** `OW2-FEAT-001.a` marked complete for the offline component only. Parent `OW2-FEAT-001` remains open for provider lifecycle/adapter integration and application-facing status.
+- **Constraints:** arrival-order only; no inference from optional source sequence; 512-ID dedupe window; no current-provider/retail-client support inference. No game, account, process, live provider, network capture, Lovense bridge, device, or actuation access.
+- **Dependencies still open:** exact current Overwatch client/GEP source compatibility and health; shared core bridge contract/task; later provider lifecycle subscription/health integration; user-facing UI. This implementation is not connected to the bridge and cannot actuate.
+- **Promotion:** no research claim or product promotion; implementation status is SYNTHETICALLY_CHECKED.
+- **Next bounded feature:** begin one adjacent user-facing capability in a separate task. Preferred next slice: normalized map/mode/queue context projection with explicit UNKNOWN values and source/version checks, still offline/synthetic and without live provider attachment.
