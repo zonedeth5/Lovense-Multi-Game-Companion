@@ -1398,3 +1398,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Failure behavior:** source/game/schema/policy failures abstain with no context object. Missing/invalid individual fields remain explicit UNKNOWN states.
 - **Measured overhead:** runtime, memory, allocation count, latency, and UI impact NOT_MEASURED. Synthetic tests establish functional behavior only.
 - **Decision:** retain module-local placement; no shared-core extraction justified by this bounded feature.
+
+
+## OW2 context snapshot reducer — Run 3 / Global Cycle 112 / Turn 1
+
+- **Feature slice:** TASK-OW2-FEAT-CONTEXT-REDUCER-001 / OW2-FEAT-002.b.
+- **Placement:** pure module-local reducer at the normalized context projection boundary. No provider, scheduler, persistence service, bridge, UI, or device hop added.
+- **State model:** one immutable wrapper around the latest MatchContext plus a four-field change map per reduction. Previous state is not mutated; an abstained projection preserves the previous state object.
+- **Update semantics:** field value transition and provenance transition are reported separately. Latest accepted provenance replaces prior provenance even when the field value is unchanged.
+- **Runtime path delta:** no production runtime path is active; offline caller invokes one reducer function. No new runtime hop is introduced.
+- **Measured overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED. Functional tests do not establish performance.
+- **Decision:** retain module-local placement; no shared-core extraction or service boundary justified by this slice.
