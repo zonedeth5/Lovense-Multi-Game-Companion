@@ -114,3 +114,16 @@ no player identity fields, does not parse provider payloads, does not establish
 that an event is true, and does not authorize haptic mapping, collection, or
 actuation. Exact source field mapping and publisher permission remain
 unresolved; this is a normalized synthetic contract only.
+
+
+## Roster privacy projection
+
+`roster_privacy.py` accepts only an already-normalized `roster.updated` envelope from an offline source. It emits aggregate counts only: valid participant records, malformed records, recognized identifier fields removed, and unrecognized fields discarded. It never returns participant records, identifier values, unknown field values, or nested payloads.
+
+- Only schema `0.1`, game `overwatch_2`, offline source classes, healthy/degraded source state, and `OFFLINE_ONLY` / `LIVE_DISABLED` dispositions are accepted.
+- Live provider sources and non-offline dispositions abstain.
+- Roster and participant-record sizes are bounded.
+- The output is permanently marked `LIVE_DISABLED`; no player-level output, mapping, bridge call, or device actuation is provided.
+- This is an offline privacy-minimization utility, not a provider integration or authorization to collect roster data.
+
+Test: `python -m unittest discover -s features/tests -p "test_*.py" -v`.
