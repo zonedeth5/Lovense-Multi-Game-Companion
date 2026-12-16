@@ -2595,3 +2595,17 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **No promotion/process change:** no claim promoted; no process adaptation; architecture unchanged. Runtime latency, CPU, memory, allocation, I/O, and test maintenance cost NOT_MEASURED.
 - **Safety:** offline synthetic only; no real/private assets, training, game/provider/account/network/process, bridge, device, or actuation. OW2-BLK-006 remains active for real/private/rights/truth/training/production/live claims; F8/F9 excluded.
 - **Next bounded action:** Stage 4 — create a test-only execution plan and confirm whether an authorized runner or existing CI path can execute the exact current tests; do not modify source or tests until that gate is satisfied.
+
+
+## Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 execution planning
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-16-OW2-MANUAL-C168-STAGE4-001; not scheduled Worker 03.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one offline synthetic event-ID keyed comparator.
+- **Stage 4 report:** research/OW2-TEST-002-REPLAY-DIFF-STAGE4-TEST-EXECUTION-PLAN-2026-12-16.md; commit cd326835815a1c86ec6ebe539f0661a868bcc70b.
+- **Exact artifacts reviewed:** comparator/test blobs 5ceee9033973ed8f0cb54c231999e13dea294d27 / 6658e19af610c31c38ab006488430dacaff17606; replay/lifecycle source and test blobs f404c31d2e98e988111107fb7ac2a6acb9d8ff80 / caf3786e18a4286e9e63d41a751c6a169b2fb72e / 326d7439bfd8e0e74a16b6dda47c8a9a42073d46 / b64988464cc8371ed756567a90be479306f77bf8.
+- **Runner finding:** no existing Actions workflow targets offline-replay; zero workflow runs were returned for Stage 3 final commit c5a1b310918491e1fdaca446021d78ded217bcbd; no connected arbitrary runner or workflow-dispatch capability; no local execution environment. The expected local TEST_PLAN.md is absent (404).
+- **Disposition:** BLOCKED_FOR_EXECUTION. Exact proposed commands and candidate tests are in the Stage 4 report. No tests, compile, CLI, CI, or benchmark were run. No source, test, workflow, schema, dependency, or checklist edits were made. Historical 12/12 remains historical only.
+- **Static issue for Stage 5:** event_id validation uses isinstance(str), so direct Python calls may accept str subclasses; output sorting could be affected by custom comparison behavior. JSON CLI parsing narrows actual CLI input to built-in strings. This is a static review concern, not a reproduced defect.
+- **Claims/adaptation:** OW2-KNOW-031 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new claim or promotion.
+- **Architecture:** no runtime architecture change; no execution overhead measured. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
+- **Next:** Stage 5 adversarial review of relation preconditions, direct-call accepted input domain, serializer/order edge cases and falsifiers. No source/test edits absent later authorization and execution gate.
