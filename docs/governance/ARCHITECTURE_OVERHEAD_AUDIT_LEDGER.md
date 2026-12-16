@@ -1842,3 +1842,9 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Risk: narrowing accepted Python object types may affect callers that supply str subclasses. No compatibility requirement was found in the inspected contract; focused regression and full suite must verify.
 - Evidence: STATIC_REVIEW + DERIVATION. Runtime, memory, latency, CPU, I/O and benchmark NOT_MEASURED.
 - No source/test changes. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
+
+### Stage 4 current-branch reconciliation — comparator regression
+
+- The latest fetched test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`, containing a focused constructor-level test that rejects a custom `str` subclass as a component ID. This is the current test artifact; the intermediate blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` is superseded.
+- OW2-KNOW-026 and the isolated Stage 4 report are concurrent append-only evidence records; they do not imply repository test execution.
+- No production source changes. RED remains NOT_OBSERVED, and repository tests/compile/CI remain NOT_RUN.
