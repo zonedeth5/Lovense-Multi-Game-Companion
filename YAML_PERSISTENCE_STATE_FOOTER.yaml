@@ -6777,7 +6777,7 @@ run_3_global_cycle_129_turn_1:
       compilation: "NOT_RUN_THIS_TURN"
       full_repository_ci: "NOT_RUN"
       checklist_audit: "75 rows; 23 checked; 52 open; duplicate IDs 0; orphan children 0; checked parents with open descendants 0; PASS_WITH_OPEN_WORK"
-      exact_fetchback: "PENDING_UNTIL_THIS_UPDATE"
+      exact_fetchback: "VERIFIED; fetched blob 99f33ffcaef70b93ecf7d7a33259c5d27324d334 exactly matches update response"
     trust_and_safety:
       policy_authenticity: "U"
       inventory_authenticity: "U"
