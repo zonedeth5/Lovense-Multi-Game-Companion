@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 6
   cycle: 159
   turn: "1"
-  current_step: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-record tests RED verified; source fix not started; F7 acceptance open"
-  status: "RUN6_STAGE8_F7_NESTED_RED_VERIFIED; TEST_ONLY_COMMIT; SOURCE_UNCHANGED; F7_OPEN; F8_F9_EXCLUDED"
+  current_step: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-record exact-type correction GREEN_VERIFIED; F7 acceptance remains open pending permutation-invariance audit"
+  status: "RUN6_STAGE8_F7_IN_PROGRESS; NESTED_BOUNDARY_RED_VERIFIED; EXACT_TYPE_SOURCE_FIX_COMMITTED; EXACT_COMMIT_GREEN_VERIFIED; F7_ACCEPTANCE_OPEN_PENDING_PERMUTATION_AUDIT; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,15 +30,15 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Stage 8 — architecture adaptation; F7 comparator-boundary remediation"
-    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; NESTED_BOUNDARY_RED_VERIFIED; SOURCE_FIX_NOT_STARTED; F7_ACCEPTANCE_OPEN; F8_F9_UNTOUCHED"
+    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; NESTED_BOUNDARY_RED_VERIFIED; EXACT_TYPE_SOURCE_FIX_COMMITTED; EXACT_COMMIT_GREEN_VERIFIED; F7_ACCEPTANCE_OPEN_PENDING_PERMUTATION_AUDIT; F8_F9_UNTOUCHED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Stage 8 continuation — apply minimal exact concrete nested-type guards at PredicateInput, ComponentInput, EnvelopeRequest composition, and evaluator graph revalidation; preserve exact status guard; then run focused, full v2, v1 compatibility, and compile verification on exact commits"
+    next_stage_title: "Stage 8 continuation — audit exact-revision F7 permutation-invariance coverage across evidence, predicate and component order, returned atomic order, and digest stability; add only missing tests in the approved test file and observe RED before further source changes"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only; nested-record RED verified on test commit a565ce736937cbf728e1c3606b48efb165824383; source unchanged at blob 94fa0b94173fb795d77b5697818ca00fd0be5576; minimal nested-type source fix is next"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only; nested-record RED verified on a565ce736937cbf728e1c3606b48efb165824383; exact nested-type source correction committed at e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; v1 40/40, v2 44/44, combined targeted 56/56 and compile GREEN on exact commit; F7 overall open pending permutation-invariance audit"
     claim_status: "OW2-KNOW-029 CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; EXTERNAL + STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-034 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED"
     claim_record: "OW2-KNOW-029; immutable envelopes, bounded JSON, FIFO dispatch and duplicate-aware claims are reusable patterns only after strict scalar/nested validation and at-least-once failure semantics review; no exactly-once claim"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1: F7 Stage 8 nested-record/stateful-read regressions added; exact RED verified; source unchanged"
+    current_task: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1: F7 Stage 8 nested-record exact-type correction; exact-commit v1/v2/combined tests and compile GREEN; F7 overall open pending permutation-invariance audit"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -101,7 +101,7 @@ yaml_persistence_state_footer:
     stage6_compliance: "CONSTITUTION_V1.3_PASS; GOVERNING_ATOMIC_READ_MAP_STAGE6_DIALECTIC_SYNTHESIS_FOLLOWED; STAGE_ORDER_CONFLICT_WITH_TURN12_HANDOFF_RECORDED; MC_MT_LC_SYNTHESIZED; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
     run3_remediation_stage7_compliance: "EXISTING_STAGE7_REPORT_D933E3980DA689D6257C3A54471477E0C64DA977_FETCHED; CLAIM_SCOPE_CORRECTED; N_M_5_PLUS_2M; STRONG_KLEENE_LOGIC_ONLY; GK_001_002_EXTERNAL_ANALOGIES; GK_003_004_DERIVATIONS; GK_005_USER_DECISION; GK_006_SYNTHETIC_INTERFACE_OBSERVATION; F1_F2_OPEN; F3_EXTERNALLY_BLOCKED; PROMOTION_NOT_MET; NO_TESTS_OR_CODE"
     stage7_compliance: "CONSTITUTION_V1.3_PASS; PURE_PRIMITIVE_INPUT_HARDENING; 12_EXACT_BLOB_TESTS_PASS; 2187_COMBINATIONS; PY_COMPILE_PASS; CLAIM_OW2_KNOW_025_CERTIFIED_FOR_SYNTHETIC_LOGIC_ONLY; UNPROMOTED"
-    stage8_compliance: "F7 USER APPROVAL; STATUS-SUBCLASS RED AND FIX-COMMIT GREEN VERIFIED IN RUNS 49785459950/49785459954 AND 49787181746/49787181718; FIVE NESTED-RECORD/STATEFUL-READ TESTS ADDED; CORRECTED TEST COMMIT a565ce736937cbf728e1c3606b48efb165824383; V2 44 TESTS WITH 4 FAILURES + 1 ERROR ON EXPECTED UNFIXED PATHS; V1 40/40 PASS; COMPILE SKIPPED AFTER RED; SOURCE UNCHANGED THIS TURN; F7 ACCEPTANCE OPEN; NO F8/F9"
+    stage8_compliance: "F7 USER APPROVAL; NESTED-RECORD RED VERIFIED ON a565ce736937cbf728e1c3606b48efb165824383 (V2 44: 4 FAIL + 1 ERROR; V1 40/40); EXACT NESTED-TYPE GUARDS COMMITTED e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; FETCHBACK VERIFIED; EXACT-COMMIT GREEN RUNS 49788477511/49788477599; V1 40/40; V2 44/44; COMBINED 56/56; COMPILE PASS; F7 OPEN PENDING PERMUTATION AUDIT; NO F8/F9"
     stage9_compliance: "STAGE9_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; STATIC_ADVERSARIAL_REVIEW_COMPLETE; F1_GLOBAL_PREDICATES_MISSING; F2_RESULT_TRACEABILITY_MISSING; F3_POLICY_INVENTORY_AUTHORITY_UNBOUND; F4_NAIVE_TIMESTAMPS; F5_UNKNOWN_EVIDENCE_REF_TYPE_GAP; F6_WEAK_SUBSTITUTION_TEST; CHECKLIST_AUDIT_75_ROWS_23_CHECKED_52_OPEN_ZERO_DUPLICATES_ORPHANS_OR_PARENT_DESCENDANT_ERRORS; ACCEPTANCE_NOT_PASSED; NO_NEW_CLAIM; NO_CODE_CHANGES"
     run3_stage1_compliance: "CONSTITUTION_V1.3_PASS; FOUNDATION_V1.1_PASS; ATOMIC_READ_MAP_PASS; MODULE_GOVERNANCE_V1.0_PROTECTED; TASK_AND_POINTER_REGISTERED; BLK_001_002_003_004_005_NOT_RELEVANT; BLK_006_EXTERNAL_EVIDENCE_GATE_RETAINED; PROCEED_WITH_LIMITS; WRITING_PLANS_SKILL_LOADED; PLAN_SELF_REVIEW_PASS; NO_CODE_OR_TEST_CHANGES; NO_NEW_CLAIM; FETCHBACK_VERIFIED"
     current_knowledge_claim: "OW2-KNOW-018; DEFINITION + DERIVATION; STATIC_REVIEW; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-SRC-005-REMEDIATION-001 F7 only; RED verified, minimal source fix committed, GREEN pending; successor bootstrap persisted"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-SRC-005-REMEDIATION-001 F7 only; nested-record exact-type source fix committed and exact-commit CI GREEN; F7 overall open pending permutation audit; successor bootstrap persisted"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 8 continuation: implement only exact concrete nested-type guards in the approved v2 source at PredicateInput, ComponentInput, EnvelopeRequest, and evaluator revalidation boundaries; preserve the exact status guard; run focused, v2, v1 and compile checks on exact commits; no F8/F9"
+    module_next_task: "Stage 8 continuation: audit existing F7 permutation-invariance tests across evidence, predicate, component order, returned atomic order, and digest stability; add only missing tests in approved test file and observe exact RED before source edits"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -9014,6 +9014,81 @@ yaml_persistence_state_footer:
       stage: "8 of 9 — minimal nested-type source correction"
       action: "Require exact concrete EvidenceReference, PredicateInput, and ComponentInput types at composition and evaluator revalidation boundaries; validate graph types before nested field access; preserve exact status guard; run focused/v2/v1/compile checks."
       status: "READY; F7_APPROVED_SCOPE_ONLY"
+
+
+  current_turn_reconciliation:
+    run: 6
+    global_cycle: 159
+    overwatch_module_cycle: 158
+    turn: 1
+    worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not scheduled Checklist Worker 03"
+    branch: "community-development"
+    branch_head_before_footer_update: "eddd2e824da8a3bdc9286d76b2fddc19cfa652a8"
+    stage: "8 of 9 — architecture adaptation; F7 nested-record comparator-boundary remediation"
+    task: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only"
+    pointer: "OW2-PTR-F7-COMPARATOR-BOUNDARY-001"
+    authorization: "EXPLICIT USER APPROVAL; exact two source/test paths only"
+    blockers:
+      OW2-BLK-007: "RESOLVED for exact F7 source/test scope only"
+      OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; real/private assets, rights, truth, training, production and live use remain constrained"
+    test_red:
+      commit: "a565ce736937cbf728e1c3606b48efb165824383"
+      blob: "b6a1c8a2246005930e2347407c7249cfa84215f3"
+      actions_runs: [49788334801, 49788334770]
+      result: "V2 44 tests; 4 expected assertion failures plus 1 stateful comparator error; V1 40/40 passed; compile skipped"
+      evidence: "VERIFIED_FROM_EXACT_COMMIT_ACTIONS_LOGS"
+    source_fix:
+      commit: "e8ef7c111ad5a3bcd521116db2cfe1f994b675aa"
+      blob: "1b033b3db3953b54d1e3946f98dfa42bcbbf07f4"
+      changes: "Exact concrete nested-type guards for EvidenceReference, PredicateInput, ComponentInput at composition and evaluator revalidation boundaries; prior exact EvidenceReference.status guard retained"
+      fetchback: "VERIFIED"
+    exact_commit_green:
+      actions_runs: [49788477511, 49788477599]
+      result: "SUCCESS"
+      v1_tests: "40/40 PASS"
+      v2_tests: "44/44 PASS"
+      combined_targeted_tests: "56/56 PASS"
+      compile: "PASS in both workflows"
+      logs: "FETCHED_AND_INSPECTED"
+      environment: "GitHub Actions; CPython 3.12.16; synthetic/offline"
+    test_authoring_correction:
+      invalid_earlier_commit: "91ead71b5b3fcff96574688473af2e298bc96f1b; test methods below unittest.main() were not discovered"
+      corrected_test_commit: "a565ce736937cbf728e1c3606b48efb165824383; guard moved to EOF; exact RED observed"
+    artifacts:
+      report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-NESTED-BOUNDARY-GREEN-2026-12-16.md; blob 088a5d3dce7239f7b7094258e310d622a97d599a"
+      source: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+      test: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py; blob b6a1c8a2246005930e2347407c7249cfa84215f3"
+      handoff_blob: "594f6f18a0252ed41bab368eb3fb09ae46092f12"
+      queue_blob: "d91f145c4fabc569839d9d3b1fcedb92b51ecd1a"
+      checklist_blob: "af4b2d9d95eb0d7277a65abc335c17b6cf02bad1"
+      knowledge_ledger_blob: "e2819bfe439b49092637ab2cc747492a8c55d562"
+      architecture_audit_blob: "3e142b3a6a03c39b59bf22d8a6b42216a70e43ad"
+      process_ledger_blob: "59dcec98217f5d681db462e47c477f3dc676e39c"
+      sign_in_register_blob: "422e25f7d6f09f27c481631d82ac4a33988eca5e"
+    claims:
+      new_claim: "NO_NEW_SCIENTIFIC_CLAIM"
+      OW2_KNOW_028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+      ADAPT_OW2_033: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+      process_adaptation: "NO_NEW_PROCESS_ADAPTATION"
+    checklist:
+      latest_structural_audit: "76 active rows; 24 checked; 52 open; 0 missing IDs; 0 duplicate IDs; 0 orphan children; 0 checked parents with open descendants"
+      audit_result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY; not rerun this turn"
+      acceptance_checkbox_mutation: "NONE"
+    safety:
+      scope: "OFFLINE_SYNTHETIC_ONLY"
+      F8_F9: "EXCLUDED"
+      real_private_assets_training_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+      rights: "UNKNOWN / DEFERRED"
+      trust_gates: "UNKNOWN"
+      live_use_authorization: "NOT_EVALUATED"
+    acceptance:
+      nested_record_boundary: "GREEN_VERIFIED"
+      overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED pending permutation-invariance acceptance audit and residual mutation-boundary review"
+      performance_overhead: "NOT_MEASURED"
+    next_turn:
+      stage: "8 of 9"
+      action: "Audit existing F7 permutation-invariance coverage across evidence, predicate, and component input order, returned atomic evaluation order, and digest stability; add only missing test(s) in the approved test file, observe exact-commit RED before further source changes."
+      status: "STAGE8_IN_PROGRESS; F7_OPEN"
 
 active_f7_continuation:
   run: 6
