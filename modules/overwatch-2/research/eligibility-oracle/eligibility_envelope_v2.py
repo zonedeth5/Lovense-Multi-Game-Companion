@@ -5,7 +5,7 @@ records to a deterministic digest. It does not authenticate policies or
 inventories, verify evidence truth or rights, or authorize any operation.
 """
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 import json
 from typing import Tuple
@@ -24,6 +24,8 @@ COMPONENT_PREDICATE_NAMES = (
     "license_permission",
     "grantor_authority",
 )
+SCHEMA_ID = "ow2-eligibility-envelope-v2"
+PREDICATE_BASELINE_ID = "ow2-eligibility-predicate-baseline-v1"
 _STATES = frozenset({"T", "F", "U"})
 _APPLICABILITY = frozenset({"APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"})
 _EVIDENCE_STATUSES = frozenset({"CURRENT", "REVOKED", "UNKNOWN"})
@@ -158,6 +160,8 @@ class EligibilityEnvelopeV2Result:
     asset_id: str
     asset_revision: str
     purpose_id: str
+    schema_id: str
+    predicate_baseline_id: str
     content_eligibility: str
     trusted_eligibility: str
     policy_authenticity: str
@@ -176,12 +180,19 @@ def _effective_state(item):
     return item.state
 
 
+def _canonical_timestamp(value):
+    """Normalize an aware ISO-8601 timestamp to UTC for digest semantics."""
+    return _timestamp(value, "timestamp").astimezone(timezone.utc).isoformat(
+        timespec="microseconds"
+    ).replace("+00:00", "Z")
+
+
 def _evidence_payload(ref):
     return {
         "evidence_id": ref.evidence_id,
         "source_id": ref.source_id,
         "source_revision": ref.source_revision,
-        "observed_at": ref.observed_at,
+        "observed_at": _canonical_timestamp(ref.observed_at),
         "status": ref.status,
     }
 
@@ -202,10 +213,12 @@ def _canonical_evidence_payloads(references):
 
 def _canonical_payload(request, evaluations):
     return {
+        "schema_id": SCHEMA_ID,
+        "predicate_baseline_id": PREDICATE_BASELINE_ID,
         "asset_id": request.asset_id,
         "asset_revision": request.asset_revision,
         "purpose_id": request.purpose_id,
-        "evaluated_at": request.evaluated_at,
+        "evaluated_at": _canonical_timestamp(request.evaluated_at),
         "global_predicates": [
             {
                 "predicate_name": p.predicate_name,
@@ -262,6 +275,18 @@ def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Resul
     if not isinstance(request, EnvelopeRequest):
         raise ValueError("request must be an EnvelopeRequest")
 
+    evaluation_time = _timestamp(request.evaluated_at, "evaluated_at")
+    all_predicates = list(request.global_predicates)
+    for component in request.components:
+        all_predicates.extend(component.predicates)
+    for item in all_predicates:
+        if item.applicability == "APPLICABLE" and item.state in {"T", "F"}:
+            if any(ref.status != "CURRENT" for ref in item.evidence_references):
+                raise ValueError("T/F applicable predicates require CURRENT evidence references")
+        for ref in item.evidence_references:
+            if _timestamp(ref.observed_at, "observed_at") > evaluation_time:
+                raise ValueError("evidence observed_at cannot be later than evaluated_at")
+
     global_names = tuple(p.predicate_name for p in request.global_predicates)
     if len(global_names) != len(set(global_names)) or set(global_names) != set(GLOBAL_PREDICATE_NAMES):
         raise ValueError("global predicate inventory must exactly match package baseline")
@@ -301,6 +326,9 @@ def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Resul
                 evidence_references=item.evidence_references,
             ))
 
+    # Canonicalize the complete returned representation, not only its digest.
+    evaluations.sort(key=lambda item: (item.scope, item.scope_id, item.predicate_name))
+
     # Aggregate is recomputed solely from the emitted atomic records.
     content = conjunction(item.state for item in evaluations)
     trust_states = ("U", "U", "U", "U")
@@ -313,6 +341,8 @@ def evaluate_envelope_v2(request: EnvelopeRequest) -> EligibilityEnvelopeV2Resul
         asset_id=request.asset_id,
         asset_revision=request.asset_revision,
         purpose_id=request.purpose_id,
+        schema_id=SCHEMA_ID,
+        predicate_baseline_id=PREDICATE_BASELINE_ID,
         content_eligibility=content,
         trusted_eligibility=trusted,
         policy_authenticity="U",
