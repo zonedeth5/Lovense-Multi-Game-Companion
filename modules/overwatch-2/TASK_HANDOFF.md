@@ -2015,3 +2015,16 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Stage 7 certifies bounded provenance/evidence labels only. No claim of current code correctness, formal support range, cross-version behavior, rights, evidence truth/freshness, authorization, production, or live use.
 - No new scientific claim, no promotion, no source/test edits, no repository tests/compile/new CI. Four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
 - **Next:** Run 4 / Stage 8 — review one smallest additive documentation/test-plan adaptation only; no source/test implementation.
+
+
+## Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 architecture adaptation proposal
+
+- **Sign-in/read receipt:** `SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-STAGE8-001`; shared knowledge blob `e8b6f28ebb6d87ba84996fcc392cfdbaee40128b`; Atomic Read Map `396e6f9b7ff7964eac54d8db387843f285ed03ca`.
+- **Preflight:** task pointer resolved; BLK-001/002/004 not relevant to the F13 documentation-only proposal; BLK-003 resolved; BLK-005 related but not blocking; BLK-006 remains an external gate for rights/authority/real-data/live/production claims. No blocker status changed.
+- **Canonical proposal:** `research/OW2-SRC-005-REMEDIATION-STAGE8-ARCHITECTURE-ADAPTATION-PROPOSAL-2026-12-16.md`, blob `144e435ddd8afbb924a28767cfb440206f18fc64`, commit `a777fdb6fa6830de1da8ba6ea965d5189a71637a`.
+- **Adaptation:** propose only the F13 two-case regression contract: exact reference permutation must preserve complete result and digest (including duplicate multiplicity); equivalent-instant offset spelling reassignment across status-distinct references must preserve normalized semantic projection and digest while retaining raw timestamp spelling and status association in returned results.
+- **Approval:** design approval PENDING; implementation-plan approval NOT_REQUESTED; no source/test changes. Preserve v1 and the v2 result schema.
+- **Deferred:** F12 boundary rejection, F14 Python support policy, F16 result codec. F15 historical Stage 4 lineage is corrected; current-blob CI remains NOT_RUN.
+- **Verification:** proposal fetchback verified; no tests/compile/current CI/benchmark run. No live/provider/account/network/bridge/device/actuation or private asset access.
+- **Claims:** NO_NEW_CLAIM; NO_PROMOTION; OW2-KNOW-025 remains scope-limited/unpromoted; ADAPT-OW2-030 and ADAPT-OW2-031 unchanged.
+- **Next:** continue Stage 8 with a dedicated blocker-processing turn for OW2-BLK-001. Keep the later promotion-candidate turn for OW2-PROMO-CAND-001 separate; do not combine them. F13 design review remains pending user decision.
