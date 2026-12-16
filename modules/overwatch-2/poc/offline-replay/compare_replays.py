@@ -90,6 +90,7 @@ def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -
 
     unchanged = []
     changed = []
+    changed_field_counts: dict[str, int] = {}
     for event_id in sorted(shared_ids):
         old_record, new_record = old[event_id], new[event_id]
         if json.dumps(old_record, sort_keys=True, separators=(",", ":")) == json.dumps(
@@ -102,6 +103,8 @@ def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -
                 if json.dumps(old_record[field], sort_keys=True, separators=(",", ":"))
                 != json.dumps(new_record[field], sort_keys=True, separators=(",", ":"))
             ]
+            for field in changed_fields:
+                changed_field_counts[field] = changed_field_counts.get(field, 0) + 1
             changed.append({
                 "event_id": event_id,
                 "before": old_record,
@@ -126,6 +129,7 @@ def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -
             "changed": len(changed),
         },
         "unchanged_event_ids": unchanged,
+        "changed_field_counts": dict(sorted(changed_field_counts.items())),
         "added": [new[event_id] for event_id in added_ids],
         "removed": [old[event_id] for event_id in removed_ids],
         "changed": changed,

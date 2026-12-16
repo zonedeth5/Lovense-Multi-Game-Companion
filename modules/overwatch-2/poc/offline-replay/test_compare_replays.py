@@ -73,6 +73,29 @@ class ReplayDiffTests(unittest.TestCase):
             ["game_mode", "payload", "sequence"],
         )
 
+
+    def test_changed_field_counts_aggregate_across_changed_events(self):
+        before = [
+            envelope("one", 1, {"state": "MATCH_STARTED"}),
+            envelope("two", 2, {"state": "MATCH_STARTED"}),
+            envelope("three", 3, {"state": "MATCH_STARTED"}),
+        ]
+        after = [
+            envelope("one", 1, {"state": "MATCH_ENDED"}),
+            envelope("two", 4, {"state": "MATCH_STARTED"}),
+            envelope("three", 3, {"state": "MATCH_STARTED"}, game_mode="COMPETITIVE"),
+        ]
+
+        result = self.compare_replays(before, after)
+        self.assertEqual(
+            result["changed_field_counts"],
+            {"game_mode": 1, "payload": 1, "sequence": 1},
+        )
+
+    def test_changed_field_counts_are_empty_when_no_events_changed(self):
+        result = self.compare_replays([envelope("same", 1)], [envelope("same", 1)])
+        self.assertEqual(result["changed_field_counts"], {})
+
     def test_nested_object_key_order_does_not_create_false_change(self):
         before = [envelope("stable", 1, {"alpha": 1, "beta": 2})]
         after = [envelope("stable", 1, {"beta": 2, "alpha": 1})]
