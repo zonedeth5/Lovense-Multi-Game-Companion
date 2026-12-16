@@ -1931,3 +1931,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture disposition:** exact built-in comparator scalar validation plus exact concrete nested record types is the minimal design under the current no-subclass-compatibility assumption. Immutable validated snapshot remains the stronger alternative if hostile mutation/concurrency or subclass compatibility is in scope. No new service, layer, dependency, or sorting mechanism justified.
 - **Evidence:** STATIC_REVIEW + DERIVATION; prior stateful attribute-read analogue is SIMULATION, not repository execution.
 - **Measured overhead:** runtime, latency, CPU, memory, I/O, allocation, and benchmark NOT_MEASURED. No optimization claim. F8/F9 excluded.
+
+
+### Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7 architecture and authorization audit
+
+- Static source review identifies a missing exact comparator-domain guard on EvidenceReference.status and nested record `isinstance` checks that permit subclass-controlled field reads during later evaluator revalidation/sorting.
+- Minimal candidate under the certified narrow threat model: exact built-in status scalar and exact concrete nested record types at composition and evaluator revalidation. A private immutable snapshot is a larger alternative only if hostile same-process mutation/concurrency or subclass-compatible callers are required.
+- No additional layer, service, dependency, sorting middleware, or snapshot component is authorized or justified by this preflight. No source/test change was made.
+- Evidence: STATIC_REVIEW; source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- Authorization: existing task pointer defines F1–F6; F7 source/test extension is not explicitly approved. OW2-BLK-007 USER_DECISION_PENDING.
+- Runtime, latency, memory, CPU, I/O, allocation, and benchmark overhead NOT_MEASURED.
