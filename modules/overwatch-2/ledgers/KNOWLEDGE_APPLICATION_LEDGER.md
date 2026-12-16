@@ -548,3 +548,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Findings:** global predicate omission; missing predicate-to-evidence result traceability; caller-controlled policy/inventory substitution; timezone-naive timestamp acceptance; malformed UNKNOWN evidence_ref path; weak substitution test.
 - **Limits:** no asset use, evidence-truth validation, rights determination, empirical transfer, training, production, or authorization. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 is NOT_PROMOTED.
 - **Search scope:** no new external literature search; the review reused the Stage 2–8 source and design record.
+
+
+### Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1 — NO_NEW_CLAIM
+
+- **Scope:** Stage 1 repository-state extraction and remediation acceptance planning for TASK-OW2-SRC-005-RM-001. Reviewed exact current Stage 3/8/9 artifact identities, canonical adapter/test blobs, blocker register, queue, handoff, and governance pointers. No new external source or scientific claim was established.
+- **Current-code drift:** The current adapter/test blobs differ from the blobs reviewed by the Stage 9 report. F4/F5 appear mitigated in the newer source; F1–F3 remain; F6 is partially mitigated by newer digest tests; F7 identifies unsupported caller-supplied evidence-status semantics. These are repository observations, not independently executed results.
+- **Evidence class:** OBSERVATION + DERIVATION; no new external literature search and no empirical validation.
+- **Disposition:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED; no new adaptation promoted.
