@@ -34,8 +34,8 @@ class TypedEnvelopeContractTests(unittest.TestCase):
             required_component_ids=frozenset({"annotation", "image"}),
             required_predicate_names=frozenset({"license", "authority"}),
         )
-        evidence_a = m.EvidenceReference("ev-a", "source-a", "rev-3", "2026-12-16T00:00:00Z")
-        evidence_b = m.EvidenceReference("ev-b", "source-b", "rev-2", "2026-12-16T00:01:00Z")
+        evidence_a = m.EvidenceReference("ev-a", "source-a", "rev-3", "2026-12-16T00:00:00Z", "CURRENT")
+        evidence_b = m.EvidenceReference("ev-b", "source-b", "rev-2", "2026-12-16T00:01:00Z", "CURRENT")
         components = (
             m.ComponentRecord("annotation", (
                 m.PredicateRecord("license", "T", evidence_ref=evidence_a),
@@ -155,7 +155,7 @@ class TypedEnvelopeContractTests(unittest.TestCase):
         m = self.require_adapter()
         policy, request = self.valid_fixture()
         c = request.components[0]
-        duplicate = m.EvidenceReference("ev-a", "other-source", "rev-9", "2026-12-16T00:03:00Z")
+        duplicate = m.EvidenceReference("ev-a", "other-source", "rev-9", "2026-12-16T00:03:00Z", "CURRENT")
         bad_p = m.replace(c.predicates[1], evidence_ref=duplicate)
         bad_c = m.replace(c, predicates=(c.predicates[0], bad_p))
         bad = m.replace(request, components=(bad_c, request.components[1]))
@@ -180,6 +180,70 @@ class TypedEnvelopeContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.PredicateRecord("license", ["T"])
 
+
+
+    def test_evidence_reference_has_explicit_status_field(self):
+        import inspect
+        self.assertIn("status", inspect.signature(self.adapter.EvidenceReference).parameters)
+
+    def test_evidence_timestamp_requires_timezone(self):
+        m = self.require_adapter()
+        with self.assertRaises(ValueError):
+            m.EvidenceReference("naive", "source", "rev", "2026-12-16T00:00:00")
+
+    def test_evidence_observed_after_evaluation_is_rejected(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        future = m.EvidenceReference("future", "source-future", "rev-future",
+                                     "2026-12-16T00:03:00Z", "CURRENT")
+        component = request.components[0]
+        changed_predicate = m.replace(component.predicates[0], evidence_ref=future)
+        changed_component = m.replace(component, predicates=(changed_predicate, component.predicates[1]))
+        changed_request = m.replace(request, components=(changed_component, request.components[1]))
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope(changed_request, policy)
+
+    def test_component_inventory_rejects_unlisted_extra_component(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        extra = m.ComponentRecord("extra", request.components[0].predicates)
+        changed = m.replace(request, components=request.components + (extra,))
+        with self.assertRaises(ValueError):
+            m.evaluate_envelope(changed, policy)
+
+    def test_result_exposes_binding_digest(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        result = m.evaluate_envelope(request, policy)
+        self.assertEqual(len(result.evaluation_digest), 64)
+
+    def test_binding_digest_changes_for_revision_purpose_component_and_evidence_revision(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        base = m.evaluate_envelope(request, policy)
+        revision = m.evaluate_envelope(m.replace(request, asset_revision="sha256:other"), policy)
+        purpose_policy = m.replace(policy, supported_purpose_ids=frozenset({"research", "research-alt"}))
+        purpose_request = m.replace(request, purpose_id="research-alt")
+        purpose = m.evaluate_envelope(purpose_request, purpose_policy)
+        extra = m.ComponentRecord("extra", request.components[0].predicates)
+        expanded_policy = m.replace(policy, required_component_ids=frozenset({"annotation", "image", "extra"}))
+        expanded_request = m.replace(request, components=request.components + (extra,))
+        component = m.evaluate_envelope(expanded_request, expanded_policy)
+        original_ref = request.components[0].predicates[0].evidence_ref
+        changed_ref = m.replace(original_ref, evidence_id="ev-a2", source_revision="rev-99")
+        original_component = request.components[0]
+        changed_predicate = m.replace(original_component.predicates[0], evidence_ref=changed_ref)
+        changed_component = m.replace(original_component, predicates=(changed_predicate, original_component.predicates[1]))
+        changed_request = m.replace(request, components=(changed_component, request.components[1]))
+        evidence = m.evaluate_envelope(changed_request, policy)
+        for other in (revision, purpose, component, evidence):
+            self.assertNotEqual(base.evaluation_digest, other.evaluation_digest)
+
+    def test_revoked_evidence_cannot_support_true_or_false(self):
+        m = self.require_adapter()
+        revoked = m.EvidenceReference("revoked", "source", "rev", "2026-12-16T00:00:00Z", "REVOKED")
+        with self.assertRaises(ValueError):
+            m.PredicateRecord("license", "T", evidence_ref=revoked)
 
 if __name__ == "__main__":
     unittest.main()
