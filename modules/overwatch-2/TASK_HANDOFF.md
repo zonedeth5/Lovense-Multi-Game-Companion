@@ -2000,3 +2000,18 @@ User selects the remediation approach. After selection, write the short design d
 
 ### Next
 Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertainty, and non-promotion status for these recommendations. Do not implement.
+
+## Run 4 / Global Cycle 139 / Overwatch Module Cycle 138 / Turn 1 — Stage 7 claim certification
+
+### Certification result
+- Appended Run 4 Stage 7 certification addendum to existing Stage 7 report (preserved prior Run 3 history): `research/OW2-SRC-005-REMEDIATION-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`, blob `95373868a5243f732ea9e417718c2fe24790ea68`, commit `291ac8fe76512d77a3d5e03d79b39375c168d4c2`.
+- F12: bounded Python datetime overflow finding certified; ValueError recommendation not implemented/tested/approved.
+- F13: UTC sort/digest versus raw returned timestamp distinction and missing combined adversarial regression certified.
+- F14: CPython 3.12 is sole observed CI baseline; formal support policy remains undeclared.
+- F15: Stage 4 exact checkout and file lineage corrected/certified. Re-read job logs: 40 v1 tests PASS; 26 v2 tests PASS; compile command executed; CPython 3.12.16. Historical evidence applies only to commit `fc5ff52a706305846ca59a60bae8c71971c3d64b`, not current blobs.
+- F16: conditional scope clarification; public result codec deferred absent a concrete cross-boundary requirement.
+
+### Evidence, promotion, and limits
+- Stage 7 certifies bounded provenance/evidence labels only. No claim of current code correctness, formal support range, cross-version behavior, rights, evidence truth/freshness, authorization, production, or live use.
+- No new scientific claim, no promotion, no source/test edits, no repository tests/compile/new CI. Four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+- **Next:** Run 4 / Stage 8 — review one smallest additive documentation/test-plan adaptation only; no source/test implementation.
