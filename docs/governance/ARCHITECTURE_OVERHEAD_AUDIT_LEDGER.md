@@ -1427,6 +1427,6 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Decision semantics:** only explicit SELF_CONFIRMED recipient scope yields OFFLINE_CANDIDATE; OTHER is EXCLUDED; UNKNOWN abstains. All returned records carry LIVE_DISABLED. This is not truth validation or output authorization.
 - **Privacy:** result shape contains event ID/type, disposition, policy status, reason, and evidence reference only; no player identity or raw payload fields are copied.
 - **Runtime path delta:** zero additional runtime hops; no production path active.
-- **Verification:** 12 focused synthetic tests PASS in a reconstructed local harness; exact-commit GitHub Actions run 49742568283 was observed IN_PROGRESS; final CI status pending.
+- **Verification:** Exact-commit GitHub Actions run 49742568283 SUCCESS on 2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58: 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile all PASS. Focused local subset 12/12 PASS.
 - **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
 - **Decision:** retain as a module-local pure classifier; no shared-core extraction or extra service boundary justified. Exact GEP payload mapping and publisher permission remain unresolved and outside this slice.
