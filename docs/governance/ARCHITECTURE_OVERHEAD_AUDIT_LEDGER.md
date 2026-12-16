@@ -1742,3 +1742,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Expected algorithmic structure:** both cases exercise existing canonicalization paths; no complexity change is proposed. Runtime, latency, memory, CI duration, and compute overhead NOT_MEASURED.
 - **Safety/coupling:** v1 remains untouched; all four trust gates U; authorization NOT_EVALUATED; F3 remains EXTERNALLY_BLOCKED.
 - **Disposition:** one additive F13 test-contract proposal recorded; design approval pending; no implementation or tests run.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 architecture-overhead audit
+
+- **Scope:** User-approval reconciliation for the isolated MatchingGraphInputBoundary synthetic oracle plan.
+- **Static result:** No runtime component, dependency, provider, network, bridge, device, or production path was changed or added. The approved plan remains an isolated standard-library experiment with immutable normalized graph input and separate MC/MT/LC solvers.
+- **Coupling/overhead:** No new architectural hop or production coupling identified from the plan. Runtime, latency, memory, CI duration, and compute overhead NOT_MEASURED; no benchmark run.
+- **Safety/evidence:** Synthetic-only plan approval; no live game/provider/account/network, bridge, device, actuation, real/private data, or rights inference.
+- **Disposition:** Static/documentary reconciliation only; no architecture adaptation or source/test change.
