@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 4
-  cycle: 133
-  turn: "1"
-  current_step: "Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 governance/state extraction complete; canonical F7/F8/F9 and supplemental findings reconciled; strict conservative v2.1 approach proposed; awaiting user approach selection; no source edits"
-  status: "STAGE_1_PREFLIGHT_COMPLETE_APPROACH_SELECTION_PENDING; DESIGN_AND_PLAN_NOT_YET_WRITTEN_OR_APPROVED; NO_SOURCE_CHANGES; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+  cycle: 136
+  turn: "2"
+  current_step: "Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — Stage 4 timestamp/evidence closure reconciled from the canonical parallel report; targeted CI run 49746523657 independently verified; duplicate source/report work avoided"
+  status: "STAGE_4_COMPLETE; TARGETED_CI_GREEN; PARALLEL_COMPLETION_RECONCILED; NO_SOURCE_CHANGES_BY_THIS_WORKER; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,17 +28,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 1
-    current_stage_title: "Stage 1 — state extraction complete; remediation approach selection and approval-gated design/plan pending"
-    stage_status: "STAGE_1_PREFLIGHT_COMPLETE_APPROACH_SELECTION_PENDING; F7_F8_F9_AND_SUPPLEMENTAL_FINDINGS_RECONCILED; NO_SOURCE_EDITS; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
-    stage_position: "1 of 9"
+    current_stage: 4
+    current_stage_title: "Stage 4 — timestamp grammar, mixed-status, duplicate-reference, and digest/result review"
+    stage_status: "STAGE_4_COMPLETE; TARGETED_CI_GREEN; 26_V2_TESTS; 40_V1_TESTS; V1_BYTE_IDENTICAL; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 1
-    next_stage_title: "Stage 1 continuation — after user selects the approach, write a short design document and request approval before the implementation plan"
+    next_stage: 5
+    next_stage_title: "Stage 5 — review serialization/reconstruction boundaries, cross-version digest reproducibility, and schema invariants"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 1 preflight complete; approach selection pending; proposed strict conservative v2.1 additive hardening; F7 output ordering, F8 evidence status, F9 timestamp canonicalization; supplemental future timestamps, schema digest version, component test coverage, same-process boundary; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 4 complete for offline synthetic timestamp/evidence review; targeted CI 49746523657 SUCCESS; v2 source/test blobs 046a706912767f5bad628d751d6f1f08fc87404f/961566e372d007b77b8ffc5ec7dc0366cb52db8f; v1 four source/test blobs unchanged; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -587,12 +587,12 @@ yaml_persistence_state_footer:
     fortnite_cycle92_turn1: "FTNZB-FEAT-002.b design draft blob c58f6d16ddb9ac3a24066cc4a74092ece6f58f0b; FTNZB-LIT-005 blob 3a5c1ef3a324932ccf46d37d5fc966d02c659077; source register ab60edefc3e21911e2515e38b96e6cca39511013; checklist audit 73 rows / 41 checked / 32 unchecked / zero structural errors; queue 917cf2e3cc25fdef8e28d8ebe649b28a0cac2d4e; handoff 2c108330f5f4fb9d203d9019841b0528265a06ed; architecture audit 83d56491e7e0451d0dded44f7651a895cf79b9a7; module governance bf14431b0db019bcac8ab2a082825d15b1bbb9c7; rights UNKNOWN/DEFERRED; implementation/tests NOT_RUN."
   next_turn:
     run: 4
-    cycle: 133
+    cycle: 137
     turn: "1"
     task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
-    title: "Stage 1 — reconcile canonical F7/F8/F9 and supplemental findings; prepare an approval-gated tests-first remediation plan."
-    status: "READY_AFTER_NEW_RUN_AND_TASK_RECONCILIATION"
-    constraint: "Preserve v1 unchanged; synthetic/offline only; no source edits until the required plan approval; keep F3 externally blocked, all trust gates U, and authorization NOT_EVALUATED."
+    title: "Stage 5 — review serialization/reconstruction boundaries, cross-version digest reproducibility, and schema invariants."
+    status: "READY_AFTER_STAGE4_CLOSURE_RECONCILIATION"
+    constraint: "Preserve v1 unchanged; synthetic/offline only; no live game, provider, account, network, bridge, device, or actuation; keep F3 externally blocked, all trust gates U, and authorization NOT_EVALUATED."
 
 
 
@@ -6922,3 +6922,43 @@ run_4_global_cycle_135_turn_1:
   authorization: NOT_EVALUATED
   F3: EXTERNALLY_BLOCKED
   next_action: USER_REVIEWS_AND_APPROVES_DESIGN_RECORD
+
+run_4_global_cycle_136_turn_2:
+  task: "TASK-OW2-SRC-005-REMEDIATION-001"
+  stage: "4 of 9 — timestamp grammar, mixed-status, duplicate-reference, and digest/result review"
+  status: "STAGE_4_COMPLETE; TARGETED_CI_GREEN; PARALLEL_COMPLETION_RECONCILED"
+  branch: "community-development"
+  branch_head_before_footer: "bd745941cb440f34ccc84054be7221f3ae7d5736"
+  sign_in: "SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE4-ADVERSARIAL-001"
+  sign_in_counter_correction: "Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2; original opening row recorded turn 1 and was corrected append-only"
+  sign_in_register_blob: "5b658ea94c759c9e0313d39bc30927a136ea7a85"
+  artifacts:
+    stage4_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-TIMESTAMP-EVIDENCE-CLOSURE-2026-12-16.md@6529f356d7009e8cba52ba531106352eb3150e8a"
+    v2_source_blob: "046a706912767f5bad628d751d6f1f08fc87404f"
+    v2_test_blob: "961566e372d007b77b8ffc5ec7dc0366cb52db8f"
+    stage4_red_ci_run: "49746402705"
+    stage4_green_ci_run: "49746523657"
+    stage4_green_ci_status: "COMPLETED / SUCCESS; 40 v1 tests; 26 v2 tests; compile step completed"
+    v1_primitive_source_blob: "10ec495200a62c0a2fb7357b008810ecfceb5ed3"
+    v1_typed_envelope_source_blob: "ad9c5583e9271ec6beb15ad5a02b279a2d253017"
+    v1_primitive_tests_blob: "bb00d58a22de9966c27b2c98e14bf3401fc25165"
+    v1_typed_envelope_tests_blob: "9615c34e30a5384f88ad08e41ac8657f1c302e61"
+    handoff_blob: "6f2d8189d4cfab00463dd10fb30d581677457dff"
+    queue_blob: "269afde5a7759521b0eaf16adb094eea5351ddbc"
+    pointer_blob: "71eefe90e8e07d5252587ebda53ae5bfa25295d0"
+    checklist_blob: "f5b6332e29bb152725075e64b63bd2a52968518a"
+    architecture_audit_blob: "99ee360a4a5b455bdbdd2d99d2b7a28fc5a5feac"
+    process_ledger_blob: "c997b4f86d415b0788d46c790a5cc6138b175393"
+    knowledge_ledger_blob: "9ad27dab2afd41301d1fb43bb800a0a8d4defff2"
+  completion_origin: "Canonical Stage 4 report and code/tests were persisted by concurrent same-module work; this worker reconciled state and independently verified the green CI job logs; no duplicate source/test edits"
+  claim: "NO_NEW_CLAIM"
+  process_adaptation: "NO_NEW_PROCESS_ADAPTATION"
+  checklist_delta: "Append-only execution record; no checkbox toggled; recursive audit not run"
+  timestamp_profile: "STRICT_RFC3339_LIKE; MICROSECOND_MAX"
+  duplicate_evidence_policy: "PRESERVE; MULTIPLICITY_DIGEST_BOUND; NO_SILENT_DEDUP"
+  trust_gates: "U"
+  authorization: "NOT_EVALUATED"
+  F3: "EXTERNALLY_BLOCKED"
+  live_game_or_device_testing: "NOT_AUTHORIZED"
+  next_action: "Stage 5 serialization/reconstruction, cross-version digest reproducibility, and schema-invariant review"
+
