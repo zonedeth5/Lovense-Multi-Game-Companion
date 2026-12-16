@@ -1,0 +1,72 @@
+OW2-SRC-005 Stage 4 — raw synthetic verification
+Date: 2026-12-16
+Environment: Python 3.13.5 / linux
+Working directory: /mnt/data/ow2_src005_stage4
+Source files:
+  asset_eligibility_oracle.py SHA256 6f4fb45c4b26f7d9a6fa45d7e279eb6e0a12e53b268b1e46978973f26a95fcc1
+  test_asset_eligibility_oracle.py SHA256 4a64e43b9ad312aaa086a2f593af19a30ba3d9e14a4f00f372c2cfe1fadee047
+
+Command 1:
+  /opt/pyvenv/bin/python -m unittest -v test_asset_eligibility_oracle
+Exit code: 0
+
+--- stdout ---
+(empty)
+--- stderr (captured verbatim) ---
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_any_false_vetoes_even_when_other_predicates_are_unknown (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_any_false_vetoes_even_when_other_predicates_are_unknown) ... ok
+test_empty_conjunction_is_rejected (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_empty_conjunction_is_rejected) ... ok
+test_exhaustive_seven_predicate_truth_space (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_exhaustive_seven_predicate_truth_space) ... ok
+test_false_unknown_and_true_remain_distinguishable_in_report (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_false_unknown_and_true_remain_distinguishable_in_report) ... ok
+test_input_order_does_not_change_aggregate (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_input_order_does_not_change_aggregate) ... ok
+test_invalid_truth_value_is_rejected (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_invalid_truth_value_is_rejected) ... ok
+test_justified_not_applicable_maps_to_true (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_justified_not_applicable_maps_to_true) ... ok
+test_missing_predicate_is_unknown_not_true (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_missing_predicate_is_unknown_not_true) ... ok
+test_misspelled_or_unexpected_predicate_is_rejected (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_misspelled_or_unexpected_predicate_is_rejected) ... ok
+test_no_permission_claim_for_all_true (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_no_permission_claim_for_all_true) ... ok
+test_not_applicable_resolver_requires_explicit_flag (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_not_applicable_resolver_requires_explicit_flag) ... ok
+test_only_all_true_returns_predicate_gate_pass (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_only_all_true_returns_predicate_gate_pass) ... ok
+test_unjustified_not_applicable_remains_unknown (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_unjustified_not_applicable_remains_unknown) ... ok
+test_unknown_never_becomes_true (test_asset_eligibility_oracle.AssetEligibilityOracleTests.test_unknown_never_becomes_true) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.008s
+
+OK
+
+--- end command 1 ---
+
+Command 2:
+  /opt/pyvenv/bin/python -m py_compile asset_eligibility_oracle.py test_asset_eligibility_oracle.py
+Exit code: 0
+--- stdout ---
+(empty)
+--- stderr (captured verbatim) ---
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+--- end command 2 ---
+
+Interpretation:
+  Unit tests: 14 run, 14 passed, 0 failed, 0 errors.
+  Exhaustive predicate vectors asserted: 3^7 = 2187.
+  py_compile: PASS.
+  The spreadsheet runtime warmup traceback in stderr is an unrelated environment-startup warning;
+  both requested commands returned exit code 0. It is preserved here rather than suppressed.
+  No real asset, dataset, model, media, private data, platform, game, bridge, or device was accessed.
