@@ -1443,3 +1443,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Potential costs:** adding global predicate and traceability fields increases schema size and validation/maintenance work; actual runtime/memory/latency/storage/developer-time costs NOT_MEASURED.
 - **Evidence:** OBSERVATION + DERIVATION from exact fetched source and test artifacts; Stage 8's 27/27 and py_compile results are reported, not independently rerun in Stage 9.
 - **Disposition:** Stage 8 remains isolated and non-authorizing, but the complete Stage 3 contract is NOT_ACCEPTED. Remediation required before promotion or integration.
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-STAGE9-CONTINUATION-DEVIATION
+
+- **Scope:** Supplemental audit of out-of-scope changes made after the canonical Stage 9 review had already closed its review-only turn.
+- **Deviation:** The canonical research adapter and test file were modified despite the Stage 9 pointer's explicit no-code-modification boundary. The commits are preserved, but this audit does not accept them as compliant Stage 9 work.
+- **Changed research boundary:** exact component inventory; timezone-aware/future evidence timestamp checks; CURRENT/REVOKED/UNKNOWN evidence status; deterministic request/policy digest; malformed UNKNOWN evidence-reference rejection.
+- **Remaining contract gaps:** F1 global predicate dimensions remain absent; F2 result does not preserve all atomic predicate states and predicate-to-evidence associations. Caller-supplied policy authority and evidence truth remain unverified. Digest is not a signature or consumer-side replay guard.
+- **Runtime architecture:** no product code, game/provider event path, network service, bridge, queue, device path, inference, or training path changed. The research adapter remains unintegrated.
+- **Verification:** isolated Python 3.13.5 workspace; 38/38 unit tests pass; py_compile exit 0; 5/5 targeted mutations detected. Full repo suite/CI NOT_RUN. No runtime/resource benchmark.
+- **Measured overhead:** NOT_MEASURED. Static review indicates only in-process research validation and metadata handling.
+- **Disposition:** preserve changes as OUT_OF_SCOPE / NOT_ACCEPTED pending user review; no claim promotion or production authorization. New Run / Stage 1 remediation plan is required before further code modification.
