@@ -378,3 +378,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching oracle.
 - **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; constrains real/private assets, evidence truth, rights, training, transfer, redistribution, production, and permission claims; does not block synthetic schema remediation.
 - **Decision:** PROCEED_WITH_LIMITS for a plan-only Stage 1. No code modification or real-asset use.
+
+
+### Stage 2 research receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1; branch community-development.
+- **Research artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-ORTHOGONAL-CONCEPT-RESEARCH-2026-12-16.md`; blob `c2a9ad8d13d2e8a31edb8372b0a0cf704a5d4c06`; exact fetchback verified.
+- **Primary sources:** TUF Specification v1.0.37; in-toto Attestation Framework v1.2 and validation model; SLSA Provenance v1.1; Sigstore signing overview/threat model; CycloneDX Specification v1.7.
+- **Findings:** content integrity is not authenticity; authenticity is not authorization; attester identity is not source-owner authority; a signed inventory can be incomplete; freshness/rollback metadata does not prove continuing legal validity.
+- **Preflight status:** unchanged from Stage 1. OW2-BLK-001/002/004/005 NOT_RELEVANT; OW2-BLK-003 RESOLVED; OW2-BLK-006 remains an external evidence gate. PROCEED_WITH_LIMITS for research-only work.
+- **Decision:** no cryptographic mechanism or trust root selected; no code/tests/keys/manifest/network operation.
+- **Next:** Stage 3 mathematical decomposition.
