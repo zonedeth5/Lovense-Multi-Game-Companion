@@ -1624,3 +1624,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Claim disposition remains NO_NEW_SCIENTIFIC_CLAIM; existing OW2-KNOW-025 remains UNPROMOTED.
 - ADAPT-OW2-030 receives a Stage2 design-supplement only; it remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - No code/tests/assets/permissions changed. Stage 2 stays closed; next remains Stage 3 formal decomposition.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 update
+
+- **Status:** CLAIMED / STAGE_3_MATHEMATICAL_DECOMPOSITION_COMPLETE; parent TASK-OW2-SRC-005 remains OPEN.
+- **Owner/pointer:** Checklist Worker 03 / MOD-OW2; OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- **Stage 3 artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`; exact current-branch fetchback verified.
+- **Formal result:** five global predicates plus two per-component predicate types; for m components the domain record count is 5+2m. The result must preserve all atomic scope/state/applicability/N/A/evidence associations and independently reproduce the strong-Kleene aggregate.
+- **Trust separation:** policy authenticity, inventory authenticity, inventory completeness, subject binding, evidence truth/freshness, and operational authorization are separate. No host trust owner or authoritative inventory producer is identified; F3 remains externally blocked. Authorization remains NOT_EVALUATED.
+- **Stage 3 disposition:** design/derivation only; no code or tests changed/run; no assets or external runtime access.
+- **Finding status:** F1/F2 formalized but implementation/verification open; F3 external; F4/F5 exact-current-blob tests pending; F6 vacuous-test replacement pending.
+- **Claims/adaptation:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Next:** Stage 4 — deterministic synthetic verification of global/component schema, result traceability, trust-gate separation, and aggregation invariants. No real assets or product integration.
