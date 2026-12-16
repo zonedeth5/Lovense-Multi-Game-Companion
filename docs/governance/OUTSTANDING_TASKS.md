@@ -2385,3 +2385,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No tests, compile, CLI, CI, mutation probes, benchmark, or runtime. No source/test/schema/dependency/workflow/acceptance-checkbox changes. No promotion.
 - **Architecture:** no runtime component or pipeline hop; test cost and incremental detection NOT_MEASURED. Audit ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-008.
 - **Next:** dedicated blocker-processing turn; process exactly one eligible blocker and keep promotion-candidate processing separate.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 174 — Stage 2 complete
+
+- **Status:** CLAIMED / STAGE_2_COMPLETE_WITH_LIMITS / STAGE_3_NEXT. The parent task remains in progress; no checklist acceptance item was marked complete.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE2-ORTHOGONAL-RESEARCH-2026-12-16.md; commit 20544a7ec210e7b72d58a20c8ed2997a7b41e219.
+- **Effective counters:** Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1. Stage 1 counters are reconciled in its report/handoff; the earlier Stage 2 preflight counter label is superseded in the pointer registry.
+- **Research result:** event-time/processing-time separation; deterministic idempotent at-least-once chunk jobs; immutable worker outputs and append-only aggregate revisions; finite-source completeness from expected chunk/job manifests. Virtual PTS chunks and SQLite WAL remain candidates only.
+- **YouTube constraint:** MVP reference-only URLs/IDs; no scraping or audiovisual copies. Current Developer Policies require prior written YouTube approval for copying audiovisual content, restrict cross-owner API Data aggregation and derived metrics, and impose refresh/delete limits on non-authorized API Data. API-backed multi-owner discovery remains HOLD pending specific compliance review.
+- **Cross-loop state:** existing AI_workspace branches preserved; annotation agreement analyzer/tests are a candidate only (not freshly executed); no branches merged, no loop roster or vote.
+- **Evidence:** EXTERNAL FULL-TEXT RESEARCH + DEFINITION + DERIVATION + STATIC_REVIEW. No code, media, tests, compile, CI, benchmark or runtime. OW2-KNOW-033 / ADAPT-OW2-036 proposed and unpromoted.
+- **Architecture:** no canonical change; no measurements. 50 GB remains a planning objective.
+- **Next:** Run 7 / Global Cycle 175 / Overwatch Module Cycle 174 / Turn 1 — Stage 3 architecture synthesis and formal contract decomposition.
