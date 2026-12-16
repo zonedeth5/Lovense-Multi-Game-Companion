@@ -1430,3 +1430,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification:** Exact-commit GitHub Actions run 49742568283 SUCCESS on 2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58: 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile all PASS. Focused local subset 12/12 PASS.
 - **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
 - **Decision:** retain as a module-local pure classifier; no shared-core extraction or extra service boundary justified. Exact GEP payload mapping and publisher permission remain unresolved and outside this slice.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-C115-T1 — Aggregate-only roster minimization
+
+- **Scope:** TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 / OW2-FEAT-004.a; offline projection of aggregate player count only.
+- **Placement:** one pure module-local function at the normalized-envelope → feature projection boundary. No provider adapter, parser, persistence service, middleware, bridge, UI, or device hop added.
+- **Data minimization:** function accesses only `payload.player_count`; it does not iterate or inspect roster member collections. Output excludes all direct identifiers, team assignments, raw payload, event IDs, and timestamps.
+- **Failure semantics:** missing/null aggregate count remains UNKNOWN; malformed, boolean, or negative count abstains; no coercion or inferred value. Every outcome LIVE_DISABLED.
+- **Runtime path delta:** zero additional runtime hops; no production path active.
+- **Verification:** exact-commit GitHub Actions run 49743462477 was observed IN_PROGRESS at initial inspection; final test/compile result pending.
+- **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
+- **Decision:** retain as a module-local pure projector; no shared-core extraction or extra service boundary justified. Live roster collection remains excluded pending separate policy and publisher review.
