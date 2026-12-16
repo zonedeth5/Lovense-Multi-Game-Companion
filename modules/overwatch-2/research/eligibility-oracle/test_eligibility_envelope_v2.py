@@ -742,3 +742,147 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_predicate_input_rejects_evidence_reference_subclasses(self):
+        class EvidenceReferenceSubclass(m.EvidenceReference):
+            pass
+
+        ref = EvidenceReferenceSubclass(
+            evidence_id="subclass-evidence",
+            source_id="synthetic-source",
+            source_revision="r1",
+            observed_at=STAMP,
+            status="CURRENT",
+        )
+        with self.assertRaisesRegex(ValueError, "every evidence reference"):
+            m.PredicateInput(
+                predicate_name="nested-evidence-subclass",
+                state="T",
+                evidence_references=(ref,),
+            )
+
+    def test_component_input_rejects_predicate_input_subclasses(self):
+        class PredicateInputSubclass(m.PredicateInput):
+            pass
+
+        item = PredicateInputSubclass(
+            predicate_name="license_permission",
+            state="T",
+            evidence_references=(evidence("nested-predicate-subclass"),),
+        )
+        with self.assertRaisesRegex(ValueError, "component predicates"):
+            m.ComponentInput(
+                component_id="component-subclass",
+                predicates=(item, predicate("grantor_authority", key="ordinary")),
+            )
+
+    def test_envelope_request_rejects_nested_predicate_and_component_subclasses(self):
+        class PredicateInputSubclass(m.PredicateInput):
+            pass
+
+        class ComponentInputSubclass(m.ComponentInput):
+            pass
+
+        request = fixture()
+        predicate_subclass = PredicateInputSubclass(
+            predicate_name="asset_identity",
+            state="T",
+            evidence_references=(evidence("request-predicate-subclass"),),
+        )
+        with self.assertRaisesRegex(ValueError, "global_predicates"):
+            m.EnvelopeRequest(
+                asset_id=request.asset_id,
+                asset_revision=request.asset_revision,
+                purpose_id=request.purpose_id,
+                global_predicates=(predicate_subclass,) + request.global_predicates[1:],
+                components=request.components,
+                evaluated_at=request.evaluated_at,
+            )
+
+        component_subclass = ComponentInputSubclass(
+            component_id="component-subclass",
+            predicates=request.components[0].predicates,
+        )
+        with self.assertRaisesRegex(ValueError, "components"):
+            m.EnvelopeRequest(
+                asset_id=request.asset_id,
+                asset_revision=request.asset_revision,
+                purpose_id=request.purpose_id,
+                global_predicates=request.global_predicates,
+                components=(component_subclass, request.components[1]),
+                evaluated_at=request.evaluated_at,
+            )
+
+    def test_evaluator_revalidates_exact_nested_record_types_after_frozen_bypass(self):
+        class PredicateInputSubclass(m.PredicateInput):
+            pass
+
+        class ComponentInputSubclass(m.ComponentInput):
+            pass
+
+        request = fixture()
+        predicate_subclass = PredicateInputSubclass(
+            predicate_name="asset_identity",
+            state="T",
+            evidence_references=(evidence("evaluator-predicate-subclass"),),
+        )
+        object.__setattr__(
+            request,
+            "global_predicates",
+            (predicate_subclass,) + request.global_predicates[1:],
+        )
+        with self.assertRaisesRegex(ValueError, "global_predicates"):
+            m.evaluate_envelope_v2(request)
+
+        request = fixture()
+        component_subclass = ComponentInputSubclass(
+            component_id="component-subclass",
+            predicates=request.components[0].predicates,
+        )
+        object.__setattr__(
+            request,
+            "components",
+            (component_subclass, request.components[1]),
+        )
+        with self.assertRaisesRegex(ValueError, "components"):
+            m.evaluate_envelope_v2(request)
+
+    def test_stateful_evidence_reference_subclass_is_rejected_before_sort_key_read(self):
+        class NonTotalOrderStr(str):
+            def __lt__(self, other):
+                raise RuntimeError("caller-controlled comparator reached canonical sort")
+
+            __hash__ = str.__hash__
+
+        class StatefulEvidenceReference(m.EvidenceReference):
+            def __init__(self, evidence_id, source_id, source_revision, observed_at, status):
+                object.__setattr__(self, "_evidence_id_reads", 0)
+                super().__init__(evidence_id, source_id, source_revision, observed_at, status)
+
+            def __getattribute__(self, name):
+                if name == "evidence_id":
+                    reads = object.__getattribute__(self, "_evidence_id_reads")
+                    object.__setattr__(self, "_evidence_id_reads", reads + 1)
+                    if reads >= 2:
+                        return NonTotalOrderStr("stateful-evidence")
+                return object.__getattribute__(self, name)
+
+        request = fixture()
+        stateful = StatefulEvidenceReference(
+            "stateful-evidence",
+            "synthetic-source",
+            "r1",
+            STAMP,
+            "CURRENT",
+        )
+        # Bypass the frozen record once to model an already-composed hostile graph.
+        # The evaluator must reject the concrete nested type before a later sort-key read.
+        first = request.global_predicates[0]
+        object.__setattr__(
+            first,
+            "evidence_references",
+            (evidence("ordinary-before-stateful"), stateful),
+        )
+        with self.assertRaisesRegex(ValueError, "every evidence reference"):
+            m.evaluate_envelope_v2(request)
