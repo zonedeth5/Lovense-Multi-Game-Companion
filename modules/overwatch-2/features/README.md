@@ -211,3 +211,23 @@ produce no intent.
 Every batch and intent remains `LIVE_DISABLED` / `PROPOSED_OFFLINE_ONLY`.
 This component does not connect to Lovense, send commands, or actuate hardware.
 It is an abstract mapping layer only; live output remains out of scope.
+
+
+## Deterministic offline intent queue simulator
+
+`intent_queue_simulator.py` simulates FIFO admission and abstract intent
+execution on logical ticks. Input intents must already be ordered by strictly
+increasing `timeline_order`. Repeated event IDs with identical semantic
+intent fields are ignored after their first accepted occurrence; conflicting
+reuse rejects the batch. Pending queue capacity is configurable and bounded
+(1–1,000). A configurable non-negative cooldown separates simulated execution
+ticks; zero permits multiple intents at one logical tick.
+
+The trace records `SIMULATED_EXECUTION`, `DUPLICATE_IGNORED`, and
+`QUEUE_OVERFLOW` outcomes, with logical ticks only. It does not sleep, use
+wall-clock scheduling, or invoke any bridge, network transport, or device.
+Only `APPLIED` batches marked `LIVE_DISABLED` and intents marked
+`PROPOSED_OFFLINE_ONLY` are accepted. This is a deterministic test harness,
+not a hardware scheduler or an authorization for live output.
+
+Test with `python -m unittest discover -s features/tests -p "test_*.py" -v`.
