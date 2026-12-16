@@ -73,3 +73,10 @@ Command: python -S -m py_compile eligibility_oracle.py eligibility_envelope.py t
 Exit code: 0
 STDOUT: empty
 STDERR: empty
+
+
+Repository-record qualification:
+- This file is a normalized transcript of the captured test output, not a byte-identical copy of the local capture.
+- Local captured transcript Git-blob SHA-1 (including compile result): 8750e7a24369afcd06cbf6d7349a8967e3c2271a.
+- The test source file and adapter/primitive copies used locally were independently checked against the current repository Git blob identities.
+- First draft run had one fixture-construction ERROR because a changed evidence reference reused an ID with different contents; the fixture was corrected to use a distinct evidence ID. The final run above had zero errors and five expected assertion failures.
