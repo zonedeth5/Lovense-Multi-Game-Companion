@@ -2409,3 +2409,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Filtered outcome:** no direct code or dataset reuse; one metadata-first selective-acquisition candidate retained for independent evaluation on an authorized corpus. No throughput evidence or data-use approval. OW2-BLK-006 remains active.
 - **No code/media/tests/benchmark/runtime execution.** No fork/merge/vote or canonical change.
 - **Next:** Run 7 / Global Cycle 176 / Overwatch Module Cycle 175 / Turn 1 — inspect the next three repositories for download acceleration/resumable transfer/selective acquisition/clip extraction only.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 176 — Stage 3 repository inspection batch 2
+
+- **Status:** CLAIMED / STAGE_3_IN_PROGRESS_WITH_LIMITS; parent task remains open; no checklist acceptance item closed.
+- **Scope:** exactly three additional public repositories inspected: aria2/aria2, FFmpeg/FFmpeg and Breakthrough/PySceneDetect.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-BATCH2-2026-12-16.md; community-development commit dcea64f5370634efbe9a2689b3f7ee5c089557cb; report blob d3a602ad4263b11401b8ad21d599472782e5a533.
+- **Source register:** OW2-SRC-091..093; commit d06d711218ebf4dfce66b2f083f1e38797652bd6.
+- **Filtered outcome:** aria2 resumable/multi-connection transfer retained as an authorized-source benchmark candidate; FFmpeg single-pass segment muxer + stream-copy retained as an authorized-local-fixture benchmark candidate; PySceneDetect rejected for current speed/data-yield scope because inspected split path invokes FFmpeg per scene and defaults to re-encoding.
+- **Prior candidate:** metadata-first selective acquisition from Stage 3 batch 1 remains unbenchmarked.
+- **No adoption or execution:** no code/data reuse, dependency, pipeline/source/test/schema/worker/queue/chunk change, media/API data, tests, compile, CI, benchmark or runtime. No fork/merge/vote or promotion. Throughput, extraction speed and storage metrics NOT_MEASURED.
+- **Safety:** OW2-BLK-006 active; rights UNKNOWN / DEFERRED; no media-byte acquisition or real-data/production/live inference.
+- **Next:** Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1 — inspect exactly three further repositories for download acceleration, fast clip extraction or immediate structured gameplay data only.
