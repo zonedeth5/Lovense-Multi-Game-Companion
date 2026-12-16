@@ -1670,3 +1670,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification:** Stage 8 report records CI run `49741151936` with 40 v1 + 11 v2 tests and compile pass. No tests or CI were rerun in this Stage 9 review.
 - **Evidence class:** STATIC_REVIEW + DERIVATION; not empirical/live evidence.
 - **Disposition:** Stage 9 review complete; acceptance not passed pending F7/F8 remediation and F9 contract decision. F3 remains externally blocked; trust gates U; authorization NOT_EVALUATED.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE9-RECONCILIATION-005
+
+- **Scope:** Reconcile canonical Stage 9 adversarial review with a supplemental duplicate-path static review; no source or test changes.
+- **Canonical findings:** F7 output ordering, F8 evidence-reference status semantics, F9 timestamp canonicalization; canonical report blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`.
+- **Supplemental candidates:** future-dated evidence acceptance; REVOKED evidence can support T/F; schema/baseline version absent from digest; direct component-level malformed inventory tests absent despite source guards; same-process Python module monkeypatchability means the adapter is not a sandbox/security boundary. Supplemental report blob `0286d43878356715a9da939eca6d9e8295f7187a`.
+- **Complexity:** Canonical result sorting, if adopted, is O(P log P) for P predicate evaluations. Timestamp normalization adds O(P+R) parsing/serialization work. Runtime/latency/memory/compute overhead NOT_MEASURED.
+- **Disposition:** Stage 9 review is complete, but acceptance remains NOT_PASSED. No new dependency/runtime integration; F3 remains external; trust states U; authorization NOT_EVALUATED.
+- **Evidence class:** STATIC_REVIEW + DERIVATION. Stage 8 CI observations inherited only; no tests rerun.
