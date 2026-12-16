@@ -1,0 +1,30 @@
+name: Overwatch 2 matching graph boundary tests
+
+on:
+  push:
+    branches:
+      - ow2-matching-graph-input-boundary
+    paths:
+      - "modules/overwatch-2/experiments/**"
+      - ".github/workflows/ow2-matching-graph-input-boundary.yml"
+  pull_request:
+    paths:
+      - "modules/overwatch-2/experiments/**"
+      - ".github/workflows/ow2-matching-graph-boundary.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-matching-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run isolated synthetic matching tests
+        working-directory: modules/overwatch-2/experiments
+        run: python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py
