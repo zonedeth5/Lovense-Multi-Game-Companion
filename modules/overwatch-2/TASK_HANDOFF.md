@@ -2153,3 +2153,13 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Recommended fix:** Strict built-in string validation (`type(value) is str`) at the shared text boundary, plus a test proving a custom `str` subclass component ID is rejected. Compatibility-preserving coercion is a weaker alternative; no subclass compatibility requirement was found.
 - **Stage 3 disposition:** COMPLETE_WITH_LIMITS; F7 not closed. No source/test changes. The previous report conclusion that Python string comparison is total over all accepted inputs is narrowed by this addendum.
 - **Next:** Stage 4 test-first implementation is blocked until an authorized repository execution environment is available. Do not write production code before a focused regression test can be run RED; do not mark F7 accepted without exact-revision focused/full suite and compile evidence. No live-game/provider/account/device activity.
+
+
+### Stage 3 adversarial correction — F7 remains open
+
+- **Supersedes:** the preceding Stage 3 statement that current Python string/tuple comparison is a fixed total order over all accepted key values.
+- **New evidence:** latest Stage 3 report blob ff3744fafa7a2ebcc7ab9f3352026f506b764204 adds an isolated adversarial reproduction. The validator uses isinstance(value, str), so str subclasses with overridden __lt__ are accepted; component_id flows into the sort key. The reproduced sorted order changes when the input order is reversed.
+- **Corrected disposition:** key uniqueness remains DERIVED under current validation; comparator totality is NOT_ESTABLISHED over the full accepted input domain; F7 NOT_CLOSED / ACCEPTANCE_NOT_PASSED.
+- **Minimal proposed fix:** enforce type(value) is str at the shared text validation boundary, or explicitly canonicalize accepted subclasses to built-in str if compatibility is required. Add a test that a comparison-overriding str subclass as component_id is rejected. This is a proposal only; no source/test edit is made in Stage 3.
+- **Evidence limit:** the report records an isolated reproduction, but this assistant did not independently execute it or the repository suite. No repository tests, compile, CI, benchmark, or runtime result claimed.
+- **Next:** Stage 4 exact-revision verification. Current repository execution environment is not available through the connected GitHub tools; do not make a production fix until a failing regression test can be run in an authorized execution environment. No live operations.
