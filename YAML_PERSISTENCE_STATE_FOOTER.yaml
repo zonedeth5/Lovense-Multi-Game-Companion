@@ -8021,3 +8021,106 @@ yaml_persistence_state_footer:
       task: "TASK-OW2-SRC-005-REMEDIATION-001"
       action: "Adversarially review current F7 implementation, all validated text fields entering canonical sort keys, and regression sufficiency; keep F8/F9 separate; no new code unless a falsifier is demonstrated."
       status: "STAGE4_CLOSED_WITH_LIMITS; STAGE5_READY; PARENT_REMEDIATION_OPEN"
+
+  
+  run5_global_cycle148_turn1:
+    module: "Overwatch 2"
+    run: 5
+    global_cycle: 148
+    module_cycle: 147
+    turn: 1
+    task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+    worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2; not Checklist Worker 03)"
+    sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C148-T1-001"
+    stage: "4 of 9 — technical verification and test-first F7 boundary hardening"
+    status: "COMPLETE_WITH_LIMITS; F7_COMPARATOR_BOUNDARY_HARDENED_AND_CI_VERIFIED; STAGE5_PENDING"
+    branch: "community-development"
+    branch_head_before_footer_update: "1c6cfc084f13cd122b94f503a479a07850bd17e4"
+    constitution:
+      version: "1.3"
+      blob: "30997c74d967e44928452b6bff6d5010cd786617"
+    ownership:
+      task: "TASK-OW2-SRC-005-REMEDIATION-001"
+      current_owner: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2)"
+      prior_owner: "Checklist Worker 03"
+      transfer: "USER_AUTHORIZED; REMEDIATION CHILD ONLY; PRIOR HISTORY PRESERVED"
+      parent_TASK_OW2_SRC_005: "NOT_TRANSFERRED"
+      OW2_PAIR_001_e_f: "NOT_TRANSFERRED"
+    findings:
+      F7:
+        status: "COMPARATOR_DOMAIN_HARDENED; STAGE4_VERIFIED; STAGE5_REVIEW_PENDING"
+        root_cause: "isinstance(value, str) admitted caller-defined str subclasses overriding __lt__"
+        correction: "shared _required_text now requires type(value) is str"
+        source_commit: "643cc9472ff1a166d92aeb66b2477becbd393b9c"
+        source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+        test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+      F8: "OPEN; NOT_PROCESSED"
+      F9: "OPEN; NOT_PROCESSED"
+      F3: "EXTERNALLY_BLOCKED"
+    tdd_and_verification:
+      red_test_commit: "95a24d2b031ce8c532751dedb4eb8614e41696d7"
+      red_runs: ["49769002084", "49769002123"]
+      red_observation: "v2 regression step failed with ValueError not raised; v1 compatibility tests passed"
+      green_targeted_run: "49769116338"
+      green_compatibility_run: "49769116346"
+      python: "CPython 3.12.16"
+      targeted_tests: "50 PASSED"
+      compatibility_tests: "40 v1 PASSED; 38 v2 PASSED"
+      compilation: "v1/v2 modules and six source/test files COMPILED"
+      full_repository_suite: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      cross_version_platform_matrix: "NOT_RUN"
+    artifacts:
+      stage4_report_blob: "a413d27730c92f86c548b71bfa6753e645f6068d"
+      shared_knowledge_blob: "195a071d0f5f27dbcede4f5d13371754bc984153"
+      knowledge_application_ledger_blob: "f64fd17cb01e887a973efe76186dbaa7573ca325"
+      task_handoff_blob: "42b36e1e5422d3a7b30f298a8ba423f4105ea1c4"
+      task_queue_blob: "d84df73030c6e04eb6fb378b523116abf9da9850"
+      process_improvement_ledger_blob: "4c75a5a7c1b99e4f81967b1ffc92735296c5fc77"
+      architecture_audit_blob: "1ea2202cdf655fca3d274bba109c52ba644c8113"
+      checklist_blob: "bfc59aeef49bfb72f6fae16108eabcd7e26157a5"
+      sign_in_register_blob: "c2a3746c6855619c76b5f86013f66af67f682423"
+    claims:
+      new_claim: "NO_NEW_CLAIM"
+      existing_claim_update: "OW2-KNOW-026 / GK-008 verification evidence appended; UNPROMOTED"
+      process_adaptation: "NO_NEW_PROCESS_ADAPTATION"
+      promoted_claims_ledger: "UNCHANGED"
+    checklist_audit:
+      active_rows: 75
+      checked: 23
+      open: 52
+      duplicate_ids: 0
+      orphan_dotted_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK"
+      acceptance_checkboxes_changed: false
+    architecture_overhead:
+      change: "ONE SHARED TEXT-VALIDATION PREDICATE; NO NEW COMPONENT OR DEPENDENCY"
+      runtime_latency_memory_cpu_io: "NOT_MEASURED"
+    trust_and_safety:
+      policy_authenticity: "UNKNOWN"
+      inventory_authenticity: "UNKNOWN"
+      inventory_completeness: "UNKNOWN"
+      subject_binding: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      rights_truth_permission: "UNKNOWN / DEFERRED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    repository_configuration:
+      visibility: "PUBLIC (OBSERVED)"
+      branch_protection: "DISABLED (OBSERVED)"
+      settings_write_action_available: false
+      settings_remediation: "NOT_PERFORMED; requires repository-settings capability"
+    verification:
+      source_test_fetchback: "VERIFIED"
+      red_green_actions_run_metadata: "VERIFIED"
+      checklist_fetchback: "VERIFIED"
+      sign_out: "APPENDED"
+      root_footer_fetchback: "PENDING_FINAL_ACTION"
+    next_turn:
+      run: 5
+      global_cycle: 149
+      module_cycle: 148
+      turn: 1
+      stage: "5 of 9 — adversarial review of F7 hardening"
+      action: "Challenge exact-type validation, constructor/evaluator revalidation, bypass boundaries, stable-key permutation behavior, and regression coverage; keep F8/F9 out of scope."
+      status: "READY; PARENT_REMEDIATION_OPEN; F7_STAGE5_REVIEW_PENDING"
