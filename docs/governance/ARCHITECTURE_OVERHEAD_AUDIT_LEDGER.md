@@ -1454,3 +1454,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification:** isolated Python 3.13.5 workspace; 38/38 unit tests pass; py_compile exit 0; 5/5 targeted mutations detected. Full repo suite/CI NOT_RUN. No runtime/resource benchmark.
 - **Measured overhead:** NOT_MEASURED. Static review indicates only in-process research validation and metadata handling.
 - **Disposition:** preserve changes as OUT_OF_SCOPE / NOT_ACCEPTED pending user review; no claim promotion or production authorization. New Run / Stage 1 remediation plan is required before further code modification.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-RM-001-STAGE1
+
+- **Run/cycle/turn:** Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1; branch ow2-src-005-remediation-run3-2026-12-16.
+- **Scope:** state extraction and remediation planning only; no code or runtime architecture changed.
+- **Current pipeline observation:** typed request -> caller-supplied policy and component records -> structural validation -> T/F/U conjunction -> digest and aggregate result. The newer adapter adds a content digest and exact component-set equality relative to the supplied policy, but does not authenticate the policy or prove that the supplied inventory is complete.
+- **F1/F2 impact:** missing global predicate dimensions and omitted atomic predicate-to-evidence result mapping prevent a complete, independently reproducible eligibility result.
+- **F3 impact:** caller-controlled policy and inventory inputs remain a trust boundary; hashing supplied input is integrity binding, not authority.
+- **F4/F5:** timezone and malformed UNKNOWN evidence-reference checks appear in the newer code blob, but exact-current-blob execution is pending.
+- **F7:** caller-supplied CURRENT/REVOKED/UNKNOWN status adds policy semantics without an authoritative versioned status policy; remove or isolate before acceptance.
+- **Overhead:** proposed registry/manifest and atomic result records add schema and metadata maintenance; no service/network hop is proposed. Runtime, memory, latency, storage, and developer-time costs NOT_MEASURED.
+- **Evidence:** static repository review + derivation only. No benchmarks, full-suite/CI, assets, or live operations.
+- **Next:** Stage 2 orthogonal concept research on content-addressed policy manifests, trusted local registries, attestation/provenance, and component-inventory completeness.
