@@ -2127,3 +2127,19 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Current final report: `9df5c1c5041803cfe534a8de99efddf58f0997b0`; revision-reconciliation addendum commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247` resolves the final Stage 6 input to `2d780383a2dbb4cc468cfa9e1f8bedde93957838`.
 - Current source/test blobs remain `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`; no source/test change or test run in Stage 7.
 - Claim certification remains bounded and non-promoted; F7 implementation open; F8/F9 not processed.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7 authorization preflight
+
+- **Owner:** Manual Integrated Coding Agent (MOD-OW2); existing transfer of the remediation child only. Parent TASK-OW2-SRC-005 and unrelated OW2-PAIR-001.e/.f ownership remain unchanged.
+- **Stage:** 8 of 9 — preflight complete with limits; source/test modification BLOCKED_PENDING_USER_DECISION.
+- **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-IMPLEMENTATION-AUTHORIZATION-PREFLIGHT-2026-12-16.md`; commit `1aed473bbb5430fcb5a347455f530ceb0abba21b`.
+- **Scope reconciliation:** Existing child pointer and Stage 1 plan define F1–F6. F7 comparator-domain work was discovered later. The recorded user authorization transfers ownership of the child task but does not explicitly approve this exact F7 source/test scope.
+- **Decision:** BLOCK source/test edits pending explicit user approval of the exact bounded proposal in the report. The request to perform this next step authorized the preflight, not the conditional implementation.
+- **New blocker/pointer:** OW2-BLK-007 USER_DECISION_PENDING; OW2-PTR-F7-COMPARATOR-BOUNDARY-001 added without changing the existing F1–F6 pointer.
+- **Source/test baseline:** `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`; unchanged.
+- **Evidence:** STATIC_REVIEW; TDD skill read. Tests/compile/CI/benchmark NOT_RUN. No source/test changes.
+- **Claim accounting:** NO_NEW_CLAIM; OW2-KNOW-028 remains certified as a bounded design derivation, unpromoted. ADAPT-OW2-033 remains proposed, not implemented/tested.
+- **Checklist:** no acceptance checkbox changed. Process: NO_NEW_PROCESS_ADAPTATION; overhead NOT_MEASURED.
+- **Safety:** synthetic/documentary only; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization for F7 source/test expansion NOT_ESTABLISHED.
+- **Next:** obtain explicit user approval for the exact F7 source/test change set. After approval, the next bounded action is the focused exact-revision RED regression only; do not touch F8/F9.
