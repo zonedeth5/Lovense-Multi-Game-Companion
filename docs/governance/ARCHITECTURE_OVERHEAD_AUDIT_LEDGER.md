@@ -2000,3 +2000,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static architecture finding:** no new service, dependency, sorting layer, snapshot layer, or middleware was added. Five tests exercise the existing dataclass composition and evaluator revalidation boundaries.
 - **Unmeasured:** runtime latency, CPU, memory, allocation, I/O, package size, and benchmark overhead NOT_MEASURED. No performance benefit or regression claimed.
 - **Next:** inspect the minimal source guard change for exact nested types at the existing composition/evaluator boundaries; keep the existing pipeline and status guard. Measure overhead only if a later design introduces copying/snapshotting or another runtime component.
+
+
+### Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — F7 nested-record boundary correction
+
+- **Pipeline reviewed:** caller input → EvidenceReference / PredicateInput / ComponentInput construction → EnvelopeRequest composition → evaluator revalidation → evidence canonicalization/sort → atomic evaluations/digest → trust aggregation → bridge boundary (not entered).
+- **Root cause:** permissive isinstance checks accepted nested dataclass subclasses at construction and evaluator revalidation. A stateful EvidenceReference subclass then reached canonical sorting and invoked caller-controlled comparison behavior; exact RED logs establish the behavior in the synthetic adapter.
+- **Adaptation:** four exact concrete-type checks were added in the approved v2 source file. No new component, service, middleware, dependency, serialization stage, copy layer, queue, transport, or bridge integration was introduced.
+- **Evidence:** exact test commit a565ce736937cbf728e1c3606b48efb165824383; RED runs 49788334801/49788334770. Source fix commit e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; source blob 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4. GREEN runs 49788477511/49788477599; v1 40/40, v2 44/44, combined targeted 56/56, compile passed.
+- **Measured overhead:** runtime latency, memory, CPU, allocation, I/O, synchronization, and benchmark effects NOT_MEASURED. The implementation adds only four type checks at existing boundaries; no performance benefit or regression is asserted.
+- **Architecture disposition:** minimal boundary correction; no architectural expansion justified. F7 remains open pending permutation-invariance coverage audit; F8/F9 excluded.
+- **Safety:** synthetic/offline only; bridge/device boundary not entered; rights UNKNOWN / DEFERRED; no live or production evidence.
+- **Next:** audit permutation-invariance coverage in the existing exact-revision test suite; add only a missing test if necessary.
