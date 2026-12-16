@@ -1002,3 +1002,21 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **No implementation/adoption:** no code copied, no dependency, source/test/schema/worker/queue/chunk-setting change, no media/API data, no test/compile/CI/benchmark/runtime execution, no fork/merge/vote, no claim promotion. No pipeline behavior or acceptance item changed.
 - **Rights:** UNKNOWN / DEFERRED; OW2-BLK-006 active.
 - **Next:** Continue Stage 3 by inspecting exactly three more repositories using the same speed/data-from-intake filter; keep all candidates unadopted pending authorized reproducible benchmarks and the charter's evidence/promotion/majority-vote gates.
+
+
+## Preflight receipt — OW2-GOV-009.b / OW2-BLK-002 — Run 6 / Global Cycle 173 / Turn 1
+
+- **Issue:** OW2-GOV-009.b — dedicated blocker processing.
+- **Pointer:** OW2-PTR-GOV-009.
+- **Branch:** community-development; exact branch HEAD not exposed by file fetch. Current reviewed artifact blobs: constitution 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map 396e6f9b7ff7964eac54d8db387843f285ed03ca; Shared Agent Knowledge ebe5e3cb53119488ef46a4e0bac601f41dc95e01; blocker register f36c4d9ab77447b35dcab0694f5cde58759436a7; pointer registry b6ff9e950e269a9a76a006ac74f0c9b64995e16.
+- **Blockers reviewed:**
+  - OW2-BLK-001 — RESOLVED / NOT_RELEVANT; exact plan approval recorded in blocker-register closure.
+  - OW2-BLK-002 — USER_DECISION_PENDING in summary row; SELECTED / CONSTRAINS. Closure history confirms the user's explicit approval of the exact 6×6 cap in plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8; separate performance evidence remains absent.
+  - OW2-BLK-003 — RESOLVED / NOT_RELEVANT; traceability closure documented; checklist acceptance remains separate.
+  - OW2-BLK-004 — EVIDENCE_PENDING / NOT_RELEVANT; user-reported read-only script evidence is outside this cap review.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED / RELATED_NOT_BLOCKING; committed matching-oracle execution evidence is a separate gate; no execution claim is made here.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE / NOT_RELEVANT to synthetic cap-performance assessment; all rights, real-data, training, production and live-use restrictions remain active.
+  - OW2-BLK-007 — RESOLVED for exact F7 scope / NOT_RELEVANT.
+- **Decision:** PROCEED_WITH_LIMITS for documentary/static review of the single selected blocker only.
+- **Constraints:** no implementation, execution, benchmark, runtime claim, real/private data, live game/provider/account/network, bridge, device, or actuation; do not process any promotion candidate.
+- **Reviewed before bounded blocker investigation:** YES.
