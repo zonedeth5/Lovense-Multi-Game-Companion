@@ -3,6 +3,7 @@ package lmgc;
 import java.awt.AWTException;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -18,15 +19,24 @@ import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
@@ -67,6 +77,7 @@ public final class App {
     private LocalEventServer api;
     private Robot robot;
     private volatile boolean deviceChecked;
+    private volatile Process vodProcess;
 
     private JFrame frame;
     private final JTextArea logArea = new JTextArea();
@@ -74,6 +85,7 @@ public final class App {
     private final JLabel armLbl = new JLabel();
     private final JButton armBtn = new JButton("ARM");
     private final JButton recoverBtn = new JButton("Recover Session");
+    private JButton vodToggleBtn;
     private RulesModel rulesModel;
 
     public static void main(String[] args) {
@@ -164,7 +176,10 @@ public final class App {
         estop.setOpaque(true);
         estop.setFont(estop.getFont().deriveFont(Font.BOLD, 18f));
         estop.setPreferredSize(new Dimension(360, 56));
-        estop.addActionListener(e -> gov.emergencyStop("button"));
+        estop.addActionListener(e -> {
+            stopVodWatcher();
+            gov.emergencyStop("button");
+        });
 
         armBtn.setFont(armBtn.getFont().deriveFont(Font.BOLD, 16f));
         armBtn.setPreferredSize(new Dimension(140, 56));
@@ -199,6 +214,7 @@ public final class App {
         tabs.addTab("Device", deviceTab());
         tabs.addTab("Events", eventsTab());
         tabs.addTab("Screen Watch", screenTab());
+        tabs.addTab("YouTube / VOD Test", youtubeTab());
         tabs.addTab("Integrations", integrationsTab());
 
         logArea.setEditable(false);
@@ -215,6 +231,7 @@ public final class App {
         AbstractAction stopAction = new AbstractAction() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
+                stopVodWatcher();
                 gov.emergencyStop("hotkey");
             }
         };
@@ -509,6 +526,302 @@ public final class App {
     }
 
     private JComponent integrationsTab() {
+        return integrationsTabImpl();
+    }
+
+    // ------------------------------------------------------------------ YouTube / VOD test tab
+
+    private static final Pattern YT_ID = Pattern.compile("^[A-Za-z0-9_-]{11}$");
+    private static final Pattern YT_V_QUERY = Pattern.compile("(?:^|&)v=([A-Za-z0-9_-]{11})(?:&|$)");
+
+    /** Package-visible for tests: validates preset/ID/YouTube URL and returns canonical watch URI. */
+    static URI buildSafeYouTubeUri(String input, int startSec) {
+        String raw = input == null ? "" : input.trim();
+        if (raw.isEmpty()) throw new IllegalArgumentException("YouTube URL or video ID required");
+        String vid = switch (raw) {
+            case "leave-pov-owcs" -> "xN0W05hOtao";
+            case "owwc-finals" -> "oBcta85_RMA";
+            case "creator-match" -> "vwaqHBBSRsY";
+            default -> extractYouTubeId(raw);
+        };
+        if (vid == null || !YT_ID.matcher(vid).matches()) {
+            throw new IllegalArgumentException("Only valid YouTube IDs or https://youtube.com / https://youtu.be URLs are allowed");
+        }
+        String suffix = startSec > 0 ? "&t=" + startSec + "s" : "";
+        return URI.create("https://www.youtube.com/watch?v=" + vid + suffix);
+    }
+
+    private static String extractYouTubeId(String raw) {
+        if (YT_ID.matcher(raw).matches()) return raw;
+        URI uri;
+        try {
+            uri = URI.create(raw);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+        if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) return null;
+        String host = uri.getHost().toLowerCase(Locale.ROOT);
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        if ("youtu.be".equals(host)) {
+            String trimmed = path.startsWith("/") ? path.substring(1) : path;
+            int slash = trimmed.indexOf('/');
+            return slash >= 0 ? trimmed.substring(0, slash) : trimmed;
+        }
+        if (!("youtube.com".equals(host) || "www.youtube.com".equals(host) || "m.youtube.com".equals(host))) {
+            return null;
+        }
+        if ("/watch".equals(path) && uri.getRawQuery() != null) {
+            Matcher m = YT_V_QUERY.matcher(uri.getRawQuery());
+            return m.find() ? m.group(1) : null;
+        }
+        if (path.startsWith("/live/") || path.startsWith("/shorts/") || path.startsWith("/embed/")) {
+            String[] parts = path.split("/");
+            return parts.length >= 3 ? parts[2] : null;
+        }
+        return null;
+    }
+
+    private static String detectDefaultPath(String configKey, String... candidates) {
+        for (String c : candidates) {
+            if (c != null && !c.isBlank() && Files.isRegularFile(Path.of(c))) return c;
+        }
+        return configKey;
+    }
+
+    private Path resolveVodScript() {
+        String[] candidates = {
+            "integrations/ow2_youtube_vod_runner.py",
+            "app/integrations/ow2_youtube_vod_runner.py",
+            "prototype/integrations/ow2_youtube_vod_runner.py",
+            "../integrations/ow2_youtube_vod_runner.py"
+        };
+        for (String c : candidates) {
+            Path p = Path.of(c).toAbsolutePath().normalize();
+            if (Files.isRegularFile(p)) return p;
+        }
+        return null;
+    }
+
+    private JComponent youtubeTab() {
+        JPanel p = form();
+        String userHome = System.getProperty("user.home");
+        String defPy = cfg.get("vod.python");
+        if (defPy == null || defPy.isBlank()) {
+            defPy = detectDefaultPath("python",
+                    userHome + "\\Downloads\\ow2-killfeed-baseline\\.venv\\Scripts\\python.exe");
+        }
+        String defModel = cfg.get("vod.model");
+        if (defModel == null || defModel.isBlank()) {
+            defModel = detectDefaultPath("",
+                    userHome + "\\Downloads\\ow2-killfeed-baseline\\assets\\model\\killfeed.onnx",
+                    "integrations/models/killfeed.onnx");
+        }
+
+        record PresetItem(String label, String url, int startSec) {
+            @Override
+            public String toString() { return label; }
+        }
+        PresetItem[] presets = {
+            new PresetItem("Leave 1st-Person POV — OWCS Weibo vs Falcons (xN0W05hOtao)", "https://www.youtube.com/watch?v=xN0W05hOtao", 60),
+            new PresetItem("OW World Cup 2026 Finals Day 1 (oBcta85_RMA)", "https://www.youtube.com/watch?v=oBcta85_RMA", 900),
+            new PresetItem("Overwatch Creator Special Match (vwaqHBBSRsY)", "https://www.youtube.com/watch?v=vwaqHBBSRsY", 1030)
+        };
+        JComboBox<PresetItem> presetBox = new JComboBox<>(presets);
+        JTextField urlField = new JTextField(presets[0].url(), 36);
+        JSpinner startSec = new JSpinner(new SpinnerNumberModel(presets[0].startSec(), 0, 86400, 10));
+        presetBox.addActionListener(e -> {
+            PresetItem sel = (PresetItem) presetBox.getSelectedItem();
+            if (sel != null) {
+                urlField.setText(sel.url());
+                startSec.setValue(sel.startSec());
+            }
+        });
+
+        JTextField pyField = new JTextField(defPy, 36);
+        JTextField modelField = new JTextField(defModel, 36);
+        JTextField bboxField = new JTextField(cfg.get("vod.bbox") == null ? "" : cfg.get("vod.bbox"), 18);
+        JLabel roiLabel = new JLabel(bboxField.getText().isBlank()
+                ? "Fullscreen Auto-ROI (top-right 16:9 killfeed — press F in YouTube)"
+                : "Custom Windowed Box: " + bboxField.getText());
+
+        JButton pickRoi = new JButton("Pick Windowed Box (3s delay)...");
+        pickRoi.addActionListener(e -> pickVodBox(bboxField, roiLabel));
+        JButton resetRoi = new JButton("Use Fullscreen Auto-ROI");
+        resetRoi.addActionListener(e -> {
+            bboxField.setText("");
+            roiLabel.setText("Fullscreen Auto-ROI (top-right 16:9 killfeed — press F in YouTube)");
+            cfg.set("vod.bbox", "");
+            saveConfig();
+        });
+        JPanel roiRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        roiRow.add(roiLabel);
+        roiRow.add(pickRoi);
+        roiRow.add(resetRoi);
+
+        JButton openBtn = new JButton("1. Open YouTube Video in Browser");
+        openBtn.addActionListener(e -> {
+            try {
+                URI uri = buildSafeYouTubeUri(urlField.getText(), (Integer) startSec.getValue());
+                Desktop.getDesktop().browse(uri);
+                log("Opened YouTube VOD in browser: " + uri);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(frame, "Could not open YouTube URL: " + ex.getMessage());
+            }
+        });
+
+        vodToggleBtn = new JButton("2. Start ONNX VOD Watcher");
+        vodToggleBtn.addActionListener(e -> {
+            if (vodProcess != null && vodProcess.isAlive()) {
+                stopVodWatcher();
+            } else {
+                startVodWatcher(urlField.getText(), (Integer) startSec.getValue(),
+                        pyField.getText().trim(), modelField.getText().trim(), bboxField.getText().trim());
+            }
+        });
+        JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        actionRow.add(openBtn);
+        actionRow.add(vodToggleBtn);
+
+        row(p, 0, "Public OW2 Preset:", presetBox);
+        row(p, 1, "YouTube URL / ID:", urlField);
+        row(p, 2, "Start at (sec):", startSec);
+        row(p, 3, "Video ROI:", roiRow);
+        row(p, 4, "Python (.venv):", pyField);
+        row(p, 5, "ONNX Model:", modelField);
+        row(p, 6, "Run:", actionRow);
+
+        JTextArea note = new JTextArea("""
+                Zero Overwatch 2 Ban Risk & YouTube ToS Safe:
+                 • Overwatch 2 and Battle.net stay completely closed; no YouTube video files are downloaded or saved.
+                 • Works in Dry Run (no toy) OR with your real Lovense toy (Device tab -> Check -> ARM).
+                 • Easiest setup: click (1) Open YouTube Video, make it Fullscreen (press F), then click (2) Start ONNX VOD Watcher.
+                 • Side-by-side setup: position your browser window, click 'Pick Windowed Box (3s)', drag a box around the top-right killfeed, then Start.
+                 • Frame-free JSONL event telemetry is saved under %APPDATA%\\LMGC\\vod-runs\\.
+                """);
+        note.setEditable(false);
+        note.setOpaque(false);
+        note.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridy = 7;
+        c.gridx = 0;
+        c.gridwidth = 2;
+        c.fill = GridBagConstraints.BOTH;
+        c.weightx = 1;
+        c.weighty = 1;
+        c.insets = new Insets(10, 4, 4, 4);
+        p.add(note, c);
+        return p;
+    }
+
+    private void pickVodBox(JTextField bboxField, JLabel roiLabel) {
+        if (robot == null) {
+            log("Screen capture unavailable on this host");
+            return;
+        }
+        frame.setState(JFrame.ICONIFIED);
+        new Thread(() -> {
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException ignored) {
+                return;
+            }
+            Rectangle bounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration().getBounds();
+            BufferedImage img = robot.createScreenCapture(bounds);
+            SwingUtilities.invokeLater(() -> {
+                frame.setState(JFrame.NORMAL);
+                frame.toFront();
+                Rectangle r = RegionSelectDialog.select(frame, img);
+                if (r != null) {
+                    int x1 = r.x + bounds.x;
+                    int y1 = r.y + bounds.y;
+                    String box = x1 + "," + y1 + "," + (x1 + r.width) + "," + (y1 + r.height);
+                    bboxField.setText(box);
+                    roiLabel.setText("Custom Windowed Box: " + box);
+                    cfg.set("vod.bbox", box);
+                    saveConfig();
+                }
+            });
+        }, "vod-box").start();
+    }
+
+    private void startVodWatcher(String urlInput, int startSec, String pyExe, String modelPath, String bbox) {
+        Path script = resolveVodScript();
+        if (script == null) {
+            JOptionPane.showMessageDialog(frame, "Could not locate integrations/ow2_youtube_vod_runner.py");
+            return;
+        }
+        URI uri;
+        try {
+            uri = buildSafeYouTubeUri(urlInput, startSec);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(frame, ex.getMessage());
+            return;
+        }
+        cfg.set("vod.python", pyExe);
+        cfg.set("vod.model", modelPath);
+        cfg.set("vod.bbox", bbox);
+        saveConfig();
+
+        List<String> cmd = new java.util.ArrayList<>();
+        cmd.add(pyExe.isBlank() ? "python" : pyExe);
+        cmd.add(script.toString());
+        cmd.add("--youtube");
+        cmd.add(uri.toString());
+        cmd.add("--countdown");
+        cmd.add("3");
+        if (!modelPath.isBlank()) {
+            cmd.add("--model");
+            cmd.add(modelPath);
+        }
+        if (!bbox.isBlank()) {
+            cmd.add("--bbox");
+            cmd.add(bbox);
+        }
+
+        ProcessBuilder pb = new ProcessBuilder(cmd);
+        pb.redirectErrorStream(true);
+        pb.environment().put("PYTHONUNBUFFERED", "1");
+        pb.environment().put("LMGC_API", "http://127.0.0.1:" + cfg.getInt("api.port", 47821));
+        pb.environment().put("LMGC_TOKEN", cfg.get("api.token"));
+        try {
+            Process proc = pb.start();
+            vodProcess = proc;
+            if (vodToggleBtn != null) vodToggleBtn.setText("Stop ONNX VOD Watcher");
+            log("Started YouTube ONNX VOD watcher (" + uri + ")");
+            new Thread(() -> {
+                try (BufferedReader br = new BufferedReader(
+                        new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        log("[vod] " + line);
+                    }
+                } catch (IOException ignored) {
+                    // process closed
+                } finally {
+                    SwingUtilities.invokeLater(() -> {
+                        if (vodToggleBtn != null) vodToggleBtn.setText("2. Start ONNX VOD Watcher");
+                    });
+                }
+            }, "vod-log").start();
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(frame, "Failed to launch Python watcher: " + ex.getMessage());
+        }
+    }
+
+    private void stopVodWatcher() {
+        Process p = vodProcess;
+        vodProcess = null;
+        if (p != null && p.isAlive()) {
+            p.destroyForcibly();
+            log("Stopped ONNX VOD watcher");
+        }
+        if (vodToggleBtn != null) {
+            SwingUtilities.invokeLater(() -> vodToggleBtn.setText("2. Start ONNX VOD Watcher"));
+        }
+    }
+
+    private JComponent integrationsTabImpl() {
         JPanel p = form();
         JTextField port = new JTextField(cfg.get("api.port"), 6);
         JTextField token = new JTextField(cfg.get("api.token"), 34);
@@ -659,6 +972,7 @@ public final class App {
     }
 
     private void shutdown() {
+        stopVodWatcher();
         watcher.stop();
         gov.disarm("exit");
         try {

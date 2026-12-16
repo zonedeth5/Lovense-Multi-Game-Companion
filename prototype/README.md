@@ -17,8 +17,9 @@ cd prototype
 ```
 1. **Device tab** – starts in *Dry run*. Turn on Game Mode in Lovense Remote, untick Dry run, set host (PC Remote: `127-0-0-1.lovense.club:30010`; phone: the IP/port it shows), click **Apply + Check** (read-only `GetToys`).
 2. Click **ARM**, then **Events → Fire test event**.
-3. **Screen Watch** – take an in-game screenshot while the elimination icon is on screen, *New rule from screenshot file…*, drag a box around it, start watching. Tune threshold from the live/peak scores. Play in borderless windowed.
-4. **Integrations** – copy the token; point your deep-learning model at `POST http://127.0.0.1:47821/event` (see `integrations/lmgc_client.py`). `integrations/lmgc-hotkeys.ahk` gives a **global F12 E-stop**.
+3. **YouTube / VOD Test (Zero Overwatch Ban Risk)** – keep Overwatch 2 & Battle.net closed! Pick a public Overwatch 2 POV preset (e.g. `Leave 1st-Person POV`), click **1. Open YouTube Video in Browser**, press `F` for fullscreen (or pick a windowed box), and click **2. Start ONNX VOD Watcher**. `ow2_youtube_vod_runner.py` watches only screen pixels in memory and logs frame-free JSONL telemetry under `%APPDATA%\LMGC\vod-runs\`.
+4. **Screen Watch** – take an in-game screenshot while the elimination icon is on screen, *New rule from screenshot file…*, drag a box around it, start watching. Tune threshold from the live/peak scores. Play in borderless windowed.
+5. **Integrations** – copy the token; point your deep-learning model at `POST http://127.0.0.1:47821/event` (see `integrations/lmgc_client.py`). `integrations/lmgc-hotkeys.ahk` gives a **global F12 E-stop** (avoid running AHK during live multiplayer matches).
 
 ## Safety (enforced in `Governor`, covered by tests)
 | Rule | Value |
@@ -37,9 +38,11 @@ cd prototype
 ## Evidence status (honest)
 | Claim | Status |
 |---|---|
-| Compiles with `-Xlint:all -Werror`, 16/16 tests pass (Windows, JDK 25 `--release 21`) | UNIT_TEST_VERIFIED |
+| Compiles with `-Xlint:all,-serial -Werror`, 19/19 tests pass (Windows, JDK 25 `--release 21`) | UNIT_TEST_VERIFIED |
 | Wire format (`GetToys`, `Function Vibrate:N timeSec`, `Stop`, `X-platform`) against a fake Remote | UNIT_TEST_VERIFIED |
 | Packaged `LMGC.exe` launches; `/status`, `/event` (→ DISARMED), `/estop`, 401 without token | INTEGRATION_VERIFIED (local smoke) |
+| End-to-end 45-frame OW2 ONNX replay → ARMED `Governor` (`DryRunTransport`: 64 boxes, 13 events → `3 ACCEPTED / 9 DUPLICATE / 1 LOW_CONFIDENCE`, 3 `Vibrate` calls) | INTEGRATION_VERIFIED (local replay) |
+| Live YouTube oEmbed metadata check (`xN0W05hOtao`) | VERIFIED |
 | Real Lovense Remote + real toy | **NOT_ESTABLISHED** – needs your hardware |
 | Screen-watch accuracy in a real Overwatch 2 match | **NOT_ESTABLISHED** – needs your screenshots/tuning |
 
@@ -47,7 +50,7 @@ cd prototype
 - `src/lmgc/` – `App` (Swing UI), `CoreDomainBridge`, `Governor`, `LovenseLanTransport`, `DryRunTransport`, `ScreenWatcher`, `TemplateDetector`, `LocalEventServer`, `Config`, `EventMapping`, `GameEvent`
 - `src/domain/command/` – `TrustedUiGrantIssuer` (bridges to `../src/main/java/domain/command/` safety core)
 - `test/lmgc/AllTests.java` – dependency-free Java test runner
-- `integrations/` – `ow2_onnx_screen_watcher.py` (YOLOv8 ONNX killfeed worker), `lmgc_client.py`, `lmgc-hotkeys.ahk`
+- `integrations/` – `ow2_youtube_vod_runner.py` (YouTube browser & local MP4 VOD runner), `ow2_onnx_screen_watcher.py` (YOLOv8 ONNX killfeed worker), `lmgc_client.py`, `lmgc-hotkeys.ahk`
 - `LEDGERS.md` – OMNI-SYNTH Ω Claim, Decision, and Verification Ledgers + State Serialization
 - Config / rules / templates: `%APPDATA%\LMGC\`
 

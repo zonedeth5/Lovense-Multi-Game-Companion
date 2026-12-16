@@ -37,6 +37,7 @@ if ($Package) {
         --dest "$out\app" --java-options '-Dsun.java2d.uiScale=1' --app-version 0.1.0 `
         --description 'Lovense Multi-Game Companion prototype'
     if ($LASTEXITCODE) { throw 'jpackage failed' }
+    Copy-Item -Recurse -Force (Join-Path $PSScriptRoot 'integrations') (Join-Path "$out\app\LMGC" 'integrations')
     Write-Host "Packaged $out\app\LMGC\LMGC.exe"
 }
 

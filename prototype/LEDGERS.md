@@ -34,9 +34,10 @@ Adopted selectively from OMNI-SYNTH Ω (Sections III, V, VII, VIII, IX): strict 
 | Check | Environment | Result | Scope / Limitations |
 |---|---|---|---|
 | Upstream `src/test/java/domain/` (8 suites, untouched) | Windows 11, Temurin JDK 25 (`--release 21`) | `5 passed, 3 failed` (pre-existing upstream fixture session mismatch on `community-development`, matching CI runs `49073344907` / `49073339561`) | Left untouched per non-destructive policy |
-| `prototype/build.ps1 -Package` (`AllTests` linking `src/main/java/domain/` + `prototype/src/`) | Windows 11, Temurin JDK 25 (`--release 21`) | `18 passed, 0 failed`; `lmgc.jar` & `LMGC.exe` built | Unit + loopback wire tests + `CoreDomainBridge` + `SessionRecoveryCoordinator` |
+| `prototype/build.ps1 -Package` (`AllTests` linking `src/main/java/domain/` + `prototype/src/`) | Windows 11, Temurin JDK 25 (`--release 21`) | `19 passed, 0 failed`; `lmgc.jar` & `LMGC.exe` built | Unit + loopback wire tests + `CoreDomainBridge` + `SessionRecoveryCoordinator` + YouTube URL allowlist |
 | Packaged `LMGC.exe` loopback smoke test | Windows 11 | `alive: True`; `/status`, `/event -> DISARMED`, `/estop -> ok:true` | Local process launch + loopback HTTP verification |
-| `test_ow2_onnx_screen_watcher.py` | Python 3.12.10 (`onnxruntime 1.32.0`, CPU) | `5 passed, 0 failed` | Includes real `killfeed.onnx` smoke test (`210.42 ms` on `ScreenShot_26-09-15_17-36-28-000.jpg`) |
+| Python integration tests (`test_ow2_onnx_screen_watcher.py`, `test_ow2_youtube_vod_runner.py`) | Python 3.12.10 (`onnxruntime 1.32.0`, CPU) | `9 passed, 0 failed` | Includes real `killfeed.onnx` smoke check + YouTube URL/bbox/JSONL validation |
+| End-to-end 45-frame OW2 ONNX replay → ARMED `Governor` + `CoreDomainBridge` + `DryRunTransport` | Windows 11 (`c00fbe7` test frames, `killfeed.onnx`) | `45` images, `29` active frames, `64` boxes, `13` emitted → `3 ACCEPTED` (`3 Vibrate`), `9 DUPLICATE`, `1 LOW_CONFIDENCE`; `p50=227.71 ms`, `p95=287.97 ms` | Real neural inference + full loopback + safety governor verification (simulated device) |
 | Live Lovense Remote (`192.168.1.39:20010` / `127-0-0-1.lovense.club:30010`) | Physical hardware | `NOT_RUN` | User must verify with Lovense Remote in Game Mode |
 
 ---

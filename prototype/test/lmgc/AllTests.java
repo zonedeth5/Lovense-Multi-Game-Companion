@@ -44,6 +44,7 @@ public final class AllTests {
         run("template detector scores", AllTests::templateScores);
         run("screen watcher rising edge + refractory", AllTests::watcherEdges);
         run("config rules round trip", AllTests::configRoundTrip);
+        run("youtube URI allowlist and adversarial rejection", AllTests::youtubeUriValidation);
         System.out.println();
         System.out.println(passed + " passed, " + failures.size() + " failed");
         for (String f : failures) System.out.println("FAIL: " + f);
@@ -501,5 +502,24 @@ public final class AllTests {
         eq(1, rules.size(), "one rule");
         eq(new Rectangle(10, 20, 30, 40), rules.get(0).region, "region");
         eq(0.77, rules.get(0).threshold, "threshold");
+    }
+
+    static void youtubeUriValidation() {
+        eq("https://www.youtube.com/watch?v=xN0W05hOtao&t=60s",
+                App.buildSafeYouTubeUri("leave-pov-owcs", 60).toString(), "preset");
+        eq("https://www.youtube.com/watch?v=oBcta85_RMA",
+                App.buildSafeYouTubeUri("https://youtu.be/oBcta85_RMA", 0).toString(), "youtu.be");
+        for (String bad : new String[] {
+                "", "javascript:alert(1)", "file:///C:/Windows/cmd.exe",
+                "http://www.youtube.com/watch?v=xN0W05hOtao",
+                "https://evil.com/watch?v=xN0W05hOtao",
+                "https://www.youtube.com/watch?v=short"}) {
+            try {
+                App.buildSafeYouTubeUri(bad, 0);
+                throw new AssertionError("accepted unsafe YouTube URL " + bad);
+            } catch (IllegalArgumentException expected) {
+                // ok
+            }
+        }
     }
 }
