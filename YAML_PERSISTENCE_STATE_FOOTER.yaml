@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 5
-  cycle: 146
+  cycle: 147
   turn: "1"
-  current_step: "Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 F7 mathematical decomposition COMPLETE_WITH_LIMITS; custom str-subclass comparator counterexample found; repository test execution unavailable; F7 remains OPEN"
-  status: "RUN5_STAGE3_MATHEMATICAL_REVIEW_COMPLETE_WITH_LIMITS; REMEDIATION_CHILD_TRANSFER_USER_AUTHORIZED; F7_CUSTOM_STR_SUBCLASS_COMPARATOR_GAP_FOUND; NO_SOURCE_TEST_OR_WORKFLOW_CHANGES; REPOSITORY_TEST_EXECUTION_BLOCKED; NO_NEW_CLAIM; NO_PROMOTION; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED; ACCEPTANCE_NOT_PASSED"
+  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 test-first hardening IN_PROGRESS_WITH_EXECUTION_BLOCKER; test-only regression added; RED NOT_OBSERVED; production source unchanged"
+  status: "RUN5_STAGE4_TEST_FIRST_IN_PROGRESS_WITH_EXECUTION_BLOCKER; REMEDIATION_CHILD_TRANSFER_USER_AUTHORIZED; F7_STR_SUBCLASS_REGRESSION_TEST_ADDED; RED_NOT_OBSERVED; SOURCE_UNCHANGED; REPOSITORY_TEST_EXECUTION_UNAVAILABLE; F7_OPEN; NO_NEW_CLAIM; NO_PROMOTION; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED; ACCEPTANCE_NOT_PASSED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,17 +28,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Stage 3 — mathematical decomposition of F7 deterministic result ordering; COMPLETE_WITH_LIMITS; comparator-domain counterexample recorded"
-    stage_status: "RUN5_STAGE3_COMPLETE_WITH_LIMITS; F7_KEY_UNIQUENESS_DERIVED_FOR_BUILTIN_STRINGS; CUSTOM_STR_SUBCLASS_BREAKS_TOTAL_ORDER_ASSUMPTION; ISOLATED_COUNTEREXAMPLE_ONLY; REPOSITORY_TESTS_NOT_RUN; STAGE4_EXECUTION_ENVIRONMENT_BLOCKED; ACCEPTANCE_NOT_PASSED; NO_SOURCE_TEST_OR_WORKFLOW_CHANGES; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
-    stage_position: "3 of 9"
+    current_stage: 4
+    current_stage_title: "Stage 4 — test-first F7 boundary hardening; regression test added; execution blocked pending authorized runner"
+    stage_status: "RUN5_STAGE4_IN_PROGRESS_WITH_EXECUTION_BLOCKER; F7_CUSTOM_STR_SUBCLASS_REGRESSION_TEST_ADDED; RED_NOT_OBSERVED; SOURCE_NOT_CHANGED; REPOSITORY_TESTS_NOT_RUN; PRODUCTION_CODE_FORBIDDEN_UNTIL_RED; FULL_SUITE_AND_COMPILE_PENDING; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 4
-    next_stage_title: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 TDD verification and minimal strict-string boundary repair for F7; blocked pending authorized repository execution environment"
+    next_stage_title: "Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Continue Stage 4: execute focused F7 regression RED on exact branch revision; after RED, implement strict built-in str validation and verify focused/full suite plus compile"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 OPEN / ACCEPTANCE_NOT_PASSED; child claim user-transferred to manual Integrated Coding Agent; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f untouched; F7 source sort/test present but custom str subclass breaks comparator totality; strict built-in str validator + regression test recommended; repository execution blocked; F8/F9 not assessed in Stage3; F3 external; trust U; authorization NOT_EVALUATED"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 OPEN / ACCEPTANCE_NOT_PASSED; child user-transferred to manual Integrated Coding Agent; parent TASK-OW2-SRC-005 and .e/.f untouched; F7 test-only regression added for custom str subclass; test blob f831708ad97f1e4a322fe224d7b62f14b0c7ab61; RED NOT_OBSERVED; source unchanged; execution blocked; F8/F9 not assessed; F3 external; trust U; authorization NOT_EVALUATED"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1: Stage 3 F7 mathematical decomposition complete with limits; isolated custom-str comparator counterexample found; no source/test changes; repo tests/compile/CI not run because no execution environment."
+    current_task: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1: Stage 4 test-first F7 boundary hardening in progress; regression test added; RED not observed; source unchanged; execution environment unavailable."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Manual Integrated Coding Agent owns TASK-OW2-SRC-005-REMEDIATION-001 after explicit user-authorized transfer; Run 5 Stage 3 found F7's current validator admits custom str subclasses whose overridden comparator breaks permutation invariance; strict str validation + regression test recommended; no source/test changes; repo execution unavailable; parent and .e/.f unchanged."
+    module_current_task: "MOD-OW2 / Manual Integrated Coding Agent owns TASK-OW2-SRC-005-REMEDIATION-001 after explicit user-authorized transfer; Run 5 Stage 4 added test-only regression rejecting custom str subclasses in component IDs; RED not observed; production source unchanged pending RED; repository execution unavailable; parent and .e/.f unchanged."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 test-first F7 boundary hardening; blocked until authorized repo execution environment is available; no production code before focused RED test."
+    module_next_task: "Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Continue Stage 4: run focused regression test RED on exact branch revision; then implement strict built-in str guard and run full suite/compile only after RED is observed."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -7815,3 +7815,50 @@ run_5_global_cycle_146_turn_1:
     stage: "4 of 9 — technical verification and test-first F7 boundary hardening"
     action: "Acquire an authorized repository execution environment; write/run the custom-str-subclass regression RED, then apply strict built-in string validation and run focused/full suite plus compile against exact branch revision."
     status: "BLOCKED_PENDING_AUTHORIZED_REPOSITORY_EXECUTION_ENVIRONMENT; NO_PRODUCTION_CODE_BEFORE_RED; ACCEPTANCE_NOT_PASSED"
+
+
+run_5_global_cycle_147_turn_1:
+  module: "Overwatch"
+  run: 5
+  global_cycle: 147
+  module_cycle: 146
+  turn: 1
+  task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+  worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2; not Checklist Worker 03)"
+  stage: "4 of 9 — test-first F7 boundary hardening"
+  status: "IN_PROGRESS_WITH_EXECUTION_BLOCKER; TEST_ONLY_REGRESSION_ADDED; RED_NOT_OBSERVED; SOURCE_UNCHANGED"
+  branch: "community-development"
+  branch_head_at_test_commit: "7bcbf6be74ad6300e65e4b7545ed1a65fca0f737"
+  artifacts:
+    regression_test: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
+    previous_test_blob: "4d11bbacd2b6e996e6fe1209f53310edcfced997"
+    current_test_blob: "f831708ad97f1e4a322fe224d7b62f14b0c7ab61"
+    test_name: "test_component_id_rejects_str_subclasses_with_custom_ordering"
+    sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C147-T1-001"
+  TDD:
+    test_contract: "Custom str subclass overriding __lt__ as component_id must be rejected with ValueError mentioning built-in str"
+    red_expected: "CURRENT _required_text uses isinstance(value, str); test expected not to raise; NOT_EXECUTED"
+    red_observed: false
+    production_code_changed: false
+    implementation_gate: "DO NOT MODIFY SOURCE UNTIL FOCUSED RED IS OBSERVED"
+  execution:
+    local_git_access: "BLOCKED; DNS resolution for github.com failed"
+    github_connector: "READ_WRITE_FILES_AND_READ_WORKFLOW_RUNS; NO_WORKFLOW_DISPATCH_OR_REMOTE_EXECUTION"
+    actions_run_for_prior_head: "NONE_FOUND"
+    repository_tests: "NOT_RUN"
+    compile: "NOT_RUN"
+    CI: "NOT_RUN"
+  changes:
+    tests: "ONE_TEST_ONLY"
+    source: "NONE"
+    workflow: "NONE"
+    governance: "APPEND_ONLY_HANDOFF_QUEUE_ARCHITECTURE_SIGNIN_FOOTER"
+  acceptance: "NOT_PASSED"
+  next_turn:
+    run: 5
+    global_cycle: 148
+    module_cycle: 147
+    turn: 1
+    stage: "4 of 9 — continue test-first F7 boundary hardening"
+    action: "Run the focused regression on the exact branch revision in an authorized environment; capture Python version, command, stdout/stderr, and exit code. Only after expected RED implement strict type(value) is str, then run focused/full suite and compile."
+    status: "BLOCKED_PENDING_AUTHORIZED_TEST_RUNNER; NO_PRODUCTION_CODE_BEFORE_RED; ACCEPTANCE_NOT_PASSED"
