@@ -1581,3 +1581,17 @@ Pair-level acceptance is conjunctive:
 - **Evidence:** STATIC_REVIEW; no source/test change, tests, compile, CI, benchmark, or acceptance checkbox mutation.
 - **Claim:** NO_NEW_CLAIM; OW2-KNOW-028 remains certified/unpromoted. ADAPT-OW2-033 remains proposed.
 - **Next:** explicit user approval of the exact F7 source/test scope; focused RED regression only after approval.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN5-C153-STAGE9-001
+
+- **Run / cycle / turn:** Run 5 / Global Cycle 153 / Overwatch Module Cycle 152 / Turn 1 — Stage 9 recursive checklist audit.
+- **Scope:** active structural tree only, lines 7–106; historical per-item records, execution logs, and prior audit narratives excluded.
+- **Exact checklist blob:** `a572e557385b53fc6f8d021149b6f2f850848044`.
+- **Counts:** 75 active structural rows; 23 checked; 52 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This verifies checklist structure, not implementation correctness, policy permission, or module completion.
+- **Mutation:** no acceptance checkbox changed. All task states preserved.
+- **Stage 9 disposition:** COMPLETE_WITH_LIMITS; F7 remains OPEN / ACCEPTANCE_NOT_PASSED; OW2-BLK-007 USER_DECISION_PENDING; F8/F9 excluded.
+- **Report:** `research/OW2-RUN5-C153-STAGE9-RECURSIVE-CHECKLIST-AUDIT-2026-12-16.md`; commit `6a6eea2e78f9990aaef518accc7ce5e8ca4593cc`.
+- **Next:** Run 6 / Stage 1 — fresh queue/blocker preflight and select one eligible non-blocked Overwatch 2 task; no F7 source/test mutation without exact user approval.
