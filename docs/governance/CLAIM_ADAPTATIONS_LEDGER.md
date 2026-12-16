@@ -695,3 +695,13 @@ No adaptation records created by this file initialization. Existing research cla
 - Current authoritative report revision: `9df5c1c5041803cfe534a8de99efddf58f0997b0`, after report-lineage correction commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247`.
 - Final Stage 6 input: `2d780383a2dbb4cc468cfa9e1f8bedde93957838`; source/test blobs unchanged: `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
 - Status unchanged: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Certification is not implementation approval; F8/F9 excluded.
+
+
+#### ADAPT-OW2-033 — Stage 8 authorization preflight addendum
+
+- **Stage:** Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1.
+- **Preflight result:** BLOCKED_FOR_SOURCE_TEST_MODIFICATION — USER_SCOPE_APPROVAL_REQUIRED.
+- **Scope reconciliation:** Existing child pointer `OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001` and Stage 1 plan define F1–F6. F7 comparator-boundary changes to the synthetic v2 adapter/test file are a later extension. User-authorized transfer covered child-task ownership only; explicit approval of the exact F7 source/test changes is not established.
+- **Proposed bounded change if approved:** exact built-in `EvidenceReference.status`; exact concrete nested EvidenceReference / PredicateInput / ComponentInput types at composition and evaluator revalidation; tests-first coverage for status subclass, post-construction mutation, nested subclass/stateful attribute reads, ordinary values, existing component-ID regression, and permutation invariance. No F8/F9.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. OW2-KNOW-028 remains certified as a bounded design derivation; certification is not implementation approval.
+- **Next:** obtain explicit user approval of the exact paths and change set in the Stage 8 report; after approval, run the focused RED test before any source edit.
