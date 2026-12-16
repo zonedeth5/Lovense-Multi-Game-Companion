@@ -13,8 +13,8 @@ Do not block independent safe work merely because a separate decision is pending
 
 | ID | Blocker | Priority | Status | Evidence required | Next bounded action |
 |---|---|---:|---|---|---|
-| OW2-BLK-001 | Corrected MatchingGraphInputBoundary implementation plan lacks explicit user approval. | P1 | USER_DECISION_PENDING | Explicit user approval or requested revisions; exact plan blob remains ab0d597b620a5126808423bf6b9a7fb0ec8424c8. | Ask for/record plan decision; no implementation before approval. |
-| OW2-BLK-002 | Proposed 6×6 exhaustive-search cap lacks explicit user approval and performance evidence. | P1 | USER_DECISION_PENDING | Explicit decision on cap or alternative; combinatorial count is not a runtime bound. | Obtain separate cap decision; retain alternatives until resolved. |
+| OW2-BLK-001 | Corrected MatchingGraphInputBoundary implementation plan lacked explicit user approval. | P1 | RESOLVED — USER_APPROVED | User approval received 2026-12-16 for plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8. | Proceed under the approved plan; preserve all stated scope limits. |
+| OW2-BLK-002 | Proposed 6×6 exhaustive-search cap required explicit approval; runtime performance remains unmeasured. | P1 | RESOLVED — CAP_APPROVED; PERFORMANCE_NOT_MEASURED | User explicitly approved 6×6 cap 2026-12-16; 13,327 maximum partial one-to-one matchings is a combinatorial count, not runtime evidence. | Enforce cap before enumeration; retain runtime/latency/memory as NOT_MEASURED. |
 | OW2-BLK-003 | OW2-PAIR-001.c/.d/.e prerequisite traceability to OW2-EXP-001.f3/.f4 work was not reconciled. | P1 | RESOLVED — TRACEABILITY_RECONCILED | Exact checklist rows, current source/test blob IDs, dependency chain, and historical synthetic CI evidence recorded in Turn 24 closure receipt. | No further traceability action; canonical .c/.d/.e checkboxes remain open until the conjunctive pair acceptance gate passes. |
 | OW2-BLK-004 | User-reported read-only script execution has no captured command, output, exit code, or artifact identity in the repository record. | P2 | EVIDENCE_PENDING | User-provided or repository-stored read-only run result; do not infer write capability or implementation. | Request/import the exact read-only result and classify what it verified. |
 | OW2-BLK-005 | Committed matching-oracle script execution and exact committed-revision test evidence remain unverified. | P1 | NOT_RUN_OR_NOT_RECORDED | Exact commit/file identity, raw case results, test command, exit status, environment, and reproducible fetchback. | Inspect test harness and run only the authorized offline/synthetic verification after plan gate is satisfied. |
@@ -62,3 +62,14 @@ Do not block independent safe work merely because a separate decision is pending
 - The .a→.b→.c→.d→.e pipeline relationship to OW2-EXP-001.f3/.f4 is documented as a synthetic integration dependency, not as completion of either experiment task.
 - Pointer registry updated with canonical IDs; old F3/F4 labels retained as deprecated aliases only.
 - BLK-003 remains RESOLVED for traceability. This identifier correction does not change acceptance status or evidence class.
+
+
+## Run 4 / Global Cycle 141 / Turn 1 — OW2-BLK-001/002 approval record
+
+- **User decision:** Explicit approval received for the complete MatchingGraphInputBoundary implementation plan at blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`, including the proposed 6×6 exhaustive-search cap.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVED. Approval authorizes execution within the plan's synthetic-only scope; it does not authorize production evaluator changes.
+- **OW2-BLK-002:** RESOLVED — CAP_APPROVED. The 6×6 vertex cap is approved as a deterministic pre-enumeration guard. Runtime performance, memory, and latency remain NOT_MEASURED; approval does not convert the combinatorial count into a performance guarantee.
+- **Execution branch:** `ow2-matching-graph-input-boundary`, created from `726429c51390620b313871701b704a3ce4cf4cac`.
+- **TDD state:** Failing boundary tests added first at `modules/overwatch-2/experiments/test_matching_graph_input_boundary.py`; test commit `a89c35b8aa33f659ff51533a861ac5ff2b7a3e3f`. Implementation module does not yet exist.
+- **Execution environment ruling:** The connected GitHub interface provides repository operations but no local shell/worktree. A dedicated remote feature branch is used for isolation. A narrowly scoped GitHub Actions workflow will be added to execute the approved Python unittest command; this is verification infrastructure only, not product runtime functionality.
+- **Limits:** Offline/synthetic only; production evaluator untouched; no real/private data, game/provider/account/network, bridge, device, actuation, rights, or authorization inference.
