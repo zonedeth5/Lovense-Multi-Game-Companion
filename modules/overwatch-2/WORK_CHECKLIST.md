@@ -894,3 +894,11 @@ Pair-level acceptance is conjunctive:
 - Result: PASS_WITH_OPEN_WORK; structural audit only.
 - No checklist acceptance checkbox was changed by the Stage 5 review.
 - Next: Stage 6 dialectic synthesis for CANONICAL-FEATURE-IO-001.
+
+## Run 2 / Global Cycle 105 / Overwatch Module Cycle 104 / Turn 1 — Stage 6 execution record
+
+- Task: CANONICAL-FEATURE-IO-001; Stage 6 dialectic synthesis.
+- Artifact: research/CANONICAL-FEATURE-IO-STAGE6-DIALECTIC-SYNTHESIS-2026-12-15.md.
+- Claim: OW2-KNOW-023; adaptation ADAPT-OW2-028; both unpromoted/proposed.
+- Result: partial observations may be preserved for audit, but only evidence-backed typed eligible records may enter feature projection, training, or evaluation. Stage 7 certification remains open.
+- Evidence: DERIVATION + SYNTHESIS; no implementation or tests. Existing active checklist checkboxes were not closed by design-only synthesis.
