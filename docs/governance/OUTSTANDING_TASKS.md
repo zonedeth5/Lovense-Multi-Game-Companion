@@ -2332,3 +2332,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim/adaptation:** OW2-KNOW-032 DERIVATION + STATIC_REVIEW / UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **No implementation/verification:** no source/test/schema/dependency/workflow/checklist acceptance changes; no dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. Stage 4 runner blocker remains.
 - **Next:** Stage 6 reconcile contract scope and minimal test value; keep execution gate and all safety restrictions.
+
+
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1 — Stage 6 contract scope synthesis
+
+- **Status:** CLAIMED / STAGE_6_COMPLETE_WITH_LIMITS / STAGE_7_NEXT; dynamic execution remains blocked.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE6-CONTRACT-SCOPE-SYNTHESIS-2026-12-16.md; commit 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374.
+- **Decision:** strict JSON-safe domain is part of the comparator's public contract and eventual acceptance boundary. Recursive validator and CLI non-finite constant rejection should be a separate bounded hardening child task, but are prerequisites for public Python API acceptance; do not mix into metamorphic-test changes.
+- **P0 regression priorities:** MR-2 direction reversal; strengthen MR-4 exact changed snapshots; add valid sequence mutation; add non-empty MR-1. Keep existing outer-array permutation. Defer MR-3 unless incremental fault detection justifies maintenance.
+- **P1 hardening matrix:** exact built-in container/string boundary; recursive JSON values/string keys; reject custom objects, cycles, mixed/non-string keys, NaN/Infinity; reject CLI NaN/Infinity with deterministic controlled error.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. Static conclusions do not satisfy dynamic acceptance.
+- **No changes:** no source/test/schema/dependency/workflow/checklist acceptance mutation; no claim promotion. Runner blocker remains unresolved; OW2-BLK-006 remains active for real/private rights/truth/training/production/live gates.
+- **Next:** Stage 7 claim certification only; no implementation unless a later authorized stage establishes an exact-revision runner.
