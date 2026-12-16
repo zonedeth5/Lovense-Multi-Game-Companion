@@ -740,8 +740,6 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             evidence("status-subclass", NonTotalOrderStr("CURRENT"))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_predicate_input_rejects_evidence_reference_subclasses(self):
@@ -886,3 +884,7 @@ if __name__ == "__main__":
         )
         with self.assertRaisesRegex(ValueError, "every evidence reference"):
             m.evaluate_envelope_v2(request)
+
+
+if __name__ == "__main__":
+    unittest.main()
