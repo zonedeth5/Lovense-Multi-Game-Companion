@@ -1,0 +1,34 @@
+name: OW2 F7 focused regression (expected RED)
+
+on:
+  push:
+    branches: [community-development]
+    paths:
+      - ".github/workflows/ow2-f7-focused-red.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  f7-focused-red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact F7 regression commit
+        uses: actions/checkout@v4
+        with:
+          ref: f29c531707f9aaa44ecbf07733dff50cafb55853
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify checked-out revision
+        run: |
+          test "$(git rev-parse HEAD)" = "f29c531707f9aaa44ecbf07733dff50cafb55853"
+          git rev-parse HEAD
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run only the F7 comparator-subclass regression
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -S -m unittest -v test_eligibility_envelope_v2.EligibilityEnvelopeV2ContractTests.test_evidence_status_rejects_str_subclasses_with_custom_comparator
