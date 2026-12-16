@@ -532,3 +532,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - Scope: Stage 8 typed-envelope implementation and isolated synthetic regression verification, using only the already selected OW2-KNOW-025 / ADAPT-OW2-030 design. No new external source or scientific claim was established.
 - Evidence: TDD red phase observed 13 failing tests while the adapter was absent; two later malformed-input tests also failed against the first implementation. Final isolated suite: 27/27 passing, including 15 envelope tests and 2,187 primitive truth-table combinations; py_compile passed.
 - Limits: synthetic software behavior only. No evidence truth, legal rights, asset eligibility, or authorization was established. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
+
+### Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — Stage 7 claim-certification supplement
+
+- **Existing claim:** OW2-KNOW-025; DERIVATION; certified for synthetic-logic scope only; remains UNPROMOTED.
+- **Artifact:** `research/OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md`; exact blob `2c93b65d58a4e1166310891233bedd742815f755`.
+- **Evidence:** exact primitive/test Git blobs reproduced; 12/12 tests passed, including 2,187 combinations; py_compile passed. This certifies the pure logic primitive only, not completeness of a purpose-bound asset decision.
+- **No new claim:** this is a supplemental certification record for OW2-KNOW-025, not an additional scientific claim.
+
+### Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — NO_NEW_CLAIM
+
+- **Scope:** Stage 9 adversarial review of the canonical typed envelope and persistence reconciliation. No new external source or scientific claim was established.
+- **Artifact:** `research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`; exact fetchback to be recorded in the handoff.
+- **Evidence:** OBSERVATION + DERIVATION from exact fetched Stage 3/5/6/8 artifacts and canonical Stage 8 code/tests. Stage 8's 27/27 test and py_compile results are reported by its artifact; they were not independently rerun in this Stage 9 turn.
+- **Findings:** global predicate omission; missing predicate-to-evidence result traceability; caller-controlled policy/inventory substitution; timezone-naive timestamp acceptance; malformed UNKNOWN evidence_ref path; weak substitution test.
+- **Limits:** no asset use, evidence-truth validation, rights determination, empirical transfer, training, production, or authorization. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 is NOT_PROMOTED.
+- **Search scope:** no new external literature search; the review reused the Stage 2–8 source and design record.
