@@ -1547,3 +1547,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Adapter binds exact asset revision, purpose, component inventory, schema/policy versions, evaluation timestamp, and evidence references. NOT_APPLICABLE requires reason + evidence; UNKNOWN remains U; authorization explicitly NOT_EVALUATED.
 - No asset acquisition, real/private data, training, live game/provider/account/network, bridge, device, or actuation. Rights and evidence truth remain UNKNOWN; no permission inferred.
 - Next: Stage 9 adversarial review and final acceptance/persistence audit. Do not close parent task or promote the claim until all gates pass.
+
+
+### 2026-12-16 — TASK-OW2-SRC-005 Stage 8 duplicate-write reconciliation
+- Existing canonical Stage 8 adapter/report were present on the branch and are recorded as complete in the handoff, despite the active checklist still listing Stage 8 as next. This inconsistency was discovered after two duplicate candidate files had been committed.
+- Reconciliation report: `modules/overwatch-2/research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md`; commit `53ca9d69bd9405833077b62070dbae66203b16b2`.
+- Duplicate candidate files: `research/eligibility-oracle/typed_envelope.py` (commit `254a8acc50cb1469f6adaee32778d259b1ec536e`) and `test_typed_envelope.py` (commit `bf8565a334533edb728759a7982c17d64a379ea8`). Both are UNREVIEWED / NOT_CANONICAL / NOT_INTEGRATED. Their isolated tests do not replace canonical Stage 8 verification.
+- Parent remains OPEN; no checkbox changed, no claim promoted. Next legitimate work is Stage 9 adversarial review of the canonical `eligibility_envelope.py`, after checklist/handoff/queue reconciliation. Rights/evidence truth remain UNKNOWN; no authorization inferred.
