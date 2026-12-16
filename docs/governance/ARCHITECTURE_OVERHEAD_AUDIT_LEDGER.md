@@ -1585,3 +1585,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No latency, memory, throughput, or storage benchmark.
 - **Evidence:** source/test exact Git blobs match tested local files; 12/12 focused tests pass; CLI smoke exit 0; py_compile exit 0. Existing replay/lifecycle regression NOT_RUN.
 - **Claim:** NO_NEW_SCIENTIFIC_CLAIM. No adaptation or promotion.
+
+## Architecture overhead audit — Run 3 / Global Cycle 125 / Overwatch Module Cycle 124 / Turn 1 — Stage 7 request reconciliation
+
+- **Scope:** Reconcile the requested Stage 7 against the current Overwatch remediation pipeline; no product or runtime architecture change.
+- **Observation:** Stage 7 certification report already exists and is referenced by the current queue, handoff, checklist, and issue-pointer registry. This turn avoided duplicate certification work.
+- **Pipeline impact:** No new source, transform, service, network hop, queue, bridge, or device path. One documentation handoff entry and sign-out record were appended.
+- **Measured overhead:** NOT_MEASURED. No latency, memory, CPU, I/O, storage, or execution benchmark was run.
+- **Static inference:** The stale root footer caused a redundant state-reconciliation pass; the queue/handoff/checklist/pointer records resolved the stage without code inspection or test execution. This is a documentation-state synchronization issue, not a measured runtime cost.
+- **Risks/limits:** Branch was advancing concurrently; writes used current blob SHA and exact fetchback. No code/tests/assets/live systems were touched. Rights/authority/permission remain UNKNOWN.
+- **Next:** Stage 8 architecture adaptation, tests-first, offline/synthetic only.
