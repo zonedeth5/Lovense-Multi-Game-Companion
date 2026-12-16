@@ -1771,3 +1771,24 @@ Stage 7 of 9 — claim certification of the remediation design and evidence boun
 
 ### Next
 Stage 8 of 9 — architecture adaptation: tests-first, implement the smallest offline/synthetic F1/F2 contract changes and explicit U trust behavior. Fixture resolvers must remain SYNTHETIC/UNTRUSTED; do not invent a production trust owner or set trust gates T; authorization remains NOT_EVALUATED.
+
+## Run 3 / Global Cycle 126 / Overwatch Module Cycle 125 / Turn 1 — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+### Feature
+Implemented deterministic comparison of two normalized synthetic Overwatch replay envelope arrays:
+- Added `poc/offline-replay/compare_replays.py` with pure `compare_replays(before, after)` and a two-file JSON CLI.
+- Matches by stable `event_id`; reports unchanged IDs and complete added, removed, and changed records in sorted deterministic order.
+- Rejects duplicate IDs, malformed or unsupported envelope fields/types, wrong game/source/disposition, naive timestamps, and non-synthetic source adapters.
+- Output is explicitly `LOCAL_SIMULATION` / `OFFLINE_ONLY`; no commands, bridge intents, or device fields are produced.
+- README documents invocation and constraints.
+
+### Verification
+- TDD RED: 11 initial cases failed by assertion because the API did not exist; after adding the malformed-event-type case, that new test exposed a TypeError from an unhashable list rather than the intended ValueError.
+- TDD GREEN: 12/12 focused unit tests passed after adding explicit string validation for event_type.
+- CLI: two JSON envelope arrays compared successfully; output classified one unchanged and one added event, exit 0.
+- Compile: `py_compile` for comparator and test file passed.
+- Exact Git blob identities match the tested local source/test files: comparator `5ceee9033973ed8f0cb54c231999e13dea294d27`; tests `6658e19af610c31c38ab006488430dacaff17606`. README blob `6052e08ca4442bcc859935df144287bee9ff9aa8`.
+- Existing replay/lifecycle regression suites and full repository CI were NOT_RUN in this turn. Runtime warmup emitted an unrelated spreadsheet-tool warning to stderr; unittest result itself was clean.
+
+### Limits and next action
+Synthetic-only comparison utility; no current provider semantics, live-game compatibility, empirical reliability, or device behavior inferred. No live game/provider/account/network/bridge/device/actuation or real/private assets accessed. Next: run the combined replay, lifecycle, and comparison test suites from the committed branch and close this task if all pass.
