@@ -1,10 +1,11 @@
-name: OW2 match lifecycle tests
+name: OW2 offline feature tests
 
 on:
   push:
     branches:
       - community-development
       - ow2/match-session-lifecycle
+      - ow2/map-mode-context
     paths:
       - "modules/overwatch-2/features/**"
       - ".github/workflows/ow2-match-session-lifecycle-tests.yml"
@@ -26,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: Install optional dataset image decoder
         run: python -m pip install Pillow
-      - name: Run offline synthetic lifecycle tests
+      - name: Run offline synthetic feature tests
         working-directory: modules/overwatch-2
         env:
           PYTHONPATH: features
@@ -39,4 +40,4 @@ jobs:
         run: python -m unittest discover -s . -p "test_*.py" -v
       - name: Compile Overwatch offline Python modules
         working-directory: modules/overwatch-2
-        run: python -m py_compile features/session_lifecycle.py features/tests/test_session_lifecycle.py tools/dataset-audit/*.py tools/dataset-audit/tests/*.py poc/gep-status-probe/probe.py poc/gep-status-probe/test_probe.py
+        run: python -m py_compile features/session_lifecycle.py features/tests/test_session_lifecycle.py features/match_context.py features/tests/test_match_context.py tools/dataset-audit/*.py tools/dataset-audit/tests/*.py poc/gep-status-probe/probe.py poc/gep-status-probe/test_probe.py
