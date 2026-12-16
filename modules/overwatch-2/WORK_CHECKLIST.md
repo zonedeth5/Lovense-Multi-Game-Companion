@@ -932,3 +932,12 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 6; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Result:** FAIL_REQUIRES_RECONCILIATION; structural audit only. No checkbox state changed and no semantic acceptance or empirical validation is inferred.
 - **Next:** Stage 9 persistence/audit closure for CANONICAL-FEATURE-IO-001.
+
+### Recursive checklist audit correction — CHK-AUDIT-2026-12-15-OW2-C107-T1-R1
+
+- **Correction:** The immediately preceding parser treated trailing punctuation as part of some row IDs. That duplicate-ID result is superseded; no checklist content changed.
+- **Corrected method:** Match the complete ID token as `OW2-<alphanumeric/hyphen segments>[.<alphanumeric segment>...]`, stopping before punctuation.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate IDs 6; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Corrected result:** FAIL_REQUIRES_RECONCILIATION; structural audit only. No checkbox state changed.
+- **Audit source:** current checklist blob before this correction: 893dfb2f082e52b3950da02a5c5fecf0305b4548.
