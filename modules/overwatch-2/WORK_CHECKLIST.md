@@ -1646,3 +1646,15 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This does not establish F7 acceptance or module completion.
 - **Mutation:** no task checkbox changed. F7 remains OPEN / ACCEPTANCE_NOT_PASSED; F8/F9 remain excluded.
 - **Next bounded action:** Run 6 / Global Cycle 160 / Overwatch Module Cycle 159 / Turn 1 — implement the minimal exact concrete nested-type guards in the approved F7 v2 source file, preserving the existing exact status guard; then run focused, full v2, v1 compatibility, and compile verification on exact revisions.
+
+
+## Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-record GREEN execution record
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001 / F7 only.
+- **RED:** corrected tests commit a565ce736937cbf728e1c3606b48efb165824383; Actions 49788334801 and 49788334770. v2 44 tests, four expected assertion failures plus one stateful-comparator error; v1 compatibility 40/40 passed; compile skipped.
+- **Source:** exact nested concrete-type guards added; commit e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; blob 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4; fetchback verified.
+- **GREEN:** exact commit runs 49788477511 and 49788477599 succeeded. v1 40/40, v2 44/44, combined targeted suite 56/56; compile passed in both workflows. Raw logs inspected.
+- **Test-authoring correction:** commit 91ead71b5b3fcff96574688473af2e298bc96f1b placed methods below unittest.main(); those tests were not discovered. Corrected test commit a565ce736937cbf728e1c3606b48efb165824383 moved the guard to EOF.
+- **Acceptance:** nested-record boundary/revalidation slice verified; F7 overall remains OPEN pending permutation-invariance acceptance audit. No acceptance checkbox changed.
+- **Safety:** offline synthetic only; F8/F9 excluded; no live game/provider/account/network/bridge/device/actuation; rights UNKNOWN / DEFERRED.
+- **Next:** audit existing F7 permutation-invariance tests; add only a missing test in the approved test file and observe RED before any source edit.
