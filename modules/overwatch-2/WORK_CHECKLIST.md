@@ -1386,3 +1386,11 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness or acceptance.
 - **Stage 1:** preflight and reconciliation records appended; no checkbox state changed; approach selection pending; no design or implementation plan approval inferred.
 - **Next:** user selects the remediation approach; then prepare the design document for approval. No source edits until design and plan approval.
+
+
+### Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — Stage 4 completion reconciliation
+
+- **Result:** Stage 4 closure report `research/OW2-SRC-005-REMEDIATION-STAGE4-TIMESTAMP-EVIDENCE-CLOSURE-2026-12-16.md`, blob `6529f356d7009e8cba52ba531106352eb3150e8a`; completion originated in concurrent same-module work and was reconciled here.
+- **Evidence:** workflow `49746523657` COMPLETED / SUCCESS; 40 v1 tests, 26 v2 tests, v1/v2 compile step; source/test exact fetchback verified. No checklist checkbox toggled by this reconciliation.
+- **Preservation:** v1 four source/test blobs unchanged; synthetic/offline only; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED.
+- **Next:** Stage 5 serialization/reconstruction, cross-version digest reproducibility, and schema invariants.
