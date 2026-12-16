@@ -1500,3 +1500,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 
 ### Next
 Stage 2 of 9 — orthogonal concept research on trusted policy distribution/registry trust anchors and asset-inventory provenance. No cryptographic mechanism, registry owner, or trust root is assumed.
+
+
+## Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 2
+
+- **Stage:** 2 of 9 — orthogonal concept research; COMPLETE for source-backed comparison and synthesis. No implementation.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-ORTHOGONAL-CONCEPT-RESEARCH-2026-12-16.md`; commit `b402dc597dbf66dbaeaf25d3b88fd12d2489fac4`; blob `c2a9ad8d13d2e8a31edb8372b0a0cf704a5d4c06`; exact fetchback verified.
+- **Research domains:** TUF trusted metadata distribution; in-toto subject-bound attestations; SLSA build provenance; Sigstore identity/transparency and policy separation; CycloneDX component inventories and declared completeness.
+- **Core finding:** integrity digest, authenticity, freshness/rollback resistance, inventory completeness, and authorization are separate properties. A self-computed digest does not authenticate a caller-supplied policy. A valid signer identity/signature does not prove rights or claim truth.
+- **Design recommendation:** use a pinned host trust configuration and policy-manifest resolver; a separate asset-revision-bound component inventory manifest with explicit completeness and provenance; subject-bound attestation; and a result that preserves every atomic global/component predicate and evidence mapping. No trust root, signer, algorithm, expiry interval, or external service selected.
+- **Limitations:** software supply-chain standards are analogies, not media-rights proof. TUF does not bootstrap trust; recognized attesters still require a separate policy; a signed inventory can still be incomplete or false.
+- **F1/F2:** remain open. **F3:** remains externally blocked until a host trust owner and authoritative inventory source are identified. **F4/F5:** candidate fixes still require exact-blob tests. **F6:** replace the vacuous test. Evidence status semantics remain deferred pending an authoritative versioned policy.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+- **Safety:** no code/tests/manifest, real/private assets, external provider data, live game, bridge, device, or actuation used.
+- **Next:** Stage 3 mathematical decomposition of policy/inventory binding, global/component predicate aggregation, completeness state, and atomic result reproducibility. No implementation.
