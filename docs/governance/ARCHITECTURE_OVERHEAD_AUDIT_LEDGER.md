@@ -1464,3 +1464,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture impact:** plan/ledger changes only. No runtime service, network hop, cache, event path, bridge/device path, or asset ingestion added.
 - **Evidence:** STATIC_REVIEW of current exact blobs and DERIVATION in the remediation plan; no tests/CI/benchmarks run in this Stage 1 turn. Runtime, memory, latency, storage, and authoring overhead NOT_MEASURED.
 - **Disposition:** Stage 1 plan recorded; no code changes. Next Stage 2 research: trusted policy distribution and asset inventory provenance; do not invent a trust root.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-REMEDIATION-STAGE2
+
+- **Run/cycle/turn:** Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1; branch community-development.
+- **Scope:** orthogonal concept research only; no code or runtime architecture changed.
+- **Candidate boundary:** pinned host trust configuration -> policy manifest resolver -> versioned policy manifest; asset-revision identity -> separately versioned component inventory with explicit completeness/provenance -> subject-bound attestation; atomic global/component predicate records -> policy evaluation -> traceable T/F/U result with authorization NOT_EVALUATED.
+- **Separation:** digest = integrity; signatures/attestations = authenticity under a configured trust policy; version/expiry metadata = distribution freshness/rollback resistance; inventory completeness = trusted producer/process claim; authorization = separate policy mapping.
+- **Standards analogy:** TUF for secure metadata distribution; in-toto for subject-bound attestations; SLSA for process provenance; Sigstore for identity and transparency; CycloneDX for component inventories/completeness/citations. None directly establishes media-rights correctness.
+- **Trust gap:** no host trust-root owner, recognized inventory producer, or authoritative source-owner mapping is established. F3 remains externally blocked; no key, signature algorithm, expiry interval, registry service, or remote dependency selected.
+- **Overhead:** proposed metadata/attestation/atomic-result structures add schema and maintenance burden; no service/network hop is proposed. Runtime, memory, latency, storage, and developer-time costs NOT_MEASURED.
+- **Evidence:** EXTERNAL + DERIVATION; no benchmark, code test, or empirical product validation.
+- **Next:** Stage 3 mathematical decomposition of policy/inventory identity, completeness, atomic results, and aggregation invariants.
