@@ -1874,3 +1874,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Excluded:** v1 files unchanged; F8/F9 excluded; F3 external trust/authority gates unchanged; no production/real-data/live-game/provider/account/network/bridge/device/actuation conclusions.
 - **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE4-F7-CI-VERIFICATION-2026-12-16.md`, blob `68431f5ffd02159693c1bf75d6d4e8754f526c25`.
 - **Next:** Stage 5 adversarial review limited to F7 implementation, validated comparator fields, and regression coverage. No new architecture proposal absent a falsifying case.
+
+
+### Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Stage 5 F7 comparator-boundary audit
+
+- Pipeline reviewed: typed request → constructor validation/snapshotting → evaluator revalidation → evidence-reference canonical sort → evaluation construction → returned-record sort → aggregate/digest/result.
+- Finding: The returned-record ordering key uses fixed scope literals, component IDs validated by exact built-in-string _required_text, and predicate names validated likewise. The evidence-reference key additionally sorts on status, but EvidenceReference.__post_init__ still uses isinstance(status, str) plus allowed-set membership. This leaves one caller-defined comparator path in the canonical evidence sort.
+- Smallest repair: exact built-in-string validation for status plus one focused subclass regression. No new service, layer, dependency, sort implementation, or serialization path is justified.
+- Evidence: STATIC_REVIEW + DERIVATION; exact source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377. No test, compile, CI, benchmark, or runtime executed this turn.
+- Measured overhead: runtime, latency, memory, CPU, I/O, and test duration NOT_MEASURED. No optimization claim.
+- Limits: no cross-language collation, production, real-asset, rights, policy authority, or live-use conclusion. F8/F9 excluded. F7 remains OPEN pending the uncovered status-field regression and exact-revision verification.
