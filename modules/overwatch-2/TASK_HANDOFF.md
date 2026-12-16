@@ -2111,3 +2111,22 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Architecture/process:** static audit only; no measured overhead; NO_NEW_ARCHITECTURE_ADAPTATION; NO_NEW_CLAIM. PI-2026-12-16-OW2-010 pre-write reconciliation rule consulted. The initial sign-in sequence deviation is preserved; no source/test/workflow changes and no checklist checkbox changes.
 - **Disposition:** Stage 1 COMPLETE_WITH_LIMITS; no new feature selected because the existing remediation is unfinished and the recorded parent claim is active under Worker 03. F7 is the first technical remediation candidate after the active owner releases the claim or the user explicitly authorizes transfer. Do not start Stage 2 research or implementation before that ownership decision.
 - **Next action:** obtain explicit user direction to transfer `TASK-OW2-SRC-005-REMEDIATION-001` from Worker 03 to this manual coding agent, or preserve Worker 03 ownership and wait for its handoff. If transferred, Run 5 Stage 2 is orthogonal-concept research for F7 only; no code/tests in Stage 2.
+
+## Run 5 / Global Cycle 145 / Overwatch Module Cycle 144 / Turn 1 — Stage 2 orthogonal concept research for F7
+
+### User-authorized ownership transfer
+
+- Explicit user “Yes” authorizes this manual Integrated Coding Agent to take over `TASK-OW2-SRC-005-REMEDIATION-001` from Checklist Worker 03.
+- Transfer is limited to this remediation child. Worker03's prior claim/history is retained; the separate parent `TASK-OW2-SRC-005` source-rights task and `OW2-PAIR-001.e/.f` workstreams are not transferred.
+- Current owner: ChatGPT / Manual Integrated Coding Agent (MOD-OW2), not Checklist Worker 03.
+
+### Stage 2 result
+
+- **Status:** RESEARCH_COMPLETE_WITH_LIMITS; F7 implementation/test already present in current source snapshot; acceptance NOT_PASSED.
+- **Research report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-F7-DETERMINISTIC-ORDERING-RESEARCH-2026-12-16.md`; commit `23f94d99a427301321bc19696202bdea48954bf9`; exact blob fetchback to be recorded after verification.
+- **Stale finding reconciliation:** Prior Stage 9 report blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2` described F7 as input-order-dependent. Current source blob `3b753461b58d0c23562a89f8cd61d93b7af817d2` sorts the returned evaluations by `(scope, scope_id, predicate_name)). Current test blob `4d11bbacd2b6e996e6fe1209f53310edcfced997` contains `test_returned_atomic_evaluations_have_canonical_order`. Both source/test blob IDs match the snapshot at commit `428aad82e2438d3b0e6632784afe0b5031e2424e`; therefore this implementation predates the current Stage 2 research and was not authored here.
+- **Conceptual result:** RFC 8785 sorts JSON object properties but preserves array order; an application-level array needs its own semantic order rule. Saquib et al. (PaPoC ’22) use causal/version-tree ordering for replicated operation histories, which is not the same problem as canonicalizing an unordered set of evaluation records. The existing stable-key sort is the minimal fit.
+- **Open detail:** Python string tuple ordering is deterministic for the same strings in this implementation. A cross-language contract would need explicit string comparison/normalization semantics; no cross-language consumer requirement is established.
+- **Verification:** Static inspection and exact blob comparison only. Tests, compile, CI, benchmark, and runtime NOT_RUN in Stage 2. F7 is IMPLEMENTED_IN_CURRENT_SOURCE / TEST_PRESENT / EXECUTION_NOT_RUN / ACCEPTANCE_NOT_PASSED.
+- **No changes:** No source/test/workflow/checklist/blocker edits; no new scientific claim or promotion. F8/F9 remain outside this stage's scope. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no live/provider/account/network/bridge/device/actuation.
+- **Next bounded action:** Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 mathematical decomposition of F7 only; formalize key uniqueness, comparator assumptions, permutation invariance, and adversarial counterexamples. No source edits in Stage 3.
