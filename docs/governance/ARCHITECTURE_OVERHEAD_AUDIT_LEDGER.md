@@ -1734,3 +1734,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Lineage:** Stage 4 historical commit and blobs are reconciled; no further history rewrite required. Current-blob CI remains the missing evidence gate.
 - **Measured overhead:** NOT_MEASURED. No runtime, latency, memory, I/O, or benchmark run.
 - **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION at Stage 7; Stage 8 may consider one additive test-plan/documentation adaptation only. No safety, bridge, device, or provider boundary changed.
+
+### Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 architecture adaptation audit
+
+- **Scope:** F13 evidence-reference ordering, UTC-normalized digest semantics, raw timestamp preservation, and the proposed two-case synthetic regression contract.
+- **Static architecture result:** no new component, dependency, serializer, public schema, resolver, service, provider, network, bridge, or device path is required. The proposal is test-contract-only and leaves the adapter unchanged.
+- **Expected algorithmic structure:** both cases exercise existing canonicalization paths; no complexity change is proposed. Runtime, latency, memory, CI duration, and compute overhead NOT_MEASURED.
+- **Safety/coupling:** v1 remains untouched; all four trust gates U; authorization NOT_EVALUATED; F3 remains EXTERNALLY_BLOCKED.
+- **Disposition:** one additive F13 test-contract proposal recorded; design approval pending; no implementation or tests run.
