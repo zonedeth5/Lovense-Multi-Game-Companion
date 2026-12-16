@@ -706,3 +706,23 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - OW2-BLK-005: NOT_RUN_OR_NOT_RECORDED; committed-revision execution evidence remains required.
 - OW2-BLK-006: EXTERNAL_EVIDENCE_GATE; real-data, rights, truth, production, and live-use claims remain blocked.
 - No implementation, tests, compilation, CI, benchmark, or promotion performed. Preserve the earlier provisional receipt as history; this is the controlling correction.
+
+
+## Preflight receipt — Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — OW2-PROMO-CAND-002
+
+- **Pointer:** OW2-PTR-GOV-010; candidate-specific issue OW2-PROMO-CAND-002 / OW2-KNOW-014.
+- **Bounded scope:** Assess the mathematical partial-matching count claim only. No candidate 001 reassessment, blocker processing, implementation, tests, benchmark, production transfer, or promotion unless every gate and reviewer requirement is satisfied.
+- **Branch:** `community-development`; branch head NOT_EXPOSED_BY_FILE_FETCH.
+- **Exact records fetched:** promotion register `bab4cfe69f18440b34643975f09b2621b52a7dab`; promoted-claims gate `abcbb48ebd1d78695dd3fa077ea120ceb216118c`; blocker register `39c2c83a9f70bf27fb49957ed037859b07dd066c`; knowledge ledger `c85c8a7c096bfc9c2ae8b5b8d8c8b839fc4c877f`; exact oracle source `2ad16cb9260ecb20db1be24fc0673c407841046d`; current footer `f13fc3404a9a2d627fecbdfbee79ec3b4ba1bedd); task handoff `d97342ffb922344ab5dc0591bbb32826d4aef546`; checklist `71d938135f8e90badef67f7005d8a3843d32a564); queue `1041ad554dc7678aa35159787a9a871a21126708).
+- **Prior candidate reconciliation:** OW2-PROMO-CAND-001 / OW2-KNOW-013 was already assessed in Run 2 / Global Cycle 96 / Turn 25 and remains DEFERRED_WITH_GAPS / UNPROMOTED. The previous root footer's pointer to candidate 001 is stale; the candidate register and checklist explicitly schedule candidate 002 next. Do not repeat candidate 001.
+- **All six blockers reviewed:**
+  - **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED for the exact matching-boundary plan. Not a gate for this bounded mathematical count claim.
+  - **OW2-BLK-002:** Register still says USER_DECISION_PENDING, but the later explicit user approval of the corrected plan included the 6×6 cap. The independent performance-evidence component remains open; this candidate expressly excludes runtime, memory, latency, or suitability claims. Do not close BLK-002 here.
+  - **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; unrelated to this claim.
+  - **OW2-BLK-004:** EVIDENCE_PENDING for user-reported read-only script output; unrelated; no user-script evidence inferred.
+  - **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED for committed oracle execution/raw test results. Static inspection of exact source blob is available; no runtime claim is made. This blocker continues to gate implementation/test execution claims, not the pure combinatorial derivation.
+  - **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE for annotation truth, metric policy, real-data transfer, rights, and live/production use. Not applicable to the bounded abstract combinatorial count; all those transfer claims remain excluded.
+- **Decision:** PROCEED_WITH_LIMITS for independent exact-integer derivation, recurrence cross-check, and static inspection of the isolated oracle only.
+- **Claim scope:** DERIVATION + STATIC_REVIEW; complete bipartite graph with p prediction and t truth vertices; count of one-to-one partial matchings including empty; exact balanced counts for n=6,7,8. No performance, memory, runtime, production, metric-policy, or annotation-truth conclusion.
+- **Safety:** offline/documentary only; no real/private assets, live game/provider/account/network, bridge, device, actuation, or external data.
+- **Reviewed before assessment:** YES.
