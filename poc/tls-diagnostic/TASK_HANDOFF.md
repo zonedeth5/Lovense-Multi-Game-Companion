@@ -1,7 +1,7 @@
 # Lovense PC TLS Diagnostic POC — Handoff
 
 **Task:** TASK-POC-TLS-001  
-**Status:** CLAIMED — design and plan approved by user; implementation not started  
+**Status:** CLAIMED — Task 1 source implemented; offline test execution pending  
 **Branch:** community-development
 
 ## Current objective
@@ -144,3 +144,14 @@ Stage 3 of 9 — mathematically decompose the strict policy predicate and negati
 - Production `DiagnosticCore.ps1`: NOT_CREATED. Network probe and UI remain out of scope for this slice.
 - No HTTP/API request, DNS/TCP/TLS endpoint request, game/account/provider access, bridge, device, or actuation.
 - Next: execute the exact test script under Windows PowerShell 5.1 to establish RED against the absent core file, then implement only the three Task 1 functions and rerun.
+
+
+## Run 2 / Global Cycle 143 / Turn 2 — Stage 8: Task 1 source implementation
+
+- Implemented `poc/tls-diagnostic/DiagnosticCore.ps1` with three bounded, pure helpers: `New-DiagnosticResult`, `Test-CertificatePolicy`, and `Get-CertificateSummary`.
+- Strict policy invariant: only `SslPolicyErrors.None` returns true; all non-zero values reject. Certificate summary records DNS SANs from OID `2.5.29.17` only; it does not infer SANs from CN.
+- Missing certificate is explicitly `NOT_AVAILABLE`; policy errors and chain status remain represented. No network, HTTP, endpoint, device, account, game, bridge, or actuation code was added.
+- Source was created and fetched back. Final blob: `435a4031b1662a9693da74601307598dd389ba72`. Latest source update commit: `f84e1111065b48fe3d13b108db205ae37941e993`.
+- Test execution remains **NOT_RUN**. Neither Windows PowerShell 5.1 nor `pwsh` is available in this execution environment. No GitHub Actions push run was returned for the initial source commit. No pass/fail test claim is made.
+- Static source review only; runtime behavior, SAN formatting on Windows, and exact PowerShell 5.1 compatibility remain unverified.
+- Next bounded action: obtain an actual Windows PowerShell 5.1 execution of `tests/Test-DiagnosticCore.ps1`; fix any observed failures before beginning the bounded probe workstream.
