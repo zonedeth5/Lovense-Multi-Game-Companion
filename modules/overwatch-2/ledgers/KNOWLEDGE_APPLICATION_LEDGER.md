@@ -961,3 +961,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** Any counterexample under documented comparator semantics; mutation testing showing no incremental detection; relation redundancy; or complexity/cost exceeding measured benefit.
 - **Status:** CERTIFIED_AS_BOUNDED_EXTERNAL_OBSERVATION; UNPROMOTED. No project-level claim or empirical transfer is asserted.
 - **Provenance:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`; report commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
+
+
+### OW2-KNOW-031 — Event-ID replay diff obeys four bounded metamorphic laws under strict input preconditions
+
+- **Origin:** Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a.
+- **Claim:** For two valid JSON-compatible replay arrays with unique event IDs, the current comparator partitions IDs into unchanged shared IDs, changed shared IDs, after-only added IDs, and before-only removed IDs using exact sorted-key compact JSON serialization. This partition implies (1) identity (D(X,X)), (2) direction reversal that exchanges added/removed and changed before/after snapshots, (3) shared-disjoint extension that adds only unchanged IDs/counts, and (4) single-field mutation sensitivity for a valid mutable field with stable event ID and different canonical serialization.
+- **Evidence class:** DEFINITION + DERIVATION + STATIC_REVIEW. Exact comparator blob `5ceee9033973ed8f0cb54c231999e13dea294d27`; focused test blob `6658e19af610c31c38ab006488430dacaff17606`; Stage 3 formal report blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
+- **Status:** FORMALIZED / UNPROMOTED / NOT_TESTED. This is a conditional derivation from the inspected implementation and validator, not a test result or proof of production correctness.
+- **Limitations:** Preconditions require valid envelopes and unique IDs within each input. The comparator compares full JSON serialization, does not sort by semantic sequence or enforce sequence monotonicity, and does not validate event-type-specific payload shape. JSON object key order is canonicalized; array order within nested payloads remains significant. No game, provider, real-data, rights, training, production, or live-use claim follows.
+- **Falsifiers:** Any counterexample on valid exact-revision inputs to identity, reversal, shared extension, or field mutation; any output that violates the disjoint ID partition/count equations; or a source change to validator/equality/output semantics that invalidates the preconditions.
+- **Project implication:** Four candidate metamorphic tests are formally specified. Array-order invariance is already represented by one test and is distinct from changing the semantic `sequence` field. No implementation/test edits or acceptance checkbox changes were made.
+- **Report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md`; commit `6fe1746770496d586820ec03975dc968141ad559`.
