@@ -18,6 +18,7 @@ from .context_projection import (
     MatchContext,
     project_match_context,
 )
+from .session_timeline import SessionTimeline, TimelineEntry, build_session_timeline
 from .session_lifecycle import (
     MatchLifecycleState,
     MatchLifecycleTransition,
@@ -40,4 +41,7 @@ __all__ = [
     "MatchLifecycleState",
     "MatchLifecycleTransition",
     "reduce_match_lifecycle",
+    "SessionTimeline",
+    "TimelineEntry",
+    "build_session_timeline",
 ]
