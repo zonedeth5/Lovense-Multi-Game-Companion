@@ -2054,3 +2054,14 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Repository updates:** blocker register status row and closure; issue-scoped preflight receipt; NO_NEW_CLAIM record; architecture-overhead audit; process-improvement screen. Exact fetchback and final blob identities are recorded in the sign-in register and root footer.
 - **Stage 8 lane:** OW2-BLK-001 blocker turn complete. Do not combine OW2-PROMO-CAND-001 assessment with this blocker turn; the separate promotion-candidate turn is next per Atomic Read Map.
 - **Safety:** offline/synthetic only; no live game/provider/account/network, bridge, device, actuation, real/private data, rights, or production validation.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 final disposition
+
+- **Corrected disposition:** RESOLVED — USER_APPROVAL_RECEIVED. Prior conversation-context retrieval recovered the user's explicit “Yes” at 2026-12-16T08:39:40Z (03:39:40 America/New_York), directly approving the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6×6 cap.
+- **Exact plan:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`, fetched and matched.
+- **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; updated blob `5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61`.
+- **Audit trail:** the provisional pending conclusion from the immediate visible message is retained; the recovered explicit prior decision supersedes it. This avoids deleting the initial evidence limitation.
+- **BLK-002:** remains separately open for its own turn because performance evidence remains outstanding; the count 13,327 is combinatorial, not a measured runtime bound. No BLK-002 closure inferred.
+- **Implementation state:** plan approved, but no implementation, tests, compile, CI, or benchmark performed in this turn. Continue tests-first and all existing safety gates.
+- **Next:** dedicated Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001 remains separately scheduled; process BLK-002 in its own blocker turn.
