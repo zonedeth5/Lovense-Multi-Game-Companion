@@ -736,3 +736,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** REPOSITORY_RECORD + STATIC_REVIEW. Exact corrected plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` fetched and matched. Prior user design approval is distinguished from plan approval.
 - **Decision:** USER_DECISION_PENDING; no blocker closure. Current user instruction authorizes blocker processing only, not approval of the plan.
 - **Limits:** no implementation, tests, compile, CI, benchmark, promotion, rights, truth, freshness, authority, or live-use claim.
+
+
+### Superseding decision record — Run 4 / Global Cycle 141 / OW2-BLK-001
+
+- This entry supersedes the provisional same-cycle NO_NEW_CLAIM note that incorrectly treated approval as absent. The recovered user decision is explicit: “Yes” at 2026-12-16T08:39:40Z, approving exact plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8, including the proposed 6×6 cap.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This is a USER_DECISION record, not a scientific claim or external-source intake.
+- **Blocker state:** OW2-BLK-001 RESOLVED — USER_APPROVAL_RECEIVED. OW2-BLK-002 remains for its own blocker-processing turn; its separate performance-evidence criterion remains outstanding.
+- **Limits:** Approval does not verify implementation correctness or runtime; no code/tests/compile/CI/benchmark were run. OW2-BLK-005 and OW2-BLK-006 remain independent gates.
