@@ -6205,6 +6205,75 @@ run_3_global_cycle_120_turn_1:
     global_cycle: 121
     module_cycle: 120
     turn: 1
-    stage: "5 of 9 — Adversarial review"
-    issue: "TASK-OW2-SRC-005-REMEDIATION-001"
-    action: "Challenge the Stage 3 contract and Stage 4 test suite with counterexamples for global/component scope, inventory completeness, resolver authority, atomic evidence mapping, applicability/N/A, revocation/freshness, digest replay, and non-authorization. No code implementation."
+    stage: "Feature 3 — deterministic read-only session-context snapshot API"
+    issue: "TASK-OW2-TEST-001-REPLAY-003"
+    action: "After fresh sign-in/read receipt and issue-specific pointer/blocker preflight, implement a versioned read-only snapshot combining lifecycle and context with explicit unknown/freshness semantics; tests-first; no bridge/device/command output."
+
+
+run_3_global_cycle_119_turn_1:
+  module: "Overwatch"
+  module_cycle: 118
+  turn: 1
+  task_id: "TASK-OW2-TEST-001-REPLAY-002"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "Feature 2 — deterministic local session-lifecycle reducer"
+  status: "DONE_LOCALLY; 22_OF_22_FOCUSED_TESTS_PASS; PY_COMPILE_EXIT_0; EXACT_LOCAL_GIT_BLOB_MATCH"
+  branch: "community-development"
+  opening_branch_head: "165157bf38e270957ad1d53b9054ecb8e360bf2d"
+  artifacts:
+    implementation:
+      path: "modules/overwatch-2/poc/offline-replay/lifecycle.py"
+      blob: "caf3786e18a4286e9e63d41a751c6a169b2fb72e"
+      commit: "22b1bfff299b8d25823c7cd906eaefb0cbb12b41"
+    tests:
+      path: "modules/overwatch-2/poc/offline-replay/test_lifecycle.py"
+      blob: "b64988464cc8371ed756567a90be479306f77bf8"
+      commit: "ec57e9ea976f0060c97e866b6b94b37e7ef226de"
+    readme:
+      path: "modules/overwatch-2/poc/offline-replay/README.md"
+      blob: "01eb70ee31d600d37efe725bdf8e64d288bee00f"
+      commit: "7e98ab75939fd8321f9a6a77f5ba7dc718f11c41"
+  verification:
+    tdd_red: "Import failed before lifecycle.py implementation, as expected."
+    tests: "13 lifecycle + 9 replay = 22 PASS"
+    integration: "Synthetic replay fixture -> normalized envelopes -> reducer -> ENDED state with context."
+    py_compile: "EXIT_0 for replay.py, lifecycle.py, test_replay.py, test_lifecycle.py"
+    exact_local_git_blob_match:
+      lifecycle: true
+      test_lifecycle: true
+      replay: true
+      test_replay: true
+    full_repository_ci: "NOT_RUN"
+  behavior:
+    known_states: ["ACTIVE", "PAUSED", "ENDED", "NOT_IN_MATCH"]
+    context: "map/mode/queue tracked separately; context-only input does not infer session state"
+    degraded_conditions: ["unknown state", "unsupported event", "invalid transition", "conflicting duplicate ID", "sequence regression", "malformed payload"]
+    duplicate_policy: "Exact duplicate IDs suppressed; conflicting duplicate IDs degrade."
+    recovery: "Later explicit recognized state anchor can resynchronize degraded state."
+    output: "SESSION_STATE_ONLY; no commands, bridge intents, or device commands"
+    source_class: "LOCAL_SIMULATION"
+    live_use_disposition: "OFFLINE_ONLY"
+  governance:
+    pointer_registry_contains_preflight: true
+    queue_task_status: "DONE_LOCALLY"
+    checklist_audit_commit: "820d3b22efbc6a87c60f847758c43093815c15c3"
+    checklist_audit_blob: "ea09a3975cfb58bb437fca86a791e7626862ba22"
+    handoff_blob: "c6cab9457034a03414776782dbbf96228fde102d"
+    signout_recorded: true
+    architecture_audit_blob: "37b3fe89b2ba55ee0a553d5f244c29bfb919ad61"
+    full_repository_ci: "NOT_RUN"
+  scope:
+    game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    real_private_assets: "NOT_ACCESSED"
+    measured_runtime_memory_latency: "NOT_MEASURED"
+  claims:
+    new_scientific_claim: "NO_NEW_CLAIM"
+    implementation_evidence: "OBSERVATION; local synthetic tests only"
+  next_turn:
+    run: 3
+    global_cycle: 121
+    module_cycle: 120
+    turn: 1
+    stage: "Feature 3 — deterministic read-only session-context snapshot API"
+    issue: "TASK-OW2-TEST-001-REPLAY-003"
+    action: "After fresh sign-in/read receipt and issue-specific pointer/blocker preflight, implement a versioned read-only snapshot combining lifecycle and context with explicit unknown/freshness semantics; tests-first; no bridge/device/command output."
