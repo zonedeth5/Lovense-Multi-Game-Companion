@@ -583,3 +583,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Disposition:** Stage 4 COMPLETE_WITH_ACCEPTANCE_GAPS; this is a test-first gap demonstration, not implementation acceptance. Full repository suite/CI NOT_RUN.
 - **Boundary:** no adapter implementation, assets, permissions, product integration, or empirical transfer. F3 remains externally blocked.
 - **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. Parent ADAPT-OW2-030 unchanged.
+
+### ADAPT-OW2-030 — Stage 5 adversarial review supplement
+
+- **Origin:** Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 5.
+- **Review artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`.
+- **Canonical source:** adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; Stage 4 tests blob `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`.
+- **Findings:** F1 global predicates and F2 atomic result/evidence mapping remain missing. F3 policy/inventory authority and completeness remain unresolved; N/A T mapping is caller-controlled. F4 timezone-awareness and F5 UNKNOWN reference typing pass targeted structural tests. F6 non-vacuous mutation and permutation tests are present.
+- **Supplemental reference model:** 18/18 CI pass is a specification-model result only. It does not import the adapter; its policy/trust inputs remain caller-controlled, so it cannot establish F3.
+- **Design boundary:** user-selected GK-005 hybrid remains preferred: immutable package-owned baseline plus host-resolved concrete policy. Trust owner, registry/resolver, trusted root, and inventory attester remain unidentified. No keys or authority are invented.
+- **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No production change or authorization implication.
