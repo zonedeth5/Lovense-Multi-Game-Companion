@@ -1418,3 +1418,11 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **CI:** workflow commit `7257b474796215490d263d6a50a9b9dda54e1d02`; exact workflow run 49743462477 on commit `2eb5de8c60b25b33c886e3562f3d5f768cd7afa2` was observed IN_PROGRESS; final result pending.
 - **Limits:** normalized synthetic contract only. No live roster, provider mapping, retail schema compatibility, publisher permission, bridge, or device operation is established.
 - **Next:** verify Actions and fetch back source/tests/exports/workflow/README/pointer. Keep parent OW2-FEAT-004 open; do not merge.
+
+
+### Verification result — OW2-FEAT-004.a
+
+- **GitHub Actions:** run 49743462477 SUCCESS on commit `2eb5de8c60b25b33c886e3562f3d5f768cd7afa2`. Job `match-lifecycle` completed all steps successfully: 66/66 offline feature tests, 107/107 dataset-audit tests, 5/5 provider-status parser tests, and Python compilation.
+- **Roster subset:** 11/11 PASS, including non-iteration of the supplied per-player roster collection sentinel.
+- **Disposition:** OW2-FEAT-004.a SYNTHETICALLY_CHECKED. Parent OW2-FEAT-004 remains open; live schema mapping, publisher policy, source authorization, integration, and live use are not established.
+- **Next bounded feature:** OW2-UI-001 source status and degraded/unavailable states, unless additional roster child requirements are identified during integration. Continue one bounded feature at a time.
