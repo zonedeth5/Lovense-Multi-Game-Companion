@@ -1492,3 +1492,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** runtime, memory, latency, storage, and developer-time costs NOT_MEASURED. The design adds result-record and trust-metadata fields; no measured overhead claim.
 - **Disposition:** Stage 3 complete for formal decomposition; F1/F2 implementation/testing open; F3 externally blocked; no new claim or promotion.
 - **Next:** Stage 4 deterministic synthetic verification, no real assets or product integration.
+
+
+## Architecture overhead audit — Run 3 / Global Cycle 118 / Turn 1 — GOV-LLM-COORD-001
+
+- **Scope:** repository-wide LLM coordination and shared-context read path.
+- **Change:** mandatory append-only sign-in/out register, mandatory shared knowledge document, Atomic Read Map enforcement pointer, and module instruction reminder.
+- **Architecture effect (static):** adds two mandatory read/write governance operations per agent turn and one shared knowledge read; reduces reliance on private chat context and makes ownership/handoff traceable. It does not add to the product runtime, bridge, network, device, or game pipeline.
+- **Measured overhead:** NOT_MEASURED. No latency, token, storage-growth, contention, or concurrency benchmark was run.
+- **Risks:** append-only register growth; simultaneous agents may race when updating the same register. The current GitHub contents workflow has no atomic append primitive; agents must fetch the latest blob before each sequential update and retry on SHA conflicts. This register is coordination metadata, not a distributed lock.
+- **Mitigation:** one stable worker alias per loop, unique entry IDs, append-only events, queue claims remain authoritative, and stale entries require explicit reconciliation. A future concurrency test may be useful if parallel loops collide.
+- **Disposition:** IMPLEMENTED AS DOCUMENTATION; SYNTHETICALLY/EMPIRICALLY UNTESTED; NO PRODUCT RUNTIME CHANGE.
