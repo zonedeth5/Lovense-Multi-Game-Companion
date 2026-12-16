@@ -52,3 +52,20 @@ Compare the candidate against `docs/governance/PROMOTED_CLAIMS_LEDGER.md`. Recor
   8. Explicit decision/scope: recorded here as DEFERRED_WITH_GAPS.
 - **Disposition:** DEFERRED_WITH_GAPS — NOT PROMOTED. Exact committed oracle execution/raw results, adversarial/tie/threshold fixture coverage, exact revision reproducibility, and a tightened certification record remain open. No entry added to the promoted ledger.
 - **Next:** Keep candidate unpromoted; do not modify the production evaluator. Candidate 002 remains a separate next-turn assessment.
+
+
+## Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — OW2-PROMO-CAND-002 assessment
+
+- **Candidate:** OW2-PROMO-CAND-002 / OW2-KNOW-014.
+- **Preflight:** OW2-PTR-GOV-010; all six blockers reviewed; receipt in ISSUE_BLOCKER_POINTERS.md.
+- **Exact bounded claim:** For complete bipartite p×t graphs, the number of one-to-one partial matchings including the empty matching is M(p,t)=Σ C(p,k)C(t,k)k!, k=0..min(p,t). Balanced exact values: 6×6=13,327; 7×7=130,922; 8×8=1,441,729.
+- **Independent verification:** exact arbitrary-precision integer evaluation plus an independent DP recurrence; totals agree for all p,t pairs in 0..4 and balanced n=6,7,8. Per-cardinality rows recorded in the assessment report. Static source review of exact oracle blob 2ad16cb9260ecb20db1be24fc0673c407841046d confirms unmatched branch, distinct unused-truth choices, empty matching, and materialized outputs.
+- **Evidence class:** DERIVATION + STATIC_REVIEW. No empirical/runtime evidence.
+- **Scope:** SYNTHETIC_MODEL_ONLY. Explicitly excludes runtime, memory, latency, recursion-call, throughput, safe-cap, metric-policy, annotation-truth, product, production, and live-use claims.
+- **Promotion gate:** technical gates pass within the bounded mathematical scope; project adaptation NOT_APPLICABLE. Independent reviewer/owner decision remains outstanding.
+- **Disposition:** READY_FOR_PROMOTION_REVIEW — NOT_PROMOTED. No entry added to PROMOTED_CLAIMS_LEDGER.md.
+- **Blockers:** BLK-002 performance-evidence component remains open; BLK-005 committed-oracle execution remains unverified; BLK-006 remains a hard gate for real-data/rights/production/live claims. None is closed by this candidate turn.
+- **Report:** research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md; blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2; commit d539a9e9b04d45e8e3a928d2e330d37c6abd613a.
+- **Candidate 001 reconciliation:** OW2-PROMO-CAND-001 / OW2-KNOW-013 already assessed in Run 2 / Global Cycle 96 / Turn 25 and remains DEFERRED_WITH_GAPS / UNPROMOTED. The previous root footer's candidate-001 next pointer was stale; candidate 002 was the next unprocessed candidate. Candidate 001 was not repeated.
+- **Execution:** no repository tests, compile, CI, benchmark, or committed-oracle execution; no source/test/workflow changes.
+- **Next:** Stage 9 persistence/recursive audit and governance closeout; then hand off to the next bounded Overwatch POC feature. Keep BLK-002 performance evidence separate.
