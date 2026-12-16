@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 2
   cycle: 115
   turn: "1"
-  current_step: "Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — Stage 9 adversarial review and persistence audit for TASK-OW2-SRC-005"
-  status: "STAGE_9_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1_F6_REMEDIATION_REQUIRED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_NOT_PROMOTED; NO_NEW_CLAIM; SYNTHETIC_REVIEW_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
+  current_step: "Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — Stage 9 persistence closeout and post-review deviation recording for TASK-OW2-SRC-005"
+  status: "STAGE_9_REVIEW_COMPLETE; POST_STAGE9_OUT_OF_SCOPE_CODE_MODIFICATIONS_RECORDED; USER_REVIEW_REQUIRED; ACCEPTANCE_NOT_PASSED; F1_F2_REMAIN_OPEN; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PARTIALLY_IMPLEMENTED_NOT_PROMOTED; NO_NEW_CLAIM; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -26,7 +26,7 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 9
     current_stage_title: "Canonical typed-envelope adversarial review and persistence audit"
-    stage_status: "STAGE_9_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1_F6_REMEDIATION_REQUIRED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PARTIALLY_IMPLEMENTED; NO_NEW_CLAIM"
+    stage_status: "STAGE_9_REVIEW_COMPLETE; POST_STAGE9_OUT_OF_SCOPE_CODE_MODIFICATIONS_RECORDED; USER_REVIEW_REQUIRED; ACCEPTANCE_NOT_PASSED; F1_F2_REMAIN_OPEN; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PARTIALLY_IMPLEMENTED_NOT_PROMOTED; NO_NEW_CLAIM"
     stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -34,7 +34,7 @@ yaml_persistence_state_footer:
     next_stage: 1
     next_stage_title: "Run 3 / Stage 1 — adapter-remediation acceptance plan and fresh preflight"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005 remains OPEN; Stage 9 review complete; canonical Stage 8 adapter acceptance NOT_PASSED; F1-F6 remediation required"
+    current_task_claim: "TASK-OW2-SRC-005 remains OPEN; Stage 9 review complete; later out-of-scope canonical adapter/test changes preserved but NOT_ACCEPTED pending user review; F1/F2 remain open; new Run 3 Stage 1 remediation plan required"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -270,7 +270,7 @@ yaml_persistence_state_footer:
     new_claim: "NO_NEW_CLAIM"
     existing_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED"
     adaptation: "ADAPT-OW2-030; PARTIALLY_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; NOT_PROMOTED"
-    evidence_class: "OBSERVATION + DERIVATION; static source/test review; Stage 8 test outcomes reported by prior artifact, not independently rerun in Stage 9"
+    evidence_class: "OBSERVATION + SYNTHETIC + DERIVATION; 38/38 isolated tests; 5/5 targeted mutations detected; out-of-scope post-review modifications NOT_ACCEPTED"
     promotion_disposition: "OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 NOT_PROMOTED; TASK-OW2-SRC-005 OPEN"
     artifacts:
       stage7_claim_certification:
@@ -284,53 +284,53 @@ yaml_persistence_state_footer:
         status: "EXACT_FETCHBACK_VERIFIED"
       canonical_stage8_adapter:
         path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py"
-        blob: "b916448ad3eb6b409b99588e39701a8c5cdbc6ef"
-        status: "EXACT_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY"
+        blob: "ad9c5583e9271ec6beb15ad5a02b279a2d253017"
+        status: "EXACT_FETCHBACK_VERIFIED; OUT_OF_SCOPE_NOT_ACCEPTED_PENDING_USER_REVIEW"
       canonical_stage8_tests:
         path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py"
-        blob: "790b9d552148a99ad403da54843bb58df3e2385c"
-        status: "EXACT_FETCHBACK_VERIFIED; 27_OF_27_REPORTED_BY_STAGE8_ARTIFACT; NOT_RERUN_IN_STAGE9"
+        blob: "9615c34e30a5384f88ad08e41ac8657f1c302e61"
+        status: "EXACT_FETCHBACK_VERIFIED; 38_OF_38_LOCAL_TESTS_PASS; OUT_OF_SCOPE_NOT_ACCEPTED_PENDING_USER_REVIEW"
       stage8_report:
         path: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md"
         blob: "0cf94a1331d2631896a96d8ca604fc22f63e9337"
         status: "EXACT_FETCHBACK_VERIFIED"
       checklist:
         path: "modules/overwatch-2/WORK_CHECKLIST.md"
-        blob: "108909399e6be73eabb6ade7e2d9ea85a49115f1"
-        status: "EXACT_FETCHBACK_VERIFIED; 75_ACTIVE_ROWS; STAGE7_STAGE8_STAGE9_CHECKED; PARENT_TASK_OPEN"
+        blob: "9ac6576418b4177c029f7b43d90dbc33cd366836"
+        status: "EXACT_FETCHBACK_VERIFIED; 75_ACTIVE_ROWS; 23_CHECKED; 52_OPEN; STRUCTURAL_PASS_WITH_OPEN_WORK; PARENT_TASK_OPEN"
       handoff:
         path: "modules/overwatch-2/TASK_HANDOFF.md"
-        blob: "9aa88895e8287b0826c77d53b62acfb8159891cb"
-        status: "EXACT_FETCHBACK_VERIFIED"
+        blob: "786c98154d7ad84a8f3e1e2bd078017620c1b4df"
+        status: "EXACT_FETCHBACK_VERIFIED; POST_STAGE9_DEVIATION_RECORDED"
       task_queue:
         path: "docs/governance/OUTSTANDING_TASKS.md"
-        blob: "613b2352a540fec465c9aab75c1b621348da25d7"
-        status: "EXACT_FETCHBACK_VERIFIED"
+        blob: "51fb5fe4261d6ff97aa60e9025d6956f1f0e3b5c"
+        status: "EXACT_FETCHBACK_VERIFIED; POST_STAGE9_DEVIATION_RECORDED"
       knowledge_ledger:
         path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
         blob: "6c2cf697524429dbc5e6f0028c9f3a4351f9b54e"
         status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_CLAIM"
       adaptation_ledger:
         path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
-        blob: "b424a69276f322b877059367a821da24645812e5"
-        status: "EXACT_FETCHBACK_VERIFIED; ADAPT_OW2_030_NOT_PROMOTED"
+        blob: "86f68a8b536bd3803c4fe4cc22a9aa9e4fb39c7d"
+        status: "EXACT_FETCHBACK_VERIFIED; ADAPT_OW2_030_PARTIALLY_IMPLEMENTED_NOT_PROMOTED"
       architecture_audit:
         path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
-        blob: "1d9f0133a5d13465d1e63b5e1c88f60b5c7d934c"
-        status: "EXACT_FETCHBACK_VERIFIED; OVERHEAD_NOT_MEASURED"
+        blob: "89031132e68758f15873490f33d711543c93c514"
+        status: "EXACT_FETCHBACK_VERIFIED; POST_STAGE9_DEVIATION_AUDIT; OVERHEAD_NOT_MEASURED"
       pointer_registry:
         path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
-        blob: "6037d3efbfbf1f69336e36ee83073ed6d4d4ef85"
-        status: "EXACT_FETCHBACK_VERIFIED; STAGE7_CERT_AND_STAGE9_PREFLIGHT_RECORDED"
+        blob: "604bc9b089104ae6744a51ba5bbcdba80a09bd8c"
+        status: "EXACT_FETCHBACK_VERIFIED; STAGE8_POINTER_SUPERSEDED; STAGE9_BOUNDARY_VIOLATION_RECORDED"
       duplicate_candidate_reconciliation:
         path: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md"
         blob: "486505e5a132b0682829341e62a0357a8bb492f9"
         status: "PRESERVED; DUPLICATE_CANDIDATE_NOT_CANONICAL_NOT_INTEGRATED"
     execution:
-      code_changes: "NONE_IN_STAGE9; CANONICAL_ADAPTER_NOT_MODIFIED"
+      code_changes: "CANONICAL_RESEARCH_ADAPTER_AND_TESTS_CHANGED_OUT_OF_SCOPE_AFTER_STAGE9_REVIEW; NO_PRODUCT_RUNTIME_INTEGRATION; NOT_ACCEPTED_PENDING_USER_REVIEW"
       stage7_tests: "12_OF_12_PASS; 2187_COMBINATIONS; EXACT_PRIMITIVE_AND_TEST_BLOBS_REPRODUCED; PY_COMPILE_PASS"
-      stage8_tests: "27_OF_27_AND_PY_COMPILE_PASS_REPORTED_BY_STAGE8_ARTIFACT; NOT_RERUN_IN_STAGE9"
-      stage9_review: "STATIC_ADVERSARIAL_REVIEW; F1_F6_RECORDED; NO_RUNTIME_TEST_CLAIM"
+      stage8_tests: "38_OF_38_ISOLATED_TESTS_PASS; PY_COMPILE_EXIT_0; 5_OF_5_TARGETED_MUTATIONS_DETECTED; FULL_REPOSITORY_SUITE_AND_CI_NOT_RUN"
+      stage9_review: "ORIGINAL_REVIEW_COMPLETED; LATER OUT_OF_SCOPE HARDENING TESTED; ACCEPTANCE_NOT_PASSED; USER_REVIEW_REQUIRED"
       assets_images_weights_private_data: "NOT_DOWNLOADED_OR_INSPECTED"
       annotation_review_inference_training: "NOT_RUN"
       colab_gpu_windows: "NOT_ACCESSED"
@@ -346,7 +346,7 @@ yaml_persistence_state_footer:
       orphan_children: 0
       checked_parents_with_open_descendants: 0
       result: "PASS_WITH_OPEN_WORK; structural only"
-      checklist_blob: "108909399e6be73eabb6ade7e2d9ea85a49115f1"
+      checklist_blob: "9ac6576418b4177c029f7b43d90dbc33cd366836"
     unresolved:
       - "F1: global asset identity, platform access, privacy/publicity, retention, and purpose predicates are absent from canonical Stage 8 schema."
       - "F2: result omits atomic predicate states and predicate-to-evidence associations; aggregate is not reproducible from result alone."
@@ -365,6 +365,67 @@ yaml_persistence_state_footer:
       issue: "TASK-OW2-SRC-005"
       pointer: "Create a new Stage 1 remediation pointer for F1-F6 before implementation"
       action: "Write a tests-first bounded remediation plan for global predicate schema, authoritative policy/inventory binding, predicate-to-evidence result traceability, timezone-aware timestamps, UNKNOWN evidence_ref validation, and non-vacuous substitution tests. Run a fresh blocker preflight. Do not modify the canonical adapter until the plan and preflight are recorded."
+    supplemental_deviation:
+      status: "POST_STAGE9_OUT_OF_SCOPE_CHANGES; PRESERVED; NOT_ACCEPTED_PENDING_USER_REVIEW"
+      cause: "Stale conversation summary/root footer was followed before latest handoff/queue/checklist and Stage 9 no-code pointer were reconciled."
+      pointer_correction: "OW2-PTR-TASK-OW2-SRC-005-STAGE8 is redundant/superseded; OW2-PTR-TASK-OW2-SRC-005-STAGE9 remains controlling."
+      canonical_adapter:
+        path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py"
+        baseline_blob: "b916448ad3eb6b409b99588e39701a8c5cdbc6ef"
+        final_blob: "ad9c5583e9271ec6beb15ad5a02b279a2d253017"
+        commits: ["2621a682c1b7015ed4780e487ede12565876d8ca", "7c64c8724114e2813846326a1ec94a08b4d4c00a"]
+      canonical_tests:
+        path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py"
+        baseline_blob: "790b9d552148a99ad403da54843bb58df3e2385c"
+        final_blob: "9615c34e30a5384f88ad08e41ac8657f1c302e61"
+        commits: ["e27f5a461740bb797351086c0369d04789f4bbf2", "5f83eece936a42dbcffaa3bcd159244f7e175779"]
+      supplemental_report:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-ACCEPTANCE-2026-12-16.md"
+        commit: "2de640af6136fc8002360de6132ffafd01e2bd57"
+        blob: "1e7c7442b7ffdfd335b7c9fb5223bf4265b76053"
+      raw_results:
+        path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-RAW-RESULTS-2026-12-16.txt"
+        commit: "40ed1deaaca82d91521ccbccc9fea779dcefe8dd"
+        blob: "eb32370beccc27d26faea35564bf6c351d8c6f72"
+      governance_records:
+        task_queue_blob: "51fb5fe4261d6ff97aa60e9025d6956f1f0e3b5c"
+        checklist_correction_blob: "381f8472380cc5dcd9fc282fb36b427b24614a7e"
+        handoff_blob: "786c98154d7ad84a8f3e1e2bd078017620c1b4df"
+        architecture_audit_blob: "89031132e68758f15873490f33d711543c93c514"
+        process_improvement_blob: "ff557d94c4fc0dc81f2c79c321faccbafefa2106"
+        adaptation_ledger_blob: "86f68a8b536bd3803c4fe4cc22a9aa9e4fb39c7d"
+        pointer_registry_blob: "604bc9b089104ae6744a51ba5bbcdba80a09bd8c"
+      recursive_checklist_audit:
+        id: "CHK-AUDIT-2026-12-16-OW2-C115-T1-POST-DEVIATION"
+        commit: "925ed2355dd95b3dad712dcfb9520706aa0fdd32"
+        blob: "9ac6576418b4177c029f7b43d90dbc33cd366836"
+        rows: 75
+        checked: 23
+        open: 52
+        duplicate_ids: 0
+        missing_parent_ids: 0
+        orphan_children: 0
+        checked_parents_with_open_descendants: 0
+        result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+      local_verification:
+        environment: "Python 3.13.5 isolated container"
+        tests: "38/38 PASS"
+        py_compile: "EXIT_0"
+        targeted_mutations: "5/5 DETECTED"
+        full_repository_suite_ci: "NOT_RUN"
+      remaining:
+        - "F1 global predicate dimensions remain unresolved."
+        - "F2 atomic predicate states and predicate-to-evidence result mapping remain unresolved."
+        - "Policy authority, evidence truth, age-based freshness, and consumer-side digest enforcement remain unverified."
+        - "BLK-006 still blocks real-data, rights, training, transfer, production, and permission claims."
+      next_turn:
+        run: 3
+        global_cycle: 116
+        module_cycle: 115
+        turn: 1
+        stage: "1 of 9 — Adapter remediation acceptance plan and fresh preflight"
+        issue: "TASK-OW2-SRC-005"
+        action: "Reconcile current canonical blobs and the out-of-scope patch state; write a bounded tests-first remediation acceptance plan for F1/F2 and residual F3-F6 gaps; perform fresh blocker/pointer preflight before any further code modification."
   persistence_integrity:
     rule: "Preserve the complete original footer and all prior turn records; append new turn state; update only current-state summary fields when the active turn advances."
     original_footer_preserved: true
@@ -5725,3 +5786,55 @@ run_2_global_cycle_115_turn_1:
     turn: 1
     stage: "Stage 1 of 9 — Adapter remediation acceptance plan and fresh preflight"
     action: "Create a bounded tests-first remediation plan and fresh blocker preflight for F1-F6 before changing the canonical adapter."
+
+run_2_global_cycle_115_turn_1_supplemental_deviation:
+  task_id: "TASK-OW2-SRC-005"
+  stage: "Post-Stage-9 continuation deviation and persistence correction"
+  status: "OUT_OF_SCOPE_CANONICAL_RESEARCH_CODE_AND_TEST_CHANGES_PRESERVED; NOT_ACCEPTED_PENDING_USER_REVIEW"
+  branch: "community-development"
+  cause: "Latest handoff/queue and Stage 9 no-code pointer were not reconciled before the continuation wrote code."
+  adapter:
+    path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py"
+    final_blob: "ad9c5583e9271ec6beb15ad5a02b279a2d253017"
+    commits: ["2621a682c1b7015ed4780e487ede12565876d8ca", "7c64c8724114e2813846326a1ec94a08b4d4c00a"]
+  tests:
+    path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py"
+    final_blob: "9615c34e30a5384f88ad08e41ac8657f1c302e61"
+    commits: ["e27f5a461740bb797351086c0369d04789f4bbf2", "5f83eece936a42dbcffaa3bcd159244f7e175779"]
+  supplemental_report:
+    path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-ACCEPTANCE-2026-12-16.md"
+    commit: "2de640af6136fc8002360de6132ffafd01e2bd57"
+    blob: "1e7c7442b7ffdfd335b7c9fb5223bf4265b76053"
+  raw_results:
+    path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-RAW-RESULTS-2026-12-16.txt"
+    commit: "40ed1deaaca82d91521ccbccc9fea779dcefe8dd"
+    blob: "eb32370beccc27d26faea35564bf6c351d8c6f72"
+  verification:
+    local_tests: "38/38 PASS"
+    py_compile: "EXIT_0"
+    targeted_mutations: "5/5 DETECTED"
+    full_repo_ci: "NOT_RUN"
+    real_assets_data_live_game_bridge_device: "NOT_USED"
+  governance:
+    stage8_pointer: "REDUNDANT / SUPERSEDED"
+    stage9_pointer: "CONTROLLING; no-code boundary was violated"
+    recursive_checklist_audit_commit: "925ed2355dd95b3dad712dcfb9520706aa0fdd32"
+    recursive_checklist_audit_blob: "9ac6576418b4177c029f7b43d90dbc33cd366836"
+    recursive_checklist_audit: "75 rows; 23 checked; 52 open; 0 duplicates; 0 orphans; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK"
+  claims:
+    new_claim: "NONE"
+    OW2-KNOW-025: "UNPROMOTED"
+    ADAPT-OW2-030: "PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED"
+  remaining:
+    - "F1 global predicate dimensions remain unresolved."
+    - "F2 atomic predicate states and predicate-to-evidence result mapping remain unresolved."
+    - "Policy authority, evidence truth, freshness age, and consumer-side digest enforcement remain unverified."
+    - "BLK-006 remains active."
+  next_turn:
+    run: 3
+    global_cycle: 116
+    module_cycle: 115
+    turn: 1
+    stage: "1 of 9 — Adapter remediation acceptance plan and fresh preflight"
+    issue: "TASK-OW2-SRC-005"
+    action: "Write a bounded tests-first remediation plan and fresh preflight before any further code changes."
