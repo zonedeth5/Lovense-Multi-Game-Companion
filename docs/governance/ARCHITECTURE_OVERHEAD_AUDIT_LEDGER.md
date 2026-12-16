@@ -1409,3 +1409,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Runtime path delta:** no production runtime path is active; offline caller invokes one reducer function. No new runtime hop is introduced.
 - **Measured overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED. Functional tests do not establish performance.
 - **Decision:** retain module-local placement; no shared-core extraction or service boundary justified by this slice.
+
+## ARCH-AUDIT-2026-12-16-OW2-C113-T1 — Context quality classifier
+
+- **Scope:** TASK-OW2-FEAT-CONTEXT-QUALITY-001 / OW2-FEAT-002.c; offline structural quality classification over existing context projections.
+- **Placement:** pure module-local function after context projection/snapshot reduction. No provider, scheduler, persistence service, middleware, bridge, UI, or device hop added.
+- **Classification:** complete requires all four fields structurally present, PRESENT_UNVALIDATED provenance, and nonblank adapter/version/evidence lineage; status name remains COMPLETE_UNVALIDATED to avoid asserting catalog truth. Partial requires at least one structurally usable field. Unusable covers abstention/malformed/no usable fields. INVALID_VALUE remains distinguishable from missing UNKNOWN.
+- **Runtime path delta:** zero additional runtime hops; no production runtime path active.
+- **Verification:** 8 focused synthetic tests PASS in a reconstructed local harness using fetched source-equivalent files; focused py_compile PASS. Full repository CI NOT_VERIFIED because no run/status was returned for the latest commits.
+- **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
+- **Decision:** keep classifier module-local; no shared-core extraction or extra service justified. Do not treat structural completeness as semantic validation or live eligibility.
