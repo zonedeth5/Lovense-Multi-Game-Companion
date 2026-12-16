@@ -27,4 +27,4 @@ jobs:
       - name: Compile reference model
         run: python -m py_compile modules/overwatch-2/research/test_remediation_stage4_reference_model.py
       - name: Run synthetic contract tests
-        run: python -m unittest -v modules.overwatch-2.research.test_remediation_stage4_reference_model
+        run: python -m unittest discover -s modules/overwatch-2/research -p 'test_remediation_stage4_reference_model.py' -v
