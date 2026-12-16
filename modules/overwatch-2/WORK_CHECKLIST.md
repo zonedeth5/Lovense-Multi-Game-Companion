@@ -1497,3 +1497,13 @@ Pair-level acceptance is conjunctive:
 - Result: PASS_WITH_OPEN_WORK; structural-only.
 - No checkbox state changed. F7 remains OPEN because EvidenceReference.status is not restricted to built-in str before canonical evidence sorting.
 - This is the final checklist audit before the root YAML footer write.
+
+
+## Final state-pointer reconciliation audit — CHK-AUDIT-2026-12-16-OW2-C149-T1-FOOTER
+
+- Reconfirmed active checkbox tree after footer header synchronization.
+- Active rows: 75; checked: 23; open: 52.
+- Missing IDs: 0; duplicate IDs: 0; orphan dotted children: 0; checked parents with open descendants: 0.
+- Result: PASS_WITH_OPEN_WORK; structural-only; no checkbox state changed.
+- F7 remains OPEN pending the EvidenceReference.status comparator boundary correction and exact-revision verification.
+- Root YAML footer write is the sole next repository mutation.
