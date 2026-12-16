@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 163
+  cycle: 164
   turn: "1"
-  current_step: "Run 6 / Global Cycle 163 / Overwatch Module Cycle 162 / Turn 1 — Stage 8 F7 post-construction status mutation regression GREEN_VERIFIED; state/applicability scalar-subclass scope decision pending"
-  status: "RUN6_STAGE8_F7_IN_PROGRESS; NESTED_BOUNDARY_GREEN_VERIFIED; PERMUTATION_GREEN_VERIFIED; POST_CONSTRUCTION_STATUS_MUTATION_GREEN_VERIFIED; SCALAR_ENUM_SUBCLASS_SCOPE_DECISION_PENDING; F7_OPEN; F8_F9_EXCLUDED"
+  current_step: "Run 6 / Global Cycle 164 / Overwatch Module Cycle 163 / Turn 1 — Stage 8 F7 scalar-enum exact-type hardening GREEN_VERIFIED; Stage 9 recursive acceptance audit next"
+  status: "RUN6_STAGE8_COMPLETE_WITH_LIMITS; F7_SCALAR_ENUM_BOUNDARY_GREEN_VERIFIED; F7_PARENT_ACCEPTANCE_OPEN_PENDING_STAGE9; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,15 +30,15 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Stage 8 — architecture adaptation; F7 comparator-boundary remediation"
-    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; NESTED_BOUNDARY_RED_VERIFIED; EXACT_TYPE_SOURCE_FIX_COMMITTED; EXACT_COMMIT_GREEN_VERIFIED; F7_ACCEPTANCE_OPEN_PENDING_PERMUTATION_AUDIT; F8_F9_UNTOUCHED"
+    stage_status: "STAGE8_COMPLETE_WITH_LIMITS; F7_STATUS_NESTED_AND_SCALAR_BOUNDARIES_GREEN_VERIFIED; PARENT_ACCEPTANCE_OPEN_PENDING_STAGE9; F8_F9_UNTOUCHED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 8
-    next_stage_title: "Stage 8 continuation — audit exact-revision F7 permutation-invariance coverage across evidence, predicate and component order, returned atomic order, and digest stability; add only missing tests in the approved test file and observe RED before further source changes"
+    next_stage: 9
+    next_stage_title: "Stage 9 — recursive checklist, queue, handoff and parent acceptance reconciliation for F7; preserve F8/F9 scope separation"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only; nested-record RED verified on a565ce736937cbf728e1c3606b48efb165824383; exact nested-type source correction committed at e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; v1 40/40, v2 44/44, combined targeted 56/56 and compile GREEN on exact commit; F7 overall open pending permutation-invariance audit"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only; scalar state/applicability exact built-in str guards at 6cb7aa10b996e5c2f2512a9578154b6f6066bf66; exact CI GREEN: targeted 60, v1 40/40, v2 48/48, compile; Stage 8 F7 technical matrix GREEN; parent acceptance awaits Stage 9"
     claim_status: "OW2-KNOW-029 CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; EXTERNAL + STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-034 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED"
     claim_record: "OW2-KNOW-029; immutable envelopes, bounded JSON, FIFO dispatch and duplicate-aware claims are reusable patterns only after strict scalar/nested validation and at-least-once failure semantics review; no exactly-once claim"
   governance:
@@ -9228,17 +9228,20 @@ manual_turn_run6_global_cycle_161_overwatch_module_cycle_160:
     live_use_authorization: "NOT_EVALUATED"
     OW2_BLK_006: "ACTIVE; unchanged"
   acceptance:
-    permutation_coverage: "GREEN_VERIFIED on exact test commit 34670239383d9abd6032a57e19e64a0efa2c7a96; Actions 49792197864 and 49792191004"
-    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED; explicit scope decision pending for PredicateInput.state/applicability str subclasses"
+    permutation_coverage: "GREEN_VERIFIED; Actions 49792197864 and 49792191004"
+    nested_record_boundary: "GREEN_VERIFIED; exact-commit Actions and fetchback recorded in handoff"
+    post_construction_status_mutation: "GREEN_VERIFIED; Actions 49792955067 and 49792955055"
+    scalar_state_applicability_boundary: "GREEN_VERIFIED; RED 49793711137/49793711108; GREEN 49793794133/49793794035"
+    overall_F7: "TECHNICAL_REGRESSION_MATRIX_GREEN; PARENT_ACCEPTANCE_OPEN_PENDING_STAGE9_RECONCILIATION"
     performance_overhead: "NOT_MEASURED"
   next_turn:
     run: 6
-    global_cycle: 164
-    module_cycle: 163
+    global_cycle: 165
+    module_cycle: 164
     turn: 1
-    stage: "8 of 9"
-    action: "Await explicit user decision on extending F7 exact built-in str enforcement to PredicateInput.state and PredicateInput.applicability. If approved, add tests first and run exact-commit CI; if declined, record the explicit exclusion and proceed to Stage 9 recursive checklist review without claiming broad subclass hardening."
-    status: "STAGE8_IN_PROGRESS; F7_OPEN; SCOPE_DECISION_PENDING"
+    stage: "9 of 9"
+    action: "Perform recursive checklist, queue, handoff and parent acceptance reconciliation for F7; preserve F8/F9 separation and do not change acceptance checkboxes unless every parent criterion is satisfied."
+    status: "STAGE8_COMPLETE_WITH_LIMITS; READY_FOR_STAGE9"
 
 
 manual_turn_run6_global_cycle_163_status_mutation_addendum:
@@ -9441,3 +9444,63 @@ manual_turn_run6_global_cycle_164_ftnzb_youtube_training_reference:
     turn: 1
     action: "Continue FTNZB-PAIR-001.a pure context-binding gate or build an authorized timestamped annotation set only after video reuse rights are verified. Do not treat creator commentary as provider telemetry."
     status: "READY; RIGHTS_GATED"
+
+manual_turn_run6_global_cycle_164_ow2_scalar_enum_green:
+  run: 6
+  global_cycle: 164
+  module: "Overwatch 2"
+  module_cycle: 163
+  turn: 1
+  stage: "8 of 9 — F7 scalar-enum exact-type hardening"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  observed_branch_head_before_documentation: "ca3bf31d6cdf4122636f44f308bbcec264389859"
+  user_authorization: "EXPLICIT; exact built-in str checks for PredicateInput.state and applicability, tests-first, exact-commit CI"
+  test_red_commit: "4482159b464066bed903bb1730bc8f1d44eb9223"
+  test_red_blob: "78e2265e3853aad843e2122ab6f3469554589989"
+  intended_red:
+    targeted_run: 49793711137
+    compatibility_run: 49793711108
+    result: "BOTH FAILED AS EXPECTED; two ValueError-not-raised assertions; raw logs inspected"
+  source_green_commit: "6cb7aa10b996e5c2f2512a9578154b6f6066bf66"
+  source_green_blob: "19edcf3d1223b8cde51936e0d24ad2989327388f"
+  test_blob_at_green_commit: "78e2265e3853aad843e2122ab6f3469554589989"
+  implementation: "type(self.state) is str and type(self.applicability) is str before set membership"
+  exact_commit_ci:
+    targeted_run: 49793794133
+    targeted_result: "SUCCESS; 60 tests; compile passed"
+    compatibility_run: 49793794035
+    compatibility_result: "SUCCESS; v1 40/40; v2 48/48; compile passed"
+    raw_logs: "FETCHED_AND_INSPECTED"
+  test_authoring_erratum: "Initial test commit 6a35225c89cd008276b92d8d1cc00558a8f2e931 had downstream fixture failures; corrected before intended RED; no source change preceded valid RED"
+  concurrent_branch_reconciliation:
+    later_head: "ca3bf31d6cdf4122636f44f308bbcec264389859"
+    source_blob_unchanged: "19edcf3d1223b8cde51936e0d24ad2989327388f"
+    test_blob_unchanged: "78e2265e3853aad843e2122ab6f3469554589989"
+  handoff_commit: "c32154978ef3b5d7c575c7fc92c4c46634ea2e65"
+  checklist_commit: "e829eb98d6946d447e444460d59ddc100883c213"
+  sign_in_commit: "05cfbf3c8481b4bd4ae6a90a4b6ee46d6f07ab4b"
+  sign_out_commit: "7ef98df793638b1724f209f64081da7ffafaec3c"
+  disposition:
+    stage8_F7_technical_matrix: "GREEN_VERIFIED"
+    parent_remediation: "OPEN_PENDING_STAGE9_ACCEPTANCE_RECONCILIATION"
+    acceptance_checkbox_mutation: "NONE"
+    new_scientific_claim: "NONE"
+    claim_promotion: "NONE"
+    process_adaptation: "NONE"
+    performance_overhead: "NOT_MEASURED"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY; F7"
+    F8_F9: "EXCLUDED"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+  next_turn:
+    run: 6
+    global_cycle: 165
+    module_cycle: 164
+    turn: 1
+    stage: "9 of 9"
+    action: "Recursive checklist, queue, handoff and parent acceptance reconciliation for F7; no F8/F9 changes."
+    status: "READY_FOR_STAGE9"
