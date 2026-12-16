@@ -164,6 +164,19 @@ yaml_persistence_state_footer:
       stage2_architecture_audit_commit: "134af4f8733f1b21e1828b0f53f01ce6642910e8"
       stage2_architecture_audit_blob: "1370a9197012aeba63bce353e8530c6c777a41e7"
     checklist_audit:
+    id: "CHK-AUDIT-2026-12-16-OW2-C157-T1"
+    result: "PASS_WITH_OPEN_WORK; structural audit only"
+    primary_rows: 75
+    primary_checked: 24
+    primary_open: 51
+    dotted_children: 0
+    total_rows: 75
+    total_checked: 24
+    total_open: 51
+    duplicate_ids: 6
+    missing_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
       id: "CHK-AUDIT-2026-12-15-TLS-C97-T28"
       result: "PASS_WITH_OPEN_WORK; structural audit only"
       primary_rows: 26
