@@ -778,3 +778,10 @@ No adaptation records created by this file initialization. Existing research cla
 - Evidence: DEFINITION + DERIVATION + STATIC_REVIEW; Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655. No exact-revision tests, mutation probes, compile, CLI, CI, or benchmark executed; incremental fault detection and cost NOT_MEASURED.
 - Promotion: DEFERRED_WITH_GAPS; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No entry in promoted ledger.
 - Falsifiers: valid-domain counterexample to a relation; no additional fault detection beyond existing tests; redundancy; or measured maintenance/validation cost exceeding demonstrated benefit.
+
+
+### Stage 7 citation correction — OW2-KNOW-032 / ADAPT-OW2-035
+
+- The Stage 7 certification report's initial Stage 5 report blob transcription is superseded. Correct Stage 5 report blob: 2a0cfd0a824aeb0435ccc61254f5434808199b14.
+- Current corrected Stage 7 report: modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md; blob 5cc579291693be965d7cd1e04d82fd024a793e9e.
+- This is a citation-only correction; certification status and conclusions are unchanged.
