@@ -1549,3 +1549,11 @@ Pair-level acceptance is conjunctive:
 - **Verification:** no source/test mutation, repository tests, compile, CI, benchmark, or runtime executed in Stage 6.
 - **Checklist mutation:** no checkbox state changed. The last structural audit remains the C149 audit: 75 active rows, 23 checked, 52 open, 0 missing/duplicate/orphan dotted IDs and 0 checked parents with open descendants. Stage 6 did not re-run the structural audit.
 - **Next:** Stage 7 claim certification of OW2-KNOW-028, including direct status and nested-record comparator-boundary claims and their threat-model limits.
+
+## Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 F7 claim certification record
+
+- **Claim:** OW2-KNOW-028 certified as a bounded DERIVATION + STATIC_REVIEW design claim; report blob `5bd635f4db925e9178d06f38dc3ea0c5568af85e`.
+- **Coverage:** direct status-string subclass comparator and nested EvidenceReference / PredicateInput / ComponentInput subclass attribute-read divergence. Exact concrete nested types + exact built-in comparator scalars preferred under the current compatibility assumption; immutable snapshot alternative for stronger mutation/concurrency isolation.
+- **Disposition:** F7 remains OPEN / ACCEPTANCE_NOT_PASSED; claim UNPROMOTED; ADAPT-OW2-032/033 proposed only.
+- **No checkbox changed.** No source/test change, tests, compile, CI, benchmark, or runtime in Stage 7. F8/F9 excluded.
+- **Next:** Stage 8 F7-only tests-first correction and exact-revision verification; stop if authorization/scope is insufficient.
