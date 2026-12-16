@@ -1571,3 +1571,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Disposition:** Stage 8 is complete only for its narrower declared structure and isolated suite. Full Stage 3 eligibility contract is NOT_ACCEPTED. TASK-OW2-SRC-005 remains OPEN; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
 - **Limits:** Stage 8's 27/27 and py_compile results are reported by its report and were not independently rerun in this Stage 9 turn. No real/private assets, rights determination, annotation truth, training, production, live game/provider/account/network, bridge, device, or actuation.
 - **Next bounded action:** New run, Stage 1 — create a remediation acceptance plan and fresh preflight for F1–F6 before modifying the canonical adapter.
+
+### TASK-OW2-SRC-005 Stage 9 sequencing reconciliation — Run 2 / Global Cycle 115
+
+- The existing Stage 9 claim-intake note lists narrow fixes/tests among expected outputs. The controlling Atomic Read Map defines Stage 9 as persistence and recursive audit; the Stage 9 pointer preflight explicitly limits this turn to review and prohibits code modification.
+- Stage 9 therefore records adversarial findings and acceptance disposition only. The F1–F6 implementation fixes/tests are deferred to a new Stage 1 remediation plan and fresh preflight; no code is changed under the Stage 9 review gate.
+- Stage 8 queue state already records canonical implementation complete. The checklist was reconciled to the same state; Stage 8 completion remains narrower than full TASK-OW2-SRC-005 acceptance.
+- Parent task remains OPEN; no claim promotion or real-asset authorization.
