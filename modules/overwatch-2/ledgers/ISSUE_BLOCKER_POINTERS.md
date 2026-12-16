@@ -861,3 +861,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Additional adversarial pointer:** event_id accepts isinstance(str), so direct Python calls may admit str subclasses although JSON CLI parsing yields built-in strings. Stage 5 must challenge the formal relation domain; no reproduction was run and no fix is authorized here.
 - **Claims:** OW2-KNOW-031 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Next:** Stage 5 adversarial review; preserve offline synthetic-only boundary and all OW2-BLK-006 restrictions.
+
+
+### Stage 5 adversarial-review receipt — OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1; Stage 5 of 9. Opening HEAD 68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66; sign-in commit a055a660674f9ce4414d7d48674c246ebd8ca9bf.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
+- **Outcome:** MR-1..MR-4 retained only under explicit restricted JSON-domain preconditions. MR-2 reversal exact array/count/snapshot mapping recorded; MR-3 requires IDs disjoint from both original inputs and adds sorted unchanged-ID union; MR-4 requires a serialization-distinct valid field mutation.
+- **Domain hazard:** isinstance(list/dict/str) accepts subclasses; payload only shallowly validated; custom objects/cycles/mixed key types can make serialization fail; CLI json.loads accepts NaN/Infinity unless parse_constant rejects. This is a static accepted-domain mismatch, not a reproduced failure. Proposed strict contract requires exact built-ins and recursively JSON-safe finite values/string keys/no cycles; not implemented.
+- **ID semantics:** exact opaque string; no normalization; Python lexicographic ordering for built-in strings.
+- **Claim:** OW2-KNOW-032 DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains proposed and unimplemented.
+- **No code/test edits; no tests/compile/CLI/CI/benchmark.** Runner blocker remains from Stage 4.
+- **Next:** Stage 6 contract/acceptance reconciliation; preserve offline-only and OW2-BLK-006.
