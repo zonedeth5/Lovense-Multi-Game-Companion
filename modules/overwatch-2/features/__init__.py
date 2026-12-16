@@ -4,6 +4,7 @@ The package exposes pure feature logic. It has no provider, network, bridge,
 or device side effects.
 """
 
+from .combat_event_policy import CombatEventCandidate, classify_combat_event_candidate
 from .context_quality import ContextQualityAssessment, classify_context_quality
 from .context_snapshot_reducer import (
     ContextSnapshotReduction,
@@ -24,6 +25,8 @@ from .session_lifecycle import (
 )
 
 __all__ = [
+    "CombatEventCandidate",
+    "classify_combat_event_candidate",
     "ContextQualityAssessment",
     "classify_context_quality",
     "ContextSnapshotReduction",
