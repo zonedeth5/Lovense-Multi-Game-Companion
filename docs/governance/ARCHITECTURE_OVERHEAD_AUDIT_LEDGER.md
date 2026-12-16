@@ -1543,3 +1543,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Coordination constraint:** same Worker 03 already has a separate open Stage 5 claim for TASK-OW2-SRC-005-REMEDIATION-001 in the same cycle/turn. The snapshot work was not claimed or implemented, preserving one-task ownership.
 - **Evidence:** OBSERVATION + STATIC_REVIEW + local synthetic verification. No full repository CI, live game/provider/account/network, bridge, device, or real/private assets.
 - **Disposition:** snapshot feature deferred until the existing Stage 5 claim closes; no new product runtime or process optimization claim promoted.
+
+## Architecture overhead audit — Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 5
+
+- **Scope:** Static review of the canonical eligibility adapter plus one supplemental synthetic reference-model test file and its CI workflow.
+- **Observed architecture delta:** Added one research-only Python reference model (18 tests) and one GitHub Actions workflow. These do not import or modify the canonical adapter, add no production runtime path, service, network hop, asset ingestion, bridge/device path, or user-facing feature.
+- **CI observation:** Actions run 49735253610 / job 153210696447 completed SUCCESS; py_compile passed; 18/18 supplemental reference-model tests passed. This is test-only CI evidence.
+- **Static risks:** The reference model uses caller-supplied policy and trust mappings and caller-supplied N/A trust flag; it must not be mistaken for an authoritative resolver or a canonical adapter implementation. The canonical adapter still lacks F1/F2/F3.
+- **Measured overhead:** NOT_MEASURED. CI wall time is not a runtime benchmark; no memory, latency, throughput, storage, maintenance-time, or production overhead baseline was measured.
+- **Process deviation:** Supplemental test/workflow writes occurred before the Stage 5 read receipt/preflight; the deviation is documented and artifacts are preserved as noncanonical.
+- **Claim:** NO_NEW_CLAIM. No process adaptation promoted.
