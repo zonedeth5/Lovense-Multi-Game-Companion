@@ -209,3 +209,15 @@ The expanded official-source inventory, version/date metadata, deployment/health
 - **Classification:** GEP event/field existence VERIFIED from the inventoried provider contract; phase concept overlap PARTIAL; broad game-state, playlist, and Epic-to-GEP semantic equivalence UNKNOWN.
 - **Adapter rule:** No Epic enum translation or cross-provider normalization without exact source-backed equivalence. GEP matchStart/matchEnd remain lifecycle inputs; phase/ranked remain context only. Context must be admitted by the authoritative lifecycle model and bound to current provider generation plus local match epoch.
 - **Limits:** No live GEP, Fortnite client, account, bridge, device, policy, or rights validation. Current runtime support and live delivery remain NOT_RUN / UNKNOWN; rights UNKNOWN / DEFERRED.
+
+
+## 2026-12-16 — YouTube Zero Build training-reference intake (metadata only)
+
+- **Record:** [FTNZB-YOUTUBE-TRAINING-REFERENCE-SET-2026-12-16.md](FTNZB-YOUTUBE-TRAINING-REFERENCE-SET-2026-12-16.md).
+- **References:** Evolve Jake, “How To Actually Get Better At Fortnite Zero Build” (2026-10-29); TobyWanShinobi, “The ONLY Zero Build Guide You’ll Ever Need... (Advanced Fortnite)” (2026-05-07); AstoMijas, “How to PLAY the END GAMES in Fortnite ZERO BUILD | Analysis and Decisions” (2026-02-01).
+- **Intake:** Public YouTube search metadata and creator descriptions/chapter markers only. Full videos and transcripts were not inspected. No downloads, copies, scraping, or ML training ingestion.
+- **Potential use:** Human-review vocabulary for positioning, cover, engagement choice, movement, utility, rotations, information, resource trade-offs, and endgame timing.
+- **Boundary:** Creator commentary and gameplay video are not the Overwolf GEP contract and do not establish adapter-observable fields/events. Do not infer hidden telemetry, enemy state, or event guarantees from video content.
+- **Rights:** Copyright/licence and ML-training permission UNKNOWN. Public availability is not a reuse licence. Any future media extraction or training requires explicit permission or a verified suitable licence.
+- **Evidence:** EXTERNAL metadata observations; no video-content inspection, annotation validation, model training, provider/runtime access, or live testing.
+- **Status:** Reference catalog created; not a training dataset; no project claim promoted.
