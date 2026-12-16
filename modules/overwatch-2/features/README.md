@@ -82,3 +82,23 @@ without inferring timestamps, ordering, or missing values. Each field reports
 or `UNKNOWN`. Value equality is separate from provenance changes; when values
 are unchanged, the newest accepted snapshot's provenance is retained. An
 abstained projection is a no-op and preserves the previous state object.
+
+
+## Context quality / eligibility classification
+
+`context_quality.py` classifies a `ContextProjection` without supplying
+missing values or interpreting map/mode/queue vocabulary.
+
+- `COMPLETE_UNVALIDATED`: all four fields are nonblank strings, each has
+  `PRESENT_UNVALIDATED` provenance, and each has nonblank adapter, version,
+  and evidence-reference lineage. This is structural completeness only; it
+  does not certify that values belong to a recognized catalog.
+- `PARTIAL`: at least one field is structurally usable, but one or more fields
+  are missing or invalid.
+- `UNUSABLE`: the projection abstained/is malformed or no field is usable.
+- The result separately lists usable, missing, and invalid fields. Explicit
+  `UNKNOWN`, `INVALID_VALUE`, and `PRESENT_UNVALIDATED` distinctions are
+  preserved; no defaults, aliases, or inference are applied.
+
+This classifier is an offline eligibility signal only. It does not establish
+provider compatibility, live-use permission, or production readiness.
