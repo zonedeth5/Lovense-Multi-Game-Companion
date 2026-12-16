@@ -660,3 +660,13 @@ No adaptation records created by this file initialization. Existing research cla
 - Proposed adaptation: In the offline v2 adapter, either (A) require exact concrete nested types (EvidenceReference, PredicateInput, ComponentInput) and exact built-in strings for every sort-key field, or (B) construct an immutable exact-type internal snapshot from validated scalar values and never re-read caller-owned objects during evaluation/sorting. Compare the minimal exact-type boundary with snapshotting in Stage 6; do not silently coerce caller values.
 - Acceptance: Direct custom-status subclass rejected; nested stateful subclass rejected or rendered inert by snapshot; constructor and evaluator-boundary revalidation tests; permutation invariance across evidence and returned-record collections; v1 compatibility unchanged; exact-revision RED then GREEN v2/v1 suites and compilation.
 - Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Synthetic analogue only; no runtime/performance or live-use conclusion.
+
+
+#### ADAPT-OW2-033 — Stage 6 scope correction addendum
+
+- **Correction:** Include the nested stateful dataclass-subclass attribute-read counterexample recorded by the preceding ADAPT-OW2-032 addendum; the initial ADAPT-OW2-033 scope was too narrow.
+- **Revised candidate A:** require exact concrete types for EvidenceReference, PredicateInput, and ComponentInput at every nested boundary, plus exact built-in strings for all caller-controlled sort-key fields. This is the minimal defense against subclass polymorphism under the ordinary frozen-record contract.
+- **Revised candidate B:** construct a private immutable snapshot from one-time validated scalar reads, then evaluate/sort only snapshot values. Prefer if hostile same-process mutation or concurrent mutation is in scope; assess copy/memory/latency cost without assuming it is negligible.
+- **Rejected as insufficient:** sort-key-only projection, because caller-controlled nested objects remain in the typed graph and can return different attributes across reads.
+- **Acceptance additions:** test stateful `__getattribute__` subclasses for all nested record classes; test no retained caller-owned references if snapshotting; test post-validation mutation boundary; retain direct status/component-ID subclass tests and permutation invariance.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No Stage 6 code/test execution.
