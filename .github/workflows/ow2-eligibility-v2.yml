@@ -1,0 +1,35 @@
+name: OW2 Eligibility Oracle Targeted Tests
+
+on:
+  push:
+    branches:
+      - community-development
+    paths:
+      - "modules/overwatch-2/research/eligibility-oracle/**"
+      - ".github/workflows/ow2-eligibility-v2.yml"
+  pull_request:
+    paths:
+      - "modules/overwatch-2/research/eligibility-oracle/**"
+      - ".github/workflows/ow2-eligibility-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  targeted-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run v1 compatibility and v2 contract tests
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -m unittest -v test_eligibility_oracle test_eligibility_envelope_v2
+      - name: Compile v1 and v2 modules
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -m py_compile eligibility_oracle.py eligibility_envelope_v2.py
