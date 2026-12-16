@@ -1704,3 +1704,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No baseline, benchmark, or runtime telemetry collected. CI duration is not treated as production latency.
 - **Safety/coupling:** no provider, resolver, network, bridge, device, or live-game dependency added; v2 remains offline/synthetic and v1 unchanged.
 - **Disposition:** no new architecture adaptation proposed; Stage 5 should inspect serialization/reconstruction and cross-version determinism.
+
+
+### Run 4 / Global Cycle 137 / Overwatch Module Cycle 136 / Turn 1 — architecture-overhead audit
+
+- **Scope:** Synthetic v2 eligibility-envelope pipeline: typed input records → evaluator validation/revalidation → UTC timestamp normalization and evidence sorting → atomic predicate evaluation/aggregation → canonical JSON digest → result record. No runtime/game/bridge path inspected beyond confirming this adapter has no such dependency.
+- **Static observations:** Input validation and revalidation traverse predicates/evidence linearly. Evidence references are sorted per predicate at O(r log r); atomic evaluation sorting is O(p log p); aggregate conjunction is O(p); JSON digest encoding is O(payload size). These are structural complexity observations, not measured runtime costs.
+- **Serialization boundary:** Current production source has one internal canonical JSON digest encoder; no public request/result serializer or decoder. Tests reconstruct an EnvelopeRequest from a JSON round-trip, not a public codec. Result serialization remains undefined.
+- **Potential robustness cost:** UTC normalization can raise OverflowError at representable year boundaries; see Stage 5 report F12. No latency/resource impact measured.
+- **Measured overhead:** NOT_MEASURED. No benchmark, runtime, memory, CPU, or CI-duration comparison was performed.
+- **Coupling/safety:** No provider, resolver, network, game, account, bridge, or device dependency introduced; trust gates remain U and authorization NOT_EVALUATED.
+- **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; record F12/F13/F14/F15/F16 for Stage 6 synthesis.
