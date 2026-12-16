@@ -255,5 +255,40 @@ class TypedEnvelopeContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.replace(self.valid_fixture()[1], evaluated_at="2026-12-16T00:02:00")
 
+
+    def test_unknown_applicability_rejects_malformed_evidence_reference(self):
+        m = self.require_adapter()
+        with self.assertRaises(ValueError):
+            m.PredicateRecord("license", "U", applicability="UNKNOWN",
+                              evidence_ref="not-an-evidence-reference")
+
+    def test_not_applicable_rejects_revoked_evidence(self):
+        m = self.require_adapter()
+        revoked = m.EvidenceReference("revoked-na", "source", "rev",
+                                      "2026-12-16T00:00:00Z", "REVOKED")
+        with self.assertRaises(ValueError):
+            m.PredicateRecord("license", "T", applicability="NOT_APPLICABLE",
+                              not_applicable_reason="not applicable", evidence_ref=revoked)
+
+    def test_binding_digest_changes_when_policy_version_changes(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        base = m.evaluate_envelope(request, policy)
+        changed_policy = m.replace(policy, policy_version="policy-8")
+        changed_request = m.replace(request, policy_version="policy-8")
+        changed = m.evaluate_envelope(changed_request, changed_policy)
+        self.assertNotEqual(base.evaluation_digest, changed.evaluation_digest)
+
+    def test_binding_digest_is_stable_under_component_and_predicate_order(self):
+        m = self.require_adapter()
+        policy, request = self.valid_fixture()
+        base = m.evaluate_envelope(request, policy)
+        components = []
+        for component in reversed(request.components):
+            components.append(m.replace(component, predicates=tuple(reversed(component.predicates))))
+        reordered = m.replace(request, components=tuple(components))
+        result = m.evaluate_envelope(reordered, policy)
+        self.assertEqual(base.evaluation_digest, result.evaluation_digest)
+
 if __name__ == "__main__":
     unittest.main()
