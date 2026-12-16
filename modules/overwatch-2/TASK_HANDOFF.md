@@ -1867,3 +1867,23 @@ Synthetic-only comparison utility; no current provider semantics, live-game comp
 - **Disposition:** STAGE_8_COMPLETE_FOR_ADDITIVE_SYNTHETIC_V2_SCHEMA_AND_TRACEABILITY_ONLY. F3 remains EXTERNALLY_BLOCKED; four trust gates U; authorization NOT_EVALUATED; rights/evidence truth UNKNOWN. No full repository CI, benchmark, real assets, runtime integration, or live testing.
 - **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED. Parent TASK-OW2-SRC-005 remains OPEN.
 - **Next:** Stage 9 adversarial review; no Replay Feature 2 or unrelated work.
+
+
+
+
+## Run 3 / Global Cycle 130 / Overwatch Module Cycle 129 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 9 v2 review
+
+### Turn-open compliance and ownership
+- Continued the existing active Stage 9 sign-in `SIGNIN-2026-12-16-OW2-SRC005-STAGE9-ADVERSARIAL-001`; no second claim was created.
+- Current foundation v1.3, module governance v1.0, module instructions, shared knowledge, Atomic Read Map, task queue, handoff, checklist, and current v2 source/test blobs were inspected. Safety boundary remains offline/synthetic only.
+- One bounded action: static adversarial review of the approved v2 adapter and Stage 8 acceptance evidence.
+
+### Stage 9 result
+- **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`; commit `25f7fd7ae73171475972cbb947258fb2d2ce5d63`; exact fetchback verified.
+- **Findings:** F7 returned atomic-evaluation tuple follows caller input order while digest canonicalizes; F8 CURRENT/REVOKED/UNKNOWN reference status is not connected to effective predicate state; F9 timestamp strings are timezone-aware but not normalized to canonical instants before hashing.
+- **Disposition:** REVIEW_COMPLETE / ACCEPTANCE_NOT_PASSED / ADDITIVE_REMEDIATION_REQUIRED. Stage 9 review artifact is persisted; parent task remains OPEN.
+- **Evidence:** static inspection of exact blobs. Stage 8 CI run `49741151936` is inherited evidence only (40 v1 + 11 v2 tests, compile pass); not rerun in this turn. No code, tests, compile, full CI, benchmark, or live/runtime operation performed.
+- **Safety/trust:** F3 remains EXTERNALLY_BLOCKED; four trust gates U; evidence truth and rights UNKNOWN; authorization NOT_EVALUATED. No product-runtime integration or real/private assets.
+- **Claim state:** no new scientific claim; `OW2-KNOW-025` UNPROMOTED; `ADAPT-OW2-030` NOT_PROMOTED. Candidate `ADAPT-OW2-031` recorded as PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Process screen:** NO_NEW_PROCESS_ADAPTATION; `PI-2026-12-16-OW2-010` remains proposed and untested.
+- **Next:** New Run / Stage 1 — reconcile task claim and prepare a bounded tests-first remediation plan for F7/F8; resolve F9 timestamp semantics explicitly. Do not edit source/tests until the stage/approval gate is satisfied. Preserve v1 and all prior artifacts.
