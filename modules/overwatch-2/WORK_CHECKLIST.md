@@ -1019,3 +1019,15 @@ Pair-level acceptance is conjunctive:
 - The active Stage 8 row remains unchecked as the current checklist says Stage 8 is next, but the canonical Stage 8 implementation/report and the handoff already record Stage 8 COMPLETE and Stage 9 NEXT. Do not infer a checkbox change from this note.
 - Duplicate-write reconciliation: `research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md` (commit `53ca9d69bd9405833077b62070dbae66203b16b2`). The two duplicate candidate files are NOT_CANONICAL / NOT_INTEGRATED.
 - Parent OW2-SRC-005 remains OPEN. Next legitimate child is Stage 9 adversarial review of the canonical adapter, after resolving the active checklist/queue mismatch.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C114-T1
+
+- **Timing:** Second-to-last repository action for Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1. The Stage 8 duplicate reconciliation report, queue, handoff, architecture audit, and checklist reconciliation note were written first. Root YAML persistence footer update and exact fetchback are reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `40e80d9feba9090787e870154f674ba1b936bff3`.
+- **Scope/method:** Checkbox rows before the exact `## Per-item record` heading; first token after checkbox is the stable ID; dotted child IDs require an exact parent token. Historical execution records excluded.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural audit only. No semantic completion or test/feature validation inferred.
+- **Known status inconsistency:** canonical Stage 8 artifacts/report and handoff say Stage 8 COMPLETE / Stage 9 NEXT; active checklist Stage 8 row remains unchecked and labels it next. This is explicitly unresolved and is not silently repaired by this audit.
+- **Next:** reconcile active checklist/queue with canonical Stage 8 evidence; then Stage 9 adversarial review of the canonical adapter only. Duplicate candidate remains NOT_CANONICAL / NOT_INTEGRATED.
