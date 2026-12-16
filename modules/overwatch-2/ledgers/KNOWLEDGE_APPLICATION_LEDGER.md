@@ -520,3 +520,9 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Adaptation:** ADAPT-OW2-030; PROPOSED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
 - **Verification:** No executable tests run in Stage 3. Stage 4 will implement a pure synthetic oracle over all 2,187 combinations.
 - **Status:** UNPROMOTED; no empirical validation; no asset use authorized.
+
+
+### Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1 — NO_NEW_CLAIM
+- Scope: implemented Stage 7 primitive hardening selected by OW2-KNOW-025/ADAPT-OW2-030; no new external or scientific claim was established.
+- Evidence: five new tests failed against the previous implementation (2 failures, 1 error); after implementation, 12/12 tests passed, including 2,187 exhaustive T/F/U combinations.
+- Limits: synthetic software behavior only; no real asset, rights, evidence truth, or authorization conclusion. OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PROPOSED / NOT_PROMOTED.
