@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 3
   cycle: 127
-  turn: "2"
-  current_step: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 2 — Stage 8 approval handoff; additive v2 implementation plan already prepared; waiting for explicit user approval; no code changes"
-  status: "STAGE_8_PLAN_READY_FOR_USER_REVIEW; IMPLEMENTATION_NOT_STARTED; F1_F2_OPEN; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED; NO_CODE_OR_TESTS; RIGHTS_UNKNOWN"
+  turn: "3"
+  current_step: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 3 — Stage 8 tests-first v2 implementation; 9 contract tests GREEN and py_compile GREEN on GitHub Actions; v1 unchanged; F3 externally blocked"
+  status: "STAGE_8_V2_SYNTHETIC_IMPLEMENTATION_IN_PROGRESS; 9_V2_TESTS_GREEN; PY_COMPILE_GREEN; V1_UNCHANGED; F1_F2_SYNTHETIC_CLOSURE_CANDIDATE; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED; RIGHTS_UNKNOWN"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,14 +29,14 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
-    current_stage_title: "Architecture adaptation — additive synthetic v2 plan ready for user review; implementation not started"
-    stage_status: "STAGE_8_PLAN_READY_FOR_USER_REVIEW; IMPLEMENTATION_NOT_STARTED; F1_F2_OPEN; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+    current_stage_title: "Architecture adaptation — additive synthetic v2 adapter implemented; 9/9 v2 tests and py_compile pass; Stage 8 acceptance audit pending"
+    stage_status: "STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; V2_TESTS_9_OF_9_PASS; PY_COMPILE_PASS; F1_F2_SYNTHETIC_CLOSURE_CANDIDATE; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Stage 8 implementation after explicit user approval of docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md; tests-first, additive synthetic v2 only; preserve v1 and all U trust states"
+    next_stage_title: "Stage 8 acceptance audit: exact-fetch changed files, verify v1 blob identities, add compatibility regression and raw CI transcript; then Stage 9 adversarial review"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Stage 8 additive v2 implementation plan ready for user review; implementation not started; F1/F2 OPEN; F3 EXTERNALLY_BLOCKED; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 acceptance not passed; parent TASK-OW2-SRC-005 remains OPEN"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 2: Stage 8 plan reviewed; plan awaits explicit user approval; no implementation or tests."
+    current_task: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 3: Stage 8 v2 tests-first implementation; 9/9 tests and py_compile pass on GitHub Actions; v1 preserved; F3 remains external."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -189,7 +189,12 @@ yaml_persistence_state_footer:
       remaining_candidate: "Stage 3 mathematical decomposition of strict TLS predicate and negative-control state table"
       after_candidate: "Continue the approved nine-stage sequence; no code/tests until authorized stage"
     next_turn:
-      run: 2
+  run: 3
+  global_cycle: 127
+  module_cycle: 126
+  turn: 4
+  action: "Stage 8 acceptance audit, exact fetchback and v1 compatibility verification"
+  gate: "No promotion; F3 externally blocked; Stage 9 adversarial review required"
       cycle: 98
       turn: 31
       stage: "5 of 9 — Adversarial review"
