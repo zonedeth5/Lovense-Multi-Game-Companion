@@ -1432,3 +1432,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Runtime impact:** no production/runtime path changed; duplicate candidate is not imported by product code. Runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
 - **Evidence:** repository fetch of canonical Stage 8 files + isolated candidate tests (27/27 pass) and py_compile (exit 0). Candidate tests are not canonical adapter verification.
 - **Disposition:** preserve duplicate files for audit; UNREVIEWED / NOT_CANONICAL / NOT_INTEGRATED. Stage 9 should target canonical adapter only.
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-STAGE9
+
+- **Run/cycle/turn:** Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1; branch community-development.
+- **Scope:** adversarial review of the canonical typed eligibility envelope and its integration boundary; no production code or runtime path changed.
+- **Pipeline:** source evidence -> asset/component inventory -> purpose-specific global and component predicates -> immutable typed envelope -> pure T/F/U aggregation -> auditable result -> independent authorization boundary. The current adapter implements only a subset of the required global/component schema and result lineage.
+- **Static findings:** global predicate dimensions absent; result omits predicate states and per-predicate evidence mapping; caller-supplied policy/component subset is not authoritative; timezone-naive timestamps accepted; malformed evidence_ref is not validated in UNKNOWN branch; one substitution test does not exercise changed inputs.
+- **Architecture effect:** no new service, network hop, middleware, cache, data acquisition, provider/game event path, bridge path, or device path.
+- **Potential costs:** adding global predicate and traceability fields increases schema size and validation/maintenance work; actual runtime/memory/latency/storage/developer-time costs NOT_MEASURED.
+- **Evidence:** OBSERVATION + DERIVATION from exact fetched source and test artifacts; Stage 8's 27/27 and py_compile results are reported, not independently rerun in Stage 9.
+- **Disposition:** Stage 8 remains isolated and non-authorizing, but the complete Stage 3 contract is NOT_ACCEPTED. Remediation required before promotion or integration.
