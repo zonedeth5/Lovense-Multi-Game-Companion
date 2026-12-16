@@ -2472,3 +2472,17 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - This is exact-commit OBSERVATION from GitHub Actions. It verifies the tested synthetic Python adapter contract only; it does not establish production/live-game, rights, trust, or authorization claims.
 - **Disposition:** combined permutation-invariance regression GREEN_VERIFIED; no source change; F7 overall remains OPEN pending final acceptance-matrix and residual mutation-boundary reconciliation. No checklist checkbox changed and no claim promoted.
 - **Next bounded action:** reconcile the complete F7 acceptance matrix against the current exact source/tests/CI, including whether low-level mutation of exact built-in records is in scope. Do not broaden into F8/F9 or production/live use.
+
+
+## Run 6 / Global Cycle 162 / Overwatch Module Cycle 161 / Turn 1 — Stage 8 F7 permutation-invariance GREEN
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not scheduled Checklist Worker 03.
+- **Task/scope:** TASK-OW2-SRC-005-REMEDIATION-001; F7 only; no F8/F9, parent-task expansion, product integration, real/private assets, training, live game/provider/account/network, bridge, device, or actuation.
+- **Exact revision:** test-only commit 34670239383d9abd6032a57e19e64a0efa2c7a96; test blob 7faf9ed49bee8a98d217a4c166c4f3b5b678d4c1; source blob unchanged 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4.
+- **CI:** run 49792197864 / job 153402372382 SUCCESS; targeted suite 57/57 and compile passed. Run 49792191004 / job 153402347239 SUCCESS; v1 compatibility 40/40, v2 contract 45/45, and compile of v1/v2 sources/tests passed. Raw logs and job steps fetched and inspected; new combined multi-axis permutation test appears in both logs.
+- **Residual boundary review:** exact sort-key strings/status and exact nested-record checks are revalidated before canonical sorting. F7 remains limited to this synthetic adapter boundary; no protection is claimed against arbitrary same-process code, concurrent mutation, or unrestricted low-level mutation of exact built-in instances. No snapshot layer added.
+- **Disposition:** permutation-invariance regression GREEN_VERIFIED; no source changes; no checklist acceptance checkbox changed. Overall parent remediation acceptance remains open for Stage 9 reconciliation; F8/F9 excluded.
+- **Claims/process:** NO_NEW_CLAIM; OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified/unpromoted; ADAPT-OW2-033 remains proposed/unpromoted; NO_NEW_PROCESS_ADAPTATION. Runtime/resource overhead NOT_MEASURED.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-PERMUTATION-GREEN-2026-12-16.md; creation commit 32bdde9610b81e2b4086b0433e510039671de6ad.
+- **Safety:** offline synthetic CI only; OW2-BLK-006 remains active; rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED.
+- **Next bounded action:** Stage 9 persistence and recursive checklist audit; reconcile current F7 evidence without changing acceptance checkboxes unless every parent criterion is explicitly satisfied; root YAML update and exact fetchback must be the final repository action.
