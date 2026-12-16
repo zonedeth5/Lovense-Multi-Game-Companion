@@ -147,3 +147,25 @@ This is a normalized offline contract only. It does not establish that the
 current Overwatch 2 provider emits these event names or identity fields, and
 it does not infer round ordering from timestamps or sequence numbers. All
 results remain offline-only; no provider, game, bridge, UI, or device is used.
+
+
+## Unified offline match/round session timeline
+
+`session_timeline.py` combines the match and round lifecycle reducers into a
+single bounded replay. Each event must carry a unique, non-negative integer
+`timeline_order` supplied by the offline fixture/replay caller. The timeline
+sorts only by this explicit contract; it does not infer order from timestamps
+or provider sequence fields. Missing, invalid, or duplicate order values
+reject the entire batch before any reducer runs.
+
+Round events are accepted only while the corresponding match is active and
+the round's match identity agrees with the active match. Round state resets at
+a successfully applied match boundary. Reducer-level ambiguity is preserved
+as an abstained timeline entry. The output contains only event identifiers,
+event types, dispositions, reasons, and lifecycle statuses; raw payloads are
+not retained. Processing is bounded to 10,000 events, and every result remains
+`LIVE_DISABLED`.
+
+This is an offline replay utility, not evidence that a live provider exposes
+a trustworthy ordering field. Test with
+`python -m unittest discover -s features/tests -p "test_*.py" -v`.
