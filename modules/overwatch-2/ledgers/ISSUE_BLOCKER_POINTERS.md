@@ -440,3 +440,15 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Current source blobs:** adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive `10ec495200a62c0a2fb7357b008810ecfceb5ed3`; current canonical envelope tests `9615c34e30a5384f88ad08e41ac8657f1c302e61`.
 - **Stage 4 local result:** new contract suite executed against exact local copies of adapter/primitive whose Git blob hashes match the current branch; 13 tests, 8 passed and 5 expected assertion failures identifying missing F1/F2/trust result interfaces. One fixture-construction ERROR in the first run was corrected; the rerun had zero errors. The suite has not yet been committed.
 - **Next:** persist the test-first contract suite and raw output; no adapter implementation in Stage 4.
+
+
+### Stage 4 verification receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Test file:** modules/overwatch-2/research/eligibility-oracle/test_stage4_contract.py; blob 8dcbaacf034508faf9d7cab3bce96a88fcb39d6e; exact fetchback verified.
+- **Results transcript:** modules/overwatch-2/research/eligibility-oracle/STAGE4-RAW-RESULTS-2026-12-16.txt; blob b83c8f1aa8e2c1878da18398e416dcb9cbf68c43; exact fetchback verified; explicitly a normalized transcript, not a byte-identical local capture.
+- **Inputs:** adapter blob ad9c5583e9271ec6beb15ad5a02b279a2d253017; primitive blob 10ec495200a62c0a2fb7357b008810ecfceb5ed3; exact local Git blob identities matched.
+- **Execution:** python -S -m unittest test_stage4_contract -v; 13 tests, 8 passed, 5 expected assertion failures, zero errors on final run. python -S -m py_compile eligibility_oracle.py eligibility_envelope.py test_stage4_contract.py exited 0.
+- **Failures:** missing separate global/component policy predicate sets; missing global predicate records on request; missing atomic predicate-evaluation result records; missing separate content/trust result dimensions and trust metadata.
+- **Passing controls:** timezone-naive and future evidence rejected; malformed UNKNOWN evidence reference rejected; empty inventory rejected; authorization remains NOT_EVALUATED; non-vacuous digest mutation and permutation checks pass; 3^7 strong-Kleene primitive check passes.
+- **Decision:** Stage 4 COMPLETE_WITH_ACCEPTANCE_GAPS. No implementation, full repository suite, CI, real assets, or product integration.
+- **Next:** Stage 5 adversarial review; no code changes.
