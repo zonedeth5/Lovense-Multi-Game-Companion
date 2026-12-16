@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 3
-  cycle: 127
-  turn: "3"
-  current_step: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 3 — Stage 8 tests-first v2 implementation; 9 contract tests GREEN and py_compile GREEN on GitHub Actions; v1 unchanged; F3 externally blocked"
-  status: "STAGE_8_V2_SYNTHETIC_IMPLEMENTATION_IN_PROGRESS; 9_V2_TESTS_GREEN; PY_COMPILE_GREEN; V1_UNCHANGED; F1_F2_SYNTHETIC_CLOSURE_CANDIDATE; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED; RIGHTS_UNKNOWN"
+  cycle: 128
+  turn: "1"
+  current_step: "Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — Stage 8 evidence-order canonicalization; 11 v2 tests GREEN and py_compile GREEN on GitHub Actions; v1 blobs unchanged; v1 regression pending; F3 externally blocked"
+  status: "STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; 11_V2_TESTS_PASS; PY_COMPILE_PASS; V1_BLOBS_UNCHANGED; V1_REGRESSION_NOT_RUN; F1_F2_SYNTHETIC_CLOSURE_CANDIDATE_PENDING_ACCEPTANCE_AUDIT; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED; RIGHTS_UNKNOWN"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,16 +29,16 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
-    current_stage_title: "Architecture adaptation — additive synthetic v2 adapter implemented; 9/9 v2 tests and py_compile pass; Stage 8 acceptance audit pending"
-    stage_status: "STAGE_8_PLAN_READY_FOR_USER_REVIEW; IMPLEMENTATION_NOT_STARTED; F1_F2_OPEN; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+    current_stage_title: "Architecture adaptation — additive synthetic v2 adapter; 11/11 v2 tests and py_compile pass; v1 blobs unchanged; Stage 8 compatibility audit pending"
+    stage_status: "STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; 11_V2_TESTS_PASS; PY_COMPILE_PASS; V1_BLOBS_UNCHANGED; V1_REGRESSION_NOT_RUN; F1_F2_SYNTHETIC_CLOSURE_CANDIDATE_PENDING_ACCEPTANCE_AUDIT; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 8
-    next_stage_title: "Stage 8 acceptance audit: exact fetchback, verify v1 blob identities, add raw CI transcript; then Stage 9 adversarial review"
+    next_stage_title: "Stage 8 compatibility verification: run v1 primitive and typed-envelope regression suites; then Stage 9 adversarial review"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Stage 8 additive v2 adapter implemented; 9/9 v2 tests and py_compile pass; F1/F2 synthetic closure candidate; F3 EXTERNALLY_BLOCKED; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 acceptance not passed; parent TASK-OW2-SRC-005 remains OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; additive v2 adapter present; 11/11 v2 tests and py_compile pass; evidence-reference ordering canonicalized; v1 blobs unchanged but v1 regression not run; F1/F2 synthetic closure candidate pending compatibility/acceptance audit; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 not promoted; parent TASK-OW2-SRC-005 remains OPEN"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 2: Stage 8 plan reviewed; plan awaits explicit user approval; no implementation or tests."
+    current_task: "Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1: Stage 8 evidence-order canonicalization; 11/11 v2 tests and py_compile pass on GitHub Actions; v1 blobs unchanged; v1 regression pending."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -6638,3 +6638,62 @@ run_3_global_cycle_127_turn_2:
     stage: "8 of 9 — Architecture adaptation"
     action: "Complete Stage 8 acceptance audit, exact fetchback, v1 compatibility verification, and persist raw CI transcript; then Stage 9 adversarial review."
     status: "IN_PROGRESS; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+
+
+run_3_global_cycle_128_turn_1:
+  module: "Overwatch"
+  module_cycle: 127
+  turn: 1
+  task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "8 of 9 — Architecture adaptation"
+  status: "STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; 11_V2_TESTS_PASS; PY_COMPILE_PASS; V1_BLOBS_UNCHANGED; V1_REGRESSION_NOT_RUN; F3_EXTERNALLY_BLOCKED"
+  branch: "community-development"
+  branch_head_before_footer: "741827093c4fd917ec62e53b45a39556d4b9a55d"
+  user_decision: "Explicit approval received for docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md; blob ea474fda37f8ea4ab392922ecf1d4ac2005e20b6"
+  chronology_deviation: "v2 source/tests existed in commits 12c1702071bf5ae1f9e87016a65fd7cdd1bcf438 and e236bc0748aaa4204bd94bceb2c68e0e888f6e48 before explicit user approval; chronology disclosed in sign-in receipt and handoff; current turn performs acceptance hardening only"
+  artifacts:
+    v2_source_blob: "e429d71712771530e859d94ac63480632eeadcea"
+    v2_tests_blob: "0a91408455b81850e70069688ed517ac4dcef931"
+    sign_in_register_blob: "8e1fc77579401d57f719aa47c3e25e75f746a62c"
+    handoff_blob: "165d0f4dbb1c252c2d59d576079e6362dd86b69c"
+    task_queue_blob: "c7ddec8c868447befe8e0f44ba8eef1f07d07dee"
+    checklist_blob: "3b86e2d9fd9268e9d65b7112eef6c6f414a6faa4"
+    pointer_registry_blob: "9982c4f4f8de089fd9519b26688a05b2bf2b1241"
+    architecture_audit_blob: "f728e31cffdc2404907133c5bdb5c85ac91b81f7"
+    process_ledger_blob: "3616713350d956db5ca768607b533d55b54a7f68"
+    knowledge_ledger_blob: "d26b0bd77088c23b524c747e7f66be6b70617733"
+  verification:
+    tdd_red: "CI run 49740395015; 10 tests passed and evidence-reference permutation invariance failed with unequal digests"
+    tdd_green: "CI run 49740466462; 11/11 v2 tests passed"
+    py_compile: "PASS in CI run 49740466462"
+    v1_blob_identity:
+      eligibility_oracle: "10ec495200a62c0a2fb7357b008810ecfceb5ed3; unchanged against baseline b9c3b222d7114d51e7308befebb8231c6282dc60"
+      test_eligibility_oracle: "bb00d58a22de9966c27b2c98e14bf3401fc25165; unchanged"
+      eligibility_envelope: "ad9c5583e9271ec6beb15ad5a02b279a2d253017; unchanged"
+      test_eligibility_envelope: "9615c34e30a5384f88ad08e41ac8657f1c302e61; unchanged"
+    v1_regression_suite: "NOT_RUN"
+    full_repository_ci: "NOT_RUN"
+    raw_ci_transcript: "NOT_PERSISTED; GitHub Actions job logs inspected"
+  trust_and_safety:
+    policy_authenticity: "U"
+    inventory_authenticity: "U"
+    inventory_completeness: "U"
+    subject_binding: "U"
+    trusted_eligibility: "U unless content aggregate is F"
+    authorization: "NOT_EVALUATED"
+    real_private_assets: "NOT_ACCESSED"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+    rights_evidence_truth_permission: "UNKNOWN; no permission inferred"
+  claims:
+    new_scientific_claim: "NO_NEW_SCIENTIFIC_CLAIM"
+    OW2_KNOW_025: "UNPROMOTED; strong-Kleene semantics scope only"
+    ADAPT_OW2_030: "PARTIALLY_IMPLEMENTED; ACCEPTANCE_NOT_PASSED; NOT_PROMOTED"
+    process_adaptation: "NONE; PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED"
+  architecture:
+    change: "Canonical evidence-reference ordering for deterministic digest; O(R log R) sort"
+    measured_runtime_overhead: "NOT_MEASURED"
+  next_turn:
+    task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+    action: "Run v1 primitive and typed-envelope regression suites against the current branch, then complete the Stage 8 acceptance matrix."
+    status: "STAGE_8_IN_PROGRESS; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
