@@ -85,7 +85,37 @@ PUBLIC_VIDEO_SOURCES: list[dict[str, str]] = [
         "filename": "ow2_match_clip_07_hdrnr.mp4",
         "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-08_23-39-09.mp4_cut.mkv_HDRNR_.mp4",
         "license": "GPL-3.0",
-        "description": "1st-person Overwatch 2 match gameplay clip 07 (HDRNR cut)",
+        "description": "1st-person Overwatch 2 match clip 07 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_08_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-08_23-36-49.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match clip 08 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_09_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-09_07-50-27.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match clip 09 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_10_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-09_07-52-47.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match clip 10 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_11_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-09_11-08-18.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match clip 11 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_12_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-09_20-49-31.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match clip 12 (HDRNR cut)",
     },
 ]
 

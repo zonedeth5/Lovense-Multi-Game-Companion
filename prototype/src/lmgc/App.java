@@ -749,7 +749,8 @@ public final class App {
                 "highlights (Virtual Chunks + High-Novelty Clips)",
                 "virtual_only (Virtual Chunks + Cue Sheets, 0 Segment Bytes)",
                 "fixed (Physical 15s Chunks + Annotated MP4s)",
-                "benchmark (Run Exp A/B/C Chunking Decision Sweep)"
+                "benchmark (Run Exp A/B/C Chunking Decision Sweep)",
+                "train_policy (Ingest All + Distill ONNX Predictive Envelope Policy)"
         });
         JCheckBox harvestBox = new JCheckBox("Harvest DL Crops", false);
         JButton oneClickBtn = new JButton("One-Click Ingest, Chop & Process");
@@ -1041,6 +1042,8 @@ public final class App {
         cmd.add(script.toString());
         if ("benchmark".equals(chopChoice)) {
             cmd.add("--benchmark");
+        } else if ("train_policy".equals(chopChoice)) {
+            cmd.add("--train-policy");
         } else {
             cmd.add("--chop-mode");
             cmd.add(chopChoice);

@@ -695,6 +695,37 @@ def run_one_click_pipeline(
                     fps=float(src["fps"]),
                 )
                 cue_sheet = build_haptic_cue_sheet(src["source_id"], win)
+                policy_onnx = root / "models" / "ow2_predictive_envelope_policy.onnx"
+                if policy_onnx.is_file():
+                    from experience_envelope_policy import FlattenedEnvelopePolicyRunner
+
+                    runner = FlattenedEnvelopePolicyRunner(
+                        policy_onnx,
+                        root / "models" / "ow2_predictive_envelope_calib.json",
+                    )
+                    traj = []
+                    t_cur = 0.0
+                    ev_sorted = sorted(win.events, key=lambda e: float(e.get("video_time_sec", 0.0)))
+                    ev_idx = 0
+                    while t_cur <= win.duration_sec + 1e-6:
+                        abs_t = win.start_sec + t_cur
+                        step_ems = []
+                        while ev_idx < len(ev_sorted) and float(ev_sorted[ev_idx].get("video_time_sec", 0.0)) <= abs_t:
+                            step_ems.append(ev_sorted[ev_idx])
+                            ev_idx += 1
+                        dec = runner.step(timestamp_sec=abs_t, kf_emissions=step_ems)
+                        traj.append(
+                            {
+                                "t_sec": round(t_cur, 2),
+                                "q10_low": dec.calibrated_low,
+                                "q50_mid": dec.q50_mid,
+                                "q90_high": dec.calibrated_high,
+                                "u_policy": dec.u_policy,
+                                "climax_prob_3s": dec.climax_prob_3s,
+                            }
+                        )
+                        t_cur += 0.20
+                    cue_sheet["predictive_envelope_5hz"] = traj
                 cue_json.write_text(json.dumps(cue_sheet, indent=2), encoding="utf-8")
 
             render_info = None
@@ -855,10 +886,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--harvest-crops", action="store_true")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--benchmark", action="store_true")
+    p.add_argument("--train-policy", action="store_true")
     args = p.parse_args(argv)
 
     if args.benchmark:
         run_benchmarks(args.root)
+        return 0
+
+    if args.train_policy:
+        from train_envelope_policy import run_training_and_export
+
+        run_training_and_export(args.root)
         return 0
 
     run_one_click_pipeline(
