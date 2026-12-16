@@ -1756,3 +1756,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim/adaptation:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Tests/CI:** NOT_RUN in this planning turn. No code or test files created.
 - **Next:** User review/approval of the implementation plan; only then execute its tests-first v2 implementation. Parent TASK-OW2-SRC-005 remains OPEN.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — Stage 8 continuation
+
+- **User decision:** Explicit approval received for `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md` (blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`).
+- **Chronology note:** v2 source/tests were already committed before this approval; this turn records that deviation and does not attribute those commits to the approval. Continue from the existing branch state without duplicate implementation.
+- **TDD regression:** New evidence-reference-order test failed on CI run `49740395015` with digest mismatch; component-identity mutation test passed. Added canonical evidence sorting to v2 source (blob `e429d71712771530e859d94ac63480632eeadcea`).
+- **GREEN:** CI run `49740466462` passed 11/11 v2 tests and the v2 `py_compile` step.
+- **Compatibility:** v1 primitive, tests, adapter, and tests blobs are unchanged against pre-implementation commit `b9c3b222d7114d51e7308befebb8231c6282dc60`; actual v1 regression suite remains NOT_RUN.
+- **Status:** STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; F1/F2 SYNTHETIC_CLOSURE_CANDIDATE_PENDING_COMPATIBILITY_AND_ACCEPTANCE_AUDIT; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 remains OPEN.
+- **Next:** run `python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope` in the eligibility-oracle directory; record exact output and then complete Stage 8 acceptance audit.
