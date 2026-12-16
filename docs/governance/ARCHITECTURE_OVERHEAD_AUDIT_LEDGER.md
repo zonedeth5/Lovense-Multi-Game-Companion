@@ -1680,3 +1680,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Complexity:** Canonical result sorting, if adopted, is O(P log P) for P predicate evaluations. Timestamp normalization adds O(P+R) parsing/serialization work. Runtime/latency/memory/compute overhead NOT_MEASURED.
 - **Disposition:** Stage 9 review is complete, but acceptance remains NOT_PASSED. No new dependency/runtime integration; F3 remains external; trust states U; authorization NOT_EVALUATED.
 - **Evidence class:** STATIC_REVIEW + DERIVATION. Stage 8 CI observations inherited only; no tests rerun.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-RUN4-C133-T1
+
+- **Scope:** Stage 1 state extraction and design-boundary review for TASK-OW2-SRC-005-REMEDIATION-001.
+- **Static observations:** v2 digest sorts evaluations and evidence refs, but returned `predicate_evaluations` and per-record `evidence_references` preserve caller order. Proposed canonical sorting costs O(P log P + R log R) for P predicate records and R evidence refs; no runtime baseline exists. Timestamp parsing/UTC serialization and future-time comparison add O(P+R) work; runtime and memory impact NOT_MEASURED.
+- **Compatibility:** v1 typed adapter already rejects future evidence timestamps and requires CURRENT evidence refs for T/F. v2 divergence is a contract regression candidate; exact four v1 blobs remain unchanged by prior Stage8 evidence.
+- **Trust boundary:** same-process Python module rebinding is not preventable by local naming conventions; real hostile-code isolation requires an external process/service boundary. F3 currently lacks the trusted owner/registry/resolver/inventory producer needed to design that boundary.
+- **Disposition:** static only; no measured performance claims, no code edits, no tests. One next action: select strict conservative v2 hardening approach and define its contract before planning implementation.
