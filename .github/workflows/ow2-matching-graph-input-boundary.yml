@@ -1,5 +1,5 @@
 name: Overwatch 2 matching graph boundary tests
-# Re-run on each approved contract-test revision; objective final tie, permutation, and six-by-six verification.
+# Re-run on each approved contract-test revision; final review regression: legacy enumerator must honor the approved size cap.
 
 on:
   push:
