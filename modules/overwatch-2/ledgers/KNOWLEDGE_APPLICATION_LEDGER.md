@@ -700,3 +700,15 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Synthesis:** F12 stable UTC-range rejection; F13 separate raw-preserving permutation and semantic digest invariants; F14 formal support policy remains undeclared; F16 wire codec deferred absent a boundary requirement.
 - **Evidence class:** OBSERVATION (GitHub Actions logs and exact fetchback) + DERIVATION + STATIC_REVIEW. No new scientific claim or external literature intake.
 - **Limits:** Current v2 blobs have not been tested this turn; no cross-version claim, empirical game/device evidence, rights, freshness, authority, production, or authorization. No promotion.
+
+### Run 4 / Global Cycle 139 / Overwatch Module Cycle 138 / Turn 1 — NO_NEW_CLAIM / Stage 7 certification
+
+- **Disposition:** NO_NEW_CLAIM. Certified existing findings F12–F16 from Stage 5/6; no external literature intake or new empirical observation.
+- **Provenance:** Stage 5 report blob `36ebf4d2175d7272c7b15309976f6c31e6d22f6b`; Stage 6 synthesis blob `9e88b756a0b88a0d53b0a8689948e25e97b80fc0`; Stage 7 addendum blob `95373868a5243f732ea9e417718c2fe24790ea68`; current v2 source/test/workflow blobs `3b753461b58d0c23562a89f8cd61d93b7af817d2` / `4d11bbacd2b6e996e6fe1209f53310edcfced997` / `2bc9c8021dfe16bb5f706dd268625eb926b0de93`.
+- **F12:** DERIVATION + prior-turn local standard-library OBSERVATION; certified within Python datetime range only; not re-executed this turn; proposed ValueError handling remains unimplemented.
+- **F13:** repository OBSERVATION + DERIVATION + STATIC_REVIEW; raw timestamp spelling retained in returned refs; canonical UTC used for ordering/digest; exact combined regression remains missing.
+- **F14:** OBSERVATION; workflow pins 3.12; formal supported range undeclared.
+- **F15:** OBSERVATION; exact historical commit/path/blob fetchback and re-read workflow logs. Historical run 49746523657/job 153247386160, CPython 3.12.16, 40 v1 and 26 v2 tests PASS, compile command executed. Only historical commit certified.
+- **F16:** STATIC_REVIEW + bounded scope analysis; no public result codec requirement found in reviewed scope; conditional, not universal absence claim.
+- **Promotion:** no new claim; no promoted ledger entry; no candidate opened.
+- **Limits:** current-blob CI NOT_RUN; no cross-version, empirical game/device, rights, authority, freshness, production, or authorization claim; trust gates U; F3 EXTERNALLY_BLOCKED.
