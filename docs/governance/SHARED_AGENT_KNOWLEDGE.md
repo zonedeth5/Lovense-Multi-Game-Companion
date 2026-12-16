@@ -146,3 +146,13 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** Applied as a governance constraint in this preflight; not a change to protected foundations.
 - **Limitations:** A later explicit user decision can authorize the exact F7 scope. This rule does not prohibit independent documentation/design work or already-authorized F1–F6 work.
 - **Falsifier/review trigger:** A clear user approval of the exact F7 source/test paths and change set supersedes the pending authorization status for that bounded work only.
+
+
+### GK-011 — Explicit user authorization for F7 state/applicability exact-string boundary extension
+
+- **Date / task:** 2026-12-16; Run 6 / Global Cycle 164–165; `TASK-OW2-SRC-005-REMEDIATION-001`, F7 only.
+- **User decision:** The user explicitly approved extending the F7 exact built-in `str` boundary to `PredicateInput.state` and `PredicateInput.applicability`, with tests-first regressions and exact-commit CI verification.
+- **Scope:** Only `modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py` and `test_eligibility_envelope_v2.py`; exact source fix commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`; RED test commit `4482159b464066bed903bb1730bc8f1d44eb9223`.
+- **Evidence class/status:** USER_DECISION_CONTEXT + OBSERVATION. Exact-commit Actions targeted and compatibility runs `49793794133` / `49793794035` succeeded; logs and fetchback were inspected. Applied only to the stated synthetic F7 boundary.
+- **Limitations:** This does not authorize F8/F9, any other path or source expansion, production integration, real/private assets, training, rights claims, live game/provider/account/network, bridge, device, or actuation. OW2-BLK-006 remains active; live-use authorization remains NOT_EVALUATED.
+- **Falsifier / review trigger:** Any scope expansion beyond the two named files/fields, changed compatibility contract, regression in exact-revision tests, or explicit user revocation requires a new decision and preflight.
