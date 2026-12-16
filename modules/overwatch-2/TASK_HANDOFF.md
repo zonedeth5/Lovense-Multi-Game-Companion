@@ -2354,3 +2354,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Safety/evidence:** public README/pyproject/license/source/test inspection only; EXTERNAL + STATIC_REVIEW, with DERIVATION for proposed adaptation. No code execution, datasets/media/weights download, tests/compile/CI/benchmark, live game/provider/account/network/bridge/device/actuation.
 - **Parent task:** TASK-OW2-POC-001 remains IN_PROGRESS; this closes only the external implementation scan slice. Existing next POC slice remains OW2-EXP-001.f2.
 - **Next bounded action:** preserve the current standard-library replay path; when runtime and shared core event contract are pinned, evaluate a minimal isolated fork/clean-room port against matched synthetic cases. Do not route bridge/device commands through an event bus.
+
+
+## Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — Stage 8 F7 begins after explicit user approval
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); user-approved F7 scope only.
+- **User decision:** “You may begin f7.” This explicitly satisfies OW2-BLK-007 for the exact two source/test paths and bounded adaptation in the Stage 8 authorization preflight.
+- **Pointer/preflight:** OW2-PTR-F7-COMPARATOR-BOUNDARY-001 rechecked. OW2-BLK-007 resolved for approval only; OW2-BLK-006 remains an external gate for real/private assets, rights, truth, training, production, and live use. Other blockers unchanged and unrelated.
+- **First RED regression:** added `test_evidence_status_rejects_str_subclasses_with_custom_comparator` to `research/eligibility-oracle/test_eligibility_envelope_v2.py`.
+- **Test-only commit:** `f29c531707f9aaa44ecbf07733dff50cafb55853`; fetched-back test blob `c598ce213337bf76b059036bc0511cf33e097668`. Prior test blob `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- **Source:** unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7`.
+- **Execution:** GitHub Actions lookup for the push commit returned no workflow runs. No local repository shell or workflow-dispatch action is available in this context. Focused RED NOT_RUN / NOT_ESTABLISHED; v2/v1 suites, compile, CI, benchmark, runtime NOT_RUN. Do not edit production source until the expected RED is observed on the exact test commit.
+- **Stage 8 report:** `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md`; commit `d11f2a4c025381a833d2d2197e1108f507586a31`.
+- **Governance updates:** BLK-007 closure addendum commit `ba0facade3ed6813e97eb42c36b2203807c33931`; pointer preflight addendum commit `f47b4f59e76736f855307dbb5222221dc34ff4fe`; knowledge ledger NO_NEW_CLAIM commit `f9b37e7edf34da23aa2b2b48fe8ef2848b29b9c7`; architecture audit commit `dddc318e325a573621ddfcc53ceb21cf517fc3c9`.
+- **Claim/adaptation:** OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted. ADAPT-OW2-033 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. F7 acceptance OPEN / NOT_PASSED.
+- **Safety:** offline synthetic only. No real/private assets, training, live game/provider/account/network, bridge, device, or actuation. F8/F9 untouched.
+- **Next bounded action:** execute the focused status-subclass regression against commit `f29c531707f9aaa44ecbf07733dff50cafb55853` and observe the expected RED. No source edits before that observation.
