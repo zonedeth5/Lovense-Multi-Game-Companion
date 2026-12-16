@@ -4,20 +4,18 @@ on:
   push:
     branches: [community-development]
     paths:
-      - "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
-      - "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+      - "modules/overwatch-2/research/eligibility-oracle/**"
       - ".github/workflows/ow2-eligibility-envelope-v2.yml"
   pull_request:
     paths:
-      - "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
-      - "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+      - "modules/overwatch-2/research/eligibility-oracle/**"
       - ".github/workflows/ow2-eligibility-envelope-v2.yml"
 
 permissions:
   contents: read
 
 jobs:
-  synthetic-v2-contract:
+  synthetic-eligibility-compatibility:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout triggering commit
@@ -26,9 +24,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run v2 contract tests
+      - name: Run v1 primitive and typed-envelope compatibility tests
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope
+      - name: Run v2 synthetic contract tests
         working-directory: modules/overwatch-2/research/eligibility-oracle
         run: python -S -m unittest -v test_eligibility_envelope_v2
-      - name: Compile v2 source and tests
+      - name: Compile v1 and v2 sources and tests
         working-directory: modules/overwatch-2/research/eligibility-oracle
-        run: python -S -m py_compile eligibility_envelope_v2.py test_eligibility_envelope_v2.py
+        run: python -S -m py_compile eligibility_oracle.py test_eligibility_oracle.py eligibility_envelope.py test_eligibility_envelope.py eligibility_envelope_v2.py test_eligibility_envelope_v2.py
