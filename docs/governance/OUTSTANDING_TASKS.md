@@ -1554,3 +1554,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Reconciliation report: `modules/overwatch-2/research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md`; commit `53ca9d69bd9405833077b62070dbae66203b16b2`.
 - Duplicate candidate files: `research/eligibility-oracle/typed_envelope.py` (commit `254a8acc50cb1469f6adaee32778d259b1ec536e`) and `test_typed_envelope.py` (commit `bf8565a334533edb728759a7982c17d64a379ea8`). Both are UNREVIEWED / NOT_CANONICAL / NOT_INTEGRATED. Their isolated tests do not replace canonical Stage 8 verification.
 - Parent remains OPEN; no checkbox changed, no claim promoted. Next legitimate work is Stage 9 adversarial review of the canonical `eligibility_envelope.py`, after checklist/handoff/queue reconciliation. Rights/evidence truth remain UNKNOWN; no authorization inferred.
+
+
+### Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — TASK-OW2-SRC-005 Stage 9 claim
+- **Task claim:** Existing TASK-OW2-SRC-005 / OW2-SRC-005 ownership retained by Checklist Worker 03; no duplicate task created.
+- **Bounded scope:** reconcile Stage 8 checklist/queue mismatch against canonical adapter/report, then adversarially test only canonical `eligibility_envelope.py` for malformed applicability evidence, timestamp consistency, policy substitution, component/predicate binding, result traceability, and authorization confusion.
+- **Expected output:** Stage 9 adversarial review report, narrowly scoped fixes/tests for deterministic structural defects, final acceptance/persistence audit, and complete YAML footer.
+- **Preflight:** STATE_CONSTITUTION v1.3 and foundational instructions v1.1 unchanged; module governance v1.0 protected; BLK-006 continues to block real/private data, evidence-truth, training, transfer, production, and permission claims. PROCEED_WITH_LIMITS for synthetic-only review.
