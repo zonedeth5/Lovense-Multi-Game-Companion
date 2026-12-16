@@ -2528,3 +2528,17 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Authorization:** the two new enum fields are outside the exact approved F7 change set. Preserve the test-only commits and RED evidence; do not implement a source fix, alter/remove tests, or claim F7 acceptance until the user explicitly decides whether to extend scope.
 - **Disposition:** F7_OPEN; SCALAR_ENUM_SCOPE_DECISION_PENDING; TEST_ONLY_RED_OBSERVED; NO_SOURCE_FIX; STAGE9_NOT_STARTED. No checklist checkbox changed, no claim promoted, no new process adaptation. F8/F9 and all live/real-data scope remain excluded; OW2-BLK-006 remains active.
 - **Next:** request explicit user approval to extend F7 to exact built-in string validation for state and applicability with tests-first coverage. If declined, record the exclusion and resume Stage 9 recursive audit without claiming broad scalar-subclass hardening.
+
+
+## Run 6 / Global Cycle 165 / Overwatch Module Cycle 164 / Turn 1 — Stage 9 F7 persistence and acceptance reconciliation
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); current sign-in `SIGNIN-2026-12-16-OW2-MOD164-F7-STAGE9-AUTH-001`.
+- **Pointer/preflight:** `OW2-PTR-F7-COMPARATOR-BOUNDARY-001`; Stage 9 documentary scope PROCEED_WITH_LIMITS. Current branch starting HEAD `bba8a39f6d1aa5eb3e9baad3b00c36a3b2595f3a`.
+- **Stage 9 report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-PERSISTENCE-ACCEPTANCE-2026-12-16.md`; creation commit `2167f7a316859ce19b76c49a9322441814b598e2`.
+- **Exact source/test state:** source blob `19edcf3d1223b8cde51936e0d24ad2989327388f`; test blob `78e2265e3853aad843e2122ab6f3469554589989`; both fetched from the current branch and match the exact GREEN commit.
+- **RED/GREEN:** corrected tests-only RED commit `4482159b464066bed903bb1730bc8f1d44eb9223`; GREEN source commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`. Targeted Actions `49793794133`: 60/60 + compile; compatibility Actions `49793794035`: v1 40/40, v2 48/48 + compile. Job logs fetched and inspected in this audit.
+- **Disposition:** F7 synthetic technical matrix GREEN_VERIFIED_WITH_LIMITS; parent TASK-OW2-SRC-005-REMEDIATION-001 remains OPEN because broader parent acceptance/trust/rights gates are not satisfied. No checklist acceptance checkbox changed; F8/F9 untouched.
+- **Recursive checklist:** 48 active rows; 12 checked; 36 open; 0 duplicate/missing IDs; 0 orphan children; 0 checked parents with open descendants. Structural-only PASS_WITH_OPEN_WORK. Full audit appended as the second-to-last repository action; root footer update/fetchback reserved as final repository action.
+- **Claims/process:** NO_NEW_CLAIM; OW2-KNOW-028 remains certified/unpromoted; ADAPT-OW2-033 remains proposed/unpromoted; NO_NEW_PROCESS_ADAPTATION. Resource overhead NOT_MEASURED.
+- **Safety:** offline repository/hosted synthetic CI only; OW2-BLK-006 active; rights UNKNOWN / DEFERRED; trust gates UNKNOWN; live-use authorization NOT_EVALUATED; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh queue and issue-pointer/blocker preflight; select one eligible non-blocked Overwatch 2 task.
