@@ -83,3 +83,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** VERIFIED as a current interface gap; not evidence of a production failure or rights issue.
 - **Limitations:** Tests use synthetic fixtures only. Full repository suite/CI NOT_RUN. The test contract is not yet implemented; no real assets, source-owner authority, evidence truth, or authorization are established.
 - **Falsifier / review trigger:** A later exact-blob implementation that preserves all five global predicates, all per-component predicates, atomic result/evidence mappings, and separate trust gates—and passes the Stage 4 suite plus adversarial review—would close this observed interface gap.
+
+
+### GK-007 — Unique composite keys make canonical evaluation ordering permutation-invariant
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 3, F7.
+- **Scope:** Finite sets of atomic predicate-evaluation records in the synthetic OW2 eligibility-envelope v2 adapter.
+- **Claim:** If every emitted record has a non-empty composite key, the key is injective over the emitted record set, and each key field is compared under one fixed total order, sorting by that key yields a unique sequence independent of input collection permutation. For this adapter the key is (scope, scope_id, predicate_name); fixed global/component scopes, unique component IDs, and unique per-scope predicate names establish key uniqueness under the validated schema.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. Exact source blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; exact test blob 4d11bbacd2b6e996e6fe1209f53310edcfced997; Stage 3 report blob 358c519c8f25b35d7735e616f99ac25931be142c.
+- **Status:** DERIVED under current Python string/tuple comparison semantics; implementation and regression test are present in inspected blobs; test execution NOT_RUN; F7 acceptance NOT_PASSED.
+- **Limitations:** Does not establish cross-language collation/Unicode-normalization equivalence, performance, or correctness for causal event logs. No runtime or empirical result is claimed.
+- **Falsifier / review trigger:** Any accepted duplicate full key, or any two permutations of the same accepted records producing different returned evaluation tuples, falsifies conformance. Stage 4 exact-revision synthetic tests are required before verification.
