@@ -1590,3 +1590,15 @@ Implement one usable Overwatch 2 feature now: deterministic offline replay of sy
 
 ### Next feature
 Implement a deterministic local session-lifecycle reducer consuming these replay envelopes, with explicit UNKNOWN/DEGRADED states and no command or bridge output. Keep it synthetic-only and continue one feature at a time.
+
+
+## Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 — GOV-LLM-COORD-001
+
+- **User direction:** adopt an architecture between the earlier resolver-centric B and embedded-policy C approaches; additionally require a mandatory agent sign-in sheet and a shared group-knowledge document read by LLMs every turn.
+- **Implementation:** created `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md` and `docs/governance/SHARED_AGENT_KNOWLEDGE.md`; updated `docs/governance/ATOMIC_READ_MAP.md` to enforce sign-in, mandatory full knowledge read, and sign-out; appended the same requirement to this module's `AGENT_INSTRUCTIONS.md`.
+- **Hybrid design recorded as GK-005:** immutable, versioned adapter/package baseline schema and mandatory predicates; concrete policy instances resolved by a host-controlled resolver from a separately provisioned trusted registry. Callers cannot pass arbitrary policy objects or weaken required predicates. Exact policy identity/digest and trust result must be bound to the output.
+- **Still UNKNOWN / NOT_SELECTED:** host trust owner, registry authority, bootstrap trust root, authoritative inventory producer, signer, cryptographic mechanism, and evidence truth. No rights or production authorization is inferred.
+- **Group knowledge entries:** GK-001..GK-004 preserve integrity/authenticity/authority distinctions, inventory completeness, atomic predicate/evidence traceability, and n(m)=5+2m predicate-instance count. GK-005 preserves the user decision.
+- **Governance status:** documentation-only change; no product code or adapter changes; no tests/CI run; no external assets, live game/provider, bridge, device, or actuation used.
+- **Exact fetchback and sign-out:** pending final persistence pass for this turn.
+- **Next:** resume TASK-OW2-SRC-005-REMEDIATION-001 at Stage 4 technical verification; read the shared knowledge register and sign in before substantive work.
