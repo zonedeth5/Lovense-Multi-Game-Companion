@@ -422,3 +422,19 @@ Create and verify the remaining bootstrap artifacts: README, CHANGELOG, COMPATIB
 - **Safety/policy:** No live provider/game/account/network/bridge/device access or actuation. Rights UNKNOWN / DEFERRED.
 - **Architecture overhead:** Static review plus synthetic execution; no new runtime hop, provider subscription, raw-data copy, or bridge path. Measured latency/resource overhead NOT_MEASURED.
 - **Next:** Continue the lifecycle/context pair with deterministic composition and adversarial tests; do not begin Overwatch or shared cross-game normalization until the current pair has a documented closure review.
+
+
+## Run 6 / Global Cycle 164 / Fortnite Zero Build Module Cycle 1 / Turn 1 — YouTube training-reference intake
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-FTNZB); not scheduled Checklist Worker 03.
+- **Objective:** Respond to the request to source YouTube videos for training by curating a rights-aware Zero Build reference set. This turn does not resume Overwatch F7 or implement the next lifecycle/context feature.
+- **Source artifact:** `sources/FTNZB-YOUTUBE-TRAINING-REFERENCE-SET-2026-12-16.md`; creation commit `469adec89125fe79a038a05adcb0223ccad53d25`.
+- **Video references cataloged:** Evolve Jake (2026-10-29) for general improvement/decision-making; TobyWanShinobi (2026-05-07) for positioning, cover, engagement, movement, utility, rotations and endgame; AstoMijas (2026-02-01) for endgame information, resources, third-party timing and rotations.
+- **Intake method:** YouTube search metadata, creator descriptions and visible chapter markers only. Full videos/transcripts were not inspected. No video files downloaded, copied, or scraped. No training dataset, labels, embeddings, or model weights created.
+- **Rights:** Copyright/licence and permission for ML training remain UNKNOWN. Public availability is not a reuse licence. Any future extraction/training requires explicit permission or a verified suitable licence.
+- **Adapter boundary:** Videos are human-review references for gameplay vocabulary only. They do not define Overwolf GEP event fields, establish provider telemetry, or authorize inference of hidden enemy/resource/state data. Provider contract and privacy rules remain authoritative.
+- **Source register:** appended record; commit `689a3d41cd700e7bfaa76418f71c6e831bada7ba`.
+- **Implementation/tests:** NONE. No source code changed, no tests run, no provider/runtime/live game, account, network, bridge, device, or actuation access.
+- **Claims:** NO_NEW_CLAIM; no claim promoted. Training-reference set status METADATA_ONLY / NOT_A_TRAINING_DATASET.
+- **Safety:** offline research only; game/provider rights UNKNOWN / DEFERRED; live-use authorization NOT_EVALUATED.
+- **Next bounded step:** if the user obtains reuse rights or selects videos licensed for reuse, create a small timestamped human-reviewed annotation set with source/version and uncertainty. Until then, retain links and metadata only. A separate feature task can resume with FTNZB-PAIR-001.a (pure context-binding gate) when requested.
