@@ -557,3 +557,14 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_ADAPTATION. The matrix operationalizes existing adaptation requirements; no distinct process improvement was supported.
 - **Allocation:** 1% per-turn process-review target; actual compute/time NOT_MEASURED.
 - **Evidence:** STATIC_REVIEW. No measured efficiency, quality, or runtime improvement claimed.
+
+### PI-2026-12-16-OW2-010 — Reconcile current branch stage and canonical paths before any write
+
+- **Category:** AGENT_METHOD; STATE_PERSISTENCE; GITHUB_WORKFLOW; CHANGE_CONTROL.
+- **Origin:** Run 2 / Global Cycle 115 continuation of TASK-OW2-SRC-005 after Stage 9 was already completed in the current handoff.
+- **Problem:** A stale conversation summary/root footer and incomplete turn-open reconciliation caused work to proceed on an already-completed Stage 8 task. A Stage 8 pointer was redundantly created, and canonical Stage 8 files were modified after the controlling Stage 9 pointer prohibited code changes.
+- **Method:** Before every write, reconcile (a) current constitution and atomic stage protocol, (b) latest module handoff, (c) active checklist row and most recent audit, (d) task queue status/next action, (e) task-specific pointer and its exact write boundary, and (f) whether the target path already exists. If handoff, checklist, queue, and footer disagree, stop writes and record the contradiction first. A path-existence check must precede create_file; existing canonical paths require fetch-current-SHA then update_file only when the active stage authorizes modification.
+- **Expected benefit:** Reduce duplicate artifacts, stage drift, accidental changes outside a review-only gate, and incorrect next-turn selection.
+- **Guardrails:** No history rewrite/deletion; preserve out-of-scope commits and document them; no source/test changes until a fresh Stage 1 plan and preflight authorize them. Exact fetchback remains mandatory.
+- **Evaluation:** On future turns, verify that no writes occur before current handoff/queue/checklist/pointer agreement is established; measure duplicate path attempts and out-of-scope writes. No measured reduction claimed.
+- **Status:** PROPOSED / MODULE_LOCAL / NOT_PROMOTED. Actual time/compute overhead NOT_MEASURED.
