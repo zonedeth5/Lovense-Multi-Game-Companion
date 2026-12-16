@@ -1543,3 +1543,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Local focused suite:** 12/12 synthetic tests PASS in reconstructed harness.
 - **Implementation:** `features/combat_event_policy.py`; explicit SELF_CONFIRMED only → OFFLINE_CANDIDATE; OTHER → EXCLUDED; UNKNOWN → ABSTAINED; all outputs LIVE_DISABLED; no player identity fields emitted.
 - **Limits:** normalized synthetic contract only. No GEP payload mapping, event-truth validation, current retail-client compatibility, publisher permission, live use, haptic mapping, bridge, or device operation is established.
+
+
+| TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 | P2 | Implement offline aggregate-only roster summary projection with identifier minimization. | IN_PROGRESS — implementation committed; exact-commit GitHub Actions run 49743462477 IN_PROGRESS | OW2-FEAT-004.a; OW2-PTR-TASK-OW2-FEAT-ROSTER-MINIMIZATION-001; features/roster_minimization.py | Read only payload.player_count; missing count remains UNKNOWN; malformed counts abstain; no roster-member iteration or identity output; every result LIVE_DISABLED. |
+
+### TASK-OW2-FEAT-ROSTER-MINIMIZATION-001 progress — Run 3 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1
+
+- **Scope:** OW2-FEAT-004.a, one bounded offline aggregate-only roster summary projection.
+- **Pointer/preflight:** OW2-PTR-TASK-OW2-FEAT-ROSTER-MINIMIZATION-001; BLK-001/002/004/005 do not govern this bounded privacy projection; BLK-003 resolved for separate traceability scope; BLK-006 remains a hard gate on real/private data, annotation truth, transfer, and production claims. PROCEED_WITH_LIMITS for synthetic-only work.
+- **Implementation:** `features/roster_minimization.py` reads only `payload.player_count` from normalized `roster.snapshot`; it does not inspect roster-member arrays or identifiers. Missing/null count remains UNKNOWN; nonnegative integer is retained; booleans and malformed/negative values abstain. Output contains aggregate count/status, minimal source provenance, and LIVE_DISABLED only.
+- **Tests:** 11 deterministic tests committed before implementation. They cover aggregate count/zero/missing, bool and invalid values, event/schema/game/source/health/policy gates, missing provenance, malformed payload, non-iteration of member collection, identity non-emission, and missing version.
+- **Artifacts:** `features/roster_minimization.py`; `features/tests/test_roster_minimization.py`; package exports; README; workflow compile/test inclusion; task pointer.
+- **Verification:** GitHub Actions run 49743462477 on commit 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2 was observed IN_PROGRESS; final result pending.
+- **Safety:** no GEP payload parsing, real roster data, provider/game/account/process/network access, OCR/identity extraction, bridge call, haptic mapping, or device actuation. No current retail schema or publisher permission is established.
+- **Next:** inspect exact-commit Actions, repair any bounded failure, exact-fetchback changed files, then persist checklist/handoff/architecture audit and root footer. Keep parent OW2-FEAT-004 open.
