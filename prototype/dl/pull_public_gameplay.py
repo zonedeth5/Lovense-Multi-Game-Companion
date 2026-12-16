@@ -63,6 +63,30 @@ PUBLIC_VIDEO_SOURCES: list[dict[str, str]] = [
         "license": "Public Archive",
         "description": "Overwatch 2 PVP gameplay footage",
     },
+    {
+        "filename": "ow2_match_clip_04_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-09_20-53-55.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match gameplay clip 04 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_05_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-11_09-15-38.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match gameplay clip 05 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_06_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-08_23-31-56.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match gameplay clip 06 (HDRNR cut)",
+    },
+    {
+        "filename": "ow2_match_clip_07_hdrnr.mp4",
+        "url": "https://archive.org/download/2024-10-13_-_rec-overwatch-1/HDR/file_24-07-08_23-39-09.mp4_cut.mkv_HDRNR_.mp4",
+        "license": "GPL-3.0",
+        "description": "1st-person Overwatch 2 match gameplay clip 07 (HDRNR cut)",
+    },
 ]
 
 
@@ -105,6 +129,7 @@ def download_file(url: str, dest: Path, timeout_sec: float = 180.0) -> None:
         subprocess.run(
             [
                 curl_bin,
+                "-4",
                 "-fSL",
                 "--retry",
                 "2",

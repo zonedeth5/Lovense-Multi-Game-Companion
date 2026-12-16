@@ -604,20 +604,12 @@ public final class App {
                 "../integrations/ow2_youtube_vod_runner.py");
     }
 
-    private Path resolveDlPipelineScript() {
+    private Path resolveDlScript(String fileName) {
         return resolveRelativeScript(
-                "dl/ow2_dl_pipeline.py",
-                "app/dl/ow2_dl_pipeline.py",
-                "prototype/dl/ow2_dl_pipeline.py",
-                "../dl/ow2_dl_pipeline.py");
-    }
-
-    private Path resolvePullScript() {
-        return resolveRelativeScript(
-                "dl/pull_public_gameplay.py",
-                "app/dl/pull_public_gameplay.py",
-                "prototype/dl/pull_public_gameplay.py",
-                "../dl/pull_public_gameplay.py");
+                "dl/" + fileName,
+                "app/dl/" + fileName,
+                "prototype/dl/" + fileName,
+                "../dl/" + fileName);
     }
 
     private static List<String> listPulledVideos(Path videosDir) {
@@ -739,6 +731,15 @@ public final class App {
         JButton pullBtn = new JButton("Pull / Refresh Public Videos");
         pullBtn.addActionListener(e -> runPullVideos(pyField.getText().trim(), videosDir, localVideosBox));
 
+        Path processedDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "processed_videos");
+        JButton processBtn = new JButton("Process Videos (Render Annotated MP4s)");
+        processBtn.addActionListener(e -> {
+            String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+            runProcessVideos(pyField.getText().trim(), mode, videosDir, processedDir);
+        });
+        JButton openProcessedBtn = new JButton("Open Processed Videos Folder");
+        openProcessedBtn.addActionListener(e -> openFolder(processedDir));
+
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         actionRow.add(openBtn);
         actionRow.add(vodToggleBtn);
@@ -746,6 +747,10 @@ public final class App {
         JPanel localRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         localRow.add(replayMp4Btn);
         localRow.add(pullBtn);
+
+        JPanel processedRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        processedRow.add(processBtn);
+        processedRow.add(openProcessedBtn);
 
         row(p, 0, "Public OW2 Preset:", presetBox);
         row(p, 1, "YouTube URL / ID:", urlField);
@@ -757,19 +762,21 @@ public final class App {
         row(p, 7, "YouTube Mode:", actionRow);
         row(p, 8, "Pulled MP4s:", localVideosBox);
         row(p, 9, "Local Replay:", localRow);
+        row(p, 10, "Annotated MP4s:", processedRow);
 
         JTextArea note = new JTextArea("""
-                Two-Stage Multi-Class Deep Learning + Public Gameplay VODs (Zero Overwatch 2 Ban Risk):
+                Two-Stage Multi-Class Deep Learning + HUD Telemetry Hooks (Zero Overwatch 2 Ban Risk):
                  • Stage 1 localizes killfeed rows (Ow2FastKillfeedDetector 275KB 6.3ms / YOLOv8s); Stage 2 classifies ally_elimination -> elimination,
                    ultimate_or_crit_elim -> final_blow, enemy_kill -> death (disabled by default so enemy kills don't vibrate!), and drops false positives.
-                 • Pulled public MP4 clips live in %USERPROFILE%\\Downloads\\ow2-public-gameplay\\videos\\ — pick one and click 'Replay Selected MP4 -> Bridge'.
-                 • Or watch YouTube in your browser (press F for Fullscreen, then Start 2-Stage DL Watcher).
+                 • HUD Hooks (pixels-only): self_elim_banner, ultimate_meter (ult_ready + ultimate cast), multikill_combo, on_fire_portrait,
+                   plus optional low_health_warning, overtime_objective, and user plugins under prototype/dl/hooks_custom/.
+                 • Click 'Process Videos (Render Annotated MP4s)' to render bounding boxes + telemetry dashboard MP4s into processed_videos/.
                 """);
         note.setEditable(false);
         note.setOpaque(false);
         note.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 10;
+        c.gridy = 11;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;
@@ -826,7 +833,7 @@ public final class App {
         saveConfig();
 
         Path semModel = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "models", "ow2_row_semantics.onnx");
-        Path dlScript = resolveDlPipelineScript();
+        Path dlScript = resolveDlScript("ow2_dl_pipeline.py");
         List<String> cmd = new java.util.ArrayList<>();
         cmd.add(pyExe.isBlank() ? "python" : pyExe);
         if (dlScript != null && Files.isRegularFile(semModel)) {
@@ -865,7 +872,7 @@ public final class App {
     }
 
     private void startLocalMp4Replay(String mp4Path, String pyExe, String modelPath, String engineMode) {
-        Path dlScript = resolveDlPipelineScript();
+        Path dlScript = resolveDlScript("ow2_dl_pipeline.py");
         if (dlScript == null) {
             JOptionPane.showMessageDialog(frame, "Could not locate dl/ow2_dl_pipeline.py");
             return;
@@ -893,7 +900,7 @@ public final class App {
     }
 
     private void runPullVideos(String pyExe, Path videosDir, JComboBox<String> localVideosBox) {
-        Path pullScript = resolvePullScript();
+        Path pullScript = resolveDlScript("pull_public_gameplay.py");
         if (pullScript == null) {
             JOptionPane.showMessageDialog(frame, "Could not locate dl/pull_public_gameplay.py");
             return;
@@ -921,6 +928,55 @@ public final class App {
                 log("Pull videos failed: " + ex.getMessage());
             }
         }, "pull-videos").start();
+    }
+
+    private void runProcessVideos(String pyExe, String detectorMode, Path videosDir, Path processedDir) {
+        Path script = resolveDlScript("process_videos_annotated.py");
+        if (script == null) {
+            JOptionPane.showMessageDialog(frame, "process_videos_annotated.py not found in prototype/dl/.");
+            return;
+        }
+        String mode = (detectorMode != null && (detectorMode.equals("cascade") || detectorMode.equals("fast") || detectorMode.equals("yolov8s")))
+                ? detectorMode
+                : "cascade";
+        List<String> cmd = List.of(
+                pyExe.isBlank() ? "python" : pyExe,
+                script.toString(),
+                "--videos-dir", videosDir.toString(),
+                "--output-dir", processedDir.toString(),
+                "--detector", mode);
+        log("Rendering annotated MP4s -> " + processedDir + " ...");
+        new Thread(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(cmd);
+                pb.redirectErrorStream(true);
+                pb.environment().put("PYTHONUNBUFFERED", "1");
+                Process p = pb.start();
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        log("[render] " + line);
+                    }
+                }
+                int code = p.waitFor();
+                log("Annotated video rendering finished (exit=" + code + ")");
+            } catch (Exception ex) {
+                log("Process videos failed: " + ex.getMessage());
+            }
+        }, "process-videos").start();
+    }
+
+    private void openFolder(Path dir) {
+        try {
+            Files.createDirectories(dir);
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(dir.toFile());
+            } else {
+                log("Folder path: " + dir);
+            }
+        } catch (Exception ex) {
+            log("Could not open folder " + dir + ": " + ex.getMessage());
+        }
     }
 
     private void launchVodSubprocess(List<String> cmd, String startMsg) {

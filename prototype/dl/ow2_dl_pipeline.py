@@ -34,9 +34,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageGrab
 
 INTEGRATIONS_DIR = Path(__file__).resolve().parents[1] / "integrations"
-sys.path.insert(0, str(INTEGRATIONS_DIR))
+DL_DIR = Path(__file__).resolve().parent
+for _p in (str(INTEGRATIONS_DIR), str(DL_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import ow2_onnx_screen_watcher as base_watcher  # noqa: E402
 import ow2_youtube_vod_runner as vod_helper  # noqa: E402
+from hud_hooks import HudHookEngine  # noqa: E402
 
 CLASS_NAMES = [
     "not_kill_row",
@@ -353,6 +357,7 @@ def run_video_file(
     post: bool = False,
     api_url: str = base_watcher.DEFAULT_API,
     token: str = "",
+    hud_engine: HudHookEngine | None = None,
 ) -> dict[str, Any]:
     import cv2
 
@@ -400,7 +405,8 @@ def run_video_file(
                     annotate_image(roi_img, dets).save(kf_path, quality=92)
                     saved_kf += 1
 
-                for em in tracker.update(dets, vt):
+                kf_emissions = tracker.update(dets, vt)
+                for em in kf_emissions:
                     decision = "LOCAL_ONLY"
                     if post and token:
                         try:
@@ -415,6 +421,7 @@ def run_video_file(
                         "semantic_class": em.class_name,
                         "confidence": em.confidence,
                         "self_highlight": em.self_highlight,
+                        "source": f"dl-{pipe.detector_mode}",
                         "decision": decision,
                     }
                     emissions_log.append(rec)
@@ -423,6 +430,39 @@ def run_video_file(
                         f"(conf={em.confidence:.2f}, self={em.self_highlight:.2f}) -> {decision}",
                         flush=True,
                     )
+
+                if hud_engine is not None:
+                    _, hook_emissions = hud_engine.process_frame(
+                        rgb,
+                        timestamp_sec=vt,
+                        killfeed_emissions=kf_emissions,
+                        full_frame=True,
+                    )
+                    for hem in hook_emissions:
+                        decision = "LOCAL_ONLY"
+                        if post and token:
+                            try:
+                                decision = base_watcher.post_event(
+                                    api_url, token, hem.confidence, event_type=hem.event_type, source=hem.source
+                                )
+                            except Exception as exc:
+                                decision = f"API_ERR:{exc}"
+                        hrec = {
+                            "video_time_sec": round(vt, 2),
+                            "event_type": hem.event_type,
+                            "semantic_class": hem.source,
+                            "confidence": hem.confidence,
+                            "self_highlight": 1.0,
+                            "source": hem.source,
+                            "detail": hem.detail,
+                            "decision": decision,
+                        }
+                        emissions_log.append(hrec)
+                        print(
+                            f"[{video_path.name} @ {vt:6.2f}s] {hem.source} -> {hem.event_type} "
+                            f"(conf={hem.confidence:.2f}) -> {decision}",
+                            flush=True,
+                        )
             frame_idx += 1
     finally:
         cap.release()
@@ -452,6 +492,7 @@ def run_live_watch(
     api_url: str,
     token: str,
     dry_run: bool,
+    hud_engine: HudHookEngine | None = None,
 ) -> int:
     base_watcher.lower_process_priority()
     if youtube_target:
@@ -467,13 +508,27 @@ def run_live_watch(
     roi = bbox if bbox is not None else base_watcher.compute_roi_box(screen.width, screen.height)
     tracker = SemanticKillfeedTracker(confirm_frames=2, refractory_sec=1.5)
     period = 1.0 / max(1.0, fps)
-    print(f"2-Stage DL watching ROI={roi} ({pipe.detector_mode}) at {fps:.1f} FPS (dry_run={dry_run})", flush=True)
+    hook_count = len(hud_engine.hooks) if hud_engine is not None else 0
+    print(
+        f"2-Stage DL watching ROI={roi} ({pipe.detector_mode}, hud_hooks={hook_count}) at {fps:.1f} FPS (dry_run={dry_run})",
+        flush=True,
+    )
 
     while True:
         t0 = time.monotonic()
-        crop = ImageGrab.grab(bbox=roi)
+        if bbox is None and hud_engine is not None:
+            full_frame_img = ImageGrab.grab()
+            crop = full_frame_img.crop(roi)
+            hook_frame = full_frame_img
+            has_full = True
+        else:
+            crop = ImageGrab.grab(bbox=roi)
+            hook_frame = crop
+            has_full = False
+
         dets, ms = pipe.analyze(crop)
-        for em in tracker.update(dets, t0):
+        kf_emissions = tracker.update(dets, t0)
+        for em in kf_emissions:
             if dry_run:
                 print(f"[dry-run] {em.class_name} -> {em.event_type} conf={em.confidence:.2f} ({ms:.1f}ms)", flush=True)
             else:
@@ -484,6 +539,25 @@ def run_live_watch(
                     print(f"{em.class_name} -> {em.event_type} conf={em.confidence:.2f} ({ms:.1f}ms) -> {dec}", flush=True)
                 except Exception as exc:
                     print(f"API error: {exc}", file=sys.stderr, flush=True)
+
+        if hud_engine is not None:
+            _, hook_emissions = hud_engine.process_frame(
+                hook_frame,
+                timestamp_sec=t0,
+                killfeed_emissions=kf_emissions,
+                full_frame=has_full,
+            )
+            for hem in hook_emissions:
+                if dry_run:
+                    print(f"[dry-run] {hem.source} -> {hem.event_type} conf={hem.confidence:.2f}", flush=True)
+                else:
+                    try:
+                        dec = base_watcher.post_event(
+                            api_url, token, hem.confidence, event_type=hem.event_type, source=hem.source
+                        )
+                        print(f"{hem.source} -> {hem.event_type} conf={hem.confidence:.2f} -> {dec}", flush=True)
+                    except Exception as exc:
+                        print(f"API error: {exc}", file=sys.stderr, flush=True)
         time.sleep(max(0.01, period - (time.monotonic() - t0)))
 
 
@@ -509,6 +583,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--api", default=os.environ.get("LMGC_API", base_watcher.DEFAULT_API))
     p.add_argument("--token", default=os.environ.get("LMGC_TOKEN", ""))
+    p.add_argument("--hud-hooks", dest="hud_hooks", action="store_true", help="Enable HUD telemetry & custom hooks (default)")
+    p.add_argument("--no-hud-hooks", dest="hud_hooks", action="store_false", help="Disable extra HUD telemetry hooks")
+    p.set_defaults(hud_hooks=True)
     args = p.parse_args(argv)
 
     pipe = TwoStagePipeline(
@@ -517,6 +594,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         yolov8_model_path=args.yolov8_model,
         semantics_model_path=args.semantics_model,
     )
+    hud_engine = HudHookEngine() if args.hud_hooks else None
 
     if args.video_file:
         summary = run_video_file(
@@ -528,6 +606,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             post=args.post,
             api_url=args.api,
             token=args.token,
+            hud_engine=hud_engine,
         )
         print(json.dumps(summary, indent=2))
         return 0
@@ -544,6 +623,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     post=args.post,
                     api_url=args.api,
                     token=args.token,
+                    hud_engine=hud_engine,
                 )
             )
         out = DEFAULT_DETECTIONS_DIR / "batch_video_report.json"
@@ -568,6 +648,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             api_url=args.api,
             token=args.token,
             dry_run=args.dry_run,
+            hud_engine=hud_engine,
         )
 
     p.print_help()
