@@ -1846,3 +1846,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Reconciliation:** Stage 4 closure was persisted by concurrent same-module work; this turn verified the report, source/test fetchback, and green job logs and avoided duplicate edits.
 - **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; synthetic/offline only; no live or production inference.
 - **Next:** Stage 5 serialization/reconstruction, cross-version digest reproducibility, and schema-invariant review.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 137 / Overwatch Module Cycle 136 / Turn 1 — Stage 5 review
+
+- **Status:** STAGE_5_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; FOLLOW_UP_FINDINGS_OPEN; NO_SOURCE_OR_TEST_CHANGES.
+- **Canonical report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-SERIALIZATION-REPRODUCIBILITY-REVIEW-2026-12-16.md`, blob `36ebf4d2175d7272c7b15309976f6c31e6d22f6b`.
+- **Current exact blobs inspected:** v2 source `3b753461b58d0c23562a89f8cd61d93b7af817d2`; v2 tests `4d11bbacd2b6e996e6fe1209f53310edcfced997`; workflow `2bc9c8021dfe16bb5f706dd268625eb926b0de93`.
+- **Findings:** F10/F11 implementation corrections are structurally present; F11 exact multi-reference tie/permutation regression remains missing (F13). F12: UTC normalization can overflow at representable year boundaries. F14: CI pins Python 3.12 only; cross-version reproducibility unestablished. F15: Stage 4 report misidentifies the v2 test blob (recorded hash resolves to the v1 typed test path); current v2 source/test blobs also differ from Stage 4 references and require lineage/CI reconciliation. F16: request JSON round-trip exists; no public result codec is defined or tested (scope clarification).
+- **Verification:** static read-only review plus Python standard-library datetime boundary probe; repository tests/compile/CI NOT_RUN this turn. No live/provider/account/network/bridge/device/actuation or real/private assets.
+- **Limits:** v1 remains unchanged; four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no rights, truth, freshness, production, or cross-version claim.
+- **Next:** Run 4 / Stage 6 — dialectic synthesis of UTC boundary handling, F11 regression, Python support policy, and Stage 4 artifact lineage. No source edits until the synthesis and required approval gate are satisfied.
