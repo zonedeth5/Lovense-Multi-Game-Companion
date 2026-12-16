@@ -5463,3 +5463,71 @@ run_2_global_cycle_109_turn_2:
     issue: "TASK-OW2-SRC-005"
     pointer: "OW2-PTR-TASK-OW2-SRC-005"
     action: "Adversarially review the synthetic eligibility oracle for predicate omission, NOT_APPLICABLE misuse, malformed mappings, and scope confusion; no asset access."
+
+run_2_global_cycle_114_turn_1:
+  module: "Overwatch"
+  module_cycle: 113
+  turn: 1
+  task_id: "TASK-OW2-SRC-005"
+  stage: "Stage 8 duplicate-write collision reconciliation"
+  status: "RECONCILIATION_REQUIRED; DUPLICATE_CANDIDATE_PRESERVED; NOT_CANONICAL; NO_CLAIM_PROMOTED"
+  branch: "community-development"
+  canonical_stage8:
+    adapter: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py"
+    adapter_blob: "b916448ad3eb6b409b99588e39701a8c5cdbc6ef"
+    tests: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py"
+    tests_blob: "790b9d552148a99ad403da54843bb58df3e2385c"
+    report: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md"
+    report_blob: "0cf94a1331d2631896a96d8ca604fc22f63e9337"
+    state: "EXISTED_BEFORE_THIS_TURN; STAGE8_COMPLETE_PER_HANDOFF_AND_REPORT"
+  duplicate_candidate:
+    adapter: "modules/overwatch-2/research/eligibility-oracle/typed_envelope.py"
+    adapter_commit: "254a8acc50cb1469f6adaee32778d259b1ec536e"
+    tests: "modules/overwatch-2/research/eligibility-oracle/test_typed_envelope.py"
+    tests_commit: "bf8565a334533edb728759a7982c17d64a379ea8"
+    status: "PRESERVED; UNREVIEWED; NOT_CANONICAL; NOT_INTEGRATED"
+    verification:
+      isolated_unittest: "27/27 PASS; applies only to duplicate candidate and local primitive copy"
+      py_compile: "EXIT_0"
+      red_phase: "PLACEHOLDER FAILED WITH 16 ERRORS DUE TO MISSING IMPORTED SYMBOLS; NOT A CLEAN BEHAVIORAL RED TEST"
+      runtime_benchmark: "NOT_RUN"
+  reconciliation:
+    report: "modules/overwatch-2/research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md"
+    report_commit: "53ca9d69bd9405833077b62070dbae66203b16b2"
+    queue_commit: "c03ebe51f485f62c75137bb47ca17bbaa135a5ca"
+    handoff_commit: "6c761a78e36258b6756d3394df06c81592f88985"
+    architecture_audit_commit: "53490fc80f503bb93a9b0a12058fdf09a47b18de"
+    checklist_note_commit: "6971801ed038b5b3ff34a3f3cc880210d57eeadb"
+    recursive_audit_commit: "c33159efd0ecd966fe33c969997cc4e288df35be"
+  checklist_audit:
+    rows: 75
+    checked: 23
+    open: 52
+    duplicate_ids: 0
+    missing_parent_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
+    result: "PASS_WITH_OPEN_WORK; structural only"
+  unresolved:
+    - "Checklist still marks Stage 8 as next while canonical handoff/report mark Stage 8 complete and Stage 9 next."
+    - "Duplicate candidate hard-codes purpose/component/predicate policy and invents STALE/REVOKED rejection without an authoritative freshness policy."
+    - "Duplicate candidate evidence-ID behavior differs from canonical adapter."
+  claim:
+    new_claim: "NO_NEW_CLAIM"
+    promotion: "NONE"
+    adaptation: "NO_NEW_ADAPTATION"
+  execution_limits:
+    real_private_assets: "NOT_ACCESSED"
+    network_provider_account_game: "NOT_USED"
+    bridge_device_actuation: "NOT_USED"
+    training_inference_colab_gpu: "NOT_RUN"
+    rights_and_evidence_truth: "UNKNOWN; no permission inferred"
+    production_integration: "NOT_DONE"
+    runtime_overhead: "NOT_MEASURED"
+  next_turn:
+    run: 2
+    global_cycle: 115
+    module_cycle: 114
+    turn: 1
+    stage: "Stage 9 of 9 — adversarial review of canonical typed envelope"
+    action: "First reconcile checklist and queue to canonical Stage 8 evidence; then adversarially test canonical eligibility_envelope.py for policy substitution, asset/revision/purpose/component/evidence binding, N/A and UNKNOWN handling, malformed inputs, and authorization confusion. Do not integrate duplicate candidate."
