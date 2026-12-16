@@ -1396,3 +1396,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture change:** none; mathematical contract only.
 - **Evidence:** DEFINITION + DERIVATION; no code/tests/asset use.
 - **Next measurement:** Stage 4 oracle execution cost is synthetic computation only; do not interpret as production overhead.
+
+### OW2-OVERHEAD-2026-12-16-C110-T2 — TASK-OW2-SRC-005 Stage 4
+
+- Scope: isolated synthetic eligibility truth-table oracle; no production game/event/bridge/device pipeline changed.
+- Measured: 7 deterministic unit tests passed; exhaustive synthetic input count 2,187. Oracle runtime benchmark, memory, latency, storage, and developer-time overhead NOT_MEASURED.
+- Static architecture finding: implementation is a pure function with no I/O, network, filesystem, provider, or device dependency; no runtime service, middleware hop, cache, or data acquisition path added.
+- Evidence: SIMULATION / deterministic synthetic test; no empirical rights, annotation, or asset-use claim.
+- Next: Stage 5 adversarial review of malformed mappings, omitted predicates, and NOT_APPLICABLE handling.
