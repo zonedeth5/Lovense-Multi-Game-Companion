@@ -950,3 +950,12 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Corrected result:** PASS_WITH_OPEN_WORK; structural audit only. No checkbox state changed.
 - **Audit source:** current checklist blob before this correction: 4d99875e0aec15342c48dba348a11580231209b1.
+
+### Recursive checklist audit final parser correction — CHK-AUDIT-2026-12-15-OW2-C107-T1-R3
+
+- **Correction:** Earlier audit parser attempts truncated dotted IDs; their duplicate/orphan/row-count results are superseded. No checklist checkbox or task content changed.
+- **Corrected method:** Parse the first non-whitespace token immediately after each checkbox marker as the stable row ID; audit the 75-row active tree before the exact `## Per-item record` heading. Child IDs are checked against their exact parent token.
+- **Rows:** 75; checked: 23; open: 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Final structural result:** PASS_WITH_OPEN_WORK; no semantic acceptance or empirical validation is inferred.
+- **Audit source:** current checklist blob before this correction: f36c8000fc299ec23bb57632370e9a628ad61f1a.
