@@ -523,3 +523,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for additive, offline/synthetic adapter design and tests only. Preserve the existing v1 adapter unchanged; use a separate versioned v2 module. Fixed package baseline: five global predicate types and two component predicate types per component. Atomic result records preserve exact evidence associations and permit independent aggregate recomputation. Because no host trust owner, registry, resolver, inventory producer/attester, or trusted applicability authority is identified, policy authenticity, inventory authenticity, inventory completeness, and subject binding remain U; N/A cannot map to T; authorization remains NOT_EVALUATED.
 - **Sequencing:** Stage 8 design/plan only this turn. Implementation requires plan approval; then tests-first. Stage 9 remains persistence and recursive audit after implementation/review.
 - **Limits:** No real/private assets, live game/provider/account/network, bridge, device, actuation, rights determination, or operational authorization.
+
+
+### Stage 8 phase-change preflight — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1; branch `community-development`; opening head `181bc953f43835ddaed48ea1e733342ed043e2e8`.
+- **User authorization:** User explicitly approved `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md` (blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`).
+- **Existing implementation discovery:** v2 source/tests were already present before this approval in commits `12c1702071bf5ae1f9e87016a65fd7cdd1bcf438` and `e236bc0748aaa4204bd94bceb2c68e0e888f6e48`; chronology is disclosed, not retroactively approved. Continue by reviewing and closing acceptance gaps rather than duplicating files.
+- **Blocker review:** OW2-BLK-001/002/004/005 do not constrain the bounded synthetic test change; OW2-BLK-003 RESOLVED; OW2-BLK-006 continues to block real/private assets, rights, evidence truth, source-owner authority, empirical transfer, training, production, and live-use claims only.
+- **Decision:** PROCEED_WITH_LIMITS for offline/synthetic-only v2 contract tests and code. No runtime integration, trust authority, resolver, registry, keys, or authorization.
+- **Stage 8 scope:** preserve v1; all unprovisioned trust gates U; N/A maps to U; authorization NOT_EVALUATED. One bounded action: canonicalize evidence-reference order in digest after a new regression test demonstrates the defect.
+- **Limits:** no real/private assets, live game/provider/account/network, bridge, device, actuation, or rights/permission conclusion.
