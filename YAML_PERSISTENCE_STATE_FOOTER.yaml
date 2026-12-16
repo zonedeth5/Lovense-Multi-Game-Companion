@@ -8124,3 +8124,88 @@ yaml_persistence_state_footer:
       stage: "5 of 9 — adversarial review of F7 hardening"
       action: "Challenge exact-type validation, constructor/evaluator revalidation, bypass boundaries, stable-key permutation behavior, and regression coverage; keep F8/F9 out of scope."
       status: "READY; PARENT_REMEDIATION_OPEN; F7_STAGE5_REVIEW_PENDING"
+
+  latest_turn_reconciliation_run5_global149:
+    run: 5
+    global_cycle: 149
+    module_cycle: 148
+    turn: 1
+    current_step: "Stage 5 of 9 — F7 adversarial review"
+    status: "INCOMPLETE_WITH_FALSIFYING_COUNTEREXAMPLE; F7_OPEN; PARENT_REMEDIATION_OPEN"
+    branch: "community-development"
+    starting_head: "c07fd951b32930c2b32ebf5dd3cdb2ada68b02c1"
+    ending_head_before_footer: "b156b79ed847b3931e4b531b5710568df19dffeb"
+    task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+      owner: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not a scheduled worker"
+      transfer: "USER_AUTHORIZED; REMEDIATION CHILD ONLY; PRIOR HISTORY PRESERVED"
+    findings:
+      F7:
+        status: "OPEN; RESIDUAL_COMPARATOR_DOMAIN_GAP"
+        source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+        test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+        issue: "EvidenceReference.status still uses isinstance(str) and enters _evidence_sort_key; custom str subclass comparator can remain admissible."
+        scope: "STATIC_REVIEW + DERIVATION; no exploit/test executed this turn."
+      F8: "OPEN; NOT_PROCESSED"
+      F9: "OPEN; NOT_PROCESSED"
+      F3: "EXTERNALLY_BLOCKED"
+    artifacts:
+      stage5_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-F7-ADVERSARIAL-REVIEW-2026-12-16.md; blob fecb222fb5560779c4adee36f2fb47d25cc146ad"
+      knowledge_claim: "OW2-KNOW-027; ledger blob 53a361ee7a75164ff67007c8e21caf1c11c6c1df"
+      adaptation: "ADAPT-OW2-032; ledger blob 675fb448c86ad7ebe483205d4bad1b4bb826d7e6"
+      shared_knowledge: "GK-009; blob abc319f30e57de01c1e3ef64a8de5fd6d9b8276c"
+      task_queue_blob: "528805e53fb475dee411bfc1a2eb96eba3c501c3"
+      task_handoff_blob: "373ef610185d6f2772fe85c61df3ed975d919679"
+      architecture_audit_blob: "c62aef7384d1e23a6457ba9abc6fbfe56bbc9625"
+      checklist_blob: "dbd214a123b27ebc396e11ec95f09f1c5bc3b80f"
+      sign_in_register_blob: "30ab5466623ade1f6c0c49698c3466b43555d41a"
+    evidence:
+      class: "STATIC_REVIEW + DERIVATION"
+      tests_run: "NOT_RUN"
+      compile: "NOT_RUN"
+      ci: "NOT_RUN"
+      benchmark: "NOT_RUN"
+      runtime_overhead: "NOT_MEASURED"
+      stage4_prior_ci: "49769116338 and 49769116346; targeted v1/v2 suites and compile passed for prior coverage only"
+    checklist_audit:
+      active_rows: 75
+      checked: 23
+      open: 52
+      missing_ids: 0
+      duplicate_ids: 0
+      orphan_dotted_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+      acceptance_checkboxes_changed: false
+    trust_and_safety:
+      policy_authenticity: "UNKNOWN"
+      inventory_authenticity: "UNKNOWN"
+      inventory_completeness: "UNKNOWN"
+      subject_binding: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      rights_truth_permission: "UNKNOWN / DEFERRED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    blocker_preflight:
+      pointer: "RESOLVED; DESCRIPTION_DISCREPANCY_DOCUMENTED"
+      decision: "PROCEED_WITH_LIMITS"
+      blocker_status_changes: "NONE"
+      BLK_006: "EXTERNAL_GATE; DOES_NOT_BLOCK_STATIC_SYNTHETIC_REVIEW"
+    claims:
+      new_claim: "OW2-KNOW-027; UNPROMOTED"
+      process_adaptation: "ADAPT-OW2-032; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+      promoted_claims_ledger: "UNCHANGED"
+    verification:
+      changed_artifact_fetchback: "VERIFIED"
+      source_test_fetchback: "VERIFIED; UNCHANGED"
+      sign_out: "APPENDED"
+      checklist_recursive_audit: "VERIFIED"
+      root_footer_fetchback: "PENDING_FINAL_ACTION"
+    next_turn:
+      run: 5
+      global_cycle: 150
+      module_cycle: 149
+      turn: 1
+      stage: "6 of 9 — dialectic synthesis"
+      action: "Compare exact built-in-string validation against explicit canonicalization for EvidenceReference.status; preserve compatibility risks, alternatives, and falsifiers; keep F8/F9 excluded."
+      status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
