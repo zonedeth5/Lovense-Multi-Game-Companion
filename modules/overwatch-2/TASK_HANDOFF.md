@@ -2250,3 +2250,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Additive artifacts appended and exact-fetchback verified: Stage 5 report blob 872615046de0a5ff39c10010bdb583cf86323e84; Shared Agent Knowledge blob 9151b48bdf69651fd6a579c2f7a35c019e8153b1; adaptations ledger blob d351a70be1ed949b1872c2151c2a38bc0b351b65; architecture audit blob 053d912aae4d2dd90d537e5eb0c75136cf53daa4.
 - No source/test code changes, no checkbox promotion, no F8/F9 work, no production or live-use conclusion. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
 - Next: Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 dialectic synthesis comparing exact nested-type boundaries with immutable validated snapshots; no implementation or tests in Stage 6.
+
+
+## Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 F7 dialectic synthesis
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2), not a scheduled worker; existing user-authorized remediation-child transfer only.
+- **Stage:** 6 of 9 — COMPLETE_WITH_LIMITS; design synthesis only. F7 remains OPEN; parent remediation remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **Report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md`; commit `70b05406d8b155d6e4116b591a70a114e99d68cc`.
+- **Compared:** (A) exact built-in-string validation at EvidenceReference construction; (B) explicit canonicalization of accepted subclasses; (C) sort-key-only canonical projection.
+- **Synthesis:** Option A is the smallest coherent choice and matches the existing _required_text boundary, conditional on no documented subclass-compatibility contract. Option B requires an explicit conversion contract; C leaves invalid values in typed records and duplicates policy. No implementation in Stage 6.
+- **Next implementation gate:** test-first status-subclass regression; observe RED on exact revision; then minimal one-field guard; focused + v2/v1 compatibility suites and compile. Include ordinary allowed/invalid statuses, permutation invariance, existing component-ID regression, and revalidation coverage.
+- **Claim/adaptation:** OW2-KNOW-028 (DERIVATION + STATIC_REVIEW; unpromoted); ADAPT-OW2-033 (proposed; not implemented/tested).
+- **Blocker preflight:** OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001; PROCEED_WITH_LIMITS for offline synthesis. BLK-001/003 resolved; BLK-002 decision pending; BLK-004 evidence pending; BLK-005 separate matching-oracle execution gate; BLK-006 external real-data/rights/production/live gate. No blocker status changed.
+- **Architecture audit:** no additional layer/service/dependency; no benchmark or runtime/resource measurement. NO_NEW_PROCESS_ADAPTATION.
+- **Checklist:** no acceptance checkbox changed; structural audit not repeated in this stage.
+- **Safety:** no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
+- **Next bounded action:** Stage 7 claim certification of OW2-KNOW-028; keep F8/F9 excluded.
