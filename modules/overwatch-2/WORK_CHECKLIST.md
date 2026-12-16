@@ -1760,3 +1760,18 @@ Pair-level acceptance is conjunctive:
 
 - Initial Stage 1 note recorded Global Cycle 171 while a concurrent Run 6 / Stage 7 turn occupied that global cycle. Effective counter is Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1; original note preserved as history.
 - Next bounded action: Stage 2 at Global Cycle 174 / Overwatch Module Cycle 173. No checklist checkbox or acceptance state changed.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN7-C173-STAGE1-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1 — Stage 1 video-ingestion task initialization.
+- **Timing:** second-to-last repository action for this turn; root YAML footer update and exact fetchback are final.
+- **Scope/method:** active structural checkbox tree from the first Tier 1 heading to the line immediately before Per-item record. Historical execution logs and prior audit narratives excluded. Stable IDs parsed from the first token; duplicate IDs, dotted-child parent existence, and checked-parent/open-child consistency checked.
+- **Exact pre-audit checklist blob:** e3edc95065f06f0adcc12992d4f1b89059efaf1c.
+- **Counts:** 49 top-level rows; 37 nested rows; 86 total; 24 checked; 62 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **New task reconciliation:** OW2-VIDEO-INGEST-001 and children .a–.h are present; all nine rows remain unchecked. Stage 1 governance initialization does not satisfy implementation children or mark the parent complete.
+- **Prior audit reconciliation:** the concurrent Run 6 / Stage 7 audit recorded 77 rows against a pre-video-task checklist revision. This audit supersedes only its structural counts for the current checklist revision; prior audit history remains preserved.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. No test, implementation, rights, production or live-use acceptance is implied.
+- **Mutation:** append-only audit record; no checkbox or acceptance state changed.
+- **Next:** Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1 — Stage 2 orthogonal research into provenance-preserving video segmentation and multi-worker orchestration; no code, fork or media acquisition.
