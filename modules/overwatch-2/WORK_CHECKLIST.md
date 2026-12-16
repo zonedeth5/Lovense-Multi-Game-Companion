@@ -1658,3 +1658,14 @@ Pair-level acceptance is conjunctive:
 - **Acceptance:** nested-record boundary/revalidation slice verified; F7 overall remains OPEN pending permutation-invariance acceptance audit. No acceptance checkbox changed.
 - **Safety:** offline synthetic only; F8/F9 excluded; no live game/provider/account/network/bridge/device/actuation; rights UNKNOWN / DEFERRED.
 - **Next:** audit existing F7 permutation-invariance tests; add only a missing test in the approved test file and observe RED before any source edit.
+
+
+## Run 6 / Global Cycle 164 / Overwatch Module Cycle 163 / Turn 1 — Stage 8 F7 scalar-enum RED/GREEN record
+
+- User explicitly authorized exact built-in `str` enforcement for `PredicateInput.state` and `PredicateInput.applicability`, tests-first and exact-commit CI.
+- Corrected test-only commit `4482159b464066bed903bb1730bc8f1d44eb9223` / blob `78e2265e3853aad843e2122ab6f3469554589989`: Actions `49793711137` and `49793711108` failed on the intended assertions (ValueError not raised) for both hostile hash/equality subclasses. Raw logs inspected.
+- Minimal source fix commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66` / source blob `19edcf3d1223b8cde51936e0d24ad2989327388f`: exact built-in string checks for state and applicability.
+- Exact-commit GREEN: Actions `49793794133` (targeted: 60 tests + compile) and `49793794035` (v1: 40/40; v2: 48/48; compile) SUCCESS. Logs and step summaries inspected; source/test fetchback verified.
+- Initial test-authoring commit `6a35225c89cd008276b92d8d1cc00558a8f2e931` had downstream fixture failures and is not counted as valid RED evidence; tests were corrected before the intended RED run.
+- Current branch later advanced to `ca3bf31d6cdf4122636f44f308bbcec264389859`; source/test blobs remained unchanged at the verified GREEN versions.
+- **Stage 8 F7 scalar boundary:** GREEN_VERIFIED. **Parent remediation:** remains OPEN pending Stage 9 recursive checklist/acceptance reconciliation. No acceptance checkbox changed in this turn; no F8/F9 source/test scope added.
