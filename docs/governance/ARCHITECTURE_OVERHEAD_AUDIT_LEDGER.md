@@ -2129,3 +2129,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + DERIVATION; Stage 8 proposal report blob 836c240229cd7c5195f683656cb9f6127c4adb52. No tests, compile, CLI, CI, mutation probes, benchmark, or runtime executed.
 - **Disposition:** NO_RUNTIME_ARCHITECTURE_CHANGE; TEST_ARCHITECTURE_PROPOSAL_ONLY; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Next:** dedicated blocker-processing turn; keep execution and external-evidence gates.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE2 — event-time, virtual chunk and multi-loop orchestration research
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1.
+- **Task/report:** TASK-OW2-VIDEO-INGEST-001; research/OW2-VIDEO-INGEST-STAGE2-ORTHOGONAL-RESEARCH-2026-12-16.md; report commit 20544a7ec210e7b72d58a20c8ed2997a7b41e219.
+- **Pipeline reviewed:** reference registry → rights/policy gate → one immutable authorized local source → ffprobe clock map → virtual PTS-range chunk manifest → deterministic job queue → independent worker observations → event-time aggregator/revisions → review/evaluation.
+- **Evidence:** EXTERNAL FULL-TEXT RESEARCH + DEFINITION + DERIVATION + STATIC_REVIEW. No media, code, queue, worker, tests or runtime executed.
+- **Findings:** (1) Source event time (PTS/time base) must not be replaced by processing/arrival order. (2) FFmpeg segment boundaries are keyframe constrained; virtual ranges avoid unnecessary file copies and local timestamp resets but may increase seek/read contention. (3) At-least-once delivery requires idempotent acceptance and immutable result revisions; exactly-once execution is not claimed. (4) SQLite WAL can coordinate local same-host processes, with one writer at a time; it cannot be shared across remote loops/network filesystems. (5) YouTube API Data and audiovisual copies have policy constraints; the reference-only MVP is the lowest-risk candidate.
+- **Architecture choice:** NONE ADOPTED. Virtual chunks and local SQLite WAL remain candidates, not selected canonical components. Remote loops exchange GitHub artifacts; no new broker/service/dependency is proposed.
+- **Cost model:** no runtime or storage measurement. Working-set target remains 50 GB as a planning objective. Need measure source bytes + materialized derivatives + frame caches + temporary files + model files + outputs; virtual references do not imply zero seek/I/O cost.
+- **Risks/counterexamples:** virtual seeks can contend; physical segments can drift to keyframes or reset local timestamps; stale leases/duplicate deliveries can create conflicting results; API-based cross-owner indexing may be policy-incompatible. Preserve both virtual and physical chunking candidates until comparable evidence exists.
+- **Measured:** storage amplification, throughput, p50/p95 latency, CPU/GPU/RAM, disk I/O, cache churn, retry/recovery time, queue bottlenecks and reviewer time all NOT_MEASURED.
+- **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; design-only; no fork, vote or merge. Stage 3 should formalize contracts and measurement plan.
