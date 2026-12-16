@@ -2032,3 +2032,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured:** none this turn. Runtime latency, CPU, memory, allocation, I/O, peak working set, and package-size overhead are NOT_MEASURED. Historical 12/12 focused unit tests are not runtime benchmarks and were not re-executed in this turn.
 - **Disposition:** NO_ARCHITECTURE_CHANGE; verify the existing combined replay/lifecycle/comparator suite first. If a later stage proposes a new copy, index, snapshot, or dependency, quantify it separately before adoption.
 - **Next:** Stage 2 research only; no source change or performance claim.
+
+### ARCH-AUDIT-2026-12-16-OW2-C166-T1-STAGE2 — full-text research and proposed metamorphic relations
+
+- **Task/pipeline:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a. Existing pipeline remains synthetic fixture JSON → replay validation/deduplication/sequence checks → normalized LOCAL_SIMULATION/OFFLINE_ONLY envelopes → event-ID keyed comparator; lifecycle reducer remains a separate adjacent regression path.
+- **Research:** OW2-SRC-080, Chen et al. (2019), PLOS ONE 14(2):e0212476, full publisher text inspected. Methodological relevance: metamorphic relations can supplement direct expected-output tests; relation sensitivity varies and complexity/cost grows with event-sequence dimensionality.
+- **Static architecture finding:** no new service, dependency, process, middleware, copy/snapshot layer, queue, provider, bridge, or device path. Proposed tests would operate at the existing pure comparator function boundary and add no runtime pipeline stage.
+- **Potential test-only cost:** additional paired test inputs and result comparisons; no product runtime cost implied.
+- **Measured:** none. Runtime latency, CPU, memory, allocation, I/O, package size, and test-maintenance cost remain NOT_MEASURED. Historical test counts are not performance measurements.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; ADAPT-OW2-035 remains PROPOSED pending Stage 3 formal relation definitions and later test-first approval. No source/test changes in Stage 2.
+- **Next:** Stage 3 formal decomposition; measure test-suite cost only if tests are subsequently implemented and executed.
