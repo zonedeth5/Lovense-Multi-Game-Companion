@@ -854,3 +854,14 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - Current authoritative report revision: `9df5c1c5041803cfe534a8de99efddf58f0997b0`, after report-lineage correction commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247`.
 - Final Stage 6 input is `2d780383a2dbb4cc468cfa9e1f8bedde93957838`; v2 source/test remain unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
 - No change to claim scope, evidence class, uncertainty, falsifiers, or disposition: CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED.
+
+
+### Run 5 / Global Cycle 152 / Stage 8 — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 authorization preflight only.
+- **Search/review scope:** exact current child-task pointer and Stage 1 plan; Stage 7 claim certification; current source/test; blocker and pointer registers; retrieved prior user authorization context.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. Stage 8 did not add a new technical proposition; it assessed whether the already-certified OW2-KNOW-028 / ADAPT-OW2-033 design could proceed to source/test modification.
+- **Finding:** task ownership transfer is recorded, but the existing child pointer and Stage 1 plan define F1–F6. Explicit authorization for the later F7 source/test extension is not established.
+- **Evidence:** USER_DECISION_CONTEXT + STATIC_REVIEW; no new experiment, test, compile, CI, or runtime.
+- **Status:** F7 implementation OPEN / ACCEPTANCE_NOT_PASSED; OW2-KNOW-028 remains certified as bounded DERIVATION + STATIC_REVIEW and UNPROMOTED.
+- **Next:** obtain explicit user approval for the exact source/test scope in the Stage 8 report.
