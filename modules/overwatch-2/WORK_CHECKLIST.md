@@ -1415,3 +1415,12 @@ Pair-level acceptance is conjunctive:
 - **No implementation authorization:** previous design approval is not plan approval; current blocker-processing approval is not plan approval.
 - **No source/test changes, tests, compile, CI, or benchmark.**
 - **BLK-002 cap decision and promotion candidate remain separate turns.**
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 approval reconciliation
+
+- **Final blocker disposition:** RESOLVED — USER_APPROVAL_RECEIVED; exact corrected plan blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` approved by explicit user response at 2026-12-16T08:39:40Z (03:39:40 America/New_York).
+- **Scope:** isolated synthetic matching-objective oracle; production evaluator unchanged; tests-first implementation sequence retained.
+- **No acceptance checkboxes changed:** this resolves only the missing plan-approval blocker, not implementation, test, CI, or module acceptance.
+- **BLK-002:** remains separate because runtime/performance evidence is outstanding; 13,327 remains combinatorial only.
+- **No source/test changes or execution in this turn.
