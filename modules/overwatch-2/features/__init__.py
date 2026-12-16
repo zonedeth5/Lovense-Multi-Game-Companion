@@ -4,14 +4,14 @@ The package exposes pure feature logic. It has no provider, network, bridge,
 or device side effects.
 """
 
-from .session_lifecycle import (
+from .context_projection import (\n    ContextProjection,\n    FieldProvenance,\n    MatchContext,\n    project_match_context,\n)\nfrom .session_lifecycle import (
     MatchLifecycleState,
     MatchLifecycleTransition,
     reduce_match_lifecycle,
 )
 
 __all__ = [
-    "MatchLifecycleState",
+    "ContextProjection",\n    "FieldProvenance",\n    "MatchContext",\n    "project_match_context",\n    "MatchLifecycleState",
     "MatchLifecycleTransition",
     "reduce_match_lifecycle",
 ]
