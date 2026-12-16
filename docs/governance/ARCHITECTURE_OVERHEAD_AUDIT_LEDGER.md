@@ -1387,3 +1387,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. Offline CI timings are not product runtime benchmarks.
 - **Evidence:** GitHub source/test fetchback and exact-commit CI observations; synthetic tests only.
 - **Next:** Keep this reducer as an offline domain component; add one adjacent user-visible feature in a separate bounded task without adding a runtime hop or bypassing shared-core/authorization boundaries.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-C111-T1 — Offline match context projection
+- Scope: one offline projection function from normalized envelope fields to an immutable context result.
+- Pipeline: existing normalized event envelope → context projection → immutable context fields. No runtime service, middleware hop, provider subscription, bridge call, or device path added.
+- Static complexity: O(1) checks over four fixed fields; runtime/memory/latency NOT_MEASURED.
+- Evidence: 8 synthetic tests and local py_compile PASS; no benchmark or CI result yet.
+- Risks: exact source payload names, enum semantics, retail-client mapping, provenance trust, and current provider support remain unresolved. The implementation preserves values rather than canonicalizing them.
+- Decision: no optimization justified; keep the projection narrow and fail closed.
