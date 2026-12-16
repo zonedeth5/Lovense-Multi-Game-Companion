@@ -939,3 +939,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Status:** nested boundary/revalidation slice GREEN_VERIFIED. OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, UNPROMOTED. ADAPT-OW2-033 remains PROPOSED / NOT_PROMOTED. F7 overall OPEN pending permutation-invariance acceptance audit.
 - **Limits:** synthetic/offline CI only; no game, bridge, device, rights, real/private data, production, or live evidence. No promotion.
 - **Next:** audit exact tests for evidence/predicate/component permutation invariance and digest stability; add only missing test cases in approved test file.
+
+
+### Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; Stage 1 task selection and issue preflight.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This turn selects and scopes an existing synthetic software feature; it does not derive a new scientific proposition or ingest an external source.
+- **Actual search scope:** current queue row; existing issue pointer and fresh blocker register; module checklist; current handoff; offline-replay README, comparator, replay producer, lifecycle reducer, and their tests. No external literature search or full-text paper inspection in this Stage 1 turn.
+- **Evidence class:** OBSERVATION for exact repository artifacts and blob identities; historical test counts remain repository-recorded observations, not fresh execution.
+- **Existing claim state:** OW2-KNOW-028 remains certified as bounded DERIVATION + STATIC_REVIEW and UNPROMOTED; OW2-KNOW-029 remains bounded EXTERNAL + STATIC_REVIEW and UNPROMOTED. No claim promotion or adaptation proposal changed.
+- **Next:** Stage 2 full-text research on deterministic event replay or differential testing; keep the scope narrow and do not infer transfer beyond synthetic Overwatch replay envelopes.
