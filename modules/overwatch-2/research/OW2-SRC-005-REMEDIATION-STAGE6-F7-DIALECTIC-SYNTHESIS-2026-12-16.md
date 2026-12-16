@@ -101,3 +101,58 @@ For the currently documented synthetic adapter contract, **Option A is the minim
 ### Revised disposition
 
 The Stage 6 synthesis is now **COMPLETE_WITH_LIMITS** for both identified comparator-boundary classes. Option A remains the smallest recommendation under the narrow subclass-polymorphism threat model; Option B is the required alternative if hostile same-process mutation is in scope. No implementation, tests, compile, CI, benchmark, or runtime were performed. OW2-KNOW-028 is supplemented by this scope correction; F7 remains OPEN pending Stage 7 certification and later test-first implementation.
+
+
+## Addendum — reconcile the final Stage 5 nested-record counterexample
+
+This addendum supersedes the narrower Stage 6 scope in the original synthesis. The authoritative Stage 5 report is now blob 872615046de0a5ff39c10010bdb583cf86323e84. Its final addendum records two distinct F7 comparator-domain counterexamples:
+
+1. **Direct status-field path:** EvidenceReference.status is accepted using isinstance(str) and membership in the allowed set, then enters _evidence_sort_key. A comparison-overriding str subclass can therefore survive the current boundary.
+2. **Nested-record re-read path:** EvidenceReference, PredicateInput, and ComponentInput subclasses are accepted at nested-record boundaries through isinstance. A stateful __getattribute__ subclass can expose a built-in value during validation/revalidation and a different comparison-overriding value when a later sort-key read occurs. The Stage 5 report records an isolated analogous Python model, not an execution against the repository adapter.
+
+The source/test baseline remains unchanged: adapter blob c71dc36ed431f707ed11b880d68f2739fe856cc7 and test blob 57ebf72a5976c37596e9888ceb4dcac2519be377. The Stage 5 analogue is SIMULATION + STATIC_REVIEW, not repository test evidence or a production exploit.
+
+### Additional competing designs
+
+**A1. Strict exact-type boundaries for values and nested records — preferred minimal contract**
+
+- Require type(status) is str before allowed-set membership.
+- Require exact concrete types for nested EvidenceReference, PredicateInput, and ComponentInput records at every parent-constructor boundary and again during evaluator revalidation. The top-level EnvelopeRequest already uses an exact-type check.
+- Continue requiring exact built-in strings for all caller-controlled scalar fields used in canonical sort keys.
+- Re-run the exact concrete-type and field validations before evaluation, so object.__setattr__ replacement/mutation is rejected before sorting.
+- Keep status meanings and all F8 semantics unchanged.
+
+This rejects unsupported nested record subclasses rather than allowing user-defined attribute access to participate in validation and later sort-key reads. It is the smallest coherent boundary change if no supported caller contract requires dataclass subclassing.
+
+**A2. One-time immutable validated snapshot — defensible alternative if subclass inputs must remain supported**
+
+At evaluator entry, read each caller-owned nested field once, capture it in local scalar/tuple values, validate the captured values, and construct package-owned exact-type internal records. Evaluation, canonical sorting, digest construction, and returned records must use only this snapshot; no later field reads may return to caller-owned objects.
+
+This can neutralize stateful attribute access while preserving a broader input-wrapper surface. It is materially more involved: every nested field and sequence must be captured exactly once, the snapshot must preserve the intended public semantics, and all later outputs must derive from the snapshot. It also adds copying/allocation and has no demonstrated need in the current contract.
+
+**B. Explicit status canonicalization alone — insufficient for the full finding**
+
+Converting status to a built-in literal could close the direct status-field path only if conversion semantics are explicit and safely avoid invoking caller-defined behavior. It does not by itself prevent stateful nested-record subclasses from changing other fields between validation and later reads. To be sufficient, it must be combined with a complete snapshot strategy.
+
+**C. Sort-key-only canonical projection — reject as a complete boundary**
+
+A local built-in key can isolate one comparison, but leaving caller-controlled subclass instances in typed records risks inconsistent digest, aggregation, return, or later consumer behavior. It also does not neutralize stateful nested-record reads unless the projection itself is a complete one-time snapshot used by every downstream operation.
+
+### Updated synthesis
+
+The preferred design is **A1: exact built-in scalar types plus exact concrete nested record types**, enforced both when records are composed and at evaluator revalidation. This recommendation is conditional on the absence of a documented requirement to accept dataclass or str subclasses. The existing module contract and reviewed tests do not establish such a compatibility requirement.
+
+If the product owner later requires custom record subclasses, use A2 as a separately reviewed compatibility design; do not silently coerce or partially canonicalize values. The previous status-only recommendation is therefore necessary but not sufficient on its own.
+
+### Tests-first acceptance plan for the later implementation stage
+
+1. A custom str subclass with allowed status content and overridden __lt__ is rejected by EvidenceReference construction.
+2. A valid EvidenceReference mutated with object.__setattr__ to carry that status subclass is rejected by evaluator revalidation.
+3. EvidenceReference, PredicateInput, and ComponentInput subclasses are rejected at each nested composition boundary and if substituted into an otherwise valid request before evaluation.
+4. A stateful __getattribute__ nested-record analogue cannot cause a different object or scalar to be observed after validation; under A1 it must be rejected by exact concrete-type checks.
+5. Built-in CURRENT, REVOKED, and UNKNOWN values retain their current meanings; built-in invalid statuses remain rejected.
+6. Existing component-ID subclass regression remains green.
+7. Evidence-reference and returned-record permutations remain canonical for the same accepted built-in inputs.
+8. v1 compatibility remains unchanged; the focused RED/GREEN, full targeted v2/v1 suites, compilation, exact-blob fetchback, and CI evidence are required before F7 closure.
+
+No Stage 6 source/test edits, tests, compilation, CI, benchmark, or runtime measurement were performed. F7 remains OPEN / ACCEPTANCE_NOT_PASSED until both the direct status path and nested-record boundary are implemented and verified on exact revisions. F8 evidence-status semantics and F9 timestamp canonicalization remain expressly outside this synthesis.
