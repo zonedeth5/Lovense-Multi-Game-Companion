@@ -2220,3 +2220,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim/process:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted; ADAPT-OW2-033 remains proposed/unpromoted. No new process adaptation.
 - **Safety/blockers:** BLK-007 resolved only for the exact approved F7 two-file scope; BLK-006 remains active for real/private assets, rights, truth, training, production, and live use. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED.
 - **Next:** apply only exact concrete nested-type guards in the approved v2 source file, retaining the existing exact status guard; then run exact-commit focused tests, full v2, v1 compatibility, and compile. No F8/F9.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-boundary GREEN reconciliation
+
+- **Status:** STAGE_8_IN_PROGRESS / NESTED_BOUNDARY_GREEN_VERIFIED / F7_ACCEPTANCE_OPEN.
+- **Source fix:** commit e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; source blob 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4. Exact concrete nested-type checks added at PredicateInput, ComponentInput, and EnvelopeRequest boundaries; existing exact status guard retained.
+- **RED:** corrected test commit a565ce736937cbf728e1c3606b48efb165824383; runs 49788334801 and 49788334770. v2 44 tests: four expected assertion failures plus one expected-path error; v1 40/40 passed; compile skipped.
+- **GREEN:** exact source-fix commit workflows 49788477511 and 49788477599 both SUCCESS. v1 40/40, v2 44/44, combined targeted 56/56; compile passed in both workflows. Raw logs inspected.
+- **Test-authoring note:** earlier commit 91ead71b5b3fcff96574688473af2e298bc96f1b had tests below unittest.main() and did not discover them; do not count its apparent green. Corrected placement is in a565ce736937cbf728e1c3606b48efb165824383.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-NESTED-BOUNDARY-GREEN-2026-12-16.md; creation commit fb9c125bb70a33f9e22f540540618db8221722b1.
+- **Disposition:** nested-type/revalidation slice GREEN_VERIFIED. F7 overall remains OPEN / ACCEPTANCE_NOT_PASSED pending explicit permutation-invariance acceptance audit and residual mutation-boundary review. No checklist acceptance checkbox changed; no promotion.
+- **Claims/process:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-028 remains certified/unpromoted; ADAPT-OW2-033 remains proposed/unpromoted; NO_NEW_PROCESS_ADAPTATION.
+- **Next:** audit existing F7 permutation-invariance tests for evidence, predicate, and component input order, returned atomic evaluation order, and digest stability; add only missing F7 test(s) tests-first in the approved test file. No F8/F9.
