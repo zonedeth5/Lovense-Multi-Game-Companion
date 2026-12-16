@@ -690,3 +690,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Local probe:** Python standard-library conversion of valid year-boundary offset timestamps to UTC raises OverflowError; this is not a repository test or evidence of runtime frequency.
 - **Evidence class:** OBSERVATION (repository paths/blob identities) + DERIVATION + local standard-library OBSERVATION. No EMPIRICAL game/device evidence.
 - **Limits:** no cross-version reproducibility, trusted clock, evidence truth, freshness, source-owner authority, rights, production readiness, or authorization established. No claim promotion.
+
+
+### Run 4 / Global Cycle 138 / Overwatch Module Cycle 137 / Turn 1 — knowledge application record
+
+- **Disposition:** NO_NEW_CLAIM. Scope: Stage 5 findings F12–F16, current v2 source/test semantics, Stage 4 workflow run 49746523657, job logs, exact historical checkout commit, and exact historical/current file blobs.
+- **Correction:** The Stage 5 F15 claim that blob `961566e372d007b77b8ffc5ec7dc0366cb52db8f` resolved to the v1 typed-test path was incorrect. At Stage 4 checkout commit `fc5ff52a706305846ca59a60bae8c71971c3d64b`, that blob is the v2 test path; v1 typed tests are blob `9615c34e30a5384f88ad08e41ac8657f1c302e61`. Current branch blobs are later revisions.
+- **CI evidence:** Actions job 153247386160 completed SUCCESS; CPython 3.12.16; 40 v1 tests, 26 v2 tests, compile step success. Applies only to the exact Stage 4 commit and blobs.
+- **Synthesis:** F12 stable UTC-range rejection; F13 separate raw-preserving permutation and semantic digest invariants; F14 formal support policy remains undeclared; F16 wire codec deferred absent a boundary requirement.
+- **Evidence class:** OBSERVATION (GitHub Actions logs and exact fetchback) + DERIVATION + STATIC_REVIEW. No new scientific claim or external literature intake.
+- **Limits:** Current v2 blobs have not been tested this turn; no cross-version claim, empirical game/device evidence, rights, freshness, authority, production, or authorization. No promotion.
