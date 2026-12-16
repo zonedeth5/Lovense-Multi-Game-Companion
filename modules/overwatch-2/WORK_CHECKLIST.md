@@ -46,6 +46,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
   - [x] OW2-FEAT-003.a Implement offline normalized kill/assist/death candidate policy classifier; require explicit SELF_CONFIRMED recipient scope, exclude OTHER, abstain UNKNOWN, preserve LIVE_DISABLED, and emit no player identity. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49742568283: 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. Parent OW2-FEAT-003 remains open.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
+  - [x] OW2-FEAT-004.a Implement offline aggregate-only roster summary projection; read only player_count; preserve missing as UNKNOWN; reject malformed counts; do not inspect or emit roster members/identifiers; keep LIVE_DISABLED. **SYNTHETICALLY_CHECKED** — GitHub Actions run 49743462477: 66 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS. Parent OW2-FEAT-004 remains open.
 - [ ] OW2-UI-001 Source status and degraded/unavailable states.
 - [ ] OW2-UI-002 User mapping controls, enable/disable, consent and emergency stop.
 
@@ -1054,3 +1055,12 @@ Pair-level acceptance is conjunctive:
 - **Scoped items:** OW2-FEAT-002.c checked based on exact-commit CI run 49742568283; parent OW2-FEAT-002 remains open. OW2-FEAT-003.a checked based on the same run; parent OW2-FEAT-003 remains open.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic parent completion, provider compatibility, publisher permission, or live validation is inferred.
 - **Handling:** no historical checklist rows or statuses changed.
+
+
+## OW2-FEAT-004.a evidence record — Run 3 / Global Cycle 115 / Turn 1
+
+| Item | Status | Evidence | Claim class | Result / limit |
+|---|---|---|---|---|
+| OW2-FEAT-004.a | SYNTHETICALLY_CHECKED | GitHub Actions run 49743462477 SUCCESS on 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2; 11 focused roster tests included in 66 feature tests | SIMULATION + DERIVATION | Aggregate-only `player_count` projection; missing remains UNKNOWN; malformed values abstain; member collections are not iterated; identifiers are not emitted; all results LIVE_DISABLED. No live schema/publisher authorization claim. |
+
+- Parent OW2-FEAT-004 remains open pending integration and any additional child requirements.
