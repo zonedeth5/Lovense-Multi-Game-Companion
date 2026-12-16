@@ -524,3 +524,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/falsifiers:** Over-fragmentation where one complete grant covers all components; missing rights layer; stale terms; hidden dataset license changes; public-page metadata mistaken for rights evidence.
 - **Evidence:** EXTERNAL + DERIVATION; no implementation, tests, data acquisition, or legal opinion.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+## ADAPT-OW2-030 — Purpose-bound component-aware eligibility envelope
+
+- **Origin:** Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1; OW2-SRC-005 Stage 3.
+- **Source claim:** OW2-KNOW-025.
+- **Target:** Synthetic research eligibility adapter for inventoried asset records; not a production authorization system.
+- **Proposal:** Retain the pure strong-Kleene T/F/U primitive and add a separate immutable typed envelope bound to one asset revision, one explicit purpose, a complete component inventory, required predicate values, evidence references, and policy/schema versions. A NOT_APPLICABLE component predicate may map to T only with an explicit reason and evidence reference. UNKNOWN remains U.
+- **Stage 7 implementation:** Primitive input hardening and non-authorization result semantics implemented and synthetically tested; exact primitive/test blobs independently verified in the Stage 7 certification turn.
+- **Stage 8 implementation:** Canonical typed envelope added and its isolated suite reported 27/27 passing. Stage 9 review found the current implementation does not yet satisfy the full Stage 3 contract.
+- **Stage 9 disposition:** PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. Required remediation: add global identity/platform/privacy/retention/purpose predicates; preserve atomic predicate states and predicate-to-evidence mapping in results; bind policy identity and complete component inventory to authoritative versioned inputs; require timezone-aware timestamps; validate UNKNOWN evidence_ref types; replace vacuous substitution tests.
+- **Boundary:** Structural validity cannot prove evidence truth, grantor authority, legal sufficiency, freshness, revocation, or operational authorization. Any authorization system remains separate and requires its own approved policy and evidence process.
+- **Deferred:** evidence freshness/revocation policy, real rights determination, asset acquisition, annotation truth, training, redistribution, production, live game/provider, bridge, and device behavior.
+- **Evidence:** DERIVATION + SYNTHETIC; no real-data validation or empirical transfer.
+- **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
