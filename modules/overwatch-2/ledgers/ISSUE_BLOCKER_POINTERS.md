@@ -565,3 +565,12 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Supplemental report:** `OW2-SRC-005-REMEDIATION-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `0286d43878356715a9da939eca6d9e8295f7187a`; created after parallel canonical review completion, retained as supplemental static evidence only.
 - **Additional candidate coverage:** future evidence timestamps, REVOKED reference semantics, explicit schema-version digest binding, component-specific malformed inventory test cases, and hostile same-process caller threat-model limitation. Reconcile these in next planning stage; no code changes now.
 - **Trust boundary:** F3 EXTERNALLY_BLOCKED; all four trust gates U; authorization NOT_EVALUATED. No rights/evidence truth/live-use inference.
+
+
+### Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 reconciliation pointer
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; Stage 1 state extraction; sign-in `SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE1-001`.
+- **Canonical review:** F7 output ordering, F8 evidence-status semantics, F9 timestamp canonicalization; report blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`.
+- **Supplemental review:** future timestamp rejection, REVOKED/UNKNOWN support, schema version in digest, component malformed-inventory tests, and same-process module mutation limitation; report blob `0286d43878356715a9da939eca6d9e8295f7187a`.
+- **Current v2 gap:** digest order canonicalization is incomplete at the returned API level; evidence status and temporal semantics differ from the unchanged v1 typed adapter. Exact source blobs were read this turn; no tests run.
+- **Proposed candidate:** strict conservative v2.1 additive hardening; pending user approach selection and design/plan approval. F3 EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED.
