@@ -1439,6 +1439,6 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Data minimization:** function accesses only `payload.player_count`; it does not iterate or inspect roster member collections. Output excludes all direct identifiers, team assignments, raw payload, event IDs, and timestamps.
 - **Failure semantics:** missing/null aggregate count remains UNKNOWN; malformed, boolean, or negative count abstains; no coercion or inferred value. Every outcome LIVE_DISABLED.
 - **Runtime path delta:** zero additional runtime hops; no production path active.
-- **Verification:** exact-commit GitHub Actions run 49743462477 was observed IN_PROGRESS at initial inspection; final test/compile result pending.
+- **Verification:** Exact-commit GitHub Actions run 49743462477 SUCCESS on 2eb5de8c60b25b33c886e3562f3d5f768cd7afa2: 66 offline feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile all PASS. The focused roster suite passed 11/11.
 - **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
 - **Decision:** retain as a module-local pure projector; no shared-core extraction or extra service boundary justified. Live roster collection remains excluded pending separate policy and publisher review.
