@@ -585,3 +585,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Search scope:** Current branch handoff, queue, checklist, issue-pointer register, blocker register, shared knowledge, and process ledger. No external literature search or new scientific claim.
 - **Evidence:** OBSERVATION / STATIC_REVIEW; local synthetic verification only. No full repository CI, live game/provider/account/network, bridge, device, or real/private data.
 - **Status:** NO_NEW_CLAIM; existing OW2-KNOW-026 and prior replay claims remain unchanged and unpromoted.
+
+### Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — NO_NEW_CLAIM / Stage 5
+
+- **Scope:** Adversarial review of the canonical Stage 4 eligibility envelope and test contract; no new external/scientific claim established.
+- **Artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`.
+- **Evidence:** OBSERVATION from static source/test inspection. Canonical adapter/test blobs: `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`. Supplemental reference model CI 18/18 is explicitly noncanonical and does not prove adapter conformance.
+- **Disposition:** F1/F2/F3 remain open; F4/F5 structural checks pass; F6 targeted mutation test is non-vacuous. OW2-KNOW-025 remains DERIVATION / UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Limits:** No evidence truth, policy authority, inventory completeness, rights, or operational authorization established. No real assets or live system accessed.
