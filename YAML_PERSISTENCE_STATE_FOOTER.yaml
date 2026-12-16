@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 4
-  cycle: 140
+  cycle: 141
   turn: "1"
-  current_step: "Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 F13 regression-contract proposal recorded; design approval pending; no source/test changes; blocker and promotion processing remain separate Stage 8 turns"
-  status: "STAGE_8_ADAPTATION_PROPOSAL_RECORDED; F13_DESIGN_APPROVAL_PENDING; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_CURRENT_CI; NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; BLOCKER_PROCESSING_PENDING; PROMOTION_PROCESSING_PENDING; ACCEPTANCE_NOT_PASSED; F12_VALUEERROR_POLICY_UNAPPROVED; F14_SUPPORT_POLICY_UNDECLARED; F15_STAGE4_LINEAGE_CERTIFIED; F16_CODEC_DEFERRED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+  current_step: "Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — Stage 8 blocker processing complete; OW2-BLK-001 RESOLVED by explicit approval of exact plan blob; BLK-002 performance evidence remains open; no implementation or tests"
+  status: "STAGE_8_BLOCKER_TURN_COMPLETE; OW2_BLK_001_RESOLVED_USER_APPROVAL_RECEIVED; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; F13_DESIGN_APPROVAL_PENDING; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_CURRENT_CI; NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; PROMOTION_CANDIDATE_TURN_PENDING; ACCEPTANCE_NOT_PASSED; F12_VALUEERROR_POLICY_UNAPPROVED; F14_SUPPORT_POLICY_UNDECLARED; F15_STAGE4_LINEAGE_CERTIFIED; F16_CODEC_DEFERRED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,8 +29,8 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 8
-    current_stage_title: "Stage 8 — architecture adaptation proposal: F13 regression contract only; design approval pending; blocker and promotion processing are separate turns"
-    stage_status: "STAGE_8_ADAPTATION_PROPOSAL_RECORDED; USER_DESIGN_APPROVAL_PENDING; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_CURRENT_CI; BLOCKER_PROCESSING_PENDING; PROMOTION_PROCESSING_PENDING; ACCEPTANCE_NOT_PASSED; V1_UNCHANGED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+    current_stage_title: "Stage 8 — F13 architecture adaptation proposal recorded; OW2-BLK-001 resolved by explicit plan approval; BLK-002 performance evidence remains open; promotion-candidate processing next"
+    stage_status: "STAGE_8_ADAPTATION_AND_BLOCKER_PROCESSING_COMPLETE_WITH_LIMITS; OW2_BLK_001_RESOLVED; OW2_BLK_002_PERFORMANCE_EVIDENCE_PENDING; PROMOTION_CANDIDATE_PROCESSING_PENDING; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_CURRENT_CI; ACCEPTANCE_NOT_PASSED; V1_UNCHANGED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -38,7 +38,7 @@ yaml_persistence_state_footer:
     next_stage: 8
     next_stage_title: "Stage 8 — architecture adaptation: propose or implement one smallest defensible additive adaptation within the selected module task, preserving bridge, consent, target, safety, privacy, queue, and policy invariants"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 F13 regression-contract proposal blob 144e435ddd8afbb924a28767cfb440206f18fc64; design approval pending; no source/test changes; blocker turn OW2-BLK-001 and separate promotion turn OW2-PROMO-CAND-001 pending; F12/F14/F16 deferred; F15 lineage certified; current v2 CI NOT_RUN; parent task OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 F13 proposal blob 144e435ddd8afbb924a28767cfb440206f18fc64; OW2-BLK-001 RESOLVED by explicit approval of plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8; OW2-BLK-002 remains open for performance evidence; no source/test changes; next separate turn OW2-PROMO-CAND-001; F12/F14/F16 deferred; F15 lineage certified; current v2 CI NOT_RUN; parent task OPEN"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1: Stage 8 F13 regression-contract proposal recorded; design approval pending; no source/test changes; blocker and promotion processing remain separate Stage 8 turns."
+    current_task: "Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1: Stage 8 blocker processing completed; OW2-BLK-001 RESOLVED on explicit user approval of exact corrected plan; BLK-002 performance evidence remains open; no implementation or tests."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Integrated Coding Agent: TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 F13 regression-contract proposal recorded; user design approval pending; no source/test changes; blocker and promotion processing remain separate Stage 8 turns; parent task OPEN."
+    module_current_task: "MOD-OW2 / Integrated Coding Agent: TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 8 OW2-BLK-001 resolved by explicit user approval of corrected plan; BLK-002 performance evidence remains open; no source/test changes; next separate Stage 8 turn is OW2-PROMO-CAND-001; parent task OPEN."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — Stage 8 dedicated blocker-processing turn for OW2-BLK-001; do not assess promotion candidate in the same turn; schedule OW2-PROMO-CAND-001 separately afterward."
+    module_next_task: "Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — Stage 8 dedicated promotion-candidate processing for OW2-PROMO-CAND-001; assess one candidate only; BLK-002 remains separately open for performance evidence."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -7312,3 +7312,79 @@ run_4_global_cycle_140_turn_1:
     action: "Process OW2-BLK-001 only; reconcile its exact scope, owner, required user decision/evidence, and disposition. Do not assess OW2-PROMO-CAND-001 in this turn."
     following_separate_turn: "Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001, after the blocker-processing turn."
     status: "READY_FOR_STAGE8_BLOCKER_PROCESSING; F13_DESIGN_APPROVAL_PENDING; ACCEPTANCE_NOT_PASSED; CURRENT_BLOB_CI_NOT_RUN; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+
+
+run_4_global_cycle_141_turn_1:
+  module: "Overwatch"
+  run: 4
+  global_cycle: 141
+  module_cycle: 140
+  turn: 1
+  task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+  worker: "Integrated Coding Agent / MOD-OW2"
+  stage: "8 of 9 — dedicated blocker processing"
+  status: "OW2-BLK-001_RESOLVED_USER_APPROVAL_RECEIVED; OW2-BLK-002_PERFORMANCE_EVIDENCE_PENDING; STAGE8_PROMOTION_TURN_NEXT; NO_IMPLEMENTATION; NO_TESTS; ACCEPTANCE_NOT_PASSED"
+  branch: "community-development"
+  branch_head: "NOT_EXPOSED_BY_FILE_FETCH"
+  sign_in: "SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-CYCLE141-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-CODING-AGENT-RUN4-CYCLE141-001"
+  sign_in_register_blob: "73c28fb390bdfae65a8f35e92d45129027e4cf0b"
+  atomic_read_map_blob: "396e6f9b7ff7964eac54d8db387843f285ed03ca"
+  artifacts:
+    blocker_report: "modules/overwatch-2/research/OW2-BLK-001-PROCESSING-2026-12-16.md"
+    blocker_report_blob: "5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61"
+    blocker_register_blob: "39c2c83a9f70bf27fb49957ed037859b07dd066c"
+    pointer_register_blob: "20ef1cf1d2b60a4b84e43c2aeca27a4d04145bec"
+    handoff_blob: "d97342ffb922344ab5dc0591bbb32826d4aef546"
+    outstanding_tasks_blob: "1041ad554dc7678aa35159787a9a871a21126708"
+    checklist_blob: "71d938135f8e90badef67f7005d8a3843d32a564"
+    knowledge_ledger_blob: "c85c8a7c096bfc9c2ae8b5b8d8c8b839fc4c877f"
+    architecture_audit_blob: "0ff7e5291538919aca9242fdd0bcd747c3a61b94"
+    sign_in_register_blob: "73c28fb390bdfae65a8f35e92d45129027e4cf0b"
+    approved_plan_blob: "ab0d597b620a5126808423bf6b9a7fb0ec8424c8"
+    stage8_f13_proposal_blob: "144e435ddd8afbb924a28767cfb440206f18fc64"
+  blocker_processing:
+    OW2-BLK-001:
+      status: "RESOLVED — USER_APPROVAL_RECEIVED"
+      user_decision: "Explicit Yes at 2026-12-16T08:39:40Z, directly approving corrected implementation plan including 6x6 cap"
+      evidence: "Exact plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8 fetched and matched"
+    OW2-BLK-002:
+      status: "OPEN; performance evidence still required"
+      note: "13,327 is a combinatorial count, not measured runtime"
+    OW2-BLK-004: "EVIDENCE_PENDING"
+    OW2-BLK-005: "NOT_RUN_OR_NOT_RECORDED"
+    OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE"
+  verification:
+    changed_artifact_fetchback: "VERIFIED"
+    sign_in_and_read_receipt: "VERIFIED"
+    sign_out: "VERIFIED"
+    tests_this_turn: "NOT_RUN"
+    compilation_this_turn: "NOT_RUN"
+    current_blob_ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime_overhead: "NOT_MEASURED"
+  claims:
+    new_scientific_claim: "NONE"
+    promotion: "NONE"
+    process_adaptation: "NONE"
+  architecture:
+    source_changes: "NONE"
+    test_changes: "NONE"
+    implementation: "NOT_STARTED_IN_THIS_TURN; approved plan may proceed subject to separate gates"
+  trust_and_safety:
+    policy_authenticity: "U"
+    inventory_authenticity: "U"
+    inventory_completeness: "U"
+    subject_binding: "U"
+    authorization: "NOT_EVALUATED"
+    rights_truth_permission: "UNKNOWN; no permission inferred"
+    F3: "EXTERNALLY_BLOCKED"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+  next_turn:
+    run: 4
+    global_cycle: 142
+    module_cycle: 141
+    turn: 1
+    stage: "8 of 9 — dedicated promotion-candidate processing"
+    action: "Assess OW2-PROMO-CAND-001 only against the full promotion gate; do not combine BLK-002 processing in the same turn."
+    status: "READY_FOR_STAGE8_PROMOTION_PROCESSING_OW2_PROMO_CAND_001; BLK_002_PERFORMANCE_EVIDENCE_PENDING; F13_DESIGN_APPROVAL_PENDING; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
