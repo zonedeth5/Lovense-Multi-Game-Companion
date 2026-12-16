@@ -980,3 +980,16 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No checkbox state changed; no semantic completion, feature correctness, or empirical validation inferred.
 - **Next:** New bounded task cycle; select one next Overwatch feature/task from the active queue and perform pointer/blocker preflight.
+
+## Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2 — TASK-OW2-SRC-005 Stage 2 source-rights research
+
+- [ ] OW2-SRC-005 — remains OPEN; full source-by-source rights/retention acceptance is not yet complete.
+- **Stage 2 artifact:** `research/OW2-SRC-005-STAGE2-RIGHTS-PROVENANCE-RESEARCH-2026-12-16.md`; exact fetchback verified.
+- **Inventory:** appended component-level terms/privacy/retention supplement to `sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md`.
+- **Source register:** OW2-SRC-063..069 added for current platform terms, privacy, fallback dataset license, acceptable-use policy, and no-license guidance.
+- **Key restriction:** Roboflow current Terms dated 2026-12-11 prohibit unauthorized automated scraping/collection; any future bulk access must use authorized documented means. No downloads occurred.
+- **Rights state:** Specific annotation/code/model licenses recorded where displayed; underlying game media, uploader authority, dataset-owner retention, and some dataset rights remain UNKNOWN / UNREVIEWED_RESEARCH_ONLY.
+- **Privacy:** OW2-SRC-048 has visible unredacted gamertags; OW2-SRC-055 hashed identifiers remain pseudonymous absent re-identification assessment; other image privacy exposure uninspected/UNKNOWN.
+- **Claim/adaptation:** OW2-KNOW-024 UNPROMOTED; ADAPT-OW2-029 PROPOSED only.
+- **Execution:** no media, binaries, private data, annotations, model weights, tests, CI, inference, training, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 3 mathematical decomposition of the multi-valued eligibility predicate; preserve UNKNOWN distinctly and do not authorize asset use.
