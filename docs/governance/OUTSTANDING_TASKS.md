@@ -1491,3 +1491,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim:** NO_NEW_CLAIM in Stage 1; source/knowledge claim, if warranted, is deferred to Stage 2.
 - **Execution:** repository reads and metadata/pointer registration only; code/tests/CI/asset acquisition/training/Colab/GPU/Windows/live game/provider/account/network/bridge/device/actuation NOT_RUN or NOT_USED.
 - **Next:** Stage 2 of 9 — orthogonal concept/source research on licensing, provenance, privacy, and retention controls for the exact inventoried public datasets/models; inspect primary source terms only and record uncertainty without implying legal clearance.
+
+### TASK-OW2-SRC-005 progress — Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 2
+
+- **Stage:** 2 of 9 — Orthogonal concept/source research; COMPLETE for the bounded public-source review.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE2-RIGHTS-PROVENANCE-RESEARCH-2026-12-16.md`; exact fetchback verified.
+- **Inventory supplement:** `modules/overwatch-2/sources/OW2-POC-RESEARCH-ASSET-INVENTORY.md`; component-level rights/privacy/retention findings appended.
+- **New source records:** OW2-SRC-063..069 for Roboflow Terms/Privacy/Platform Dataset License/AUP, Hugging Face Terms/Privacy, and GitHub no-license guidance.
+- **Finding:** A public project license is component-scoped and does not establish uploader authority over underlying Blizzard media, privacy/publicity rights, platform access permission, or retention. Roboflow terms dated 2026-12-11 prohibit unauthorized scraping/automated collection and require authorized bulk-access methods.
+- **Source dispositions:** OW2-SRC-048 annotations CC BY 4.0 only; underlying Blizzard imagery excluded and player gamertags unredacted. OW2-SRC-049 model card declares AGPL-3.0 but does not license training images. OW2-SRC-050/051/053 display CC BY 4.0; OW2-SRC-052 displays CC BY-NC-SA 4.0; underlying third-party rights and owner retention remain UNKNOWN. OW2-SRC-054 code GPL-3.0 only. OW2-SRC-055 MIT code/docs only; linked dataset rights UNKNOWN. OW2-SRC-056 no inspected root license/README grant; default copyright.
+- **Claim/adaptation:** OW2-KNOW-024 added (EXTERNAL + DERIVATION; UNPROMOTED); ADAPT-OW2-029 proposed only.
+- **Preflight:** OW2-PTR-TASK-OW2-SRC-005; BLK-001/002/003/004/005 remain NOT_RELEVANT; BLK-006 remains a hard gate for real data, annotation truth, training, empirical transfer, redistribution, production, and permission claims. PROCEED_WITH_LIMITS for public-source documentation only.
+- **Execution:** No binary/image/weight/data download, annotation inspection, inference, training, redistribution, tests, CI, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation. No legal conclusion or publisher permission inferred.
+- **Task status:** CLAIMED / IN_PROGRESS; acceptance matrix is improved but rights/owner/retention gaps remain. OW2-SRC-005 checklist item remains open.
+- **Next:** Stage 3 of 9 — mathematically decompose the multi-valued asset/purpose eligibility predicate; keep UNKNOWN distinct from FALSE/TRUE and avoid any asset-use authorization.
