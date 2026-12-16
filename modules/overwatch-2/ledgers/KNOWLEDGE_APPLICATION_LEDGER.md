@@ -566,3 +566,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Limits:** these are software supply-chain standards and analogies. They do not prove media rights, evidence truth, source-owner authority, or actual inventory completeness. No trust root or authority owner was identified.
 - **Evidence class:** EXTERNAL + DERIVATION. No empirical validation and no new scientific claim.
 - **Disposition:** OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
+
+
+### Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 — Stage 2 source-version correction
+
+- Existing disposition retained: NO_NEW_SCIENTIFIC_CLAIM. This is a bibliographic/current-version correction, not a new project claim.
+- Correction: the Stage 2 research report and source summary initially cited SLSA Provenance v1.1. The current approved SLSA Build Provenance specification is v1.2; see OW2-SRC-073 and the appended correction in the Stage 2 research report.
+- Source register additions: OW2-SRC-070..075 (TUF, DSSE, in-toto, SLSA v1.2, Sigstore, CycloneDX).
+- Evidence class: EXTERNAL; official specification/version reconciliation. No code, tests, rights determination, or empirical validation.
+- OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.

@@ -1615,3 +1615,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Disposition:** No cryptographic trust root, registry owner, key algorithm, external service, or expiry interval selected. No code or tests modified.
 - **Open:** F1/F2; F3 pending host trust owner and authoritative inventory source; F4/F5 exact-current-blob tests; F6 non-vacuous test replacement; evidence status semantics deferred.
 - **Next:** Stage 3 mathematical decomposition of the policy/inventory bindings and seven-dimension aggregation. No implementation.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Stage 2 source-register reconciliation
+
+- Source register rows OW2-SRC-070..075 added for TUF, DSSE, in-toto, SLSA v1.2, Sigstore and CycloneDX.
+- Stage 2 report receives an additive version correction: SLSA v1.1 reference superseded by current SLSA v1.2.
+- Claim disposition remains NO_NEW_SCIENTIFIC_CLAIM; existing OW2-KNOW-025 remains UNPROMOTED.
+- ADAPT-OW2-030 receives a Stage2 design-supplement only; it remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- No code/tests/assets/permissions changed. Stage 2 stays closed; next remains Stage 3 formal decomposition.

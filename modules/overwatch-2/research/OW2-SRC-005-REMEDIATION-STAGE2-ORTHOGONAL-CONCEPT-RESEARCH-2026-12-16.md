@@ -170,3 +170,10 @@ Open questions that cannot be solved by the standards alone:
 8. CycloneDX Specification Overview v1.7: https://cyclonedx.org/specification/overview/
 
 **Next bounded action:** Stage 3 mathematical decomposition of policy/inventory binding, global/component predicate aggregation, completeness state, and atomic result reproducibility. No implementation.
+
+
+## Source-version correction — appended 2026-12-16
+
+The Stage 2 body and source list initially cited **SLSA Provenance v1.1**. That version reference is superseded for current design guidance: the current approved specification is **SLSA Build Provenance v1.2** at https://slsa.dev/spec/v1.2/build-provenance (OW2-SRC-073). The v1.1 wording is retained as historical evidence of the original research snapshot, not as the current reference. The Stage 2 comparison remains an external-pattern analogy only; no new scientific claim, key, trust root, signer, rights authority, implementation, or product permission is inferred.
+
+The current source register also now contains OW2-SRC-070..075 for TUF, DSSE, in-toto, SLSA v1.2, Sigstore, and CycloneDX. The earlier Stage 2 list described five concept families; DSSE is recorded separately from in-toto because its authenticated envelope protocol and key-management boundary are distinct.

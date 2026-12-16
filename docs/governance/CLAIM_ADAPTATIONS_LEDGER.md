@@ -548,3 +548,14 @@ No adaptation records created by this file initialization. Existing research cla
 - **Local evidence:** 38/38 tests pass; py_compile exit 0; 5/5 targeted mutations detected. Full repo suite/CI NOT_RUN.
 - **Partial coverage:** exact component inventory, timezone-aware and future timestamp checks, explicit evidence status, deterministic request/policy digest, and malformed UNKNOWN evidence-reference rejection. F1 global predicate schema and F2 predicate/evidence result mapping remain unresolved; policy authority, evidence truth, freshness age, and consumer-side digest enforcement remain unverified.
 - **Disposition:** no promotion; no production integration; no rights or authorization claim. Fresh Run / Stage 1 remediation plan and preflight required before further code changes.
+
+
+### ADAPT-OW2-030 — Stage 2 trust/inventory boundary research supplement
+
+- Origin: Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 2.
+- Research basis: OW2-SRC-070..075 (TUF, DSSE, in-toto, SLSA v1.2, Sigstore, CycloneDX).
+- Design refinement: keep policy/inventory trust acquisition separate from the pure strong-Kleene evaluator. Distinguish subject integrity, statement authenticity, issuer authority for predicate/scope, freshness/rollback/revocation, inventory completeness, and underlying rights evidence.
+- Candidate boundary: host-owned trust configuration and versioned policy/inventory resolver -> subject-bound attestation and complete component manifest -> atomic per-global/per-component predicate results with evidence map -> three-valued aggregate. The aggregate is not an authorization grant.
+- No trust-root owner, key, signer, registry, cryptographic mechanism, expiry interval, or external update service selected. TUF is conditional on remote policy-update/delegation requirements; pinned host-local policy remains an alternative.
+- Evidence: EXTERNAL + DESIGN_DERIVATION. No code, tests, assets or product integration.
+- Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Parent ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED.

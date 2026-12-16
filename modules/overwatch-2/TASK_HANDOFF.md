@@ -1514,3 +1514,13 @@ Stage 2 of 9 — orthogonal concept research on trusted policy distribution/regi
 - **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / NOT_PROMOTED.
 - **Safety:** no code/tests/manifest, real/private assets, external provider data, live game, bridge, device, or actuation used.
 - **Next:** Stage 3 mathematical decomposition of policy/inventory binding, global/component predicate aggregation, completeness state, and atomic result reproducibility. No implementation.
+
+
+### Stage 2 source-register/version reconciliation addendum
+
+- Added source-register IDs OW2-SRC-070..075 for TUF, DSSE, in-toto, current SLSA v1.2, Sigstore and CycloneDX.
+- The original Stage 2 report cited SLSA v1.1; an appended correction identifies current approved SLSA v1.2. Historical wording is preserved.
+- Knowledge-ledger disposition remains NO_NEW_SCIENTIFIC_CLAIM; this addendum is a source-index/version correction only.
+- ADAPT-OW2-030 received a Stage 2 trust/inventory boundary supplement; it remains proposed and unpromoted.
+- PI review: NO_NEW_PROCESS_ADAPTATION; PI-2026-12-16-OW2-010 remains proposed and unmeasured.
+- No implementation, tests, trust root, keys, assets or permissions were added.
