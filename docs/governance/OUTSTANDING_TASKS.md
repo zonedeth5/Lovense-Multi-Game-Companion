@@ -1803,3 +1803,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; rights/evidence truth UNKNOWN; authorization NOT_EVALUATED; no real/private assets, live systems, bridge, device, or product-runtime integration.
 - **Adaptation:** `ADAPT-OW2-031` PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new scientific claim; `OW2-KNOW-025` remains UNPROMOTED.
 - **Next:** New Run / Stage 1 — reconcile ownership and prepare a tests-first remediation plan for F7/F8; make an explicit contract decision for F9. Preserve v1; do not begin source edits before the required stage/approval gate.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Stage 9 reconciliation / Run 3 / Global Cycle 132 / Overwatch Module Cycle 131 / Turn 1
+- **Canonical Stage 9 review:** blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`; findings F7/F8/F9 remain OPEN; review complete but acceptance not passed.
+- **Supplemental review:** blob `0286d43878356715a9da939eca6d9e8295f7187a` is a duplicate-path supplemental static review discovered after the canonical review had already been persisted. It is not a second stage completion. Additional candidates: future-dated evidence acceptance; REVOKED evidence still supporting T/F; missing schema-version digest binding; missing direct tests for component extra/duplicate, duplicate component IDs, and empty component inventory; same-process module monkeypatchability as a trust-boundary limitation.
+- **Status:** Stage 9 review COMPLETE; acceptance NOT_PASSED pending F7/F8/F9 and supplemental candidate reconciliation. F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN.
+- **Next:** Run 4 / Stage 1 — reconcile findings into one bounded tests-first plan; decide timestamp semantics and status semantics before source edits; obtain approval under the task protocol.
