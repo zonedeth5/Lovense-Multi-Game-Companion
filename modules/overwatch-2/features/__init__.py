@@ -5,6 +5,11 @@ or device side effects.
 """
 
 from .combat_event_policy import CombatEventCandidate, classify_combat_event_candidate
+from .haptic_intent_mapping import (
+    HapticIntent,
+    HapticIntentBatch,
+    map_correlated_events_to_haptic_intents,
+)
 from .combat_event_correlation import (
     CombatCorrelation,
     CombatCorrelationBatch,
@@ -36,6 +41,9 @@ __all__ = [
     "CombatCorrelation",
     "CombatCorrelationBatch",
     "correlate_combat_candidates",
+    "HapticIntent",
+    "HapticIntentBatch",
+    "map_correlated_events_to_haptic_intents",
     "ContextQualityAssessment",
     "classify_context_quality",
     "ContextSnapshotReduction",
