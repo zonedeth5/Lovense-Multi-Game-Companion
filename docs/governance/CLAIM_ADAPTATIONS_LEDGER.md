@@ -559,3 +559,16 @@ No adaptation records created by this file initialization. Existing research cla
 - No trust-root owner, key, signer, registry, cryptographic mechanism, expiry interval, or external update service selected. TUF is conditional on remote policy-update/delegation requirements; pinned host-local policy remains an alternative.
 - Evidence: EXTERNAL + DESIGN_DERIVATION. No code, tests, assets or product integration.
 - Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Parent ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED.
+
+
+### ADAPT-OW2-030 — Stage 3 mathematical-contract supplement
+
+- **Origin:** Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 3.
+- **Design refinement:** five global predicate types (I/P/D/R/S) and two per-component types (L/A); required domain atom count is 5+2m for m components.
+- **Result requirement:** immutable atomic evaluations retain scope, stable predicate ID, T/F/U state, applicability, N/A rationale, and exact evidence reference. The aggregate must be recomputable from returned records.
+- **Trust refinement:** policy authenticity, inventory authenticity, inventory completeness, subject binding, evidence truth/freshness, and operational authorization are distinct. A digest binds content but does not authenticate authority; a recognized signer does not establish source-owner rights or truth.
+- **Separate gates:** content predicate aggregate and trusted aggregate are separately represented. Authorization remains NOT_EVALUATED; even a trusted T result is not a product permission.
+- **Unresolved:** no host trust-root owner or authoritative inventory producer is identified; F3 remains externally blocked. Evidence-status semantics and freshness policy remain unverified.
+- **Acceptance:** exact global/component schema, atomic result/evidence traceability, recomputation, missing/duplicate rejection, permutation invariance, purpose/revision binding, N/A conservatism, and trust-gate separation must be tested in Stage 4.
+- **Evidence:** DEFINITION + DERIVATION; no implementation, tests, real assets, or empirical validation.
+- **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. Parent ADAPT-OW2-030 unchanged.
