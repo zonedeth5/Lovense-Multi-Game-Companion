@@ -1,4 +1,4 @@
-name: OW2 F7 focused regression (exact RED and GREEN)
+name: OW2 F7 exact RED-to-GREEN verification
 
 on:
   push:
@@ -11,9 +11,9 @@ permissions:
   contents: read
 
 jobs:
-  f7-focused-regression:
+  f7-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out exact F7 source-fix commit
         uses: actions/checkout@v4
@@ -29,6 +29,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run only the F7 comparator-subclass regression
+      - name: Run focused F7 comparator-subclass regression
         working-directory: modules/overwatch-2/research/eligibility-oracle
         run: python -S -m unittest -v test_eligibility_envelope_v2.EligibilityEnvelopeV2ContractTests.test_evidence_status_rejects_str_subclasses_with_custom_comparator
+      - name: Run v1 primitive and typed-envelope compatibility suites
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope
+      - name: Run complete v2 synthetic contract suite
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -S -m unittest -v test_eligibility_envelope_v2
+      - name: Compile v1 and v2 sources and tests
+        working-directory: modules/overwatch-2/research/eligibility-oracle
+        run: python -S -m py_compile eligibility_oracle.py test_eligibility_oracle.py eligibility_envelope.py test_eligibility_envelope.py eligibility_envelope_v2.py test_eligibility_envelope_v2.py
