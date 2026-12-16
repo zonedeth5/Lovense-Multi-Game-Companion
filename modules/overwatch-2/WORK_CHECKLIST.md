@@ -1530,3 +1530,11 @@ Pair-level acceptance is conjunctive:
 - Result: PASS_WITH_OPEN_WORK; structural only; no implementation acceptance implied.
 - Mutation: no acceptance checkbox changed. F7 remains OPEN; F8/F9 remain outside this turn.
 - This audit is the second-to-last repository action for this Stage 5 closeout; the root YAML footer update and exact fetchback follow.
+
+
+### Stage 6 scope correction — additional nested-record bypass
+
+- Reconciled ADAPT-OW2-032: stateful nested dataclass subclasses can return different attribute values between validation and later sort-key reads.
+- Stage 6 report and OW2-KNOW-028 / ADAPT-OW2-033 received append-only scope-correction addenda.
+- Design split: exact concrete-type checks + exact built-in strings for subclass polymorphism; immutable internal snapshot if hostile same-process/concurrent mutation is in scope. Sort-only projection insufficient.
+- No code/test changes, no tests/compile/CI/benchmark, no acceptance checkbox changed.
