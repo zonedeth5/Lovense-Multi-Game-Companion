@@ -1517,3 +1517,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** OBSERVATION of local synthetic test execution + DEFINITION/DERIVATION for intended contract. No empirical asset/game/provider validation.
 - **Disposition:** Stage 4 COMPLETE_WITH_ACCEPTANCE_GAPS; F1/F2 and trust-output contract remain unimplemented; no promotion.
 - **Next:** Stage 5 adversarial review; no code implementation in that stage.
+
+
+## Architecture overhead audit — Run 3 / Global Cycle 119 / Overwatch Module Cycle 118 / Turn 1 — TASK-OW2-TEST-001-REPLAY-002
+
+- **Scope:** Offline replay → deterministic lifecycle reducer; no other module or runtime integration.
+- **Change:** Added one pure in-process reducer and 13 unit/integration tests; extended README only. Existing replay module remains unchanged.
+- **Architecture effect (static):** adds one function call and an in-memory state snapshot/duplicate-ID map proportional to unique event count. State reduction is one pass over the ordered input (expected O(n) time); duplicate detection stores one canonical serialization per unique event (O(n) entries, memory proportional to serialized input). These are structural estimates, not measured runtime or memory.
+- **Dataflow:** synthetic fixture → replay envelope → reducer → session-state-only result. No new service, network hop, persistent store, background worker, provider subscription, bridge route, device path, or permission surface.
+- **Failure semantics:** unknown/invalid events degrade rather than creating confident state; non-Overwatch or non-simulation inputs reject; explicit recognized state anchors can restore HEALTHY after degradation.
+- **Measured overhead:** NOT_MEASURED; no benchmark or profiling performed.
+- **Risks:** state vocabulary/transition matrix is a synthetic POC assumption, not validated provider semantics. Current reducer is batch-oriented and retains a per-call duplicate map; streaming retention/expiry policy is not implemented.
+- **Disposition:** DONE_LOCALLY; 22/22 focused tests pass; full repository CI NOT_RUN; no production integration or live validation.
