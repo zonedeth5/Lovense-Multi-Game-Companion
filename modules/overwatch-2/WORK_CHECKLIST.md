@@ -40,6 +40,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-FEAT-001 Match/session lifecycle.
   - [x] OW2-FEAT-001.a Implement the offline normalized match lifecycle reducer for match.started/match.ended; exact-event deduplication, identity-conflict abstention, wrong-game/source-health/live-disposition gates, and deterministic synthetic tests. **SYNTHETICALLY_CHECKED** — GitHub Actions runs 49729184777 and 49729211523: lifecycle 17/17, dataset audit 107/107, provider-status parser 5/5, py_compile PASS. Parent remains open for provider/lifecycle integration.
 - [ ] OW2-FEAT-002 Map/mode/queue metadata.
+  - [x] OW2-FEAT-002.a Implement offline normalized context projection for map/game_mode/game_type/game_queue_type with provenance retention, explicit UNKNOWN states, fail-closed source/schema/game/policy gates, and synthetic tests. **SYNTHETICALLY_CHECKED LOCALLY** — 8/8 focused tests and py_compile pass; GitHub Actions not yet observed. Parent remains open for provider mapping/integration and joint verification.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
 - [ ] OW2-UI-001 Source status and degraded/unavailable states.
