@@ -73,3 +73,31 @@ Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED. No 
 ## Next action
 
 **Stage 7 — Claim Certification:** certify OW2-KNOW-028 provenance, scope, derivation, evidence state, uncertainty, limitations, counterevidence, falsifiers, and non-promotion. Keep F8/F9 excluded.
+
+ 
+## Stage 6 reconciliation addendum — nested-record attribute-read bypass
+
+A final ledger reconciliation surfaced an additional Stage 5 counterexample recorded in the ADAPT-OW2-032 addendum and the architecture-overhead audit: nested dataclass subclasses are currently admitted through `isinstance`. A stateful `__getattribute__` implementation can return a built-in string when validation reads a field and a comparison-overriding `str` subclass when evaluation later reads the sort key. An isolated analogous Python model was recorded as SIMULATION; it is not repository execution or evidence of production exploitation. This finding was present in the current adaptation/architecture records and was omitted from the first Stage 6 synthesis pass. This addendum supersedes the earlier report's narrower statement that constructor-level status validation alone was a sufficient bounded follow-up.
+
+### Revised alternatives
+
+- **A. Exact concrete-type boundary:** require exact `EvidenceReference`, `PredicateInput`, and `ComponentInput` types at every accepted nested-record boundary, and exact built-in strings for every caller-controlled sort-key field. This blocks subclass overrides at the typed boundary and is likely the smallest change. It does not defend against deliberate mutation of exact instances through low-level same-process mechanisms or concurrent mutation outside the ordinary frozen-dataclass contract.
+- **B. Immutable internal snapshot:** read each caller-supplied field once, validate it, convert only required scalar values to canonical built-in immutable values, and construct private exact-type internal records. Evaluation and sorting then use only that snapshot, never re-reading caller-owned objects. This better isolates the evaluator from stateful attribute access and later caller mutation, but adds a copy/construction step, code surface, and unmeasured memory/latency cost. It must not preserve arbitrary subclass objects or invoke their custom conversion hooks.
+- **C. Sort-key-only projection:** still rejected as insufficient because it does not prevent invalid values from remaining in typed records and cannot by itself prevent stateful attribute access from changing values between validation and key construction.
+
+### Revised synthesis
+
+For the currently documented synthetic adapter contract, **Option A is the minimal preferred boundary** if the threat model is unsupported subclass polymorphism and ordinary frozen-record use. It must include exact concrete-type checks for every nested record type and exact built-in-string checks for every sort-key field, not just `EvidenceReference.status`. If same-process adversarial mutation or concurrent caller mutation is in scope, Option A is insufficient; use Option B and evaluate its copy/immutability cost with paired synthetic tests. The project has not yet selected or validated that stronger threat model. Do not claim general same-process isolation.
+
+### Additional acceptance/falsification checks
+
+1. Subclasses of all three nested record types are rejected at the public boundary, including a stateful `__getattribute__` subclass.
+2. Every field read for validation is the same canonical value used downstream, or a private snapshot value is used downstream.
+3. No caller-owned nested record or mutable collection is retained by the evaluator if Option B is selected.
+4. A post-validation mutation attempt cannot change the evaluated/sorted values under the selected threat model.
+5. The existing status-subclass and component-ID-subclass regressions remain covered.
+6. If exact-type checks are selected, explicitly document that hostile low-level mutation/concurrent mutation of exact instances is outside the guarantee; if that exclusion is unacceptable, select and test snapshotting.
+
+### Revised disposition
+
+The Stage 6 synthesis is now **COMPLETE_WITH_LIMITS** for both identified comparator-boundary classes. Option A remains the smallest recommendation under the narrow subclass-polymorphism threat model; Option B is the required alternative if hostile same-process mutation is in scope. No implementation, tests, compile, CI, benchmark, or runtime were performed. OW2-KNOW-028 is supplemented by this scope correction; F7 remains OPEN pending Stage 7 certification and later test-first implementation.
