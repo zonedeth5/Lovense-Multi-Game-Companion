@@ -1907,3 +1907,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Separation:** OW2-BLK-002 cap decision remains open and unprocessed; OW2-PROMO-CAND-001 remains its own later promotion turn.
 - **Verification:** no tests/compile/CI/benchmark run; no source/test changes; no status transition.
 - **Safety:** documentation-only; no private assets or live/provider/account/network/bridge/device/actuation.
+
+
+### Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 final disposition
+
+- **Status:** RESOLVED — USER_APPROVAL_RECEIVED.
+- **Approval evidence:** prior conversation context confirms explicit user “Yes” at 2026-12-16T08:39:40Z (03:39:40 America/New_York), directly approving the corrected plan including the 6×6 cap.
+- **Exact plan:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`.
+- **Processing report:** `modules/overwatch-2/research/OW2-BLK-001-PROCESSING-2026-12-16.md`; latest blob `5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61`.
+- **Audit:** prior provisional USER_DECISION_PENDING note is retained and superseded by the recovered explicit decision.
+- **BLK-002:** remains open for separate processing; user cap decision recovered, but performance evidence still absent. No measured runtime claim.
+- **Implementation:** plan approved; implementation remains NOT_STARTED in this turn; no tests/compile/CI/benchmark run.
+- **Next:** Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001; BLK-002 remains its own blocker turn.
