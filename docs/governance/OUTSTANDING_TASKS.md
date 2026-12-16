@@ -1701,3 +1701,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **TDD:** tests first failed on missing `lifecycle` module before implementation. After implementation and state-recovery correction, all tests passed.
 - **Exact local/Git blob matches:** lifecycle `caf3786e18a4286e9e63d41a751c6a169b2fb72e`; lifecycle tests `b64988464cc8371ed756567a90be479306f77bf8`; replay module `f404c31d2e98e988111107fb7ac2a6acb9d8ff80`; replay tests `326d7439bfd8e0e74a16b6dda47c8a9a42073d46`.
 - **Limits:** no full repository CI; no live provider/game/account/network/bridge/device or real data used. This does not complete the full provider test harness TASK-OW2-TEST-001.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — Stage 5 result
+
+- **Status:** STAGE_5_REVIEW_COMPLETE; ACCEPTANCE_NOT_PASSED; F1/F2/F3 OPEN; F4/F5 STRUCTURAL_CHECK_PASS; F6 TARGETED_TEST_FIXED.
+- **Review artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`; exact fetchback verified.
+- **Canonical findings:** F1 global predicate schema absent; F2 atomic result/evidence mapping absent; F3 policy/inventory authority and completeness remain caller-controlled. N/A can become T from caller-supplied reason and CURRENT label without trusted applicability verification.
+- **Reclassified controls:** current canonical adapter rejects timezone-naive timestamps and malformed non-typed UNKNOWN evidence references; Stage 4 tests cover both. F6 mutation test evaluates changed inputs and asserts digest changes; permutation invariance is tested. These are bounded structural/test results, not evidence freshness or policy authority.
+- **Supplemental model/CI:** independent reference-model blob `fcb84ea0b52f3f29722997512e9c8f95cffddb79`; workflow blob `2c1b538fc0f9669d7426c53354871a331b45169f`; Actions run `49735253610` SUCCESS, 18/18 tests and py_compile pass. The model does not import the canonical adapter and uses caller-supplied policy/trust values; it does not close F1–F3.
+- **Process deviation:** supplemental model/workflow were committed before the Stage 5 shared-read receipt and preflight. Preserved as noncanonical artifacts and recorded in pointer/sign-in receipts.
+- **Limits:** no canonical adapter change, no production integration, no real/private assets, no live game/provider/account/network/bridge/device/actuation. Rights and authority remain UNKNOWN. Runtime overhead NOT_MEASURED.
+- **Claim/adaptation:** NO_NEW_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Next:** Stage 6 dialectic synthesis of the competing policy/trust-boundary designs; no implementation.
