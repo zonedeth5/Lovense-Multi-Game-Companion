@@ -1825,3 +1825,25 @@ Synthetic-only comparison utility; no current provider semantics, live-game comp
 - **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Status:** STAGE_8_PLAN_READY_FOR_USER_REVIEW; implementation not started.
 - **Next:** obtain user approval of this plan, then implement the v2 module tests-first. Stage 9 persistence/recursive audit follows implementation and adversarial review.
+
+
+## Run 3 / Global Cycle 128 / Overwatch Module Cycle 127 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 8 continuation
+
+### User authorization and chronology
+- User explicitly approved the existing plan `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md` (blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`).
+- **Pre-approval implementation deviation:** the v2 adapter/tests and an initial CI run were already committed before this explicit approval. The earlier commits are retained as historical facts; this turn does not claim to have authored them or retroactively authorize their chronology. Current work treats them as existing candidate artifacts and performs tests-first acceptance hardening.
+
+### Bounded change — canonical evidence ordering
+- Added tests `test_digest_is_invariant_to_evidence_reference_order` and `test_digest_binds_component_identity` in `research/eligibility-oracle/test_eligibility_envelope_v2.py` (blob `0a91408455b81850e70069688ed517ac4dcef931`).
+- RED: CI run `49740395015` failed only `test_digest_is_invariant_to_evidence_reference_order`; observed different digests for equivalent evidence-reference permutations. The component-identity binding test passed.
+- GREEN: `eligibility_envelope_v2.py` now sorts evidence references by `(evidence_id, source_id, source_revision, observed_at, status)` for canonical serialization; source blob `e429d71712771530e859d94ac63480632eeadcea`.
+- CI run `49740466462`: 11/11 v2 tests passed; `py_compile` step passed. Exact source/test fetchback verified.
+- v1 compatibility files remain byte-identical by Git blob SHA against pre-implementation commit `b9c3b222d7114d51e7308befebb8231c6282dc60`: primitive `10ec495200a62c0a2fb7357b008810ecfceb5ed3`, primitive tests `bb00d58a22de9966c27b2c98e14bf3401fc25165`, v1 adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`, v1 tests `9615c34e30a5384f88ad08e41ac8657f1c302e61`.
+
+### Disposition
+- Synthetic v2 test evidence: 11/11 GREEN on GitHub Actions; v2 source/test compilation GREEN on the same run.
+- v1 source/test blobs unchanged; **v1 regression suite has not yet been run in this turn**. Full repository CI NOT_RUN.
+- F1/F2: synthetic closure candidate only, acceptance audit still open. F3 remains EXTERNALLY_BLOCKED. Policy authenticity, inventory authenticity/completeness, and subject binding remain U; trusted eligibility cannot be T from caller data; authorization NOT_EVALUATED.
+- No new scientific claim; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- No real/private assets, live game/provider/account/network, bridge, device, actuation, or product-runtime integration.
+- **Next bounded action:** run v1 primitive and typed-envelope compatibility suites against the current branch, then reconcile Stage 8 acceptance gaps before Stage 9 adversarial review.
