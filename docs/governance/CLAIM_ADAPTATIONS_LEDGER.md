@@ -670,3 +670,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Rejected as insufficient:** sort-key-only projection, because caller-controlled nested objects remain in the typed graph and can return different attributes across reads.
 - **Acceptance additions:** test stateful `__getattribute__` subclasses for all nested record classes; test no retained caller-owned references if snapshotting; test post-validation mutation boundary; retain direct status/component-ID subclass tests and permutation invariance.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No Stage 6 code/test execution.
+
+
+### Run 5 / Global Cycle 150 / Stage 6 synthesis supplement — ADAPT-OW2-032 and ADAPT-OW2-033
+
+- **Stage 5 evidence scope:** The current Stage 5 report blob is 872615046de0a5ff39c10010bdb583cf86323e84. It records both the EvidenceReference.status comparator gap and a stateful nested-record subclass analogue. The earlier Stage 6 report baseline is superseded by the nested-record addendum in the final Stage 6 report.
+- **Unified design direction:** Prefer exact built-in scalar types for every caller-controlled canonical sort-key field, exact concrete types for nested EvidenceReference / PredicateInput / ComponentInput objects at construction/composition and evaluator revalidation, and reuse the exact validated instances thereafter. Do not silently coerce subclass values.
+- **Alternative if compatibility is required:** Build one immutable internal snapshot from each caller-owned scalar/sequence exactly once, validate the captured built-in values, reconstruct package-owned exact-type records, and use only the snapshot for evaluation, sorting, digest and output. This has a broader change surface and adds allocation/copy cost; no performance measurement exists.
+- **Rejected incomplete fixes:** status-only validation without closing nested-record subclasses; sort-key-only projection while retaining caller-owned subclass values in records/results; repeated reads from caller-owned objects after validation.
+- **Implementation gate:** no source/test change in Stage 6. The later test-first stage must cover status-subclass construction rejection, status mutation/revalidation, nested-record subclass rejection at all composition boundaries, evaluator revalidation, ordinary status values and permutation invariance, then exact-revision v2/v1 suites, compile and fetchback.
+- **Status:** ADAPT-OW2-032 and ADAPT-OW2-033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. They jointly describe one F7 boundary repair; do not treat them as independent permissions or acceptance claims. F8/F9 remain excluded.
