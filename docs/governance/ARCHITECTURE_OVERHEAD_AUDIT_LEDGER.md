@@ -1961,3 +1961,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture boundary:** any future adapter remains observation-only and offline. It cannot own Lovense transport, authorization, safety limits, command scheduling, or device actions. No Redis/SQL/background worker/network component is justified at this stage.
 - **Overhead:** no component/dependency was added. Runtime latency, memory, CPU, I/O, synchronization, storage, and maintenance costs are NOT_MEASURED. No efficiency claim.
 - **Next:** after runtime/core contract pinning, compare a minimal fork/clean-room adapter against the standard-library replay baseline on matched synthetic fixtures.
+
+
+### Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — F7 first RED-test architecture audit
+
+- **Pipeline reviewed:** source input → typed evidence/predicate/component construction → evaluator revalidation → evidence canonicalization/sort-key construction → atomic predicate output/digest → trust aggregation → bridge boundary (not entered).
+- **Finding:** the bounded change targets the existing synthetic v2 input-validation boundary and evidence sort-key precondition. One test-only regression was added; no production source, runtime component, service, dependency, snapshot layer, serialization path, or bridge integration changed.
+- **Boundary note:** exact nested-type enforcement must occur before invoking subclass-controlled attribute reads at each composition/revalidation boundary. Direct status scalar validation must guarantee a fixed comparator contract before _evidence_sort_key uses status.
+- **Overhead:** test-file maintenance cost increased by one focused regression. Runtime latency, memory, CPU, I/O, allocations, synchronization, and benchmark overhead NOT_MEASURED. No performance claim.
+- **Evidence:** STATIC_REVIEW + repository fetchback OBSERVATION; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob c598ce213337bf76b059036bc0511cf33e097668. Test execution NOT_RUN.
+- **Safety/scope:** offline synthetic only; no real assets, training, game/provider/account/network, bridge, device, or actuation. F8/F9 excluded.
+- **Next:** execute the focused RED regression before any source change; measure runtime overhead only if a meaningful baseline is later justified.
