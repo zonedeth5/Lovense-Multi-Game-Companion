@@ -846,3 +846,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** documented subclass support requirement; any accepted subclass or dynamically overridden read reaching a canonical key; permutation-dependent results; evaluator revalidation admitting invalid replacement/mutation; or no product requirement for canonical ordering.
 - **Status:** CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED. Promoted ledger unchanged. F7 implementation acceptance remains OPEN; F8/F9 excluded.
 - **Next gate:** Stage 8 tests-first correction must cover direct status subclass, post-construction status mutation, nested record subclasses at each composition/evaluator boundary, ordinary status values, permutation invariance, existing component-ID regression, v2/v1 suites, compile and exact-revision fetchback.
+
+
+### OW2-KNOW-028 — Stage 7 final certification report identity
+
+- Initial certification report revision: `5bd635f4db925e9178d06f38dc3ea0c5568af85e` (commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`).
+- Current authoritative report revision: `9df5c1c5041803cfe534a8de99efddf58f0997b0`, after report-lineage correction commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247`.
+- Final Stage 6 input is `2d780383a2dbb4cc468cfa9e1f8bedde93957838`; v2 source/test remain unchanged at `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- No change to claim scope, evidence class, uncertainty, falsifiers, or disposition: CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED.
