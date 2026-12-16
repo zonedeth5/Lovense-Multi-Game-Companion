@@ -76,3 +76,97 @@ Promotion gate is NOT_MET. Project-specific adaptation is incomplete; F1/F2 rema
 - **GK-005:** user decision retained as design direction, not empirical evidence.
 - **Rights, evidence truth, inventory completeness, source-owner authority, and operational permission:** UNKNOWN / NOT_ESTABLISHED.
 - **Next:** Stage 8 of 9 — architecture adaptation. Implement only the smallest offline/synthetic adapter changes needed for F1/F2 and explicit U trust behavior, tests-first. Use fixture resolvers as SYNTHETIC/UNTRUSTED; do not invent a production trust owner or mark any trust gate T. Keep authorization NOT_EVALUATED.
+
+
+---
+
+## Run 4 / Global Cycle 139 / Overwatch Module Cycle 138 / Turn 1 — Stage 7 certification addendum
+
+**Task:** TASK-OW2-SRC-005-REMEDIATION-001  
+**Stage:** 7 of 9 — claim certification  
+**Status:** CERTIFICATION_RECORD_COMPLETE; BOUNDED_FINDINGS_CERTIFIED_WITH_LIMITS; NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; NO_SOURCE_OR_TEST_CHANGES
+
+### 1. Certification boundary
+
+This addendum certifies provenance, wording, evidence class, uncertainty, counterevidence, falsifiers, and promotion disposition for Stage 5 findings F12–F16 as synthesized in Stage 6. Certification means that each finding is sufficiently scoped and traceable for subsequent engineering decisions. It does **not** certify the current implementation as correct, approve proposed behavior, establish a formal Python support policy, authorize implementation, or promote a scientific/product claim.
+
+No new scientific claim or external literature claim is introduced. This is an engineering evidence-certification record for a synthetic/offline adapter review.
+
+### 2. Exact provenance
+
+| Artifact | Identity | Certification use |
+|---|---|---|
+| Stage 5 review | blob `36ebf4d2175d7272c7b15309976f6c31e6d22f6b` | Original F12–F16 findings and local standard-library probe record |
+| Stage 6 synthesis | blob `9e88b756a0b88a0d53b0a8689948e25e97b80fc0` | Competing approaches, recommendations, F15 correction |
+| Current v2 source | `eligibility_envelope_v2.py` blob `3b753461b58d0c23562a89f8cd61d93b7af817d2` | UTC conversion, sort key, digest semantics, raw returned timestamp representation |
+| Current v2 tests | `test_eligibility_envelope_v2.py` blob `4d11bbacd2b6e996e6fe1209f53310edcfced997` | Existing regression coverage and missing F13 combination |
+| Current workflow | `.github/workflows/ow2-eligibility-envelope-v2.yml` blob `2bc9c8021dfe16bb5f706dd268625eb926b0de93` | Python 3.12-only CI configuration |
+| Historical Actions run/job | run `49746523657`; job `153247386160` | Historical CI evidence |
+| Historical checkout commit | `fc5ff52a706305846ca59a60bae8c71971c3d64b` | Exact historical path/blob lineage |
+| Historical v2 source/test | `046a706912767f5bad628d751d6f1f08fc87404f` / `961566e372d007b77b8ffc5ec7dc0366cb52db8f` | Exact files tested by Stage 4 |
+| Historical v1 typed tests | `9615c34e30a5384f88ad08e41ac8657f1c302e61` | Distinguishes v1 typed tests from historical v2 tests |
+
+The historical job logs were re-read in this turn. They show CPython 3.12.16, 40 v1 tests passed, 26 v2 tests passed, and the compile command executed. The exact v2 source, v2 test, and v1 typed-test paths were fetched at the historical checkout commit and matched the blob identities above. This is inherited historical CI evidence, not a new test run.
+
+### 3. Finding certification matrix
+
+| Finding | Certified bounded wording | Evidence class | Certification status | Implementation/promotion |
+|---|---|---|---|---|
+| F12 | The parser admits four-digit-year offset timestamps whose UTC normalization can overflow Python datetime's representable range; Stage 5 records two standard-library examples raising OverflowError. | DERIVATION + prior-turn local standard-library OBSERVATION + source STATIC_REVIEW | CERTIFIED_FOR_BOUNDED_PYTHON_DATETIME_SCOPE; not re-executed this turn | Stable field-specific ValueError is a recommendation only; NOT_APPROVED, NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED |
+| F13 | Current source uses normalized UTC for evidence sort/digest semantics while returned references preserve raw timestamp spelling; current tests omit the combined multi-reference/equal-instant/status/spelling-reassignment adversarial case. | Repository OBSERVATION + DERIVATION + STATIC_REVIEW | CERTIFIED_AS_COVERAGE_GAP_AND_SEMANTIC_DISTINCTION | Test contract recommended only; NOT_APPROVED, NOT_IMPLEMENTED, NOT_TESTED, NOT_PROMOTED |
+| F14 | The inspected workflow configures CPython 3.12 only; one CI target does not establish the formal supported-version range. | Repository/workflow OBSERVATION | CERTIFIED_AS_EVIDENCE_LIMITATION | Formal support policy UNDECLARED; owner decision required; no cross-version claim |
+| F15 | Stage 4 run 49746523657 tested commit fc5ff52...; the reported historical source/test blobs resolve to v2 paths at that commit. The Stage 5 path-mismatch assertion was erroneous. | GitHub Actions OBSERVATION + exact historical commit/path/blob fetchback | CERTIFIED; STAGE5_ERROR_SUPERSEDED_BY_STAGE6 | Historical evidence applies only to that commit; current branch blobs remain NOT_TESTED by that run |
+| F16 | The inspected implementation has an internal canonical digest payload and request reconstruction test; no public result wire-codec requirement was found in the reviewed task/module scope. | STATIC_REVIEW + bounded scope analysis | CERTIFIED_AS_CONDITIONAL_SCOPE_CLARIFICATION | Public result codec DEFERRED; any real cross-boundary requirement needs separate scope/approval |
+
+### 4. Finding-specific uncertainty and falsifiers
+
+**F12 — UTC boundary handling**
+- Basis: parser accepts four-digit years and numeric offsets; canonicalization invokes `astimezone(timezone.utc)`. Stage 5 records `0001-01-01T00:00:00+01:00` and `9999-12-31T23:59:59-01:00` raising `OverflowError: date value out of range`.
+- Counterevidence/alternative: an extended integer/epoch representation could represent a wider normalized range; the current probe does not rule that out.
+- Falsifier/review trigger: exact current-adapter boundary tests show a stable intentional result, or a wider representation is specified and verified. Acceptance needs both exact UTC endpoints plus out-of-range positive/negative offset cases. The recommended ValueError behavior remains unimplemented.
+
+**F13 — equal-instant evidence ordering**
+- Basis: current source uses canonical UTC values in sort and digest payload; returned `EvidenceReference` values preserve original `observed_at` strings. Tests separately cover order invariance, one equivalent-offset digest case, mixed statuses, and duplicate preservation, but not the combined adversarial case.
+- Counterevidence/alternative: canonicalizing returned timestamps would produce more identical result objects but would discard original spelling unless raw and normalized values were separately represented.
+- Falsifier/review trigger: a declared consumer contract requires canonical UTC strings in returned references. Otherwise add two separate tests: (1) same reference objects permuted → full result and digest equality; (2) equivalent-offset spelling reassignment across status-distinct references → canonical semantic projection and digest equality, while raw spelling remains attached to each original reference. Preserve duplicate multiplicity.
+
+**F14 — Python support policy**
+- Basis: workflow pins `python-version: "3.12"`; historical log reports CPython 3.12.16.
+- Counterevidence/alternative: broader package support may be intended, but no inspected formal policy or multi-version matrix establishes it.
+- Falsifier/review trigger: owner-approved support policy plus CI on every declared interpreter. Until then, say only that 3.12 is the observed/verified baseline, not the formally supported range.
+
+**F15 — Stage 4 lineage**
+- Basis: historical job logs show 40 v1 tests and 26 v2 tests passed, plus compile command execution. Fetchback at commit `fc5ff52a706305846ca59a60bae8c71971c3d64b` resolves v2 source to `046a706912767f5bad628d751d6f1f08fc87404f`, v2 tests to `961566e372d007b77b8ffc5ec7dc0366cb52db8f`, and v1 typed tests to `9615c34e30a5384f88ad08e41ac8657f1c302e61`.
+- Counterevidence/alternative: current source/test blobs are later and different. Historical CI does not establish their correctness.
+- Falsifier/review trigger: contradictory exact workflow checkout or path/blob mapping. Current-blob CI must run against the exact current revision before current-blob acceptance is claimed.
+
+**F16 — result wire serialization**
+- Basis: request test manually reconstructs typed request data after JSON encode/decode and compares digests; implementation has an internal canonical digest payload; no public result codec was identified in the reviewed requirements.
+- Counterevidence/alternative: a future process/file/network consumer may require a public wire format. Absence in the inspected scope is not proof that no such consumer exists elsewhere.
+- Falsifier/review trigger: a concrete cross-boundary consumer requirement. Then specify a versioned request/result schema, unknown-field and compatibility rules, and independent round-trip tests.
+
+### 5. Explicit non-certifications
+
+This stage does not certify current v2 source/test correctness under CI, compatibility outside Python 3.12, public API/wire compatibility, trusted clock, evidence truth/freshness/authenticity, inventory completeness, rights, source-owner authority, authorization, live Overwatch 2 behavior, bridge/device interoperability, performance, or production readiness.
+
+Four trust gates remain U; authorization remains NOT_EVALUATED; F3 remains EXTERNALLY_BLOCKED. No real/private assets, game, provider, account, network, bridge, device, or actuation were accessed.
+
+### 6. Promotion disposition
+
+- F12: finding certified within the bounded Python datetime scope; recommendation NOT_APPROVED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
+- F13: coverage/semantics finding certified; test design NOT_APPROVED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
+- F14: evidence limitation certified; formal support policy UNDECLARED; NOT_PROMOTED.
+- F15: historical lineage correction certified; Stage 5 error superseded; current-blob CI NOT_RUN; NOT_PROMOTED.
+- F16: conditional scope clarification certified; public codec DEFERRED; NOT_PROMOTED.
+
+No entry is added to the promoted-claims ledger. No promotion candidate is opened because this stage certifies existing findings and introduces no new claim. These are not scientific results, external validations, or empirical product-behavior claims.
+
+### 7. Stage 7 disposition
+
+**Stage 7:** COMPLETE for bounded provenance/evidence classification and non-promotion status.  
+**Task acceptance:** NOT_PASSED.  
+**Implementation authorization:** NOT_GRANTED.  
+**Current-blob CI:** NOT_RUN.  
+**New scientific claim:** NONE.  
+**Process adaptation:** NONE.  
+**Next:** Stage 8 architecture adaptation review, limited to deciding whether one smallest additive documentation/test-plan adaptation is justified. No source/test implementation until design and owner-approval gates are satisfied.
