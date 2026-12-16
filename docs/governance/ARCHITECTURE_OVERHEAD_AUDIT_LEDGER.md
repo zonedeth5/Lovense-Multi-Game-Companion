@@ -1454,3 +1454,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification:** isolated Python 3.13.5 workspace; 38/38 unit tests pass; py_compile exit 0; 5/5 targeted mutations detected. Full repo suite/CI NOT_RUN. No runtime/resource benchmark.
 - **Measured overhead:** NOT_MEASURED. Static review indicates only in-process research validation and metadata handling.
 - **Disposition:** preserve changes as OUT_OF_SCOPE / NOT_ACCEPTED pending user review; no claim promotion or production authorization. New Run / Stage 1 remediation plan is required before further code modification.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-REMEDIATION-STAGE1
+- **Run/cycle/turn:** Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1; branch community-development.
+- **Scope:** Stage 1 state reconciliation and acceptance planning for the synthetic eligibility adapter's F1–F6 findings.
+- **Current implementation delta:** canonical adapter/test blobs changed since the Stage 9 review baseline. Current source adds timezone enforcement, UNKNOWN evidence-reference validation, evidence status, exact component-set equality, evidence chronology checks, and a canonical binding digest. Stage 9 review report remains a historical artifact; this plan explicitly reconciles the newer blobs.
+- **Remaining architecture gaps:** global and per-component predicate scopes are not separately represented; result does not expose atomic predicate-to-evidence mappings; policy authority remains caller-supplied and unauthenticated. A digest commits to supplied policy content but does not establish a trusted policy owner.
+- **Architecture impact:** plan/ledger changes only. No runtime service, network hop, cache, event path, bridge/device path, or asset ingestion added.
+- **Evidence:** STATIC_REVIEW of current exact blobs and DERIVATION in the remediation plan; no tests/CI/benchmarks run in this Stage 1 turn. Runtime, memory, latency, storage, and authoring overhead NOT_MEASURED.
+- **Disposition:** Stage 1 plan recorded; no code changes. Next Stage 2 research: trusted policy distribution and asset inventory provenance; do not invent a trust root.
