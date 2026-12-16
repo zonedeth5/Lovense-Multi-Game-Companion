@@ -9187,3 +9187,55 @@ active_f7_execution_retry:
   next_turn:
     action: "Poll GitHub Actions for exact fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; inspect raw logs and require the focused F7 regression, full v2 suite, v1 compatibility suite, and compile to pass. If no run exists, record the runner/workflow blocker; do not claim completion."
     status: "BLOCKED_ON_EXECUTION_ENVIRONMENT"
+
+
+manual_turn_run6_global_cycle_161_overwatch_module_cycle_160:
+  run: 6
+  global_cycle: 161
+  module_cycle: 160
+  turn: 1
+  stage: "8 of 9 — F7 combined permutation-invariance coverage"
+  status: "STAGE8_IN_PROGRESS; F7_OPEN; TEST_ONLY_CHANGE_FETCHBACK_VERIFIED; EXACT_COMMIT_CI_NOT_OBSERVED"
+  branch: "community-development"
+  commit: "34670239383d9abd6032a57e19e64a0efa2c7a96"
+  artifacts:
+    source_path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+    source_blob_unchanged: "1b033b3db3953b54d1e3946f98dfa42bcbbf07f4"
+    test_path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
+    previous_test_blob: "b6a1c8a2246005930e2347407c7249cfa84215f3"
+    current_test_blob: "7faf9ed49bee8a98d217a4c166c4f3b5b678d4c1"
+    sign_in_entry: "SIGNIN-2026-12-16-OW2-MANUAL-RUN6-C160-PERM-002"
+    handoff_blob: "7458de80d7aff887b40e11b155e577db3416e9a0"
+  verification:
+    test_count: "44 → 45; fetchback verified"
+    added_case: "Combined multi-reference global/component evidence permutation plus global-predicate, component, and component-predicate order reversal; compares digest and complete returned atomic evaluations and verifies canonical evidence ordering"
+    source_change: "NONE"
+    github_actions_push_lookup: "NO_RUNS_RETURNED"
+    github_actions_pull_request_lookup: "NO_RUNS_RETURNED"
+    execution: "NOT_RUN / NOT_OBSERVED; no RED/GREEN or compile claim"
+    checklist_acceptance_checkbox_mutation: "NONE"
+  claims:
+    new_scientific_claim: "NONE"
+    OW2_KNOW_028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+    ADAPT_OW2_033: "PROPOSED / NOT_PROMOTED"
+    process_adaptation: "NONE"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY; F7 only"
+    F8_F9: "EXCLUDED"
+    real_private_assets_training_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE; unchanged"
+  acceptance:
+    permutation_coverage: "STRENGTHENED_BY_TEST_ONLY_CASE; execution pending"
+    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED"
+    performance_overhead: "NOT_MEASURED"
+  next_turn:
+    run: 6
+    global_cycle: 162
+    module_cycle: 161
+    turn: 1
+    stage: "8 of 9"
+    action: "Obtain exact-commit execution of the 45-test v2 suite, v1 compatibility suite, combined targeted suite, and compile for 34670239383d9abd6032a57e19e64a0efa2c7a96. If Actions remain absent, record the runner/workflow blocker; do not modify source or advance F7 acceptance without evidence."
+    status: "STAGE8_IN_PROGRESS; F7_OPEN; EXECUTION_PENDING"
