@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 155
+  cycle: 156
   turn: "1"
-  current_step: "Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1 — Stage 2 external implementation scan complete with limits; no fork or code change"
-  status: "RUN6_STAGE2_COMPLETE_WITH_LIMITS; IMPLEMENTATION_SCAN_FETCHBACK_VERIFIED; NO_FORK_NO_CODE_COPY_NO_PACKAGE_INSTALL_NO_EXECUTION; NO_SOURCE_TEST_CHANGES; NO_TESTS_COMPILE_CI_BENCHMARK_OR_RUNTIME; OW2_KNOW_029_UNPROMOTED; ADAPT_OW2_034_PROPOSED; POC_PARENT_IN_PROGRESS"
+  current_step: "Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — Stage 8 F7 first regression added; exact fetchback verified; RED execution NOT_RUN"
+  status: "RUN6_STAGE8_F7_IN_PROGRESS; USER_APPROVAL_RECEIVED; OW2_BLK_007_RESOLVED_FOR_F7_SCOPE_ONLY; FIRST_TEST_COMMITTED_AND_FETCHBACK_VERIFIED; RED_NOT_RUN; SOURCE_UNCHANGED; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,15 +28,15 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 2
-    current_stage_title: "Stage 2 — orthogonal implementation research; external event-delivery scan complete with limits"
-    stage_status: "STAGE2_COMPLETE_WITH_LIMITS; OW2_IMPLEMENTATION_SCAN_COMPLETE; NO_FORK_NO_CODE_COPY_NO_PACKAGE_INSTALL_NO_EXECUTION; NO_SOURCE_TEST_CHANGES; NO_TESTS_COMPILE_CI_BENCHMARK_OR_RUNTIME; OW2_KNOW_029_UNPROMOTED; ADAPT_OW2_034_PROPOSED"
-    stage_position: "2 of 9"
+    current_stage: 8
+    current_stage_title: "Stage 8 — architecture adaptation; F7 comparator-boundary remediation"
+    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; FIRST_STATUS_SUBCLASS_REGRESSION_ADDED; RED_NOT_RUN; NO_SOURCE_FIX; F8_F9_UNTOUCHED"
+    stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 3
-    next_stage_title: "Stage 3 — mathematical decomposition of the proposed observation-event adapter: event identity, immutability, FIFO ordering, deduplication, lease/retry failure states, bounded codec, and complexity; no implementation"
+    next_stage: 8
+    next_stage_title: "Stage 8 continuation — execute the focused status-subclass RED regression against exact commit f29c531707f9aaa44ecbf07733dff50cafb55853; no source edit until expected RED is observed"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-OW2-POC-001 / OW2-EXP-001.f1b; external implementation scan complete; preferred candidate modkit-events for isolated review only; no fork/code change; parent POC remains IN_PROGRESS"
     claim_status: "OW2-KNOW-029 CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; EXTERNAL + STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-034 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED"
@@ -8972,3 +8972,55 @@ yaml_persistence_state_footer:
       action: "Formalize the proposed offline observation-event adapter: event identity, immutability, FIFO ordering, duplicate claims, retry/lease failure semantics, bounded codec, complexity, assumptions, and falsifiers. Keep fork/integration deferred until runtime and TASK-CORE-002 are pinned."
       status: "READY; NO_IMPLEMENTATION_AUTHORIZED_OR_REQUIRED"
 
+
+
+active_f7_continuation:
+  run: 6
+  global_cycle: 156
+  overwatch_module_cycle: 155
+  turn: 1
+  stage: "8 of 9"
+  task: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only"
+  pointer: "OW2-PTR-F7-COMPARATOR-BOUNDARY-001"
+  user_approval: "EXPLICIT_CURRENT_TURN_DECISION: You may begin f7."
+  blocker_status:
+    OW2-BLK-007: "RESOLVED — USER_APPROVAL_RECEIVED; F7 scope only"
+    OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; real/private assets, rights, truth, training, production, and live use remain constrained"
+  artifacts:
+    stage8_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md; blob d5f434eb71d9425bf6ae1a95a8ccdff9db22d943"
+    source_path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+    source_blob_unchanged: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+    test_path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
+    prior_test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+    current_test_blob: "c598ce213337bf76b059036bc0511cf33e097668"
+    test_only_commit: "f29c531707f9aaa44ecbf07733dff50cafb55853"
+    blocker_register_blob: "0f763bb6daab496784fc91e869b83343c04cfae4"
+    pointer_registry_blob: "1841f68b4204e17dbb2fc0190a2b29c208d2f854"
+    knowledge_ledger_blob: "f4caf123db720cc4eae03367e2bd81cbed1d1f8e"
+    architecture_audit_blob: "332130a8b15ced4136fe098f861a4098b6cfa632"
+    handoff_blob: "95a3c2f23618276d649962970eb79d38e3acd44b"
+    queue_blob: "d255745341405598bd065b175772125bddc798d4"
+    sign_in_register_blob: "f11b3a12b6315d69078e4e726d13f7e9070cc10d"
+  evidence:
+    test_fetchback: "VERIFIED"
+    focused_red_execution: "NOT_RUN"
+    expected_red: "NOT_ESTABLISHED"
+    source_change: "NONE"
+    v2_v1_tests: "NOT_RUN"
+    compile_ci_benchmark_runtime: "NOT_RUN"
+    actions_push_lookup: "NO_WORKFLOW_RUNS_RETURNED"
+  claims:
+    OW2-KNOW-028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+    ADAPT-OW2-033: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+    new_claim: "NO_NEW_CLAIM"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY"
+    F8_F9: "EXCLUDED"
+    real_private_assets_training_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+  next_turn:
+    stage: "8 of 9 — continue F7 tests-first adaptation"
+    action: "Execute the focused status-subclass regression against exact test-only commit f29c531707f9aaa44ecbf07733dff50cafb55853; require expected RED before any source change."
+    status: "BLOCKED_ON_TEST_EXECUTION_ENVIRONMENT"
