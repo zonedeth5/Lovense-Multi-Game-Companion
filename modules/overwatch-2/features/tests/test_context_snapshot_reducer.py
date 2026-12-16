@@ -18,7 +18,7 @@ def event(payload, evidence="fixture:context-reducer", source_version="fixture-v
     }
 
 
-def snapshot(**fields):
+def snapshot(evidence="fixture:context-reducer", source_version="fixture-v1", **fields):
     payload = {
         "map": "ilios",
         "game_mode": "control",
@@ -26,7 +26,7 @@ def snapshot(**fields):
         "game_queue_type": "role_queue",
     }
     payload.update(fields)
-    return project_match_context(event(payload))
+    return project_match_context(event(payload, evidence=evidence, source_version=source_version))
 
 
 class ContextSnapshotReducerTests(unittest.TestCase):
