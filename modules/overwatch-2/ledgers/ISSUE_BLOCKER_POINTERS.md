@@ -582,3 +582,12 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - F11: canonical evidence sort key uses raw observed_at spelling before UTC-normalized payload serialization; equivalent instants can yield different digests in a multi-reference edge case.
 - Design record: `docs/superpowers/specs/2026-12-16-ow2-eligibility-envelope-v2-canonicalization-design.md`, blob `50b0ee7ba2ce1120231c250b1564316986b600e6`; user approval pending.
 - No source/test edits in Stage 3; v1 unchanged; trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+
+
+### Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — Stage 4 blocker preflight and closure pointer
+
+- **Task pointer:** OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001; blocker register blob `022a6fd9abe208e6c75dd4dc9b5e84ec17819d5a`.
+- **Preflight:** OW2-BLK-001 and 002 USER_DECISION_PENDING but NOT_RELEVANT to offline synthetic timestamp/evidence review; OW2-BLK-003 RESOLVED; OW2-BLK-004 EVIDENCE_PENDING and OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED concern separate work and do not constrain this task; OW2-BLK-006 EXTERNAL_EVIDENCE_GATE blocks real/private data, rights, authority, and live/production claims only.
+- **Decision:** PROCEED_WITH_LIMITS for offline synthetic adapter verification. No blocker status changed.
+- **Stage 4 report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-TIMESTAMP-EVIDENCE-CLOSURE-2026-12-16.md`, blob `6529f356d7009e8cba52ba531106352eb3150e8a`; green workflow `49746523657` SUCCESS. v1 unchanged; trust gates U; authorization NOT_EVALUATED.
+- **Next:** Stage 5 serialization/reconstruction and cross-version digest review; no runtime integration.
