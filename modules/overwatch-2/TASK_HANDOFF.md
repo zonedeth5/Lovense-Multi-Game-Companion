@@ -1690,3 +1690,30 @@ Implement the next single Overwatch 2 feature: deterministic local session-lifec
 
 ### Next feature
 Build a deterministic session-context snapshot API that combines the reducer's lifecycle and context into a versioned read-only snapshot, with stale/unknown semantics and no command output. Keep it offline-only and tests-first.
+
+## Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 5
+
+### Objective and review boundary
+- Complete the Stage 5 static adversarial review of the canonical Stage 4 typed envelope and its tests. No canonical adapter or canonical test changes were made in this review.
+- Stage 5 sign-in `SIGNIN-2026-12-16-OW2-SRC005-STAGE5-001` and shared-read receipt are recorded. Current branch evidence and issue-scoped blocker preflight were reconciled.
+- **Process deviation:** before the Stage 5 shared-read receipt/preflight was appended, this continuation had already committed a supplemental reference model and CI workflow. Both are preserved and explicitly noncanonical; they are not adapter acceptance evidence. This timing deviation is recorded in the sign-in register and pointer preflight.
+
+### Adversarial findings
+- **F1 OPEN:** no distinct global predicate schema or global predicate records; all component predicates T can still produce aggregate T without the five global dimensions.
+- **F2 OPEN:** result retains only aggregate eligibility and deduplicated evidence index; no atomic scope/predicate/state/evidence mapping for independent recomputation.
+- **F3 OPEN / CRITICAL:** policy and required inventory are caller-supplied. Matching version strings and set equality establish internal consistency, not policy authenticity, source authority, or inventory completeness. NOT_APPLICABLE can become T from caller-supplied reason plus CURRENT label without independently trusted applicability evidence.
+- **F4 STRUCTURAL CHECK PASS:** timezone-naive timestamp rejection is present and tested. Maximum evidence age/freshness policy remains undefined and deferred.
+- **F5 STRUCTURAL CHECK PASS:** UNKNOWN applicability accepts no reference or a typed reference; malformed non-typed reference is rejected and tested.
+- **F6 TARGETED TEST FIXED:** committed Stage 4 mutation test evaluates changed revision, purpose, component inventory, and evidence and compares actual digests; permutation invariance is tested.
+- **Stage 4 supplemental model:** 18/18 tests and py_compile passed in GitHub Actions run `49735253610`, job `153210696447`. This validates only the independent specification model. Its policy/trust dictionaries and N/A trust flag are caller-provided, so it does not close F3 or certify the canonical adapter.
+
+### Artifacts and disposition
+- Stage 5 review report: `research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`; exact fetchback verified.
+- Canonical adapter/test blobs remain `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`.
+- Supplemental model/workflow blobs: `fcb84ea0b52f3f29722997512e9c8f95cffddb79` / `2c1b538fc0f9669d7426c53354871a331b45169f`; run 49735253610 SUCCESS.
+- **Stage status:** REVIEW_COMPLETE; acceptance NOT_PASSED; F1/F2/F3 open; F4/F5 structural checks pass; F6 targeted test corrected. TASK-OW2-SRC-005-REMEDIATION-001 remains IN_PROGRESS; parent TASK-OW2-SRC-005 remains OPEN.
+- **Claim:** NO_NEW_CLAIM. OW2-KNOW-025 remains UNPROMOTED. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Safety:** no real/private assets, live game/provider/account/network, bridge, device, or actuation accessed; rights and permission remain UNKNOWN; runtime overhead NOT_MEASURED.
+
+### Next stage
+Stage 6 of 9 — dialectic synthesis: compare caller-supplied policy, embedded immutable baseline, host-resolved policy, and the user-selected hybrid; preserve unidentified trust-owner and inventory-producer dependencies. No implementation in Stage 6.
