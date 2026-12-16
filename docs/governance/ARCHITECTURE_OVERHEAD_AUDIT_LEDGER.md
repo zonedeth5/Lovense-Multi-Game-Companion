@@ -2117,3 +2117,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 
 - Effective turn: Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. The earlier 171/170 label collided with a concurrent Run 6 / Stage 7 global-cycle record; preserve it as historical metadata only.
 - No architecture finding or measurement status changes.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-008 — Stage 8 minimal test-architecture proposal
+
+- **Run/task:** Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- **Pipeline:** synthetic fixture JSON → replay validation/normalization → OFFLINE_ONLY / LOCAL_SIMULATION envelopes → pure event-ID comparator → deterministic JSON diff.
+- **Static finding:** retain the existing runtime pipeline and comparator function boundary. The proposed adaptation is test-only: a small strict-JSON fixture builder and minimal MR-1/MR-2/MR-4 relation tests alongside primary direct expected-output assertions. No runtime wrapper, cache, snapshot layer, service, dependency, process, middleware, queue, provider, bridge, device, or additional copy/hop.
+- **Complexity/cost:** test fixture generation and assertions scale with input size. No production runtime cost is implied. Test-suite duration, maintenance burden, CPU/memory, and incremental fault detection remain NOT_MEASURED.
+- **Risks:** duplicate assertions, common-mode relation defects, fixture helper masking invalid preconditions, maintenance growth.
+- **Evidence:** STATIC_REVIEW + DERIVATION; Stage 8 proposal report blob 836c240229cd7c5195f683656cb9f6127c4adb52. No tests, compile, CLI, CI, mutation probes, benchmark, or runtime executed.
+- **Disposition:** NO_RUNTIME_ARCHITECTURE_CHANGE; TEST_ARCHITECTURE_PROPOSAL_ONLY; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Next:** dedicated blocker-processing turn; keep execution and external-evidence gates.
