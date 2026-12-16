@@ -1326,3 +1326,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Measured overhead: NOT_MEASURED. No timing, memory, latency, or benchmark.
 - Limitations: No production schema exists yet; findings are reference-oracle coverage gaps, not runtime failures. Rights UNKNOWN / DEFERRED; no live systems used.
 - Next: Stage 6 dialectic synthesis of strict fail-closed versus permissive audit-only handling.
+
+## ARCH-AUDIT-2026-12-15-OW2-C105-T1 — Stage 6 typed eligibility synthesis
+
+- **Scope:** One feature, CANONICAL-FEATURE-IO-001; design-only dialectic synthesis.
+- **Static path:** raw evidence → audit record → feature-eligible record → train/eval-specific eligibility → algorithm adapter/result. Audit display path remains separate from model-facing path.
+- **Potential architecture benefit:** Avoids discarding useful partial observations while preventing their implicit use as model inputs. Separate typed interfaces reduce reliance on mutable eligibility flags.
+- **Potential overhead:** Additional record variants, transition validation, evidence references, and serialization/adapter checks. Runtime/memory/latency and authoring burden are NOT_MEASURED.
+- **No runtime hop added:** Proposed boundary is a type/API contract, not a new middleware service.
+- **Decision:** No optimization or implementation justified before Stage 7 certification and a representative schema/adapter plan. Keep a narrow feature-specific alternative if generic types create semantic loss.
+- **Evidence:** Static repository review + derivation. No code, tests, benchmark, or runtime measurement.
