@@ -673,3 +673,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence class:** STATIC_REVIEW + DERIVATION. Stage 2 targeted CI run 49744156353 is inherited external OBSERVATION, independently confirmed COMPLETED / SUCCESS through workflow metadata; its full raw green stdout was unavailable.
 - **Claim state:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; no adaptation promoted.
 - **Falsifier:** Add regression fixtures with reversed nested refs and tied identity fields/equal instants represented by different offsets; if returned records and digest remain invariant, close the corresponding finding.
+
+
+### Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — knowledge application record
+
+- **Disposition:** NO_NEW_CLAIM. Scope checked: current v2 adapter/test blobs, Stage 4 closure report, and dedicated CI job logs. No external literature source was ingested; no new scientific or empirical claim is asserted.
+- **Verified application:** the explicit timestamp grammar in v2 addresses the prior parser's permissive alternate-separator behavior within the synthetic adapter. The accepted profile is narrower than every string accepted by Python's datetime parser.
+- **Evidence class:** OBSERVATION (repository blobs and CI logs) + local parser probe; no live-game or external evidence.
+- **Limits:** no trusted clock, evidence truth, freshness, source-owner authority, rights, production, or authorization is established. No claim promotion.
