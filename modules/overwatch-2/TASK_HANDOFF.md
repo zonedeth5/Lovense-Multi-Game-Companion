@@ -1259,3 +1259,14 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Artifact:** `research/CANONICAL-FEATURE-IO-STAGE6-DIALECTIC-SYNTHESIS-2026-12-15.md`.
 - **Execution:** No code, tests, CI, benchmark, Colab, GPU, data ingestion, training, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Stage 7 claim certification; one bounded objective, no implementation.
+
+## Run 2 / Global Cycle 106 / Overwatch Module Cycle 105 / Turn 1 — CANONICAL-FEATURE-IO-001 Stage 7
+
+- **Turn-open receipt:** Constitution v1.3 PASS; atomic read map nine-stage and blocker/promotion overlays inspected; module governance v1.0 protected; agent instructions and operating standard fetched; task, checklist, footer, handoff, claim/adaptation ledgers, blocker register and atomic pointer reviewed.
+- **Preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001. BLK-003 RESOLVED; BLK-006 remains external-evidence gate; BLK-001/002 separate user-decision constraints; BLK-004/005 not relevant to static certification. PROCEED_WITH_LIMITS.
+- **Outcome:** OW2-KNOW-023 is certified for bounded design use only after narrowing; remains UNPROMOTED. The key invariant is enforced separation of audit retention from purpose-specific model-facing admission. Training/evaluation gates branch; eligibility can be revoked; transition history is append-only. Nominal types are an option, not a universal requirement.
+- **Claim accounting:** One existing claim assessed; NO_NEW_CLAIM.
+- **Adaptation:** ADAPT-OW2-028 remains PROPOSED; revised acceptance criteria include revocation and branch semantics.
+- **Artifact:** `research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md`.
+- **Execution:** No code, tests, CI, benchmark, Colab/GPU, data ingestion, training, or live game/provider/account/network/bridge/device operation. Rights UNKNOWN / DEFERRED.
+- **Next:** Stage 8 — smallest additive design adaptation; no implementation unless separately authorized by task gates.
