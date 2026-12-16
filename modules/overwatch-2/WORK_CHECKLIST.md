@@ -44,6 +44,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [x] OW2-FEAT-002.b Implement deterministic offline context snapshot/update reducer over OW2-FEAT-002.a projections; report per-field initialization/change/unchanged/unknown transitions, preserve provenance changes separately, and keep abstained inputs as no-ops. **SYNTHETICALLY CHECKED** — local focused tests 10/10 PASS; GitHub Actions run 49738823630: 35 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile PASS; no provider/live/bridge/device integration.
   - [ ] OW2-FEAT-002.c Implement deterministic offline context quality/eligibility classification; distinguish UNUSABLE, PARTIAL, and COMPLETE_UNVALIDATED; preserve UNKNOWN/INVALID_VALUE/PRESENT_UNVALIDATED and provenance; no vocabulary validation or inference. **IN_PROGRESS** — 8 focused local synthetic tests PASS; final GitHub Actions verification NOT_OBSERVED.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
+  - [ ] OW2-FEAT-003.a Implement offline normalized kill/assist/death candidate policy classifier; require explicit SELF_CONFIRMED recipient scope, exclude OTHER, abstain UNKNOWN, preserve LIVE_DISABLED, and emit no player identity. **IN_PROGRESS** — 12 focused local synthetic tests PASS; exact-commit GitHub Actions result pending.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
 - [ ] OW2-UI-001 Source status and degraded/unavailable states.
 - [ ] OW2-UI-002 User mapping controls, enable/disable, consent and emergency stop.
@@ -1030,3 +1031,12 @@ Pair-level acceptance is conjunctive:
 - **Scoped item:** OW2-FEAT-002.c appears 1 time(s), currently open; parent OW2-FEAT-002 exists and remains open.
 - **Result:** ISSUE_SCOPED_PASS; structural integrity only. No semantic feature completion or live validation is inferred.
 - **Handling:** no historical checklist rows or statuses changed by this audit.
+
+
+## OW2-FEAT-003.a evidence record — Run 3 / Global Cycle 114 / Turn 1
+
+| Item | Status | Evidence | Claim class | Result / limit |
+|---|---|---|---|---|
+| OW2-FEAT-003.a | IN_PROGRESS | 12 focused local synthetic tests PASS in reconstructed harness; GitHub Actions run 49742568283 observed IN_PROGRESS | SIMULATION + DERIVATION | Offline normalized candidate classifier for kill/assist/death; only SELF_CONFIRMED can be an offline candidate; OTHER excluded; UNKNOWN abstains; all outcomes LIVE_DISABLED. No GEP mapping, event-truth, publisher permission, live use, bridge, or device behavior claimed. |
+
+- Parent OW2-FEAT-003 remains open pending exact provider/source mapping, policy disposition, integration, and broader acceptance.
