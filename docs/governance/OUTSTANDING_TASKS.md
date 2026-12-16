@@ -2309,3 +2309,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim/adaptation:** OW2-KNOW-031 is a bounded DEFINITION + DERIVATION + STATIC_REVIEW claim, UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **No implementation or verification:** no source/test/schema/dependency/checklist acceptance changes; no tests, compile, CI, benchmark, or runtime executed. Historical 12/12 focused tests are not fresh evidence.
 - **Next:** Stage 4 test-only execution plan and runner/CI feasibility review. Keep source/test mutation gated on a later explicit stage authorization and an executable exact-revision verification path.
+
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 execution planning
+
+- **Status:** CLAIMED / STAGE_4_PLAN_COMPLETE / EXECUTION_BLOCKED / STAGE_5_NEXT.
+- **Stage 4 report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE4-TEST-EXECUTION-PLAN-2026-12-16.md; commit cd326835815a1c86ec6ebe539f0661a868bcc70b.
+- **Runner/CI assessment:** none of the five current Actions workflows targets modules/overwatch-2/poc/offline-replay/**; no workflow run was returned for Stage 3 final commit c5a1b310918491e1fdaca446021d78ded217bcbd; connected GitHub tools provide no arbitrary runner or workflow-dispatch operation; no local runner was available. The task-specific TEST_PLAN.md is absent.
+- **Execution plan:** proposed Python 3.12 unittest focused and combined suites, py_compile, and optional synthetic CLI smoke are recorded in the Stage 4 report. These are planned commands, not executed results.
+- **No implementation:** no source/test/workflow/schema/dependency/checklist acceptance changes; tests/compile/CLI/CI/benchmark NOT_RUN; historical focused 12/12 remains historical only.
+- **Stage 5 review trigger:** inspect direct-call event_id str-subclass acceptance vs JSON CLI input domain; challenge MR-1..MR-4 and exact serialization/sorting preconditions. No repair is authorized by the Stage 4 plan.
+- **Safety:** offline synthetic only; OW2-BLK-006 remains active for real/private/rights/truth/training/production/live claims; F8/F9 untouched.
