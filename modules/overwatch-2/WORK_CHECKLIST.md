@@ -54,6 +54,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 - [ ] OW2-TEST-001 Synthetic GEP event/info fixtures.
 - [ ] OW2-TEST-002 Schema validation and unknown-field compatibility tests.
 - [ ] OW2-TEST-003 Duplicate/out-of-order/stale/missing event tests.
+  - [ ] OW2-TEST-003.a Deterministic offline replay comparison for normalized synthetic Overwatch event envelopes. Acceptance: stable event_id-keyed added/removed/changed/unchanged results; reject duplicate IDs and malformed, wrong-game, or non-synthetic envelopes; stable JSON output; focused comparator plus replay/lifecycle regression tests; no provider, bridge, command, device, or live path. Queue: TASK-OW2-TEST-002-REPLAY-DIFF-001; pointer: OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001.
 - [ ] OW2-TEST-004 Provider unavailable, partial features, late startup and reconnect tests.
 - [ ] OW2-TEST-005 Privacy/redaction and no-raw-log tests.
 - [ ] OW2-TEST-006 Bridge rejection/authorization contract tests.
@@ -1684,3 +1685,13 @@ Pair-level acceptance is conjunctive:
 - **Mutation:** no acceptance checkbox changed. No source/test file changed during Stage 9.
 - **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE9-PERSISTENCE-ACCEPTANCE-2026-12-16.md`; report blob `02aa0ead358d2d84722a3ccd32929e134ccb9cc5`; creation commit `2167f7a316859ce19b76c49a9322441814b598e2`.
 - **Next bounded action:** Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh issue-pointer/blocker preflight and selection of one eligible non-blocked Overwatch 2 task.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C166-STAGE1-001
+
+- **Scope/method:** full active checklist tree from file start through the `Per-item record` boundary; stable checkbox IDs parsed as case-sensitive tokens; historical execution-log references excluded from the active tree.
+- **Task delta:** added one unchecked child `OW2-TEST-003.a` beneath existing unchecked parent `OW2-TEST-003`; mapped to `TASK-OW2-TEST-002-REPLAY-DIFF-001` and its existing atomic pointer. No existing checkbox was checked or unchecked.
+- **Counts:** {"top_level_rows":48,"nested_rows":29,"total_rows":77,"checked_top_level":12,"open_top_level":36,"checked_all":24,"open_all":53,"duplicate_ids":[],"orphan_children":[],"checked_parents_with_open_descendants":[]}.
+- **Disposition:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. The child has an existing parent; all active IDs are unique; no orphan child or checked parent with an open descendant. The audit does not establish test execution, implementation acceptance, rights, production readiness, or live authorization.
+- **Acceptance:** parent `OW2-TEST-003` remains open; child `OW2-TEST-003.a` remains unchecked pending later exact focused and combined regression evidence.
+- **Next:** Stage 2 of 9 — full-text research on deterministic event replay or differential testing; no code/tests during Stage 2.
