@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 5
   cycle: 147
   turn: "1"
-  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 partial isolated counterexample plus current test-only regression present; RED NOT_OBSERVED; repository suite NOT_RUN"
-  status: "RUN5_STAGE4_PARTIAL_WITH_LIMITS; ISOLATED_STR_SUBCLASS_SORT_COUNTEREXAMPLE_VERIFIED; OW2_KNOW_026_RECORDED_UNPROMOTED; TEST_ONLY_REGRESSION_PRESENT_RED_NOT_OBSERVED; SOURCE_UNCHANGED; REPOSITORY_TESTS_COMPILE_CI_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
+  current_step: "Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 test-first remediation verified; RED observed; v1/v2 suites and compile passed; F7 resolved for synthetic v2 scope"
+  status: "RUN5_STAGE4_VERIFIED_WITH_LIMITS; TDD_RED_OBSERVED; V1_40_V2_38_PASS; V1_V2_PY_COMPILE_PASS; F7_RESOLVED_FOR_SYNTHETIC_V2_SCOPE; NO_BENCHMARK; PARENT_REMEDIATION_OPEN; F8_F9_SEPARATE_OPEN; F3_EXTERNALLY_BLOCKED; TRUST_GATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,18 +29,18 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 4
-    current_stage_title: "Stage 4 — technical verification and test-first F7 boundary hardening; partial isolated result; exact repository execution blocked"
-    stage_status: "STAGE4_PARTIALLY_COMPLETE_WITH_LIMITS; ISOLATED_SYNTHETIC_COUNTEREXAMPLE_EXECUTED; TEST_ONLY_REGRESSION_PRESENT_RED_NOT_OBSERVED; PRODUCTION_SOURCE_UNCHANGED; REPOSITORY_MODULE_AND_SUITE_NOT_RUN; F7_OPEN; ACCEPTANCE_NOT_PASSED"
+    current_stage_title: "Stage 4 — F7 test-first boundary hardening verified by red-green repository CI; F7 resolved for synthetic v2 scope"
+    stage_status: "STAGE4_COMPLETE_WITH_LIMITS; TDD_RED_OBSERVED; V1_40_V2_38_PASS; V1_V2_COMPILE_PASS; F7_RESOLVED_FOR_SYNTHETIC_V2_SCOPE; PARENT_REMEDIATION_OPEN; F8_F9_OPEN; NO_BENCHMARK; F3_EXTERNALLY_BLOCKED"
     stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Continue Stage 4 — execute current test blob 57ebf72a5976c37596e9888ceb4dcac2519be377 focused RED in authorized repository environment; only after RED implement strict-string guard and run full suite/compile"
+    next_stage: 5
+    next_stage_title: "Stage 5 — adversarially review F7 implementation, validated comparator fields, and regression sufficiency; keep F8/F9 separate; no scope expansion without a falsifier"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; child transferred to Manual Integrated Coding Agent by prior explicit user authorization; Stage 4 partial; F7 open; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f untouched"
-    claim_status: "OW2-KNOW-026 VERIFIED_FOR_ISOLATED_COUNTEREXAMPLE_ONLY; OBSERVATION_PLUS_SIMULATION_PLUS_STATIC_REVIEW; UNPROMOTED; F7_ACCEPTANCE_NOT_PASSED"
-    claim_record: "OW2-KNOW-026; custom str subclass overriding __lt__ causes tuple sort permutation dependence; isolated Python reproduction only; repository tests NOT_RUN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; child transferred to Manual Integrated Coding Agent by prior explicit user authorization; Stage 4 F7 verified for synthetic v2 scope; parent TASK-OW2-SRC-005 and OW2-PAIR-001.e/.f remain open/untouched"
+    claim_status: "OW2-KNOW-026 remains limited to isolated comparator counterexample; UNPROMOTED; no new scientific claim; F7 synthetic v2 implementation/test verified"
+    claim_record: "OW2-KNOW-026; comparator counterexample was independently reproduced in isolation; strict built-in-str boundary now passes exact regression and v1/v2 CI; no scientific promotion"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -7950,3 +7950,74 @@ yaml_persistence_state_footer:
       CI: "NOT_RUN"
       acceptance: "NOT_PASSED"
     next_action: "Run current focused regression on exact branch revision in authorized environment; capture Python version, command, stdout/stderr, exit code. Do not edit production source until expected RED is observed."
+
+
+  run5_global_cycle147_stage4_ci_closeout:
+    owner: "Manual Integrated Coding Agent / MOD-OW2; user-authorized remediation-child transfer"
+    run: 5
+    global_cycle: 147
+    module_cycle: 146
+    turn: 1
+    task_id: "TASK-OW2-SRC-005-REMEDIATION-001"
+    stage: "4 of 9 — F7 technical verification and test-first boundary hardening"
+    status: "STAGE4_VERIFIED_WITH_LIMITS; F7_RESOLVED_FOR_SYNTHETIC_V2_SCOPE; PARENT_REMEDIATION_OPEN"
+    branch: "community-development"
+    branch_head_before_footer_update: "6e70a884e49ff0aa599d97ef4b832ddfd150597d"
+    artifacts:
+      report_path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-CI-VERIFICATION-2026-12-16.md"
+      report_blob: "68431f5ffd02159693c1bf75d6d4e8754f526c25"
+      source_path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
+      source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+      test_path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
+      test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+      implementation_commit: "643cc9472ff1a166d92aeb66b2477becbd393b9c"
+      test_first_red_commit: "95a24d2b031ce8c532751dedb4eb8614e41696d7"
+    test_first:
+      red_workflow_run: "49769002084"
+      red_job: "153322656082"
+      red_observed: "YES — exact regression failed with AssertionError: ValueError not raised; v1 compatibility tests passed"
+      implementation_change: "type(value) is str at shared _required_text validator; strict guard applied only after RED"
+    verification:
+      green_workflow_run: "49769116346"
+      green_job: "153323034941"
+      green_status: "SUCCESS"
+      v1_compatibility_tests: "40/40 PASS"
+      v2_contract_tests: "38/38 PASS including custom subclass rejection and canonical ordering test"
+      source_and_test_py_compile: "PASS"
+      independent_targeted_workflow_run: "49769116338"
+      independent_targeted_job: "153323034540"
+      independent_targeted_suite: "50-test combined v1/v2 step PASS"
+      independent_module_compile: "PASS"
+      exact_current_source_test_blobs_match_green_commit: true
+      later_commits_changed_source_or_test: false
+    disposition:
+      F7: "RESOLVED_FOR_SYNTHETIC_V2_SCOPE_WITH_LIMITS"
+      F8_F9: "SEPARATE_OPEN_FINDINGS; NOT_TOUCHED"
+      parent_TASK_OW2_SRC_005_REMEDIATION_001: "OPEN"
+      checklist: "UNCHANGED; 75 rows; 23 checked; 52 open; zero missing/duplicate/orphan IDs"
+      other_blockers: "UNCHANGED; no unrelated blocker closed"
+    limitations:
+      benchmark_runtime_memory_latency_cpu_io: "NOT_RUN_OR_MEASURED"
+      external_caller_str_subclass_compatibility: "NOT_ESTABLISHED"
+      policy_inventory_evidence_truth_subject_binding_rights_authorization: "UNKNOWN / NOT_EVALUATED"
+      production_live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+      scientific_claim: "NO_NEW_CLAIM"
+      promotion: "NONE"
+    continuity_records:
+      handoff_blob: "42b36e1e5422d3a7b30f298a8ba423f4105ea1c4"
+      outstanding_tasks_blob: "d84df73030c6e04eb6fb378b523116abf9da9850"
+      architecture_audit_blob: "fe3b10550dd348a75935fe682bafe46cde7c270f"
+      sign_in_register_blob: "ad70532dc7bb42b9fdcbd0bcf00f9585234cd9df"
+      checklist_blob: "a0c4098ccc1cfe0b59018c34926c903be1fb7cfc"
+      previous_footer_blob: "4255a2e1311181ab6413c8d59e241ee04979d7ce"
+    sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-RUN5-C147-T1-002; readback verified"
+    yaml_validation: "STRUCTURAL_SINGLE_ROOT_CHECK; independent YAML 1.2 parser NOT_RUN"
+    next_turn:
+      run: 5
+      global_cycle: 148
+      module_cycle: 147
+      turn: 1
+      stage: "5 of 9 — adversarial review"
+      task: "TASK-OW2-SRC-005-REMEDIATION-001"
+      action: "Adversarially review current F7 implementation, all validated text fields entering canonical sort keys, and regression sufficiency; keep F8/F9 separate; no new code unless a falsifier is demonstrated."
+      status: "STAGE4_CLOSED_WITH_LIMITS; STAGE5_READY; PARENT_REMEDIATION_OPEN"
