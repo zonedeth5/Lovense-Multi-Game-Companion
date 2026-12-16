@@ -54,3 +54,21 @@ python -m unittest discover -s features/tests -v
 ```
 
 The feature branch CI runs this suite together with the existing dataset-audit and provider-status parser regressions, then compiles the offline Python modules.
+
+
+## Match context projection
+
+`context_projection.py` projects the normalized `map`, `game_mode`,
+`game_type`, and `game_queue_type` fields from an offline envelope.
+
+- Missing or blank values remain `UNKNOWN`; non-string values become
+  `UNKNOWN` with `INVALID_VALUE` provenance.
+- Non-empty strings are preserved as `PRESENT_UNVALIDATED`. No catalog
+  validation, aliases, defaults, or inference are applied.
+- Every field carries its source adapter, source version (or `UNKNOWN`),
+  and evidence reference.
+- Wrong game, unsupported schema/source, unhealthy source, or non-offline
+  disposition abstains without emitting context.
+
+The field names are candidate normalized keys only. This component does not
+establish current Overwatch 2 retail GEP compatibility or live-use permission.
