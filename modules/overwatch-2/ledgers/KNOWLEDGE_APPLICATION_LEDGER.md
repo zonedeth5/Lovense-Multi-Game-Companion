@@ -926,3 +926,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Status:** OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted. ADAPT-OW2-033 remains proposed/unpromoted. F7 OPEN / ACCEPTANCE_NOT_PASSED; no source fix this turn.
 - **Limits:** no F8/F9, real/private data, live game/provider/account/network, bridge, device, or actuation. No production or empirical claim.
 - **Next:** minimal exact nested-type source guards in the approved v2 source file, retaining the exact status guard; then focused/v2/v1/compile verification on exact commit.
+
+
+### Run 6 / Global Cycle 159 / Stage 8 F7 nested-record correction and GREEN — NO_NEW_CLAIM
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001; F7 only.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM. This turn implements and verifies the already-certified OW2-KNOW-028 / ADAPT-OW2-033 design; no distinct scientific proposition is added.
+- **RED evidence:** corrected tests commit a565ce736937cbf728e1c3606b48efb165824383; Actions 49788334801/49788334770. v2 44 tests with four assertion failures and one stateful comparator error; v1 40/40 passed.
+- **Source correction:** exact nested concrete-type guards at PredicateInput, ComponentInput, and EnvelopeRequest boundaries; existing exact status guard retained. Commit e8ef7c111ad5a3bcd521116db2cfe1f994b675aa; source blob 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4.
+- **GREEN evidence:** Actions 49788477511/49788477599 exact to source-fix commit; v1 40/40, v2 44/44, combined targeted 56/56, compile passed. Raw logs inspected.
+- **Test-authoring correction:** commit 91ead71b5b3fcff96574688473af2e298bc96f1b did not discover tests placed after unittest.main(); corrected commit a565ce736937cbf728e1c3606b48efb165824383 is the RED evidence source.
+- **Status:** nested boundary/revalidation slice GREEN_VERIFIED. OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, UNPROMOTED. ADAPT-OW2-033 remains PROPOSED / NOT_PROMOTED. F7 overall OPEN pending permutation-invariance acceptance audit.
+- **Limits:** synthetic/offline CI only; no game, bridge, device, rights, real/private data, production, or live evidence. No promotion.
+- **Next:** audit exact tests for evidence/predicate/component permutation invariance and digest stability; add only missing test cases in approved test file.
