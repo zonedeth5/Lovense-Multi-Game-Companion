@@ -1590,3 +1590,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Additional pointer error:** a redundant Stage 8 pointer was created after Stage 8 was already complete. It is retained as a historical preflight note and marked superseded; the Stage 9 pointer remains controlling.
 - **Disposition:** parent TASK-OW2-SRC-005 remains OPEN; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED; BLK-006 remains active. No real asset or product integration.
 - **Next authorized action:** New Run / Stage 1 — prepare a bounded remediation acceptance plan using the current canonical blobs, distinguish F1/F2 still open from F3–F6 partially addressed by the unapproved continuation, and obtain fresh preflight before any further code modification.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1
+
+- **Priority:** P2 — active module capability/quality; child of TASK-OW2-SRC-005.
+- **Status:** CLAIMED / STAGE_1_PLAN_COMPLETE; no code changes.
+- **Owner:** Checklist Worker 03 / MOD-OW2.
+- **Pointer:** OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- **Plan:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE1-PLAN-2026-12-16.md`; commit `ba57010dee4a9b2dba3a44fb37fa6747eea6b599`.
+- **Bounded objective:** resolve F1 global predicate schema, F2 atomic result traceability, F3 policy/inventory trust boundary, F4 timezone validation, F5 UNKNOWN evidence-reference validation, and F6 non-vacuous substitution tests in the canonical adapter. Current branch has already addressed part of F3/F4/F5/F6; the plan records exact current blobs and remaining gaps.
+- **Stage 1 output:** plan, file map, exact test names, acceptance conditions, and preflight only. No adapter or test source modified in this run.
+- **Dependencies:** Stage 9 review complete; canonical current adapter/tests fetched; external host-owned policy/inventory trust source is not yet established.
+- **Safety:** synthetic-only. BLK-006 remains active for real/private assets, rights/evidence truth, training, empirical transfer, redistribution, production, and permission claims.
+- **Next:** Stage 2 of 9 — orthogonal concept research on trusted policy distribution/registry trust anchors and asset-inventory provenance; no cryptographic mechanism or trust root assumed.
