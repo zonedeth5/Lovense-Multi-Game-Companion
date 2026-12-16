@@ -1310,3 +1310,17 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** repository metadata/source reads and additive task registration only. No code, assets, datasets, private data, tests, CI, model inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation used.
 - **Architecture overhead:** static repository/governance path only; no production runtime path changed. Runtime, memory, latency, and resource overhead NOT_MEASURED.
 - **Next bounded action:** Stage 2 of 9 — inspect primary license/terms and privacy/retention statements for the exact sources already in `OW2-POC-RESEARCH-ASSET-INVENTORY.md`; record source-specific scope and falsifiers, with no downloads or inference.
+
+
+## Run 3 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1 — TASK-OW2-FEAT-SESSION-001
+
+- **User direction:** Stop the licensing/source-investigation task and work on Overwatch module features. TASK-OW2-SRC-005 claim released to READY; no existing source/research history deleted.
+- **Selected feature:** `OW2-FEAT-001` — match/session lifecycle. Bounded implementation ID: `TASK-OW2-FEAT-SESSION-001`.
+- **Purpose:** provide a reliable, deterministic module-local match state projection for normalized match start/end events; this is a prerequisite for later user-visible session status, not a live provider integration.
+- **Current architecture:** `EVENT_ENVELOPE_DRAFT.md` defines `match.started`/`match.ended`, stable event identity, optional source sequence and explicit source/policy status. The implementation consumes this normalized boundary only.
+- **Chosen implementation:** pure Python reducer with immutable state; exact event-ID deduplication; fail-closed handling for orphan ends, overlapping starts, and mismatched/ambiguous match IDs; explicit transition disposition and issue reason. No time ordering inferred from absent source sequence; no match identity invented.
+- **Feature boundary:** offline synthetic input only; no Overwolf subscription, network, account, process, local media, Lovense bridge, device transport, or actuation.
+- **Preflight:** `OW2-PTR-TASK-OW2-FEAT-SESSION-001`; six blocker rows reviewed. BLK-001/002/003/004/005 NOT_RELEVANT; BLK-006 remains external-evidence gate but does not block synthetic deterministic state logic. Decision PROCEED_WITH_LIMITS.
+- **TDD:** RED test for the first observable reducer behavior will be committed and executed before implementation. All source and tests will be fetched back after GitHub commits.
+- **Checklist:** OW2-FEAT-001 remains unchecked until its complete acceptance gate passes. No production integration or feature acceptance claimed.
+- **Next bounded action:** create and run the failing offline unit tests for match start/end projection, duplicate suppression, and conflicting identity before writing production code.
