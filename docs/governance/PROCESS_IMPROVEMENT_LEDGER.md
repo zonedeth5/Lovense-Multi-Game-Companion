@@ -695,3 +695,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. The exact-revision RED/GREEN CI sequence is correct execution of the already-required TDD workflow; one instance does not establish a reusable process-quality or efficiency gain.
 - **Evidence:** Stage 4 F7 verification report blob a413d27730c92f86c548b71bfa6753e645f6068d; test-only RED commit 95a24d2b031ce8c532751dedb4eb8614e41696d7; source-fix commit 643cc9472ff1a166d92aeb66b2477becbd393b9c; successful targeted Actions runs 49769116338 and 49769116346.
 - **Measurement:** test rework, defect recurrence, review latency, CI time/cost, context savings, and process-quality delta NOT_MEASURED. Existing process-improvement candidate PI-2026-12-16-OW2-010 remains unchanged and unpromoted.
+
+
+### Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — bounded process-improvement screen
+
+- Disposition: NO_NEW_PROCESS_ADAPTATION. The comparison of exact-type validation, canonicalization, and sort-only projection is a product-contract design decision, not demonstrated reusable agent-workflow improvement.
+- Existing candidate PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- Measurement: synthesis latency, implementation rework, defect recurrence, duplicate-write rate, context/compute savings, and process-quality delta NOT_MEASURED. No process efficiency or quality gain claimed.
