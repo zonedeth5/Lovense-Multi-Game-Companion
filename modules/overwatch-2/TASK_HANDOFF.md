@@ -2732,3 +2732,8 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **No implementation:** no code, media, dataset, schema, worker, queue, chunking, dependency, test, compile, CI or benchmark changes/execution. No branch/fork/merge/vote. No canonical architecture change.
 - **Evidence:** EXTERNAL documentation + STATIC_REVIEW only. Rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE. No throughput or storage claims.
 - **Next:** Run 7 / Global Cycle 176 / Overwatch Module Cycle 175 / Turn 1 — inspect the next three candidate repositories specifically for authorized download acceleration, resumable/concurrent transfer, metadata-first scheduling or fast clip extraction. Do not add unrelated annotation/model concepts.
+
+
+### Stage 3 report branch-placement correction
+
+The report was initially created through the GitHub contents API without an explicit branch parameter, so the first report commit `758f8fcc7613a0c3fa89c67989aa2504fd77f192` landed on the repository default branch (`main`). The artifact was not deleted or rewritten. The identical report was then created explicitly on the intended `community-development` branch at commit `e0edb1d948f83c672dad8ea67809aeef9f517eee`; fetchback on `community-development` confirmed report blob `e3ea0a5f34370b9af7639e66abe6d676df6dc718` and its three-repository findings. Use the community-development copy as the task's canonical working artifact. The main-branch copy is an unintended additive duplicate and remains preserved; no history rewrite or deletion was performed.
