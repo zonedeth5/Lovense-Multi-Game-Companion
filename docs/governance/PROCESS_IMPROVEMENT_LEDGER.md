@@ -709,3 +709,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 7 certified an existing bounded claim; it did not test a reusable process change or demonstrate a workflow efficiency/quality gain.
 - **Preservation:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED. No new PI record or promotion.
 - **Measurement:** duplicate-write rate, claim-review latency, certification rework, context/compute savings, and process-quality delta NOT_MEASURED.
+
+
+### Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The authorization-scope check is required governance, not a demonstrated new workflow improvement.
+- **Preservation:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** approval latency, scope ambiguity recurrence, implementation rework, duplicate-write rate, context/compute savings, and process-quality delta NOT_MEASURED.
