@@ -1859,3 +1859,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture conclusion:** strict boundary avoids arbitrary caller comparison behavior reaching the sort key. The existing tuple ordering remains the one productionless/synthetic adapter ordering rule. Cross-language collation/Unicode normalization and wider runtime compatibility remain unspecified.
 - **Measured overhead:** test durations are CI observations only, not a performance benchmark. Runtime, memory, CPU, I/O, latency, and production impact NOT_MEASURED.
 - **Disposition:** Stage 4 F7 technical verification COMPLETE_WITH_LIMITS; parent task remains OPEN pending Stage 5 adversarial review and later stages. No F8/F9 work, no production or live-use inference, no process adaptation or promotion. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+
+
+## Run 5 / Global Cycle 147 / Stage 4 F7 implementation and CI audit
+
+- **Correction to earlier Stage 4 audit statements:** earlier sections reported no source/test change and no repository test/CI execution. Those statements describe the state before subsequent commits and are superseded by this closeout.
+- **Minimal implementation:** exactly one validator guard changed in `eligibility_envelope_v2.py`: `isinstance(value, str)` became `type(value) is str`, and the error text now identifies built-in `str`. No new layer, library, dependency, sorting algorithm, network call, or runtime component was introduced.
+- **Contract regression:** constructor-level test `test_component_id_rejects_str_subclasses_with_custom_ordering` rejects a comparison-overriding `str` subclass as a component ID. The shared validator is used for required key text fields.
+- **Observed RED:** run `49769002084` on commit `95a24d2b031ce8c532751dedb4eb8614e41696d7`; failure was exactly `AssertionError: ValueError not raised`, after v1 compatibility tests passed.
+- **Observed GREEN:** run `49769116346` on implementation commit `643cc9472ff1a166d92aeb66b2477becbd393b9c`: v1 40 tests passed; v2 38 tests passed; source/test `py_compile` passed. Independent run `49769116338` also passed its 50-test combined step and module compile.
+- **Exact branch content:** current source blob `c71dc36ed431f707ed11b880d68f2739fe856cc7`; current test blob `57ebf72a5976c37596e9888ceb4dcac2519be377`. Both equal the successful commit content. Governance-only commits followed.
+- **Architecture disposition:** smallest single-point boundary repair confirmed for the synthetic v2 typed-input contract; Stage 4 F7 resolved within that scope. No additional component or dependency is justified.
+- **Unmeasured:** runtime latency, memory, CPU, I/O, benchmark behavior, and broader compatibility with undocumented callers using `str` subclasses.
+- **Excluded:** v1 files unchanged; F8/F9 excluded; F3 external trust/authority gates unchanged; no production/real-data/live-game/provider/account/network/bridge/device/actuation conclusions.
+- **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE4-F7-CI-VERIFICATION-2026-12-16.md`, blob `68431f5ffd02159693c1bf75d6d4e8754f526c25`.
+- **Next:** Stage 5 adversarial review limited to F7 implementation, validated comparator fields, and regression coverage. No new architecture proposal absent a falsifying case.
