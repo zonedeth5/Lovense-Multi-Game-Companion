@@ -1633,3 +1633,16 @@ Pair-level acceptance is conjunctive:
 - Acceptance: GREEN NOT_RUN / NOT_VERIFIED; fix-commit Actions lookup returned no runs twice. F7 remains OPEN / ACCEPTANCE_NOT_PASSED. Do not mark checkbox complete.
 - Boundaries: F8/F9 excluded; no real data, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; BLK-006 unchanged.
 - Next: poll exact fix commit Actions; require regression, full v2, v1 compatibility and compile to pass before closing F7.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN6-C159-STAGE8-001
+
+- **Run / cycle / turn:** Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-record RED.
+- **Scope:** active structural checklist tree only, lines 7–108 before the per-item record section; historical per-item records, execution logs, and prior audit narratives excluded.
+- **Exact source blob audited:** 1603fbaa29de2f3d5cf48fe103c73d82cb83fd97.
+- **Counts:** 48 active structural rows; 12 checked; 36 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Prior-audit reconciliation:** the preceding C157 audit recorded 76/24/52 against source blob cc626aab3371a7a2ba2e81d8421f34005e51d592. That count does not reproduce against the current active-tree source blob 1603fbaa29de2f3d5cf48fe103c73d82cb83fd97 and exact lines 7–108. Preserve the historical result as a prior revision; this audit is authoritative for the current blob. No attempt was made to rewrite prior audit history.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This does not establish F7 acceptance or module completion.
+- **Mutation:** no task checkbox changed. F7 remains OPEN / ACCEPTANCE_NOT_PASSED; F8/F9 remain excluded.
+- **Next bounded action:** Run 6 / Global Cycle 160 / Overwatch Module Cycle 159 / Turn 1 — implement the minimal exact concrete nested-type guards in the approved F7 v2 source file, preserving the existing exact status guard; then run focused, full v2, v1 compatibility, and compile verification on exact revisions.
