@@ -651,3 +651,12 @@ No adaptation records created by this file initialization. Existing research cla
 - **Evidence:** DERIVATION + STATIC_REVIEW. Stage 6 synthesis only; NOT_IMPLEMENTED / NOT_TESTED.
 - **Risk/policy:** offline synthetic only; no change to bridge, consent, target, intensity, duration, cooldown, queue, emergency-stop, privacy, or live-use gates.
 - **Promotion:** NOT_APPLICABLE to an adaptation record; source claim OW2-KNOW-028 remains unpromoted.
+
+
+### ADAPT-OW2-032 — Addendum: close nested-record subclass re-read bypass
+
+- Source claim: OW2-KNOW-027 / GK-009.
+- Additional static/synthetic finding: Checking EvidenceReference.status with exact built-in-string validation does not by itself close the object boundary if caller-supplied nested dataclass subclasses remain accepted through isinstance. A stateful __getattribute__ subclass can return a built-in string during validation and a comparison-overriding subclass on a later sort-key read; an isolated analogous Python model reproduced this pattern.
+- Proposed adaptation: In the offline v2 adapter, either (A) require exact concrete nested types (EvidenceReference, PredicateInput, ComponentInput) and exact built-in strings for every sort-key field, or (B) construct an immutable exact-type internal snapshot from validated scalar values and never re-read caller-owned objects during evaluation/sorting. Compare the minimal exact-type boundary with snapshotting in Stage 6; do not silently coerce caller values.
+- Acceptance: Direct custom-status subclass rejected; nested stateful subclass rejected or rendered inert by snapshot; constructor and evaluator-boundary revalidation tests; permutation invariance across evidence and returned-record collections; v1 compatibility unchanged; exact-revision RED then GREEN v2/v1 suites and compilation.
+- Status: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Synthetic analogue only; no runtime/performance or live-use conclusion.
