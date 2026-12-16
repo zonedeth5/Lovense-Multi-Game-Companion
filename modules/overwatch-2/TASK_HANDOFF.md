@@ -2288,3 +2288,16 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Architecture:** no new service, dependency, sorting layer or middleware. Snapshot-copy cost and all runtime/resource overhead remain NOT_MEASURED.
 - **Limits:** F7 remains open pending Stage 7 certification and later authorized test-first implementation. F8/F9 remain excluded; trust gates UNKNOWN, authorization NOT_EVALUATED, rights UNKNOWN / DEFERRED; no live operations.
 - **Next:** Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028, including both comparator counterexamples and the threat-model limits. No implementation in Stage 7.
+
+## Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 F7 claim certification
+
+- **Task/claim:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-KNOW-028; owner remains Manual Integrated Coding Agent under the existing user-authorized remediation-child transfer. Parent TASK-OW2-SRC-005 and unrelated OW2-PAIR-001.e/.f ownership remain untouched.
+- **Stage result:** COMPLETE_WITH_LIMITS — certified as a bounded design derivation; not implemented, not tested, not promoted. F7 remains OPEN / ACCEPTANCE_NOT_PASSED; parent remediation OPEN.
+- **Report:** `research/OW2-SRC-005-REMEDIATION-STAGE7-F7-CLAIM-CERTIFICATION-2026-12-16.md`; blob `5bd635f4db925e9178d06f38dc3ea0c5568af85e`; commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`.
+- **Certified scope:** canonical comparator-domain invariant in the synthetic Python v2 adapter. Covers direct status-string subclass admission and nested record subclass/stateful attribute-read divergence. Exact concrete nested types plus exact built-in comparator scalars are the minimal design under the current no-subclass-compatibility assumption; immutable validated snapshot is the stronger alternative if hostile same-process mutation/concurrency or subclass compatibility is in scope.
+- **Evidence:** DERIVATION + STATIC_REVIEW; Stage 5 analogue separately SIMULATION. No empirical/external evidence asserted. Source/test unchanged at c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- **Promotion:** none; promoted ledger unchanged. ADAPT-OW2-032/033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Execution:** no source/test mutation, repository tests, compile, CI, benchmark, or runtime in Stage 7. F8/F9 untouched.
+- **Blockers:** BLK-001/003 resolved; BLK-002 decision/performance component open; BLK-004 evidence pending; BLK-005 matching-oracle execution NOT_RUN_OR_NOT_RECORDED; BLK-006 external evidence/rights/production/live gate. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
+- **Process deviation:** Constitution was fetched first, but mandatory sign-in-before-substantive-reads was missed at turn opening. Late sign-in `SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C151-T1-001` was appended before Stage 7 artifact mutations; deviation preserved.
+- **Next:** Stage 8 architecture adaptation for F7 only, tests-first and exact-revision. Cover status subclass, post-construction mutation, nested-record subclass admission at each boundary, revalidation, ordinary values, permutation invariance, existing component-ID regression, v2/v1 suites and compilation. Do not touch F8/F9; stop if scope/authorization is insufficient.
