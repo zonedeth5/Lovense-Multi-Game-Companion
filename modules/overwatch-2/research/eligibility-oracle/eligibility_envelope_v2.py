@@ -186,6 +186,20 @@ def _evidence_payload(ref):
     }
 
 
+def _canonical_evidence_payloads(references):
+    ordered = sorted(
+        references,
+        key=lambda ref: (
+            ref.evidence_id,
+            ref.source_id,
+            ref.source_revision,
+            ref.observed_at,
+            ref.status,
+        ),
+    )
+    return [_evidence_payload(ref) for ref in ordered]
+
+
 def _canonical_payload(request, evaluations):
     return {
         "asset_id": request.asset_id,
@@ -198,7 +212,7 @@ def _canonical_payload(request, evaluations):
                 "input_state": p.state,
                 "applicability": p.applicability,
                 "not_applicable_reason": p.not_applicable_reason,
-                "evidence_references": [_evidence_payload(r) for r in p.evidence_references],
+                "evidence_references": _canonical_evidence_payloads(p.evidence_references),
             }
             for p in sorted(request.global_predicates, key=lambda x: x.predicate_name)
         ],
@@ -211,7 +225,7 @@ def _canonical_payload(request, evaluations):
                         "input_state": p.state,
                         "applicability": p.applicability,
                         "not_applicable_reason": p.not_applicable_reason,
-                        "evidence_references": [_evidence_payload(r) for r in p.evidence_references],
+                        "evidence_references": _canonical_evidence_payloads(p.evidence_references),
                     }
                     for p in sorted(c.predicates, key=lambda x: x.predicate_name)
                 ],
@@ -226,7 +240,7 @@ def _canonical_payload(request, evaluations):
                 "state": e.state,
                 "applicability": e.applicability,
                 "not_applicable_reason": e.not_applicable_reason,
-                "evidence_references": [_evidence_payload(r) for r in e.evidence_references],
+                "evidence_references": _canonical_evidence_payloads(e.evidence_references),
             }
             for e in sorted(
                 evaluations,
