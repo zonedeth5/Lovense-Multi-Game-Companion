@@ -1767,3 +1767,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Compatibility:** v1 primitive, tests, adapter, and tests blobs are unchanged against pre-implementation commit `b9c3b222d7114d51e7308befebb8231c6282dc60`; actual v1 regression suite remains NOT_RUN.
 - **Status:** STAGE_8_V2_IMPLEMENTATION_IN_PROGRESS; F1/F2 SYNTHETIC_CLOSURE_CANDIDATE_PENDING_COMPATIBILITY_AND_ACCEPTANCE_AUDIT; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 remains OPEN.
 - **Next:** run `python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope` in the eligibility-oracle directory; record exact output and then complete Stage 8 acceptance audit.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — Stage 8 compatibility regression
+
+- Bounded action: extend the eligibility CI job to run v1 primitive + typed-envelope regression tests, v2 contract tests, and compile all six source/test modules.
+- Workflow: `.github/workflows/ow2-eligibility-envelope-v2.yml`; commit `4f14da064aea6561f4496cbc138b0807819a5b03`; exact fetchback verified.
+- CI: GitHub Actions run `49741151936`, job `153229896710`, SUCCESS. v1 40/40, v2 11/11, six-module py_compile SUCCESS. Raw output: `modules/overwatch-2/research/ci-results/OW2-SRC-005-STAGE8-V1-COMPATIBILITY-CI-2026-12-16.md`, commit `2dd4d30b180dec37eec1729d3967e8d555da4136`.
+- v1 implementation/tests were not edited. Stage 8 remains IN_PROGRESS pending acceptance matrix; F1/F2 synthetic closure candidates; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN. No new scientific claim or promotion.
+- Next: complete Stage 8 acceptance matrix against approved plan; then Stage 9 adversarial review.
