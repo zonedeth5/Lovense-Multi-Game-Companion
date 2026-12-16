@@ -8,6 +8,10 @@ from fractions import Fraction
 from itertools import combinations
 import unittest
 
+MAX_PREDICTION_NODES = 6
+MAX_TRUTH_NODES = 6
+
+
 from matching_graph_input_boundary import (
     MatchingGraphValidationError,
     NormalizedMatchingGraph,
@@ -40,6 +44,18 @@ def admissible_edges(predictions, truths, tau, pred_partitions=None, truth_parti
 
 def all_matchings(edges, prediction_count, truth_count):
     """Enumerate every one-to-one matching, including the empty matching."""
+    if prediction_count > MAX_PREDICTION_NODES:
+        raise MatchingGraphValidationError(
+            "GRAPH_SIZE_LIMIT_EXCEEDED",
+            "predictions",
+            f"prediction vertex count exceeds the synthetic oracle cap of {MAX_PREDICTION_NODES}",
+        )
+    if truth_count > MAX_TRUTH_NODES:
+        raise MatchingGraphValidationError(
+            "GRAPH_SIZE_LIMIT_EXCEEDED",
+            "truths",
+            f"truth vertex count exceeds the synthetic oracle cap of {MAX_TRUTH_NODES}",
+        )
     output = []
 
     def visit(pred_index, used_truths, selected):
@@ -133,11 +149,6 @@ class MatchingObjectiveFixtures(unittest.TestCase):
         for matching in all_matchings(edges, len(predictions), len(truths)):
             self.assertEqual(len({i for i, _ in matching}), len(matching))
             self.assertEqual(len({j for _, j in matching}), len(matching))
-
-
-
-MAX_PREDICTION_NODES = 6
-MAX_TRUTH_NODES = 6
 
 
 @dataclass(frozen=True)
