@@ -1460,3 +1460,13 @@ Pair-level acceptance is conjunctive:
 - **Disposition:** Stage 4 COMPLETE_WITH_LIMITS for F7 comparator-domain hardening; no acceptance checkbox toggled. Parent remediation remains OPEN; F8/F9 remain separate; no rights, production, or live-use conclusion.
 - **Structural checklist snapshot:** 75 active rows; 23 checked; 52 open; zero missing/duplicate/orphan IDs in the latest structural audit. This entry does not change those counts.
 - **Next:** Stage 5 adversarial review of the F7 hardening only.
+
+
+## Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 4 recursive checklist audit
+
+- **Method:** Re-read active checkbox tree from Tier 1 through Per-item record; extracted stable IDs with case-preserving [A-Za-z0-9._-]; checked duplicate IDs, dotted-child parent existence, and checked parents with open descendants. Historical execution records excluded.
+- **Counts:** 75 active rows; 23 checked; 52 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness, rights, permission, or module acceptance.
+- **Mutation:** no checkbox state changed. Stage 4 F7 verification evidence appended above; parent remediation remains OPEN and F8/F9 remain separate.
+- **Next:** Stage 5 adversarial review of the F7 hardening only.
