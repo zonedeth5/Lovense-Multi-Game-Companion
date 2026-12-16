@@ -10216,3 +10216,127 @@ manual_turn_run6_global_cycle_169_ow2_stage5:
     turn: 1
     stage: "6 of 9"
     action: "Reconcile the proposed strict JSON-safe input domain with existing feature acceptance and prioritize the minimal useful test set; preserve runner blocker and make no source/test changes."
+
+
+run6_stage5_compliance:
+  run: 6
+  global_cycle: 169
+  module_cycle: 168
+  turn: 1
+  stage: "5 of 9 — adversarial review of replay-diff metamorphic contracts"
+  task: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a"
+  opening_head: "68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md"
+    commit: "8dcc427b58c12a1c498e2fea03b85dae765bf5ea"
+    blob: "2a0cfd0a824aeb0435ccc61254f5434808199b14"
+    fetched_back: true
+  reviewed_sources:
+    comparator_blob: "5ceee9033973ed8f0cb54c231999e13dea294d27"
+    focused_test_blob: "6658e19af610c31c38ab006488430dacaff17606"
+    stage3_report_blob: "a760c37e47e639df870fe11cd5dbe69e529a669b"
+    stage4_report_blob: "a9fa9d11f4e870d4263c313e8fe99e59224cbc32"
+  formal_result:
+    MR1_identity: "VALID_ON_RESTRICTED_JSON_SAFE_DOMAIN; NONEMPTY_CASE_NOT_COVERED"
+    MR2_direction_reversal: "VALID; HIGHEST_PRIORITY_NEW_TEST"
+    MR3_shared_disjoint_extension: "VALID_WITH_STRICT_DISJOINTNESS; LOWER_PRIORITY"
+    MR4_field_mutation: "VALID_IF_SERIALIZATION_DISTINCT_AND_FIELD_VALUE_VALID; STRENGTHEN_SNAPSHOTS_AND_SEQUENCE_CASE"
+    array_order: "EXISTING_TEST; DISTINCT_FROM_SEQUENCE_MUTATION"
+  accepted_domain:
+    current_python_api: "UNDER_SPECIFIED; isinstance(list/dict/str) admits subclasses; payload validation shallow"
+    proposed_contract: "EXACT_BUILTINS; RECURSIVE_JSON_SAFE_TREE; STRING_KEYS; FINITE_FLOATS; NO_CYCLES_OR_CUSTOM_OBJECTS; UNIQUE_IDS; STABLE_INPUTS"
+    strict_json_parser: "NaN/Infinity require explicit rejection; not currently enforced"
+    normalization: "EVENT_IDS_OPAQUE_EXACT_STRINGS; NO_CASEFOLD_OR_UNICODE_NORMALIZATION"
+    status: "PROPOSAL_ONLY; NOT_IMPLEMENTED"
+  claim:
+    id: "OW2-KNOW-032"
+    evidence: "DERIVATION + STATIC_REVIEW"
+    status: "UNPROMOTED / NOT_TESTED"
+  adaptation:
+    id: "ADAPT-OW2-035"
+    status: "PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  runner:
+    matching_workflow: "NONE_FOUND"
+    authorized_runner: "NOT_AVAILABLE"
+    execution_gate: "BLOCKED"
+  verification:
+    dynamic_reproduction: "NOT_RUN"
+    tests_compile_cli_ci_benchmark_runtime: "NOT_RUN"
+    source_test_schema_dependency_workflow_checklist_acceptance_changes: "NONE"
+    historical_focused_tests: "12/12 REPORTED HISTORICALLY; NOT_RERUN"
+  architecture:
+    runtime_components_added: "NONE"
+    runtime_and_test_maintenance_overhead: "NOT_MEASURED"
+    disposition: "NO_ARCHITECTURE_CHANGE"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+    real_private_assets_game_provider_account_network_process_bridge_device_actuation: "NOT_ACCESSED"
+  artifacts:
+    knowledge_ledger_blob: "ac7e9279805b0ba44e491058c5c5e04e3336325f"
+    adaptation_ledger_blob: "99ce77fd8a3cf0146f52e19f922d6f232642949b"
+    pointer_registry_blob: "21d9f676eb20b7ea5fd3839dc57b2bb8e9700f55"
+    handoff_blob: "dda8f57168bbcd003e0922b5e4748f30f3aea93c"
+    queue_blob: "83ac28fefd7500d090d042be4fc19a6cce9f9044"
+    architecture_audit_blob: "29000ae1c1f9716631174ee97f65004c85846288"
+    sign_in_register_blob: "ef74369e3963a0c20f6b4bfe3f7ed94db58c0b07"
+  status: "STAGE5_COMPLETE_WITH_DOMAIN_LIMITS; EXECUTION_BLOCKED; NO_IMPLEMENTATION"
+  next_turn:
+    run: 6
+    global_cycle: 170
+    module_cycle: 169
+    turn: 1
+    stage: "6 of 9"
+    action: "Synthesize contract scope and minimal test value; decide whether strict JSON-safe validation belongs in this feature or a separate task; preserve runner blocker and make no code/test changes."
+
+manual_turn_run6_global_cycle_169_ow2_stage5:
+  run: 6
+  global_cycle: 169
+  module: "Overwatch 2"
+  module_cycle: 168
+  turn: 1
+  stage: "5 of 9 — adversarial review of replay-diff metamorphic contracts"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C169-STAGE5-001"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md"
+    commit: "8dcc427b58c12a1c498e2fea03b85dae765bf5ea"
+    blob: "2a0cfd0a824aeb0435ccc61254f5434808199b14"
+  evidence:
+    class: "DERIVATION + STATIC_REVIEW"
+    dynamic_reproduction: "NOT_RUN"
+    tests_compile_cli_ci_benchmark_runtime: "NOT_RUN"
+    no_code_or_test_changes: true
+  claim:
+    new_claim: "OW2-KNOW-032; UNPROMOTED / NOT_TESTED"
+    adaptation: "ADAPT-OW2-035; PROPOSED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  runner:
+    status: "BLOCKED; NO_AUTHORIZED_RUNNER_OR_MATCHING_WORKFLOW"
+  checklist:
+    OW2_TEST_003_a: "UNCHECKED; acceptance not passed"
+  architecture:
+    change: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    offline_synthetic_only: true
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 170
+    module_cycle: 169
+    turn: 1
+    stage: "6 of 9"
+    action: "Synthesize strict JSON-domain contract scope and minimal tests; no source/test edits while runner remains blocked."
