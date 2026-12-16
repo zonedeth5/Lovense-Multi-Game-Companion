@@ -2560,3 +2560,20 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Process:** NO_NEW_PROCESS_ADAPTATION. Architecture-overhead audit is static only: fixture validation/replay → normalized synthetic envelopes → deterministic event-ID comparator; lifecycle reducer is a separate regression path. No new service/dependency/provider/bridge/device hop. Runtime latency, memory, CPU, allocation and I/O NOT_MEASURED.
 - **Safety:** local synthetic data only; no real/private data, training, live game/provider/account/network/process, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED.
 - **Next:** Stage 2 of 9 — inspect one relevant complete full-text paper/technical source on deterministic event replay or differential testing; record exact provenance, methods, assumptions, limitations, counterevidence, falsifiers and narrow applicability. No code or tests in Stage 2.
+
+## Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 2 full-text research
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); `SIGNIN-2026-12-16-OW2-MANUAL-C166-STAGE2-001`; not scheduled Worker 03.
+- **Task:** `TASK-OW2-TEST-002-REPLAY-DIFF-001` / `OW2-TEST-003.a`; one bounded offline synthetic replay-diff feature.
+- **Stage 2 report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`; commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
+- **Full-text source:** OW2-SRC-080 — Chen et al. (2019), “A metamorphic testing approach for event sequences,” PLOS ONE 14(2):e0212476, DOI 10.1371/journal.pone.0212476. Peer-reviewed publisher full text inspected through methods, all three case studies/results, discussion, limitations, validity threats and conclusion.
+- **Source register:** blob `e473b88b5a7fc6270a097c1107eb52786b02e008`; OW2-SRC-080 appended and fetched back.
+- **Knowledge ledger:** OW2-KNOW-030 appended as a bounded EXTERNAL observation, UNPROMOTED; blob `4ff40cb029853a123c0707369646ad880864fb2e`.
+- **Adaptation ledger:** ADAPT-OW2-035 proposed for identity, direction-reversal, shared-disjoint-extension and field-mutation metamorphic tests; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED; blob `c3517906b5e5889b4add19e6ef52bb67ab2dc7aa`.
+- **Pointer receipt:** Stage 2 research preflight appended; blob `922e3de08090d83c20c8561864246bf0dc6e0432`.
+- **Research finding:** metamorphic relations can supplement direct expected-output tests for event-sequence systems, but relation effectiveness varies; richer/varied relations often improve detection in the paper's case studies, while some permutation/addition relations miss off-by-one faults. No percentages or efficacy claims transfer to this comparator.
+- **Candidate transfer:** formalize identity, direction-reversal, shared-disjoint-extension, and field-mutation relations. Distinguish JSON-array permutation from semantic sequence-number changes. Existing direct classification and array-order permutation tests remain useful; no demonstrated defect is asserted.
+- **No code/test changes:** comparator, tests, replay producer and lifecycle reducer blobs unchanged; no tests, compile, CI or benchmark run in Stage 2.
+- **Claim/process:** one external claim ingested; adaptation remains proposed; no claim promotion; no new process adaptation. Runtime overhead NOT_MEASURED.
+- **Safety:** offline synthetic only; OW2-BLK-006 active for rights/real-data/live gates; no F8/F9, real/private assets, training, game/provider/account/network, bridge/device/actuation.
+- **Next:** Stage 3 formal decomposition of candidate relations, exact preconditions, expected output transformations, counterexamples and falsifiers; no implementation or test edits until the plan is explicit.
