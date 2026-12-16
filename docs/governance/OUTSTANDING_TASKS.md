@@ -1714,3 +1714,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Limits:** no canonical adapter change, no production integration, no real/private assets, no live game/provider/account/network/bridge/device/actuation. Rights and authority remain UNKNOWN. Runtime overhead NOT_MEASURED.
 - **Claim/adaptation:** NO_NEW_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Next:** Stage 6 dialectic synthesis of the competing policy/trust-boundary designs; no implementation.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1 — Stage 6 result
+
+- **Status:** DESIGN_SYNTHESIS_COMPLETE; ACCEPTANCE_NOT_PASSED; no implementation.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`; exact fetchback verified.
+- **Decision:** Select user-directed GK-005 hybrid (D): immutable package-owned baseline schema and mandatory predicate constraints plus host-resolved concrete policy instances. Preserve the pure strong-Kleene primitive behind a separate typed adapter.
+- **Rejected/limited alternatives:** A caller-supplied arbitrary policy/inventory object is not a trust-bearing interface; B host resolution is necessary but not independently deployable until the host trust owner/registry/bootstrap are identified; C embedded baseline is necessary but cannot supply asset-specific rights or inventory completeness by itself.
+- **F1/F2:** Requirements now specified for tests-first implementation; not implemented or accepted.
+- **F3:** EXTERNALLY_BLOCKED. Host trust owner, registry authority/bootstrap, resolver, inventory producer/attester, source-owner authority, signature/key mechanism, freshness policy, and package update trust path remain unidentified/not selected. Trust states remain U.
+- **Result contract:** preserve atomic predicate/evidence mappings, independent content aggregate recomputation, separate policy/inventory/subject/completeness trust states, and fixed `authorization=NOT_EVALUATED`.
+- **No tests/code:** no implementation, tests, resolver, registry, keys, or product integration created in Stage 6.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Next:** Stage 7 claim certification; no implementation.
