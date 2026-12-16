@@ -2301,3 +2301,11 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Blockers:** BLK-001/003 resolved; BLK-002 decision/performance component open; BLK-004 evidence pending; BLK-005 matching-oracle execution NOT_RUN_OR_NOT_RECORDED; BLK-006 external evidence/rights/production/live gate. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
 - **Process deviation:** Constitution was fetched first, but mandatory sign-in-before-substantive-reads was missed at turn opening. Late sign-in `SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C151-T1-001` was appended before Stage 7 artifact mutations; deviation preserved.
 - **Next:** Stage 8 architecture adaptation for F7 only, tests-first and exact-revision. Cover status subclass, post-construction mutation, nested-record subclass admission at each boundary, revalidation, ordinary values, permutation invariance, existing component-ID regression, v2/v1 suites and compilation. Do not touch F8/F9; stop if scope/authorization is insufficient.
+
+
+### Stage 7 report lineage correction — final certification blob
+
+- The initial Stage 7 certification report blob `5bd635f4db925e9178d06f38dc3ea0c5568af85e` remains a valid historical revision from commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`.
+- The current exact report content is blob `9df5c1c5041803cfe534a8de99efddf58f0997b0`; it includes the revision-reconciliation addendum identifying final Stage 6 report blob `2d780383a2dbb4cc468cfa9e1f8bedde93957838`, and confirming unchanged v2 source/test blobs `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`.
+- The report was amended by concurrent commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247`. Use `9df5c1c5041803cfe534a8de99efddf58f0997b0` as the current certification artifact; do not discard the historical initial report SHA.
+- Certification remains bounded DERIVATION + STATIC_REVIEW, supported by a prior SIMULATION analogue; F7 implementation OPEN / ACCEPTANCE_NOT_PASSED; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED. F8/F9 excluded.
