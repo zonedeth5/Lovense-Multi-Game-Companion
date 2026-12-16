@@ -1941,3 +1941,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Evidence: STATIC_REVIEW; source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377.
 - Authorization: existing task pointer defines F1–F6; F7 source/test extension is not explicitly approved. OW2-BLK-007 USER_DECISION_PENDING.
 - Runtime, latency, memory, CPU, I/O, allocation, and benchmark overhead NOT_MEASURED.
+
+
+### Run 5 / Global Cycle 153 / Overwatch Module Cycle 152 / Turn 1 — Stage 9 architecture-overhead audit
+
+- **Pipeline reviewed:** source capture/adapters → normalization → timestamp/provenance → feature extraction/fusion → confidence/abstention → policy/authorization → queue/scheduler → bridge boundary → user/device boundary → logging/recovery.
+- **Finding:** this turn performed a governance/checklist structural audit only. No runtime pipeline stage, dependency, service, serialization path, or data copy was added. No structural evidence justifies an architecture change.
+- **Evidence:** STATIC_REVIEW + OBSERVATION of exact checklist/queue/handoff text; no runtime profiling or benchmark.
+- **Overhead:** latency, memory, CPU, I/O, synchronization, allocation, and maintenance cost NOT_MEASURED. No optimization claim.
+- **Safety/scope:** no bridge, device, game, provider, account, network, or live operation accessed. F7 source/test changes remain blocked by OW2-BLK-007; F8/F9 excluded.
+- **Next:** retain the current pipeline; take measurements only when a bounded implementation baseline exists.
