@@ -1248,3 +1248,14 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Execution: static review only; tests NOT_RUN; CI NOT_RUN; production schema/adapter NOT_IMPLEMENTED; rights UNKNOWN / DEFERRED; no real/private data, training, Colab/GPU, Windows, live game/provider/account/network, bridge, device, or actuation.
 - Architecture audit: static only; measured overhead NOT_MEASURED.
 - Next: Stage 6 of 9 — dialectic synthesis. Compare strict fail-closed validation with permissive partial-record audit handling, define separation invariants, preserve alternatives, and make no implementation change.
+
+## Run 2 / Global Cycle 105 / Overwatch Module Cycle 104 / Turn 1 — CANONICAL-FEATURE-IO-001 Stage 6
+
+- **Turn-open state:** Current branch artifacts fetched. Stage 5 adversarial review, Stage 3 decomposition, single-feature standard, knowledge/adaptation ledgers, blocker register, and atomic pointer registry inspected.
+- **Preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001 registered. BLK-003 RESOLVED; BLK-006 remains an external-evidence constraint; other blockers are not relevant to this design-only synthesis. PROCEED_WITH_LIMITS.
+- **Outcome:** Strict fail-closed validation and permissive partial-record preservation are reconciled by separating representability from model eligibility. Partial records may be retained as AUDIT_RECORD; model-facing projection requires FEATURE_ELIGIBLE_RECORD; training and evaluation require additional distinct eligibility gates. Eligibility upgrades require explicit evidence and reason codes.
+- **Claim:** OW2-KNOW-023; DERIVATION + SYNTHESIS; UNPROMOTED.
+- **Adaptation:** ADAPT-OW2-028; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Artifact:** `research/CANONICAL-FEATURE-IO-STAGE6-DIALECTIC-SYNTHESIS-2026-12-15.md`.
+- **Execution:** No code, tests, CI, benchmark, Colab, GPU, data ingestion, training, Windows, live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Stage 7 claim certification; one bounded objective, no implementation.
