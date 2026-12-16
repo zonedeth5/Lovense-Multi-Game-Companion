@@ -1882,3 +1882,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence limits:** no new repository tests/compile/CI; no current-blob CI; no empirical game/device or external-paper evidence. Four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
 - **Promotion:** none; no new claim; no promoted-claims ledger entry.
 - **Next:** Stage 8 architecture adaptation review; one bounded additive documentation/test-plan adaptation decision only; no source/test implementation.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 140 / Overwatch Module Cycle 139 / Turn 1 — Stage 8 architecture adaptation
+
+- **Status:** STAGE_8_ADAPTATION_PROPOSAL_RECORDED; USER_DESIGN_APPROVAL_PENDING; NO_SOURCE_OR_TEST_CHANGES; ACCEPTANCE_NOT_PASSED.
+- **Proposal:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-ARCHITECTURE-ADAPTATION-PROPOSAL-2026-12-16.md`; blob `144e435ddd8afbb924a28767cfb440206f18fc64`; commit `a777fdb6fa6830de1da8ba6ea965d5189a71637a`.
+- **Selected adaptation:** one F13 regression-contract proposal distinguishing (A) exact-reference permutation invariance of the complete result and digest, including duplicate multiplicity, from (B) equivalent-instant offset-spelling reassignment across status-distinct references, requiring normalized semantic-projection/digest equality while preserving raw timestamp strings in returned references.
+- **Deferred:** F12 UTC-boundary error behavior remains unapproved; F14 formal Python support range undeclared; F15 historical lineage corrected with no further history rewrite; F16 public codec deferred absent a concrete cross-boundary consumer.
+- **Approval gates:** user design approval first; then tests-first implementation plan and separate plan approval; only then source/test edits. v1 remains protected.
+- **Verification:** proposal and issue-scoped preflight fetched; no repository tests, compile, CI, benchmark, or runtime operation this turn. Current v2 blobs remain untested by current-blob CI.
+- **Claims/promotion:** NO_NEW_SCIENTIFIC_CLAIM; NO_PROMOTION; no candidate assessed in this architecture turn. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+- **Stage 8 overlay:** dedicated blocker-processing and promotion-candidate-processing turns remain pending and separate. Next blocker turn: OW2-BLK-001; next promotion turn after blocker turn: OW2-PROMO-CAND-001. Parent task remains OPEN.
+- **Safety:** offline/synthetic documentation only; no real/private assets, game/provider/account/network/bridge/device/actuation.
