@@ -612,3 +612,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Design direction:** user-selected GK-005 hybrid remains selected; Stage 6 synthesis is design-only. Host trust owner, registry/bootstrap, resolver, inventory producer/attester, source-owner authority, key mechanism and freshness policy remain unidentified.
 - **Acceptance:** F1/F2 remain unimplemented; F3 externally blocked; F4/F5 structural checks previously pass but do not establish freshness or evidence truth; F6 targeted tests present. No Stage 7 tests run.
 - **Status:** PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED. No legal rights, production authority, or live permission inferred.
+
+
+### ADAPT-OW2-031 — v2 atomic-result determinism and evidence-status contract
+
+- **Origin:** Run 3 / Global Cycle 130 / Overwatch Module Cycle 129 / Turn 1; TASK-OW2-SRC-005-REMEDIATION-001 Stage 9.
+- **Review artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`.
+- **Canonical inputs reviewed:** v2 adapter `e429d71712771530e859d94ac63480632eeadcea`; tests `0a91408455b81850e70069688ed517ac4dcef931`.
+- **Candidate changes:** (F7) canonically sort returned atomic evaluation records and test full output-order invariance, not only digest invariance; (F8) define whether CURRENT/REVOKED/UNKNOWN evidence-reference status constrains a positive predicate state and test the chosen semantics; (F9) explicitly decide whether timestamp digest binding is exact-string or normalized-instant based.
+- **Expected benefit:** stable API output across equivalent request permutations; eliminate ambiguity between a positive content aggregate and a revoked-only reference; make timestamp digest equivalence explicit.
+- **Risks/limits:** Do not convert caller labels into trusted evidence, policy authenticity, rights, inventory completeness, or authorization. Trust gates remain U and authorization remains NOT_EVALUATED. Preserve v1 unchanged.
+- **Verification plan:** tests-first adversarial cases for permuted returned records, T + sole REVOKED reference, and equivalent instants with distinct offsets. Run exact v1/v2 regression CI and py_compile after approved implementation.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 9 static review only; no code or tests changed this turn.
+- **Falsifier/review trigger:** If downstream contract explicitly defines output ordering as caller-order-preserving and evidence status as non-authoritative metadata, F7/F8 may be narrowed or closed by documented contract and tests. F9 closes when exact-string or normalized-instant semantics are explicitly accepted and tested.
