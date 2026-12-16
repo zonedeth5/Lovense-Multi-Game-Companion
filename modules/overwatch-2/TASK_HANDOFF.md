@@ -1293,3 +1293,20 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Execution:** No code/schema/tests/CI/benchmarks, real/private data, training, Colab/GPU, or live game/provider/account/network/bridge/device/actuation. Rights UNKNOWN / DEFERRED. Overhead NOT_MEASURED.
 - **Closure:** Stage 9 of 9 completed for the current design/persistence run. The product feature is not complete; production schema/adapter and acceptance tests remain separately gated.
 - **Next:** Begin a new bounded task cycle; select one next Overwatch feature/task from the active queue and resolve its atomic pointer/blocker preflight before substantive work.
+
+
+## Run 2 / Global Cycle 109 / Overwatch Module Cycle 108 / Turn 1 — OW2-SRC-005 Stage 1
+
+- **Turn-open receipt:** `STATE_CONSTITUTION.md` v1.3, `ATOMIC_READ_MAP.md`, Overwatch module governance/instructions, active queue, module checklist, latest handoff, source register, POC asset inventory, blocker register, pointer registry, process ledger, architecture audit, and root YAML footer were fetched from `community-development`.
+- **Branch:** `community-development`; exact branch head at turn open: `fe29378b3341970897fbddb268e0f49b9357451e`.
+- **Task selected:** `TASK-OW2-SRC-005`, checklist item `OW2-SRC-005` — record licensing, version, privacy, and data-retention constraints for inventoried research sources.
+- **Why this task:** it is an open P1 source-control item, prior to further use of public POC assets; it is independent of the shared bridge and live game, and can be researched without acquiring or processing assets.
+- **Single-feature discipline:** this source/rights task is the only active focus for this cycle. Historical focus-pair tasks remain historical; the 2026-12-15 single-feature amendment continues to govern task selection.
+- **Atomic pointer:** `OW2-PTR-TASK-OW2-SRC-005` added to `ledgers/ISSUE_BLOCKER_POINTERS.md`; exact issue-scoped preflight appended.
+- **Preflight:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT; BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS actual data use, annotation truth, training, empirical transfer, redistribution, production, and permission claims, but does not block public-source terms documentation. Decision: PROCEED_WITH_LIMITS.
+- **Stage:** 1 of 9 — State extraction and governance initialization; COMPLETE. Stage 2 research has not begun.
+- **Acceptance target:** source-by-source table for the already inventoried datasets/models/media: publisher/owner, exact revision/version/date, license/terms URL and exact stated scope, attribution, use/redistribution restrictions, privacy exposure, retention/deletion, and unresolved items. Unknown terms remain UNKNOWN / UNREVIEWED_RESEARCH_ONLY. No legal conclusion or authorization inferred.
+- **Claim accounting:** NO_NEW_CLAIM; setup only.
+- **Execution:** repository metadata/source reads and additive task registration only. No code, assets, datasets, private data, tests, CI, model inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, bridge, device, or actuation used.
+- **Architecture overhead:** static repository/governance path only; no production runtime path changed. Runtime, memory, latency, and resource overhead NOT_MEASURED.
+- **Next bounded action:** Stage 2 of 9 — inspect primary license/terms and privacy/retention statements for the exact sources already in `OW2-POC-RESEARCH-ASSET-INVENTORY.md`; record source-specific scope and falsifiers, with no downloads or inference.
