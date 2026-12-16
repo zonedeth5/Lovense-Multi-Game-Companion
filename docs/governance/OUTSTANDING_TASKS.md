@@ -1744,3 +1744,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Artifacts:** `modules/overwatch-2/poc/offline-replay/compare_replays.py` blob `5ceee9033973ed8f0cb54c231999e13dea294d27`; `test_compare_replays.py` blob `6658e19af610c31c38ab006488430dacaff17606`; README blob `6052e08ca4442bcc859935df144287bee9ff9aa8`.
 - **Tests:** 12/12 focused unit tests pass; CLI smoke test exit 0; py_compile exit 0. Existing replay/lifecycle suites and full repository CI NOT_RUN.
 - **Next:** run `python -m unittest -v test_replay test_lifecycle test_compare_replays` against the committed branch files; then update status based on actual result.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 127 / Overwatch Module Cycle 126 / Turn 1 — Stage 8 plan
+
+- **Owner/claim:** Checklist Worker 03 / MOD-OW2; claim appended for one bounded slice: prepare the additive synthetic v2 implementation plan. Prior Stage 7 sign-in is closed; Worker04 replay-diff task is separately signed out and does not own this remediation child.
+- **Status:** STAGE_8_PLAN_READY_FOR_USER_REVIEW; NO_CODE_OR_TEST_CHANGES; IMPLEMENTATION_NOT_STARTED.
+- **Plan:** `docs/superpowers/plans/2026-12-16-ow2-eligibility-envelope-v2.md`; blob `ea474fda37f8ea4ab392922ecf1d4ac2005e20b6`; exact fetchback verified.
+- **Design:** Preserve v1 unchanged; add a separate synthetic-only v2 module with a fixed five-global/two-per-component baseline, immutable atomic evaluation records, independently recomputed content aggregate, deterministic digest, fixed U trust states, N/A→U, and authorization NOT_EVALUATED.
+- **Trust boundary:** No host trust owner, registry/resolver, inventory producer/attester, or trusted applicability authority is identified. F3 remains EXTERNALLY_BLOCKED; no caller-provided trust state or resolver is accepted.
+- **Claim/adaptation:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Tests/CI:** NOT_RUN in this planning turn. No code or test files created.
+- **Next:** User review/approval of the implementation plan; only then execute its tests-first v2 implementation. Parent TASK-OW2-SRC-005 remains OPEN.
