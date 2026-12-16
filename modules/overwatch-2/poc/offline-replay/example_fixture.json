@@ -1,0 +1,20 @@
+{
+  "fixture_version": "1.0",
+  "game_profile": "overwatch_2",
+  "events": [
+    {
+      "event_id": "synthetic-session-001",
+      "event_type": "session.state_changed",
+      "sequence": 1,
+      "observed_at": "2026-12-16T00:00:00Z",
+      "payload": {"state": "MATCH_STARTED"}
+    },
+    {
+      "event_id": "synthetic-context-002",
+      "event_type": "match.context_updated",
+      "sequence": 2,
+      "observed_at": "2026-12-16T00:00:05Z",
+      "payload": {"map": "SYNTHETIC_MAP", "mode": "SYNTHETIC_MODE"}
+    }
+  ]
+}
