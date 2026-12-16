@@ -58,6 +58,12 @@ class ReplayFixtureTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported event_type"):
             replay_fixture(fixture)
 
+    def test_replay_rejects_non_string_event_type(self):
+        fixture = self.fixture()
+        fixture["events"][0]["event_type"] = ["session.state_changed"]
+        with self.assertRaisesRegex(ValueError, "event_type must be a string"):
+            replay_fixture(fixture)
+
     def test_replay_rejects_naive_observed_timestamp(self):
         fixture = self.fixture()
         fixture["events"][0]["observed_at"] = "2026-12-16T00:00:00"
