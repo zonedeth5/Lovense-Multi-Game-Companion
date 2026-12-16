@@ -59,6 +59,28 @@ class ReplayDiffTests(unittest.TestCase):
             self.compare_replays(list(reversed(before)), list(reversed(after))),
         )
 
+
+    def test_changed_records_report_sorted_changed_envelope_fields(self):
+        before = [envelope("change", 1, {"state": "MATCH_STARTED"})]
+        after = [envelope(
+            "change", 2, {"state": "MATCH_ENDED"},
+            game_mode="COMPETITIVE",
+        )]
+
+        result = self.compare_replays(before, after)
+        self.assertEqual(
+            result["changed"][0]["changed_fields"],
+            ["game_mode", "payload", "sequence"],
+        )
+
+    def test_nested_object_key_order_does_not_create_false_change(self):
+        before = [envelope("stable", 1, {"alpha": 1, "beta": 2})]
+        after = [envelope("stable", 1, {"beta": 2, "alpha": 1})]
+
+        result = self.compare_replays(before, after)
+        self.assertEqual(result["counts"]["unchanged"], 1)
+        self.assertEqual(result["changed"], [])
+
     def test_rejects_duplicate_event_ids_even_when_identical(self):
         item = envelope("dup", 1)
         with self.assertRaisesRegex(ValueError, "duplicate event_id"):

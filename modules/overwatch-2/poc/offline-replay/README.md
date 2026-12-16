@@ -43,7 +43,7 @@ Only `LOCAL_SIMULATION` / `OFFLINE_ONLY` Overwatch envelopes are accepted. The r
 
 ## Deterministic replay comparison
 
-`compare_replays.py` compares two JSON arrays produced by the offline replay utility. It matches records by `event_id` and reports unchanged IDs plus complete added, removed, and changed envelope records. Output ordering is stable regardless of input-array order.
+`compare_replays.py` compares two JSON arrays produced by the offline replay utility. It matches records by `event_id` and reports unchanged IDs plus complete added, removed, and changed envelope records. Each changed record also includes `changed_fields`, a sorted list of top-level envelope fields whose canonical JSON values differ. Nested payload differences are reported at the `payload` field. Object-key order alone does not count as a change. Output ordering is stable regardless of input-array order.
 
 ```powershell
 python compare_replays.py baseline.json candidate.json

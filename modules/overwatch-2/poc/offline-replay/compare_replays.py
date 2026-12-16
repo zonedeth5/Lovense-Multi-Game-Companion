@@ -97,10 +97,16 @@ def compare_replays(before: list[dict[str, Any]], after: list[dict[str, Any]]) -
         ):
             unchanged.append(event_id)
         else:
+            changed_fields = [
+                field for field in sorted(ALLOWED_FIELDS)
+                if json.dumps(old_record[field], sort_keys=True, separators=(",", ":"))
+                != json.dumps(new_record[field], sort_keys=True, separators=(",", ":"))
+            ]
             changed.append({
                 "event_id": event_id,
                 "before": old_record,
                 "after": new_record,
+                "changed_fields": changed_fields,
             })
 
     added_ids = sorted(new_ids - old_ids)
