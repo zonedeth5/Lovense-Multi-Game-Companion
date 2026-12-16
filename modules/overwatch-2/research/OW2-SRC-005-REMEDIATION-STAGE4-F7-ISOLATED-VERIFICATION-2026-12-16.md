@@ -13,3 +13,9 @@
 - Limitations: Repository test suite, exact adapter import, py_compile, CI, benchmark and full runtime remain NOT_RUN. The GitHub connector can fetch/update repository files but no authorized repository execution environment is available in this run. Data-analysis/Python additional execution was unavailable after the initial reproduction; no further Python test suite was attempted.
 - Disposition: F7 remains OPEN / ACCEPTANCE_NOT_PASSED. Do not edit production source before a focused regression can be run RED in an authorized environment. Proposed minimal fix remains type(value) is str at the shared text boundary, plus a regression test for a comparison-overriding subclass; compatibility impact must be checked.
 - Next: obtain an authorized repository execution environment; run the focused subclass regression RED against exact current revision, then apply minimal fix and run focused/full suite plus compile.
+
+## Append-only reconciliation — subsequent test-only branch update
+
+After this report was committed, the current branch test file was updated with a focused constructor-level regression:
+`test_component_id_rejects_str_subclasses_with_custom_ordering`.
+The current fetched test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`. It asserts that constructing a component with a `str` subclass overriding `__lt__` raises `ValueError` mentioning built-in `str`. This is a test-only update; production source remains unchanged. The earlier statement that no explicit comparator-subclass test existed was accurate for the report's pinned test blob `4d11bbacd2b6e996e6fe1209f53310edcfced997`, but is superseded by this current branch state. RED has still NOT been observed; repository test execution remains NOT_RUN.
