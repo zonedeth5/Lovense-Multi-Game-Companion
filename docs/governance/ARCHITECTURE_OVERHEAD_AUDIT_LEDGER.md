@@ -1345,3 +1345,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Overhead:** Static inference only. Schema complexity and transition audit burden likely increase; runtime, memory, latency, and maintenance overhead NOT_MEASURED.
 - **Decision:** Narrow the claim and adaptation; defer implementation choice until representative schema/language is inspected at Stage 8.
 - **Evidence:** Static repository review + derivation; no tests or runtime measurements.
+
+## ARCH-AUDIT-2026-12-15-OW2-C107-T1 — Stage 8 admission-boundary design
+
+- **Scope:** One representative canonical audit record and its algorithm-adapter boundary; design-only.
+- **Preferred structure:** One immutable canonical record plus a lightweight purpose-bound admission proof/view; feature/inference, training, and evaluation are separate purposes. Proof binds record digest, policy/schema version, evidence references, and eligibility revision.
+- **Potential benefit:** Enforces model-facing admission without a duplicated full record, mandatory linear state machine, middleware hop, or separate service. Existing adapter boundary is the enforcement point.
+- **Potential cost/risk:** Proof-construction controls and authoritative current revocation/evidence-view access add API/schema complexity. A stale caller snapshot or forgeable proof defeats revocation. If authoritative state access requires network I/O or duplicated cache, this design may no longer be minimal.
+- **Alternatives:** Distinct immutable record variants/signatures if simpler and equally enforceable in the eventual language; mutable boolean rejected as insufficient.
+- **Measured overhead:** NOT_MEASURED. Runtime, memory, latency, storage, and maintenance costs unknown. No benchmark or code execution.
+- **Evidence:** STATIC_REVIEW + DERIVATION + DESIGN_SYNTHESIS. No code, tests, CI, or production schema.
+- **Next:** Stage 9 persistence/audit. Before implementation, inspect actual language/schema and compare enforcement options against the no-extra-hop/no-duplicate-record constraint.
