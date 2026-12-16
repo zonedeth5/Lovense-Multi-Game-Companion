@@ -2374,3 +2374,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Supersedes the initial counter labels in the Stage 1 progress note only: effective task initialization is Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1.
 - Reason: a concurrent Run 6 / Stage 7 turn was already recorded at Global Cycle 171 and Stage 8 was next at Global Cycle 172. Preserve that task's history and avoid reusing its cycle number.
 - Stage 1 remains complete; next bounded action is Stage 2 at Global Cycle 174 / Module Cycle 173. No task scope, user decision, evidence status, or artifact content changes.
+
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 architecture adaptation
+
+- **Status:** CLAIMED / STAGE_8_COMPLETE_WITH_LIMITS; implementation and execution remain blocked/not authorized in this stage.
+- **Adaptation:** ADAPT-OW2-035 proposes a test-only contract layer at the existing pure comparator boundary: direct expected-output assertions remain primary; minimal P0 MR-1 non-empty identity, MR-2 exact direction reversal, MR-4 valid serialization-distinct mutation; small deterministic strict-JSON fixture builder; MR-3 deferred. Strict recursive JSON-domain hardening and CLI non-finite rejection remain a separate P1 prerequisite child.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-16.md; commit dd85bf7e146890c8f1e1770cdefa4bd8fa2541db; blob 836c240229cd7c5195f683656cb9f6127c4adb52.
+- **Preflight:** OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001; PROCEED_WITH_LIMITS for documentary/test-architecture proposal only. OW2-BLK-005 and separate runner-feasibility blocker still constrain execution; OW2-BLK-006 remains active for external/real-data/live claims.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No tests, compile, CLI, CI, mutation probes, benchmark, or runtime. No source/test/schema/dependency/workflow/acceptance-checkbox changes. No promotion.
+- **Architecture:** no runtime component or pipeline hop; test cost and incremental detection NOT_MEASURED. Audit ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-008.
+- **Next:** dedicated blocker-processing turn; process exactly one eligible blocker and keep promotion-candidate processing separate.
