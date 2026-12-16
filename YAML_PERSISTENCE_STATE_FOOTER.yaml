@@ -6526,3 +6526,61 @@ run_3_global_cycle_125_turn_1:
     turn: 1
     stage: "8 of 9 — Architecture adaptation"
     action: "Tests-first offline/synthetic adaptation for F1/F2 and explicit U trust behavior; use only SYNTHETIC/UNTRUSTED fixture resolver; preserve authorization=NOT_EVALUATED and all safety/policy boundaries."
+
+  latest_feature_turn_run3_global126:
+    run: 3
+    global_cycle: 126
+    module_cycle: 125
+    turn: 1
+    task_id: "TASK-OW2-TEST-002-REPLAY-DIFF-001"
+    worker: "ChatGPT / Feature Worker 04 (MOD-OW2)"
+    stage: "Independent offline product feature; TDD implementation; numbered remediation stage not advanced"
+    status: "PARTIALLY_COMPLETE; implementation and focused tests committed; replay/lifecycle regression pending"
+    branch: "community-development"
+    artifacts:
+      implementation:
+        path: "modules/overwatch-2/poc/offline-replay/compare_replays.py"
+        blob: "5ceee9033973ed8f0cb54c231999e13dea294d27"
+      tests:
+        path: "modules/overwatch-2/poc/offline-replay/test_compare_replays.py"
+        blob: "6658e19af610c31c38ab006488430dacaff17606"
+      readme:
+        path: "modules/overwatch-2/poc/offline-replay/README.md"
+        blob: "6052e08ca4442bcc859935df144287bee9ff9aa8"
+      handoff_blob: "a9f264438a12167265582d46509d3909092991b4"
+      task_queue_blob: "f177b9461e4e039f465af5fba030c311a91f1368"
+      sign_in_register_blob: "2f832ded20e533f5bc8d15c92f3bb758feaedcf5"
+      architecture_audit_blob: "92f2bd1ab6804bf6fe8682f65e6ed2b03f01ae60"
+      pointer_registry_blob: "24e318f18ed39a660ee0b4260d6a724642d8659f"
+      checklist_audit_blob: "bbe04df7f61e84ddf724fdc421f840137b164667"
+    verification:
+      tdd_red: "11 initial tests failed by assertion because API absent; added malformed event_type test then reproduced TypeError on unhashable list"
+      tdd_green: "12_OF_12 focused unit tests pass"
+      cli_smoke: "EXIT_0; one unchanged and one added synthetic event"
+      py_compile: "EXIT_0 for comparator and test"
+      exact_local_git_blob_match: "implementation and test files match tested local files"
+      existing_replay_lifecycle_regression: "NOT_RUN"
+      full_repository_ci: "NOT_RUN"
+      runtime_warmup_warning: "Unrelated spreadsheet-tool startup warning appeared on stderr; unittest assertions were clean"
+    safety:
+      source_class: "LOCAL_SIMULATION"
+      live_use_disposition: "OFFLINE_ONLY"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+      real_private_assets: "NOT_ACCESSED"
+      rights_permission: "UNKNOWN; no permission inferred"
+    claims:
+      new_scientific_claim: "NO_NEW_CLAIM"
+      measured_runtime_overhead: "NOT_MEASURED"
+    checklist_audit:
+      rows: 75
+      checked: 23
+      open: 52
+      duplicate_ids: 0
+      missing_parent_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; structural integrity only"
+    next_turn:
+      task_id: "TASK-OW2-TEST-002-REPLAY-DIFF-001"
+      action: "Run the combined test_replay, test_lifecycle, and test_compare_replays suites against the committed branch files; then update task status from actual results."
+      status: "PARTIALLY_COMPLETE_PENDING_REGRESSION"
