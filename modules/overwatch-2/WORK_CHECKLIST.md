@@ -1487,3 +1487,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not certify implementation correctness or task acceptance.
 - **Mutation:** No checkbox state changed. F7 remains open due the uncovered EvidenceReference.status comparator path.
 - **Next:** Stage 6 dialectic synthesis of exact-type validation versus explicit canonicalization for status, with F8/F9 excluded.
+
+
+## Final recursive checklist reconciliation — CHK-AUDIT-2026-12-16-OW2-C149-T1-FINAL
+
+- Rechecked the active Tier 1–Tier 3 checkbox tree after Stage 5 persistence reconciliation.
+- Active rows: 75; checked: 23; open: 52.
+- Missing IDs: 0; duplicate IDs: 0; orphan dotted children: 0; checked parents with open descendants: 0.
+- Result: PASS_WITH_OPEN_WORK; structural-only.
+- No checkbox state changed. F7 remains OPEN because EvidenceReference.status is not restricted to built-in str before canonical evidence sorting.
+- This is the final checklist audit before the root YAML footer write.
