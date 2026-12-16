@@ -821,3 +821,16 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Permitted scope:** one feature, `OW2-TEST-003.a` / TASK-OW2-TEST-002-REPLAY-DIFF-001; verify focused + replay + lifecycle suite and exact committed files; make no source edit unless a valid failing regression is observed and the later stage permits tests-first repair.
 - **Prohibited:** live game/provider/account/network/process access, private/real assets, training, bridge/device/actuation, policy/rights inference, empirical or production claims, F8/F9 changes, and unrelated module work.
 - **Reviewed before substantive work:** YES; Stage 1 only. No tests or implementation executed in this stage.
+
+### Stage 2 research receipt — OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1; Stage 2 of 9.
+- **Opening HEAD:** `903458f113cda416eb56ca77f0f36b96d5e2e09c`; sign-in commit `cd90ed7501e55570faecdd901d7969683c926c22`.
+- **Decision:** PROCEED_WITH_LIMITS for full-text external research and proposal of metamorphic properties for offline synthetic replay comparison. No implementation or test modification in this stage.
+- **Source:** OW2-SRC-080, Chen et al. (2019), PLOS ONE 14(2):e0212476, DOI 10.1371/journal.pone.0212476; publisher full text read through methods, three case studies, results, limitations, validity threats, discussion and conclusion.
+- **Report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`; commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
+- **Claim:** OW2-KNOW-030 — bounded EXTERNAL observation; UNPROMOTED.
+- **Adaptation:** ADAPT-OW2-035 — PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED; identity, direction-reversal, shared-disjoint-extension and field-mutation relations require Stage 3 formal preconditions and falsifiers.
+- **Counterevidence:** Existing direct expected-output tests are feasible for the small comparator; metamorphic relations can preserve systematic faults; paper reports relation-specific blind spots, including off-by-one sensitivity limits; no effectiveness transfer is claimed.
+- **Scope:** no source/test/schema/dependency/checklist mutation; no real/private assets, game/provider/account/network, bridge/device, or actuation; OW2-BLK-006 remains active for rights/real-data/live gates; F8/F9 untouched.
+- **Next:** Stage 3 formal decomposition of candidate relations and preconditions; no code/tests until the test plan is explicit.
