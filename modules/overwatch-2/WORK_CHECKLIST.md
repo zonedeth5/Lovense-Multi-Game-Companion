@@ -38,6 +38,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 ### C. Features and user experience
 - [ ] OW2-FEAT-001 Match/session lifecycle.
+  - [ ] OW2-FEAT-001.a Implement the offline normalized match lifecycle reducer for match.started/match.ended; exact-event deduplication, identity-conflict abstention, wrong-game/source-health/live-disposition gates, and deterministic synthetic tests. Parent remains open for provider/lifecycle integration.
 - [ ] OW2-FEAT-002 Map/mode/queue metadata.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
