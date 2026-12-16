@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.2"
   run: 2
   cycle: 110
-  turn: "1"
-  current_step: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 1 — Stage 3 mathematical decomposition for TASK-OW2-SRC-005"
-  status: "STAGE_2_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_024_UNPROMOTED; ADAPT_OW2_029_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; NO_ASSET_ACQUISITION; NO_TESTS_OR_IMPLEMENTATION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
+  turn: "2"
+  current_step: "Run 2 / Global Cycle 110 / Overwatch Module Cycle 109 / Turn 2 — Stage 4 synthetic truth-table verification for TASK-OW2-SRC-005"
+  status: "STAGE_4_COMPLETE; TASK_OW2_SRC_005_IN_PROGRESS; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; PREFLIGHT_PROCEED_WITH_LIMITS; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN_UNREVIEWED_RESEARCH_ONLY"
   branch: "community-development"
   two_lane_workflow:
     allocation_target:
@@ -24,18 +24,18 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Mathematical decomposition"
-    stage_status: "STAGE_3_COMPLETE; MULTIVALUED_ELIGIBILITY_DERIVATION; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION_OR_TESTS"
-    stage_position: "3 of 9"
+    current_stage: 4
+    current_stage_title: "Technical verification — synthetic truth-table oracle"
+    stage_status: "STAGE_4_COMPLETE; SYNTHETIC_TRUTH_TABLE_ORACLE_7_TESTS_PASS; 2187_CASES_CHECKED; OW2_KNOW_025_UNPROMOTED; ADAPT_OW2_030_PROPOSED; NO_ASSET_ACQUISITION"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Synthetic truth-table oracle"
+    next_stage: 5
+    next_stage_title: "Adversarial review"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 3 multi-valued eligibility decomposition complete; Stage 4 synthetic truth-table oracle next; acceptance remains open"
-    claim_status: "OW2-KNOW-025 DERIVATION UNPROMOTED; ADAPT-OW2-030 PROPOSED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
+    current_task_claim: "TASK-OW2-SRC-005 / OW2-SRC-005; Stage 4 synthetic truth-table oracle complete; Stage 5 adversarial review next; acceptance remains open"
+    claim_status: "OW2-KNOW-025 DERIVATION UNPROMOTED; ADAPT-OW2-030 PROPOSED; SYNTHETIC_ORACLE_VERIFIED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-024; component-level conjunctive rights eligibility; EXTERNAL + DERIVATION; UNPROMOTED"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
@@ -182,7 +182,7 @@ yaml_persistence_state_footer:
       run: 2
       cycle: 98
       turn: 31
-      stage: "3 of 9 — Mathematical decomposition"
+      stage: "5 of 9 — Adversarial review"
       issue: "TASK-POC-TLS-001"
       pointer: "poc/tls-diagnostic/research/ORTHOGONAL-FAIL-SAFE-DEFAULTS-2026-12-15.md#Testable-project-adaptation-candidate"
       action: "Formalize the strict policy predicate and negative-control expectation state table, including enum combinations, unknown non-zero flags, missing-certificate and pre-validation transport failures; no tests or code."
@@ -5462,4 +5462,4 @@ run_2_global_cycle_109_turn_2:
     stage: "3 of 9 — Mathematical decomposition"
     issue: "TASK-OW2-SRC-005"
     pointer: "OW2-PTR-TASK-OW2-SRC-005"
-    action: "Formalize the multi-valued asset/purpose eligibility predicate; preserve UNKNOWN distinctly; no asset-use authorization."
+    action: "Adversarially review the synthetic eligibility oracle for predicate omission, NOT_APPLICABLE misuse, malformed mappings, and scope confusion; no asset access."
