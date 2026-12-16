@@ -127,3 +127,9 @@ unresolved; this is a normalized synthetic contract only.
 - This is an offline privacy-minimization utility, not a provider integration or authorization to collect roster data.
 
 Test: `python -m unittest discover -s features/tests -p "test_*.py" -v`.
+
+## Aggregate-only offline roster fixture replay
+
+`offline_roster_replay.py` connects the roster privacy projector to a finite synthetic fixture stream. It returns fixture-level totals only: events seen/applied/abstained, participants counted, malformed entries, identifier fields removed, and unrecognized fields discarded. It does not retain raw events or return per-event metadata, participant records, or identity values. Input fixtures are not mutated; iterable inputs are consumed once; processing is bounded to 10,000 events. Every result remains `LIVE_DISABLED`.
+
+This is an offline fixture adapter only. It is not connected to a live event bus, provider, application UI, persistence layer, Lovense bridge, or device. Test with `python -m unittest discover -s features/tests -p "test_*.py" -v`.
