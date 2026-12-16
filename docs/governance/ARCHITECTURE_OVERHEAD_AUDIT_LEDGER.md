@@ -1972,3 +1972,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REVIEW + repository fetchback OBSERVATION; source blob c71dc36ed431f707ed11b880d68f2739fe856cc7; test blob c598ce213337bf76b059036bc0511cf33e097668. Test execution NOT_RUN.
 - **Safety/scope:** offline synthetic only; no real assets, training, game/provider/account/network, bridge, device, or actuation. F8/F9 excluded.
 - **Next:** execute the focused RED regression before any source change; measure runtime overhead only if a meaningful baseline is later justified.
+
+
+### Run 6 / Global Cycle 157 — F7 exact-revision test execution environment audit
+
+- **Scope:** attempt to execute the focused status-subclass regression at test-only commit `f29c531707f9aaa44ecbf07733dff50cafb55853`.
+- **Finding:** local read-only clone failed before checkout because the container could not resolve `github.com`. GitHub Actions lookup returned no workflow runs; the connected GitHub action surface exposes no workflow-dispatch or shell runner.
+- **Scope decision:** no workflow file or third test-infrastructure path was added; the currently approved F7 source/test scope remains unchanged.
+- **Evidence:** direct tool observation of clone error; exact GitHub source/test blob fetchback remains verified. No repository test was executed.
+- **Overhead:** no runtime/source change; no performance or resource measurement.
+- **Next:** execute in an authorized environment with repository access; require raw output and exit status before source edits.
