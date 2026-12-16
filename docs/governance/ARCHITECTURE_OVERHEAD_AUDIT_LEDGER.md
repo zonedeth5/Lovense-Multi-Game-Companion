@@ -1783,3 +1783,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture implication:** dense complete p×t inputs yield M(p,t) possible matching outputs; the number grows rapidly. This count alone does not quantify latency, peak memory, recursion calls, or resource safety. A 6×6 cap is not certified as performant by this audit.
 - **Measured overhead:** runtime, memory, CPU, latency, CI duration, and context cost NOT_MEASURED.
 - **Disposition:** no source/test/workflow change; no runtime claim; no product/production inference. Report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2.
+
+### Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — Stage 1 governance and architecture-overhead audit
+
+- **Scope:** Stage 1 preflight of the OW2 v2 eligibility adapter and its task/claim/governance boundaries; no source or test execution.
+- **Static pipeline review:** typed request → input validation/revalidation → timestamp normalization and evidence ordering → atomic predicate evaluation → aggregate/trust-state calculation → canonical digest/result. F7 is a returned-record ordering inconsistency relative to the digest's canonical ordering; F8 is an evidence-status contract ambiguity; F9 is an exact-spelling versus semantic-instant canonicalization decision. These findings do not establish runtime defects outside the inspected synthetic adapter scope.
+- **Architecture effect:** No additional component, service, resolver, public codec, provider, network, bridge, device, or live-game dependency is justified by Stage 1. A stable sort may be the smallest F7 implementation, but it is not approved or implemented in this stage.
+- **Measured overhead:** NOT_MEASURED. No runtime, latency, memory, CPU, I/O, test-duration, or benchmark data collected.
+- **Safety/coupling:** Offline/documentary only; trust gates remain U, authorization NOT_EVALUATED, F3 EXTERNALLY_BLOCKED. No live/provider/account/network/bridge/device/actuation path accessed.
+- **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; NO_NEW_CLAIM. Stage 1 preflight complete with limits. Parent remediation remains OPEN; no source/test/workflow change. F7 is the first technical candidate only after explicit ownership release/transfer for the existing remediation task.
