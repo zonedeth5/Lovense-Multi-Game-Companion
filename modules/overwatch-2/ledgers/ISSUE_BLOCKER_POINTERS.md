@@ -623,3 +623,19 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for read-only synthesis and historical CI artifact reconciliation.
 - **Constraints:** no source/test edits; no live/provider/account/network/bridge/device/actuation; no rights or trust claims; current-blob CI remains NOT_RUN.
 - **Reviewed before substantive synthesis:** YES.
+
+## Preflight receipt — TASK-OW2-SRC-005-REMEDIATION-001 / Run 4 Stage 7
+
+- **Pointer:** OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- **Bounded scope:** certify provenance, evidence classes, uncertainty, counterevidence, limitations, and non-promotion for F12–F16; no implementation or test edits.
+- **Branch:** community-development; branch head not exposed by file fetch. Exact current source/test/workflow blobs fetched during preflight and certification.
+- **OW2-BLK-001:** USER_DECISION_PENDING — NOT_RELEVANT to bounded claim-certification report.
+- **OW2-BLK-002:** USER_DECISION_PENDING — NOT_RELEVANT; no matching-oracle work.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT; no prerequisite-chain change.
+- **OW2-BLK-004:** EVIDENCE_PENDING — NOT_RELEVANT; no user-run script evidence asserted.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING; no matching-oracle claim or closure.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE — NOT_RELEVANT to synthetic adapter finding certification; remains blocking for real/private assets, rights, annotation truth, source-owner authority, empirical transfer, production, and live-use claims.
+- **Decision:** PROCEED_WITH_LIMITS for documentary/evidence certification only.
+- **Evidence:** Stage 5/6 reports; current v2 source/test/workflow; historical Stage 4 Actions logs and exact checkout file blobs.
+- **Constraints:** no source/test changes; no current-blob CI; no live/provider/account/network/bridge/device/actuation; no rights or trust claims.
+- **Reviewed before substantive certification:** YES.
