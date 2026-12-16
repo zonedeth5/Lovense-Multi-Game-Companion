@@ -2084,3 +2084,15 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 
 - Current assessment report blob is 2b32ed36639c472f9ec38719654fdefbe75fe53b (commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c); this supersedes the earlier report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 for current reference.
 - ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED. The mathematical claim assessment does not promote or implement the adaptation.
+
+## Run 4 / Global Cycle 143 / Overwatch Module Cycle 142 / Turn 1 — Stage 9 persistence and recursive audit
+
+- **Report:** `research/OW2-STAGE9-PERSISTENCE-RECURSIVE-AUDIT-2026-12-16.md`; commit `8e27af18c63a4feb95031bb4abc2cb534743ebf3`; exact blob fetchback pending.
+- **Result:** Stage 9 COMPLETE_WITH_LIMITS; Run 4 nine-stage cycle closed; parent `TASK-OW2-SRC-005-REMEDIATION-001` remains OPEN and acceptance NOT_PASSED.
+- **Reconciliation:** current candidate report blob `2b32ed36639c472f9ec38719654fdefbe75fe53b` supersedes the earlier `ed80a049...` reference; candidate 002 remains READY_FOR_PROMOTION_REVIEW / NOT_PROMOTED; promoted ledger unchanged.
+- **Checklist audit:** current active tree 75 rows, 23 checked, 52 open, 0 duplicate IDs, 0 orphan dotted children, 0 checked parents with open descendants; PASS_WITH_OPEN_WORK, structural only; no checkbox changed.
+- **Blockers:** BLK-002 performance evidence remains open; BLK-005 committed-oracle execution remains NOT_RUN_OR_NOT_RECORDED; BLK-006 remains external. Trust gates U; authorization NOT_EVALUATED; no rights/permission inferred.
+- **Architecture/process:** static audit only; no measured overhead, no new scientific claim, no promotion, no source/test/workflow change, no tests/compile/current CI/benchmark.
+- **Sequence deviation:** README/footer were fetched before constitution in this resumed turn; constitution was subsequently fetched and inspected before any mutation. This deviation is recorded in the Stage 9 report.
+- **Ownership:** `OW2-PAIR-001.e` and `.f` remain separately claimed in the queue. No new task was claimed; reconcile active owners before assigning the next single feature.
+- **Next:** Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — Stage 1 preflight: fetch constitution first, reconcile active OW2-PAIR claims and dependencies, then select exactly one unowned ready Overwatch feature. Keep BLK-002 separate.
