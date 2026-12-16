@@ -2609,3 +2609,20 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claims/adaptation:** OW2-KNOW-031 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No new claim or promotion.
 - **Architecture:** no runtime architecture change; no execution overhead measured. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
 - **Next:** Stage 5 adversarial review of relation preconditions, direct-call accepted input domain, serializer/order edge cases and falsifiers. No source/test edits absent later authorization and execution gate.
+
+
+## Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1 — Stage 5 adversarial review
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-16-OW2-MANUAL-C169-STAGE5-001; manual continuation, not scheduled Worker 03.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic replay comparator.
+- **Opening HEAD:** 68eeea11e9e76eca977c08b5ea0f8c48eb9c3f66; exact comparator/test blobs unchanged: 5ceee9033973ed8f0cb54c231999e13dea294d27 / 6658e19af610c31c38ab006488430dacaff17606.
+- **Stage 5 report:** research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
+- **Formal outcome:** MR-1 identity, MR-2 direction reversal, MR-3 shared-disjoint extension, and MR-4 mutation sensitivity remain valid under explicit preconditions. Exact reversal equations, MR-3 disjointness and sorted-union semantics, and MR-4 serialization-sensitive mutation semantics are recorded in report.
+- **Important domain correction:** current validator uses isinstance for list/dict/event_id and only shallowly validates payload dict. Direct Python callers can pass subclasses/custom nested objects; mixed mapping keys can fail sorted-key serialization; cycles/custom values may fail JSON encoding; Python json.loads accepts NaN/Infinity unless parse_constant rejects them. Therefore Stage 3 laws are not proven for every value currently accepted by Python API. Proposed strict domain is exact built-in list/dict/str plus recursively JSON-safe values, string keys, finite floats, no cycles, unique IDs, stable inputs. This is a proposed contract, not current enforcement.
+- **IDs:** no stripping/case-folding/Unicode normalization; only whitespace-only IDs rejected. Built-in string ordering is lexicographic. Treat IDs as opaque exact strings; do not silently normalize.
+- **Test selection:** MR-2 is highest-priority new independent relation; strengthen existing MR-4 payload test with exact snapshots and add a valid sequence mutation; add non-empty MR-1; add MR-3 only if incremental value justifies maintenance. Existing outer-array permutation test is already present. No test edits.
+- **Claim:** OW2-KNOW-032 appended as DERIVATION + STATIC_REVIEW, UNPROMOTED / NOT_TESTED; bounded to accepted-input domain and relation preconditions, not an empirical defect.
+- **Adaptation:** ADAPT-OW2-035 receives adversarial refinement; remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Verification:** no dynamic reproduction; tests/compile/CLI/CI/benchmark/runtime NOT_RUN. Stage 4 runner blocker remains unresolved. No source/test/schema/dependency/workflow/checklist acceptance changes.
+- **Architecture:** no runtime change; runtime and test maintenance overhead unmeasured. Rights UNKNOWN / DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; F8/F9 untouched.
+- **Next:** Stage 6 reconcile proposed strict JSON domain with existing acceptance and decide minimal tests/contract scope; no source/test changes while runner blocked.
