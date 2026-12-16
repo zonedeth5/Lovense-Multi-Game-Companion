@@ -2382,3 +2382,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Gate:** focused RED NOT_RUN / NOT_ESTABLISHED; source remains unchanged. No v2/v1 suites, compile, CI, benchmark, or runtime. Do not implement until expected RED is observed.
 - **Safety:** F7 only, offline synthetic; F8/F9 and real/private assets, live game/provider/account/network, bridge, device, and actuation remain excluded.
 - **Next:** obtain a permitted runner with repository access, execute the exact test revision, preserve raw command/output/exit status, and only then proceed.
+
+
+## Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — Stage 8 F7 exact RED and source correction
+
+- Owner: ChatGPT / Manual Integrated Coding Agent (MOD-OW2), not scheduled Checklist Worker 03.
+- Task: TASK-OW2-SRC-005-REMEDIATION-001; F7 only; user approval “You may begin f7” remains limited to exact F7 paths/change.
+- Successor bootstrap: modules/overwatch-2/SUCCESSOR_BOOTSTRAP_PROMPT.md; commit f2a9b53b30e911aa8ed1344fd7d0c73694b12687.
+- Exact RED: test-only commit f29c531707f9aaa44ecbf07733dff50cafb55853; test blob c598ce213337bf76b059036bc0511cf33e097668; source-before-fix blob c71dc36ed431f707ed11b880d68f2739fe856cc7.
+- Actions: run 49785459950 (job 153379208819) — 51 tests, one expected failure, ValueError not raised; run 49785459954 (job 153379210210) — v1 compatibility 40/40 pass, v2 39 tests with one expected failure, same ValueError not raised. Logs fetched and inspected. RED is VERIFIED.
+- Source fix: changed one guard in EvidenceReference.__post_init__ from isinstance(self.status, str) to type(self.status) is str. Commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; source blob 94fa0b94173fb795d77b5697818ca00fd0be5576; exact fetchback verified.
+- GREEN: NOT_RUN / NOT_VERIFIED. Two exact push workflow lookups for fix commit returned no runs. No post-fix v2/v1/compile result. F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- No further source edit until exact fix-commit CI result is available. F8/F9 excluded; parent task and unrelated focus-pair ownership unchanged.
+- Evidence: OBSERVATION from Actions logs and GitHub fetchback; DERIVATION for the type-check rationale. No simulation is presented as CI.
+- Rights/safety: rights UNKNOWN / DEFERRED; BLK-006 remains active for real/private assets, rights, truth, training, production and live use. Offline synthetic CI only; no live game/provider/account/network/bridge/device/actuation.
+- Architecture/process: one scalar validation guard; no new layer/dependency; runtime overhead NOT_MEASURED; NO_NEW_PROCESS_ADAPTATION.
+- Next bounded action: poll Actions for exact fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; inspect raw logs and require F7 regression, v2, v1 and compile to pass. If no run exists, record runner/workflow blocker; do not claim completion.
