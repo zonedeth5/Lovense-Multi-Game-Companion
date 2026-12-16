@@ -1210,3 +1210,15 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not task acceptance or implementation correctness.
 - **Stage 5:** Review complete; F1/F2/F3 remain open; F4/F5 structural checks pass; F6 targeted mutation tests pass. Parent TASK-OW2-SRC-005 remains OPEN.
 - **Next:** Stage 6 dialectic synthesis under TASK-OW2-SRC-005-REMEDIATION-001; no implementation.
+
+### Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 6
+
+- **Stage:** 6 of 9 — dialectic synthesis; DESIGN_SYNTHESIS_COMPLETE.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`.
+- **Decision:** user-selected GK-005 hybrid (immutable package baseline + host-resolved concrete policy); pure primitive remains separate from typed adapter.
+- **A:** rejected as trust-bearing interface; untrusted fixtures only. **B:** required for authority-bearing concrete instances but blocked pending trust-owner/bootstrap. **C:** accepted as structural floor only. **D:** selected architecture direction.
+- **F1/F2:** fully specified as design requirements; not implemented or accepted. **F3:** externally blocked; trust dependencies unidentified; trust states U.
+- **Output constraints:** atomic predicate/evidence records; independent aggregate recomputation; separate policy/inventory/subject/completeness states; authorization always NOT_EVALUATED.
+- **Execution:** no code or tests changed/run; no registry, resolver, keys, or product integration. No real/private assets or live system accessed.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 NOT_PROMOTED.
+- **Next:** Stage 7 claim certification; no implementation.
