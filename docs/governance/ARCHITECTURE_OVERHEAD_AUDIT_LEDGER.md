@@ -1574,3 +1574,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, throughput, storage, power, or developer-time benchmark was run.
 - **Evidence:** STATIC_REVIEW + DERIVATION + prior OBSERVATION. No new scientific claim; no tests or code changed.
 - **Next:** Stage 8 tests-first offline/synthetic architecture adaptation; keep trust gates U and authorization NOT_EVALUATED.
+
+
+## Architecture overhead audit — Run 3 / Global Cycle 126 / Overwatch Module Cycle 125 / Turn 1 — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Scope:** Static audit of the new offline replay comparison utility and its CLI.
+- **Pipeline:** two JSON arrays → strict envelope validation → event-ID indexing → deterministic set comparison → JSON diff output.
+- **Static complexity:** O(n+m) indexing/comparison work plus O(k log k) sorting for k output IDs; O(n+m) retained envelope references and output records. This is a code-structure estimate, not a measured benchmark.
+- **Architecture impact:** adds one local utility and test module; no service, network hop, provider adapter, bridge/device path, background worker, or persistent data store.
+- **Measured overhead:** NOT_MEASURED. No latency, memory, throughput, or storage benchmark.
+- **Evidence:** source/test exact Git blobs match tested local files; 12/12 focused tests pass; CLI smoke exit 0; py_compile exit 0. Existing replay/lifecycle regression NOT_RUN.
+- **Claim:** NO_NEW_SCIENTIFIC_CLAIM. No adaptation or promotion.
