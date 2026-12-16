@@ -1009,3 +1009,10 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - Counterevidence/limits: current CLI callers usually provide JSON-decoded values, but json.loads admits NaN/Infinity absent parse_constant; direct Python callers can supply broader objects. No runtime or mutation evidence exists. Proposed validation traversal cost remains unmeasured.
 - Falsifiers/review triggers: documented enforced JSON-only caller boundary; valid-domain counterexample; validator bypass; or measured hardening/test maintenance cost disproportionate to benefit.
 - Promotion gate: acceptance evidence FAIL/NOT_RUN; adaptation incremental value NOT_ESTABLISHED; no promotion candidate registered. Status: CERTIFIED_WITH_LIMITS / UNPROMOTED / NOT_TESTED.
+
+
+### Stage 7 citation correction — OW2-KNOW-032 / ADAPT-OW2-035
+
+- The Stage 7 certification report's initial Stage 5 report blob transcription is superseded. Correct Stage 5 report blob: 2a0cfd0a824aeb0435ccc61254f5434808199b14.
+- Current corrected Stage 7 report: modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md; blob 5cc579291693be965d7cd1e04d82fd024a793e9e.
+- This is a citation-only correction; certification status and conclusions are unchanged.
