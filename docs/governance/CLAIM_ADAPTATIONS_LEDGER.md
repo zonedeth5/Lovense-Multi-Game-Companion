@@ -798,3 +798,17 @@ No adaptation records created by this file initialization. Existing research cla
 - **Counterevidence/risks:** overlap with direct assertions; common-mode defect preservation; fixture helper could hide precondition defects; test maintenance cost and incremental fault detection remain unmeasured.
 - **Falsifiers:** a relation counterexample under the strict domain; direct tests already covering the same fault classes; helper coupling/invalid-input masking; no incremental detection in later authorized evaluation; or measured maintenance cost disproportionate to benefit.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No source/test/schema/dependency/workflow/acceptance changes.
+
+
+### ADAPT-OW2-036 — Event-time, immutable chunk and idempotent multi-loop job model
+
+- **Run/task:** Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Source claim:** OW2-KNOW-033; lineage OW2-SRC-081..087.
+- **Proposed adaptation:** Separate reference intake from media-byte eligibility; after a source-specific rights/policy gate, retain one immutable local source object and define virtual chunks by source SHA-256, stream index, rational time base and half-open PTS interval. Give each worker job a deterministic identity over chunk, task type, worker-contract version and model/config digest. Treat execution as at-least-once; use attempt IDs, lease epochs/fencing, retry limits and dead-letter states. Preserve worker outputs and aggregate revisions append-only; sort by source PTS, not processing time; keep partial coverage provisional and derive finite-source completeness from the expected chunk/job manifest.
+- **Platform boundary:** YouTube MVP remains user-submitted reference-only. No scrape, downloader, audiovisual cache or API-data-derived ranking. API-backed multi-owner discovery is HOLD pending specific policy review. YouTube audiovisual copies require prior written YouTube approval under current Developer Policies; a public URL or creator permission alone is not assumed sufficient.
+- **Coordination boundary:** SQLite WAL is only a same-host local-worker candidate; it is not a shared remote-loop database. Separate ChatGPT loops exchange versioned GitHub artifacts. Loop roles are proposed only; roster/quorum remains unpinned and no vote is authorized.
+- **Architecture impact:** no canonical runtime component or dependency selected. Virtual chunks are preferred as a measurement candidate, not a proven storage optimum. Candidate adaptive chunk sizes/revisit policies remain unselected.
+- **Evidence:** EXTERNAL + DERIVATION + STATIC_REVIEW; Stage 2 report commit 20544a7ec210e7b72d58a20c8ed2997a7b41e219; no tests, media, implementation, benchmark or runtime.
+- **Acceptance required before promotion:** synthetic tests for VFR/non-zero PTS/time bases/keyframe-boundary drift; out-of-order and duplicate worker completion; stale lease fencing; incomplete/late coverage; overlap dedup; immutable revisions; no-clobber outputs; authorized-media PTS verification; 50 GB storage/throughput/latency measurements. Exact acceptance definitions are deferred to Stage 3 and later stages.
+- **Falsifiers:** exact tests reveal event-time/coverage model errors; stale attempt can replace a newer result; source timestamp mapping cannot be preserved; or measured virtual-chunk/queue costs exceed a compared physical-chunk/alternative-queue baseline.
+- **Status:** PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No vote or canonical adoption.
