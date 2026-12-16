@@ -1928,3 +1928,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Status remains CLAIMED / PARTIALLY_COMPLETE; PowerShell tests NOT_RUN and DiagnosticCore.ps1 NOT_CREATED.
 - Next: Windows PowerShell 5.1 red-test execution; then implement only the Task 1 result-model and strict-certificate-policy functions.
 - Safety: no live endpoint, HTTP, account/game/provider, bridge, device, or actuation.
+
+## Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — task claim: OW2-PROMO-CAND-002
+
+- **Task:** TASK-OW2-SRC-005-REMEDIATION-001 / Stage 8 promotion-candidate processing overlay.
+- **Worker:** Integrated Coding Agent / MOD-OW2.
+- **Claimed scope:** assess OW2-PROMO-CAND-002 / OW2-KNOW-014 only against the canonical promotion gate; independent exact-integer derivation and recurrence cross-check; static review of the exact isolated oracle source blob; record limitations and disposition.
+- **Claim boundary:** no candidate 001 reassessment; no blocker processing; no implementation, tests, compile, CI, benchmark, production transfer, real/private data, live game/provider/account/network, bridge, device, or actuation.
+- **Pointer/preflight:** OW2-PTR-GOV-010; receipt appended to modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md.
+- **Claim start:** 2026-12-16; UTC time NOT_RECORDED. Branch community-development; starting branch head NOT_EXPOSED_BY_FILE_FETCH.
+- **Expected output:** one candidate assessment report, promotion-register disposition, evidence-ledger receipt, architecture/process audit, handoff and exact root-footer persistence.
+- **Status at claim:** IN_PROGRESS; OW2-KNOW-014 remains UNPROMOTED pending assessment. Candidate 001 already assessed in Run 2 / Global Cycle 96 / Turn 25 and is not repeated.
