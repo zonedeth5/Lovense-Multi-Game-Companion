@@ -9270,3 +9270,72 @@ manual_turn_run6_global_cycle_161_ci_green_addendum:
     stage: "8 of 9"
     action: "Reconcile the complete F7 acceptance matrix against current exact source, tests, and CI; explicitly decide whether low-level mutation of exact built-in records is in scope. Keep F8/F9 and production/live use excluded."
     status: "STAGE8_IN_PROGRESS; F7_OPEN; PERMUTATION_GREEN_VERIFIED"
+
+
+  manual_turn_run6_global_cycle_162_overwatch_module_cycle_161:
+    run: 6
+    global_cycle: 162
+    module_cycle: 161
+    turn: 1
+    worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not scheduled Checklist Worker 03"
+    branch: "community-development"
+    branch_head_before_footer_update: "51a900c7463259ff466830f4aff39fb4f83d8184"
+    current_stage:
+      number: 8
+      sequence: "8 of 9"
+      title: "Architecture adaptation — F7 permutation-invariance verification"
+      status: "STAGE8_BOUNDED_VERIFICATION_COMPLETE; F7_PERMUTATION_GREEN_VERIFIED; PARENT_ACCEPTANCE_OPEN_FOR_STAGE9_RECONCILIATION"
+    current_task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer: "OW2-PTR-F7-COMPARATOR-BOUNDARY-001"
+      scope: "F7 only; exact approved synthetic v2 adapter source/test paths"
+      authorization: "USER_APPROVED; F7 ONLY"
+    exact_revision:
+      test_commit: "34670239383d9abd6032a57e19e64a0efa2c7a96"
+      test_blob: "7faf9ed49bee8a98d217a4c166c4f3b5b678d4c1"
+      source_blob_unchanged: "1b033b3db3953b54d1e3946f98dfa42bcbbf07f4"
+    verification:
+      targeted_actions_run: "49792197864"
+      targeted_job: "153402372382"
+      targeted_result: "SUCCESS; 57/57 tests; compile passed"
+      compatibility_actions_run: "49792191004"
+      compatibility_job: "153402347239"
+      v1_result: "40/40 PASS"
+      v2_result: "45/45 PASS"
+      compile_result: "PASS for v1/v2 sources and tests"
+      raw_logs: "FETCHED_AND_INSPECTED"
+      permutation_test: "GREEN_VERIFIED; combined evidence/global-predicate/component/component-predicate permutation; digest and full returned evaluations equal"
+    residual_boundary_review:
+      result: "STATIC_REVIEW_COMPLETE_WITH_LIMITS"
+      enforced_boundary: "Exact nested EvidenceReference, PredicateInput, ComponentInput types and exact sort-key strings/status are revalidated before canonical sorting"
+      excluded_claims: "No protection claimed against arbitrary same-process code, concurrent mutation, or unrestricted low-level mutation of exact built-in instances"
+      snapshot_architecture: "NOT_ADDED"
+    evidence:
+      class: "OBSERVATION + STATIC_REVIEW"
+      source_changes_this_turn: "NONE"
+      checklist_acceptance_checkbox_mutation: "NONE"
+      runtime_benchmark: "NOT_MEASURED"
+    claims:
+      new_scientific_claim: "NO_NEW_CLAIM"
+      OW2_KNOW_028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+      ADAPT_OW2_033: "PROPOSED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED"
+      process_adaptation: "NO_NEW_PROCESS_ADAPTATION"
+    artifacts:
+      report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-PERMUTATION-GREEN-2026-12-16.md; blob 64fdef4fffd5a21627b21fda3b5949dbdc5ae858"
+      handoff: "modules/overwatch-2/TASK_HANDOFF.md; blob ce48772ff175e53fa9511fc3af638dc07021f68b"
+      architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob e0b153cf96bf0a96b4ea114611f79d727b12e309"
+      process_ledger: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; blob df6f126d400f92ade3ef7551b9d0be6858f920b1"
+      sign_in_register: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md; blob e742a66c7d2e31b3e697787a7a268318fb70335d"
+    safety:
+      scope: "OFFLINE_SYNTHETIC_ONLY"
+      F8_F9: "EXCLUDED"
+      real_private_assets_training_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+      rights: "UNKNOWN / DEFERRED"
+      trust_gates: "UNKNOWN"
+      live_use_authorization: "NOT_EVALUATED"
+      OW2_BLK_006: "ACTIVE_EXTERNAL_EVIDENCE_GATE"
+    next_turn:
+      stage: 9
+      action: "Perform recursive checklist audit and Stage 9 queue/handoff reconciliation for F7; do not mark acceptance complete unless all parent criteria are explicitly satisfied; update/fetch back root footer last."
+      scope: "F7 evidence only; no F8/F9 or live/production expansion"
+      status: "READY_FOR_STAGE9"
