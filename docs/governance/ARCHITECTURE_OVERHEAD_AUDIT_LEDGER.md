@@ -1336,3 +1336,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **No runtime hop added:** Proposed boundary is a type/API contract, not a new middleware service.
 - **Decision:** No optimization or implementation justified before Stage 7 certification and a representative schema/adapter plan. Keep a narrow feature-specific alternative if generic types create semantic loss.
 - **Evidence:** Static repository review + derivation. No code, tests, benchmark, or runtime measurement.
+
+## ARCH-AUDIT-2026-12-15-OW2-C106-T1 — Stage 7 certification
+
+- **Scope:** CANONICAL-FEATURE-IO-001, claim certification only.
+- **Finding:** The enforceable separation of audit-retained records from model-facing admission is a useful design invariant. A fixed five-state linear enum is not justified; training and evaluation have distinct purpose gates. Eligibility must be revocable with append-only transition evidence.
+- **Architecture:** Prefer boundary-local validation / type-safe adapter signatures / validated constructors; do not add a runtime middleware hop or duplicate record objects without a measured need.
+- **Overhead:** Static inference only. Schema complexity and transition audit burden likely increase; runtime, memory, latency, and maintenance overhead NOT_MEASURED.
+- **Decision:** Narrow the claim and adaptation; defer implementation choice until representative schema/language is inspected at Stage 8.
+- **Evidence:** Static repository review + derivation; no tests or runtime measurements.
