@@ -2688,3 +2688,18 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Effective counters for this separate video-ingestion task are therefore Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1. Preserve the earlier counter record as history; do not reuse Global Cycle 171.
 - The concurrent Run 6 task remains separate and is not claimed, completed, or modified here.
 - Next: Run 7 / Global Cycle 174 / Module Cycle 173 / Turn 1 — Stage 2 orthogonal research for the video-ingestion pipeline.
+
+
+## Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 architecture adaptation
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-16-CHATGPT-MOD-OW2-RUN6-CYCLE172-TURN1-001; sign-in commit 50d0020c7807e45a65beeb041262bb5c239d2b18.
+- **Task:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; offline synthetic event-ID keyed replay comparator.
+- **Opening evidence:** constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map blob 396e6f9b7ff7964eac54d8db387843f285ed03ca; Shared Agent Knowledge blob b63ffadb53103c01e994f091a1a98a6c5604b5be; Stage 7 report blob 5cc579291693be965d7cd1e04d82fd024a793e9e.
+- **Preflight:** fresh Stage 8 receipt appended to ISSUE_BLOCKER_POINTERS.md; PROCEED_WITH_LIMITS for documentary/test-architecture proposal only. BLK-005 and the replay Stage 4 runner-feasibility issue still block execution claims; BLK-006 remains active for external evidence/real data/live use.
+- **Stage 8 result:** minimal test-architecture proposal only. Preserve pure comparator/runtime pipeline; direct expected-output tests remain primary; add only MR-1 non-empty identity, MR-2 exact reversal, MR-4 serialization-distinct mutation at the existing function boundary; use a small deterministic strict-JSON fixture builder; defer MR-3. Keep recursive strict JSON hardening and CLI NaN/Infinity rejection separate as P1 public-API prerequisite.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-16.md; commit dd85bf7e146890c8f1e1770cdefa4bd8fa2541db; blob 836c240229cd7c5195f683656cb9f6127c4adb52.
+- **Ledger updates:** CLAIM_ADAPTATIONS_LEDGER.md appended ADAPT-OW2-035 Stage 8 proposal; blob 88b5ab12ac53ecf85843f57e5dc770edaefbfd25. ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md appended ARCH-AUDIT-2026-12-16-OW2-REPLAY-DIFF-008; blob f67adc47dff1804b2137cf9ba328bd37fa203b5f.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. No tests, compile, CLI, CI, mutation probes, benchmark, or runtime executed. No source/test/schema/dependency/workflow/acceptance-checkbox changes. ADAPT-OW2-035 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED; OW2-KNOW-032 remains CERTIFIED_WITH_LIMITS / UNPROMOTED / NOT_TESTED.
+- **Architecture:** no runtime component, service, dependency, queue, provider, bridge, device, or data-copy hop proposed. Test maintenance and incremental detection NOT_MEASURED.
+- **Safety:** offline synthetic/documentary only; rights UNKNOWN/DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; no real/private assets, game/provider/account/network/process/bridge/device/actuation.
+- **Next:** dedicated blocker-processing turn; reconcile blocker register and process exactly one eligible blocker. Do not combine with promotion-candidate processing.
