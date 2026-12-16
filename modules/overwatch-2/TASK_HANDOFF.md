@@ -1897,3 +1897,36 @@ Synthetic-only comparison utility; no current provider semantics, live-game comp
 - **Reconciliation rule:** preserve canonical F7/F8/F9 IDs. Carry these additional candidates into the next tests-first plan as supplemental issues; do not silently rewrite or merge their IDs. No code changes or new tests were made in this turn.
 - **Checklist:** the existing recursive audit remains valid (75 active rows; 23 checked; 52 open; 0 duplicate IDs; 0 orphan child IDs; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK). No checklist checkbox changed in this reconciliation.
 - **Next bounded action:** Run 4 / Stage 1 — reconcile the complete follow-up issue set and prepare an approval-gated tests-first remediation plan. Preserve v1 and all trust/authorization limits.
+
+## Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 issue reconciliation and design gate
+
+### Turn-open compliance receipt
+- Sign-in SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE1-001 appended before substantive planning; shared knowledge read in full; exact source revisions recorded in the register.
+- Constitution v1.3 §§2–4, 12, 14 and 17 inspected; foundational instructions v1.1 §§3, 6–9, 14–15 inspected; module governance v1.0 §§1–7 inspected. The Atomic Read Map requests module governance §§1–8, but no §8 heading exists in the current module file; pointer mismatch noted, no protected prose changed.
+- Module quick contract, active task, queue, checklist, handoff, process ledger index/matching entry, root YAML footer, v2 plan, adapter/tests, and canonical Stage 9 review inspected.
+- Skill routing: using-superpowers and brainstorming invoked; writing-plans read but not invoked because the design approval gate has not yet been passed.
+- Safety: offline/synthetic only; no live game, account, process, provider, bridge, network probe, real/private asset, or device action.
+- One bounded action: reconcile the Stage 9 issue set and identify implementation approaches; no source/test edits.
+
+### Reconciled issue set
+- **F7:** digest is permutation-canonical but returned predicate_evaluations retains request iteration order.
+- **F8:** EvidenceReference.status (CURRENT, REVOKED, UNKNOWN) is accepted but does not affect effective predicate state; a T predicate can remain T with only a REVOKED reference.
+- **F9:** timestamps are timezone-aware but original offset strings enter the digest, so equivalent instants can hash differently.
+- **Supplemental temporal issue:** future-dated observed_at relative to evaluated_at is accepted. Both values are caller-provided; relative validation is not trusted-clock evidence.
+- **Supplemental canonical binding:** canonical digest payload lacks explicit schema/baseline version identifiers.
+- **Supplemental tests:** add direct tests for extra/duplicate component predicates, duplicate component IDs, and empty component inventory, even where current source guards already exist.
+- **Security boundary:** Python same-process monkeypatching is not realistically preventable by this pure module; document the adapter as a deterministic validation component, not a hostile-code security boundary. Do not add brittle anti-monkeypatch logic.
+
+### Candidate contract decisions — PROPOSED, NOT USER-APPROVED
+- F7: sort returned evaluations by the stable key (scope, scope_id, predicate_name) and assert exact tuple invariance under request permutations.
+- F8: fail closed to U when a predicate's attached evidence set contains any REVOKED or UNKNOWN reference; CURRENT remains descriptive input metadata and does not authenticate evidence. Confirm whether an empty evidence set is invalid for all positive predicates or remains permitted by the existing schema.
+- F9: normalize timezone-aware timestamps to UTC before canonical serialization; add equivalent-offset equality tests.
+- Temporal: reject observed_at later than evaluated_at as structurally invalid; explicitly state this is caller-relative validation only, not proof of clock trust or freshness.
+- Digest: add immutable package-owned schema and baseline version constants to the canonical payload; a version change intentionally changes the digest.
+- Keep v1 byte-identical; retain all trust gates U and authorization NOT_EVALUATED; no rights/evidence-truth/production inference.
+
+### Design gate
+No design document or implementation plan created because the brainstorming approach-selection gate is still open. No source/test changes, test execution, compile, CI, benchmark, or runtime operation in this turn. Parent TASK-OW2-SRC-005 remains OPEN; F3 EXTERNALLY_BLOCKED; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-031 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### Next bounded action
+User selects the remediation approach. After selection, write the short design doc, request approval, then prepare the tests-first implementation plan. No code edits before those gates.
