@@ -816,3 +816,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Limitations:** Static design synthesis only. No Stage 6 tests, exploit execution, compile, CI, benchmark, runtime, cross-language, production, rights, authorization, or live-game evidence.
 - **Module implication:** Add exact built-in-string validation for `EvidenceReference.status` at construction, with focused adversarial coverage, unless a documented compatibility requirement triggers an explicit canonicalization design.
 - **Status:** SUPPORTED AS A BOUNDED DESIGN DERIVATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED.
+
+
+#### OW2-KNOW-028 — Stage 6 scope correction addendum
+
+- **Correction:** The initial Stage 6 comparison covered status-string rejection, canonicalization, and sort-only projection, but omitted a second Stage 5 counterexample already recorded in ADAPT-OW2-032 and the architecture audit: nested dataclass subclasses accepted through `isinstance` can override attribute access and return different values between validation and later sort-key reads.
+- **Additional evidence:** STATIC_REVIEW of the recorded adapter boundary plus SIMULATION of an analogous stateful attribute-read sequence. No repository exploit/test, compile, CI, or runtime was executed in Stage 6.
+- **Revised design comparison:** exact concrete-type checks for all nested record types plus exact built-in strings are the minimal defense against subclass polymorphism. A private immutable snapshot is stronger against later caller mutation/repeated reads but adds construction/copy cost and requires a separately explicit threat model. Sort-key-only projection remains insufficient.
+- **Scope/limits:** Exact-type checks do not prove isolation from deliberate low-level mutation of exact instances or concurrent same-process mutation. Choose snapshotting if those actors are in scope.
+- **Status:** Stage 6 synthesis complete with this addendum; claim remains DERIVATION + STATIC_REVIEW + bounded SIMULATION; NOT_IMPLEMENTED; NOT_TESTED; UNPROMOTED.
