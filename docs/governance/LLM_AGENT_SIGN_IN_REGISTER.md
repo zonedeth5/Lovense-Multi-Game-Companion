@@ -1,0 +1,27 @@
+# LLM Agent Sign-In / Sign-Out Register
+
+**Status:** Mandatory append-only operational register  
+**Scope:** Every LLM/agent/worker turn on every module and branch in this repository.  
+**Purpose:** Make ownership, active work, shared context consumption, and handoff visible across concurrent loops.
+
+## Mandatory protocol
+
+1. **Sign in before substantive work.** Append a row with a unique entry ID, stable agent/worker alias, run/global-cycle/module-cycle/turn, task and pointer, branch and known starting revision, UTC timestamp (or explicitly NOT_RECORDED), and status OPEN.
+2. **Read the mandatory shared knowledge document and Atomic Read Map every turn.** Record the exact document revision/blob or state NOT_READ and stop substantive work until it is read.
+3. **Record a compliance receipt** in the sign-in entry or linked handoff: constitution, module governance, task acceptance, blocker preflight, applicable safety gates, and one bounded action.
+4. **Claim one bounded task.** Check the queue and active claims first. Do not duplicate an unexpired claim. If an active claim conflicts, coordinate through the queue/handoff rather than editing the same objective.
+5. **Sign out after the turn.** Append a separate SIGN_OUT row referencing the sign-in ID; record outcome, artifacts/commit, tests actually run, unresolved blockers, next bounded action, and status COMPLETE, BLOCKED, or HANDOFF. Never rewrite the sign-in row.
+6. **Interrupted turns remain OPEN.** A later worker may mark them STALE only after checking the queue/handoff and recording the reason. Never silently erase or reuse an entry.
+7. **No personal secrets or sensitive personal data.** Use repository worker aliases, not legal names, emails, tokens, or account identifiers.
+
+A sign-in is an ownership/coordination record, not evidence that tests passed, that work was completed, or that a user approved a product or policy decision.
+
+## Append-only entries
+
+| Entry ID | Event | Agent / worker alias | Run / global cycle / module cycle / turn | Task / pointer | Branch / starting revision | Timestamp | Shared knowledge + read-map revision | Compliance / bounded action | Outcome / artifacts / tests | Next action / status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SIGNIN-2026-12-16-OW2-GOV-001 | SIGN_IN | ChatGPT / Checklist Worker 03 (MOD-OW2) | Run 3 / Cycle 118 / Module cycle 117 / Turn 1 | GOV-LLM-COORD-001 / governance amendment; no existing pointer | community-development / starting commit UNKNOWN (contents API does not expose branch head) | 2026-12-16; time NOT_RECORDED | Shared knowledge document being initialized; Atomic Read Map revision a0f175e783afa4dfc974e9299385d966f55dc19c | OPENING; required foundation and task reconciliation in progress | NOT_YET_RECORDED | Complete mandatory reads, then implement only the requested sign-in/shared-knowledge governance amendment; OPEN |
+
+## Sign-out entries
+
+Append one row per completed/interrupted turn. Keep the original sign-in entry unchanged.
