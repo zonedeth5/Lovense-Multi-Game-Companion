@@ -1662,3 +1662,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** USER_DECISION + OBSERVATION of exact repository artifacts. No runtime or concurrency benchmark.
 - **Acceptance:** each new turn must record sign-in, read both mandatory documents, and sign out; missing read/write is a stop condition. Cross-loop knowledge entries require provenance, evidence class, limitations, and falsifier/review trigger.
 - **Next:** apply the mandatory protocol on subsequent turns and continue the active remediation task at its current stage.
+
+### GOV-LLM-COORD-001 — exact persistence and readback closure
+
+- **Status:** COMPLETE — all six governance artifacts were fetched back from `community-development` after writes and their required entries were present. Sign-in correction and sign-out were appended to the register.
+- **Sign-in register:** blob `3d9d0c117ee8af48bad9895781dec0378c62800e`.
+- **Shared knowledge:** blob `2d29d7153350194658297467be9362f1c6e1526d`.
+- **Atomic Read Map:** blob `396e6f9b7ff7964eac54d8db387843f285ed03ca`.
+- **OW2 agent instructions:** blob `18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7`.
+- **OW2 handoff:** blob `bda5a31a11e09ad79c637292a49b666644114007`.
+- **Architecture audit:** blob `17411f03655e5165aa1f55d894ec64657350ca79`.
+- **Validation:** content fetchback only; no tests/CI or concurrency benchmark. No product runtime or code change.
+- **Next:** apply sign-in/read/sign-out protocol on every subsequent turn; continue remediation Stage 4 technical verification after fresh task/preflight reconciliation.
