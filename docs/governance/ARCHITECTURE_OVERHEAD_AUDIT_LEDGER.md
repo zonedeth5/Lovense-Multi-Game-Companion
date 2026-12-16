@@ -1893,3 +1893,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Architecture options: exact concrete-type checks on nested records plus exact built-in-string status validation, or a one-time immutable internal snapshot. The latter adds a copy/construction step; the former is likely the smaller change but should be compared for complete boundary coverage and compatibility. No new service/dependency is indicated.
 - Evidence: STATIC_REVIEW + DERIVATION + SIMULATION. Exact source/test blobs unchanged. No repository tests, compile, CI, benchmark, or runtime measurements this turn.
 - Measured overhead: NOT_MEASURED. No optimization claim. F7 remains OPEN pending Stage 6 synthesis, focused tests-first correction, and exact-revision verification.
+
+
+### Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 F7 dialectic architecture audit
+
+- Scope: compare exact-type constructor validation, explicit status canonicalization, and sort-key-only canonical projection for the residual EvidenceReference.status field.
+- Structural finding: the defect is a missing type-boundary check on a field already included in _evidence_sort_key. Exact built-in-string validation at EvidenceReference construction is the smallest coherent change and matches the existing _required_text boundary; no additional layer, service, dependency, or sorting mechanism is justified.
+- Trade-off: exact-type rejection narrows acceptance for str subclasses; canonicalization could preserve such callers only with a documented, explicit conversion contract; sort-only projection duplicates policy and leaves invalid values stored.
+- Disposition: Option A preferred conditionally; design only, no source/test change, no implementation authorization in this stage.
+- Measured overhead: runtime, latency, memory, CPU, I/O, benchmark, and test duration NOT_MEASURED.
+- Evidence: STATIC_REVIEW + DERIVATION; Stage 5 source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 6 report commit 70b05406d8b155d6e4116b591a70a114e99d68cc.
+- Safety: synthetic/documentary only; no live game/provider/account/network/bridge/device/actuation; trust and authorization unchanged.
