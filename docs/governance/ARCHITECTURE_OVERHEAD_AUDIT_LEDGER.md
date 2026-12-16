@@ -1923,3 +1923,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Incomplete alternatives:** status-only validation leaves the nested-record subclass bypass; sort-key-only projection leaves caller-owned values in records/results and may diverge from digest semantics.
 - **Disposition:** A1 preferred conditionally on no documented subclass-compatibility requirement. Stage 6 design only; no implementation, tests, compile, CI, benchmark, or runtime executed. F7 remains OPEN pending Stage 7 certification and later test-first implementation.
 - **Overhead:** no additional architectural component justified. Copy/allocation overhead for snapshotting is NOT_MEASURED; runtime, latency, memory, CPU, I/O, and benchmark effects remain NOT_MEASURED. No optimization claim. F8/F9 excluded.
+
+### Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 F7 claim certification
+
+- **Pipeline scope:** caller-owned evidence references → dataclass construction/composition → evaluator revalidation → scalar reads → canonical evidence sort → digest/output.
+- **Static finding:** two coupled boundaries remain: status is accepted with `isinstance(str)` despite participating in a sort key; nested record subclasses are accepted with `isinstance` and may override later attribute reads. Stage 6 final report blob `2d780383a2dbb4cc468cfa9e1f8bedde93957838`.
+- **Architecture disposition:** exact built-in comparator scalar validation plus exact concrete nested record types is the minimal design under the current no-subclass-compatibility assumption. Immutable validated snapshot remains the stronger alternative if hostile mutation/concurrency or subclass compatibility is in scope. No new service, layer, dependency, or sorting mechanism justified.
+- **Evidence:** STATIC_REVIEW + DERIVATION; prior stateful attribute-read analogue is SIMULATION, not repository execution.
+- **Measured overhead:** runtime, latency, CPU, memory, I/O, allocation, and benchmark NOT_MEASURED. No optimization claim. F8/F9 excluded.
