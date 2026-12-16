@@ -2664,3 +2664,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - The initial Stage 7 report blob 9e8c4164a6e1770ce43df6646576ac1d32c2f655 was superseded by a citation-only correction.
 - Current Stage 7 report blob: 5cc579291693be965d7cd1e04d82fd024a793e9e; commit af9739f16b2065a917d3cf2de16c82b7624c3744.
 - Correct Stage 5 report blob: 2a0cfd0a824aeb0435ccc61254f5434808199b14. No substantive finding changed.
+
+
+## Run 7 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1 — Stage 1 video-ingestion pipeline initialization
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); manual continuation, not a scheduled worker.
+- **Task:** TASK-OW2-VIDEO-INGEST-001 / checklist OW2-VIDEO-INGEST-001.a–.h / pointer OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **Sign-in:** SIGNIN-2026-12-16-CHATGPT-MOD-OW2-VIDEO-INGEST-R1-C170-T1-001; correction addendum will reconcile the run/cycle counters to Run 7 / Global Cycle 171 / Module Cycle 170.
+- **User decisions:** working-set planning target increased to 50 GB. Pipeline baseline and change-control process immutable by default. Candidate changes must be isolated in a fork/branch; only evidence passing the applicable promotion gate may proceed to a strict majority vote of registered loops; vote is a governance decision, not evidence. Loop roster/quorum is not yet pinned and no vote has occurred.
+- **Charter:** video-ingestion/PIPELINE_CHANGE_CONTROL_CHARTER_v0.1.md; USER-DIRECTED BASELINE / DESIGN-ONLY / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Stage 1 report:** research/OW2-VIDEO-INGEST-STAGE1-STATE-EXTRACTION-2026-12-16.md.
+- **Existing work preserved:** TASK-OW2-POC-001 remains IN_PROGRESS; OW2-EXP-001.f2 and .f remain open. TASK-OW2-TEST-002-REPLAY-DIFF-001 remains a separate claimed synthetic task; latest handoff Stage 6 is complete and Stage 7 was next. The root footer was stale at Stage 5; discrepancy is recorded, not silently overwritten.
+- **Proposed architecture direction only:** metadata registry and rights gate; 50 GB aggregate budget; immutable source plus virtual timestamp-range chunks by default; shared idempotent job queue; independent worker observations; cross-loop disagreement-preserving aggregator. Chunk duration, overlap, frame rate, queue backend, worker roster and thresholds remain unselected pending research/evidence.
+- **Rights and safety:** YouTube URL/public visibility does not establish permission to download or process video. Metadata-only discovery/documentation can proceed using documented interfaces; media bytes require source-specific authority, purpose, retention and policy review. No media download, scraping, private assets, game/provider/account/network/process/bridge/device access or actuation.
+- **Verification:** no tests, compile, CI, benchmark, inference, runtime or media acquisition. No code/source/test/workflow/dependency changes. No fork or vote. Storage capacity and processing performance NOT_MEASURED.
+- **Architecture audit:** static only; virtual chunk references may reduce per-worker duplication, but this remains an unmeasured hypothesis.
+- **Next bounded action:** Run 7 / Global Cycle 172 / Module Cycle 171 / Turn 1 — Stage 2 orthogonal research into provenance-preserving video segmentation and multi-worker job orchestration; no code, fork or media acquisition.
