@@ -8209,3 +8209,69 @@ yaml_persistence_state_footer:
       stage: "6 of 9 — dialectic synthesis"
       action: "Compare exact built-in-string validation against explicit canonicalization for EvidenceReference.status; preserve compatibility risks, alternatives, and falsifiers; keep F8/F9 excluded."
       status: "READY; F7_OPEN; IMPLEMENTATION_NOT_STARTED"
+
+
+  latest_turn_reconciliation_run5_global149_manual_addendum:
+    run: 5
+    global_cycle: 149
+    module_cycle: 148
+    turn: 1
+    current_step: "Stage 5 of 9 — F7 adversarial review; exact status-field and nested-record subclass comparator bypasses identified"
+    status: "COMPLETE_WITH_FALSIFYING_COUNTEREXAMPLES; F7_OPEN; PARENT_REMEDIATION_OPEN"
+    owner: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2); user-authorized remediation child only"
+    task:
+      id: "TASK-OW2-SRC-005-REMEDIATION-001"
+      pointer: "OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001"
+      parent: "TASK-OW2-SRC-005 remains OPEN and NOT_TRANSFERRED"
+    findings:
+      F7:
+        source_blob: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+        test_blob: "57ebf72a5976c37596e9888ceb4dcac2519be377"
+        direct_gap: "EvidenceReference.status uses isinstance(str) and is included in _evidence_sort_key"
+        additional_gap: "Nested EvidenceReference, PredicateInput, and ComponentInput subclasses are accepted via isinstance; a stateful __getattribute__ analogue can change a validated field before its later sort-key read"
+        evidence: "STATIC_REVIEW + DERIVATION + SIMULATION; minimal analogue only, not repository execution"
+        status: "OPEN; exact nested-type boundary or immutable validated snapshot required"
+      F8: "OPEN; NOT_PROCESSED"
+      F9: "OPEN; NOT_PROCESSED"
+      F3: "EXTERNALLY_BLOCKED"
+    artifacts:
+      stage5_report_blob: "872615046de0a5ff39c10010bdb583cf86323e84"
+      shared_agent_knowledge_blob: "9151b48bdf69651fd6a579c2f7a35c019e8153b1"
+      adaptations_ledger_blob: "d351a70be1ed949b1872c2151c2a38bc0b351b65"
+      architecture_audit_blob: "053d912aae4d2dd90d537e5eb0c75136cf53daa4"
+      task_handoff_blob: "6e63ebbf43412c21b3da21cb5e61973d037a3b14"
+      sign_in_register_blob: "57a9be15e8ff0c46629ef870aac690babdd5d8f6"
+      checklist_blob: "d3873eba3805c5bf02f3e72f824ee4c2c4cf6c4d"
+    verification:
+      source_test_fetchback: "VERIFIED; UNCHANGED"
+      changed_artifact_fetchback: "VERIFIED"
+      repository_tests_compile_ci_benchmark: "NOT_RUN_IN_STAGE5"
+      stage4_prior_ci: "49769116338 and 49769116346; targeted suites only, do not cover the Stage 5 residual paths"
+      checklist_audit:
+        active_rows: 75
+        checked: 23
+        open: 52
+        missing_ids: 0
+        duplicate_ids: 0
+        orphan_dotted_children: 0
+        checked_parents_with_open_descendants: 0
+        result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+        acceptance_checkboxes_changed: false
+    claims:
+      existing_claim_update: "OW2-KNOW-027 / GK-009 addendum; UNPROMOTED"
+      adaptation: "ADAPT-OW2-032; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+      promoted_claims_ledger: "UNCHANGED"
+      new_process_adaptation: "NONE"
+    trust_and_safety:
+      rights_truth_permission: "UNKNOWN / DEFERRED"
+      policy_inventory_trust: "UNKNOWN"
+      authorization: "NOT_EVALUATED"
+      live_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    next_turn:
+      run: 5
+      global_cycle: 150
+      module_cycle: 149
+      turn: 1
+      stage: "6 of 9 — dialectic synthesis"
+      action: "Compare exact nested-record type enforcement plus exact status validation against one-time immutable validated snapshots; preserve compatibility risks and falsifiers; no implementation or tests."
+      status: "READY; F7_OPEN; F8_F9_EXCLUDED"
