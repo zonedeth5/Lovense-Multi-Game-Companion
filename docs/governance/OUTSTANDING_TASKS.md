@@ -2119,3 +2119,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Adaptations:** ADAPT-OW2-032/033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Promoted ledger unchanged.
 - **Blockers:** BLK-001/003 resolved; BLK-002 decision/performance component open; BLK-004 evidence pending; BLK-005 matching oracle NOT_RUN_OR_NOT_RECORDED; BLK-006 external gate. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
 - **Next:** Stage 8 F7-only tests-first boundary correction; no F8/F9. Stop if exact scope/authorization is insufficient.
+
+
+### Run 5 / Global Cycle 151 — Stage 7 final report identity correction
+
+- Historical initial report: `5bd635f4db925e9178d06f38dc3ea0c5568af85e` (commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`).
+- Current final report: `9df5c1c5041803cfe534a8de99efddf58f0997b0`; revision-reconciliation addendum commit `40cbf40eba27b3fe9c8727bfeb6769564cea3247` resolves the final Stage 6 input to `2d780383a2dbb4cc468cfa9e1f8bedde93957838`.
+- Current source/test blobs remain `c71dc36ed431f707ed11b880d68f2739fe856cc7` / `57ebf72a5976c37596e9888ceb4dcac2519be377`; no source/test change or test run in Stage 7.
+- Claim certification remains bounded and non-promoted; F7 implementation open; F8/F9 not processed.
