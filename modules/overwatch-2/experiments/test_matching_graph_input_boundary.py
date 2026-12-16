@@ -323,5 +323,128 @@ class MatchingObjectiveSharedGraphTests(unittest.TestCase):
         self.assertEqual(lc.optimal_matching_count, 1)
 
 
+
+class MatchingObjectiveAdversarialTests(unittest.TestCase):
+    def build_graph(self, predictions, truths, edges=(), threshold=Fraction(1, 2)):
+        return normalize_matching_graph(
+            MatchingGraphInput(tuple(predictions), tuple(truths), tuple(edges), threshold)
+        )
+
+    def test_mt_tie_does_not_add_cardinality_as_secondary_objective(self):
+        graph = self.build_graph(
+            predictions=(
+                IntervalNode("P1", 0, 6, PARTITION),
+                IntervalNode("P2", 0, 3, PARTITION),
+            ),
+            truths=(
+                IntervalNode("T1", 0, 6, PARTITION),
+                IntervalNode("T2", 2, 8, PARTITION),
+            ),
+            edges=(
+                CandidateEdge("P1", "T1", Fraction(1)),
+                CandidateEdge("P1", "T2", Fraction(1, 2)),
+                CandidateEdge("P2", "T1", Fraction(1, 2)),
+            ),
+        )
+        result = objective_solver.solve_maximum_total_iou(graph)
+        self.assertEqual(result.objective_optimum, Fraction(1))
+        self.assertEqual(result.optimal_matching_count, 2)
+        self.assertEqual(result.selected_pairs, (("P1", "T1"),))
+        self.assertEqual(result.selected_cardinality, 1)
+
+    def test_repeated_solver_runs_are_deterministic(self):
+        graph = MatchingGraphSharedGraphTests().objective_fixture_graph(self)
+        first = objective_solver.compare_objectives(graph)
+        for _ in range(5):
+            self.assertEqual(objective_solver.compare_objectives(graph), first)
+
+    def test_empty_graph_has_one_empty_optimal_matching(self):
+        graph = self.build_graph((), ())
+        for result in objective_solver.compare_objectives(graph):
+            self.assertEqual(result.selected_pairs, ())
+            self.assertEqual(result.selected_cardinality, 0)
+            self.assertEqual(result.selected_total_iou, Fraction(0))
+            self.assertEqual(result.optimal_matching_count, 1)
+            self.assertEqual(result.unmatched_prediction_ids, ())
+            self.assertEqual(result.unmatched_truth_ids, ())
+
+    def test_prediction_only_graph_reports_all_prediction_ids_unmatched(self):
+        graph = self.build_graph((IntervalNode("P2", 0, 5, PARTITION),
+                                  IntervalNode("P1", 5, 10, PARTITION)), ())
+        for result in objective_solver.compare_objectives(graph):
+            self.assertEqual(result.unmatched_prediction_ids, ("P1", "P2"))
+            self.assertEqual(result.unmatched_truth_ids, ())
+
+    def test_truth_only_graph_reports_all_truth_ids_unmatched(self):
+        graph = self.build_graph((), (IntervalNode("T2", 0, 5, PARTITION),
+                                      IntervalNode("T1", 5, 10, PARTITION)))
+        for result in objective_solver.compare_objectives(graph):
+            self.assertEqual(result.unmatched_prediction_ids, ())
+            self.assertEqual(result.unmatched_truth_ids, ("T1", "T2"))
+
+    def test_no_admissible_edges_preserves_all_unmatched_identities(self):
+        other_partition = ("source-B", "frames", "clock-A", "kill")
+        graph = self.build_graph(
+            (IntervalNode("P", 0, 10, PARTITION),),
+            (IntervalNode("T", 0, 10, other_partition),),
+        )
+        for result in objective_solver.compare_objectives(graph):
+            self.assertEqual(result.selected_pairs, ())
+            self.assertEqual(result.unmatched_prediction_ids, ("P",))
+            self.assertEqual(result.unmatched_truth_ids, ("T",))
+
+    def test_many_predictions_to_fewer_truths_remains_one_to_one(self):
+        predictions = tuple(IntervalNode(f"P{i}", 0, 10, PARTITION) for i in range(3))
+        truths = tuple(IntervalNode(f"T{i}", 0, 10, PARTITION) for i in range(2))
+        edges = tuple(CandidateEdge(p.node_id, t.node_id, Fraction(1))
+                      for p in predictions for t in truths)
+        graph = self.build_graph(predictions, truths, edges)
+        result = objective_solver.solve_maximum_cardinality(graph)
+        self.assertEqual(result.selected_cardinality, 2)
+        self.assertEqual(len({p for p, _ in result.selected_pairs}), 2)
+        self.assertEqual(len({t for _, t in result.selected_pairs}), 2)
+        self.assertEqual(len(result.unmatched_prediction_ids), 1)
+
+    def test_fewer_predictions_to_many_truths_remains_one_to_one(self):
+        predictions = tuple(IntervalNode(f"P{i}", 0, 10, PARTITION) for i in range(2))
+        truths = tuple(IntervalNode(f"T{i}", 0, 10, PARTITION) for i in range(3))
+        edges = tuple(CandidateEdge(p.node_id, t.node_id, Fraction(1))
+                      for p in predictions for t in truths)
+        graph = self.build_graph(predictions, truths, edges)
+        result = objective_solver.solve_maximum_cardinality(graph)
+        self.assertEqual(result.selected_cardinality, 2)
+        self.assertEqual(len({p for p, _ in result.selected_pairs}), 2)
+        self.assertEqual(len({t for _, t in result.selected_pairs}), 2)
+        self.assertEqual(len(result.unmatched_truth_ids), 1)
+
+    def test_seven_prediction_vertices_are_rejected_before_enumeration(self):
+        predictions = tuple(IntervalNode(f"P{i}", 0, 10, PARTITION) for i in range(7))
+        truths = tuple(IntervalNode(f"T{i}", 0, 10, PARTITION) for i in range(6))
+        edges = tuple(CandidateEdge(p.node_id, t.node_id, Fraction(1))
+                      for p in predictions for t in truths)
+        graph = self.build_graph(predictions, truths, edges)
+        with patch.object(objective_solver, "_enumerate_graph_matchings",
+                          wraps=objective_solver._enumerate_graph_matchings) as enumerator:
+            with self.assertRaises(MatchingGraphValidationError) as caught:
+                objective_solver.solve_maximum_cardinality(graph)
+        self.assertEqual(caught.exception.code, "GRAPH_SIZE_LIMIT_EXCEEDED")
+        self.assertEqual(caught.exception.input_path, "predictions")
+        enumerator.assert_not_called()
+
+    def test_seven_truth_vertices_are_rejected_before_enumeration(self):
+        predictions = tuple(IntervalNode(f"P{i}", 0, 10, PARTITION) for i in range(6))
+        truths = tuple(IntervalNode(f"T{i}", 0, 10, PARTITION) for i in range(7))
+        edges = tuple(CandidateEdge(p.node_id, t.node_id, Fraction(1))
+                      for p in predictions for t in truths)
+        graph = self.build_graph(predictions, truths, edges)
+        with patch.object(objective_solver, "_enumerate_graph_matchings",
+                          wraps=objective_solver._enumerate_graph_matchings) as enumerator:
+            with self.assertRaises(MatchingGraphValidationError) as caught:
+                objective_solver.solve_maximum_cardinality(graph)
+        self.assertEqual(caught.exception.code, "GRAPH_SIZE_LIMIT_EXCEEDED")
+        self.assertEqual(caught.exception.input_path, "truths")
+        enumerator.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
