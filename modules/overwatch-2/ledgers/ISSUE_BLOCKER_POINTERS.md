@@ -608,3 +608,18 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Evidence checked:** `BLOCKER_REGISTER.md` blob `022a6fd9abe208e6c75dd4dc9b5e84ec17819d5a`; Stage 4 report blob `6529f356d7009e8cba52ba531106352eb3150e8a`; current v2 source blob `3b753461b58d0c23562a89f8cd61d93b7af817d2`; current v2 test blob `4d11bbacd2b6e996e6fe1209f53310edcfced997`; workflow blob `2bc9c8021dfe16bb5f706dd268625eb926b0de93`.
 - **Decision:** PROCEED_WITH_LIMITS — static source/test/workflow review and standard-library timestamp boundary probe only. No blocker status changed.
 - **Reviewed before substantive review:** YES.
+
+
+## Preflight receipt — TASK-OW2-SRC-005-REMEDIATION-001 / Run 4 Stage 6
+
+- **Pointer:** OW2-PTR-TASK-OW2-SRC-005 (existing task-level pointer; applies to public-source/policy documentation scope). Stage 6 narrowed action is synthetic adapter contract synthesis and CI lineage review; no asset download or private data use.
+- **Branch:** community-development; starting branch head not exposed by file fetch. Stage 4 historical CI commit separately verified as `fc5ff52a706305846ca59a60bae8c71971c3d64b`.
+- **OW2-BLK-001:** USER_DECISION_PENDING — NOT_RELEVANT to timestamp, serialization, and CI lineage synthesis; no MatchingGraphInputBoundary implementation.
+- **OW2-BLK-002:** USER_DECISION_PENDING — NOT_RELEVANT; no search-cap work.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT to this bounded synthesis; no prerequisite-chain changes.
+- **OW2-BLK-004:** EVIDENCE_PENDING — NOT_RELEVANT; no read-only user script evidence asserted.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING to this synthesis; no matching-oracle claim. Exact CI lineage for this separate envelope workflow was independently checked, but does not close BLK-005.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE — NOT_RELEVANT to synthetic contract/CI lineage analysis; continues to block real/private assets, rights, annotation truth, empirical transfer, production, and live-use claims.
+- **Decision:** PROCEED_WITH_LIMITS for read-only synthesis and historical CI artifact reconciliation.
+- **Constraints:** no source/test edits; no live/provider/account/network/bridge/device/actuation; no rights or trust claims; current-blob CI remains NOT_RUN.
+- **Reviewed before substantive synthesis:** YES.
