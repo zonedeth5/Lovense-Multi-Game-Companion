@@ -872,3 +872,13 @@ Pair-level acceptance is conjunctive:
 - **Method correction:** Parser included indentation before checkbox markers so nested child rows were counted. Stable IDs were extracted from the leading token only; references inside descriptions were not treated as checkbox IDs.
 - **Result:** PASS_WITH_OPEN_WORK. Structural integrity only; no semantic acceptance, implementation completion, or empirical validation claim. No checkbox state changed.
 - **Next:** Stage 5 adversarial review of the canonical feature I/O contract and Stage 4 synthetic reference oracle.
+
+### Run 2 / Global Cycle 104 / Overwatch Module Cycle 103 / Turn 1 — CANONICAL-FEATURE-IO-001 Stage 5
+
+- **Stage:** 5 of 9 — adversarial review.
+- **Status:** REVIEW_COMPLETE; PRODUCTION_SCHEMA_NOT_IMPLEMENTED; TESTS_NOT_RUN; CI_NOT_RUN.
+- **Artifact:** research/CANONICAL-FEATURE-IO-STAGE5-ADVERSARIAL-REVIEW-2026-12-15.md; blob 59f7b743380567cb89d6d0da4033cbe2b09eb8cf.
+- **Claim:** OW2-KNOW-022 recorded; ADAPT-OW2-027 proposed; both unpromoted.
+- **Findings:** Empty dependency lists can imply independence without completeness evidence; arbitrary split values pass; manifest type/version/cardinality constraints are missing; label-state/value eligibility is unchecked; result artifact lineage is incomplete; canonical serialization profile is underspecified.
+- **Acceptance impact:** Add implementation-level falsifiers before schema/adapter completion. No production implementation or existing checklist checkbox is marked complete by this review.
+- **Next:** Stage 6 dialectic synthesis; compare strict fail-closed and permissive audit-only partial-record handling.
