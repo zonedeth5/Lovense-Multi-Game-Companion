@@ -473,3 +473,13 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Process deviation:** supplemental model/workflow commits preceded Stage 5 read receipt/preflight; preserved and documented. No canonical adapter or Stage 4 canonical tests changed during Stage 5 review.
 - **Blockers:** BLK-001/002/004/005 NOT_RELEVANT; BLK-003 RESOLVED; BLK-006 remains active external evidence/rights/authority gate.
 - **Decision:** Stage 5 REVIEW_COMPLETE; acceptance NOT_PASSED; parent TASK-OW2-SRC-005 OPEN. Next Stage 6 dialectic synthesis; no implementation.
+
+### Stage 6 dialectic-synthesis preflight — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1; branch `community-development`; starting head `41e389f026fa5abffe56eaae69aae9df78f30b43`; sign-in commit `68d779e325a305c80cb73442f5f813222e6e25d6`.
+- **Issue/task:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001. Stage 6 design synthesis only; no implementation or test execution.
+- **Blockers reviewed:** BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (matching boundary plan only); BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate search-cap decision); BLK-003 RESOLVED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (no user script evidence claim); BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (no committed test execution claim in this synthesis); BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS any rights, source-owner authority, real/private asset, empirical, product, or live-use conclusion, none of which is asserted.
+- **Relevant evidence refreshed:** constitution v1.3; shared knowledge fully read (GK-001..006, including user-selected GK-005 hybrid); Atomic Read Map; module governance/instructions; Stage 1 plan; Stage 2 standards comparison; Stage 3 formal decomposition; Stage 5 adversarial review; previous Stage 6 pure-primitive/typed-adapter decision; current queue, checklist, handoff, blocker register, and footer.
+- **Decision:** PROCEED_WITH_LIMITS — compare four trust-boundary designs and synthesize a minimal defensible architecture only. Preserve host trust owner, registry authority/bootstrap, inventory producer/attester, signer, cryptographic mechanism, and freshness policy as UNIDENTIFIED / NOT_SELECTED.
+- **Sequencing note:** sign-in was appended after initial shared-knowledge/Atomic Read Map fetches; no substantive synthesis occurred before sign-in. Deviation recorded in sign-in row.
+- **Next:** produce Stage 6 synthesis report; no code, tests, keys, resolver, registry, or product integration.
