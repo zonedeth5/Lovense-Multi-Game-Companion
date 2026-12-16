@@ -1411,3 +1411,14 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Architecture overhead:** one pure in-process validation boundary; no service/network/runtime game path added. Resource and maintenance costs NOT_MEASURED.
 - **Task status:** parent TASK-OW2-SRC-005 remains OPEN.
 - **Next bounded action:** Stage 9 of 9 — adversarial review of typed-envelope bypasses, purpose/revision/component/evidence substitution, N/A handling, result binding, and non-authorization semantics; then final acceptance/persistence audit.
+
+
+## Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — Stage 8 duplicate-write reconciliation
+
+- **Discovery:** The live branch already contained canonical Stage 8 files and a Stage 8 completion report (`eligibility_envelope.py`, `test_eligibility_envelope.py`, and `OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md`). The current checklist still marked Stage 8 as next, while this handoff and architecture ledger recorded Stage 8 complete / Stage 9 next.
+- **Mistake and preservation:** Two duplicate candidate files were committed without first checking the canonical paths: `research/eligibility-oracle/typed_envelope.py` (commit `254a8acc50cb1469f6adaee32778d259b1ec536e`) and `test_typed_envelope.py` (commit `bf8565a334533edb728759a7982c17d64a379ea8`). They remain preserved but are UNREVIEWED / NOT_CANONICAL / NOT_INTEGRATED. No existing file was overwritten or deleted.
+- **Reconciliation report:** `research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md`; commit `53ca9d69bd9405833077b62070dbae66203b16b2`.
+- **Candidate-only verification:** isolated Python 3.13 run: 27/27 tests pass; py_compile exit 0. The placeholder RED run failed with 16 errors because the placeholder omitted adapter symbols; it is not counted as a clean behavioral RED phase. A spreadsheet-runtime startup diagnostic was emitted. These tests do not validate the canonical adapter.
+- **Design divergence:** canonical adapter uses an explicit EnvelopePolicy and explicit UNKNOWN applicability; duplicate candidate hard-codes purpose/components/predicates and invents stale/revoked evidence rejection without an authoritative freshness policy. The duplicate is not interchangeable and must not be integrated.
+- **Status:** Stage 8 remains complete only as documented by the canonical implementation; this turn adds no new accepted Stage 8 work. Parent TASK-OW2-SRC-005 remains OPEN. No claim/adaptation promoted. No real assets, private data, network, game, provider, account, bridge, device, training, or actuation used.
+- **Next:** reconcile checklist/queue status against canonical Stage 8 evidence, then Stage 9 adversarial review of the canonical adapter only.
