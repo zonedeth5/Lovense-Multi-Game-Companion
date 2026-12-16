@@ -471,3 +471,14 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Claim class:** DERIVATION + SYNTHESIS. Provenance is repository artifacts and static logical review; no empirical validation.
 - **Promotion:** NOT_READY; promoted ledger unchanged.
 - **Turn claim count:** One existing claim assessed; NO_NEW_CLAIM.
+
+### OW2-KNOW-023 — Stage 8 architecture adaptation disposition
+
+- **Origin:** Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 8.
+- **Existing claim assessed:** OW2-KNOW-023; bounded design certification from Stage 7 retained. **New claim:** NO_NEW_CLAIM.
+- **Adaptation:** ADAPT-OW2-028 refined as a boundary-local, purpose-bound admission capability/view over one immutable canonical audit record. Feature/inference, training, and evaluation remain separate purposes. The proof is bound to record digest, purpose, policy/schema version, evidence references, and eligibility revision; adapter use rejects stale/revoked proofs.
+- **Key design constraint:** one canonical record remains authoritative; no mandatory five-state linear chain, duplicated full record, middleware hop, or new runtime service. Audit/display remains read-only. Eligibility may be revoked; transition history is append-only.
+- **Evidence:** DERIVATION + DESIGN_SYNTHESIS; static repository review. No implementation, tests, CI, benchmark, real data, training, or empirical transfer.
+- **Assumptions/open issue:** the eventual language must support a non-forgeable proof construction path, and the adapter must obtain an authoritative current revocation/evidence view. If this requires a network hop or duplicated cache, compare against sealed immutable variants before implementation.
+- **Falsifiers:** proof forgery/reuse across purposes or records; stale proof accepted after revocation; audit record reaches model adapter without admission; target-only changes inference projection; extra runtime hop/copy without measurable justification.
+- **Status:** UNPROMOTED. ADAPT-OW2-028 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
