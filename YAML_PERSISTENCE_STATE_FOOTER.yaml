@@ -4,9 +4,13 @@ yaml_persistence_state_footer:
   run: 3
   cycle: 117
   turn: "1"
-  current_step: "Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 — Stage 2 orthogonal concept research for TASK-OW2-SRC-005-REMEDIATION-001"
-  status: "STAGE_2_COMPLETE; TUF_IN_TOTO_SLSA_SIGSTORE_CYCLONEDX_RESEARCH_RECORDED; NO_CODE_CHANGES; NO_TESTS_RUN; NO_NEW_SCIENTIFIC_CLAIM; F1_F2_OPEN; F3_TRUST_OWNER_EXTERNAL; F4_F5_REVERIFICATION_PENDING; F6_TEST_REFACTOR_PENDING; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN"
+  current_step: "Run 3 / Global Cycle 117 / Overwatch Module Cycle 116 / Turn 1 — Stage 2 research reconciliation, source-version correction, and persistence audit for TASK-OW2-SRC-005-REMEDIATION-001"
+  status: "STAGE_2_COMPLETE; SOURCES_OW2_SRC_070_TO_075_INDEXED; SLSA_V1_2_VERSION_CORRECTION_RECORDED; CHECKLIST_AUDIT_R2_PASS_WITH_OPEN_WORK; NO_CODE_CHANGES; NO_TESTS_RUN; NO_NEW_SCIENTIFIC_CLAIM; F1_F2_OPEN; F3_TRUST_OWNER_EXTERNAL; F4_F5_REVERIFICATION_PENDING; F6_TEST_REFACTOR_PENDING; SYNTHETIC_ONLY; NO_ASSET_ACQUISITION; RIGHTS_UNKNOWN"
   branch: "community-development"
+  global_work_priority:
+    lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
+    actual_compute_or_runtime_usage: "NOT_MEASURED; planning preference only, not resource telemetry"
+    distinction: "Separate from the repository two-lane development/review allocation below."
   two_lane_workflow:
     allocation_target:
       direct_module_development_outside_review_process: "50 percent"
@@ -26,7 +30,7 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 2
     current_stage_title: "Orthogonal concept research — trusted policy distribution and asset-inventory provenance"
-    stage_status: "STAGE_2_COMPLETE; EXTERNAL_STANDARDS_RESEARCH_RECORDED; NO_CODE_CHANGES; NO_TESTS_RUN; NO_NEW_SCIENTIFIC_CLAIM; F1_F2_OPEN; F3_TRUST_OWNER_EXTERNAL; F4_F5_REVERIFICATION_PENDING; F6_TEST_REFACTOR_PENDING"
+    stage_status: "STAGE_2_COMPLETE; SOURCES_OW2_SRC_070_TO_075_INDEXED; SLSA_V1_2_VERSION_CORRECTION_RECORDED; CHECKLIST_AUDIT_R2_PASS_WITH_OPEN_WORK; NO_CODE_CHANGES; NO_TESTS_RUN; NO_NEW_SCIENTIFIC_CLAIM; F1_F2_OPEN; F3_TRUST_OWNER_EXTERNAL; F4_F5_REVERIFICATION_PENDING; F6_TEST_REFACTOR_PENDING"
     stage_position: "2 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -463,9 +467,9 @@ yaml_persistence_state_footer:
         status: "EXACT_FETCHBACK_VERIFIED"
       stage2_research:
         path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-ORTHOGONAL-CONCEPT-RESEARCH-2026-12-16.md"
-        commit: "b402dc597dbf66dbaeaf25d3b88fd12d2489fac4"
-        blob: "c2a9ad8d13d2e8a31edb8372b0a0cf704a5d4c06"
-        status: "EXACT_FETCHBACK_VERIFIED"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "cc0b59187950f1cd25d40fe3a77de8a5deca5e55"
+        status: "EXACT_FETCHBACK_VERIFIED; SLSA_V1_2_ERRATUM_APPENDED"
       pointer_registry:
         path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
         commit: "f9d143ed481764c4827d8693b8c1edda337a7034"
@@ -473,19 +477,19 @@ yaml_persistence_state_footer:
         status: "EXACT_FETCHBACK_VERIFIED"
       task_queue:
         path: "docs/governance/OUTSTANDING_TASKS.md"
-        commit: "762371ac2a761f669cc27bff06b458742e6168e3"
-        blob: "d7a0a4709df63a7e844181ec86b72887e90ecd8b"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "178a0e1b5af77f302375d778e6a54511cadf1076"
         status: "EXACT_FETCHBACK_VERIFIED"
       handoff:
         path: "modules/overwatch-2/TASK_HANDOFF.md"
-        commit: "698bbee44e5c2a427ad9dee8928197bc713a584c"
-        blob: "3faede8832321e1a137f5c6f6c6a28c676ef6565"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "943cecc8b0de048e4978f8cec2dc079dc7de37bd"
         status: "EXACT_FETCHBACK_VERIFIED"
       checklist:
         path: "modules/overwatch-2/WORK_CHECKLIST.md"
-        commit: "e5201074c619d2a4064caff3258773036a396c08"
-        blob: "333fe138990647e80a096a9935d6b5d578e8ef81"
-        status: "EXACT_FETCHBACK_VERIFIED; 75_ACTIVE_ROWS; 23_CHECKED; 52_OPEN; ZERO_DUPLICATES_ORPHANS_PARENT_DESCENDANT_ERRORS"
+        commit: "972a7b067b8b289660f5b1f8759217640a5b7dfb"
+        blob: "d5dcc37b17fd080bf36a55d703e0198a1d1569b3"
+        status: "EXACT_FETCHBACK_VERIFIED; 75_ACTIVE_ROWS; 23_CHECKED; 52_OPEN; ZERO_DUPLICATES_ORPHANS_PARENT_DESCENDANT_ERRORS; AUDIT_R2"
       architecture_audit:
         path: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
         commit: "45c228bac7c7a32dc2376e192601e35cba1b7077"
@@ -493,9 +497,24 @@ yaml_persistence_state_footer:
         status: "EXACT_FETCHBACK_VERIFIED"
       knowledge_ledger:
         path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
-        commit: "a71c6ea8fe47f28304d16f3c1c72651448e4e1b6"
-        blob: "6eea14172b2976d12910382c1437bcec4504c4fa"
-        status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_SCIENTIFIC_CLAIM"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "6bb356d71c96d38271cc5d0814bf92d9d21fff90"
+        status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_SCIENTIFIC_CLAIM; SLSA_VERSION_CORRECTION_APPENDED"
+      source_register:
+        path: "modules/overwatch-2/sources/SOURCE_REGISTER.md"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "1898ce19a8d91178e2da27767dad7b5fd307c22c"
+        status: "EXACT_FETCHBACK_VERIFIED; OW2_SRC_070_TO_075_ADDED"
+      adaptation_ledger:
+        path: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "4ecf8f70730b5751fd4bb2b3fa2338515bbe168c"
+        status: "EXACT_FETCHBACK_VERIFIED; ADAPT_OW2_030_STAGE2_SUPPLEMENT_PROPOSED_NOT_PROMOTED"
+      process_improvement_ledger:
+        path: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+        commit: "908467195abc3dc0c58758e017388d71877bd2c0"
+        blob: "bb3243fa81ba1aa80533597bc11d7b11b3abe198"
+        status: "EXACT_FETCHBACK_VERIFIED; NO_NEW_PROCESS_ADAPTATION; PI_OW2_010_PROPOSED"
     execution:
       code_changes: "NONE_IN_STAGE2"
       tests_ci_benchmarks: "NOT_RUN"
@@ -506,7 +525,7 @@ yaml_persistence_state_footer:
       runtime_overhead: "NOT_MEASURED"
       evidence: "EXTERNAL_PRIMARY_SOURCES + DERIVATION; no empirical validation"
     checklist_audit:
-      id: "CHK-AUDIT-2026-12-16-OW2-C117-T1"
+      id: "CHK-AUDIT-2026-12-16-OW2-C117-T1-R2"
       rows: 75
       checked: 23
       open: 52
@@ -515,7 +534,7 @@ yaml_persistence_state_footer:
       orphan_children: 0
       checked_parents_with_open_descendants: 0
       result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
-      checklist_blob: "333fe138990647e80a096a9935d6b5d578e8ef81"
+      checklist_blob: "d5dcc37b17fd080bf36a55d703e0198a1d1569b3"
     next_turn:
       run: 3
       global_cycle: 118
@@ -5997,3 +6016,24 @@ run_3_global_cycle_117_turn_1:
     stage: "3 of 9 — Mathematical decomposition"
     issue: "TASK-OW2-SRC-005-REMEDIATION-001"
     action: "Formalize policy/inventory identity and completeness, global/component predicates, atomic result traceability, and aggregation invariants; no implementation."
+
+
+  final_turn_reconciliation:
+    branch_head_before_footer: "972a7b067b8b289660f5b1f8759217640a5b7dfb"
+    current_stage: "2 of 9 — Orthogonal concept research; COMPLETE"
+    new_source_register_rows: "OW2-SRC-070..075"
+    source_version_correction: "SLSA v1.1 historical reference superseded for current guidance by SLSA Build Provenance v1.2"
+    current_turn_claim: "NO_NEW_SCIENTIFIC_CLAIM"
+    adaptation: "ADAPT-OW2-030 Stage 2 supplement; PROPOSED / NOT_PROMOTED"
+    process_improvement: "NO_NEW_PROCESS_ADAPTATION; PI-2026-12-16-OW2-010 remains proposed/unmeasured"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-16-OW2-C117-T1-R2"
+      rows: 75
+      checked: 23
+      open: 52
+      duplicates: 0
+      missing_parent_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    next_action: "Stage 3 mathematical decomposition of policy/inventory binding, completeness, atomic predicate results, and deterministic aggregation; no implementation."
