@@ -1384,3 +1384,15 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Known scope:** source version UNKNOWN is treated as an explicit nonblank lineage value, preserving the projection's existing contract; vocabulary remains unvalidated. No defaults or inference.
 - **Limits:** no provider/game/account/process/network/bridge/device access; no live compatibility, rights, permission, production readiness, or runtime overhead claim. No PR/merge.
 - **Next:** diagnose why the repository's Actions run is not observable or run the exact branch suite in a full checkout; then complete the structural checklist audit and root footer only after evidence status is settled.
+
+## Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — TASK-OW2-FEAT-COMBAT-POLICY-001
+
+- **User direction:** Continue to the next Overwatch feature, preserving the existing footer and one-feature-at-a-time workflow.
+- **User attestation carried forward:** User replied "verified" for the preceding OW2-FEAT-002.c context-quality component. Record as USER_REPORTED only; it does not substitute for GitHub Actions or independent verification. Checklist machine-verification state remains open.
+- **Feature slice:** OW2-FEAT-003.a — offline policy classifier for already-normalized kill/assist/death candidates.
+- **Pointer/preflight:** `tasks/OW2-PTR-TASK-OW2-FEAT-COMBAT-POLICY-001.md`; inherited blocker review BLK-001..005 NOT_RELEVANT to isolated synthetic normalized classification; BLK-006 remains a hard gate for real/private data, annotation truth, provider/live transfer, and production claims. PROCEED_WITH_LIMITS.
+- **Implementation:** `features/combat_event_policy.py` returns a minimal immutable classification record. It supports `combat.kill`, `combat.assist`, and `combat.death`; only explicit `SELF_CONFIRMED` recipient scope becomes `OFFLINE_CANDIDATE`; `OTHER` is EXCLUDED; `UNKNOWN` abstains. Unsupported events, wrong game/schema, non-offline source, non-ready health, disallowed live disposition, and missing evidence abstain.
+- **Privacy/policy:** no player name, BattleTag, roster identity, or raw payload is emitted. Every result remains `LIVE_DISABLED`; no haptic/bridge/device authorization or publisher permission is inferred.
+- **TDD and local verification:** test file committed before implementation. Twelve focused synthetic tests PASS in a reconstructed local harness using the implementation logic; this is not a full repository checkout. Exact-commit GitHub Actions run 49742568283 was observed IN_PROGRESS after workflow commit 2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58; final result pending.
+- **Commits:** test-first `6bcb43df3aa7d44a21d4fa776e1e2e535b33f5d1`; implementation `ce01f24da671169d2eb2812be60275c1217c5990`; package export `a6a90e7eed414f0ed9042b774c0badb4b4b76c02`; workflow `ff6078f212cb0fd8017709b7bbdaa295f33e4ede`; README `2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58`; task pointer `31ce5cf2f8eb9f152900cec3aa5158778823422c`.
+- **Next:** verify the Actions run and fetch back every changed file. Keep parent OW2-FEAT-003 open; do not merge.
