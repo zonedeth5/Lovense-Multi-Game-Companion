@@ -482,5 +482,20 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
         self.assertNotEqual(single_result.evaluation_digest, duplicate_result.evaluation_digest)
 
 
+    def test_timestamp_parser_accepts_profile_fraction_and_numeric_offset(self):
+        ref = m.EvidenceReference(
+            evidence_id="valid-profile-time",
+            source_id="synthetic-source",
+            source_revision="r1",
+            observed_at="2026-12-16T00:00:00.123456+05:30",
+            status="CURRENT",
+        )
+        self.assertEqual(ref.observed_at, "2026-12-16T00:00:00.123456+05:30")
+        self.assertEqual(
+            m._canonical_timestamp(ref.observed_at),
+            "2026-12-15T18:30:00.123456Z",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
