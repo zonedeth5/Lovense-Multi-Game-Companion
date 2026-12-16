@@ -4,8 +4,8 @@ from context_projection import project_match_context
 from context_snapshot_reducer import reduce_context_snapshot
 
 
-def event(payload, evidence="fixture:context-reducer", source_version="fixture-v1"):
-    return {
+def event(payload, evidence="fixture:context-reducer", source_version="fixture-v1", **overrides):
+    value = {
         "schema_version": "0.1",
         "source_adapter": "synthetic-context-fixture",
         "source_class": "LOCAL_SIMULATION",
@@ -16,6 +16,8 @@ def event(payload, evidence="fixture:context-reducer", source_version="fixture-v
         "evidence_reference": evidence,
         "payload": payload,
     }
+    value.update(overrides)
+    return value
 
 
 def snapshot(evidence="fixture:context-reducer", source_version="fixture-v1", **fields):
