@@ -44,6 +44,8 @@ def _validate_event(event: Any, index: int) -> None:
     )
     if not isinstance(event["event_id"], str) or not event["event_id"].strip():
         raise ValueError(f"{label}.event_id must be a non-empty string")
+    if not isinstance(event["event_type"], str):
+        raise ValueError(f"{label}.event_type must be a string")
     if event["event_type"] not in EVENT_FIELDS:
         raise ValueError(f"unsupported event_type: {event['event_type']!r}")
     if type(event["sequence"]) is not int or event["sequence"] < 0:
