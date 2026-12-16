@@ -2444,3 +2444,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Required next evidence:** approved boundary implementation, pre-enumeration cap tests, exact-revision offline benchmark with predeclared latency/memory thresholds, raw distributions/adverse tails, declared environment, and exact fetchback.
 - **No execution:** no source/test change, tests, compile, CI, benchmark, runtime, or promotion-candidate processing.
 - **Next blocker lane:** OW2-GOV-009.b remains open; reconcile the current register and process exactly one next blocker in a separate turn. Do not process a promotion candidate in that turn.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 177 — Stage 3 repository inspection batch 3
+
+- **Status:** CLAIMED / STAGE_3_COMPLETE_WITH_LIMITS; parent remains open; all checklist children OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Scope:** exactly three additional public repositories inspected: dmlc/decord, NVIDIA/DALI and PyAV-Org/PyAV.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-REPOSITORY-INSPECTION-BATCH3-2026-12-16.md; commit 29e49c1d9f39b7edb5e5a82b1f9f6dd9ecb0b36d; blob 0e636d60aa1a95f303d9cf46d18b4b7a646d0e1f.
+- **Source register:** OW2-SRC-094..096; commit 6407a7cb3c7ceccfed491406c7ef65c71312c095; blob 47caa8f590c950e0ab0246fb72b8b13c1da348a1.
+- **Filtered outcome:** Decord retained as a batched frame-reader benchmark candidate; NVIDIA DALI retained only as a conditional GPU-batch candidate; PyAV retained as a PTS/timebase/seek correctness-reference candidate. None is selected or adopted. Combined with Stage 3 batches 1–2, the repository inspection pass is complete.
+- **Stage 4 direction:** synthesize versioned contracts for source reference/authority, immutable media object, timebase map, virtual/physical chunk, 50 GB storage ledger, job/attempt/lease, worker observation, aggregate revision and human review. Pre-register an authorized-fixture benchmark matrix; do not implement or change the canonical pipeline.
+- **No adoption or execution:** no code/data copied, dependency, pipeline/schema/worker/queue/chunk change, media/API acquisition, tests, compile, CI, benchmark, inference or runtime. No fork/merge/vote or promotion. No checklist acceptance item changed.
+- **Safety:** OW2-BLK-006 active; YouTube references/allowed metadata remain separate from audiovisual media bytes; source-specific authority required before local media enters processing. Rights UNKNOWN / DEFERRED; live-use NOT_EVALUATED.
+- **Metrics:** 50 GB remains a planning target. Storage capacity, throughput, time-to-first-chunk, p50/p95 latency, CPU/GPU/RAM, disk I/O, storage amplification and output quality remain NOT_MEASURED.
+- **Next:** Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — Stage 4 end-to-end architecture synthesis and formal contract decomposition.
