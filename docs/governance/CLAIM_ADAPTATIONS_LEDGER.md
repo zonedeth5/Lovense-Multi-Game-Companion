@@ -731,3 +731,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Falsifiers:** Counterexample under documented semantics; no additional mutant detection; redundant coverage; or test maintenance cost exceeding demonstrated value.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Stage 2 research only; no code/test changes or implementation permission.
 - **Report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE2-FULLTEXT-RESEARCH-2026-12-16.md`, commit `4ac93234888fe06cd851c9b9e078d48e8aad14cf`.
+
+
+### ADAPT-OW2-035 — Stage 3 formalization addendum
+
+- **Task/run:** TASK-OW2-TEST-002-REPLAY-DIFF-001; Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1.
+- **Formal specification:** MR-1 identity; MR-2 direction reversal; MR-3 shared-disjoint extension; MR-4 single-field mutation sensitivity. Exact preconditions, output equations, falsifiers, invalid-input boundaries, and current-test redundancy are recorded in the Stage 3 report.
+- **Implementation-specific correction:** the comparator compares all envelope fields by sorted-key compact JSON serialization; it does not sort by `sequence` or enforce monotonic sequence values. A valid change to the `sequence` field therefore changes the shared record classification. Array-order permutation remains a separate input-order invariance property.
+- **Test-selection refinement:** keep all four relations as candidates; MR-4 is a targeted strengthening of existing payload-mutation coverage, with exact before/after snapshot assertions and a valid sequence-field mutation. Keep the existing array-order test. Direct expected-output tests remain primary.
+- **Fault probes:** added/removed swap; changed snapshot omission/corruption; shared-extension omission; sequence ignored; output ordering based on input order. Evaluate only in a later authorized tests-first stage.
+- **Status:** PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No incremental detection benefit or mutation score has been demonstrated.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; exact comparator/test blobs `5ceee9033973ed8f0cb54c231999e13dea294d27` / `6658e19af610c31c38ab006488430dacaff17606`; report blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
+- **Falsifiers:** valid-input counterexample; redundant tests with no new fault detection; incorrect relation under current serializer/validator semantics; or measured maintenance cost exceeding demonstrated benefit.
+- **Next:** Stage 4 test-only execution plan and runner/CI feasibility review. No source/test edits in Stage 3.
