@@ -2023,3 +2023,9 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Exact source/test blobs statically inspected: 3b753461b58d0c23562a89f8cd61d93b7af817d2 / 4d11bbacd2b6e996e6fe1209f53310edcfced997.
 - Limitation: repository module/tests, compile, CI and benchmark NOT_RUN; no authorized repository execution environment available. No source/test code changed.
 - Next: acquire authorized execution environment and run focused regression RED before any source repair.
+
+### Stage 4 current-branch reconciliation — test blob and parallel evidence
+
+- The current exact v2 test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`; it contains `test_component_id_rejects_str_subclasses_with_custom_ordering` as a constructor-level rejection test. Intermediate test blob `f831708ad97f1e4a322fe224d7b62f14b0c7ab61` is retained in history but superseded for current execution.
+- Separate Stage 4 isolated report blob `48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454` and knowledge claim OW2-KNOW-026 were added concurrently. They document an isolated Python reproduction only; they do not establish repository test execution.
+- Current test has NOT been run; RED NOT_OBSERVED; production source unchanged. The malformed intermediate hash in the previous Stage 4 queue note is superseded by the exact blob above.
