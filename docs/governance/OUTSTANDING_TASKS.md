@@ -1857,3 +1857,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Verification:** static read-only review plus Python standard-library datetime boundary probe; repository tests/compile/CI NOT_RUN this turn. No live/provider/account/network/bridge/device/actuation or real/private assets.
 - **Limits:** v1 remains unchanged; four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; no rights, truth, freshness, production, or cross-version claim.
 - **Next:** Run 4 / Stage 6 — dialectic synthesis of UTC boundary handling, F11 regression, Python support policy, and Stage 4 artifact lineage. No source edits until the synthesis and required approval gate are satisfied.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 138 / Overwatch Module Cycle 137 / Turn 1 — Stage 6 synthesis
+- **Status:** STAGE_6_SYNTHESIS_COMPLETE; RECOMMENDATIONS_RECORDED; USER_DECISIONS_NOT_INFERRED; NO_SOURCE_OR_TEST_CHANGES.
+- **Canonical report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-SERIALIZATION-DIALECTIC-SYNTHESIS-2026-12-16.md`; commit `691cffb107ede534390f80e4f6358d15f91cfab2`.
+- **F12:** recommend UTC-normalizable Python datetime range inclusive; reject outside instants with stable field-specific ValueError; no clamp/truncate.
+- **F13:** preserve raw timestamp spelling in returned references; full result+digest equality for permutations of same refs; normalized semantic projection+digest equality for equivalent-offset spelling reassignment; preserve duplicate multiplicity.
+- **F14:** Python 3.12 is the only observed CI baseline; formal supported range remains UNDECLARED pending owner decision.
+- **F15 correction:** Stage 5's test-path mismatch claim was wrong. Stage 4 run 49746523657 checked commit `fc5ff52a706305846ca59a60bae8c71971c3d64b`; exact source/test blobs at that commit match Stage 4 report. 40 v1 tests + 26 v2 tests passed and compile step succeeded. Current branch blobs differ; current-blob CI remains NOT_RUN.
+- **F16:** no public result codec requirement found; defer wire serialization absent a separately approved cross-boundary requirement.
+- **Verification:** Stage 4 Actions run/jobs/logs and exact historical commit fetchback independently inspected. No tests/compile/new CI run this turn.
+- **Limits:** four trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED; synthetic/offline only.
+- **Next:** Stage 7 claim certification of Stage 6 recommendations/evidence classes; no implementation or promotion.
