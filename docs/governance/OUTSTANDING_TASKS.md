@@ -1675,3 +1675,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Architecture audit:** blob `17411f03655e5165aa1f55d894ec64657350ca79`.
 - **Validation:** content fetchback only; no tests/CI or concurrency benchmark. No product runtime or code change.
 - **Next:** apply sign-in/read/sign-out protocol on every subsequent turn; continue remediation Stage 4 technical verification after fresh task/preflight reconciliation.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 3 / Global Cycle 120 / Overwatch Module Cycle 119 / Turn 1 — Stage 4 result
+
+- **Status:** STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS; parent TASK-OW2-SRC-005 remains OPEN.
+- **Test-first artifact:** `modules/overwatch-2/research/eligibility-oracle/test_stage4_contract.py`; blob `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`; exact fetchback verified.
+- **Raw-results transcript:** `modules/overwatch-2/research/eligibility-oracle/STAGE4-RAW-RESULTS-2026-12-16.txt`; blob `b83c8f1aa8e2c1878da18398e416dcb9cbf68c43`; exact fetchback verified. This is explicitly a normalized transcript, not a byte-identical local capture.
+- **Exact local inputs:** adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; primitive blob `10ec495200a62c0a2fb7357b008810ecfceb5ed3`; new test blob matches the committed test.
+- **RED/GREEN evidence:** 13 tests run; 8 passed, 5 expected assertion failures, 0 test errors on final run. The five failures identify absent separate global/component predicate policy fields, global predicate records on the envelope, atomic predicate/evidence result records, and separate content/trust result dimensions. Existing timezone/future-evidence/malformed-UNKNOWN-reference/empty-inventory/authorization/digest-mutation/permutation/7-atom conjunction checks passed.
+- **Compile:** `python -S -m py_compile eligibility_oracle.py eligibility_envelope.py test_stage4_contract.py` — exit 0.
+- **Limits:** Full repository test suite and CI NOT_RUN. No adapter implementation, real assets, external evidence, game/provider/account/network, bridge, device, or actuation.
+- **Preflight timing deviation:** Blocker register/queue were read before the initial local RED run, but the new Stage 4 phase-change receipt was persisted after that run; this was recorded in the pointer register. No code/test file was written to the repository before the receipt.
+- **Finding status:** F1/F2 contract gaps reproduced; F3 trust/result representation absent; F4/F5 existing local behavior passed these targeted tests but exact committed full suite not rerun; F6 non-vacuous mutation test passed in the new suite.
+- **Claims/adaptation:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Next:** Stage 5 adversarial review of the test contract, trust model, counterexamples, and remaining F1–F6 boundaries; no production integration.
