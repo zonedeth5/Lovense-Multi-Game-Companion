@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 159
+  cycle: 163
   turn: "1"
-  current_step: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — Stage 8 F7 nested-record exact-type correction GREEN_VERIFIED; F7 acceptance remains open pending permutation-invariance audit"
-  status: "RUN6_STAGE8_F7_IN_PROGRESS; NESTED_BOUNDARY_RED_VERIFIED; EXACT_TYPE_SOURCE_FIX_COMMITTED; EXACT_COMMIT_GREEN_VERIFIED; F7_ACCEPTANCE_OPEN_PENDING_PERMUTATION_AUDIT; F8_F9_EXCLUDED"
+  current_step: "Run 6 / Global Cycle 163 / Overwatch Module Cycle 162 / Turn 1 — Stage 8 F7 post-construction status mutation regression GREEN_VERIFIED; state/applicability scalar-subclass scope decision pending"
+  status: "RUN6_STAGE8_F7_IN_PROGRESS; NESTED_BOUNDARY_GREEN_VERIFIED; PERMUTATION_GREEN_VERIFIED; POST_CONSTRUCTION_STATUS_MUTATION_GREEN_VERIFIED; SCALAR_ENUM_SUBCLASS_SCOPE_DECISION_PENDING; F7_OPEN; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -9228,18 +9228,70 @@ manual_turn_run6_global_cycle_161_overwatch_module_cycle_160:
     live_use_authorization: "NOT_EVALUATED"
     OW2_BLK_006: "ACTIVE; unchanged"
   acceptance:
-    permutation_coverage: "STRENGTHENED_BY_TEST_ONLY_CASE; execution pending"
-    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED"
+    permutation_coverage: "GREEN_VERIFIED on exact test commit 34670239383d9abd6032a57e19e64a0efa2c7a96; Actions 49792197864 and 49792191004"
+    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED; explicit scope decision pending for PredicateInput.state/applicability str subclasses"
     performance_overhead: "NOT_MEASURED"
   next_turn:
     run: 6
-    global_cycle: 162
-    module_cycle: 161
+    global_cycle: 164
+    module_cycle: 163
     turn: 1
     stage: "8 of 9"
-    action: "Obtain exact-commit execution of the 45-test v2 suite, v1 compatibility suite, combined targeted suite, and compile for 34670239383d9abd6032a57e19e64a0efa2c7a96. If Actions remain absent, record the runner/workflow blocker; do not modify source or advance F7 acceptance without evidence."
-    status: "STAGE8_IN_PROGRESS; F7_OPEN; EXECUTION_PENDING"
+    action: "Await explicit user decision on extending F7 exact built-in str enforcement to PredicateInput.state and PredicateInput.applicability. If approved, add tests first and run exact-commit CI; if declined, record the explicit exclusion and proceed to Stage 9 recursive checklist review without claiming broad subclass hardening."
+    status: "STAGE8_IN_PROGRESS; F7_OPEN; SCOPE_DECISION_PENDING"
 
+
+manual_turn_run6_global_cycle_163_status_mutation_addendum:
+  run: 6
+  global_cycle: 163
+  module_cycle: 162
+  turn: 1
+  stage: "8 of 9"
+  branch: "community-development"
+  test_commit: "50d907993a60e750ab894a12c674c3b28a604928"
+  test_blob: "9e0153a494552fab23fb052f09c8ff0bdb237e5a"
+  source_blob_unchanged: "1b033b3db3953b54d1e3946f98dfa42bcbbf07f4"
+  regression: "evaluator rejects EvidenceReference.status str subclass installed after construction via object.__setattr__"
+  exact_commit_actions:
+    targeted_run: 49792955067
+    targeted_result: "SUCCESS"
+    contract_run: 49792955055
+    contract_result: "SUCCESS"
+    test_steps: "SUCCESS"
+    compile_steps: "SUCCESS"
+    raw_logs: "NOT_RETRIEVED; job/step metadata inspected"
+  coverage:
+    nested_record_subclasses: "GREEN_VERIFIED"
+    stateful_evidence_subclass: "GREEN_VERIFIED"
+    permutation_invariance: "GREEN_VERIFIED; runs 49792197864 and 49792191004"
+    post_construction_status_subclass: "GREEN_VERIFIED; exact commit 50d907993a60e750ab894a12c674c3b28a604928"
+  residual:
+    predicate_state_str_subclass: "STATIC_RISK; isinstance(str) plus set membership permits caller-defined hash/equality behavior"
+    predicate_applicability_str_subclass: "STATIC_RISK; same boundary"
+    repository_test_for_residual: "NOT_ADDED"
+    source_change_for_residual: "NONE; outside currently explicit F7 approval wording pending user decision"
+  disposition:
+    overall_F7: "OPEN / ACCEPTANCE_NOT_PASSED"
+    checklist_checkbox_mutation: "NONE"
+    claim_promotion: "NONE"
+    new_scientific_claim: "NONE"
+    process_adaptation: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY; F7"
+    F8_F9: "EXCLUDED"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+  next_turn:
+    run: 6
+    global_cycle: 164
+    module_cycle: 163
+    turn: 1
+    stage: "8 of 9"
+    action: "User scope decision on exact built-in str enforcement for PredicateInput.state and applicability; then tests-first if approved."
+    status: "F7_OPEN; SCOPE_DECISION_PENDING"
 
 manual_turn_run6_global_cycle_161_ci_green_addendum:
   test_commit: "34670239383d9abd6032a57e19e64a0efa2c7a96"
