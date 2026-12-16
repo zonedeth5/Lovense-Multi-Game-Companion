@@ -156,3 +156,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence class/status:** USER_DECISION_CONTEXT + OBSERVATION. Exact-commit Actions targeted and compatibility runs `49793794133` / `49793794035` succeeded; logs and fetchback were inspected. Applied only to the stated synthetic F7 boundary.
 - **Limitations:** This does not authorize F8/F9, any other path or source expansion, production integration, real/private assets, training, rights claims, live game/provider/account/network, bridge, device, or actuation. OW2-BLK-006 remains active; live-use authorization remains NOT_EVALUATED.
 - **Falsifier / review trigger:** Any scope expansion beyond the two named files/fields, changed compatibility contract, regression in exact-revision tests, or explicit user revocation requires a new decision and preflight.
+
+
+### GK-012 — Video-pipeline changes require fork isolation, evidence promotion, and loop majority
+
+- **Date/source:** 2026-12-16; explicit user decision during Run 7 / Global Cycle 171 / MOD-OW2 video-ingestion Stage 1.
+- **Scope:** TASK-OW2-VIDEO-INGEST-001 and the future Overwatch offline video discovery/intake/chunking/multi-loop processing pipeline.
+- **Decision:** The canonical pipeline baseline and its change-control process are immutable by default. Candidate changes are isolated in a fork/branch; exact reproducible evidence, adversarial review, and applicable source/adaptation/claim promotion gates must pass before registered loops vote. Canonical adoption requires a strict majority of the registered loops and a reviewed, minimal-diff merge with migration/rollback and post-merge verification. Rejected/deferred candidates and their evidence remain preserved.
+- **Evidence class:** USER_DECISION for the governance rule; DEFINITION for its recorded sequence. No technical pipeline change has been tested or adopted.
+- **Limitations:** Voting is a governance decision, not evidence or a truth test. Registered loop electorate/quorum has not yet been enumerated. This decision does not amend project-wide protected foundations, grant media rights, or authorize live use.
+- **Related artifact:** modules/overwatch-2/video-ingestion/PIPELINE_CHANGE_CONTROL_CHARTER_v0.1.md.
+- **Review trigger/falsifier:** Any direct canonical-pipeline mutation without a passed evidence gate and recorded majority vote violates this decision. Amendments require an explicitly authorized successor charter version; preserve v0.1.
