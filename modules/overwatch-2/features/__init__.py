@@ -4,14 +4,37 @@ The package exposes pure feature logic. It has no provider, network, bridge,
 or device side effects.
 """
 
-from .context_snapshot_reducer import (\n    ContextSnapshotReduction,\n    ContextSnapshotState,\n    FieldChange,\n    reduce_context_snapshot,\n)\nfrom .context_projection import (\n    ContextProjection,\n    FieldProvenance,\n    MatchContext,\n    project_match_context,\n)\nfrom .session_lifecycle import (
+from .context_quality import ContextQualityAssessment, classify_context_quality
+from .context_snapshot_reducer import (
+    ContextSnapshotReduction,
+    ContextSnapshotState,
+    FieldChange,
+    reduce_context_snapshot,
+)
+from .context_projection import (
+    ContextProjection,
+    FieldProvenance,
+    MatchContext,
+    project_match_context,
+)
+from .session_lifecycle import (
     MatchLifecycleState,
     MatchLifecycleTransition,
     reduce_match_lifecycle,
 )
 
 __all__ = [
-    "ContextSnapshotReduction",\n    "ContextSnapshotState",\n    "FieldChange",\n    "reduce_context_snapshot",\n    "ContextProjection",\n    "FieldProvenance",\n    "MatchContext",\n    "project_match_context",\n    "MatchLifecycleState",
+    "ContextQualityAssessment",
+    "classify_context_quality",
+    "ContextSnapshotReduction",
+    "ContextSnapshotState",
+    "FieldChange",
+    "reduce_context_snapshot",
+    "ContextProjection",
+    "FieldProvenance",
+    "MatchContext",
+    "project_match_context",
+    "MatchLifecycleState",
     "MatchLifecycleTransition",
     "reduce_match_lifecycle",
 ]
