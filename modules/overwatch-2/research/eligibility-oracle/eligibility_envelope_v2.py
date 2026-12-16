@@ -33,8 +33,8 @@ _EVIDENCE_STATUSES = frozenset({"CURRENT", "REVOKED", "UNKNOWN"})
 
 
 def _required_text(value, field):
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError(f"{field} must be a non-empty string")
+    if type(value) is not str or not value.strip():
+        raise ValueError(f"{field} must be a non-empty built-in str")
     return value
 
 
