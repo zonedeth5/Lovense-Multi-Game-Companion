@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 3
-  cycle: 112
+  cycle: 114
   turn: "1"
-  current_step: "Run 3 / Global Cycle 112 / Overwatch Module Cycle 111 / Turn 1 — offline context snapshot/update reducer, CI verification, and persistence audit"
-  status: "OFFLINE_CONTEXT_SNAPSHOT_REDUCER_SYNTHETICALLY_CHECKED; CI_35_107_5_AND_COMPILE_PASS; OW2_FEAT_002_PARENT_OPEN; NO_LIVE_INTEGRATION; SRC_005_CLAIM_RELEASED"
+  current_step: "Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — offline combat event policy classifier, exact-commit CI, and persistence audit"
+  status: "OW2_FEAT_003_A_SYNTHETICALLY_CHECKED; CI_55_107_5_AND_COMPILE_PASS; OW2_FEAT_002_C_SYNTHETICALLY_CHECKED; PARENTS_002_003_OPEN; NO_LIVE_INTEGRATION"
   branch: "ow2/match-session-lifecycle"
   two_lane_workflow:
     allocation_target:
@@ -87,7 +87,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 3 / Global Cycle 112 / Overwatch Module Cycle 111 / Turn 1: TASK-OW2-FEAT-CONTEXT-REDUCER-001; offline context snapshot/update reducer and synthetic regression suite verified; no live provider/bridge integration."
+    current_task: "Run 3 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1: TASK-OW2-FEAT-COMBAT-POLICY-001; offline normalized kill/assist/death policy classifier synthetically checked; no live provider/bridge integration."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -99,10 +99,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-013; DERIVATION + SYNTHESIS; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-FEAT-CONTEXT-REDUCER-001; offline deterministic context snapshot/update reducer implemented; GitHub Actions tests and Python compilation passed; parent OW2-FEAT-002 remains open."
+    module_current_task: "MOD-OW2 / Worker03: TASK-OW2-FEAT-COMBAT-POLICY-001 / OW2-FEAT-003.a; offline normalized combat candidate classifier implemented; GitHub Actions run 49742568283 passed 55 feature tests, 107 dataset-audit tests, 5 provider-status parser tests, and py_compile; parent OW2-FEAT-003 remains open."
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Next bounded feature: OW2-FEAT-002.c context quality/eligibility gate; classify complete, partial, and unusable projected context without filling missing fields; offline/synthetic only."
+    module_next_task: "Next bounded feature: OW2-FEAT-004 roster handling and identifier minimization; define a synthetic-only minimal-field policy contract; do not parse BattleTags or implement identity extraction."
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -5579,11 +5579,11 @@ run_3_global_cycle_112_turn_1:
     live_use: "DISABLED"
   next_turn:
     run: 3
-    global_cycle: 113
-    module_cycle: 112
+    global_cycle: 115
+    module_cycle: 114
     turn: 1
     stage: "1 of 9 — Next bounded feature intake / setup"
-    action: "Begin OW2-FEAT-002.c: implement a deterministic offline context quality/eligibility gate for complete, partial, and unusable context; preserve UNKNOWN fields and source provenance; create pointer/preflight and test first."
+    action: "Begin OW2-FEAT-004 roster handling and identifier minimization with one offline synthetic-only minimal-field policy slice; exclude BattleTag parsing and identity extraction; create pointer/preflight and test first."
 
 
 
@@ -5666,3 +5666,79 @@ run_3_global_cycle_113_turn_1:
     turn: 1
     stage: "1 of 9 — Verification continuation / resolve CI observability"
     action: "Verify the exact active branch head and execute the complete Overwatch offline feature, dataset-audit, provider-status parser, and py_compile workflow; investigate why GitHub Actions run/status lookup is empty. If all full-suite checks pass, mark OW2-FEAT-002.c SYNTHETICALLY_CHECKED; otherwise repair only the failing bounded component. Keep parent OW2-FEAT-002 open and do not merge."
+
+
+run_3_global_cycle_114_turn_1:
+  task_id: "TASK-OW2-FEAT-COMBAT-POLICY-001"
+  checklist_item: "OW2-FEAT-003.a"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  global_cycle: 114
+  module_cycle: 113
+  turn: 1
+  stage: "9 of 9 — Persistence and recursive audit"
+  status: "SYNTHETICALLY_CHECKED; EXACT_COMMIT_CI_SUCCESS; PARENT_FEATURE_OPEN"
+  branch: "ow2/match-session-lifecycle"
+  task_pointer: "OW2-PTR-TASK-OW2-FEAT-COMBAT-POLICY-001"
+  blocker_preflight: "BLK-001/002/003/004/005 NOT_RELEVANT to isolated synthetic normalized classification; BLK-006 remains a hard gate for real/private data, annotation truth, provider/live transfer, and production claims; PROCEED_WITH_LIMITS"
+  user_attestation: "User said verified for preceding OW2-FEAT-002.c; preserved as USER_REPORTED, distinct from independent CI evidence."
+  implementation:
+    source: "modules/overwatch-2/features/combat_event_policy.py"
+    source_commit: "ce01f24da671169d2eb2812be60275c1217c5990"
+    source_blob: "d74c3b08245c4abe3f11db2d614411aeb77a3c2e"
+    tests: "modules/overwatch-2/features/tests/test_combat_event_policy.py"
+    tests_commit: "6bcb43df3aa7d44a21d4fa776e1e2e535b33f5d1"
+    tests_blob: "42c433bcbe54f04ba5719d0aab9279d4be8e67d3"
+    package_exports_commit: "a6a90e7eed414f0ed9042b774c0badb4b4b76c02"
+    workflow_commit: "ff6078f212cb0fd8017709b7bbdaa295f33e4ede"
+    documentation_commit: "2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58"
+    pointer_commit: "31ce5cf2f8eb9f152900cec3aa5158778823422c"
+    behavior: "combat.kill/combat.assist/combat.death accepted only as normalized candidate types; SELF_CONFIRMED becomes OFFLINE_CANDIDATE; OTHER is EXCLUDED; UNKNOWN abstains; all results LIVE_DISABLED; no player identity emitted; no output/actuation authorization"
+  verification:
+    github_actions:
+      run_id: 49742568283
+      commit: "2d8d2321f43e2505286a5e6d2ad09ec9bc6eee58"
+      conclusion: "SUCCESS"
+      offline_feature_tests: "55/55 PASS"
+      dataset_audit_tests: "107/107 PASS"
+      provider_status_parser_tests: "5/5 PASS"
+      py_compile: "PASS"
+    focused_local_tests: "12/12 PASS in reconstructed local synthetic harness; full checkout not used for this local run"
+    workflow_job: "match-lifecycle; all steps completed successfully"
+  persistence:
+    queue_commit: "8424c11e48ed7e2498eef74f10660f4788ec64e7"
+    handoff_commit: "b1c89a8f818a8314ad305abe633fd615d3da2e0d"
+    architecture_audit_commit: "a4f319715481b502426bfbc5bfd7b288b8df7399"
+    checklist_commit: "f1705569904e56e51a299fe558c96cf3f6433f99"
+    checklist_blob: "2bb86640f65c4b85e275b64a2fae14e3f61501ab"
+    checklist_audit:
+      id: "CHK-AUDIT-2026-12-16-OW2-C114-T1"
+      result: "PASS_WITH_OPEN_WORK"
+      checkbox_rows: 80
+      checked: 28
+      open: 52
+      dotted_child_rows: 32
+      duplicate_ids: 0
+      missing_parent_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      scoped_items: "OW2-FEAT-002.c and OW2-FEAT-003.a checked; parents OW2-FEAT-002 and OW2-FEAT-003 remain open"
+    readback: "Implementation, tests, package exports, workflow, README, pointer, queue, handoff, architecture audit, and checklist exact-fetchback verified before root footer write."
+  evidence:
+    class: "SIMULATION + DERIVATION"
+    new_research_claim: "NONE"
+    implementation_status: "OW2-FEAT-003.a SYNTHETICALLY_CHECKED; OW2-FEAT-002.c now independently CI-verified"
+    live_provider_compatibility: "UNKNOWN"
+    live_policy_authorization: "NOT_ESTABLISHED"
+    rights: "UNKNOWN / DEFERRED"
+    runtime_memory_latency: "NOT_MEASURED"
+  safety:
+    game_account_process_network_provider: "NOT_ACCESSED"
+    bridge_device_actuation: "NOT_USED"
+    live_use: "DISABLED"
+  next_turn:
+    run: 3
+    global_cycle: 115
+    module_cycle: 114
+    turn: 1
+    stage: "1 of 9 — Next bounded feature intake / setup"
+    action: "Begin OW2-FEAT-004 roster handling and identifier minimization with one offline synthetic-only minimal-field policy slice; exclude BattleTag parsing and identity extraction; create pointer/preflight and test first."
