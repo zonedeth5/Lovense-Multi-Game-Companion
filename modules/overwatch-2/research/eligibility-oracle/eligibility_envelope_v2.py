@@ -78,7 +78,7 @@ class EvidenceReference:
         _required_text(self.source_id, "source_id")
         _required_text(self.source_revision, "source_revision")
         _timestamp(self.observed_at, "observed_at")
-        if not isinstance(self.status, str) or self.status not in _EVIDENCE_STATUSES:
+        if type(self.status) is not str or self.status not in _EVIDENCE_STATUSES:
             raise ValueError("status must be CURRENT, REVOKED, or UNKNOWN")
 
 
