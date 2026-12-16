@@ -574,3 +574,11 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Supplemental review:** future timestamp rejection, REVOKED/UNKNOWN support, schema version in digest, component malformed-inventory tests, and same-process module mutation limitation; report blob `0286d43878356715a9da939eca6d9e8295f7187a`.
 - **Current v2 gap:** digest order canonicalization is incomplete at the returned API level; evidence status and temporal semantics differ from the unchanged v1 typed adapter. Exact source blobs were read this turn; no tests run.
 - **Proposed candidate:** strict conservative v2.1 additive hardening; pending user approach selection and design/plan approval. F3 EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED.
+
+### Run 4 / Global Cycle 135 / Overwatch Module Cycle 134 / Turn 1 — Stage 3 review pointers
+- Stage 2 as-built R1–R5 report: `OW2-SRC-005-REMEDIATION-STAGE2-TESTS-FIRST-IMPLEMENTATION-2026-12-16.md`, blob `9e6e2ae1875ac9a5dc7f2d877de9e26d569828ad`; test-first commit `fbf45476520392018a8482043e6c5b4c0a57f558`; implementation commit `8a665420b9b13e31b1e02ace0f5be5e615b6d648`; targeted CI `49744156353` SUCCESS.
+- Stage 3 review: `OW2-SRC-005-REMEDIATION-STAGE3-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `57eda4e19f503fb506a3b0ecec28246fae955971`.
+- F10: nested returned evidence-reference tuple order remains caller-dependent.
+- F11: canonical evidence sort key uses raw observed_at spelling before UTC-normalized payload serialization; equivalent instants can yield different digests in a multi-reference edge case.
+- Design record: `docs/superpowers/specs/2026-12-16-ow2-eligibility-envelope-v2-canonicalization-design.md`, blob `50b0ee7ba2ce1120231c250b1564316986b600e6`; user approval pending.
+- No source/test edits in Stage 3; v1 unchanged; trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
