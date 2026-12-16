@@ -1469,3 +1469,34 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Claim/adaptation:** NO_NEW_CLAIM; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Parent task:** TASK-OW2-SRC-005 remains OPEN; BLK-006 remains a hard gate for rights/real-data/production/permission claims.
 - **Next authorized action:** New Run / Stage 1 — produce a remediation acceptance plan against current blobs, distinguish F1/F2 still open from the out-of-scope partial changes, and complete a fresh preflight before any further code changes.
+
+
+## Run 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 1
+
+### Turn-open compliance receipt
+- STATE_CONSTITUTION.md v1.3 and FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 fetched; unchanged — PASS.
+- Atomic read map nine-stage sequence, claim/promotion/blocker overlays reviewed — PASS.
+- Overwatch MODULE_PRIMARY_GOVERNANCE.md v1.0 remains protected; AGENT_INSTRUCTIONS.md, WORK_CHECKLIST.md, queue, pointer registry, handoff, blocker register, process/architecture ledgers, root footer, Stage 3 specification, Stage 9 report, and current canonical source/test files fetched — PASS.
+- Current branch head at open: `862ea80c85a72e220ff477b4b0f48306705515ba`; current adapter/test blobs: `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `9615c34e30a5384f88ad08e41ac8657f1c302e61`.
+- Stage 9 report's reviewed blobs are older; report retained as historical record. Current branch differences reconciled in the Stage 1 plan rather than silently rewriting Stage 9.
+- Task claim: TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 registered; parent TASK-OW2-SRC-005 remains OPEN — PASS.
+- Safety: PROCEED_WITH_LIMITS for synthetic-only planning. BLK-006 continues to block real/private assets, evidence truth, rights, training, empirical transfer, redistribution, production, and permission claims. No code or asset operation performed — PASS.
+- Skill: writing-plans loaded; plan self-review completed — PASS.
+- One bounded objective: Stage 1 acceptance plan and fresh preflight only — PASS.
+
+### Stage 1 artifact
+- `research/OW2-SRC-005-REMEDIATION-STAGE1-PLAN-2026-12-16.md`; commit `ba57010dee4a9b2dba3a44fb37fa6747eea6b599`.
+- Scope: F1 global predicate separation; F2 atomic predicate/evidence result traceability; F3 trusted policy and exact inventory boundary; F4 timezone-aware timestamps; F5 malformed UNKNOWN evidence references; F6 non-vacuous substitution tests.
+- Current-state reconciliation: F4/F5 are addressed in current branch source/tests; exact component set, evidence status, and binding digest partially address F3/F6. F1 and F2 remain open. Policy authenticity remains unresolved because the adapter receives a caller-supplied policy; a digest alone does not authenticate authority.
+- Plan tasks define exact file map, API contracts, regression-test names, RED/GREEN sequence, acceptance conditions, and the external trust boundary. No code was changed and no tests were run in this Stage 1 turn.
+
+### Persistence
+- Plan commit `ba57010dee4a9b2dba3a44fb37fa6747eea6b599`.
+- Pointer registry updated: `OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001`.
+- Queue updated: child remediation task registered and claimed; parent remains OPEN.
+- Checklist per-item record, architecture-overhead ledger, and knowledge ledger appended.
+- Claim accounting: NO_NEW_CLAIM; OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains NOT_PROMOTED.
+- Architecture: plan and records only; no production/runtime path, service, network hop, bridge/device path, or data acquisition. Runtime/resource overhead NOT_MEASURED.
+
+### Next
+Stage 2 of 9 — orthogonal concept research on trusted policy distribution/registry trust anchors and asset-inventory provenance. No cryptographic mechanism, registry owner, or trust root is assumed.
