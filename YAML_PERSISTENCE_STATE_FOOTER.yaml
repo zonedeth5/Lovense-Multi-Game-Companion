@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 164
+  cycle: 165
   turn: "1"
-  current_step: "Run 6 / Global Cycle 164 / Overwatch Module Cycle 163 / Turn 1 — Stage 8 F7 scalar-enum exact-type hardening GREEN_VERIFIED; Stage 9 recursive acceptance audit next"
-  status: "RUN6_STAGE8_COMPLETE_WITH_LIMITS; F7_SCALAR_ENUM_BOUNDARY_GREEN_VERIFIED; F7_PARENT_ACCEPTANCE_OPEN_PENDING_STAGE9; F8_F9_EXCLUDED"
+  current_step: "Run 6 / Global Cycle 165 / Overwatch Module Cycle 164 / Turn 1 — Stage 9 persistence and recursive acceptance audit COMPLETE_WITH_LIMITS; F7 GREEN_VERIFIED_WITH_LIMITS; parent acceptance remains open"
+  status: "RUN6_STAGE9_COMPLETE_WITH_LIMITS; F7_SYNTHETIC_TECHNICAL_MATRIX_GREEN_VERIFIED_WITH_LIMITS; PARENT_REMEDIATION_OPEN; PARENT_ACCEPTANCE_NOT_PASSED; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,15 +28,15 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 8
-    current_stage_title: "Stage 8 — architecture adaptation; F7 comparator-boundary remediation"
-    stage_status: "STAGE8_COMPLETE_WITH_LIMITS; F7_STATUS_NESTED_AND_SCALAR_BOUNDARIES_GREEN_VERIFIED; PARENT_ACCEPTANCE_OPEN_PENDING_STAGE9; F8_F9_UNTOUCHED"
-    stage_position: "8 of 9"
+    current_stage: 9
+    current_stage_title: "Stage 9 — persistence and recursive checklist/acceptance audit"
+    stage_status: "STAGE9_COMPLETE_WITH_LIMITS; F7_SYNTHETIC_TECHNICAL_MATRIX_GREEN_VERIFIED_WITH_LIMITS; PARENT_REMEDIATION_OPEN; PARENT_ACCEPTANCE_NOT_PASSED; F8_F9_UNTOUCHED"
+    stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 9
-    next_stage_title: "Stage 9 — recursive checklist, queue, handoff and parent acceptance reconciliation for F7; preserve F8/F9 scope separation"
+    next_stage: 1
+    next_stage_title: "Stage 1 — fresh queue and issue-scoped blocker preflight; select one eligible non-blocked Overwatch 2 task"
     stage_state_scope: "module-local; carried in module handoff and root footer"
     current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only; scalar state/applicability exact built-in str guards at 6cb7aa10b996e5c2f2512a9578154b6f6066bf66; exact CI GREEN: targeted 60, v1 40/40, v2 48/48, compile; Stage 8 F7 technical matrix GREEN; parent acceptance awaits Stage 9"
     claim_status: "OW2-KNOW-029 CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; EXTERNAL + STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-034 PROPOSED / NOT_IMPLEMENTED / NOT_TESTED"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1: F7 Stage 8 nested-record exact-type correction; exact-commit v1/v2/combined tests and compile GREEN; F7 overall open pending permutation-invariance audit"
+    current_task: "Run 6 / Global Cycle 165 / Overwatch Module Cycle 164 / Turn 1: Stage 9 F7 persistence and recursive acceptance audit; F7 synthetic technical matrix GREEN_VERIFIED_WITH_LIMITS; parent remediation remains OPEN because external trust/rights/authority gates remain unresolved"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -109,10 +109,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-SRC-005-REMEDIATION-001 F7 only; nested-record exact-type source fix committed and exact-commit CI GREEN; F7 overall open pending permutation audit; successor bootstrap persisted"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-SRC-005-REMEDIATION-001 F7 only; exact status/nested-record/state/applicability boundary and permutation tests GREEN on exact CI; Stage 9 persistence audit complete; parent acceptance remains OPEN"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 8 continuation: audit existing F7 permutation-invariance tests across evidence, predicate, component order, returned atomic order, and digest stability; add only missing tests in approved test file and observe exact RED before source edits"
+    module_next_task: "Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh issue-pointer/blocker preflight and select one eligible non-blocked Overwatch 2 task; do not reopen F7 absent new evidence"
     module_bootstrap_status: "COMPLETE; G07 actual fixture artifacts and execution deferred to TASK-OW2-TEST-001 with reason recorded"
     source_identity: "OVERWOLF_CANONICAL_OVERWATCH_GEP_ID_10844_VERIFIED; PTR_ID_21438_DISTINCT; EXACT_OW2_RETAIL_MAPPING_UNKNOWN"
     source_health: "AGGREGATE_21216_STATUS_RETRIEVED_2026-12-13T23:37:31Z-23:37:33Z; state=1; issue_code=101; issue_reason=Partial availability; Electron minimum GEP 319.3.4; per-feature endpoint NOT_RETRIEVED; local runtime UNKNOWN"
@@ -9090,6 +9090,68 @@ yaml_persistence_state_footer:
       action: "Audit existing F7 permutation-invariance coverage across evidence, predicate, and component input order, returned atomic evaluation order, and digest stability; add only missing test(s) in the approved test file, observe exact-commit RED before further source changes."
       status: "STAGE8_IN_PROGRESS; F7_OPEN"
 
+  stage9_current_compliance:
+    run: 6
+    global_cycle: 165
+    module_cycle: 164
+    turn: 1
+    stage: "9 of 9 — persistence and recursive checklist/acceptance audit"
+    result: "COMPLETE_WITH_LIMITS; STRUCTURAL_AUDIT_PASS_WITH_OPEN_WORK"
+    f7:
+      disposition: "GREEN_VERIFIED_WITH_LIMITS; OFFLINE_SYNTHETIC_V2_ADAPTER_ONLY"
+      source_blob: "19edcf3d1223b8cde51936e0d24ad2989327388f"
+      test_blob: "78e2265e3853aad843e2122ab6f3469554589989"
+      red_commit: "4482159b464066bed903bb1730bc8f1d44eb9223"
+      green_commit: "6cb7aa10b996e5c2f2512a9578154b6f6066bf66"
+      targeted_actions: "49793794133; 60/60 tests; compile PASS"
+      compatibility_actions: "49793794035; v1 40/40; v2 48/48; compile PASS"
+      raw_logs: "FETCHED_AND_INSPECTED"
+    recursive_checklist:
+      pre_audit_blob: "a7f3ab9df8394c3cd090c802cd7313a0f9220284"
+      post_audit_blob: "f896ed7e3302dd96a0550319f7b96cb4a55fb85c"
+      active_rows: 48
+      checked: 12
+      open: 36
+      duplicate_ids: 0
+      missing_ids: 0
+      orphan_children: 0
+      checked_parents_with_open_descendants: 0
+      result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+      checkbox_mutation: "NONE"
+    parent_acceptance:
+      remediation_task: "OPEN"
+      overall_acceptance: "NOT_PASSED"
+      OW2_BLK_006: "ACTIVE_EXTERNAL_EVIDENCE_GATE"
+      rights: "UNKNOWN / DEFERRED"
+      trust_gates: "UNKNOWN"
+      live_use_authorization: "NOT_EVALUATED"
+    claims:
+      new_claim: "NONE"
+      OW2_KNOW_028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+      ADAPT_OW2_033: "PROPOSED; NOT_PROMOTED"
+      process_adaptation: "NONE"
+    artifacts:
+      report_commit: "2167f7a316859ce19b76c49a9322441814b598e2"
+      report_blob: "02aa0ead358d2d84722a3ccd32929e134ccb9cc5"
+      handoff_blob: "bbb530c7b027178c226c712ed3672b7f5ef689a7"
+      queue_blob: "51c3379cfe5f7dd8cf0c0b98a462b7ddd1590007"
+      blocker_register_blob: "f36c4d9ab77447b35dcab0694f5cde58759436a7"
+      issue_pointer_blob: "45a75b89607e1c9c9f17ef80bf9dc353f2f12777"
+      shared_knowledge_blob: "23e7fa82b8e29c7088fb2bfa7a1f1cff98692001"
+      sign_in_register_blob: "53b9e68e89ae41132aaea5c95188539970db5ea9"
+      checklist_blob: "f896ed7e3302dd96a0550319f7b96cb4a55fb85c"
+    safety:
+      scope: "OFFLINE_REPOSITORY_AND_HOSTED_SYNTHETIC_CI_ONLY"
+      F8_F9: "EXCLUDED"
+      real_private_assets_training_game_provider_account_network_bridge_device_actuation: "NOT_ACCESSED"
+    next_turn:
+      run: 6
+      global_cycle: 166
+      module_cycle: 165
+      turn: 1
+      stage: "1 of 9 — fresh queue and issue-scoped blocker preflight"
+      action: "Reconcile the current OW2 queue and blocker pointers, then select one eligible non-blocked task."
+
 active_f7_continuation:
   run: 6
   global_cycle: 157
@@ -9504,3 +9566,78 @@ manual_turn_run6_global_cycle_164_ow2_scalar_enum_green:
     stage: "9 of 9"
     action: "Recursive checklist, queue, handoff and parent acceptance reconciliation for F7; no F8/F9 changes."
     status: "READY_FOR_STAGE9"
+
+
+manual_turn_run6_global_cycle_165_ow2_stage9:
+  run: 6
+  global_cycle: 165
+  module: "Overwatch 2"
+  module_cycle: 164
+  turn: 1
+  stage: "9 of 9 — persistence and recursive checklist/acceptance audit"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "6c8c8b3ef834a23dadbd92fa9d3b28b1cd60b53c"
+  stage9_report:
+    path: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE9-PERSISTENCE-ACCEPTANCE-2026-12-16.md"
+    commit: "2167f7a316859ce19b76c49a9322441814b598e2"
+    blob: "02aa0ead358d2d84722a3ccd32929e134ccb9cc5"
+  f7_verification:
+    source_blob: "19edcf3d1223b8cde51936e0d24ad2989327388f"
+    test_blob: "78e2265e3853aad843e2122ab6f3469554589989"
+    red_test_commit: "4482159b464066bed903bb1730bc8f1d44eb9223"
+    green_source_commit: "6cb7aa10b996e5c2f2512a9578154b6f6066bf66"
+    targeted_actions_run: "49793794133"
+    targeted_result: "SUCCESS; 60 tests; compile PASS"
+    compatibility_actions_run: "49793794035"
+    compatibility_result: "SUCCESS; v1 40/40; v2 48/48; compile PASS"
+    logs: "FETCHED_AND_INSPECTED"
+    disposition: "GREEN_VERIFIED_WITH_LIMITS; OFFLINE_SYNTHETIC_ADAPTER_ONLY"
+  recursive_checklist:
+    audit_id: "CHK-AUDIT-2026-12-16-OW2-RUN6-C165-STAGE9-001"
+    active_rows: 48
+    checked: 12
+    open: 36
+    duplicate_ids: 0
+    missing_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
+    result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    pre_audit_blob: "a7f3ab9df8394c3cd090c802cd7313a0f9220284"
+    post_audit_blob: "f896ed7e3302dd96a0550319f7b96cb4a55fb85c"
+    checkbox_changes: "NONE"
+  acceptance:
+    f7: "GREEN_VERIFIED_WITH_LIMITS"
+    parent_remediation: "OPEN"
+    parent_acceptance: "NOT_PASSED"
+    blocker_OW2_BLK_006: "ACTIVE"
+    blocker_OW2_BLK_007: "RESOLVED_FOR_EXACT_F7_TWO_FILE_SCOPE_ONLY"
+    F8_F9: "NOT_TOUCHED"
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+  claim_and_process:
+    new_claim: "NONE"
+    OW2_KNOW_028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
+    ADAPT_OW2_033: "PROPOSED; NOT_PROMOTED"
+    process_adaptation: "NONE"
+    performance_overhead: "NOT_MEASURED"
+  repository_persistence:
+    shared_knowledge_blob: "23e7fa82b8e29c7088fb2bfa7a1f1cff98692001"
+    pointer_registry_blob: "45a75b89607e1c9c9f17ef80bf9dc353f2f12777"
+    blocker_register_blob: "f36c4d9ab77447b35dcab0694f5cde58759436a7"
+    handoff_blob: "bbb530c7b027178c226c712ed3672b7f5ef689a7"
+    queue_blob: "51c3379cfe5f7dd8cf0c0b98a462b7ddd1590007"
+    sign_in_register_blob: "53b9e68e89ae41132aaea5c95188539970db5ea9"
+    checklist_blob: "f896ed7e3302dd96a0550319f7b96cb4a55fb85c"
+  safety:
+    scope: "OFFLINE_REPOSITORY_AND_HOSTED_SYNTHETIC_CI_ONLY"
+    no_live_game_provider_account_network_bridge_device_actuation: true
+    no_real_private_assets_or_training: true
+  next_turn:
+    run: 6
+    global_cycle: 166
+    module_cycle: 165
+    turn: 1
+    stage: "1 of 9"
+    action: "Fresh OW2 queue and issue-pointer/blocker preflight; select one eligible non-blocked task."
