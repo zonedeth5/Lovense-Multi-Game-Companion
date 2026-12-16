@@ -136,7 +136,7 @@ def reduce_lifecycle(events: list[dict[str, Any]]) -> dict[str, Any]:
                 _degrade(state, "UNKNOWN_SESSION_STATE", source_state)
                 continue
 
-            current = state["last_confirmed_session_status"]
+            current = "DEGRADED" if state["health"] == "DEGRADED" else state["last_confirmed_session_status"]
             if target not in ALLOWED_TRANSITIONS[current]:
                 _degrade(state, "INVALID_STATE_TRANSITION")
                 continue
