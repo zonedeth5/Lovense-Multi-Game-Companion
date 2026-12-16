@@ -1524,3 +1524,34 @@ Stage 2 of 9 — orthogonal concept research on trusted policy distribution/regi
 - ADAPT-OW2-030 received a Stage 2 trust/inventory boundary supplement; it remains proposed and unpromoted.
 - PI review: NO_NEW_PROCESS_ADAPTATION; PI-2026-12-16-OW2-010 remains proposed and unmeasured.
 - No implementation, tests, trust root, keys, assets or permissions were added.
+
+
+## Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 3
+
+### Turn-open compliance receipt
+
+- Constitution v1.3 and foundational instructions v1.1 fetched; branch `community-development`; immutable module governance v1.0 and module instructions checked — PASS.
+- Atomic Read Map nine-stage protocol and blocker/promotion overlays checked — PASS.
+- Current task, plan, Stage 2 research, current adapter/test blobs, root footer, blocker register, pointer, queue, checklist, and latest handoff reconciled — PASS.
+- Task/pointer: TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001.
+- Blockers: OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT (separate MatchingGraph plan); OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT (separate search cap); OW2-BLK-003 RESOLVED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (separate read-only script); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (separate matching oracle); OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS rights, real/private data, evidence truth, training, transfer, redistribution, production, and permission claims but does not block this synthetic mathematical design.
+- **Decision:** PROCEED_WITH_LIMITS for formal synthetic decomposition only. No implementation or asset operation authorized by this stage.
+- **Skill:** NOT_APPLICABLE; no reusable skill authoring or implementation activity in this design-only stage.
+- **One bounded action:** formalize the seven predicate types, policy/inventory trust and completeness gates, atomic result traceability, and aggregation invariants — PASS.
+
+### Stage 3 artifact and result
+
+- **Artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; current branch blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`; exact content fetchback verified.
+- **Formal model:** five global predicates I/P/D/R/S plus two component predicates L/A for every component. For m components, the required domain atom count is 5+2m. The report distinguishes the seven predicate types from the number of atomic instances.
+- **Aggregation:** strong-Kleene conjunction over all required domain atoms; T iff every atom T, F iff any atom F, otherwise U. Missing/duplicate atoms are structural failures, not silently omitted or converted to T.
+- **Traceability:** result must preserve each atomic record's scope, predicate, T/F/U state, applicability, N/A rationale, and exact evidence reference; the aggregate must be recomputable from those records.
+- **Trust:** policy authenticity, inventory authenticity, inventory completeness, subject binding, evidence truth/freshness, and authorization remain separate. No host trust owner or authoritative inventory producer is identified. F3 remains externally blocked.
+- **Complexity:** validation/aggregation O(m) expected; canonical ordering O(m log m); digesting O(B) in serialized payload size. These are derived bounds, not measured performance.
+- **Stage disposition:** design/derivation complete; no code/tests/keys/manifest/assets/product integration changed or run. F1/F2 are specified but implementation and tests remain open; F4/F5 exact-blob tests remain pending; F6 vacuous-test replacement remains pending.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM. OW2-KNOW-025 remains certified only for the narrow synthetic strong-Kleene primitive and UNPROMOTED. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Architecture overhead:** documentation/design only; no runtime path, service, network hop, bridge/device path, or data acquisition. Runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
+- **Parent:** TASK-OW2-SRC-005 remains OPEN; BLK-006 remains active.
+
+### Next
+
+Stage 4 of 9 — technical verification: write and run deterministic offline synthetic checks for global/component schema completeness, atomic result recomputation and evidence mapping, trust-gate separation, N/A conservatism, permutation invariance, and binding mutations. No real assets or product integration.
