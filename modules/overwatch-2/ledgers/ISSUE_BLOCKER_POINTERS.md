@@ -330,3 +330,25 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - Decision: PROCEED_WITH_LIMITS.
 - Allowed: pure offline reducer over already-projected context snapshots; field-level change/unchanged/unknown dispositions; deterministic synthetic tests.
 - Prohibited/deferred: provider connection, live game/account/process access, claims of current GEP field support, shared bridge/device output, or actuation.
+
+
+## Canonical pointer — TASK-OW2-FEAT-CONTEXT-QUALITY-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-FEAT-CONTEXT-QUALITY-001 | TASK-OW2-FEAT-CONTEXT-QUALITY-001 / OW2-FEAT-002.c — deterministic offline context quality/eligibility classification | OW2-BLK-001 through OW2-BLK-006 reviewed individually | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-FEAT-002; MODULE_PRIMARY_GOVERNANCE.md Sections 2, 6; AGENT_INSTRUCTIONS.md; features/context_projection.py; features/context_snapshot_reducer.py and tests | PROCEED_WITH_LIMITS for deterministic offline quality classification and synthetic tests; HOLD provider attachment, live use, shared bridge, and device output |
+
+### Preflight receipt — TASK-OW2-FEAT-CONTEXT-QUALITY-001 / Run 3 Global Cycle 113 Turn 1
+
+- Pointer resolved: OW2-PTR-TASK-OW2-FEAT-CONTEXT-QUALITY-001.
+- OW2-BLK-001 USER_DECISION_PENDING — NOT_RELEVANT; unrelated matching-boundary plan.
+- OW2-BLK-002 USER_DECISION_PENDING — NOT_RELEVANT; unrelated matching-search cap.
+- OW2-BLK-003 RESOLVED — TRACEABILITY_RECONCILED — NOT_RELEVANT; unrelated dataset prerequisite traceability.
+- OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; no user-reported script evidence is used.
+- OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT; matching-oracle execution is not in scope.
+- OW2-BLK-006 EXTERNAL_EVIDENCE_GATE — CONSTRAINS live/provider/real-data/annotation-truth/production claims; does not block deterministic synthetic quality classification.
+- Evidence freshness: blocker register fetched from active feature branch at turn open.
+- Decision: PROCEED_WITH_LIMITS.
+- Allowed: classify already-projected context values and their existing provenance; preserve UNKNOWN/INVALID_VALUE/PRESENT_UNVALIDATED distinctions; deterministic synthetic tests.
+- Prohibited/deferred: provider connection, claims of current GEP field support, live game/account/process/network access, shared bridge/device output, or actuation.
+- Acceptance target: quality result explicitly distinguishes UNUSABLE, PARTIAL, and COMPLETE_UNVALIDATED; COMPLETE_UNVALIDATED requires all four values to be nonblank strings with PRESENT_UNVALIDATED provenance and valid nonblank source lineage; no value vocabulary is certified. Partial usable values remain visible but cannot be mislabeled complete. Abstained/malformed projection is UNUSABLE. No defaults or inference.
