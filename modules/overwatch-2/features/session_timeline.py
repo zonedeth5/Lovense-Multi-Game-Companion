@@ -9,8 +9,12 @@ reject the entire batch rather than guessing from timestamps or input order.
 from dataclasses import dataclass
 from typing import Any, Iterable
 
-from round_lifecycle import RoundLifecycleState, reduce_round_lifecycle
-from session_lifecycle import MatchLifecycleState, reduce_match_lifecycle
+try:
+    from .round_lifecycle import RoundLifecycleState, reduce_round_lifecycle
+    from .session_lifecycle import MatchLifecycleState, reduce_match_lifecycle
+except ImportError:  # Supports the repository's PYTHONPATH=features test layout.
+    from round_lifecycle import RoundLifecycleState, reduce_round_lifecycle
+    from session_lifecycle import MatchLifecycleState, reduce_match_lifecycle
 
 MAX_TIMELINE_EVENTS = 10_000
 _SUPPORTED_EVENT_TYPES = {
@@ -98,6 +102,9 @@ def build_session_timeline(events: Iterable[dict[str, Any]]) -> SessionTimeline:
 
     if len(set(orders)) != len(orders):
         return _reject("DUPLICATE_TIMELINE_ORDER")
+    event_ids = [event["event_id"] for event in batch]
+    if len(set(event_ids)) != len(event_ids):
+        return _reject("DUPLICATE_EVENT_ID_IN_BATCH")
 
     ordered = sorted(batch, key=lambda item: item["timeline_order"])
     match_state = MatchLifecycleState()
