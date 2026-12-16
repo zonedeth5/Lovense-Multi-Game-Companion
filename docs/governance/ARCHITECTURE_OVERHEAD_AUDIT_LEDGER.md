@@ -1356,3 +1356,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. Runtime, memory, latency, storage, and maintenance costs unknown. No benchmark or code execution.
 - **Evidence:** STATIC_REVIEW + DERIVATION + DESIGN_SYNTHESIS. No code, tests, CI, or production schema.
 - **Next:** Stage 9 persistence/audit. Before implementation, inspect actual language/schema and compare enforcement options against the no-extra-hop/no-duplicate-record constraint.
+
+## ARCH-AUDIT-2026-12-15-OW2-C108-T1 — Stage 9 persistence closure
+
+- **Scope:** Repository persistence and structural checklist audit only; no product architecture or runtime path changed.
+- **Architecture change:** NONE. Stage 8 remains a design proposal; ADAPT-OW2-028 is not implemented.
+- **Repository work:** Exact-fetchback reconciliation of the Stage 8 artifact, knowledge/adaptation ledgers, queue, handoff, architecture audit, checklist, and prior root footer. Stage 9 audit artifact added.
+- **Runtime/memory/latency/storage overhead:** NOT_MEASURED; no runtime execution.
+- **Evidence:** Repository observation (fetchback) + static structural validation. No code, tests, CI, benchmarks, or empirical evaluation.
+- **Next:** New bounded task cycle; select one Overwatch feature/task and perform pointer/blocker preflight before work.
