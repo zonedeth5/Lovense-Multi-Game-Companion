@@ -1457,3 +1457,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Adaptation:** ADAPT-OW2-028 remains PROPOSED; revised wording recorded; no implementation authorization.
 - **Evidence:** Repository static review + DERIVATION/SYNTHESIS. No tests, CI, benchmark, real data, training, or empirical transfer.
 - **Next:** Stage 8 — smallest additive design adaptation for one representative record/adapter; implementation remains separately gated.
+
+### CANONICAL-FEATURE-IO-001 — Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1 — Stage 8 architecture adaptation
+
+- **Stage:** 8 of 9 COMPLETE as a design proposal only.
+- **Artifact:** `modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-15.md`.
+- **Design:** retain one immutable canonical audit record; use boundary-local purpose-bound admission proof/view at the existing algorithm adapter; separate feature/inference, training, and evaluation purposes; bind proof to record digest, policy/schema version, evidence references, and eligibility revision; reject stale/revoked proof.
+- **Minimization:** no mandatory linear five-state lifecycle, duplicate full record, middleware hop, or new service. Immutable record variants remain an acceptable alternative if simpler in the eventual language.
+- **Claim/adaptation:** OW2-KNOW-023 assessed; NO_NEW_CLAIM. ADAPT-OW2-028 refined; PROPOSED, unimplemented, untested, unpromoted.
+- **Evidence/limits:** static design derivation only. No production schema/code, tests, CI, benchmarks, real/private data, training, Colab/GPU, or live operations. Rights UNKNOWN / DEFERRED.
+- **Next:** Stage 9 persistence and recursive audit; do not begin implementation absent separate authorization and completed acceptance gates.
