@@ -876,3 +876,16 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Status:** OW2-KNOW-028 remains CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; UNPROMOTED. ADAPT-OW2-033 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. F7 remains OPEN; OW2-BLK-007 USER_DECISION_PENDING.
 - **Limitations:** no source/test execution, compile, CI, benchmark, runtime, live game, provider, account, bridge, device, or actuation.
 - **Next:** Run 6 / Stage 1 — fresh queue and blocker preflight, then select one eligible non-blocked Overwatch 2 task.
+
+
+### OW2-KNOW-029 — Event-delivery patterns are reusable only after contract and failure-semantics review
+
+- **Task:** TASK-OW2-POC-001 / OW2-EXP-001.f1b; public implementation scan.
+- **Claim:** A current MIT-licensed event-delivery implementation demonstrates a compact combination of immutable event envelopes, bounded JSON serialization, ordered asynchronous dispatch, and duplicate-aware consumer claims that may be useful for a local observation-event adapter. These patterns do not provide exactly-once side effects; lease expiry can permit overlapping handlers. The inspected model also uses permissive `isinstance` checks for some identity/scalar values, so it must not be imported wholesale under the module's strict canonical-type boundary.
+- **Sources/revisions:** OW2-SRC-076, `maxxab/modkit-events` v0.2.0 commit `34b0843a43aca73f5b770421de3c1bc8cd5c2dab`; alternative OW2-SRC-077, `browser-use/bubus` v1.5.6 commit `dc2b3b53a129cbe1037f561a68c84ba68be4a653`; domain-specific but non-forkable OW2-SRC-078/079. Detailed scan: `research/OW2-IMPLEMENTATION-SCAN-2026-12-16.md`.
+- **Evidence:** EXTERNAL + STATIC_REVIEW; DERIVATION for the minimal adaptation. Exact README/pyproject/source/test files were inspected at pinned revisions; no package installation or code execution.
+- **Assumptions/uncertainty:** The companion's Python runtime is not yet defined; shared core contract TASK-CORE-002 is not complete; event delivery may duplicate handler side effects after retries; MIT notice obligations remain.
+- **Counterevidence/alternatives:** Current standard-library replay may already satisfy present synthetic requirements. Bubus provides richer causality/FIFO/WAL but has a larger dependency set. ORA is GPL-3.0 and legacy; other OW2-specific candidates lack a license or exceed the current feature boundary.
+- **Falsifiers:** No measurable need beyond current replay path; incompatible runtime/core contract; inability to harden exact scalar/nested value handling; non-regression failures; maintenance/dependency burden greater than measured benefit; any attempt to route commands/device actions through the bus.
+- **Adaptation:** ADAPT-OW2-034 — proposed isolated observation-event adapter; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Disposition:** CERTIFIED_AS_BOUNDED_EXTERNAL_IMPLEMENTATION_OBSERVATION; UNPROMOTED. No product or live-use claim.
