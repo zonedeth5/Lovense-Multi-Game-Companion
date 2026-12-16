@@ -1829,3 +1829,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Alternatives B/C:** retain status/timestamp spelling as descriptive/exact-byte contract (not recommended due v1 regression and semantic digest instability); or split into new v3/process-isolated trust service (out of scope and F3 blocked).
 - **Approval gates:** user selects approach; then design document approval; then implementation-plan approval; only then tests-first source changes. v1 unchanged, four trust gates U, authorization NOT_EVALUATED, no live/runtime/assets.
 - **Next:** Await approach selection; Stage 1 remains IN_PROGRESS pending this decision.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 135 / Overwatch Module Cycle 134 / Turn 1 — Stage 3 adversarial review
+- **Status:** STAGE_3_REVIEW_COMPLETE; DESIGN_APPROVAL_PENDING; F10_F11_OPEN; NO_SOURCE_OR_TEST_CHANGES_THIS_TURN.
+- **Stage 2 inherited evidence:** tests-first commit `fbf45476520392018a8482043e6c5b4c0a57f558`; implementation commit `8a665420b9b13e31b1e02ace0f5be5e615b6d648`; workflow `49744156353` COMPLETED / SUCCESS.
+- **New findings:** F10 nested returned evidence-reference tuples preserve caller order; F11 digest evidence-reference sorting uses raw timestamp strings before UTC normalization.
+- **Artifacts:** Stage 3 review blob `57eda4e19f503fb506a3b0ecec28246fae955971`; design record blob `50b0ee7ba2ce1120231c250b1564316986b600e6`.
+- **Next:** user approves the design record (including F10/F11); then write and seek approval for a tests-first plan. Preserve v1 byte-identically, keep trust gates U and authorization NOT_EVALUATED.
