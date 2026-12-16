@@ -1436,3 +1436,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** Stage 5 note blob 59f7b743380567cb89d6d0da4033cbe2b09eb8cf; OW2-KNOW-022 and ADAPT-OW2-027 recorded, unpromoted.
 - **Limit:** No code/tests/CI/production schema, private data, training, Colab, Windows, live game/provider/account/network, bridge, device or actuation. Rights UNKNOWN / DEFERRED.
 - **Next:** Stage 6 dialectic synthesis: compare strict fail-closed validation with permissive audit-only partial records; preserve alternatives and separation invariants; no implementation.
+
+### CANONICAL-FEATURE-IO-001 — Run 2 / Global Cycle 105 / Overwatch Module Cycle 104 / Turn 1 — Stage 6 dialectic synthesis
+
+- **Existing task:** CANONICAL-FEATURE-IO-001; continued, not replaced.
+- **Pointer/preflight:** OW2-PTR-CANONICAL-FEATURE-IO-001 registered. BLK-001/002/004/005 NOT_RELEVANT to abstract synthesis; BLK-003 RESOLVED; BLK-006 CONSTRAINS real/private data, training, annotation truth, empirical transfer, and production claims. Decision PROCEED_WITH_LIMITS.
+- **Stage 6:** COMPLETE for design synthesis; no implementation or tests.
+- **Claim:** OW2-KNOW-023; DERIVATION + SYNTHESIS; UNPROMOTED.
+- **Adaptation:** ADAPT-OW2-028 PROPOSED; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Decision:** Preserve safely parsed partial observations as AUDIT_RECORD; require explicit typed, evidence-backed transitions to FEATURE_ELIGIBLE_RECORD, TRAIN_ELIGIBLE_RECORD, and EVAL_ELIGIBLE_RECORD. Strict fail-closed behavior applies at model-facing boundaries; audit-only records are never model-projectable.
+- **Evidence:** Stage 6 synthesis artifact; exact source artifacts listed there. No tests, CI, benchmark, Colab, GPU, dataset ingestion, training, or live operations.
+- **Next:** Stage 7 claim certification; test logical support, minimality, and falsifier decisiveness.
