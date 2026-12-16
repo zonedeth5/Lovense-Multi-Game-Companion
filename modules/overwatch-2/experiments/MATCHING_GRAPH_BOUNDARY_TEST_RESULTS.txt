@@ -1,0 +1,73 @@
+# Matching graph boundary — raw CI test results
+
+- Workflow: Overwatch 2 matching graph boundary tests
+- GitHub Actions run: 49756681156
+- Job: 153281116161
+- Exact tested commit: 2de76a93bd6a0694083dae94b30bdcbdc575f712
+- Runtime: CPython 3.11.18 on ubuntu-latest
+- Command: `python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py`
+- Exit status: 0
+- Result: 49 tests, 0 failures, 0 errors
+- Evidence class: OBSERVATION (CI execution on exact commit); tests are synthetic/structural, not real-game empirical evidence.
+- Scope: matching graph validation, shared objective solver, deterministic canonical representatives, unmatched identities, and approved 6x6 exhaustive-search cap.
+- Runtime/performance conclusion: NOT_ESTABLISHED. The 6x6 combinatorial count is verified; this run is not a performance benchmark.
+
+## Raw unittest output
+
+```text
+test_below_threshold_edge_is_rejected_not_silently_filtered (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_below_threshold_edge_is_rejected_not_silently_filtered) ... ok
+2026-12-16T08:46:38.4720678Z test_boolean_frame_coordinates_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_boolean_frame_coordinates_are_rejected) ... ok
+2026-12-16T08:46:38.4729567Z test_cross_partition_edge_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_cross_partition_edge_is_rejected) ... ok
+2026-12-16T08:46:38.4739487Z test_duplicate_edge_identity_is_rejected_even_with_equal_weights (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_duplicate_edge_identity_is_rejected_even_with_equal_weights) ... ok
+2026-12-16T08:46:38.4750784Z test_duplicate_edge_identity_with_conflicting_weights_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_duplicate_edge_identity_with_conflicting_weights_is_rejected) ... ok
+2026-12-16T08:46:38.4760683Z test_duplicate_prediction_ids_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_duplicate_prediction_ids_are_rejected) ... ok
+2026-12-16T08:46:38.4769287Z test_duplicate_truth_ids_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_duplicate_truth_ids_are_rejected) ... ok
+2026-12-16T08:46:38.4778402Z test_empty_or_reversed_half_open_intervals_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_empty_or_reversed_half_open_intervals_are_rejected) ... ok
+2026-12-16T08:46:38.4787846Z test_empty_partition_component_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_empty_partition_component_is_rejected) ... ok
+2026-12-16T08:46:38.4796788Z test_empty_prediction_or_truth_ids_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_empty_prediction_or_truth_ids_are_rejected) ... ok
+2026-12-16T08:46:38.4805830Z test_exact_threshold_endpoint_is_inclusive (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_exact_threshold_endpoint_is_inclusive) ... ok
+2026-12-16T08:46:38.4815943Z test_explicitly_empty_partition_metadata_has_distinct_error (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_explicitly_empty_partition_metadata_has_distinct_error) ... ok
+2026-12-16T08:46:38.4825510Z test_extra_inadmissible_edge_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_extra_inadmissible_edge_is_rejected) ... ok
+2026-12-16T08:46:38.4834482Z test_input_and_normalized_snapshot_are_immutable (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_input_and_normalized_snapshot_are_immutable) ... ok
+2026-12-16T08:46:38.4844287Z test_input_permutations_have_identical_normalized_graph (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_input_permutations_have_identical_normalized_graph) ... ok
+2026-12-16T08:46:38.4854014Z test_malformed_partition_arity_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_malformed_partition_arity_is_rejected) ... ok
+2026-12-16T08:46:38.4862679Z test_missing_admissible_edge_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_missing_admissible_edge_is_rejected) ... ok
+2026-12-16T08:46:38.4872217Z test_negative_or_non_integer_frame_coordinates_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_negative_or_non_integer_frame_coordinates_are_rejected) ... ok
+2026-12-16T08:46:38.4881418Z test_non_string_node_ids_are_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_non_string_node_ids_are_rejected) ... ok
+2026-12-16T08:46:38.4889483Z test_normalized_output_uses_stable_canonical_order (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_normalized_output_uses_stable_canonical_order) ... ok
+2026-12-16T08:46:38.4894916Z test_omitted_partition_metadata_has_distinct_error (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_omitted_partition_metadata_has_distinct_error) ... ok
+2026-12-16T08:46:38.4900614Z test_raw_snapshot_preserves_original_collection_order (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_raw_snapshot_preserves_original_collection_order) ... ok
+2026-12-16T08:46:38.4905725Z test_threshold_requires_exact_fraction (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_threshold_requires_exact_fraction) ... ok
+2026-12-16T08:46:38.4910764Z test_unknown_prediction_endpoint_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_unknown_prediction_endpoint_is_rejected) ... ok
+2026-12-16T08:46:38.4915593Z test_unknown_truth_endpoint_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_unknown_truth_endpoint_is_rejected) ... ok
+2026-12-16T08:46:38.4920419Z test_valid_input_builds_normalized_graph (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_valid_input_builds_normalized_graph) ... ok
+2026-12-16T08:46:38.4925108Z test_wrong_exact_iou_weight_is_rejected (test_matching_graph_input_boundary.MatchingGraphInputBoundaryTests.test_wrong_exact_iou_weight_is_rejected) ... ok
+2026-12-16T08:46:38.4930221Z test_empty_graph_has_one_empty_optimal_matching (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_empty_graph_has_one_empty_optimal_matching) ... ok
+2026-12-16T08:46:38.4936008Z test_equal_objective_ties_choose_lexicographically_smallest_pair_list (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_equal_objective_ties_choose_lexicographically_smallest_pair_list) ... ok
+2026-12-16T08:46:38.5864222Z test_exactly_six_by_six_is_allowed_and_has_13327_partial_matchings (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_exactly_six_by_six_is_allowed_and_has_13327_partial_matchings) ... ok
+2026-12-16T08:46:38.5871172Z test_fewer_predictions_to_many_truths_remains_one_to_one (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_fewer_predictions_to_many_truths_remains_one_to_one) ... ok
+2026-12-16T08:46:38.5877833Z test_many_predictions_to_fewer_truths_remains_one_to_one (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_many_predictions_to_fewer_truths_remains_one_to_one) ... ok
+2026-12-16T08:46:38.5883681Z test_mt_tie_does_not_add_cardinality_as_secondary_objective (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_mt_tie_does_not_add_cardinality_as_secondary_objective) ... ok
+2026-12-16T08:46:38.5889987Z test_no_admissible_edges_preserves_all_unmatched_identities (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_no_admissible_edges_preserves_all_unmatched_identities) ... ok
+2026-12-16T08:46:38.5896088Z test_objective_results_are_invariant_to_input_permutation (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_objective_results_are_invariant_to_input_permutation) ... ok
+2026-12-16T08:46:38.5902390Z test_prediction_only_graph_reports_all_prediction_ids_unmatched (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_prediction_only_graph_reports_all_prediction_ids_unmatched) ... ok
+2026-12-16T08:46:38.5908717Z test_repeated_solver_runs_are_deterministic (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_repeated_solver_runs_are_deterministic) ... ok
+2026-12-16T08:46:38.5915018Z test_seven_prediction_vertices_are_rejected_before_enumeration (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_seven_prediction_vertices_are_rejected_before_enumeration) ... ok
+2026-12-16T08:46:38.5921802Z test_seven_truth_vertices_are_rejected_before_enumeration (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_seven_truth_vertices_are_rejected_before_enumeration) ... ok
+2026-12-16T08:46:38.5927316Z test_truth_only_graph_reports_all_truth_ids_unmatched (test_matching_graph_input_boundary.MatchingObjectiveAdversarialTests.test_truth_only_graph_reports_all_truth_ids_unmatched) ... ok
+2026-12-16T08:46:38.5932883Z test_all_objectives_receive_the_identical_graph_instance (test_matching_graph_input_boundary.MatchingObjectiveSharedGraphTests.test_all_objectives_receive_the_identical_graph_instance) ... ok
+2026-12-16T08:46:38.5938676Z test_objective_separation_retains_exact_rational_results (test_matching_graph_input_boundary.MatchingObjectiveSharedGraphTests.test_objective_separation_retains_exact_rational_results) ... ok
+2026-12-16T08:46:38.5944124Z test_optimal_matching_count_is_reported_separately (test_matching_graph_input_boundary.MatchingObjectiveSharedGraphTests.test_optimal_matching_count_is_reported_separately) ... ok
+2026-12-16T08:46:38.5949605Z test_unmatched_ids_are_reported_by_stable_identity (test_matching_graph_input_boundary.MatchingObjectiveSharedGraphTests.test_unmatched_ids_are_reported_by_stable_identity) ... ok
+2026-12-16T08:46:38.5954827Z test_counterexample_separates_cardinality_from_total_iou (verify_matching_objectives.MatchingObjectiveFixtures.test_counterexample_separates_cardinality_from_total_iou) ... ok
+2026-12-16T08:46:38.5959648Z test_every_selected_matching_is_one_to_one (verify_matching_objectives.MatchingObjectiveFixtures.test_every_selected_matching_is_one_to_one) ... ok
+2026-12-16T08:46:38.5964395Z test_lexicographic_secondary_iou_resolves_cardinality_tie (verify_matching_objectives.MatchingObjectiveFixtures.test_lexicographic_secondary_iou_resolves_cardinality_tie) ... ok
+2026-12-16T08:46:38.5969517Z test_partition_mismatch_removes_otherwise_valid_edge (verify_matching_objectives.MatchingObjectiveFixtures.test_partition_mismatch_removes_otherwise_valid_edge) ... ok
+2026-12-16T08:46:38.5974186Z test_threshold_is_inclusive_at_exact_one_tenth (verify_matching_objectives.MatchingObjectiveFixtures.test_threshold_is_inclusive_at_exact_one_tenth) ... ok
+2026-12-16T08:46:38.5976477Z 
+2026-12-16T08:46:38.5977367Z ----------------------------------------------------------------------
+2026-12-16T08:46:38.5979145Z Ran 49 tests in 0.121s
+2026-12-16T08:46:38.5979750Z 
+2026-12-16T08:46:38.5980354Z OK
+2026-12-16T08:46:38.6230199Z
+```
