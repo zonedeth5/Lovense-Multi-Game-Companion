@@ -1904,3 +1904,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Measured overhead: runtime, latency, memory, CPU, I/O, benchmark, and test duration NOT_MEASURED.
 - Evidence: STATIC_REVIEW + DERIVATION; Stage 5 source/test blobs c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377; Stage 6 report commit 70b05406d8b155d6e4116b591a70a114e99d68cc.
 - Safety: synthetic/documentary only; no live game/provider/account/network/bridge/device/actuation; trust and authorization unchanged.
+
+
+### Run 5 / Global Cycle 150 — Stage 6 scope correction architecture audit
+
+- Additional structural finding reconciled from ADAPT-OW2-032: nested record subclasses accepted via isinstance may override attribute access, causing time-of-check/time-of-use divergence between validation and later sort-key reads. An analogous isolated sequence is recorded as SIMULATION, not repository execution.
+- Option A: exact concrete-type checks on EvidenceReference, PredicateInput, ComponentInput and exact built-in strings for all key fields; minimal against subclass polymorphism under ordinary frozen-record use.
+- Option B: one-time validated immutable internal snapshot; stronger against repeated caller-controlled reads and later mutation, but adds a copy/construction path and unmeasured resource cost. Required if hostile same-process/concurrent mutation is in scope.
+- Sort-key-only projection remains insufficient. No new service/dependency is justified.
+- Disposition: Stage 6 complete with explicit threat-model split; no implementation. Runtime, latency, memory, CPU, I/O and benchmark NOT_MEASURED.
