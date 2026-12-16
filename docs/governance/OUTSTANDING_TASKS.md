@@ -2320,3 +2320,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **No implementation:** no source/test/workflow/schema/dependency/checklist acceptance changes; tests/compile/CLI/CI/benchmark NOT_RUN; historical focused 12/12 remains historical only.
 - **Stage 5 review trigger:** inspect direct-call event_id str-subclass acceptance vs JSON CLI input domain; challenge MR-1..MR-4 and exact serialization/sorting preconditions. No repair is authorized by the Stage 4 plan.
 - **Safety:** offline synthetic only; OW2-BLK-006 remains active for real/private/rights/truth/training/production/live claims; F8/F9 untouched.
+
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 169 / Overwatch Module Cycle 168 / Turn 1 — Stage 5 adversarial review
+
+- **Status:** CLAIMED / STAGE_5_COMPLETE_WITH_DOMAIN_LIMITS / STAGE_6_NEXT; execution remains blocked.
+- **Stage 5 report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
+- **Relations:** MR-1..MR-4 retained with exact preconditions, transformations, and falsifiers. MR-2 is highest-priority new independent relation; MR-4 should strengthen existing payload mutation snapshots and add a valid sequence change; MR-1 non-empty case and MR-3 shared-disjoint extension are lower priority.
+- **Accepted-input finding:** current Python API accepts list/dict/str subclasses and only shallowly checks payload dictionaries; serializer may fail on mixed key types, cycles, or custom objects. Python json.loads accepts NaN/Infinity unless explicitly rejected. Formal laws are therefore conditional on a stricter JSON-safe domain; current enforcement does not establish that domain.
+- **Proposed domain:** exact built-in list/dict/str, recursively JSON-safe built-in values, string keys, finite floats, no cycles/custom objects, unique IDs and stable inputs. Proposal only; no code change. Event IDs remain opaque exact strings (no case/Unicode/whitespace normalization beyond rejecting all-whitespace IDs).
+- **Claim/adaptation:** OW2-KNOW-032 DERIVATION + STATIC_REVIEW / UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **No implementation/verification:** no source/test/schema/dependency/workflow/checklist acceptance changes; no dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime. Stage 4 runner blocker remains.
+- **Next:** Stage 6 reconcile contract scope and minimal test value; keep execution gate and all safety restrictions.
