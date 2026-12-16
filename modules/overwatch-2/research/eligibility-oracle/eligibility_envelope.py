@@ -1,16 +1,19 @@
-"""Typed, synthetic eligibility envelope; validates structure, never authorization.
+"""Typed synthetic envelope for purpose/component-scoped evidence.
 
-Evidence values are caller-supplied assertions. This module checks traceability
-and schema binding only; it does not verify evidence truth, rights, or freshness.
+This adapter validates declared structure and provenance binding only. It does
+not verify evidence truth, resolve legal rights, or authorize an operation.
 """
 from dataclasses import dataclass, replace
 from datetime import datetime
+import hashlib
+import json
 from typing import FrozenSet, Tuple
 
 from eligibility_oracle import conjunction
 
 _STATES = frozenset({"T", "F", "U"})
 _APPLICABILITY = frozenset({"APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"})
+_EVIDENCE_STATUSES = frozenset({"CURRENT", "REVOKED", "UNKNOWN"})
 
 
 def _required_text(value, field):
@@ -22,9 +25,12 @@ def _required_text(value, field):
 def _timestamp(value, field):
     _required_text(value, field)
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise ValueError(f"{field} must be an ISO-8601 timestamp") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(f"{field} must include a timezone")
+    return parsed
 
 
 @dataclass(frozen=True)
@@ -33,12 +39,15 @@ class EvidenceReference:
     source_id: str
     source_revision: str
     observed_at: str
+    status: str = "UNKNOWN"
 
     def __post_init__(self):
         _required_text(self.evidence_id, "evidence_id")
         _required_text(self.source_id, "source_id")
         _required_text(self.source_revision, "source_revision")
         _timestamp(self.observed_at, "observed_at")
+        if not isinstance(self.status, str) or self.status not in _EVIDENCE_STATUSES:
+            raise ValueError("status must be CURRENT, REVOKED, or UNKNOWN")
 
 
 @dataclass(frozen=True)
@@ -59,8 +68,8 @@ class PredicateRecord:
             if self.state != "T":
                 raise ValueError("NOT_APPLICABLE must map to T only after explicit evidence")
             _required_text(self.not_applicable_reason, "not_applicable_reason")
-            if not isinstance(self.evidence_ref, EvidenceReference):
-                raise ValueError("NOT_APPLICABLE requires an evidence reference")
+            if not isinstance(self.evidence_ref, EvidenceReference) or self.evidence_ref.status != "CURRENT":
+                raise ValueError("NOT_APPLICABLE requires CURRENT evidence")
         elif self.applicability == "UNKNOWN":
             if self.state != "U":
                 raise ValueError("UNKNOWN applicability must remain U")
@@ -69,9 +78,12 @@ class PredicateRecord:
         else:
             if self.not_applicable_reason is not None:
                 raise ValueError("not_applicable_reason is only valid for NOT_APPLICABLE")
-            if self.state in {"T", "F"} and not isinstance(self.evidence_ref, EvidenceReference):
-                raise ValueError("T/F predicates require an evidence reference")
-            if self.evidence_ref is not None and not isinstance(self.evidence_ref, EvidenceReference):
+            if self.state in {"T", "F"}:
+                if not isinstance(self.evidence_ref, EvidenceReference):
+                    raise ValueError("T/F predicates require an evidence reference")
+                if self.evidence_ref.status != "CURRENT":
+                    raise ValueError("T/F predicates require CURRENT evidence")
+            elif self.evidence_ref is not None and not isinstance(self.evidence_ref, EvidenceReference):
                 raise ValueError("evidence_ref must be an EvidenceReference")
 
 
@@ -152,11 +164,53 @@ class EligibilityEnvelopeResult:
     eligibility: str
     evidence_ids: Tuple[str, ...]
     evidence_references: Tuple[EvidenceReference, ...]
+    evaluation_digest: str
     authorization: str = "NOT_EVALUATED"
 
 
+def _evidence_payload(ref):
+    return {
+        "evidence_id": ref.evidence_id,
+        "source_id": ref.source_id,
+        "source_revision": ref.source_revision,
+        "observed_at": ref.observed_at,
+        "status": ref.status,
+    }
+
+
+def _binding_digest(envelope, policy):
+    components = []
+    for component in sorted(envelope.components, key=lambda item: item.component_id):
+        predicates = []
+        for predicate in sorted(component.predicates, key=lambda item: item.predicate_name):
+            predicates.append({
+                "predicate_name": predicate.predicate_name,
+                "state": predicate.state,
+                "applicability": predicate.applicability,
+                "not_applicable_reason": predicate.not_applicable_reason,
+                "evidence_ref": _evidence_payload(predicate.evidence_ref) if predicate.evidence_ref else None,
+            })
+        components.append({"component_id": component.component_id, "predicates": predicates})
+    payload = {
+        "asset_id": envelope.asset_id,
+        "asset_revision": envelope.asset_revision,
+        "purpose_id": envelope.purpose_id,
+        "components": components,
+        "schema_version": envelope.schema_version,
+        "policy_version": envelope.policy_version,
+        "evaluated_at": envelope.evaluated_at,
+        "policy": {
+            "supported_purpose_ids": sorted(policy.supported_purpose_ids),
+            "required_component_ids": sorted(policy.required_component_ids),
+            "required_predicate_names": sorted(policy.required_predicate_names),
+        },
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def evaluate_envelope(envelope: EligibilityEnvelope, policy: EnvelopePolicy) -> EligibilityEnvelopeResult:
-    """Validate scope/provenance and aggregate supplied states; never authorize."""
+    """Validate exact scope/provenance binding and aggregate supplied states; never authorize."""
     if not isinstance(envelope, EligibilityEnvelope) or not isinstance(policy, EnvelopePolicy):
         raise ValueError("envelope and policy must use the typed envelope classes")
     if envelope.schema_version != policy.schema_version:
@@ -166,11 +220,12 @@ def evaluate_envelope(envelope: EligibilityEnvelope, policy: EnvelopePolicy) -> 
     if envelope.purpose_id not in policy.supported_purpose_ids:
         raise ValueError("purpose_id is not supported by this policy")
 
+    evaluated_at = _timestamp(envelope.evaluated_at, "evaluated_at")
     component_ids = [c.component_id for c in envelope.components]
     if len(component_ids) != len(set(component_ids)):
         raise ValueError("duplicate component_id")
-    if not policy.required_component_ids.issubset(component_ids):
-        raise ValueError("required component inventory is incomplete")
+    if set(component_ids) != set(policy.required_component_ids):
+        raise ValueError("component inventory does not exactly match policy")
 
     all_states = []
     evidence_by_id = {}
@@ -184,6 +239,9 @@ def evaluate_envelope(envelope: EligibilityEnvelope, policy: EnvelopePolicy) -> 
             all_states.append(predicate.state)
             ref = predicate.evidence_ref
             if ref is not None:
+                observed_at = _timestamp(ref.observed_at, "evidence observed_at")
+                if observed_at > evaluated_at:
+                    raise ValueError("evidence observed_at cannot be later than evaluated_at")
                 prior = evidence_by_id.get(ref.evidence_id)
                 if prior is not None and prior != ref:
                     raise ValueError("conflicting evidence references share an evidence_id")
@@ -202,6 +260,7 @@ def evaluate_envelope(envelope: EligibilityEnvelope, policy: EnvelopePolicy) -> 
         eligibility=result_state,
         evidence_ids=tuple(ref.evidence_id for ref in refs),
         evidence_references=refs,
+        evaluation_digest=_binding_digest(envelope, policy),
         authorization="NOT_EVALUATED",
     )
 
