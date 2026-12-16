@@ -2783,3 +2783,8 @@ The report was initially created through the GitHub contents API without an expl
 - **Storage/performance:** 50 GB remains a planning target; availability, throughput, latency, CPU/GPU/RAM, I/O, storage amplification and quality are NOT_MEASURED.
 - **Rights/safety:** rights UNKNOWN / DEFERRED; OW2-BLK-006 ACTIVE; no live-use authorization. Public repository inspection is not media permission.
 - **Next:** Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — Stage 4 end-to-end architecture synthesis and formal contract decomposition; pre-register authorized local-fixture benchmark criteria without changing canonical pipeline.
+
+
+## Historical F7 execution-evidence correction — 2026-12-16
+
+The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md` remains preserved, but its statements that the focused test was NOT_RUN / RED_NOT_ESTABLISHED are superseded by the additive correction report `research/OW2-SRC-005-F7-EXECUTION-EVIDENCE-CORRECTION-2026-12-16.md` (commit `dc7aa1bbdba62912c68aab26ff6ec41e96ad6e5f`). Retrieved Actions logs establish RED in runs `49785459950` and `49785459954`, then GREEN in runs `49787181746` and `49787181718`; the GREEN jobs passed 51 and 39 v2 tests respectively and completed compilation. Current branch fetchback confirms the exact-type guard and named regression remain present. This is historical F7 synthetic-scope evidence only; it does not change the active Run 7 video-ingestion task, certify production/live use, close OW2-BLK-006, or authorize F8/F9 changes.
