@@ -4993,3 +4993,45 @@ run_2_global_cycle_103_turn_5:
     next_turn:
       stage: 6
       action: "Dialectic synthesis: compare strict fail-closed validation with permissive audit-only partial records; define invariants separating audit/display from training/evaluation; preserve alternatives; no implementation."
+
+run_2_global_cycle_105_turn_1:
+  task_id: "CANONICAL-FEATURE-IO-001"
+  worker: "Checklist Worker 03 / MOD-OW2"
+  stage: "6 of 9 — Dialectic synthesis"
+  status: "COMPLETE; OW2_KNOW_023_RECORDED; ADAPT_OW2_028_PROPOSED; NO_IMPLEMENTATION_OR_TESTS"
+  branch: "community-development"
+  preflight:
+    pointer: "OW2-PTR-CANONICAL-FEATURE-IO-001"
+    blockers: "BLK-001/002/004/005 NOT_RELEVANT to design synthesis; BLK-003 RESOLVED; BLK-006 CONSTRAINS real/private data, training, annotation truth, empirical transfer and production claims"
+    decision: "PROCEED_WITH_LIMITS"
+  synthesis:
+    decision: "Permissive audit preservation; strict typed model-facing eligibility gates"
+    record_states: ["RAW_EVIDENCE", "AUDIT_RECORD", "FEATURE_ELIGIBLE_RECORD", "TRAIN_ELIGIBLE_RECORD", "EVAL_ELIGIBLE_RECORD"]
+    claim: "OW2-KNOW-023"
+    adaptation: "ADAPT-OW2-028"
+    promotion: "UNPROMOTED"
+  artifacts:
+    synthesis_note: "modules/overwatch-2/research/CANONICAL-FEATURE-IO-STAGE6-DIALECTIC-SYNTHESIS-2026-12-15.md"
+    knowledge_ledger: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+    adaptation_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md"
+    blocker_pointer: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+    task_queue: "docs/governance/OUTSTANDING_TASKS.md"
+    handoff: "modules/overwatch-2/TASK_HANDOFF.md"
+    checklist: "modules/overwatch-2/WORK_CHECKLIST.md"
+    architecture_audit: "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+  execution:
+    code_changes: "NONE"
+    tests: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmarks: "NOT_RUN"
+    production_schema_adapter: "NOT_IMPLEMENTED"
+    colab_gpu_dataset_training: "NOT_RUN"
+    live_game_provider_account_network_bridge_device_actuation: "NOT_USED"
+    measured_overhead: "NOT_MEASURED"
+    rights: "UNKNOWN / DEFERRED"
+    evidence: "REPOSITORY_FETCHBACK + DERIVATION + SYNTHESIS + STATIC_REVIEW"
+  checklist_audit:
+    result: "NOT_RUN_THIS_TURN; active checkbox tree unchanged except appended execution record"
+  next_turn:
+    stage: 7
+    action: "Certify OW2-KNOW-023: independently assess logical support, scope minimality, assumptions, counterevidence and falsifier decisiveness; no implementation."
