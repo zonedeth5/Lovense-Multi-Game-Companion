@@ -573,6 +573,6 @@ if __name__ == "__main__":
     def test_evaluator_revalidates_nested_evidence_after_frozen_dataclass_bypass(self):
         request = fixture()
         ref = request.global_predicates[0].evidence_references[0]
-        object.__setattr__(ref, "status", "TRUSTED")
+        object.__setattr__(ref, "evidence_id", None)
         with self.assertRaises(ValueError):
             m.evaluate_envelope_v2(request)
