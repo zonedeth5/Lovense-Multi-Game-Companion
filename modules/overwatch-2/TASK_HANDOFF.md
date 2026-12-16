@@ -2238,3 +2238,15 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Checklist: no acceptance checkbox changed; recursive structural audit result recorded below after full tree review.
 - Safety and limits: offline/documentary only. No live game/provider/account/network/bridge/device/actuation or private assets. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED; F8/F9 untouched.
 - Next bounded action: Stage 6 dialectic synthesis of exact-type validation versus explicit canonicalization for status, including compatibility and falsifiers. Implementation remains pending the appropriate stage and tests-first gate.
+
+
+## Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Manual Stage 5 F7 review reconciliation
+
+- Manual continuation sign-in: SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C149-T1-STAGE5-001; separate from prior concurrent Stage 5 sign-in rows. Constitution v1.3, Atomic Read Map, Shared Agent Knowledge, module governance/instructions, queue, checklist, blocker register, issue pointer, and current task records were read.
+- Existing Stage 5 report was found already committed and fetched back. This continuation independently inspected the exact source blob c71dc36ed431f707ed11b880d68f2739fe856cc7 and test blob 57ebf72a5976c37596e9888ceb4dcac2519be377; it did not duplicate or replace the earlier review.
+- Confirmed direct residual path: EvidenceReference.status is included in _evidence_sort_key but is validated using isinstance(str), not exact built-in str. No matching status-subclass regression exists in the current test file.
+- Additional boundary analysis: nested record containers accept EvidenceReference, PredicateInput, and ComponentInput subclasses using isinstance. A minimal isolated analogue demonstrated a stateful subclass returning a built-in component_id during validation/revalidation and a comparison-overriding str subclass on a later sort-key read. This is SIMULATION of the analogous access sequence, not repository execution. It supports keeping the nested-record subclass boundary in scope for Stage 6.
+- Stage 5 disposition: COMPLETE_WITH_FALSIFYING_COUNTEREXAMPLES; F7 OPEN / ACCEPTANCE_NOT_PASSED. Stage 4 targeted CI remains valid only for the earlier covered component_id regression; no Stage 5 repository test, compile, CI, benchmark, or runtime was performed.
+- Additive artifacts appended and exact-fetchback verified: Stage 5 report blob 872615046de0a5ff39c10010bdb583cf86323e84; Shared Agent Knowledge blob 9151b48bdf69651fd6a579c2f7a35c019e8153b1; adaptations ledger blob d351a70be1ed949b1872c2151c2a38bc0b351b65; architecture audit blob 053d912aae4d2dd90d537e5eb0c75136cf53daa4.
+- No source/test code changes, no checkbox promotion, no F8/F9 work, no production or live-use conclusion. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
+- Next: Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 dialectic synthesis comparing exact nested-type boundaries with immutable validated snapshots; no implementation or tests in Stage 6.
