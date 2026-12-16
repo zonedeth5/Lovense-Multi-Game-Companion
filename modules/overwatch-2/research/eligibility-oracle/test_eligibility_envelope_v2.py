@@ -722,15 +722,11 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             __hash__ = str.__hash__
 
         request = fixture()
-        components = tuple(
-            dataclasses.replace(
-                component,
-                component_id=NonTotalOrderStr(component.component_id),
-            )
-            for component in request.components
-        )
         with self.assertRaisesRegex(ValueError, "built-in str"):
-            m.evaluate_envelope_v2(dataclasses.replace(request, components=components))
+            dataclasses.replace(
+                request.components[0],
+                component_id=NonTotalOrderStr(request.components[0].component_id),
+            )
 
 
 if __name__ == "__main__":
