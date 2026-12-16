@@ -4,8 +4,9 @@ Use this index to minimize repeated context ingestion while retaining complete g
 
 ## Turn-open — mandatory compact compliance check
 
-Read this section at the beginning of every turn:
+Read this section at the beginning of every turn. The sign-in and shared-knowledge requirements below are hard gates, not optional documentation:
 
+0. Append a SIGN_IN event to `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md` before substantive work. Then read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` and this Atomic Read Map. Record exact blob revisions in the sign-in register. If either file cannot be read, stop substantive work and record the blocker.
 1. Fetch current `STATE_CONSTITUTION.md` and confirm branch/version.
 2. Read only invariant sections `#2`, `#3`, `#4`, `#12`, and `#14` plus any section explicitly implicated by the task.
 3. Read the current module's `MODULE_PRIMARY_GOVERNANCE.md` Sections 1–8, but on repeat turns use its atomic pointers to retrieve only the relevant headings after verifying version unchanged.
@@ -115,3 +116,19 @@ Before any issue/task work begins, resolve its atomic pointer in `modules/overwa
 - Add a stable pointer for recurring/new issue IDs before substantive work; never silently repurpose an existing pointer.
 - This preflight supplements, and does not replace, the existing turn-open compliance check, one-bounded-item discipline, blocker-processing turns, promotion gates, or Stage 9 recursive audit.
 
+
+
+## Mandatory cross-loop sign-in and shared knowledge — user-directed 2026-12-16
+
+Every LLM, scheduled worker, automation, and manual continuation MUST:
+
+1. Sign in before substantive work by appending to `docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md`. Use a unique entry ID and stable worker alias; record run/cycle/turn, task/pointer, branch and known starting revision, timestamp, and OPEN status. Do not use personal names, emails, secrets, or account identifiers.
+2. Read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` on every turn. Record the exact blob SHA in the sign-in entry or a linked handoff. This is the canonical group-memory document for durable cross-loop knowledge and user-directed decisions.
+3. Read the current Atomic Read Map and follow all other turn-open requirements. The sign-in and shared-knowledge reads do not replace constitution, module-governance, queue, checklist, blocker, safety, or skill reads.
+4. Sign out by appending a separate SIGN_OUT event referencing the sign-in ID. Record outcome, changed artifacts/commit, tests actually run, blockers, one next action, and COMPLETE/BLOCKED/HANDOFF status. Never edit or delete earlier sign-in/out rows.
+5. Treat an OPEN entry as active until its owner signs out or a later worker records a reasoned STALE determination after reconciling queue and handoff. A sign-in is coordination metadata, not test evidence or permission.
+6. Add durable group knowledge to `SHARED_AGENT_KNOWLEDGE.md` only when it materially helps other loops. Each entry must carry provenance, evidence class, status, limitations, and a falsifier/review trigger. Append corrections as superseding entries; preserve history.
+
+**Failure behavior:** If sign-in cannot be recorded, the shared knowledge document cannot be read, or the register conflicts with the queue, stop the affected substantive task and record the blocker. Do not silently bypass the protocol.
+
+**Scope:** This is an additive coordination protocol. It does not change product priorities, protected foundations, safety gates, permissions, evidence standards, or the nine-stage task sequence.
