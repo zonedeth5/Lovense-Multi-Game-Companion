@@ -1659,3 +1659,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture impact:** No dependency, provider, network, bridge, device, or product-runtime path added. v2 remains isolated, synthetic-only. Performance overhead NOT_MEASURED.
 - **Disposition:** Stage 8 acceptance closed within the approved synthetic schema/traceability boundary. F3 remains EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED; full repository CI NOT_RUN. Stage 9 adversarial review required.
 - **Evidence class:** OBSERVATION (CI logs and Git blob/tree identities) + STATIC_REVIEW. No EMPIRICAL/live-game claim.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE9-V2-ADVERSARIAL-004
+
+- **Scope:** Static adversarial review of the additive offline/synthetic v2 eligibility envelope; no source/test changes.
+- **Inspected blobs:** adapter `e429d71712771530e859d94ac63480632eeadcea`; tests `0a91408455b81850e70069688ed517ac4dcef931`; primitive `10ec495200a62c0a2fb7357b008810ecfceb5ed3`; Stage 8 acceptance report `cff76d044aaf1d5ed64456b8cee94022ed935a2a`.
+- **Static findings:** returned atomic records retain caller input order although digest serialization sorts them (F7); evidence-reference status is accepted but does not constrain effective predicate state (F8); timestamp strings are timezone-aware but not normalized to a canonical instant before hashing (F9).
+- **Architecture impact:** no dependency, provider, network, bridge, device, or product-runtime path added. No change to asymptotic structure identified from this review; returned tuple sorting would add O(P log P) for P predicate evaluations if adopted. Runtime, latency, memory, and actual compute overhead NOT_MEASURED.
+- **Verification:** Stage 8 report records CI run `49741151936` with 40 v1 + 11 v2 tests and compile pass. No tests or CI were rerun in this Stage 9 review.
+- **Evidence class:** STATIC_REVIEW + DERIVATION; not empirical/live evidence.
+- **Disposition:** Stage 9 review complete; acceptance not passed pending F7/F8 remediation and F9 contract decision. F3 remains externally blocked; trust gates U; authorization NOT_EVALUATED.
