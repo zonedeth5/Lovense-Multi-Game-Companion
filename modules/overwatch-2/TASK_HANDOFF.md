@@ -2338,3 +2338,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Process/architecture:** NO_NEW_PROCESS_ADAPTATION. Governance-only update; no new pipeline component; all runtime/resource overhead NOT_MEASURED.
 - **Safety:** offline/documentary only; no live game/provider/account/network/bridge/device/private assets/training/actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; operational authorization NOT_EVALUATED.
 - **Next bounded action:** Run 6 / Stage 1 — perform a fresh queue and blocker preflight, then select one eligible non-blocked Overwatch 2 task. Keep F7 source/test edits on hold pending explicit user approval of the exact paths/change set.
+
+
+## Run 6 / Global Cycle 155 / Overwatch Module Cycle 154 / Turn 1 — OW2-EXP-001.f1b implementation scan
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not a scheduled worker.
+- **Bounded slice:** public implementation scan for event-delivery/replay patterns that could be adapted in an isolated Overwatch module branch.
+- **Report:** `research/OW2-IMPLEMENTATION-SCAN-2026-12-16.md`; commit `afaeb1c2440f5477fed569a6ed1ce18414d16678`.
+- **Sources:** OW2-SRC-076..079; source inventory supplement appended; existing ORA OW2-SRC-054 preserved as a legacy GPL-3.0 reference.
+- **Preferred candidate:** `maxxab/modkit-events`, MIT v0.2.0, Python >=3.12, pinned commit `34b0843a43aca73f5b770421de3c1bc8cd5c2dab`. Reusable patterns: immutable envelopes, bounded JSON codec, FIFO async dispatch, duplicate-aware processing. Do not import wholesale: scalar checks use `isinstance`; leases are not execution locks; exactly-once side effects are not guaranteed.
+- **Alternative:** `browser-use/bubus`, MIT v1.5.6, Python >=3.11, pinned commit `dc2b3b53a129cbe1037f561a68c84ba68be4a653`; richer FIFO/causality/loop-prevention/WAL, but materially more runtime dependencies.
+- **Rejected as fork targets:** `DelicateTulip61/Overwatch-2-Kill-Feed-Analyzer` and `RomeroPablo/obsWatch` have no detected license; the former describes live tactical advice/overlay, the latter automated replay playback. ORA remains GPL-3.0 and legacy, not a direct OW2 retail fork.
+- **Adaptation:** ADAPT-OW2-034 proposed observation-event adapter only; OW2-KNOW-029 bounded external implementation observation; both unpromoted.
+- **Decision:** no fork, clone, code copy, dependency, package install, or implementation created. The root application runtime is not defined and TASK-CORE-002/shared event contract remains incomplete; integration is premature.
+- **Safety/evidence:** public README/pyproject/license/source/test inspection only; EXTERNAL + STATIC_REVIEW, with DERIVATION for proposed adaptation. No code execution, datasets/media/weights download, tests/compile/CI/benchmark, live game/provider/account/network/bridge/device/actuation.
+- **Parent task:** TASK-OW2-POC-001 remains IN_PROGRESS; this closes only the external implementation scan slice. Existing next POC slice remains OW2-EXP-001.f2.
+- **Next bounded action:** preserve the current standard-library replay path; when runtime and shared core event contract are pinned, evaluate a minimal isolated fork/clean-room port against matched synthetic cases. Do not route bridge/device commands through an event bus.
