@@ -62,3 +62,21 @@ Do not block independent safe work merely because a separate decision is pending
 - The .a→.b→.c→.d→.e pipeline relationship to OW2-EXP-001.f3/.f4 is documented as a synthetic integration dependency, not as completion of either experiment task.
 - Pointer registry updated with canonical IDs; old F3/F4 labels retained as deprecated aliases only.
 - BLK-003 remains RESOLVED for traceability. This identifier correction does not change acceptance status or evidence class.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 dedicated processing
+
+- **Blocker:** OW2-BLK-001 — corrected MatchingGraphInputBoundary implementation plan lacks explicit user approval.
+- **Status:** USER_DECISION_PENDING — NOT_RESOLVED. No status transition.
+- **Priority / scope:** P1; exact corrected plan approval gate before any implementation of the isolated synthetic matching-objective oracle.
+- **Exact plan:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; required and fetched blob both `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`.
+- **Decision owner:** user. **Gate steward:** Overwatch coding agent; cannot self-approve.
+- **Dependency:** explicit approval or requested revisions tied to the exact corrected plan blob.
+- **Prior decision reconciliation:** prior user approval covered the architecture/design, not implementation-plan approval. Latest “Yes the blockers sounds good” authorizes blocker processing only; it does not approve the plan.
+- **Evidence reviewed:** exact plan fetchback; Run 2 / Global Cycle 96 / Turn 18 design approval and Turn 20 plan correction records in task handoff; checklist plan record; current pointer map.
+- **6×6 cap:** remains separate OW2-BLK-002. This processing turn makes no cap approval, runtime, or performance claim.
+- **Next bounded action:** obtain the user's explicit decision on the exact plan blob. If revisions are requested, revise and fetch back a new plan before asking for approval.
+- **Implementation/tests:** NOT_AUTHORIZED by this turn; no source/test edits, tests, compile, CI, or benchmark.
+- **Closure reviewer:** none independent; this is an agent-recorded blocker investigation, not a resolution.
+- **Processing report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; created in this turn, commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`; exact blob pending fetchback.
+- **Safety:** documentation-only; no real/private assets, game/provider/account/network/bridge/device/actuation.
