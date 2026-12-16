@@ -994,3 +994,14 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic feature completion or live validation is inferred.
 - **Feature effect:** OW2-FEAT-001.a is checked only for the offline reducer/tests; parent OW2-FEAT-001 remains open.
+
+
+### Recursive checklist audit parser correction — CHK-AUDIT-2026-12-16-OW2-C110-T1-R1
+
+- **Correction:** The immediately preceding audit parser used an uppercase-only stable-ID pattern and skipped lowercase dotted child IDs. Its 48-row result and zero-child statistic are superseded; no checklist task state was changed by that parser receipt.
+- **Corrected method:** Parse the first non-whitespace token immediately after each checkbox marker, preserving case and dotted suffixes; audit only the active checkbox tree before the exact `## Per-item record` heading. Verify duplicate IDs, exact parent IDs for dotted children, and checked parents with open descendants.
+- **Rows:** 76; checked: 24; open: 52; child rows: 28.
+- **Integrity:** duplicate IDs: 0; missing parent IDs: 0; orphan children: 0; checked parents with open descendants: 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic feature completion, provider integration, or live validation is inferred.
+- **Feature scope:** OW2-FEAT-001.a is checked for the offline reducer/tests only; parent OW2-FEAT-001 remains open.
+- **Audit source blob:** 75eafa308e6517c05cd779f7ab56502505fe4367.
