@@ -1,0 +1,48 @@
+name: Prototype desktop bridge tests
+
+on:
+  push:
+    paths: ["prototype/**", "src/**", ".github/workflows/prototype-tests.yml"]
+  pull_request:
+    paths: ["prototype/**", "src/**", ".github/workflows/prototype-tests.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal Python test dependencies
+        run: python -m pip install --quiet numpy pillow
+      - name: Run Python integration & experiment tests
+        run: |
+          python -m unittest discover -s prototype/integrations -p "test_*.py" -v
+          if [ -d prototype/experiments ]; then
+            python -m unittest discover -s prototype/experiments -p "test_*.py" -v
+          fi
+        shell: bash
+      - name: Build and test (Linux)
+        if: runner.os == 'Linux'
+        run: bash prototype/build.sh
+      - name: Build, test and package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./prototype/build.ps1 -Package
+      - name: Upload Windows app image
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LMGC-windows-app
+          path: prototype/build/app/LMGC

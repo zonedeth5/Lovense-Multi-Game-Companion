@@ -1,0 +1,730 @@
+package lmgc;
+
+import java.awt.AWTException;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GraphicsEnvironment;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.Rectangle;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import javax.imageio.ImageIO;
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.KeyStroke;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import javax.swing.UIManager;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.AbstractTableModel;
+
+/** Desktop prototype: device setup, arm/E-stop, event mapping, screen watcher, local event API. */
+public final class App {
+    private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    private final Config cfg = new Config(Config.defaultDir());
+    private final EventMapping mapping = EventMapping.defaults();
+    private final ExecutorService dispatcher = Executors.newSingleThreadExecutor(daemon("dispatch"));
+    private final ExecutorService stopper = Executors.newSingleThreadExecutor(daemon("estop"));
+    private final ScheduledExecutorService sched = Executors.newSingleThreadScheduledExecutor(daemon("health"));
+    private Governor gov;
+    private ScreenWatcher watcher;
+    private LocalEventServer api;
+    private Robot robot;
+    private volatile boolean deviceChecked;
+
+    private JFrame frame;
+    private final JTextArea logArea = new JTextArea();
+    private final JLabel deviceLbl = new JLabel();
+    private final JLabel armLbl = new JLabel();
+    private final JButton armBtn = new JButton("ARM");
+    private final JButton recoverBtn = new JButton("Recover Session");
+    private RulesModel rulesModel;
+
+    public static void main(String[] args) {
+        // Make Robot coordinates == physical pixels so screenshot files line up on HiDPI displays.
+        System.setProperty("sun.java2d.uiScale", "1");
+        SwingUtilities.invokeLater(() -> new App().start());
+    }
+
+    private static java.util.concurrent.ThreadFactory daemon(String name) {
+        return r -> {
+            Thread t = new Thread(r, name);
+            t.setDaemon(true);
+            return t;
+        };
+    }
+
+    private void start() {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ignored) {
+            // default L&F
+        }
+        cfg.load();
+        mapping.loadFrom(cfg.props);
+        saveConfig(); // persist generated API token on first launch so external scripts keep working
+        gov = new Governor(buildTransport(), mapping, dispatcher, stopper, System::currentTimeMillis, this::log);
+        gov.setOnChange(() -> SwingUtilities.invokeLater(this::refreshStatus));
+        try {
+            robot = new Robot();
+        } catch (AWTException | SecurityException e) {
+            log("Screen capture unavailable: " + e.getMessage());
+        }
+        watcher = new ScreenWatcher(this::capture, gov::submit, System::currentTimeMillis);
+        watcher.setFps(cfg.getInt("watcher.fps", 8));
+        watcher.rules().addAll(cfg.loadRules());
+        api = new LocalEventServer(new LocalEventServer.Handler() {
+            @Override
+            public Governor.Decision onEvent(GameEvent e) {
+                return gov.submit(e);
+            }
+
+            @Override
+            public void onEstop(String why) {
+                gov.emergencyStop(why);
+            }
+
+            @Override
+            public String status() {
+                return "{\"armed\":" + gov.isArmed() + ",\"healthy\":" + gov.isHealthy() + ",\"pending\":" + gov.pending() + "}";
+            }
+        }, cfg.get("api.token"), this::log);
+
+        buildUi();
+        if (cfg.getBool("api.autostart")) startApi();
+        sched.scheduleWithFixedDelay(() -> {
+            if (deviceChecked) gov.checkHealth();
+        }, 10, 10, TimeUnit.SECONDS);
+        sched.scheduleWithFixedDelay(gov::enforceFreshness, 2, 2, TimeUnit.SECONDS);
+        log("Started DISARMED. No device command is sent until you Check Device and press ARM.");
+        log("Config folder: " + cfg.dir);
+    }
+
+    private DeviceTransport buildTransport() {
+        if (cfg.getBool("dryRun")) return new DryRunTransport(this::log);
+        return new LovenseLanTransport(cfg.get("lovense.host"), cfg.getInt("lovense.port", 30010), cfg.getBool("lovense.https"));
+    }
+
+    private BufferedImage capture(Rectangle r) {
+        if (robot == null) throw new IllegalStateException("no robot");
+        return robot.createScreenCapture(r);
+    }
+
+    // ------------------------------------------------------------------ UI
+
+    private void buildUi() {
+        frame = new JFrame("Lovense Multi-Game Companion - prototype v0.1");
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                shutdown();
+            }
+        });
+
+        JButton estop = new JButton("EMERGENCY STOP  (Esc / F12)");
+        estop.setBackground(new Color(200, 20, 20));
+        estop.setForeground(Color.WHITE);
+        estop.setOpaque(true);
+        estop.setFont(estop.getFont().deriveFont(Font.BOLD, 18f));
+        estop.setPreferredSize(new Dimension(360, 56));
+        estop.addActionListener(e -> gov.emergencyStop("button"));
+
+        armBtn.setFont(armBtn.getFont().deriveFont(Font.BOLD, 16f));
+        armBtn.setPreferredSize(new Dimension(140, 56));
+        armBtn.addActionListener(e -> {
+            if (gov.isArmed()) gov.disarm("user");
+            else gov.arm();
+        });
+
+        JPanel status = new JPanel(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(2, 6, 2, 6);
+        c.anchor = GridBagConstraints.WEST;
+        c.gridx = 0;
+        c.gridy = 0;
+        status.add(armLbl, c);
+        c.gridy = 1;
+        status.add(deviceLbl, c);
+        armLbl.setFont(armLbl.getFont().deriveFont(Font.BOLD, 16f));
+
+        JPanel top = new JPanel(new BorderLayout());
+        top.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        top.add(status, BorderLayout.CENTER);
+        JPanel topBtns = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        recoverBtn.setVisible(false);
+        recoverBtn.addActionListener(e -> confirmRecoverSession());
+        topBtns.add(recoverBtn);
+        topBtns.add(armBtn);
+        topBtns.add(estop);
+        top.add(topBtns, BorderLayout.EAST);
+
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("Device", deviceTab());
+        tabs.addTab("Events", eventsTab());
+        tabs.addTab("Screen Watch", screenTab());
+        tabs.addTab("Integrations", integrationsTab());
+
+        logArea.setEditable(false);
+        logArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        JScrollPane logScroll = new JScrollPane(logArea);
+        logScroll.setPreferredSize(new Dimension(900, 200));
+        logScroll.setBorder(BorderFactory.createTitledBorder("Log"));
+
+        frame.getContentPane().add(top, BorderLayout.NORTH);
+        frame.getContentPane().add(tabs, BorderLayout.CENTER);
+        frame.getContentPane().add(logScroll, BorderLayout.SOUTH);
+
+        JComponent root = frame.getRootPane();
+        AbstractAction stopAction = new AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                gov.emergencyStop("hotkey");
+            }
+        };
+        root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "estop");
+        root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F12, 0), "estop");
+        root.getActionMap().put("estop", stopAction);
+
+        frame.setSize(1000, 760);
+        frame.setLocationRelativeTo(null);
+        refreshStatus();
+        frame.setVisible(true);
+    }
+
+    private JPanel form() {
+        JPanel p = new JPanel(new GridBagLayout());
+        p.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        return p;
+    }
+
+    private void row(JPanel p, int y, String label, JComponent comp) {
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(4, 4, 4, 4);
+        c.gridy = y;
+        c.gridx = 0;
+        c.anchor = GridBagConstraints.EAST;
+        p.add(new JLabel(label), c);
+        c.gridx = 1;
+        c.anchor = GridBagConstraints.WEST;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1;
+        p.add(comp, c);
+    }
+
+    private JComponent deviceTab() {
+        JPanel p = form();
+        JCheckBox dry = new JCheckBox("Dry run (simulated toy, no network)", cfg.getBool("dryRun"));
+        JTextField host = new JTextField(cfg.get("lovense.host"), 28);
+        JTextField port = new JTextField(cfg.get("lovense.port"), 6);
+        JCheckBox https = new JCheckBox("HTTPS (recommended; port 30010)", cfg.getBool("lovense.https"));
+        JLabel health = new JLabel("Not checked");
+        JButton check = new JButton("Apply settings + Check Device (read-only GetToys)");
+        check.addActionListener(e -> {
+            try {
+                cfg.set("dryRun", dry.isSelected());
+                cfg.set("lovense.host", host.getText().trim());
+                cfg.set("lovense.port", Integer.parseInt(port.getText().trim()));
+                cfg.set("lovense.https", https.isSelected());
+                gov.setTransport(buildTransport());
+                saveConfig();
+            } catch (RuntimeException ex) {
+                JOptionPane.showMessageDialog(frame, "Invalid setting: " + ex.getMessage());
+                return;
+            }
+            health.setText("Checking...");
+            check.setEnabled(false);
+            new Thread(() -> {
+                DeviceTransport.Health h = gov.checkHealth();
+                deviceChecked = true;
+                SwingUtilities.invokeLater(() -> {
+                    health.setText((h.ok() ? "OK: " : "NOT READY: ") + h.detail());
+                    check.setEnabled(true);
+                });
+                log("Device check: " + h.detail());
+            }, "check").start();
+        });
+        row(p, 0, "", dry);
+        row(p, 1, "Host:", host);
+        row(p, 2, "Port:", port);
+        row(p, 3, "", https);
+        row(p, 4, "", check);
+        row(p, 5, "Status:", health);
+        JTextArea help = new JTextArea("""
+                Setup:
+                 1. Open Lovense Remote, connect your toy, enable Game Mode (Remote > Discover/Me > Game Mode).
+                 2. PC Remote: host 127-0-0-1.lovense.club, port 30010, HTTPS.
+                    Phone Remote: enter the IP shown in Game Mode (e.g. 192.168.1.23) and its displayed SSL Port
+                    (e.g. 30010 or 30012 — never copy the HTTP Port into HTTPS); the app converts the IP to
+                    192-168-1-23.lovense.club so the TLS certificate validates.
+                    (Plain HTTP port 20010 also works if you untick HTTPS — local RFC1918 LAN only.)
+                 3. Untick Dry run, press Apply + Check. READY needs a valid reply with >= 1 toy.
+                 4. Press ARM. Use Events tab 'Test' to feel a pulse. Esc/F12 or the red button stops everything.
+                Safety caps (not editable): level 1..5 of Lovense 0..20, 2..3 s per pulse, 2 s cooldown,
+                3 s duplicate window, queue 32, auto-disarm if the device check fails or goes stale (30 s).
+                """);
+        help.setEditable(false);
+        help.setOpaque(false);
+        help.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridy = 6;
+        c.gridx = 0;
+        c.gridwidth = 2;
+        c.fill = GridBagConstraints.BOTH;
+        c.weighty = 1;
+        c.insets = new Insets(12, 4, 4, 4);
+        p.add(help, c);
+        return p;
+    }
+
+    private JComponent eventsTab() {
+        List<String> types = mapping.types();
+        AbstractTableModel model = new AbstractTableModel() {
+            final String[] cols = {"Event type", "Enabled", "Level (1-5)", "Seconds (2-3)", "Min confidence"};
+
+            @Override
+            public int getRowCount() {
+                return types.size();
+            }
+
+            @Override
+            public int getColumnCount() {
+                return cols.length;
+            }
+
+            @Override
+            public String getColumnName(int c) {
+                return cols[c];
+            }
+
+            @Override
+            public Class<?> getColumnClass(int c) {
+                return switch (c) {
+                    case 1 -> Boolean.class;
+                    case 2, 3 -> Integer.class;
+                    case 4 -> Double.class;
+                    default -> String.class;
+                };
+            }
+
+            @Override
+            public boolean isCellEditable(int r, int c) {
+                return c > 0;
+            }
+
+            @Override
+            public Object getValueAt(int r, int c) {
+                EventMapping.Pattern p = mapping.get(types.get(r));
+                return switch (c) {
+                    case 0 -> types.get(r);
+                    case 1 -> p.enabled;
+                    case 2 -> p.level;
+                    case 3 -> p.seconds;
+                    default -> p.minConfidence;
+                };
+            }
+
+            @Override
+            public void setValueAt(Object v, int r, int c) {
+                EventMapping.Pattern p = mapping.get(types.get(r));
+                switch (c) {
+                    case 1 -> p.enabled = (Boolean) v;
+                    case 2 -> p.level = Governor.clampLevel((Integer) v);
+                    case 3 -> p.seconds = Governor.clampSeconds((Integer) v);
+                    case 4 -> p.minConfidence = Math.max(0, Math.min(1, (Double) v));
+                    default -> { }
+                }
+                fireTableRowsUpdated(r, r);
+                saveConfig();
+            }
+        };
+        JTable table = new JTable(model);
+        JComboBox<String> which = new JComboBox<>(types.toArray(new String[0]));
+        JButton fire = new JButton("Fire test event (goes through all safety checks)");
+        fire.addActionListener(e -> gov.submit(GameEvent.manual((String) which.getSelectedItem())));
+        JPanel south = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        south.add(new JLabel("Manual trigger:"));
+        south.add(which);
+        south.add(fire);
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(new JScrollPane(table), BorderLayout.CENTER);
+        p.add(south, BorderLayout.SOUTH);
+        return p;
+    }
+
+    private JComponent screenTab() {
+        rulesModel = new RulesModel(watcher.rules());
+        JTable table = new JTable(rulesModel);
+        JButton fromFile = new JButton("New rule from screenshot file...");
+        fromFile.addActionListener(e -> newRuleFromFile());
+        JButton fromScreen = new JButton("New rule from live screen (3 s delay)...");
+        fromScreen.addActionListener(e -> newRuleFromScreen());
+        JButton remove = new JButton("Remove selected");
+        remove.addActionListener(e -> {
+            int r = table.getSelectedRow();
+            if (r >= 0) {
+                watcher.rules().remove(r);
+                rulesModel.fireTableDataChanged();
+                saveRules();
+            }
+        });
+        JButton peaks = new JButton("Reset peaks");
+        peaks.addActionListener(e -> watcher.rules().forEach(ScreenWatcher.Rule::resetPeak));
+        JButton toggle = new JButton("Start watching");
+        toggle.addActionListener(e -> {
+            if (watcher.isRunning()) {
+                watcher.stop();
+                toggle.setText("Start watching");
+                log("Screen watcher stopped");
+            } else {
+                if (robot == null) {
+                    log("Screen capture unavailable on this system");
+                    return;
+                }
+                watcher.start();
+                toggle.setText("Stop watching");
+                log("Screen watcher started (" + watcher.rules().size() + " rule(s))");
+            }
+        });
+        JSpinner fps = new JSpinner(new SpinnerNumberModel(cfg.getInt("watcher.fps", 8), 1, 30, 1));
+        fps.addChangeListener(e -> {
+            watcher.setFps((Integer) fps.getValue());
+            cfg.set("watcher.fps", fps.getValue());
+            saveConfig();
+        });
+        new Timer(250, e -> rulesModel.fireTableRowsUpdated(0, Math.max(0, watcher.rules().size() - 1))).start();
+
+        JPanel btns = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        btns.add(fromFile);
+        btns.add(fromScreen);
+        btns.add(remove);
+        btns.add(peaks);
+        btns.add(new JLabel("  FPS:"));
+        btns.add(fps);
+        btns.add(toggle);
+        JLabel tip = new JLabel("<html>Tip: play in <b>borderless windowed</b>. Take a screenshot when the elimination icon / kill-feed entry is visible, "
+                + "box just that element, then watch the <i>Live / Peak</i> scores during a match and tune the threshold "
+                + "(double-click the cell). Events still require ARM.</html>");
+        tip.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(tip, BorderLayout.NORTH);
+        p.add(new JScrollPane(table), BorderLayout.CENTER);
+        p.add(btns, BorderLayout.SOUTH);
+        return p;
+    }
+
+    private void newRuleFromFile() {
+        JFileChooser fc = new JFileChooser(new File(System.getProperty("user.home"), "Documents"));
+        fc.setFileFilter(new FileNameExtensionFilter("Images", "png", "jpg", "jpeg", "bmp"));
+        if (fc.showOpenDialog(frame) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            BufferedImage img = ImageIO.read(fc.getSelectedFile());
+            if (img == null) throw new IOException("unsupported image");
+            createRule(img, 0, 0);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(frame, "Could not read image: " + ex.getMessage());
+        }
+    }
+
+    private void newRuleFromScreen() {
+        if (robot == null) return;
+        frame.setState(JFrame.ICONIFIED);
+        new Thread(() -> {
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException ignored) {
+                return;
+            }
+            Rectangle bounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration().getBounds();
+            BufferedImage img = robot.createScreenCapture(bounds);
+            SwingUtilities.invokeLater(() -> {
+                frame.setState(JFrame.NORMAL);
+                frame.toFront();
+                createRule(img, bounds.x, bounds.y);
+            });
+        }, "grab").start();
+    }
+
+    private void createRule(BufferedImage img, int offsetX, int offsetY) {
+        Rectangle r = RegionSelectDialog.select(frame, img);
+        if (r == null) return;
+        JTextField name = new JTextField("rule" + (watcher.rules().size() + 1));
+        JComboBox<String> type = new JComboBox<>(mapping.types().toArray(new String[0]));
+        JSpinner thr = new JSpinner(new SpinnerNumberModel(0.80, 0.30, 0.99, 0.01));
+        JPanel p = new JPanel(new GridBagLayout());
+        row(p, 0, "Name:", name);
+        row(p, 1, "Fires event:", type);
+        row(p, 2, "Threshold:", thr);
+        if (JOptionPane.showConfirmDialog(frame, p, "New screen rule", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
+        BufferedImage tpl = new BufferedImage(r.width, r.height, BufferedImage.TYPE_INT_RGB);
+        tpl.getGraphics().drawImage(img.getSubimage(r.x, r.y, r.width, r.height), 0, 0, null);
+        Rectangle screenRegion = new Rectangle(r.x + offsetX, r.y + offsetY, r.width, r.height);
+        try {
+            watcher.rules().add(new ScreenWatcher.Rule(name.getText().trim().isEmpty() ? "rule" : name.getText().trim(),
+                    (String) type.getSelectedItem(), screenRegion, tpl, (Double) thr.getValue()));
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(frame, ex.getMessage());
+            return;
+        }
+        rulesModel.fireTableDataChanged();
+        saveRules();
+        log("Added screen rule at " + screenRegion);
+    }
+
+    private JComponent integrationsTab() {
+        JPanel p = form();
+        JTextField port = new JTextField(cfg.get("api.port"), 6);
+        JTextField token = new JTextField(cfg.get("api.token"), 34);
+        token.setEditable(false);
+        JButton copy = new JButton("Copy token");
+        copy.addActionListener(e -> Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(token.getText()), null));
+        JButton startStop = new JButton(api.isRunning() ? "Stop API" : "Start API");
+        startStop.addActionListener(e -> {
+            if (api.isRunning()) {
+                api.stop();
+                cfg.set("api.autostart", false);
+            } else {
+                try {
+                    cfg.set("api.port", Integer.parseInt(port.getText().trim()));
+                } catch (NumberFormatException ex) {
+                    log("bad port");
+                    return;
+                }
+                startApi();
+                cfg.set("api.autostart", true);
+            }
+            saveConfig();
+            startStop.setText(api.isRunning() ? "Stop API" : "Start API");
+        });
+        JPanel tokRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        tokRow.add(token);
+        tokRow.add(copy);
+        row(p, 0, "Local API port:", port);
+        row(p, 1, "Token:", tokRow);
+        row(p, 2, "", startStop);
+        JTextArea doc = new JTextArea("""
+                Loopback-only HTTP API for external detectors (your deep-learning screen model, AutoHotkey, Stream Deck, log tailers).
+                All requests need header  X-LMGC-Token: <token>.   Events still require ARM and pass every safety cap.
+
+                PowerShell:
+                  Invoke-RestMethod -Method Post -Uri http://127.0.0.1:%1$s/event -Headers @{'X-LMGC-Token'='%2$s'} `
+                     -ContentType 'application/json' -Body '{"type":"elimination","confidence":0.93,"source":"dl-model"}'
+
+                Python (your screen model):
+                  requests.post("http://127.0.0.1:%1$s/event", headers={"X-LMGC-Token": TOKEN},
+                                json={"type": "elimination", "confidence": float(p), "source": "dl-model"}, timeout=1)
+
+                Global emergency stop hotkey (AutoHotkey v2) - works while the game has focus:
+                  F12:: Run 'curl -s -X POST -H "X-LMGC-Token: %2$s" http://127.0.0.1:%1$s/estop',, "Hide"
+
+                Endpoints: POST /event, POST /estop, GET /status.  See prototype/integrations/ for ready-made scripts.
+                """.formatted(cfg.get("api.port"), cfg.get("api.token")));
+        doc.setEditable(false);
+        doc.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridy = 3;
+        c.gridx = 0;
+        c.gridwidth = 2;
+        c.fill = GridBagConstraints.BOTH;
+        c.weightx = 1;
+        c.weighty = 1;
+        c.insets = new Insets(12, 4, 4, 4);
+        p.add(new JScrollPane(doc), c);
+        return p;
+    }
+
+    private void startApi() {
+        try {
+            api.start(cfg.getInt("api.port", 47821));
+        } catch (IOException ex) {
+            log("Local API failed to start: " + ex.getMessage());
+        }
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private void refreshStatus() {
+        boolean uncertain = gov.isUncertain();
+        boolean armed = gov.isArmed();
+        if (uncertain) {
+            armLbl.setText("SESSION UNCERTAIN - verify toy stopped, then click Recover Session");
+            armLbl.setForeground(new Color(180, 0, 0));
+        } else {
+            armLbl.setText(armed ? "ARMED - events will trigger the device" : "DISARMED - nothing will be sent");
+            armLbl.setForeground(armed ? new Color(200, 90, 0) : new Color(0, 120, 0));
+        }
+        armBtn.setText(armed ? "DISARM" : "ARM");
+        armBtn.setEnabled(!uncertain);
+        recoverBtn.setVisible(uncertain);
+        DeviceTransport.Health h = gov.lastHealth();
+        deviceLbl.setText("Device: " + gov.transport().describe() + "  |  " + (gov.isHealthy() ? "READY" : "not ready")
+                + " (" + h.detail() + ")");
+    }
+
+    private void confirmRecoverSession() {
+        new Thread(() -> {
+            var res = gov.recoverUncertainSession(outcomes -> {
+                final boolean[] ok = {false};
+                try {
+                    SwingUtilities.invokeAndWait(() -> {
+                        StringBuilder sb = new StringBuilder("Previous command delivery was uncertain:\n\n");
+                        for (var o : outcomes) {
+                            sb.append("• ").append(o.commandId()).append(" (").append(o.kind())
+                              .append(") — ").append(o.reasonCode()).append("\n");
+                        }
+                        sb.append("\nConfirm the physical toy is stopped and re-enable arming?");
+                        ok[0] = JOptionPane.showConfirmDialog(frame, sb.toString(),
+                                "Recover Uncertain Session", JOptionPane.YES_NO_OPTION,
+                                JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION;
+                    });
+                } catch (Exception ignored) {
+                    ok[0] = false;
+                }
+                return ok[0];
+            });
+            if (!res.recovered()) {
+                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
+                        frame, "Recovery not completed: " + res.rejection()));
+            }
+        }, "recover").start();
+    }
+
+    private void log(String msg) {
+        String line = LocalTime.now().format(TS) + "  " + msg + "\n";
+        SwingUtilities.invokeLater(() -> {
+            logArea.append(line);
+            if (logArea.getLineCount() > 2000) {
+                try {
+                    logArea.replaceRange("", 0, logArea.getLineEndOffset(500));
+                } catch (javax.swing.text.BadLocationException ignored) {
+                    // ignore
+                }
+            }
+            logArea.setCaretPosition(logArea.getDocument().getLength());
+        });
+    }
+
+    private void saveConfig() {
+        mapping.saveTo(cfg.props);
+        try {
+            cfg.save();
+        } catch (IOException e) {
+            log("Could not save config: " + e.getMessage());
+        }
+    }
+
+    private void saveRules() {
+        try {
+            cfg.saveRules(watcher.rules());
+        } catch (IOException e) {
+            log("Could not save rules: " + e.getMessage());
+        }
+    }
+
+    private void shutdown() {
+        watcher.stop();
+        gov.disarm("exit");
+        try {
+            gov.transport().stop(); // best-effort final Stop, synchronous (5 s timeout)
+        } catch (IOException | RuntimeException ignored) {
+            // nothing more we can do
+        }
+        api.stop();
+        saveConfig();
+        System.exit(0);
+    }
+
+    private static final class RulesModel extends AbstractTableModel {
+        private final List<ScreenWatcher.Rule> rules;
+        private final String[] cols = {"Name", "Event", "Region (x,y,w,h)", "Threshold", "Live score", "Peak"};
+
+        RulesModel(List<ScreenWatcher.Rule> rules) {
+            this.rules = rules;
+        }
+
+        @Override
+        public int getRowCount() {
+            return rules.size();
+        }
+
+        @Override
+        public int getColumnCount() {
+            return cols.length;
+        }
+
+        @Override
+        public String getColumnName(int c) {
+            return cols[c];
+        }
+
+        @Override
+        public Class<?> getColumnClass(int c) {
+            return c == 3 ? Double.class : String.class;
+        }
+
+        @Override
+        public boolean isCellEditable(int r, int c) {
+            return c == 3;
+        }
+
+        @Override
+        public Object getValueAt(int row, int c) {
+            if (row >= rules.size()) return "";
+            ScreenWatcher.Rule r = rules.get(row);
+            return switch (c) {
+                case 0 -> r.name;
+                case 1 -> r.eventType;
+                case 2 -> r.region.x + "," + r.region.y + "," + r.region.width + "," + r.region.height;
+                case 3 -> r.threshold;
+                case 4 -> String.format("%.2f", r.lastScore());
+                default -> String.format("%.2f", r.peakScore());
+            };
+        }
+
+        @Override
+        public void setValueAt(Object v, int row, int c) {
+            if (c == 3 && v instanceof Double d) {
+                ScreenWatcher.Rule r = rules.get(row);
+                r.threshold = Math.max(0.3, Math.min(0.99, d));
+                r.release = Math.max(0, r.threshold - 0.2);
+            }
+        }
+    }
+}
