@@ -1949,3 +1949,7 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Candidate 001:** already assessed in Run 2 / Global Cycle 96 / Turn 25; remains DEFERRED_WITH_GAPS / UNPROMOTED. The stale root-footer next pointer was corrected conceptually; no duplicate review.
 - **Limits:** no runtime/memory/performance/production transfer; no committed oracle execution or repository tests/CI/benchmark; promoted ledger unchanged; BLK-002/005/006 remain open as applicable.
 - **Next:** Stage 9 persistence/recursive audit and governance closeout; then hand off to the next bounded Overwatch POC feature.
+### Candidate-002 report identity correction
+
+- Current report blob: 2b32ed36639c472f9ec38719654fdefbe75fe53b; commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c. This supersedes earlier candidate-002 report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 as the current report identity.
+- ADAPT-OW2-019 remains proposed, unimplemented, and unbenchmarked; promotion scope remains the mathematical count only.
