@@ -1310,3 +1310,16 @@ Pair-level acceptance is conjunctive:
 - **Audit:** Stage 8 acceptance report blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`; CI run `49741151936` confirms 40 v1 tests + 11 v2 tests and v1/v2 compile pass. Four v1 blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
 - **Stage state:** Stage 8 COMPLETE for synthetic v2 schema/traceability only; Stage 9 adversarial review next. F3 external block and all trust/authorization limits remain.
 - **Structural checklist:** No active checkbox toggled; this record does not claim unrelated feature completion or module checklist closure.
+
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C130-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 131 / Overwatch Module Cycle 130 / Turn 1. Stage 9 report and handoff were already persisted by the concurrent same-module worker; this turn reconciled ownership and sign-out. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** modules/overwatch-2/WORK_CHECKLIST.md; branch community-development; pre-audit blob bd5e70091ee7396058b526a6b4d1406c4289b4ea.
+- **Scope/method:** Active checkbox tree from the Tier 1 module outcome heading through the line before Per-item record. Count every checkbox row; normalize terminal punctuation on IDs; check duplicate IDs, dotted-child parent existence, orphan children, and checked parents with open descendants. Historical execution records excluded.
+- **Rows:** 75; checked 23; open 52.
+- **Integrity:** duplicate IDs 0; orphan child IDs 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness, task acceptance, or permission.
+- **Stage state:** Stage 9 adversarial review is persisted in research/OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md (blob b31efc6b56235d5d56d503cc0b4d353e3b213de2). Findings F7/F8/F9 remain open; F3 remains EXTERNALLY_BLOCKED; parent remediation remains OPEN.
+- **Next:** New Run / Stage 1 — reconcile task ownership and prepare the tests-first remediation plan for F7/F8; decide F9 timestamp equivalence semantics before implementation. No source edits until approval.
