@@ -1012,3 +1012,10 @@ Pair-level acceptance is conjunctive:
 
 - [ ] OW2-SRC-005 Stage 7 — Harden the pure synthetic eligibility primitive and clarify non-authorization semantics. **Stage status:** DONE_LOCALLY / SYNTHETICALLY_CHECKED. Evidence: `research/OW2-SRC-005-STAGE7-PRIMITIVE-HARDENING-2026-12-16.md`; 12/12 local unit tests pass; 2,187 truth-table combinations retained. Parent OW2-SRC-005 remains open.
 - [ ] OW2-SRC-005 Stage 8 — Add typed synthetic envelope bound to asset revision, purpose, component inventory, evidence references, policy/schema version, and evidence-backed NOT_APPLICABLE. **Next.**
+
+
+## Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — checklist reconciliation note
+
+- The active Stage 8 row remains unchecked as the current checklist says Stage 8 is next, but the canonical Stage 8 implementation/report and the handoff already record Stage 8 COMPLETE and Stage 9 NEXT. Do not infer a checkbox change from this note.
+- Duplicate-write reconciliation: `research/OW2-SRC-005-STAGE8-DUPLICATE-IMPLEMENTATION-RECONCILIATION-2026-12-16.md` (commit `53ca9d69bd9405833077b62070dbae66203b16b2`). The two duplicate candidate files are NOT_CANONICAL / NOT_INTEGRATED.
+- Parent OW2-SRC-005 remains OPEN. Next legitimate child is Stage 9 adversarial review of the canonical adapter, after resolving the active checklist/queue mismatch.
