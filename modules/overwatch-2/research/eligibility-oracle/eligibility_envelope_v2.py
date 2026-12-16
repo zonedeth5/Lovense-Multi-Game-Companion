@@ -40,9 +40,18 @@ def _required_text(value, field):
 
 def _timestamp(value, field):
     _required_text(value, field)
-    fraction = re.search(r"[T ]\d{2}:\d{2}:\d{2}[.,](\d+)", value, re.IGNORECASE)
-    if fraction and len(fraction.group(1)) > 6:
-        raise ValueError(f"{field} precision cannot exceed microseconds")
+    # Accept one explicit RFC-3339-like profile only: uppercase T, seconds,
+    # optional 1-6 digit decimal fraction, and Z or ±HH:MM timezone.
+    # datetime.fromisoformat is not the grammar authority because it accepts
+    # alternate separators, comma fractions, and second-resolution offsets.
+    if not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})",
+        value,
+    ):
+        raise ValueError(
+            f"{field} must use YYYY-MM-DDTHH:MM:SS[.ffffff](Z|±HH:MM)"
+        )
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
