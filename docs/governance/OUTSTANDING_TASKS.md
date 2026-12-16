@@ -2143,3 +2143,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Checklist:** no acceptance checkbox changed. Process: NO_NEW_PROCESS_ADAPTATION; overhead NOT_MEASURED.
 - **Safety:** synthetic/documentary only; no real/private assets, training, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization for F7 source/test expansion NOT_ESTABLISHED.
 - **Next:** obtain explicit user approval for the exact F7 source/test change set. After approval, the next bounded action is the focused exact-revision RED regression only; do not touch F8/F9.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 153 / Overwatch Module Cycle 152 / Turn 1 — Stage 9 recursive checklist audit
+
+- **Stage:** 9 of 9 — COMPLETE_WITH_LIMITS; recursive checklist structural audit passed; F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **Report:** `modules/overwatch-2/research/OW2-RUN5-C153-STAGE9-RECURSIVE-CHECKLIST-AUDIT-2026-12-16.md`; commit `6a6eea2e78f9990aaef518accc7ce5e8ca4593cc`.
+- **Checklist audit:** active structural tree lines 7–106; exact checklist blob `a572e557385b53fc6f8d021149b6f2f850848044`; 75 rows / 23 checked / 52 open; 0 duplicate IDs, 0 missing IDs, 0 orphan dotted children, 0 checked parents with open descendants. Structural-only PASS_WITH_OPEN_WORK.
+- **No acceptance mutation:** no checklist checkbox changed; module implementation remains incomplete. Stage 8 F7 blocker OW2-BLK-007 remains USER_DECISION_PENDING; no source/test changes; F8/F9 excluded.
+- **Evidence:** OBSERVATION from exact repository text. Tests, compile, CI, benchmark and runtime NOT_RUN. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; operational authorization NOT_EVALUATED.
+- **Claims/process:** NO_NEW_CLAIM after bounded review of current checklist, queue, handoff and blocker/pointer records; no literature search/new paper intake in this structural audit. OW2-KNOW-028 remains certified bounded DERIVATION + STATIC_REVIEW, unpromoted; ADAPT-OW2-033 remains proposed. NO_NEW_PROCESS_ADAPTATION; process/performance metrics NOT_MEASURED.
+- **Architecture:** governance-only change; no new runtime layer/dependency/copy. Runtime/resource overhead NOT_MEASURED.
+- **Next bounded action:** Run 6 / Stage 1 — fresh queue and blocker preflight, then select one eligible non-blocked Overwatch 2 task. Preserve OW2-BLK-007 as a hard hold on F7 source/test changes until explicit user approval of the exact change set.
