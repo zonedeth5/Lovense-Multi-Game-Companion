@@ -2577,3 +2577,21 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Claim/process:** one external claim ingested; adaptation remains proposed; no claim promotion; no new process adaptation. Runtime overhead NOT_MEASURED.
 - **Safety:** offline synthetic only; OW2-BLK-006 active for rights/real-data/live gates; no F8/F9, real/private assets, training, game/provider/account/network, bridge/device/actuation.
 - **Next:** Stage 3 formal decomposition of candidate relations, exact preconditions, expected output transformations, counterexamples and falsifiers; no implementation or test edits until the plan is explicit.
+
+
+## Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1 — Stage 3 replay-diff formal decomposition
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); `SIGNIN-2026-12-16-OW2-MANUAL-C167-STAGE3-001`; not scheduled Worker 03.
+- **Task:** `TASK-OW2-TEST-002-REPLAY-DIFF-001` / `OW2-TEST-003.a`; one offline synthetic event-ID keyed comparator feature.
+- **Stage 3 report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md`; commit `6fe1746770496d586820ec03975dc968141ad559`; blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
+- **Implementation reviewed:** comparator/test blobs `5ceee9033973ed8f0cb54c231999e13dea294d27` / `6658e19af610c31c38ab006488430dacaff17606`; replay/lifecycle source and tests were also fetched and inspected.
+- **Formal result:** define unique-ID sets (I_A,I_B), canonical record serialization (J(r)=json.dumps(r,sort_keys=True,separators=(",",":"))), unchanged (U), changed (C), added (I_B\\setminus I_A), and removed (I_A\\setminus I_B). The output categories partition both input ID sets and imply count identities. MR-1 identity, MR-2 direction reversal, MR-3 shared-disjoint extension, and MR-4 single-field mutation sensitivity are specified with preconditions and falsifiers.
+- **Important boundary:** the comparator compares full records by canonical JSON, accepts empty arrays, rejects duplicate IDs and invalid envelopes, and sorts result IDs. It does not sort by semantic `sequence` or enforce sequence monotonicity. Array-order permutation is distinct from changing a valid `sequence` value.
+- **Existing test coverage:** array-order reversal already present; direct classification test includes a payload mutation but does not assert exact snapshots; empty-input test covers only zero-sized identity; no direct reversal or shared-extension test. MR-4 is therefore a strengthening, not an entirely new behavior.
+- **Recommended test slice:** non-empty identity; direction reversal over all four categories; shared extension by two fresh IDs; exact changed snapshots plus a valid sequence mutation; retain existing array-order test. Direct expected-output assertions remain primary. Mutation probes are proposed only; no detection benefit measured.
+- **Claim:** OW2-KNOW-031 appended; DEFINITION + DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED. Knowledge ledger blob `6534c5b82115bda24e653bc55f0224f141c7201f`.
+- **Adaptation:** ADAPT-OW2-035 formalization addendum appended; remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Adaptation ledger blob `b21e238386c5c41bf4341e177c061f2088d30012`.
+- **No code/test changes:** no source, test, schema, dependency, or checklist acceptance mutation. No tests, compile, CI, benchmark, or runtime executed. Historical 12/12 focused test report remains historical only.
+- **No promotion/process change:** no claim promoted; no process adaptation; architecture unchanged. Runtime latency, CPU, memory, allocation, I/O, and test maintenance cost NOT_MEASURED.
+- **Safety:** offline synthetic only; no real/private assets, training, game/provider/account/network/process, bridge, device, or actuation. OW2-BLK-006 remains active for real/private/rights/truth/training/production/live claims; F8/F9 excluded.
+- **Next bounded action:** Stage 4 — create a test-only execution plan and confirm whether an authorized runner or existing CI path can execute the exact current tests; do not modify source or tests until that gate is satisfied.
