@@ -593,3 +593,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence:** OBSERVATION from static source/test inspection. Canonical adapter/test blobs: `ad9c5583e9271ec6beb15ad5a02b279a2d253017` / `8dcbaacf034508faf9d7cab3bce96a88fcb39d6e`. Supplemental reference model CI 18/18 is explicitly noncanonical and does not prove adapter conformance.
 - **Disposition:** F1/F2/F3 remain open; F4/F5 structural checks pass; F6 targeted mutation test is non-vacuous. OW2-KNOW-025 remains DERIVATION / UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
 - **Limits:** No evidence truth, policy authority, inventory completeness, rights, or operational authorization established. No real assets or live system accessed.
+
+### Run 3 / Global Cycle 122 / Overwatch Module Cycle 121 / Turn 1 — NO_NEW_CLAIM / Stage 6
+
+- **Search/review scope:** Existing project Stage 2 primary-standard synthesis, Stage 3 mathematical decomposition, Stage 5 adversarial review, GK-001..006 shared knowledge, and prior pure-primitive/typed-adapter decision. No new external literature search or claim introduced.
+- **Synthesis artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; blob `ba8b56443d26b985d74d4d35f83b1fce77854d76`.
+- **Decision provenance:** GK-005 is a USER_DECISION for the hybrid architecture preference. The comparison of A/B/C/D is DERIVATION informed by prior EXTERNAL standards analogies and current repository OBSERVATION.
+- **Result:** select D (immutable package baseline + host-resolved concrete policy) as architecture direction; reject arbitrary caller-supplied policy as a trust-bearing interface; retain C only as structural floor; B remains unavailable as a trusted implementation until host trust owner/bootstrap and inventory producer are identified.
+- **Limitations:** no new scientific claim; no evidence that the host trust chain exists, that any inventory is complete, or that rights/evidence are true. F3 remains externally blocked; no implementation or tests in this stage.
+- **Claim state:** OW2-KNOW-025 remains DERIVATION / UNPROMOTED. ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
