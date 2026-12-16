@@ -1428,3 +1428,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** 14/14 RED against stub, 14/14 GREEN against reference oracle, and 2/2 targeted mutation checks detected. SIMULATION + DERIVATION only.
 - **Limit:** No production schema/adapter implementation or real/private data, training, Colab, CI, Windows, live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Stage 5 adversarial review per the controlling nine-stage protocol; challenge nested target leakage, metadata/manifest conflicts, dependency incompleteness, split contradictions, lossy transforms, and result provenance.
+
+### CANONICAL-FEATURE-IO-001 — Run 2 / Global Cycle 104 / Overwatch Module Cycle 103 / Turn 1 — Stage 5 progress
+
+- **Existing claim:** CLAIM-CANONICAL-FEATURE-IO-001-R2-C103-T5 retained; this is the next stage of the same active bounded task, not a second claim.
+- **Stage 5:** COMPLETE for static adversarial review; overall feature remains PARTIALLY_COMPLETE.
+- **Evidence:** Stage 5 note blob 59f7b743380567cb89d6d0da4033cbe2b09eb8cf; OW2-KNOW-022 and ADAPT-OW2-027 recorded, unpromoted.
+- **Limit:** No code/tests/CI/production schema, private data, training, Colab, Windows, live game/provider/account/network, bridge, device or actuation. Rights UNKNOWN / DEFERRED.
+- **Next:** Stage 6 dialectic synthesis: compare strict fail-closed validation with permissive audit-only partial records; preserve alternatives and separation invariants; no implementation.
