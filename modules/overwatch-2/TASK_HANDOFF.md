@@ -1367,3 +1367,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - **Claim accounting:** No new promoted claim. Findings are review observations; adaptation remains unimplemented/unpromoted.
 - **Architecture overhead:** No production runtime change; runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
 - **Next bounded action:** Stage 6 of 9 — dialectic synthesis and minimal remediation plan: compare a narrow primitive plus typed adapter against expanding the oracle API; retain the simpler design unless enforceability tests falsify it.
+
+
+## Run 2 / Global Cycle 112 / Overwatch Module Cycle 111 / Turn 1 — TASK-OW2-SRC-005 Stage 6
+
+- **Task/pointer:** TASK-OW2-SRC-005 / OW2-SRC-005; existing worker claim retained.
+- **Stage:** 6 of 9 — dialectic synthesis; COMPLETE for design decision only.
+- **Artifact:** `research/OW2-SRC-005-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md`; commit `62e8a66d75d733377c2c2d9b46cb1a887225ccba`; blob `b20ca14cd9c53ff67a532123a98f2e6d37dc6045`; exact fetchback verified.
+- **Decision:** Select Option B — retain the current strong-Kleene function as a pure synthetic logic primitive and add a separate typed, purpose/component/asset-revision-bound adapter. Do not turn the oracle into a rights, licensing, ingestion, or authorization engine.
+- **Remediation sequence:** harden scalar input handling and misleading result naming; add typed synthetic envelope; require evidence-backed NOT_APPLICABLE; bind each evaluation to immutable asset revision, purpose, component inventory, and policy version; add adversarial tests; keep authorization separate.
+- **Acceptance:** exact binding/provenance in results; no missing/duplicate fields; no unsupported purpose; N/A cannot become T without reason/evidence; purpose/revision/component changes require new evaluation; no authorization implication; isolated tests/compile/fetchback pass.
+- **Execution:** design/artifact analysis only. No code or tests run in Stage 6; no data access, live game/provider/account/network, bridge, device, or actuation.
+- **Task status:** parent TASK-OW2-SRC-005 remains OPEN; Stage 6 design decision closed; implementation not started.
+- **Next bounded action:** Stage 7 of 9 — implement primitive input hardening and the first typed synthetic envelope tests-first.
