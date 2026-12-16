@@ -882,3 +882,15 @@ Pair-level acceptance is conjunctive:
 - **Findings:** Empty dependency lists can imply independence without completeness evidence; arbitrary split values pass; manifest type/version/cardinality constraints are missing; label-state/value eligibility is unchecked; result artifact lineage is incomplete; canonical serialization profile is underspecified.
 - **Acceptance impact:** Add implementation-level falsifiers before schema/adapter completion. No production implementation or existing checklist checkbox is marked complete by this review.
 - **Next:** Stage 6 dialectic synthesis; compare strict fail-closed and permissive audit-only partial-record handling.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-15-OW2-C104-T1
+
+- Source blob audited: 9af592238f60bc051ddc03946df5df2f49e696c9.
+- Scope: active structural checkbox tree from Tier 1 through the line before Per-item record; historical turn records excluded.
+- Rows: 75; checked: 23; open: 52.
+- Stable IDs: PASS; missing IDs: 0; duplicate IDs: 0.
+- Parent/child integrity: PASS; orphan children: 0; checked parents with open descendants: 0.
+- Result: PASS_WITH_OPEN_WORK; structural audit only.
+- No checklist acceptance checkbox was changed by the Stage 5 review.
+- Next: Stage 6 dialectic synthesis for CANONICAL-FEATURE-IO-001.
