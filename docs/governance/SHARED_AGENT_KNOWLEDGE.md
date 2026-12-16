@@ -72,3 +72,14 @@
 ## Maintenance and supersession
 
 Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: GK-NNN` when correcting an earlier entry. Preserve historical entries and link the authoritative source artifact. Do not duplicate the entire task handoff here.
+
+
+### GK-006 — Stage 4 test evidence confirms the current envelope is component-only and aggregate-only
+
+- **Date / source task:** 2026-12-16; TASK-OW2-SRC-005-REMEDIATION-001 Stage 4.
+- **Scope:** Current synthetic OW2 eligibility adapter contract.
+- **Finding:** The current adapter accepts a component inventory and per-component predicate set, then returns one aggregate eligibility value plus a deduplicated evidence-reference index. It does not yet expose separate global predicates, per-predicate result records with their evidence associations, or distinct policy/inventory trust and completeness outputs.
+- **Evidence:** OBSERVATION from the local synthetic Stage 4 test run against exact current adapter and primitive blobs (adapter ad9c5583e9271ec6beb15ad5a02b279a2d253017; primitive 10ec495200a62c0a2fb7357b008810ecfceb5ed3). Test blob 8dcbaacf034508faf9d7cab3bce96a88fcb39d6e. 13 tests: 8 passed, 5 expected assertion failures, zero errors on the final RED run; py_compile exit 0. Raw-results repository file is a normalized transcript, not a byte-identical capture.
+- **Status:** VERIFIED as a current interface gap; not evidence of a production failure or rights issue.
+- **Limitations:** Tests use synthetic fixtures only. Full repository suite/CI NOT_RUN. The test contract is not yet implemented; no real assets, source-owner authority, evidence truth, or authorization are established.
+- **Falsifier / review trigger:** A later exact-blob implementation that preserves all five global predicates, all per-component predicates, atomic result/evidence mappings, and separate trust gates—and passes the Stage 4 suite plus adversarial review—would close this observed interface gap.
