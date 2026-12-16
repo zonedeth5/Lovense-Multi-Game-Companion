@@ -1557,3 +1557,16 @@ Pair-level acceptance is conjunctive:
 - **Disposition:** F7 remains OPEN / ACCEPTANCE_NOT_PASSED; claim UNPROMOTED; ADAPT-OW2-032/033 proposed only.
 - **No checkbox changed.** No source/test change, tests, compile, CI, benchmark, or runtime in Stage 7. F8/F9 excluded.
 - **Next:** Stage 8 F7-only tests-first correction and exact-revision verification; stop if authorization/scope is insufficient.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN5-C151-STAGE7-001
+
+- **Run / cycle / turn:** Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification.
+- **Audit scope:** active checklist tree only: Tier 1, Tier 2 workstreams, Tier 3 first-run governance/bootstrap, and governance-queue processing (current structural rows at lines 7–106 before this append). Historical per-item records, execution logs, and prior audit narratives are excluded from active-row counts.
+- **Exact source blob:** `21bd1f4d622ccc456f118f550f5375cdd49056bc`.
+- **Counts:** 75 active structural rows; 23 checked; 52 open.
+- **Integrity:** 0 missing stable IDs; 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This verifies checklist structure, not implementation correctness, F7 acceptance, permissions, or module completion.
+- **Mutation:** no acceptance checkbox changed. Tier and governance task states preserved exactly.
+- **Stage 7 disposition:** OW2-KNOW-028 remains CERTIFIED_AS_BOUNDED_DESIGN_DERIVATION; F7 implementation OPEN / ACCEPTANCE_NOT_PASSED; parent remediation OPEN; no promotion. F8/F9 excluded.
+- **Next bounded action:** Run 5 / Global Cycle 152 / Overwatch Module Cycle 151 / Turn 1 — Stage 8 F7-only implementation-scope/authorization preflight and tests-first boundary adaptation; do not touch F8/F9.
