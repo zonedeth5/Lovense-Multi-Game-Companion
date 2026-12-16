@@ -165,6 +165,7 @@ class ObjectiveResult:
 
 def _enumerate_graph_matchings(graph: NormalizedMatchingGraph):
     """Enumerate all partial one-to-one matchings from the shared graph."""
+    _validate_graph_size(graph)
     weights = {
         (edge.prediction_id, edge.truth_id): edge.iou
         for edge in graph.edges
