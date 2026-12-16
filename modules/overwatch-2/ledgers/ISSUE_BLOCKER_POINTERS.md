@@ -389,3 +389,22 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Preflight status:** unchanged from Stage 1. OW2-BLK-001/002/004/005 NOT_RELEVANT; OW2-BLK-003 RESOLVED; OW2-BLK-006 remains an external evidence gate. PROCEED_WITH_LIMITS for research-only work.
 - **Decision:** no cryptographic mechanism or trust root selected; no code/tests/keys/manifest/network operation.
 - **Next:** Stage 3 mathematical decomposition.
+
+
+### Stage 3 preflight receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1; branch ref community-development. A branch-head commit SHA was not exposed by the file-fetch operation and is not asserted here.
+- **Task and pointer:** TASK-OW2-SRC-005-REMEDIATION-001 / OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001; parent TASK-OW2-SRC-005 remains OPEN.
+- **Foundations:** STATE_CONSTITUTION v1.3; FOUNDATIONAL_AGENT_INSTRUCTIONS v1.1; module governance v1.0 protected; atomic stage protocol reviewed.
+- **Current code blobs:** canonical adapter `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; canonical tests `9615c34e30a5384f88ad08e41ac8657f1c302e61`. No source or test write is within Stage 3 scope.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT — separate MatchingGraphInputBoundary approval.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT — separate exhaustive-search cap.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate user-reported read-only script evidence.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching-oracle execution evidence.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS any real/private asset use, evidence-truth assertion, rights determination, training, empirical transfer, redistribution, production, and permission claim; does not block formal synthetic mathematical decomposition.
+- **Decision:** PROCEED_WITH_LIMITS for design/derivation only.
+- **Constraints:** no code/tests, keys, trust roots, manifests, asset acquisition, private data, game/provider/account/network, bridge, device, or actuation.
+- **Reviewed before work:** YES.
+- **Stage 3 artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
+- **Next:** Stage 4 synthetic technical verification; rerun preflight if task scope, branch state, or phase changes.
