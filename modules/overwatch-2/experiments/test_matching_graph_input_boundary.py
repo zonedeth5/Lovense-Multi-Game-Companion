@@ -1,0 +1,252 @@
+"""Contract tests for the synthetic matching-graph input boundary.
+
+Run from this directory with:
+    python -m unittest -v test_matching_graph_input_boundary.py
+
+These tests intentionally import the planned API before its implementation exists.
+"""
+from dataclasses import FrozenInstanceError
+from fractions import Fraction
+import unittest
+
+from matching_graph_input_boundary import (
+    CandidateEdge,
+    IntervalNode,
+    MatchingGraphInput,
+    MatchingGraphValidationError,
+    normalize_matching_graph,
+)
+
+
+PARTITION = ("source-A", "frames", "clock-A", "kill")
+
+
+def node(node_id, start, end, partition=PARTITION):
+    return IntervalNode(node_id, start, end, partition)
+
+
+def valid_input():
+    return MatchingGraphInput(
+        predictions=(node("P2", 10, 20), node("P1", 0, 10)),
+        truths=(node("T2", 10, 20), node("T1", 0, 10)),
+        candidate_edges=(
+            CandidateEdge("P2", "T2", Fraction(1, 1)),
+            CandidateEdge("P1", "T1", Fraction(1, 1)),
+        ),
+        threshold=Fraction(1, 2),
+    )
+
+
+class MatchingGraphInputBoundaryTests(unittest.TestCase):
+    def assert_code(self, code, raw):
+        with self.assertRaises(MatchingGraphValidationError) as caught:
+            normalize_matching_graph(raw)
+        self.assertEqual(caught.exception.code, code)
+        self.assertIsInstance(caught.exception.input_path, str)
+        self.assertTrue(caught.exception.input_path)
+        self.assertIsInstance(caught.exception.message, str)
+        self.assertTrue(caught.exception.message)
+
+    def test_valid_input_builds_normalized_graph(self):
+        graph = normalize_matching_graph(valid_input())
+        self.assertEqual(graph.prediction_ids, ("P1", "P2"))
+        self.assertEqual(graph.truth_ids, ("T1", "T2"))
+        self.assertEqual(graph.threshold, Fraction(1, 2))
+        self.assertEqual(
+            tuple((edge.prediction_id, edge.truth_id, edge.iou) for edge in graph.edges),
+            (("P1", "T1", Fraction(1)), ("P2", "T2", Fraction(1))),
+        )
+
+    def test_raw_snapshot_preserves_original_collection_order(self):
+        raw = valid_input()
+        graph = normalize_matching_graph(raw)
+        self.assertEqual(graph.raw_snapshot, raw)
+        self.assertEqual(
+            tuple(item.node_id for item in graph.raw_snapshot.predictions),
+            ("P2", "P1"),
+        )
+        self.assertEqual(
+            tuple((edge.prediction_id, edge.truth_id) for edge in graph.raw_snapshot.candidate_edges),
+            (("P2", "T2"), ("P1", "T1")),
+        )
+
+    def test_normalized_output_uses_stable_canonical_order(self):
+        graph = normalize_matching_graph(valid_input())
+        self.assertEqual(graph.prediction_ids, tuple(sorted(graph.prediction_ids)))
+        self.assertEqual(graph.truth_ids, tuple(sorted(graph.truth_ids)))
+        identities = tuple((edge.prediction_id, edge.truth_id) for edge in graph.edges)
+        self.assertEqual(identities, tuple(sorted(identities)))
+
+    def test_input_and_normalized_snapshot_are_immutable(self):
+        raw = valid_input()
+        graph = normalize_matching_graph(raw)
+        with self.assertRaises(FrozenInstanceError):
+            raw.threshold = Fraction(1, 3)
+        with self.assertRaises(FrozenInstanceError):
+            graph.threshold = Fraction(1, 3)
+
+    def test_duplicate_prediction_ids_are_rejected(self):
+        raw = valid_input()
+        raw = MatchingGraphInput(
+            predictions=(node("P", 0, 10), node("P", 10, 20)),
+            truths=raw.truths,
+            candidate_edges=(),
+            threshold=raw.threshold,
+        )
+        self.assert_code("DUPLICATE_NODE_ID", raw)
+
+    def test_duplicate_truth_ids_are_rejected(self):
+        raw = valid_input()
+        raw = MatchingGraphInput(
+            predictions=raw.predictions,
+            truths=(node("T", 0, 10), node("T", 10, 20)),
+            candidate_edges=(),
+            threshold=raw.threshold,
+        )
+        self.assert_code("DUPLICATE_NODE_ID", raw)
+
+    def test_empty_prediction_or_truth_ids_are_rejected(self):
+        for predictions, truths in (
+            ((node("", 0, 10),), ()),
+            ((), (node("", 0, 10),)),
+            ((node("   ", 0, 10),), ()),
+        ):
+            with self.subTest(predictions=predictions, truths=truths):
+                raw = MatchingGraphInput(predictions, truths, (), Fraction(1, 2))
+                self.assert_code("INVALID_NODE_ID", raw)
+
+    def test_non_string_node_ids_are_rejected(self):
+        raw = MatchingGraphInput((node(7, 0, 10),), (), (), Fraction(1, 2))
+        self.assert_code("INVALID_NODE_ID", raw)
+
+    def test_boolean_frame_coordinates_are_rejected(self):
+        for start, end in ((False, 10), (0, True)):
+            with self.subTest(start=start, end=end):
+                raw = MatchingGraphInput((node("P", start, end),), (), (), Fraction(1, 2))
+                self.assert_code("INVALID_FRAME_COORDINATE", raw)
+
+    def test_negative_or_non_integer_frame_coordinates_are_rejected(self):
+        for start, end in ((-1, 10), (0, 10.0)):
+            with self.subTest(start=start, end=end):
+                raw = MatchingGraphInput((node("P", start, end),), (), (), Fraction(1, 2))
+                self.assert_code("INVALID_FRAME_COORDINATE", raw)
+
+    def test_empty_or_reversed_half_open_intervals_are_rejected(self):
+        for start, end in ((0, 0), (10, 5)):
+            with self.subTest(start=start, end=end):
+                raw = MatchingGraphInput((node("P", start, end),), (), (), Fraction(1, 2))
+                self.assert_code("INVALID_INTERVAL", raw)
+
+    def test_threshold_requires_exact_fraction(self):
+        for threshold in (0.5, 1, 0, -1, Fraction(0), Fraction(-1), Fraction(2)):
+            with self.subTest(threshold=threshold):
+                raw = MatchingGraphInput((), (), (), threshold)
+                self.assert_code("INVALID_THRESHOLD", raw)
+
+    def test_omitted_partition_metadata_has_distinct_error(self):
+        raw = MatchingGraphInput((node("P", 0, 10, None),), (), (), Fraction(1, 2))
+        self.assert_code("PARTITION_METADATA_OMITTED", raw)
+
+    def test_explicitly_empty_partition_metadata_has_distinct_error(self):
+        raw = MatchingGraphInput((node("P", 0, 10, ()),), (), (), Fraction(1, 2))
+        self.assert_code("PARTITION_METADATA_EMPTY", raw)
+
+    def test_malformed_partition_arity_is_rejected(self):
+        raw = MatchingGraphInput((node("P", 0, 10, ("A", "frames", "clock")),), (), (), Fraction(1, 2))
+        self.assert_code("INVALID_PARTITION_METADATA", raw)
+
+    def test_empty_partition_component_is_rejected(self):
+        raw = MatchingGraphInput((node("P", 0, 10, ("A", "frames", "", "kill")),), (), (), Fraction(1, 2))
+        self.assert_code("INVALID_PARTITION_METADATA", raw)
+
+    def test_unknown_prediction_endpoint_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 0, 10),),
+            (CandidateEdge("MISSING", "T", Fraction(1)),), Fraction(1, 2),
+        )
+        self.assert_code("UNKNOWN_EDGE_ENDPOINT", raw)
+
+    def test_unknown_truth_endpoint_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 0, 10),),
+            (CandidateEdge("P", "MISSING", Fraction(1)),), Fraction(1, 2),
+        )
+        self.assert_code("UNKNOWN_EDGE_ENDPOINT", raw)
+
+    def test_duplicate_edge_identity_is_rejected_even_with_equal_weights(self):
+        duplicate = CandidateEdge("P", "T", Fraction(1))
+        raw = MatchingGraphInput((node("P", 0, 10),), (node("T", 0, 10),),
+                                 (duplicate, duplicate), Fraction(1, 2))
+        self.assert_code("DUPLICATE_EDGE_IDENTITY", raw)
+
+    def test_duplicate_edge_identity_with_conflicting_weights_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 0, 10),),
+            (CandidateEdge("P", "T", Fraction(1)),
+             CandidateEdge("P", "T", Fraction(1, 2))),
+            Fraction(1, 2),
+        )
+        self.assert_code("DUPLICATE_EDGE_IDENTITY", raw)
+
+    def test_wrong_exact_iou_weight_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 0, 10),),
+            (CandidateEdge("P", "T", Fraction(9, 10)),), Fraction(1, 2),
+        )
+        self.assert_code("EDGE_IOU_MISMATCH", raw)
+
+    def test_cross_partition_edge_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10, ("A", "frames", "clock-A", "kill")),),
+            (node("T", 0, 10, ("B", "frames", "clock-A", "kill")),),
+            (CandidateEdge("P", "T", Fraction(1)),), Fraction(1, 2),
+        )
+        self.assert_code("EDGE_PARTITION_MISMATCH", raw)
+
+    def test_below_threshold_edge_is_rejected_not_silently_filtered(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 9, 19),),
+            (CandidateEdge("P", "T", Fraction(1, 19)),), Fraction(1, 10),
+        )
+        self.assert_code("EDGE_BELOW_THRESHOLD", raw)
+
+    def test_missing_admissible_edge_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 0, 10),), (), Fraction(1, 2),
+        )
+        self.assert_code("MISSING_ADMISSIBLE_EDGE", raw)
+
+    def test_extra_inadmissible_edge_is_rejected(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 10),), (node("T", 20, 30),),
+            (CandidateEdge("P", "T", Fraction(0)),), Fraction(1, 2),
+        )
+        self.assert_code("EXTRA_INADMISSIBLE_EDGE", raw)
+
+    def test_exact_threshold_endpoint_is_inclusive(self):
+        raw = MatchingGraphInput(
+            (node("P", 0, 9),), (node("T", 8, 10),),
+            (CandidateEdge("P", "T", Fraction(1, 10)),), Fraction(1, 10),
+        )
+        graph = normalize_matching_graph(raw)
+        self.assertEqual(len(graph.edges), 1)
+        self.assertEqual(graph.edges[0].iou, Fraction(1, 10))
+
+    def test_input_permutations_have_identical_normalized_graph(self):
+        first = valid_input()
+        second = MatchingGraphInput(
+            predictions=tuple(reversed(first.predictions)),
+            truths=tuple(reversed(first.truths)),
+            candidate_edges=tuple(reversed(first.candidate_edges)),
+            threshold=first.threshold,
+        )
+        left = normalize_matching_graph(first)
+        right = normalize_matching_graph(second)
+        self.assertEqual(left.prediction_ids, right.prediction_ids)
+        self.assertEqual(left.truth_ids, right.truth_ids)
+        self.assertEqual(left.edges, right.edges)
+        self.assertNotEqual(left.raw_snapshot, right.raw_snapshot)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
