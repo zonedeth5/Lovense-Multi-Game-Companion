@@ -2233,3 +2233,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Disposition:** nested-type/revalidation slice GREEN_VERIFIED. F7 overall remains OPEN / ACCEPTANCE_NOT_PASSED pending explicit permutation-invariance acceptance audit and residual mutation-boundary review. No checklist acceptance checkbox changed; no promotion.
 - **Claims/process:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-028 remains certified/unpromoted; ADAPT-OW2-033 remains proposed/unpromoted; NO_NEW_PROCESS_ADAPTATION.
 - **Next:** audit existing F7 permutation-invariance tests for evidence, predicate, and component input order, returned atomic evaluation order, and digest stability; add only missing F7 test(s) tests-first in the approved test file. No F8/F9.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 163 F7 scalar-enum scope gate
+
+- **Status:** F7 remains OPEN; no parent completion or checklist acceptance change.
+- **New observation:** PredicateInput.state and PredicateInput.applicability still use isinstance(str) plus set membership; hostile str subclasses can override __hash__/__eq__ and be accepted as allowed enum members.
+- **Tests-only evidence present on community-development:** commits 6a35225c89cd008276b92d8d1cc00558a8f2e931 and 4482159b464066bed903bb1730bc8f1d44eb9223; corrected exact-commit RED runs 49793711108 and 49793711137 show both enum regressions failing as expected (ValueError not raised). v1 40/40; v2 48 tests with two failures; targeted 60 tests with two failures. Current test blob 78e2265e3853aad843e2122ab6f3469554589989; source unchanged 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4.
+- **Scope gate:** this enum-field extension is not included in the recorded user approval for F7. No source change or further test change is authorized until an explicit user decision. Preserve the RED tests as pending evidence; do not promote or mark F7 complete.
+- **Next:** user decision on exact built-in str enforcement/tests for state and applicability; if approved, run the authorized tests-first source correction. If declined, document exclusion and resume Stage 9.
