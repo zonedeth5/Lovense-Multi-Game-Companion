@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 156
+  cycle: 157
   turn: "1"
-  current_step: "Run 6 / Global Cycle 156 / Overwatch Module Cycle 155 / Turn 1 — Stage 8 F7 first regression added; exact fetchback verified; RED execution NOT_RUN"
-  status: "RUN6_STAGE8_F7_IN_PROGRESS; USER_APPROVAL_RECEIVED; OW2_BLK_007_RESOLVED_FOR_F7_SCOPE_ONLY; FIRST_TEST_COMMITTED_AND_FETCHBACK_VERIFIED; RED_NOT_RUN; SOURCE_UNCHANGED; F8_F9_EXCLUDED"
+  current_step: "Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — Stage 8 F7 execution retry; clone blocked by container DNS; RED NOT_RUN"
+  status: "RUN6_STAGE8_F7_IN_PROGRESS; USER_APPROVAL_RECEIVED; OW2_BLK_007_RESOLVED_FOR_F7_SCOPE_ONLY; TEST_FETCHBACK_VERIFIED; LOCAL_CLONE_BLOCKED_DNS; RED_NOT_RUN; SOURCE_UNCHANGED; F8_F9_EXCLUDED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,7 +30,7 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 8
     current_stage_title: "Stage 8 — architecture adaptation; F7 comparator-boundary remediation"
-    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; FIRST_STATUS_SUBCLASS_REGRESSION_ADDED; RED_NOT_RUN; NO_SOURCE_FIX; F8_F9_UNTOUCHED"
+    stage_status: "STAGE8_IN_PROGRESS; F7_USER_APPROVED; TEST_ADDED_AND_FETCHBACK_VERIFIED; EXECUTION_BLOCKED_NO_RUNNER; RED_NOT_ESTABLISHED; SOURCE_UNCHANGED; F8_F9_UNTOUCHED"
     stage_position: "8 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -8976,8 +8976,8 @@ yaml_persistence_state_footer:
 
 active_f7_continuation:
   run: 6
-  global_cycle: 156
-  overwatch_module_cycle: 155
+  global_cycle: 157
+  overwatch_module_cycle: 156
   turn: 1
   stage: "8 of 9"
   task: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only"
@@ -8987,7 +8987,7 @@ active_f7_continuation:
     OW2-BLK-007: "RESOLVED — USER_APPROVAL_RECEIVED; F7 scope only"
     OW2-BLK-006: "EXTERNAL_EVIDENCE_GATE; real/private assets, rights, truth, training, production, and live use remain constrained"
   artifacts:
-    stage8_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md; blob d5f434eb71d9425bf6ae1a95a8ccdff9db22d943"
+    stage8_report: "modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-12-16.md; blob 742d5ba12ef95a4edaf389cb845134bc06bd4d94"
     source_path: "modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py"
     source_blob_unchanged: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
     test_path: "modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py"
@@ -8998,17 +8998,17 @@ active_f7_continuation:
     pointer_registry_blob: "1841f68b4204e17dbb2fc0190a2b29c208d2f854"
     knowledge_ledger_blob: "f4caf123db720cc4eae03367e2bd81cbed1d1f8e"
     architecture_audit_blob: "332130a8b15ced4136fe098f861a4098b6cfa632"
-    handoff_blob: "95a3c2f23618276d649962970eb79d38e3acd44b"
-    queue_blob: "d255745341405598bd065b175772125bddc798d4"
-    sign_in_register_blob: "f11b3a12b6315d69078e4e726d13f7e9070cc10d"
+    handoff_blob: "ec044fad8bc0a11e5266d5cee767ad1264845268"
+    queue_blob: "4ee63a1aa66d159f98a02a8bc7a829e2c0cc72fc"
+    sign_in_register_blob: "541d78772ae723d0dcdcc9762631ca3f905b5596"
   evidence:
     test_fetchback: "VERIFIED"
-    focused_red_execution: "NOT_RUN"
+    focused_red_execution: "NOT_RUN; CLONE_FAILED_DNS_GITHUB_COM"
     expected_red: "NOT_ESTABLISHED"
     source_change: "NONE"
     v2_v1_tests: "NOT_RUN"
     compile_ci_benchmark_runtime: "NOT_RUN"
-    actions_push_lookup: "NO_WORKFLOW_RUNS_RETURNED"
+    actions_push_lookup: "NO_WORKFLOW_RUNS_RETURNED; NO_DISPATCH_OR_SHELL_ACTION_AVAILABLE"
   claims:
     OW2-KNOW-028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
     ADAPT-OW2-033: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
@@ -9023,4 +9023,49 @@ active_f7_continuation:
   next_turn:
     stage: "8 of 9 — continue F7 tests-first adaptation"
     action: "Execute the focused status-subclass regression against exact test-only commit f29c531707f9aaa44ecbf07733dff50cafb55853; require expected RED before any source change."
-    status: "BLOCKED_ON_TEST_EXECUTION_ENVIRONMENT"
+    status: "BLOCKED_ON_TEST_EXECUTION_ENVIRONMENT; GITHUB_DNS_UNAVAILABLE"
+
+active_f7_execution_retry:
+  run: 6
+  global_cycle: 157
+  overwatch_module_cycle: 156
+  turn: 1
+  stage: "8 of 9"
+  task: "TASK-OW2-SRC-005-REMEDIATION-001 / F7 only"
+  execution_attempt:
+    command: "git clone --filter=blob:none --no-checkout https://github.com/zonedeth5/Lovense-Multi-Game-Companion.git /tmp/lovense-f7; checkout f29c531707f9aaa44ecbf07733dff50cafb55853"
+    result: "FAILED_BEFORE_CLONE; container could not resolve github.com"
+    local_checkout: "NONE"
+    focused_test_execution: "NOT_RUN"
+    expected_red: "NOT_ESTABLISHED"
+  exact_blobs:
+    source: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+    test: "c598ce213337bf76b059036bc0511cf33e097668"
+    test_commit: "f29c531707f9aaa44ecbf07733dff50cafb55853"
+  reports_and_records:
+    stage8_report_blob: "742d5ba12ef95a4edaf389cb845134bc06bd4d94"
+    handoff_blob: "ec044fad8bc0a11e5266d5cee767ad1264845268"
+    queue_blob: "4ee63a1aa66d159f98a02a8bc7a829e2c0cc72fc"
+    architecture_audit_blob: "f78c8bc5619fc1a2eb279eca99c420f65b527c80"
+    sign_in_register_blob: "541d78772ae723d0dcdcc9762631ca3f905b5596"
+    checklist_blob: "14440708d8a42015aa114b9b41f967f7a1c849e5"
+  checklist_audit:
+    id: "CHK-AUDIT-2026-12-16-OW2-RUN6-C157-STAGE8-001"
+    active_rows: 76
+    checked: 24
+    open: 52
+    missing_ids: 0
+    duplicate_ids: 0
+    orphan_dotted_children: 0
+    checked_parent_with_open_descendants: 0
+    result: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    acceptance_checkbox_mutation: "NONE"
+  evidence:
+    repository_clone: "NOT_AVAILABLE_DUE_TO_DNS"
+    github_actions: "NO_RUNS_FOR_TEST_COMMIT"
+    workflow_dispatch: "NOT_AVAILABLE_IN_CONNECTED_TOOL_SURFACE"
+    source_change: "NONE"
+    v2_v1_tests_compile_ci_benchmark_runtime: "NOT_RUN"
+  next_turn:
+    action: "Obtain an authorized execution environment with repository access; run the exact focused regression and preserve command, environment, raw output, and exit status. Do not edit source until expected RED is observed."
+    status: "BLOCKED_ON_EXECUTION_ENVIRONMENT"
