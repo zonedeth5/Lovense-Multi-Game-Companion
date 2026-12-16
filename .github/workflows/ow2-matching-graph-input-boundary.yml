@@ -10,7 +10,7 @@ on:
   pull_request:
     paths:
       - "modules/overwatch-2/experiments/**"
-      - ".github/workflows/ow2-matching-graph-boundary.yml"
+      - ".github/workflows/ow2-matching-graph-input-boundary.yml"
 
 permissions:
   contents: read
