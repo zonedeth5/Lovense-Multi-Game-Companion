@@ -2241,3 +2241,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Tests-only evidence present on community-development:** commits 6a35225c89cd008276b92d8d1cc00558a8f2e931 and 4482159b464066bed903bb1730bc8f1d44eb9223; corrected exact-commit RED runs 49793711108 and 49793711137 show both enum regressions failing as expected (ValueError not raised). v1 40/40; v2 48 tests with two failures; targeted 60 tests with two failures. Current test blob 78e2265e3853aad843e2122ab6f3469554589989; source unchanged 1b033b3db3953b54d1e3946f98dfa42bcbbf07f4.
 - **Scope gate:** this enum-field extension is not included in the recorded user approval for F7. No source change or further test change is authorized until an explicit user decision. Preserve the RED tests as pending evidence; do not promote or mark F7 complete.
 - **Next:** user decision on exact built-in str enforcement/tests for state and applicability; if approved, run the authorized tests-first source correction. If declined, document exclusion and resume Stage 9.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 6 / Global Cycle 165 / Overwatch Module Cycle 164 / Turn 1 — Stage 9 persistence and recursive acceptance audit
+
+- **Status:** STAGE_9_COMPLETE_WITH_LIMITS / F7_SYNTHETIC_TECHNICAL_MATRIX_GREEN / PARENT_REMEDIATION_OPEN / PARENT_ACCEPTANCE_NOT_PASSED.
+- **Owner / pointer:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); OW2-PTR-F7-COMPARATOR-BOUNDARY-001.
+- **Stage 9 report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE9-PERSISTENCE-ACCEPTANCE-2026-12-16.md`; commit `2167f7a316859ce19b76c49a9322441814b598e2`.
+- **Authorization reconciliation:** the user explicitly approved exact built-in `str` enforcement for `PredicateInput.state` and `PredicateInput.applicability`, tests-first and exact-commit CI. This is recorded as a narrow extension to the prior F7 approval; no F8/F9 permission.
+- **Exact RED/GREEN:** tests-only RED commit `4482159b464066bed903bb1730bc8f1d44eb9223`; source GREEN commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`; source/test blobs `19edcf3d1223b8cde51936e0d24ad2989327388f` / `78e2265e3853aad843e2122ab6f3469554589989`. Actions `49793794133` targeted 60/60 + compile; `49793794035` v1 40/40, v2 48/48 + compile; logs inspected.
+- **Recursive audit:** active tree 48 rows / 12 checked / 36 open; zero duplicate or missing IDs, orphan children, or checked parents with open descendants. Structural-only PASS_WITH_OPEN_WORK. No checkbox changed.
+- **Parent gate:** OW2-BLK-006 remains active because host trust owner/registry/inventory authority and rights/evidence truth remain unestablished; authorization NOT_EVALUATED. Parent TASK-OW2-SRC-005 remains OPEN.
+- **Claims/safety:** NO_NEW_CLAIM; OW2-KNOW-028 unpromoted; ADAPT-OW2-033 proposed/unpromoted; no process adaptation; no real/private data, training, live operations, bridge/device/actuation.
+- **Next:** Run 6 / Global Cycle 166 / Overwatch Module Cycle 165 / Turn 1 — Stage 1 fresh issue-pointer/blocker preflight and select one eligible Overwatch 2 task.
