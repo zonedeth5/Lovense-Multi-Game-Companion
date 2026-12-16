@@ -558,3 +558,10 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Evidence:** CI run `49741151936` on commit `4f14da064aea6561f4496cbc138b0807819a5b03`: 40 v1 tests + 11 v2 tests pass; v1/v2 compile step passes; job SUCCESS. Four v1 source/test blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
 - **Limits:** F3 remains EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no rights/evidence truth/live/runtime inference; full repository CI NOT_RUN.
 - **Next:** Stage 9 adversarial review; parent TASK-OW2-SRC-005 remains OPEN.
+
+
+### Stage 9 supplemental review reconciliation — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+- **Canonical report:** `OW2-SRC-005-REMEDIATION-STAGE9-V2-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`; findings F7/F8/F9 remain authoritative.
+- **Supplemental report:** `OW2-SRC-005-REMEDIATION-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md`, blob `0286d43878356715a9da939eca6d9e8295f7187a`; created after parallel canonical review completion, retained as supplemental static evidence only.
+- **Additional candidate coverage:** future evidence timestamps, REVOKED reference semantics, explicit schema-version digest binding, component-specific malformed inventory test cases, and hostile same-process caller threat-model limitation. Reconcile these in next planning stage; no code changes now.
+- **Trust boundary:** F3 EXTERNALLY_BLOCKED; all four trust gates U; authorization NOT_EVALUATED. No rights/evidence truth/live-use inference.
