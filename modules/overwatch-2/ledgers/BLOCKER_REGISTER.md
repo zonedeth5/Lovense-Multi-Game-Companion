@@ -104,3 +104,17 @@ Do not block independent safe work merely because a separate decision is pending
 - **BLK-002:** do not close here. The explicit decision component for the 6×6 cap is evidenced, but its separate blocker also requires performance evidence; 13,327 is a combinatorial count, not measured runtime. Process BLK-002 in its own dedicated turn.
 - **Implementation:** plan approval is established; no implementation, tests, compile, CI, or benchmark performed in this blocker turn. All remaining task and safety gates continue to apply.
 - **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; approval-reconciliation addendum appended; latest report blob `5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61`.
+
+
+### OW2-BLK-007 — F7 source/test scope expansion lacks explicit user approval
+
+- **Priority:** P1 — user-decision gate.
+- **Status:** USER_DECISION_PENDING.
+- **Scope:** Proposed F7-only changes to the synthetic v2 eligibility adapter and its test file: exact built-in `EvidenceReference.status` validation; exact concrete nested EvidenceReference / PredicateInput / ComponentInput checks at composition and evaluator revalidation; tests-first regressions for status subclasses, post-construction mutation, nested subclass/stateful attribute access, ordinary statuses, and permutation invariance.
+- **Origin:** Run 5 / Global Cycle 152 / Stage 8 implementation-scope/authorization preflight.
+- **Why blocked:** Existing pointer `OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001` and Stage 1 plan explicitly scope the child to F1–F6. User authorization transferred ownership of that child to manual continuation but did not explicitly approve extending it to the later F7 source/test modification. The current Stage 8 request authorizes the preflight; it does not resolve this explicit approval condition.
+- **Owner:** User (decision); Manual Integrated Coding Agent (MOD-OW2) (gate steward; may not self-approve).
+- **Evidence required:** Explicit user approval of the exact source/test paths and bounded change listed in `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-IMPLEMENTATION-AUTHORIZATION-PREFLIGHT-2026-12-16.md`.
+- **Next action:** Hold source/test edits. After explicit approval, run the focused exact-revision RED regression first; only then implement the minimal change and verify v2/v1 suites and compilation.
+- **Limitations:** Does not block documentation-only preflight or unrelated safe work. BLK-006 remains a separate external gate for real/private assets, rights, truth, production, and live use.
+- **Resolution:** NONE. No user approval inferred; no source/test mutation or test execution.
