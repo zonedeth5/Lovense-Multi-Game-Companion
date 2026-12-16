@@ -275,3 +275,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for metadata/terms documentation only. No acquisition, no legal clearance, no publisher permission.
 - **Claim accounting:** OW2-KNOW-024; EXTERNAL + DERIVATION; UNPROMOTED.
 - **Reviewed before work:** YES.
+
+### Stage 2 receipt — TASK-OW2-SRC-005 / Run 2 Global Cycle 109 / Turn 2
+
+- **Pointer:** OW2-PTR-TASK-OW2-SRC-005.
+- **Research artifact:** `research/OW2-SRC-005-STAGE2-RIGHTS-PROVENANCE-RESEARCH-2026-12-16.md`.
+- **Scope:** Public source terms, asset-license labels, platform access restrictions, privacy exposure, and retention statements for OW2-SRC-048..056 only.
+- **Blocker status:** OW2-BLK-001 USER_DECISION_PENDING / NOT_RELEVANT; OW2-BLK-002 USER_DECISION_PENDING / NOT_RELEVANT; OW2-BLK-003 RESOLVED—TRACEABILITY_RECONCILED / NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING / NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED / NOT_RELEVANT; OW2-BLK-006 EXTERNAL_EVIDENCE_GATE / CONSTRAINS all real/private data, annotation truth, training, empirical transfer, redistribution, production, and permission claims.
+- **New platform evidence:** Roboflow Terms current 2026-12-11; no unauthorized scraping or automated bulk collection; bulk access only through authorized documented means. This adds a source-access constraint but changes no blocker status.
+- **Decision:** PROCEED_WITH_LIMITS for metadata/terms documentation only. No acquisition, no legal clearance, no publisher permission.
+- **Claim accounting:** OW2-KNOW-024; EXTERNAL + DERIVATION; UNPROMOTED.
+- **Reviewed before work:** YES.
