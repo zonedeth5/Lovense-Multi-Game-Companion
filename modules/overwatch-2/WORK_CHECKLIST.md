@@ -1538,3 +1538,14 @@ Pair-level acceptance is conjunctive:
 - Stage 6 report and OW2-KNOW-028 / ADAPT-OW2-033 received append-only scope-correction addenda.
 - Design split: exact concrete-type checks + exact built-in strings for subclass polymorphism; immutable internal snapshot if hostile same-process/concurrent mutation is in scope. Sort-only projection insufficient.
 - No code/test changes, no tests/compile/CI/benchmark, no acceptance checkbox changed.
+
+
+## Run 5 / Global Cycle 150 / Overwatch Module Cycle 149 / Turn 1 — Stage 6 F7 nested-boundary synthesis correction
+
+- **Stage:** 6 of 9 — COMPLETE_WITH_LIMITS; design-only synthesis. F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **Correction:** final Stage 5 report blob 872615046de0a5ff39c10010bdb583cf86323e84 includes both the direct EvidenceReference.status comparator gap and the nested-record stateful attribute-read analogue. The Stage 6 report was appended to include both.
+- **Report:** modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE6-F7-DIALECTIC-SYNTHESIS-2026-12-16.md; latest blob 2d780383a2dbb4cc468cfa9e1f8bedde93957838.
+- **Synthesis:** exact built-in scalar validation plus exact concrete nested record types at composition/evaluator revalidation is preferred under the current no-subclass-compatibility contract; a one-time immutable validated snapshot is the alternative if subclass-compatible inputs must be retained. No silent coercion or sort-only projection.
+- **Verification:** no source/test mutation, repository tests, compile, CI, benchmark, or runtime executed in Stage 6.
+- **Checklist mutation:** no checkbox state changed. The last structural audit remains the C149 audit: 75 active rows, 23 checked, 52 open, 0 missing/duplicate/orphan dotted IDs and 0 checked parents with open descendants. Stage 6 did not re-run the structural audit.
+- **Next:** Stage 7 claim certification of OW2-KNOW-028, including direct status and nested-record comparator-boundary claims and their threat-model limits.
