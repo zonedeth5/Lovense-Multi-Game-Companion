@@ -164,19 +164,6 @@ yaml_persistence_state_footer:
       stage2_architecture_audit_commit: "134af4f8733f1b21e1828b0f53f01ce6642910e8"
       stage2_architecture_audit_blob: "1370a9197012aeba63bce353e8530c6c777a41e7"
     checklist_audit:
-    id: "CHK-AUDIT-2026-12-16-OW2-C157-T1"
-    result: "PASS_WITH_OPEN_WORK; structural audit only"
-    primary_rows: 75
-    primary_checked: 24
-    primary_open: 51
-    dotted_children: 0
-    total_rows: 75
-    total_checked: 24
-    total_open: 51
-    duplicate_ids: 6
-    missing_ids: 0
-    orphan_children: 0
-    checked_parents_with_open_descendants: 0
       id: "CHK-AUDIT-2026-12-15-TLS-C97-T28"
       result: "PASS_WITH_OPEN_WORK; structural audit only"
       primary_rows: 26
@@ -9016,12 +9003,12 @@ active_f7_continuation:
     sign_in_register_blob: "541d78772ae723d0dcdcc9762631ca3f905b5596"
   evidence:
     test_fetchback: "VERIFIED"
-    focused_red_execution: "NOT_RUN; CLONE_FAILED_DNS_GITHUB_COM"
-    expected_red: "NOT_ESTABLISHED"
-    source_change: "NONE"
-    v2_v1_tests: "NOT_RUN"
-    compile_ci_benchmark_runtime: "NOT_RUN"
-    actions_push_lookup: "NO_WORKFLOW_RUNS_RETURNED; NO_DISPATCH_OR_SHELL_ACTION_AVAILABLE"
+    focused_red_execution: "VERIFIED_IN_ACTIONS_RUNS_49785459950_AND_49785459954"
+    expected_red: "OBSERVED; ValueError_NOT_RAISED"
+    source_change: "MINIMAL_EXACT_TYPE_GUARD_COMMITTED; FIX_COMMIT_7d201d21da02158aa4f5d985e95e3a0e9aed882e"
+    v2_v1_tests: "RED_COMMIT: V1_40_PASS; V2_TARGETED_RED; POST_FIX_NOT_RUN"
+    compile_ci_benchmark_runtime: "POST_FIX_NOT_RUN; NO_BENCHMARK_OR_RUNTIME"
+    actions_push_lookup: "FIX_COMMIT_7d201d21da02158aa4f5d985e95e3a0e9aed882e; NO_RUNS_AT_TWO_LOOKUPS"
   claims:
     OW2-KNOW-028: "CERTIFIED_BOUNDED_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED"
     ADAPT-OW2-033: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
@@ -9052,7 +9039,9 @@ active_f7_execution_retry:
     focused_test_execution: "NOT_RUN"
     expected_red: "NOT_ESTABLISHED"
   exact_blobs:
-    source: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+    source_before_fix: "c71dc36ed431f707ed11b880d68f2739fe856cc7"
+    source_after_fix: "94fa0b94173fb795d77b5697818ca00fd0be5576"
+    fix_commit: "7d201d21da02158aa4f5d985e95e3a0e9aed882e"
     test: "c598ce213337bf76b059036bc0511cf33e097668"
     test_commit: "f29c531707f9aaa44ecbf07733dff50cafb55853"
   reports_and_records:
@@ -9063,10 +9052,10 @@ active_f7_execution_retry:
     sign_in_register_blob: "541d78772ae723d0dcdcc9762631ca3f905b5596"
     checklist_blob: "14440708d8a42015aa114b9b41f967f7a1c849e5"
   checklist_audit:
-    id: "CHK-AUDIT-2026-12-16-OW2-RUN6-C157-STAGE8-001"
-    active_rows: 76
+    id: "CHK-AUDIT-2026-12-16-OW2-RUN6-C157-STAGE8-002"
+    active_rows: 75
     checked: 24
-    open: 52
+    open: 51
     missing_ids: 0
     duplicate_ids: 0
     orphan_dotted_children: 0
