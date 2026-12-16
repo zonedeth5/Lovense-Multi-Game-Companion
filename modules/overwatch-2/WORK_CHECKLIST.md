@@ -1302,3 +1302,11 @@ Pair-level acceptance is conjunctive:
 - **Architecture impact:** No dependency, provider, network, bridge, device, or product-runtime path added. v2 remains isolated, synthetic-only. Static complexity remains unchanged from prior audit; performance overhead NOT_MEASURED.
 - **Disposition:** Stage 8 acceptance closed within the approved synthetic schema/traceability boundary. F3 remains EXTERNALLY_BLOCKED; trust states U; authorization NOT_EVALUATED; full repository CI NOT_RUN. Stage 9 adversarial review required.
 - **Evidence class:** OBSERVATION (CI logs and Git blob/tree identities) + STATIC_REVIEW. No EMPIRICAL/live-game claim.
+
+
+## Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1 — Stage 8 closure record
+
+- **Source:** Pre-audit checklist blob `35eec55b53a8f7fc11a898e438605bc06b12d9b8`; active checklist checkboxes were not changed by this acceptance-only turn.
+- **Audit:** Stage 8 acceptance report blob `cff76d044aaf1d5ed64456b8cee94022ed935a2a`; CI run `49741151936` confirms 40 v1 tests + 11 v2 tests and v1/v2 compile pass. Four v1 blobs unchanged against baseline commit `b9c3b222d7114d51e7308befebb8231c6282dc60`.
+- **Stage state:** Stage 8 COMPLETE for synthetic v2 schema/traceability only; Stage 9 adversarial review next. F3 external block and all trust/authorization limits remain.
+- **Structural checklist:** No active checkbox toggled; this record does not claim unrelated feature completion or module checklist closure.
