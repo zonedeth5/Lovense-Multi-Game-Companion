@@ -18,6 +18,7 @@ from .context_projection import (
     MatchContext,
     project_match_context,
 )
+from .roster_minimization import RosterSummary, project_roster_summary
 from .session_lifecycle import (
     MatchLifecycleState,
     MatchLifecycleTransition,
@@ -37,6 +38,8 @@ __all__ = [
     "FieldProvenance",
     "MatchContext",
     "project_match_context",
+    "RosterSummary",
+    "project_roster_summary",
     "MatchLifecycleState",
     "MatchLifecycleTransition",
     "reduce_match_lifecycle",
