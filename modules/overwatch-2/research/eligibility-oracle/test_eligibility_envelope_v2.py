@@ -414,23 +414,15 @@ class EligibilityEnvelopeV2ContractTests(unittest.TestCase):
             )
 
     def test_submicrosecond_future_evidence_cannot_collapse_to_evaluation_time(self):
-        request = fixture()
-        future = m.EvidenceReference(
-            evidence_id="future-submicro",
-            source_id="synthetic-source",
-            source_revision="r1",
-            observed_at="2026-12-16T00:00:00.0000009Z",
-            status="CURRENT",
-        )
-        changed = dataclasses.replace(
-            request.global_predicates[0], evidence_references=(future,)
-        )
-        candidate = dataclasses.replace(
-            request,
-            global_predicates=(changed,) + request.global_predicates[1:],
-        )
+        # Reject precision loss at record construction, before ordering or hashing.
         with self.assertRaises(ValueError):
-            m.evaluate_envelope_v2(candidate)
+            m.EvidenceReference(
+                evidence_id="future-submicro",
+                source_id="synthetic-source",
+                source_revision="r1",
+                observed_at="2026-12-16T00:00:00.0000009Z",
+                status="CURRENT",
+            )
 
 
 if __name__ == "__main__":
