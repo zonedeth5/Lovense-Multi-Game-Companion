@@ -67,12 +67,12 @@
 - Preserve the raw input in original order. Canonical output sorts IDs and edges by stable string identity only; it must not change weights, partitions, or eligibility.
 - Validation errors are deterministic and machine-readable; error ordering is stable by input collection order and field order.
 
-- [ ] **Step 1: Write failing boundary tests** for valid construction, raw-order preservation, canonical ordering, duplicate node IDs, invalid/empty IDs, invalid and boolean frame coordinates, empty intervals, invalid threshold types/range including zero, omitted versus explicitly empty partitions, malformed partition arity, unknown edge endpoints, duplicate edge identities with equal and conflicting weights, wrong exact IoU, cross-partition edge, below-threshold edge, missing admissible edge, and extra inadmissible edge.
-- [ ] **Step 2: Run the boundary tests** from modules/overwatch-2/experiments; expected result is failure because the boundary module and public types do not yet exist.
-- [ ] **Step 3: Implement the frozen input/output dataclasses and deterministic validation error** in matching_graph_input_boundary.py.
-- [ ] **Step 4: Implement normalize_matching_graph** with exact Fraction arithmetic, explicit None-versus-empty partition handling, full edge-set validation, immutable raw snapshot, and stable canonical sorting.
-- [ ] **Step 5: Run the focused boundary suite**; expected result is all boundary validation tests PASS with no third-party packages.
-- [ ] **Step 6: Commit the boundary module and focused tests** as one independently reviewable unit.
+- [x] **Step 1: Write failing boundary tests** for valid construction, raw-order preservation, canonical ordering, duplicate node IDs, invalid/empty IDs, invalid and boolean frame coordinates, empty intervals, invalid threshold types/range including zero, omitted versus explicitly empty partitions, malformed partition arity, unknown edge endpoints, duplicate edge identities with equal and conflicting weights, wrong exact IoU, cross-partition edge, below-threshold edge, missing admissible edge, and extra inadmissible edge.
+- [x] **Step 2: Run the boundary tests** from modules/overwatch-2/experiments; expected result is failure because the boundary module and public types do not yet exist.
+- [x] **Step 3: Implement the frozen input/output dataclasses and deterministic validation error** in matching_graph_input_boundary.py.
+- [x] **Step 4: Implement normalize_matching_graph** with exact Fraction arithmetic, explicit None-versus-empty partition handling, full edge-set validation, immutable raw snapshot, and stable canonical sorting.
+- [x] **Step 5: Run the focused boundary suite**; expected result is all boundary validation tests PASS with no third-party packages.
+- [x] **Step 6: Commit the boundary module and focused tests** as one independently reviewable unit.
 
 ### Task 2: Route all objective alternatives through the same graph object
 
@@ -96,12 +96,12 @@
 - Report the objective optimum, number of optimal matchings, selected canonical pair identities, and all unmatched IDs as separate fields. Compute unmatched sets from the complete graph node identities, not array positions.
 - Preserve exact rational objective values and the existing synthetic counterexample outcomes: MC and LC cardinality 2 / total IoU 16/63; MT cardinality 1 / total IoU 19/21.
 
-- [ ] **Step 1: Add failing shared-input tests** proving all three solver entry points receive the same graph object, the synthetic objective-separation fixture retains its exact rational outcomes, objective optimum is distinct from representative score, and unmatched stable IDs are correct.
-- [ ] **Step 2: Run the focused tests**; expected result is failure until the solver entry points accept NormalizedMatchingGraph.
-- [ ] **Step 3: Refactor the isolated oracle** to build one NormalizedMatchingGraph and pass that exact object to all three solvers; leave production evaluator files untouched.
-- [ ] **Step 4: Implement separate solver objective/tie functions** and ObjectiveResult output with objective optimum, canonical representative, and unmatched IDs.
-- [ ] **Step 5: Run the objective comparison tests**; expected result is exact expected rational values and identical graph object identity at all solver boundaries.
-- [ ] **Step 6: Commit the oracle refactor and its tests** as a separate reviewable unit.
+- [x] **Step 1: Add failing shared-input tests** proving all three solver entry points receive the same graph object, the synthetic objective-separation fixture retains its exact rational outcomes, objective optimum is distinct from representative score, and unmatched stable IDs are correct.
+- [x] **Step 2: Run the focused tests**; expected result is failure until the solver entry points accept NormalizedMatchingGraph.
+- [x] **Step 3: Refactor the isolated oracle** to build one NormalizedMatchingGraph and pass that exact object to all three solvers; leave production evaluator files untouched.
+- [x] **Step 4: Implement separate solver objective/tie functions** and ObjectiveResult output with objective optimum, canonical representative, and unmatched IDs.
+- [x] **Step 5: Run the objective comparison tests**; expected result is exact expected rational values and identical graph object identity at all solver boundaries.
+- [x] **Step 6: Commit the oracle refactor and its tests** as a separate reviewable unit.
 
 ### Task 3: Bound exhaustive enumeration and verify determinism/adversarial behavior
 
@@ -115,17 +115,17 @@
 - The oracle is exhaustive and synthetic-only. Proposed initial caps are at most 6 prediction nodes and 6 truth nodes per graph, checked before enumeration. The maximum possible partial one-to-one matching count at 6x6 is 13,327; this is a deterministic input-size guard, not a measured runtime guarantee. The cap is a plan-level proposal for human review and must not be changed silently during implementation.
 - No production evaluator, source adapter, runtime event pipeline, or device path is in scope.
 
-- [ ] **Step 1: Add failing tests** for exact-threshold inclusion, just-below-threshold exclusion, equal-optimum ties including MT equal-IoU alternatives with differing cardinality, input permutation invariance, repeated-run determinism, empty graph, prediction-only/truth-only graphs, no admissible edges, duplicate predictions, fragmentation/merge one-to-one constraints, partition isolation, unmatched identity reporting, and over-cap rejection before enumeration.
-- [ ] **Step 2: Run the focused tests**; expected result is failure for any missing guard or invariant.
-- [ ] **Step 3: Add the pre-enumeration vertex cap** and stable GRAPH_SIZE_LIMIT_EXCEEDED error; do not truncate or partially solve oversized graphs.
-- [ ] **Step 4: Ensure each solver's canonical representative is stable under input permutation** while the raw input snapshot remains in original order.
-- [ ] **Step 5: Run the full isolated oracle and boundary suite** using: cd modules/overwatch-2/experiments && python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py
-- [ ] **Step 6: Retain the complete raw test output** in MATCHING_GRAPH_BOUNDARY_TEST_RESULTS.txt; record interpreter version and exact command, and distinguish test execution from CI.
-- [ ] **Step 7: Commit the bounded oracle, adversarial tests, and raw results** as a separate reviewable unit.
+- [x] **Step 1: Add failing tests** for exact-threshold inclusion, just-below-threshold exclusion, equal-optimum ties including MT equal-IoU alternatives with differing cardinality, input permutation invariance, repeated-run determinism, empty graph, prediction-only/truth-only graphs, no admissible edges, duplicate predictions, fragmentation/merge one-to-one constraints, partition isolation, unmatched identity reporting, and over-cap rejection before enumeration.
+- [x] **Step 2: Run the focused tests**; expected result is failure for any missing guard or invariant.
+- [x] **Step 3: Add the pre-enumeration vertex cap** and stable GRAPH_SIZE_LIMIT_EXCEEDED error; do not truncate or partially solve oversized graphs.
+- [x] **Step 4: Ensure each solver's canonical representative is stable under input permutation** while the raw input snapshot remains in original order.
+- [x] **Step 5: Run the full isolated oracle and boundary suite** using: cd modules/overwatch-2/experiments && python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py
+- [x] **Step 6: Retain the complete raw test output** in MATCHING_GRAPH_BOUNDARY_TEST_RESULTS.txt; record interpreter version and exact command, and distinguish test execution from CI.
+- [x] **Step 7: Commit the bounded oracle, adversarial tests, and raw results** as a separate reviewable unit.
 
 ## Verification and closeout gates
 
-- The exact committed files must be fetched back from community-development and their Git blob identities recorded.
+- The exact committed files must be fetched back from the isolated feature branch `ow2-matching-graph-input-boundary` and their Git blob identities recorded; `community-development` remains unchanged.
 - The raw test result must be retained; report test count, pass/fail count, and any skips from the actual output only.
 - Run exact-commit CI only if a suitable existing workflow is identified and executed; otherwise CI is NOT_RUN.
 - Verify that production evaluator paths and files are unchanged.
@@ -140,5 +140,41 @@
 - **Review Focus coverage:** All five high-risk input classes have explicit tests in Task 1 or Task 3.
 - **Type consistency:** Node IDs, edge IDs, partitions, exact weights, graph fields, solver signatures, and result fields use one stable type vocabulary across tasks.
 - **Scope:** Three implementation tasks are all within the single isolated oracle boundary. No production subsystem is included.
-- **Open review items:** (1) The 6x6 exhaustive-search cap is a proposed plan-level bound, not a user-approved product requirement or measured performance result; confirm or revise it during plan review. (2) Threshold validation is exact Fraction only with 0 < tau <= 1. (3) MT ties use only the stable-ID representative rule and must not silently add cardinality as a secondary objective.
-- **Execution status:** PLAN_ONLY. No implementation, tests, CI, benchmark, or production changes performed in this turn.
+- **Review findings and remaining limits:** (1) User approved the 6x6 exhaustive-search cap on 2026-12-16; it is a deterministic input-size guard, not a measured runtime guarantee. (2) Threshold validation is exact Fraction only with 0 < tau <= 1. (3) MT ties use only the stable-ID representative rule and do not add cardinality as a secondary objective. (4) Python support range remains undeclared outside the verified CPython 3.11.18 CI environment. (5) Runtime, memory, and latency benchmarks remain NOT_MEASURED.
+- **Execution status:** COMPLETE_FOR_APPROVED_SYNTHETIC_ORACLE_SCOPE. Exact-head CI run 49757557025/job 153284051604: compile SUCCESS; 51 tests PASS; 0 failures/errors. No production evaluator files changed. No objective selected or promoted; no live, real-data, rights, or authorization claim.
+
+
+## Execution record — Run 4 / Global Cycle 141
+
+**Approval**
+- User explicitly approved this complete plan and the proposed 6×6 exhaustive-search cap on 2026-12-16.
+- Approval is limited to this isolated synthetic oracle. It does not authorize production evaluator changes, real/private data, runtime integration, live-game/provider access, device control, rights conclusions, or production use.
+
+**Branch and provenance**
+- Isolated feature branch: `ow2-matching-graph-input-boundary`.
+- Base commit: `726429c51390620b313871701b704a3ce4cf4cac`.
+- Final code verification commit: `08141f4ecf6deb93b9288ab6b9d6db1468823cad`.
+- Final branch after evidence and ledger persistence: `1f94dd657be59f5958a97934a0b11e09ffb007eb`.
+- `community-development` was not modified or merged.
+
+**Task results**
+- Task 1: immutable boundary and deterministic validation implemented. Tests first failed because the module was absent; subsequent focused/full suite passed.
+- Task 2: three objective solvers consume the identical NormalizedMatchingGraph instance. Exact counterexample results, objective optima, optimal counts, canonical representatives, and unmatched IDs verified.
+- Task 3: 6×6 cap enforced before exhaustive traversal, including both normalized-graph and legacy enumerator entry points. Input permutations, deterministic ties, empty/unmatched cases, one-to-one constraints, and 13,327 partial matchings at 6×6 verified.
+- Final exact-head workflow: Actions run `49757557025`, job `153284051604`; CPython 3.11.18; compile SUCCESS; `python -m unittest -v test_matching_graph_input_boundary.py verify_matching_objectives.py` — 51 tests, 0 failures, 0 errors.
+- Raw output: `modules/overwatch-2/experiments/MATCHING_GRAPH_BOUNDARY_TEST_RESULTS.txt`, blob `4add716b80ac25abe28e15dd55b259438a3b638d`.
+- Final blobs: boundary module `65b356db2bcfea2763b4441f02dcd3cfbf1cf811`; objective solver `f56827a720703b42df6757f92580799e2f3f28e1`; test suite `b263d16867c0458a63bc203b43967cf616682194`.
+
+**Rulings**
+1. Ruling: use a dedicated remote feature branch instead of a local Git worktree — the connected GitHub interface exposes repository operations but no local shell/worktree tool; isolation is preserved and the shared development branch is not changed — cost if wrong: branch-level isolation is weaker than a local worktree for uncommitted work.
+2. Ruling: retain sequential tests-first and implementation commits rather than forcing one multi-file commit — the available GitHub Contents operations commit one path at a time, and preserving visible RED→GREEN history is more valuable than rewriting history — cost if wrong: the feature history is less compact and the task files are spread across commits.
+3. Ruling: fetch back and verify from the isolated feature branch rather than `community-development` — merging or writing to the shared development branch was not explicitly selected as the integration action — cost if wrong: the shared branch does not yet contain the completed feature.
+4. Ruling: extend the approved cap to the legacy `all_matchings` helper and direct normalized-graph enumerator — review found these alternate exhaustive entry points could otherwise bypass the approved guard — cost if wrong: legacy fixture callers above 6 vertices per side now receive a deliberate validation error.
+
+**Final review**
+- Final review: self-review (no subagent tool available), read-only review of the complete base-to-branch diff, exact source, tests, workflow, and raw CI artifact.
+- Critical findings: none.
+- Important finding: legacy and direct graph enumerators could bypass the cap; fixed test-first. The regression tests failed before the fix and the final exact-head suite passed afterward.
+- Deferred minor: Python support range beyond CPython 3.11.18 remains undeclared; separate direct tests for non-Fraction edge weights and non-string partition components were not added, although the boundary rejects those values.
+- Performance, memory, latency, and production scaling remain NOT_MEASURED.
+- Integration decision remains with the user; no merge or pull request was created.
