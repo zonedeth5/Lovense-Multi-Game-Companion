@@ -1,4 +1,4 @@
-name: OW2 F7 focused regression (expected RED)
+name: OW2 F7 focused regression (exact RED and GREEN)
 
 on:
   push:
@@ -11,19 +11,19 @@ permissions:
   contents: read
 
 jobs:
-  f7-focused-red:
+  f7-focused-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out exact F7 regression commit
+      - name: Check out exact F7 source-fix commit
         uses: actions/checkout@v4
         with:
-          ref: f29c531707f9aaa44ecbf07733dff50cafb55853
+          ref: 7d201d21da02158aa4f5d985e95e3a0e9aed882e
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify checked-out revision
         run: |
-          test "$(git rev-parse HEAD)" = "f29c531707f9aaa44ecbf07733dff50cafb55853"
+          test "$(git rev-parse HEAD)" = "7d201d21da02158aa4f5d985e95e3a0e9aed882e"
           git rev-parse HEAD
       - name: Set up Python
         uses: actions/setup-python@v5
