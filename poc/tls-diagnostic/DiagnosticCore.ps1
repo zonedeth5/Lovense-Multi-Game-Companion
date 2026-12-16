@@ -115,7 +115,6 @@ function Get-CertificateSummary {
     }
 
     $culture = [System.Globalization.CultureInfo]::InvariantCulture
-    $utcStyle = [System.Globalization.DateTimeStyles]::AssumeLocal
     $notBeforeUtc = $Certificate.NotBefore.ToUniversalTime().ToString('o', $culture)
     $notAfterUtc = $Certificate.NotAfter.ToUniversalTime().ToString('o', $culture)
 
