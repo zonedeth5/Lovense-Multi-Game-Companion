@@ -1689,3 +1689,9 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Compatibility:** v1 typed adapter already rejects future evidence timestamps and requires CURRENT evidence refs for T/F. v2 divergence is a contract regression candidate; exact four v1 blobs remain unchanged by prior Stage8 evidence.
 - **Trust boundary:** same-process Python module rebinding is not preventable by local naming conventions; real hostile-code isolation requires an external process/service boundary. F3 currently lacks the trusted owner/registry/resolver/inventory producer needed to design that boundary.
 - **Disposition:** static only; no measured performance claims, no code edits, no tests. One next action: select strict conservative v2 hardening approach and define its contract before planning implementation.
+
+### ARCH-AUDIT-2026-12-16-OW2-RUN4-C135-T1
+- **Scope:** Stage 3 adversarial review of the Stage 2 v2 canonicalization implementation.
+- **Findings:** F10 nested reference output retains caller order. F11 digest reference sorting uses raw timestamp strings before UTC normalization; an equal-instant multi-reference counterexample with differing status fields can reorder the normalized payload.
+- **Candidate cost:** Sorting R evidence references by canonicalized keys is O(R log R); timestamp normalization is already performed during digest payload construction. Runtime and memory costs NOT_MEASURED.
+- **Disposition:** Stage 2 targeted CI green; Stage 3 static review identifies two additional deterministic-output defects. No source edits, repository tests, compilation, benchmark, or full CI in this turn. Design approval pending.
