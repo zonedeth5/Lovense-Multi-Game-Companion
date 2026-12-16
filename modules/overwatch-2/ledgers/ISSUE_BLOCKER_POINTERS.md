@@ -902,3 +902,18 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW only. No dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime.
 - **No acceptance mutation:** source/test/schema/dependency/workflow/checklist unchanged; no promotion. OW2-KNOW-032 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Next:** Stage 7 claim certification; execution and safety gates remain unchanged.
+
+
+### Stage 7 issue-scoped blocker preflight — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 171 / Overwatch Module Cycle 170 / Turn 1; Stage 7 of 9. Opening branch file state: current constitution v1.3; sign-in commit 50a74c7a65b95010522ad4b1e27e48e54f46f0b3.
+- **Issue / pointer:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001; mapping and scope unchanged.
+- **Blocker register:** current blob f36c4d9ab77447b35dcab0694f5cde58759436a7.
+  - OW2-BLK-001 — RESOLVED; NOT_RELEVANT to static claim certification.
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT; unrelated matching-graph cap/performance question.
+  - OW2-BLK-003 — RESOLVED; NOT_RELEVANT.
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT; unrelated read-only script evidence.
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to static certification, but remains a blocker for its matching-oracle execution/evidence requirement. The replay comparator has a separate Stage 4 runner-feasibility blocker, still unresolved.
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; not needed for synthetic/static claim certification, but remains active for real/private data, rights, truth, training, production, transfer, and live-use claims.
+- **Decision:** PROCEED_WITH_LIMITS for provenance/evidence classification and promotion-gate assessment only. No implementation, tests, mutation probes, CI, or runtime claims.
+- **Reviewed before synthesis:** YES. No blocker closed or authorization inferred.
