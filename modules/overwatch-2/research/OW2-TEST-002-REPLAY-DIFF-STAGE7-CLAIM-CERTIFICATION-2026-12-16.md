@@ -82,3 +82,8 @@ No entry is added to PROMOTED_CLAIMS_LEDGER.md. No promotion candidate is create
 **Stage 7 result:** CLAIM_SCOPE_AND_EVIDENCE_CERTIFIED_WITH_LIMITS; NOT_PROMOTED; NOT_TESTED.
 
 **Next:** Stage 8 — propose one smallest additive architecture adaptation for the current task, limited to the already approved Stage 6 scope; do not implement or change source/tests while the execution gate remains blocked.
+
+
+## Citation correction — Stage 5 report identity
+
+The Stage 5 report blob listed in Section 1 was transcribed incorrectly in the initial Stage 7 report body. The authoritative Stage 5 report blob is `2a0cfd0a824aeb0435ccc61254f5434808199b14` (verified by current branch fetch). This correction supersedes only the malformed Stage 5 blob string; all substantive Stage 7 findings and dispositions remain unchanged.
