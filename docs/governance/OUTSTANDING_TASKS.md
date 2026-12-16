@@ -1964,3 +1964,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Blockers:** OW2-BLK-002 performance evidence open; OW2-BLK-005 committed-oracle execution NOT_RUN_OR_NOT_RECORDED; OW2-BLK-006 external gate. Trust gates U; authorization NOT_EVALUATED.
 - **Ownership:** OW2-PAIR-001.e and OW2-PAIR-001.f remain separately claimed. Do not duplicate or silently reassign. No new task claimed in closeout.
 - **Next:** Run 5 / Global Cycle 144 / Overwatch Module Cycle 143 / Turn 1 — constitution-first preflight; reconcile active claim owners/dependencies; select exactly one unowned, dependency-ready Overwatch feature. Keep BLK-002 separate. No live/game/device activity.
+
+### Run 5 / Global Cycle 145 / Overwatch Module Cycle 144 / Turn 1 — user-authorized remediation ownership transfer and F7 Stage 2 claim
+
+- **User authorization:** Explicit “Yes” received in this conversation, directly answering whether this manual Integrated Coding Agent may take over `TASK-OW2-SRC-005-REMEDIATION-001` from Checklist Worker 03.
+- **Transfer scope:** Transfer applies only to remediation child `TASK-OW2-SRC-005-REMEDIATION-001`. The prior Worker03 claim and all history are preserved; this addendum supersedes its active ownership only for that child. The separate parent `TASK-OW2-SRC-005` source-rights task remains with its recorded owner. `OW2-PAIR-001.e` and `.f` remain untouched and are not transferred.
+- **New owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not authenticated as Checklist Worker 03.
+- **Claimed bounded slice:** Run 5 / Global Cycle 145 / Overwatch Module Cycle 144 / Turn 1 — Stage 2 orthogonal concept research for F7 deterministic result ordering only.
+- **Stage 2 result:** Research complete with limits. Current source blob `3b753461b58d0c23562a89f8cd61d93b7af817d2` already sorts returned evaluations by `(scope, scope_id, predicate_name)`; current test blob `4d11bbacd2b6e996e6fe1209f53310edcfced997` already contains a permutation/canonical-order regression test. Both blobs match the snapshot at commit `428aad82e2438d3b0e6632784afe0b5031e2424e`. Tests remain NOT_RUN in this stage; F7 acceptance remains NOT_PASSED.
+- **Research artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE2-F7-DETERMINISTIC-ORDERING-RESEARCH-2026-12-16.md`; created in this turn, exact fetchback to be recorded in the handoff/footer.
+- **No changes:** No source/test/workflow/checklist/blocker changes; no new scientific claim or promotion; no change to trust gates or authorization.
+- **Next:** Stage 3 mathematical decomposition of F7's key uniqueness, total-order comparator assumptions, permutation-invariance property, and adversarial counterexamples; no source edits in Stage 3.
