@@ -52,3 +52,5 @@ From `modules/overwatch-2`:
 $env:PYTHONPATH = "features"
 python -m unittest discover -s features/tests -v
 ```
+
+The feature branch CI runs this suite together with the existing dataset-audit and provider-status parser regressions, then compiles the offline Python modules.
