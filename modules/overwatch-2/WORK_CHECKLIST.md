@@ -1006,3 +1006,15 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic feature completion, provider integration, or live validation is inferred.
 - **Feature scope:** OW2-FEAT-001.a is checked for the offline reducer/tests only; parent OW2-FEAT-001 remains open.
 - **Audit source blob:** 75eafa308e6517c05cd779f7ab56502505fe4367.
+
+
+## CHK-AUDIT-2026-12-16-OW2-C111-T1 — Recursive checklist audit (second-to-last action)
+
+- Branch: `ow2/map-mode-context`; audited checklist blob before receipt: `7590278ae4bf848b5c0599ccdcbc412185e738de`.
+- Parser: case-inclusive dotted-ID checkbox parser; structural scan only, no task acceptance inference.
+- Rows: 121; checked: 50; open: 71.
+- Duplicate IDs detected: OW2-OUT-001.a, OW2-OUT-001.b, OW2-OUT-001.c, OW2-OUT-002.a, OW2-OUT-002.b, OW2-OUT-002.c, OW2-OUT-002.d, OW2-SRC-003, OW2-SRC-004, OW2-POL-001, OW2-ARCH-001, OW2-EXP-001.a, OW2-EXP-001.e, OW2-EXP-001.f, OW2-EXP-001.f1, OW2-EXP-001.f3, OW2-CLAIM-001, OW2-CLAIM-002, OW2-CLAIM-003, OW2-EXP-001.f2b.
+- Missing direct parents: OW2-PAIR-001.a, .b, .c, .d, .e, .f, .g. These rows appear in the checklist without a matching parent row under the parser's parent-ID convention; reconcile explicitly rather than silently repairing IDs.
+- Orphan children: same seven IDs. Checked parents with open descendants: none detected.
+- New child OW2-FEAT-002.a is present and checked for the bounded offline slice; parent OW2-FEAT-002 remains open.
+- Result: `FAIL_REQUIRES_RECONCILIATION` for pre-existing duplicate/orphan structure. No historical IDs or task states changed during audit.
