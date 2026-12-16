@@ -1,0 +1,77 @@
+import importlib
+import unittest
+
+
+def envelope(event_id, sequence, payload=None, **overrides):
+    record = {
+        "schema_version": "0.1", "event_id": event_id,
+        "event_type": "session.state_changed",
+        "source_adapter": "synthetic_fixture_replay",
+        "source_class": "LOCAL_SIMULATION", "game_id": "overwatch_2",
+        "game_mode": None, "observed_at": "2026-12-16T00:00:00Z",
+        "event_time_estimate": None, "sequence": sequence,
+        "evidence_reference": f"synthetic://fixture/{event_id}",
+        "source_health": "UNKNOWN", "live_use_disposition": "OFFLINE_ONLY",
+        "payload": payload or {"state": "MATCH_STARTED"},
+    }
+    record.update(overrides)
+    return record
+
+
+class ReplayDiffTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            self.compare_replays = importlib.import_module("compare_replays").compare_replays
+        except (ModuleNotFoundError, AttributeError) as exc:
+            self.fail(f"compare_replays feature API is missing: {exc}")
+
+    def test_classifies_added_removed_changed_and_unchanged(self):
+        before = [envelope("same", 1), envelope("changed", 2, {"state":"MATCH_STARTED"}), envelope("removed", 3)]
+        after = [envelope("same", 1), envelope("changed", 2, {"state":"MATCH_ENDED"}), envelope("added", 4)]
+        result = self.compare_replays(before, after)
+        self.assertEqual(result["counts"], {"before":3,"after":3,"unchanged":1,"added":1,"removed":1,"changed":1})
+        self.assertEqual(result["unchanged_event_ids"], ["same"])
+        self.assertEqual([x["event_id"] for x in result["added"]], ["added"])
+        self.assertEqual([x["event_id"] for x in result["removed"]], ["removed"])
+        self.assertEqual(result["changed"][0]["event_id"], "changed")
+
+    def test_output_is_deterministic_under_input_permutation(self):
+        a=[envelope("z",2),envelope("a",1)]; b=[envelope("b",3),envelope("a",1)]
+        self.assertEqual(self.compare_replays(a,b),self.compare_replays(list(reversed(a)),list(reversed(b))))
+
+    def test_rejects_duplicate_event_ids_even_when_identical(self):
+        item=envelope("dup",1)
+        with self.assertRaisesRegex(ValueError,"duplicate event_id"): self.compare_replays([item,dict(item)],[])
+
+    def test_rejects_conflicting_duplicate_event_ids(self):
+        with self.assertRaisesRegex(ValueError,"duplicate event_id"): self.compare_replays([envelope("dup",1),envelope("dup",2)],[])
+
+    def test_rejects_non_overwatch_game(self):
+        with self.assertRaisesRegex(ValueError,"game_id"): self.compare_replays([envelope("x",1,game_id="other")],[])
+
+    def test_rejects_non_simulation_source(self):
+        with self.assertRaisesRegex(ValueError,"source_class"): self.compare_replays([envelope("x",1,source_class="LIVE_PROVIDER")],[])
+
+    def test_rejects_non_offline_disposition(self):
+        with self.assertRaisesRegex(ValueError,"live_use_disposition"): self.compare_replays([envelope("x",1,live_use_disposition="LIVE_ALLOWED")],[])
+
+    def test_rejects_missing_required_fields(self):
+        item=envelope("x",1); del item["payload"]
+        with self.assertRaisesRegex(ValueError,"payload"): self.compare_replays([item],[])
+
+    def test_rejects_invalid_sequence(self):
+        with self.assertRaisesRegex(ValueError,"sequence"): self.compare_replays([envelope("x",True)],[])
+
+    def test_rejects_unsupported_envelope_fields(self):
+        with self.assertRaisesRegex(ValueError,"unsupported"): self.compare_replays([envelope("x",1,secret="unexpected")],[])
+
+    def test_empty_inputs_are_a_valid_empty_comparison(self):
+        result=self.compare_replays([],[])
+        self.assertEqual(result["counts"]["unchanged"],0)
+        self.assertEqual(result["counts"]["added"],0)
+        self.assertEqual(result["counts"]["removed"],0)
+        self.assertEqual(result["counts"]["changed"],0)
+
+
+if __name__ == "__main__":
+    unittest.main()
