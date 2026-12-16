@@ -756,3 +756,7 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **I/P/V/E:** I=knowledge ledger current blob c85c8a7c096bfc9c2ae8b5b8d8c8b839fc4c877f and exact oracle source blob above; P=choose k vertices on each side and biject them; V=exact integer closed-form plus DP recurrence; E=none.
 - **Promotion:** READY_FOR_PROMOTION_REVIEW / UNPROMOTED. Report modules/overwatch-2/research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md, blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2. Independent reviewer/owner decision pending; promoted ledger unchanged.
 - **Blockers:** BLK-002 performance evidence, BLK-005 committed-oracle execution, and BLK-006 external transfer gates remain open as applicable; none closed here.
+### OW2-KNOW-014 assessment report identity addendum
+
+- The current Run 4 / Global Cycle 142 assessment report is blob 2b32ed36639c472f9ec38719654fdefbe75fe53b (commit a73621b459df6fd895bfe9dbde8074c1b3b2ad1c), superseding the earlier same-turn report blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2 for current reference.
+- Linked ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED; the mathematical claim does not promote the adaptation or certify cap performance.
