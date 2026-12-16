@@ -2703,3 +2703,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Architecture:** no runtime component, service, dependency, queue, provider, bridge, device, or data-copy hop proposed. Test maintenance and incremental detection NOT_MEASURED.
 - **Safety:** offline synthetic/documentary only; rights UNKNOWN/DEFERRED; trust UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 active; no real/private assets, game/provider/account/network/process/bridge/device/actuation.
 - **Next:** dedicated blocker-processing turn; reconcile blocker register and process exactly one eligible blocker. Do not combine with promotion-candidate processing.
+
+
+## Run 7 / Global Cycle 174 / Overwatch Module Cycle 173 / Turn 1 — Stage 2 video-ingestion orthogonal research
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO); SIGNIN-2026-12-16-CHATGPT-MOD-VIDEO-INGESTION-001. Complete current Shared Agent Knowledge blob read: b63ffadb53103c01e994f091a1a98a6c5604b5be.
+- **Task/pointer:** TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **Counter correction:** Stage 1's counter addendum makes its effective turn Run 7 / Global Cycle 173 / Module Cycle 172. This Stage 2 turn is Global Cycle 174 / Module Cycle 173. The earlier Stage 2 preflight receipt that said 172/171 is superseded by the correction/outcome entry in ISSUE_BLOCKER_POINTERS.md.
+- **Report:** research/OW2-VIDEO-INGEST-STAGE2-ORTHOGONAL-RESEARCH-2026-12-16.md; commit 20544a7ec210e7b72d58a20c8ed2997a7b41e219; blob d5f1c5962e51d7fc10a7b63db751c515d3546623.
+- **Core research result:** separate source event time (PTS/time base) from ingest/worker/commit processing time; use deterministic chunk/job identity and at-least-once idempotent acceptance; preserve late/conflicting observations as append-only revisions; partial coverage is provisional; finite-source completeness derives from expected chunk/job manifests.
+- **Media/segmentation:** virtual PTS-range chunks remain a candidate, not adopted. FFmpeg boundaries are keyframe constrained; materialized segments require source-to-local timestamp mapping and ffprobe verification. No chunk duration/overlap/sampling setting selected.
+- **YouTube constraint:** default MVP is user-submitted reference-only URLs/IDs. No scrape, downloader, cache, audiovisual copy, API-data-derived ranking or cross-owner API-data aggregation. YouTube audiovisual copies require prior written YouTube approval under current Developer Policies. API-backed discovery is HOLD pending specific compliance review.
+- **Other loops:** preserved AI_workspace branches inspected. Annotation-agreement branch contains analyzer/tests but no fresh execution evidence; rights/visual/clip-feasibility branches are scope-only; Twitch-oriented public-reference script is not a YouTube adapter and has a no-clobber concern. No branch merged, worker roster assigned or vote held.
+- **Claims/adaptation:** OW2-KNOW-033 proposed engineering claim; ADAPT-OW2-036 proposed; both NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED. Shared knowledge GK-013 appended.
+- **Architecture audit:** ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE2; NO_CANONICAL_ARCHITECTURE_CHANGE. Storage, throughput, latency, CPU/GPU/RAM, I/O and recovery remain NOT_MEASURED. 50 GB remains a planning objective.
+- **Verification:** no code/media/runtime/test/compile/CI/benchmark execution; no source/test/workflow/dependency changes; no fork/merge/vote. Rights UNKNOWN / DEFERRED; OW2-BLK-006 ACTIVE; live-use NOT_EVALUATED.
+- **Next:** Run 7 / Global Cycle 175 / Overwatch Module Cycle 174 / Turn 1 — Stage 3 architecture synthesis and contract decomposition (source/reference, rights gate, media manifest, PTS chunk, job, worker output, aggregate revision and storage accounting). No implementation until later gates.
