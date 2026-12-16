@@ -75,6 +75,8 @@ class PredicateRecord:
                 raise ValueError("UNKNOWN applicability must remain U")
             if self.not_applicable_reason is not None:
                 raise ValueError("UNKNOWN applicability cannot carry a NOT_APPLICABLE reason")
+            if self.evidence_ref is not None and not isinstance(self.evidence_ref, EvidenceReference):
+                raise ValueError("evidence_ref must be an EvidenceReference")
         else:
             if self.not_applicable_reason is not None:
                 raise ValueError("not_applicable_reason is only valid for NOT_APPLICABLE")
