@@ -2065,3 +2065,18 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **BLK-002:** remains separately open for its own turn because performance evidence remains outstanding; the count 13,327 is combinatorial, not a measured runtime bound. No BLK-002 closure inferred.
 - **Implementation state:** plan approved, but no implementation, tests, compile, CI, or benchmark performed in this turn. Continue tests-first and all existing safety gates.
 - **Next:** dedicated Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001 remains separately scheduled; process BLK-002 in its own blocker turn.
+
+## Run 4 / Global Cycle 142 / Overwatch Module Cycle 141 / Turn 1 — Stage 8 promotion candidate 002
+
+- **Sign-in:** SIGNIN-2026-12-16-OW2-CODING-AGENT-RUN4-CYCLE142-001; read receipt recorded in LLM_AGENT_SIGN_IN_REGISTER.md.
+- **Preflight:** OW2-PTR-GOV-010 completed; all six blockers reviewed in ISSUE_BLOCKER_POINTERS.md. Candidate 001 was already assessed in Run 2 / Global Cycle 96 / Turn 25 and was not repeated; the previous root-footer pointer to candidate 001 was stale. Candidate 002 is the next unprocessed candidate.
+- **Candidate:** OW2-PROMO-CAND-002 / OW2-KNOW-014.
+- **Assessment report:** research/OW2-PROMO-CAND-002-ASSESSMENT-2026-12-16.md; blob ed80a04918abcd5acaeea3755c5951db3f7a9bd2; commit d539a9e9b04d45e8e3a928d2e330d37c6abd613a.
+- **Result:** READY_FOR_PROMOTION_REVIEW — NOT_PROMOTED. Exact claim is the count of one-to-one partial matchings (including empty) in complete bipartite p×t graphs: M(p,t)=Σ C(p,k)C(t,k)k!, k=0..min(p,t). Balanced values independently checked: 13,327 (6×6), 130,922 (7×7), 1,441,729 (8×8).
+- **Verification:** exact arbitrary-precision formula evaluation and independent DP recurrence agreed for all p,t pairs in 0..4 and balanced n=6,7,8. Static source review of exact oracle blob 2ad16cb9260ecb20db1be24fc0673c407841046d, lines 35–50, supports the source-to-model mapping. This was not execution of the committed oracle.
+- **Scope limits:** SYNTHETIC_MODEL_ONLY. No runtime/memory/latency/recursion/throughput/safe-cap claim; no product/annotation-truth/metric-policy/production/live-use claim. No external source relied upon.
+- **Gate:** technical gates pass for the bounded math claim; independent reviewer/owner decision remains. PROMOTED_CLAIMS_LEDGER.md unchanged.
+- **Blockers:** BLK-002 performance evidence remains open; BLK-005 committed-oracle execution remains unverified; BLK-006 external/rights/real-data gates remain. No blocker status changed.
+- **Other artifacts:** promotion register blob 39c6ff369d99013ac3bcca27d91871eefc05ff4c; knowledge ledger 6e070a0ba0030cfd59e2acac5549a2e31fff76fb; architecture audit 6d28896ccfb656d090bcac16c6bc74665c37b985; process ledger 5c944dfef705a3f89fa651c56d3fe9ed24c89345.
+- **Execution:** no repository tests, compile, CI, benchmark, or committed-oracle execution; no source/test/workflow changes; no live or private data access.
+- **Next:** Stage 9 persistence/recursive audit and governance closeout. After closeout, hand off to the next bounded Overwatch POC feature. Keep BLK-002 performance-evidence processing separate.
