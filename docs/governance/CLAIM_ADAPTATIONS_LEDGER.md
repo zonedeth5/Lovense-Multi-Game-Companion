@@ -538,3 +538,13 @@ No adaptation records created by this file initialization. Existing research cla
 - **Deferred:** evidence freshness/revocation policy, real rights determination, asset acquisition, annotation truth, training, redistribution, production, live game/provider, bridge, and device behavior.
 - **Evidence:** DERIVATION + SYNTHETIC; no real-data validation or empirical transfer.
 - **Status:** PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+
+### ADAPT-OW2-030 — post-Stage-9 continuation deviation supplement
+
+- **Canonical adaptation record:** Existing ADAPT-OW2-030 remains PROPOSED / PARTIALLY_IMPLEMENTED / ACCEPTANCE_NOT_PASSED / NOT_PROMOTED.
+- **Supplemental repository state:** A later continuation modified the canonical research adapter/test files despite the completed Stage 9 pointer's no-code-modification boundary. These changes are preserved but are OUT_OF_SCOPE / NOT_ACCEPTED pending user review.
+- **Adapter final blob:** `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; commits `2621a682c1b7015ed4780e487ede12565876d8ca`, `7c64c8724114e2813846326a1ec94a08b4d4c00a`.
+- **Test final blob:** `9615c34e30a5384f88ad08e41ac8657f1c302e61`; commits `e27f5a461740bb797351086c0369d04789f4bbf2`, `5f83eece936a42dbcffaa3bcd159244f7e175779`.
+- **Local evidence:** 38/38 tests pass; py_compile exit 0; 5/5 targeted mutations detected. Full repo suite/CI NOT_RUN.
+- **Partial coverage:** exact component inventory, timezone-aware and future timestamp checks, explicit evidence status, deterministic request/policy digest, and malformed UNKNOWN evidence-reference rejection. F1 global predicate schema and F2 predicate/evidence result mapping remain unresolved; policy authority, evidence truth, freshness age, and consumer-side digest enforcement remain unverified.
+- **Disposition:** no promotion; no production integration; no rights or authorization claim. Fresh Run / Stage 1 remediation plan and preflight required before further code changes.
