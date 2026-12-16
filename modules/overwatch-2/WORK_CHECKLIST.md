@@ -1754,3 +1754,9 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This confirms checklist structure only, not implementation correctness, test execution, rights, production readiness, or live authorization.
 - **Mutation:** append-only audit record; no checkbox or acceptance state changed.
 - **Next:** Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1 — Stage 8 minimal additive architecture adaptation proposal; preserve the runner blocker and do not modify source/tests.
+
+ 
+### OW2-VIDEO-INGEST-001 Stage 1 counter reconciliation
+
+- Initial Stage 1 note recorded Global Cycle 171 while a concurrent Run 6 / Stage 7 turn occupied that global cycle. Effective counter is Run 7 / Global Cycle 173 / Overwatch Module Cycle 172 / Turn 1; original note preserved as history.
+- Next bounded action: Stage 2 at Global Cycle 174 / Overwatch Module Cycle 173. No checklist checkbox or acceptance state changed.
