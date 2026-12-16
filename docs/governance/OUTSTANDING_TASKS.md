@@ -2109,3 +2109,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Architecture:** no new service, dependency, sorting layer or middleware. Snapshot-copy cost and all runtime/resource overhead remain NOT_MEASURED.
 - **Limits:** F7 remains open pending Stage 7 certification and later authorized test-first implementation. F8/F9 remain excluded; trust gates UNKNOWN, authorization NOT_EVALUATED, rights UNKNOWN / DEFERRED; no live operations.
 - **Next:** Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification of OW2-KNOW-028, including both comparator counterexamples and the threat-model limits. No implementation in Stage 7.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 151 / Overwatch Module Cycle 150 / Turn 1 — Stage 7 claim certification
+
+- **Claim:** OW2-KNOW-028; bounded design derivation certified. Report blob `5bd635f4db925e9178d06f38dc3ea0c5568af85e`; commit `23f3bd8d324fbbb21ddc78de6774b19ba0eecff9`.
+- **Status:** Stage 7 COMPLETE_WITH_LIMITS; F7 OPEN / ACCEPTANCE_NOT_PASSED; parent remediation OPEN; no promotion.
+- **Scope:** direct EvidenceReference.status subclass comparator and nested dataclass subclass/stateful attribute-read boundary in synthetic Python v2 adapter. Exact nested types + exact built-in comparator scalars preferred under current no-subclass-compatibility assumption; immutable snapshot alternative if hostile same-process mutation/concurrency or subclass compatibility is in scope.
+- **Evidence:** DERIVATION + STATIC_REVIEW; Stage 5 analogue SIMULATION; no EMPIRICAL/EXTERNAL claim. No source/test changes, tests, compile, CI, benchmark, or runtime in Stage 7.
+- **Adaptations:** ADAPT-OW2-032/033 remain PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. Promoted ledger unchanged.
+- **Blockers:** BLK-001/003 resolved; BLK-002 decision/performance component open; BLK-004 evidence pending; BLK-005 matching oracle NOT_RUN_OR_NOT_RECORDED; BLK-006 external gate. Rights UNKNOWN / DEFERRED; trust gates UNKNOWN; authorization NOT_EVALUATED.
+- **Next:** Stage 8 F7-only tests-first boundary correction; no F8/F9. Stop if exact scope/authorization is insufficient.
