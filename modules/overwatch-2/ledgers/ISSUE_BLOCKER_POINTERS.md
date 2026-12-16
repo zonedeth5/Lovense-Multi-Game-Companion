@@ -359,3 +359,22 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - The existing Stage 9 adversarial review report and the later supplemental deviation report are distinct artifacts; the latter does not replace the former.
 - Current blockers are unchanged: BLK-001/002/004/005 are unrelated to this bounded research adapter; BLK-003 remains resolved; BLK-006 continues to block real/private data, rights, annotation truth, training, transfer, redistribution, production, and permission claims.
 - **Next:** new Run / Stage 1 remediation acceptance plan against the current branch blobs; no further code changes until a fresh preflight authorizes them.
+
+
+## Run 3 remediation pointer — TASK-OW2-SRC-005-REMEDIATION-001
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 | Remediate Stage 9 findings F1–F6 in the canonical synthetic eligibility envelope | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | STATE_CONSTITUTION.md; ATOMIC_READ_MAP.md; MODULE_PRIMARY_GOVERNANCE.md; AGENT_INSTRUCTIONS.md; WORK_CHECKLIST.md; TASK_HANDOFF.md; OUTSTANDING_TASKS.md; Stage 3 decomposition; Stage 9 review; current canonical adapter/tests; remediation plan | PROCEED_WITH_LIMITS for synthetic-only design, tests, and implementation; no real asset or product authorization |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run:** 3 / Global Cycle 116 / Overwatch Module Cycle 115 / Turn 1; branch community-development; branch head at opening `862ea80c85a72e220ff477b4b0f48306705515ba`.
+- **Foundation:** STATE_CONSTITUTION v1.3 and FOUNDATIONAL_AGENT_INSTRUCTIONS v1.1 fetched; unchanged. Module governance v1.0 remains protected.
+- **Current canonical code:** adapter blob `ad9c5583e9271ec6beb15ad5a02b279a2d253017`; tests blob `9615c34e30a5384f88ad08e41ac8657f1c302e61`. Stage 9 review report remains historical and references prior blobs; remediation plan reconciles the delta.
+- **OW2-BLK-001/002:** USER_DECISION_PENDING; NOT_RELEVANT — separate matching-boundary and search-cap decisions.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate user-reported script evidence.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching oracle.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; constrains real/private assets, evidence truth, rights, training, transfer, redistribution, production, and permission claims; does not block synthetic schema remediation.
+- **Decision:** PROCEED_WITH_LIMITS for a plan-only Stage 1. No code modification or real-asset use.
