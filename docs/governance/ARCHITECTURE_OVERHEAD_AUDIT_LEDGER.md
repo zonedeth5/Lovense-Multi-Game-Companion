@@ -1630,3 +1630,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Trust boundary:** policy authenticity U; inventory authenticity U; inventory completeness U; subject binding U; trusted eligibility U unless content is F; authorization NOT_EVALUATED. N/A maps to effective U. No rights, evidence-truth, production, live-use, or operational authorization claim.
 - **Unresolved:** F3 remains externally blocked; Stage 9 adversarial review required. Runtime/production integration is not performed or implied.
 - **Architecture impact:** one isolated adapter module and one isolated test workflow; no dependencies, shared bridge, provider, device, or runtime path added.
+
+
+## ARCH-AUDIT-2026-12-16-OW2-STAGE8-EVIDENCE-ORDER-002
+
+- **Scope:** offline/synthetic v2 eligibility envelope; bounded digest canonicalization correction.
+- **Observed defect:** equivalent evidence-reference permutations produced different SHA-256 digests because evidence-reference arrays retained caller order. This contradicted the Stage 3 canonicalization invariant.
+- **Change:** canonical evidence serialization now sorts by evidence ID, source ID, source revision, observed-at timestamp, and status. The output's evidence association remains attached to its original atomic predicate.
+- **Verification:** regression test RED in CI run `49740395015`; GREEN in run `49740466462` (11/11 v2 tests); v2 py_compile passed. Source blob `e429d71712771530e859d94ac63480632eeadcea`; tests blob `0a91408455b81850e70069688ed517ac4dcef931`.
+- **Complexity:** sorting adds O(R log R) work for R evidence references in the canonical digest path. Runtime/latency/memory overhead NOT_MEASURED; no benchmark performed.
+- **Architecture impact:** no dependency, service, network, provider, bridge, device, or product-runtime path added. v1 source/tests remain unchanged by exact blob comparison.
+- **Evidence class:** OBSERVATION (CI test output) + DERIVATION (sorting complexity) + STATIC_REVIEW. No empirical/live-game inference.
+- **Disposition:** NO_NEW_SCIENTIFIC_CLAIM; no process adaptation. Stage 8 acceptance remains open pending v1 regression and full acceptance audit.
