@@ -482,3 +482,12 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Assumptions/open issue:** the eventual language must support a non-forgeable proof construction path, and the adapter must obtain an authoritative current revocation/evidence view. If this requires a network hop or duplicated cache, compare against sealed immutable variants before implementation.
 - **Falsifiers:** proof forgery/reuse across purposes or records; stale proof accepted after revocation; audit record reaches model adapter without admission; target-only changes inference projection; extra runtime hop/copy without measurable justification.
 - **Status:** UNPROMOTED. ADAPT-OW2-028 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### CANONICAL-FEATURE-IO-001 — Stage 9 persistence audit disposition
+
+- **Origin:** Run 2 / Global Cycle 108 / Overwatch Module Cycle 107 / Turn 1.
+- **New claim:** NO_NEW_CLAIM.
+- **Review scope:** Exact branch persistence of Stage 8 artifacts; queue/handoff/checklist/ledger consistency; recursive structural checklist integrity. No external literature or empirical search was conducted because this turn assessed no new scientific claim.
+- **Existing claim/adaptation:** OW2-KNOW-023 remains bounded-design certified but UNPROMOTED. ADAPT-OW2-028 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Evidence:** Exact GitHub fetchback of Stage 8 artifact and ledgers plus static structural checklist audit. No semantic or empirical feature acceptance inferred.
+- **Status:** Stage 9 persistence audit complete; current nine-stage design/persistence run closed. Production schema/adapter remains unimplemented and separately gated.
