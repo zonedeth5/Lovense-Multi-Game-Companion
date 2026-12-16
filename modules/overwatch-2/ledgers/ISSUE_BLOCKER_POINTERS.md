@@ -890,3 +890,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Permitted scope:** static contract/acceptance synthesis for the one offline synthetic replay comparator feature; no implementation, test edits, CI/workflow changes, production/live inference, or rights/truth claim.
 - **Execution gate:** Stage 4 runner blocker remains; no authorized runner or matching workflow established. Preserve NOT_RUN for tests/compile/CLI/CI/benchmark/runtime.
 - **Reviewed before substantive synthesis:** YES.
+
+
+### Stage 6 outcome — TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1; Stage 6 of 9.
+- **Preflight:** PROCEED_WITH_LIMITS; Stage 6 receipt above. BLK-005 remains an execution blocker; BLK-006 remains an external gate for real/private/rights/truth/training/production/live claims.
+- **Synthesis:** strict JSON-safe validation is part of the comparator public contract and eventual acceptance. Implement as a separate bounded hardening child, but treat it as prerequisite for public Python API acceptance; do not mix it into the metamorphic-test patch.
+- **P0 tests:** MR-2 reversal; exact MR-4 changed snapshots; valid sequence mutation; non-empty MR-1. Keep outer-array permutation. Defer MR-3 pending demonstrated incremental detection.
+- **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE6-CONTRACT-SCOPE-SYNTHESIS-2026-12-16.md; commit 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374; fetched-back blob 3fd46f351c218a224b9df528d4e2da1690e1fe2e.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW only. No dynamic reproduction, tests, compile, CLI, CI, benchmark, or runtime.
+- **No acceptance mutation:** source/test/schema/dependency/workflow/checklist unchanged; no promotion. OW2-KNOW-032 remains UNPROMOTED / NOT_TESTED; ADAPT-OW2-035 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Next:** Stage 7 claim certification; execution and safety gates remain unchanged.
