@@ -733,3 +733,17 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - The existing registry row summary says “Remediate Stage 9 findings F1–F6,” while the current remediation child and latest Stage 9 v2 review/handoff address F7–F9. This description is stale; the pointer ID and required blocker list remain the existing canonical identifiers.
 - For the current bounded F7 task, the read targets used were the current constitution, atomic map, module governance/instructions, queue, checklist, handoff, blocker register, Stage 2/Stage 3 reports, and exact current adapter/tests.
 - Disposition: append-only discrepancy note; no blocker status changed and no pointer ID repurposed. A successor pointer row or formal mapping should be created only if the task scope is split or the user authorizes registry restructuring.
+
+
+## Preflight receipt — TASK-OW2-SRC-005-REMEDIATION-001 / Run 5 Stage 6
+
+- Pointer: OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 (existing canonical pointer; stale descriptive text remains documented above).
+- Branch: community-development; exact current branch head not exposed by the file-fetch operation. Current source/test blobs checked: c71dc36ed431f707ed11b880d68f2739fe856cc7 / 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- OW2-BLK-001 — RESOLVED; NOT_RELEVANT to F7 design synthesis.
+- OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT to F7 design synthesis.
+- OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT to static design comparison.
+- OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED for separate matching-oracle execution; NOT_RELEVANT to this F7 synthesis.
+- OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; CONSTRAINS any real-data, rights, annotation-truth, production, or live-use claims; none made.
+- Evidence freshness: current blocker register blob 39c2c83a9f70bf27fb49957ed037859b07dd066c; pointer registry blob 51d08cd1ea7b71541ba4dd12cb35577e6fedff2f.
+- Decision: PROCEED_WITH_LIMITS for offline/documentary synthesis only. No blocker status changed. Reviewed before synthesis.
