@@ -52,6 +52,10 @@ def _timestamp(value, field):
         raise ValueError(
             f"{field} must use YYYY-MM-DDTHH:MM:SS[.ffffff](Z|±HH:MM)"
         )
+    # RFC 3339 uses -00:00 to mean the local offset is unknown, not UTC.
+    # Reject it because canonical UTC normalization would erase that distinction.
+    if value.endswith("-00:00"):
+        raise ValueError(f"{field} cannot use the unknown local offset -00:00")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
