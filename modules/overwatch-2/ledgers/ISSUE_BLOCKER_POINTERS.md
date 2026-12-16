@@ -802,3 +802,22 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Exact evidence:** RED test commit `4482159b464066bed903bb1730bc8f1d44eb9223`; GREEN source commit `6cb7aa10b996e5c2f2512a9578154b6f6066bf66`; source blob `19edcf3d1223b8cde51936e0d24ad2989327388f`; test blob `78e2265e3853aad843e2122ab6f3469554589989`; Actions GREEN runs `49793794133` and `49793794035`.
 - **Decision:** PROCEED_WITH_LIMITS for Stage 9 documentary reconciliation and recursive checklist audit. No source/test mutation in Stage 9; F8/F9 and all live/real-data operations remain excluded.
 - **Read receipts:** constitution `30997c74d967e44928452b6bff6d5010cd786617`; Atomic Read Map `396e6f9b7ff7964eac54d8db387843f285ed03ca`; Shared Agent Knowledge `3d6166ea8d5f0af720af4186f7b4e3e2e6d824e0`; foundational instructions `5717a88e13def88ae8267c54ddc81fc9c8e9ed00`; module governance `3644d8a5780838f58139512e09662043c1ee7ff8`; module instructions `18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7`.
+
+
+### Preflight receipt — TASK-OW2-TEST-002-REPLAY-DIFF-001 / Run 6 Global Cycle 166 Stage 1
+
+- **Issue/task:** TASK-OW2-TEST-002-REPLAY-DIFF-001; one feature only: deterministic comparison of two normalized synthetic Overwatch replay-envelope sets.
+- **Pointer:** OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001 (existing exact mapping; scope unchanged).
+- **Branch head reviewed:** fe17e11f223d8c3fd0cc23349838f8fb3dd20b7c on community-development; blocker register, queue, checklist, handoff, replay README/source/tests and current root footer fetched at this revision.
+- **Blockers reviewed:**
+  - OW2-BLK-001 — RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT (MatchingGraphInputBoundary plan, separate feature).
+  - OW2-BLK-002 — USER_DECISION_PENDING; NOT_RELEVANT (6x6 matching-search cap; no matching search in replay diff).
+  - OW2-BLK-003 — RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT (dataset/temporal prerequisite lineage).
+  - OW2-BLK-004 — EVIDENCE_PENDING; NOT_RELEVANT (unrelated user-reported read-only script evidence).
+  - OW2-BLK-005 — NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT (matching-oracle execution; this task uses only synthetic replay envelopes and its own test suite).
+  - OW2-BLK-006 — EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to this offline synthetic comparator; continues to CONSTRAIN all real/private assets, rights, annotation truth, training, empirical transfer, production, and live-use claims. No such claims are made.
+- **Task dependency review:** replay fixture producer and lifecycle reducer are already present as local synthetic utilities; no shared core bridge or live provider dependency is needed. Existing replay-diff implementation and 12 focused tests are present; combined replay/lifecycle regression remains NOT_RUN per current handoff.
+- **Decision:** PROCEED_WITH_LIMITS for repository-local synthetic replay comparison and deterministic regression tests only.
+- **Permitted scope:** one feature, `OW2-TEST-003.a` / TASK-OW2-TEST-002-REPLAY-DIFF-001; verify focused + replay + lifecycle suite and exact committed files; make no source edit unless a valid failing regression is observed and the later stage permits tests-first repair.
+- **Prohibited:** live game/provider/account/network/process access, private/real assets, training, bridge/device/actuation, policy/rights inference, empirical or production claims, F8/F9 changes, and unrelated module work.
+- **Reviewed before substantive work:** YES; Stage 1 only. No tests or implementation executed in this stage.
