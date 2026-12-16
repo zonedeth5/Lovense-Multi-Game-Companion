@@ -1010,8 +1010,8 @@ Pair-level acceptance is conjunctive:
 - Files exact-fetchback verified. No assets accessed, downloaded, processed, or adjudicated. No CI/full repository suite, production integration, live game/provider/account, bridge, or device test.
 - Next: Stage 5 adversarial review. Rights UNKNOWN / UNREVIEWED_RESEARCH_ONLY; no permission inferred.
 
-- [ ] OW2-SRC-005 Stage 7 — Harden the pure synthetic eligibility primitive and clarify non-authorization semantics. **Stage status:** DONE_LOCALLY / SYNTHETICALLY_CHECKED. Evidence: `research/OW2-SRC-005-STAGE7-PRIMITIVE-HARDENING-2026-12-16.md`; 12/12 local unit tests pass; 2,187 truth-table combinations retained. Parent OW2-SRC-005 remains open.
-- [ ] OW2-SRC-005 Stage 8 — Add typed synthetic envelope bound to asset revision, purpose, component inventory, evidence references, policy/schema version, and evidence-backed NOT_APPLICABLE. **Next.**
+- [x] OW2-SRC-005 Stage 7 — Harden the pure synthetic eligibility primitive and certify OW2-KNOW-025 for synthetic-logic scope only. **Stage status:** COMPLETE / CERTIFIED_FOR_SYNTHETIC_SCOPE / UNPROMOTED. Evidence: Stage 7 primitive-hardening and claim-certification reports; exact primitive/test blob checks; 12/12 tests; 2,187 combinations; py_compile pass. Parent OW2-SRC-005 remains open.
+- [x] OW2-SRC-005 Stage 8 — Add typed synthetic envelope bound to asset revision, purpose, component inventory, evidence references, policy/schema version, and evidence-backed NOT_APPLICABLE. **Stage status:** DONE_LOCALLY / SYNTHETICALLY_CHECKED; Stage 9 adversarial review pending. Evidence: `research/OW2-SRC-005-STAGE8-TYPED-ENVELOPE-2026-12-16.md`; 27/27 isolated tests; py_compile pass. Parent acceptance remains open.
 
 
 ## Run 2 / Global Cycle 114 / Overwatch Module Cycle 113 / Turn 1 — checklist reconciliation note
@@ -1031,3 +1031,10 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural audit only. No semantic completion or test/feature validation inferred.
 - **Known status inconsistency:** canonical Stage 8 artifacts/report and handoff say Stage 8 COMPLETE / Stage 9 NEXT; active checklist Stage 8 row remains unchecked and labels it next. This is explicitly unresolved and is not silently repaired by this audit.
 - **Next:** reconcile active checklist/queue with canonical Stage 8 evidence; then Stage 9 adversarial review of the canonical adapter only. Duplicate candidate remains NOT_CANONICAL / NOT_INTEGRATED.
+
+## Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1 — Stage 8 checklist reconciliation
+
+- Reconciled Stage 7 and Stage 8 checkbox states to their canonical implementation and certification artifacts.
+- Stage 8 is complete for isolated synthetic implementation and verification only; Stage 9 adversarial review remains open.
+- The duplicate Stage 8 candidate files remain NOT_CANONICAL / NOT_INTEGRATED; canonical adapter paths are unchanged.
+- Parent TASK-OW2-SRC-005 remains OPEN. No rights, real-asset eligibility, or operational authorization is inferred.
