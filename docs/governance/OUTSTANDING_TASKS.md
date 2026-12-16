@@ -2298,3 +2298,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Result:** Stage 2 research complete. Proposed metamorphic relations: identity, direction reversal, shared-disjoint extension, and field-mutation sensitivity. Paper limitations and relation-specific sensitivity recorded; no efficacy transfer.
 - **No product changes:** no source/test/schema/dependency/checklist change; no fresh tests, compile, CI, or benchmark in this stage. Historical 12/12 focused tests remain historical only.
 - **Next:** Stage 3 formal decomposition of relations, preconditions, expected transformations, counterexamples and falsifiers; no implementation/test edits until formal plan is complete.
+
+
+### TASK-OW2-TEST-002-REPLAY-DIFF-001 — Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1 — Stage 3 formalization progress
+
+- **Status:** CLAIMED / STAGE_3_COMPLETE_WITH_LIMITS / STAGE_4_NEXT.
+- **Stage 3 artifact:** `modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md`; commit `6fe1746770496d586820ec03975dc968141ad559`; blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
+- **Formal result:** MR-1 identity; MR-2 direction reversal; MR-3 shared-disjoint extension; MR-4 single-field mutation sensitivity. Preconditions, exact output transformations, counterexamples/falsifiers, and existing-test overlap are specified against the current comparator implementation.
+- **Current code contract:** full-record equality is sorted-key compact JSON; IDs must be unique per input; empty arrays are valid; results are sorted by event ID. The comparator does not enforce sequence monotonicity or sort by semantic `sequence`; valid sequence changes are ordinary record changes.
+- **Claim/adaptation:** OW2-KNOW-031 is a bounded DEFINITION + DERIVATION + STATIC_REVIEW claim, UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **No implementation or verification:** no source/test/schema/dependency/checklist acceptance changes; no tests, compile, CI, benchmark, or runtime executed. Historical 12/12 focused tests are not fresh evidence.
+- **Next:** Stage 4 test-only execution plan and runner/CI feasibility review. Keep source/test mutation gated on a later explicit stage authorization and an executable exact-revision verification path.
