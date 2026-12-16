@@ -1189,3 +1189,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. This does not imply semantic task acceptance or empirical validation.
 - **Current task:** TASK-OW2-TEST-001-REPLAY-002 is DONE_LOCALLY; 13 lifecycle + 9 replay tests passed; py_compile exit 0; exact implementation/test blobs match local inputs. Full repository CI NOT_RUN.
 - **Next:** TASK-OW2-TEST-001-REPLAY-003 — deterministic read-only session-context snapshot API; issue pointer/blocker preflight before implementation.
+
+### Run 3 / Global Cycle 121 / Overwatch Module Cycle 120 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 5
+
+- **Stage:** 5 of 9 — adversarial review; REVIEW_COMPLETE / ACCEPTANCE_NOT_PASSED.
+- **Artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; blob `d526d6bf4a9988dacc38b628204e55186f487b69`.
+- **Findings:** F1/F2/F3 remain OPEN; F4/F5 structural checks pass on current adapter; F6 targeted mutation test is non-vacuous and passes.
+- **Supplemental model:** 18/18 tests and compile pass in Actions run 49735253610; model is noncanonical and does not certify the adapter or trust authority.
+- **Process deviation:** supplemental reference model and workflow were committed before the Stage 5 shared-read receipt/preflight; recorded explicitly in governance artifacts. No canonical adapter changes.
+- **Disposition:** TASK-OW2-SRC-005-REMEDIATION-001 remains IN_PROGRESS; parent TASK-OW2-SRC-005 OPEN; OW2-KNOW-025 UNPROMOTED; ADAPT-OW2-030 NOT_PROMOTED.
+- **Next:** Stage 6 dialectic synthesis; no implementation.
