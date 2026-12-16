@@ -1,0 +1,34 @@
+name: OW2 match lifecycle tests
+
+on:
+  push:
+    branches:
+      - community-development
+      - ow2/match-session-lifecycle
+    paths:
+      - "modules/overwatch-2/features/**"
+      - ".github/workflows/ow2-match-session-lifecycle-tests.yml"
+  pull_request:
+    paths:
+      - "modules/overwatch-2/features/**"
+      - ".github/workflows/ow2-match-session-lifecycle-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  match-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline synthetic lifecycle tests
+        working-directory: modules/overwatch-2
+        env:
+          PYTHONPATH: features
+        run: python -m unittest discover -s features/tests -v
+      - name: Compile lifecycle source and tests
+        working-directory: modules/overwatch-2
+        run: python -m py_compile features/session_lifecycle.py features/tests/test_session_lifecycle.py
