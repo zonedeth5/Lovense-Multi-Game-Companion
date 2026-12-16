@@ -666,3 +666,10 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence:** STATIC_REVIEW + DEFINITION/DERIVATION only; prior Stage8 CI remains inherited OBSERVATION, not rerun. No new test, benchmark, live data, rights evidence, or empirical result.
 - **Claim state:** OW2-KNOW-025 remains UNPROMOTED; ADAPT-OW2-030 remains PARTIALLY_IMPLEMENTED / NOT_PROMOTED; ADAPT-OW2-031 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Falsifier/review trigger:** A user-selected alternate status/timestamp contract or test demonstrating a contrary v2 behavior requires revising the proposed design before implementation.
+
+### Run 4 / Global Cycle 135 / Overwatch Module Cycle 134 / Turn 1 — NO_NEW_CLAIM
+- **Scope:** Adversarial static review of the current v2 source/tests and Stage 2 report. No external source or literature search; the defects concern local canonical serialization semantics.
+- **Findings:** F10 returned nested evidence-reference order is not canonical; F11 digest sorting uses source timestamp spelling before UTC normalization. A minimal independent ordering reproduction supports F11; no repository tests were executed in this review.
+- **Evidence class:** STATIC_REVIEW + DERIVATION. Stage 2 targeted CI run 49744156353 is inherited external OBSERVATION, independently confirmed COMPLETED / SUCCESS through workflow metadata; its full raw green stdout was unavailable.
+- **Claim state:** NO_NEW_SCIENTIFIC_CLAIM; OW2-KNOW-025 remains UNPROMOTED; no adaptation promoted.
+- **Falsifier:** Add regression fixtures with reversed nested refs and tied identity fields/equal instants represented by different offsets; if returned records and digest remain invariant, close the corresponding finding.
