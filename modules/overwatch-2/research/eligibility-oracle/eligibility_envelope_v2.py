@@ -102,7 +102,7 @@ class PredicateInput:
             refs = tuple(self.evidence_references)
         except TypeError as exc:
             raise ValueError("evidence_references must be a sequence") from exc
-        if any(not isinstance(ref, EvidenceReference) for ref in refs):
+        if any(type(ref) is not EvidenceReference for ref in refs):
             raise ValueError("every evidence reference must be an EvidenceReference")
         object.__setattr__(self, "evidence_references", refs)
         if self.applicability == "NOT_APPLICABLE":
@@ -128,7 +128,7 @@ class ComponentInput:
             values = tuple(self.predicates)
         except TypeError as exc:
             raise ValueError("predicates must be a sequence") from exc
-        if any(not isinstance(item, PredicateInput) for item in values):
+        if any(type(item) is not PredicateInput for item in values):
             raise ValueError("component predicates must be PredicateInput records")
         object.__setattr__(self, "predicates", values)
 
@@ -155,9 +155,9 @@ class EnvelopeRequest:
             except TypeError as exc:
                 raise ValueError(f"{field} must be a sequence") from exc
             object.__setattr__(self, field, values)
-        if any(not isinstance(p, PredicateInput) for p in self.global_predicates):
+        if any(type(p) is not PredicateInput for p in self.global_predicates):
             raise ValueError("global_predicates must contain PredicateInput records")
-        if any(not isinstance(c, ComponentInput) for c in self.components):
+        if any(type(c) is not ComponentInput for c in self.components):
             raise ValueError("components must contain ComponentInput records")
 
 
