@@ -1836,3 +1836,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **New findings:** F10 nested returned evidence-reference tuples preserve caller order; F11 digest evidence-reference sorting uses raw timestamp strings before UTC normalization.
 - **Artifacts:** Stage 3 review blob `57eda4e19f503fb506a3b0ecec28246fae955971`; design record blob `50b0ee7ba2ce1120231c250b1564316986b600e6`.
 - **Next:** user approves the design record (including F10/F11); then write and seek approval for a tests-first plan. Preserve v1 byte-identically, keep trust gates U and authorization NOT_EVALUATED.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 136 / Overwatch Module Cycle 135 / Turn 2 — Stage 4 closure
+
+- **Status:** STAGE_4_COMPLETE; TARGETED_CI_GREEN; PARENT_TASK_OPEN.
+- **Canonical report:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-TIMESTAMP-EVIDENCE-CLOSURE-2026-12-16.md`, blob `6529f356d7009e8cba52ba531106352eb3150e8a`.
+- **Verification:** targeted workflow `49746523657` COMPLETED / SUCCESS; 40 v1 tests, 26 v2 tests, v1/v2 compile step. Exact v2 blobs: source `046a706912767f5bad628d751d6f1f08fc87404f`, tests `961566e372d007b77b8ffc5ec7dc0366cb52db8f`. Four v1 source/test blobs remain unchanged.
+- **Reconciliation:** Stage 4 closure was persisted by concurrent same-module work; this turn verified the report, source/test fetchback, and green job logs and avoided duplicate edits.
+- **Limits:** F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; synthetic/offline only; no live or production inference.
+- **Next:** Stage 5 serialization/reconstruction, cross-version digest reproducibility, and schema-invariant review.
