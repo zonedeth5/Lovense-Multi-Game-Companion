@@ -732,3 +732,11 @@ Every candidate receives a stable ID and records:
 - **Evidence:** research report `modules/overwatch-2/research/OW2-IMPLEMENTATION-SCAN-2026-12-16.md`; sources OW2-SRC-076..079.
 - **Candidate PI-2026-12-16-OW2-010:** unchanged PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** search time, fork setup cost, implementation effort, dependency/maintenance cost, defect recurrence, context savings, and runtime/performance deltas NOT_MEASURED.
+
+
+### Run 6 / Global Cycle 157 / Overwatch Module Cycle 156 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The exact-commit RED→source-correction sequence follows existing TDD requirements; one instance does not demonstrate reusable workflow improvement.
+- **Evidence:** RED runs 49785459950/49785459954; fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; exact source fetchback verified; GREEN not yet run.
+- **Existing candidate PI-2026-12-16-OW2-010:** remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** workflow latency, review time, duplicate-write rate, defect recurrence, CI resource use, and context/compute savings NOT_MEASURED.
