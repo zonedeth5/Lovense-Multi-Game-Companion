@@ -497,3 +497,16 @@ No adaptation records created by this file initialization. Existing research cla
 - **Enforcement options:** Distinct types/APIs, validated constructors, immutable wrappers, capability gates, or equivalent mechanisms. A mutable boolean alone is insufficient. Select the simplest enforceable design for the actual language/schema.
 - **Acceptance additions:** Audit-to-model escape tests; invalidation/revocation tests; separate train/eval gates; audit-path noninterference; evidence-backed grants/revocations; verify no mandatory runtime middleware is introduced.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+## ADAPT-OW2-028 — Stage 8 architecture adaptation refinement
+
+- **Origin:** Run 2 / Global Cycle 107 / Overwatch Module Cycle 106 / Turn 1; CANONICAL-FEATURE-IO-001 Stage 8.
+- **Source claim:** OW2-KNOW-023 (certified for bounded design use after Stage 7 narrowing; unpromoted).
+- **Representative target:** one immutable canonical feature audit record and its existing algorithm-adapter boundary.
+- **Preferred design candidate:** boundary-local admission operation returns a lightweight purpose-bound proof/view, bound to record digest, purpose, policy/schema version, evidence references, and eligibility revision. Adapter accepts the record reference plus proof for exactly one purpose: feature/inference, training, or evaluation.
+- **Revocation:** append-only grant/revocation transition history; adapter compares proof revision against authoritative current revocation/evidence state on each use. Stale proofs reject and require fresh admission. Current-state source/ownership remains an implementation decision; stale caller snapshots are insufficient.
+- **Architecture minimization:** one canonical record remains authoritative; no mandatory five-state linear chain, duplicated full record, middleware hop, or new runtime service. Audit/display is read-only. Distinct immutable variants remain an acceptable alternative if simpler and equally enforceable in the eventual language.
+- **Acceptance:** audit-to-model rejection; purpose/record digest binding; incomplete dependency and invalid target/split rejection; target noninterference; audit-path noninterference; evidence-backed grants and revocations; stale-proof rejection; pinned serialization; no unjustified copy/hop.
+- **Risks/falsifiers:** proof forgery/reuse, stale revocation view, weak constructor visibility, adapter bypass, target leakage, or current revocation lookup requiring a network hop/cache that erases the simplicity advantage.
+- **Evidence:** DERIVATION + DESIGN_SYNTHESIS; repository static review only. No implementation, tests, CI, runtime measurements, or empirical validation.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No production authorization created.
