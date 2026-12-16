@@ -2222,3 +2222,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Checklist:** no checkbox toggled; existing structural audit remains 75 rows, 23 checked, 52 open, 0 missing/duplicate/orphan IDs (PASS_WITH_OPEN_WORK).
 - **Claim accounting:** NO_NEW_SCIENTIFIC_CLAIM; no promotion. The report is implementation verification, not a new scientific claim.
 - **Next bounded action:** Run 5 / Global Cycle 148 / Overwatch Module Cycle 147 / Turn 1 — Stage 5 adversarial review of the current F7 implementation and regression sufficiency, keeping F8/F9 separate.
+
+
+## Run 5 / Global Cycle 149 / Overwatch Module Cycle 148 / Turn 1 — Stage 5 F7 adversarial review
+
+- Owner: ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not Checklist Worker 01/02/03. User-authorized transfer remains limited to remediation child TASK-OW2-SRC-005-REMEDIATION-001.
+- Opening compliance: Constitution v1.3 unchanged; Atomic Read Map and Shared Agent Knowledge read; module governance/instructions, queue, issue pointer, blocker register, promotion register, handoff, checklist, source/test and Stage 4 report inspected. Manual sign-in SIGNIN-2026-12-16-OW2-MANUAL-RUN5-C149-T1-001 recorded against starting branch head c07fd951b32930c2b32ebf5dd3cdb2ada68b02c1.
+- Issue blocker preflight: OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001 resolved. Pointer-description discrepancy remains documented (legacy F1–F6 summary versus current F7–F9 remediation child). BLK-006 remains an external gate for real/private assets, truth, rights, production and live claims; it does not block this static synthetic-only review. No blocker status changed. Decision: PROCEED_WITH_LIMITS.
+- Exact revisions: source modules/overwatch-2/research/eligibility-oracle/eligibility_envelope_v2.py blob c71dc36ed431f707ed11b880d68f2739fe856cc7; tests modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope_v2.py blob 57ebf72a5976c37596e9888ceb4dcac2519be377.
+- Adversarial finding: returned-record key fields appear covered by exact built-in-string validation for ordinary dataclass instances. A residual evidence sort key remains: _evidence_sort_key includes EvidenceReference.status, but EvidenceReference.__post_init__ still checks it with isinstance(status, str) and allowed-set membership. A comparison-overriding str subclass with allowed equality/hash semantics can therefore enter the evidence sort. The existing regression tests component_id only and does not cover status.
+- Evidence: STATIC_REVIEW + DERIVATION; no exploit script, repository test, compile, CI, benchmark, or runtime executed this turn. Stage 4 CI evidence remains bounded to its existing 40 v1 + 38 v2 suite and combined 50-test workflow; it does not cover the newly identified status-field path.
+- Report: research/OW2-SRC-005-REMEDIATION-STAGE5-F7-ADVERSARIAL-REVIEW-2026-12-16.md; created in commit c9c85b720495295606a61287d352594b755023b4.
+- Claim/adaptation: OW2-KNOW-027 and ADAPT-OW2-032 appended. Proposed correction: exact built-in-string validation for status and a focused constructor-level regression. No source/test changes; no promotion.
+- Architecture: one missing boundary check on an existing sort-key field; no new component/dependency indicated. Runtime/memory/CPU/I/O/latency NOT_MEASURED.
+- Checklist: no acceptance checkbox changed; recursive structural audit result recorded below after full tree review.
+- Safety and limits: offline/documentary only. No live game/provider/account/network/bridge/device/actuation or private assets. Rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED; F8/F9 untouched.
+- Next bounded action: Stage 6 dialectic synthesis of exact-type validation versus explicit canonicalization for status, including compatibility and falsifiers. Implementation remains pending the appropriate stage and tests-first gate.
