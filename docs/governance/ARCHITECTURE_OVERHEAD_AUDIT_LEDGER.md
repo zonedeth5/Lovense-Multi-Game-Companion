@@ -2042,3 +2042,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured:** none. Runtime latency, CPU, memory, allocation, I/O, package size, and test-maintenance cost remain NOT_MEASURED. Historical test counts are not performance measurements.
 - **Disposition:** NO_ARCHITECTURE_CHANGE; ADAPT-OW2-035 remains PROPOSED pending Stage 3 formal relation definitions and later test-first approval. No source/test changes in Stage 2.
 - **Next:** Stage 3 formal decomposition; measure test-suite cost only if tests are subsequently implemented and executed.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-C167-T1-STAGE3 — replay-diff formal specification
+
+- **Pipeline reviewed:** synthetic fixture JSON → replay validation/normalization → LOCAL_SIMULATION/OFFLINE_ONLY envelopes → event-ID indexed comparator; lifecycle reducer remains an independent adjacent regression path.
+- **Finding:** Stage 3 formalized four relations at the existing pure comparator boundary. No runtime component, dependency, process, middleware, copy/snapshot layer, queue, provider, bridge, or device path was added.
+- **Static cost assessment:** candidate tests require paired input construction and output comparisons only. Direction reversal reuses existing outputs with a second comparator call; identity and shared extension each require a small synthetic fixture; field mutation reuses a fixture with one valid field change. These are static estimates, not measured runtime/test cost.
+- **Measured:** none. No tests or benchmark were executed. Runtime latency, CPU, memory, allocation, I/O, package size, and test-maintenance cost remain NOT_MEASURED.
+- **Disposition:** NO_ARCHITECTURE_CHANGE. ADAPT-OW2-035 remains proposed; no efficiency or fault-detection improvement is claimed. No source/test changes.
+- **Next:** Stage 4 test-only execution plan and runner/CI feasibility review; measure only if a later authorized test execution is actually available.
