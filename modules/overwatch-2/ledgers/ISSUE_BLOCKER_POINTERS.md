@@ -670,3 +670,17 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; NOT_RELEVANT to offline synthetic plan approval; remains a hard gate for real/private assets, rights, annotation truth, empirical transfer, production, and live use.
 - **Decision:** PROCEED_WITH_LIMITS for recording the explicit user decision and closing OW2-BLK-001 only. No code/test changes, no test/compile/CI/benchmark, no promotion.
 - **Reviewed before disposition:** YES. One bounded blocker processed; promotion candidate not assessed.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 processing receipt
+
+- **Processing pointer:** OW2-PTR-GOV-009; blocker-specific work pointer OW2-PTR-MATCHING-BOUNDARY.
+- **Selected blocker:** OW2-BLK-001 only. No promotion candidate processed.
+- **Exact plan identity:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8` fetched and matched.
+- **Scope:** explicit user approval of corrected implementation plan for isolated synthetic matching-objective oracle; production evaluator excluded.
+- **Owner:** user owns approval/revision decision; coding agent owns recordkeeping and enforcement of the no-implementation gate.
+- **Evidence status:** design approval exists, but exact corrected plan approval does not. Latest user instruction approved blocker processing only.
+- **Disposition:** USER_DECISION_PENDING; NOT_RESOLVED. No status change.
+- **BLK-002:** separate 6×6 cap decision remains open; not processed here.
+- **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`.
+- **Safety:** documentation-only; no implementation, tests, compile, CI, benchmark, live/provider/account/network/bridge/device/actuation, or private assets.
