@@ -1123,3 +1123,14 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No checkbox states were changed; semantic feature acceptance and empirical validation are not inferred.
 - **Stage 2 reconciliation:** Source-register rows OW2-SRC-070..075 and the SLSA v1.2 correction are documented outside the active checkbox tree. TASK-OW2-SRC-005-REMEDIATION-001 remains IN_PROGRESS; parent TASK-OW2-SRC-005 remains OPEN.
 - **Next:** Stage 3 of 9 — mathematical decomposition of policy/inventory binding, completeness, atomic global/component predicates, and deterministic result aggregation.
+
+
+## Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 — TASK-OW2-SRC-005-REMEDIATION-001 Stage 3
+
+- **Stage:** 3 of 9 — mathematical decomposition; COMPLETE for formal design only.
+- **Artifact:** `research/OW2-SRC-005-REMEDIATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; blob `1ba3871c38f8cf2a9d7b5b323b2fe8baeb5eee20`.
+- **Contract:** five global predicate types plus two per-component predicate types; total atomic domain instances = 5 + 2m for m inventoried components. Result must preserve exact atomic records and predicate-to-evidence links and allow aggregate recomputation.
+- **Trust boundary:** policy authenticity, inventory authenticity, inventory completeness, subject binding, evidence truth/freshness, and authorization remain separate. Host trust owner and authoritative inventory producer are NOT_IDENTIFIED; F3 remains externally blocked.
+- **Evidence:** DEFINITION + DERIVATION; no tests, implementation, assets, or live operations in this stage.
+- **Status:** F1/F2 specified but not implemented/verified; F4/F5 exact-blob verification pending; F6 test replacement pending; parent TASK-OW2-SRC-005 remains OPEN.
+- **Next:** Stage 4 synthetic verification only; no real assets or product integration.
