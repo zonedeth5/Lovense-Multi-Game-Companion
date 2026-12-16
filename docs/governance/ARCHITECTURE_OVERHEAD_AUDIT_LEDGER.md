@@ -1387,3 +1387,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime, memory, latency, benchmark, or developer-time measurement.
 - **Evidence:** EXTERNAL + DERIVATION; public terms, policy, project cards, and repository README/LICENSE inspection. No data or binaries downloaded.
 - **Next:** Stage 3 mathematical decomposition of the rights/eligibility predicate; preserve multi-valued UNKNOWN and do not authorize use.
+
+
+### OW2-OVERHEAD-2026-12-16-C110-T1 — TASK-OW2-SRC-005 Stage 3
+- **Scope:** static rights/eligibility reasoning only; no production runtime path changed.
+- **Measured:** NOT_MEASURED (runtime, memory, latency, storage, developer time).
+- **Static inference:** three-valued predicate evaluation adds decision/audit metadata but avoids collapsing UNKNOWN into either affirmative permission or a false factual assertion. Component/purpose separation may increase record detail; its actual cost is unmeasured.
+- **Architecture change:** none; mathematical contract only.
+- **Evidence:** DEFINITION + DERIVATION; no code/tests/asset use.
+- **Next measurement:** Stage 4 oracle execution cost is synthetic computation only; do not interpret as production overhead.
