@@ -1930,3 +1930,16 @@ No design document or implementation plan created because the brainstorming appr
 
 ### Next bounded action
 User selects the remediation approach. After selection, write the short design doc, request approval, then prepare the tests-first implementation plan. No code edits before those gates.
+
+
+## Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 state extraction
+
+- **Active sign-in:** `SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE1-001`; complete read receipt appended and exact-fetchback verified.
+- **Governance:** Constitution v1.3, foundation v1.1, Atomic Read Map, module governance v1.0 and module instructions read. Existing sign-in was already OPEN on branch at turn start; continued that claim rather than opening a competing claim.
+- **Canonical review:** Stage 9 report F7/F8/F9 remains authoritative. Supplemental S9-001..004 findings retained as candidate tests/limitations, not new stage IDs.
+- **Code reconciliation:** v2 emits atomic records in caller order; digest sorts them. Evidence references are sorted in digest but remain caller-ordered in returned records. v2 permits REVOKED/UNKNOWN status on T/F inputs and does not compare evidence observed_at to evaluated_at. Timestamp strings are hashed as supplied. v1 typed adapter rejects future evidence timestamps and requires CURRENT evidence for T/F; v1 blobs remain protected.
+- **Proposed contract direction, not yet approved:** strict conservative v2.1 hardening: canonical-sort returned predicate records and their evidence references; require CURRENT labels for T/F support and map REVOKED/UNKNOWN support to U without asserting evidence truth; reject future-dated references; normalize timestamps to UTC for digest equivalence; bind explicit schema ID/version; add direct component malformed-inventory tests. Preserve v1; no maximum age; CURRENT is not proof of freshness/authenticity; all trust gates remain U; authorization NOT_EVALUATED.
+- **Alternatives:** (A) strict conservative v2 hardening (recommended); (B) retain status as display-only and exact timestamp spelling as significant (leaves the v1 regression and misleading revoked-support case); (C) create a separate v3/trust-service boundary (too broad and blocked by F3; not justified for this bounded synthetic task).
+- **Security boundary:** same-process Python monkeypatchability is documented as a deployment limitation; no code-level claim that the module is a sandbox. F3 remains EXTERNALLY_BLOCKED.
+- **Status:** Stage 1 preflight complete; approach selection pending. No design document, implementation plan, source/test edits, tests, or compilation in this turn. The next approval gate is approach selection, then design-document review, then plan approval before source edits.
+- **Next bounded action:** After user selects the approach, write the short remediation design document and request approval. No implementation before approval.
