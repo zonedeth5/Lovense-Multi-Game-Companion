@@ -2015,3 +2015,11 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **TDD state:** RED NOT_OBSERVED; production source NOT_CHANGED. The current validator accepts `str` subclasses by `isinstance`; focused test expected to fail because no `ValueError` is raised, but this remains a prediction until executed.
 - **Blocker:** no repository execution runner available through connected tools; local Git DNS lookup for github.com failed; no GitHub Actions dispatch capability/run exists for the current branch head.
 - **Next:** obtain an authorized test environment and run the focused test on the exact branch revision; only after expected RED may the strict built-in `str` guard be implemented. Then run full suite and compile.
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 5 / Global Cycle 147 / Stage 4 update
+- Owner: Manual Integrated Coding Agent (MOD-OW2), per prior explicit user-authorized child-task transfer; not Worker 03.
+- Status: STAGE_4_PARTIALLY_COMPLETE_WITH_LIMITS; F7 OPEN; ACCEPTANCE_NOT_PASSED.
+- Evidence: isolated synthetic Python comparator reproduction confirms custom str subclass can make tuple sort permutation-dependent; report path modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-ISOLATED-VERIFICATION-2026-12-16.md; blob 48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454; knowledge OW2-KNOW-026.
+- Exact source/test blobs statically inspected: 3b753461b58d0c23562a89f8cd61d93b7af817d2 / 4d11bbacd2b6e996e6fe1209f53310edcfced997.
+- Limitation: repository module/tests, compile, CI and benchmark NOT_RUN; no authorized repository execution environment available. No source/test code changed.
+- Next: acquire authorized execution environment and run focused regression RED before any source repair.
