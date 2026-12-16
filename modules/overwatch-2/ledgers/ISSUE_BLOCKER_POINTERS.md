@@ -834,3 +834,18 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Counterevidence:** Existing direct expected-output tests are feasible for the small comparator; metamorphic relations can preserve systematic faults; paper reports relation-specific blind spots, including off-by-one sensitivity limits; no effectiveness transfer is claimed.
 - **Scope:** no source/test/schema/dependency/checklist mutation; no real/private assets, game/provider/account/network, bridge/device, or actuation; OW2-BLK-006 remains active for rights/real-data/live gates; F8/F9 untouched.
 - **Next:** Stage 3 formal decomposition of candidate relations and preconditions; no code/tests until the test plan is explicit.
+
+
+### Stage 3 formalization receipt — OW2-PTR-TASK-OW2-TEST-002-REPLAY-DIFF-001
+
+- **Run / turn:** Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1; Stage 3 of 9.
+- **Opening HEAD:** `a805676bdaba3940b31d6638312e1a4e3535d673`; sign-in commit `8f3331089563eef53be850d8e0bd2caccad8509d`.
+- **Current scope:** TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one offline synthetic replay comparator feature.
+- **Exact implementation reviewed:** comparator `5ceee9033973ed8f0cb54c231999e13dea294d27`; focused tests `6658e19af610c31c38ab006488430dacaff17606`; producer `f404c31d2e98e988111107fb7ac2a6acb9d8ff80`; lifecycle reducer `caf3786e18a4286e9e63d41a751c6a169b2fb72e`; replay tests `326d7439bfd8e0e74a16b6dda47c8a9a42073d46`; lifecycle tests `b64988464cc8371ed756567a90be479306f77bf8`.
+- **Formal report:** `research/OW2-TEST-002-REPLAY-DIFF-STAGE3-FORMAL-DECOMPOSITION-2026-12-16.md`; creation commit `6fe1746770496d586820ec03975dc968141ad559`; blob `a760c37e47e639df870fe11cd5dbe69e529a669b`.
+- **Relations:** MR-1 identity; MR-2 direction reversal; MR-3 shared-disjoint extension; MR-4 single-field mutation sensitivity. Each has explicit preconditions, output transformation, and falsifiers. Existing array-order permutation test is retained and is not conflated with semantic `sequence` changes.
+- **Static contract note:** comparator compares full records using sorted-key compact JSON, indexes by unique event ID, sorts output by ID, accepts empty arrays, and does not enforce sequence monotonicity or sort by sequence. A valid sequence-field change must classify a shared ID as changed.
+- **Claim/adaptation:** OW2-KNOW-031 recorded as DEFINITION + DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED. ADAPT-OW2-035 remains PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Disposition:** STAGE3_FORMAL_SPEC_COMPLETE_WITH_LIMITS. No source/test/schema/dependency/checklist acceptance mutation; no test, compile, CI, benchmark, or runtime execution. Historical focused 12/12 is not fresh evidence.
+- **Next:** Stage 4 test-only execution plan and runner/CI feasibility review; no source/test edits unless a later stage explicitly permits them.
+- **Safety:** offline synthetic only; OW2-BLK-006 continues to constrain real/private assets, rights, evidence truth, training, production, and live-use claims. No F8/F9 or live activity.
