@@ -695,3 +695,14 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Audit:** earlier provisional pending disposition is retained as contemporaneous evidence; this addendum supersedes it after prior-context retrieval recovered the explicit approval.
 - **BLK-002:** separate blocker remains queued because performance evidence is still required; the 13,327 combinatorial count is not runtime evidence. Do not close BLK-002 here.
 - **Implementation:** plan approval established; implementation/tests/compile/CI not performed in this turn. No source changes.
+
+
+## Superseding disposition — Run 4 / Global Cycle 141 / OW2-BLK-001
+
+This entry supersedes the provisional USER_DECISION_PENDING receipt appended earlier in this same cycle. A subsequent retrieval of prior conversation context recovered the explicit user response “Yes” at 2026-12-16T08:39:40Z, directly approving the corrected MatchingGraphInputBoundary implementation plan, including the proposed 6×6 cap. Exact plan blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8 was fetched and matched.
+
+- OW2-BLK-001: RESOLVED — USER_APPROVAL_RECEIVED.
+- OW2-BLK-002: approval component is evidenced by the same user decision, but its separate dedicated processing and performance-evidence requirement remain open; not closed in this turn.
+- OW2-BLK-005: NOT_RUN_OR_NOT_RECORDED; committed-revision execution evidence remains required.
+- OW2-BLK-006: EXTERNAL_EVIDENCE_GATE; real-data, rights, truth, production, and live-use claims remain blocked.
+- No implementation, tests, compilation, CI, benchmark, or promotion performed. Preserve the earlier provisional receipt as history; this is the controlling correction.
