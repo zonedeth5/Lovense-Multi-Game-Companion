@@ -17,8 +17,8 @@
 ## Tier 2 — Implementation workstreams
 
 ### A. Result model and certificate policy
-- [ ] TLSC-002.1 Write tests first for result fields/statuses, certificate metadata, absent certificate, and strict policy acceptance.
-- [ ] TLSC-002.2 Test rejection of each non-empty SslPolicyErrors value.
+- [x] TLSC-002.1 Write tests first for result fields/statuses, certificate metadata, absent certificate, and strict policy acceptance.
+- [x] TLSC-002.2 Test rejection of each non-empty SslPolicyErrors value.
 - [ ] TLSC-002.3 Implement DiagnosticCore.ps1 result and certificate-summary functions; no permissive validation mode.
 - [ ] TLSC-002.4 Execute the exact PowerShell 5.1 offline test command and preserve raw output.
 
@@ -68,3 +68,12 @@ Before closing a future implementation slice, count every primary and child item
 - PowerShell offline tests: NOT_RUN. Production source: NOT_STARTED. Windows runtime and endpoint: NOT_RUN.
 - Checklist remains 26 primary items, 0 checked, 26 open. The matrix is design/test specification, not completion of TLSC-002.1 or any implementation item.
 - Governance sequencing note: Turn 33's adversarial review is retained as historical anticipatory work; ATOMIC_READ_MAP.md Stage 4 technical verification is completed in Turn 34, with Stage 5 adversarial review next.
+
+
+## Run 2 / Global Cycle 98 / Turn 35 — Test authoring record
+
+- Stage 5 adversarial review completed; report blob `9b91906e6762555524d54a56a863a2ac5e44bc52`.
+- TLSC-002.1 and TLSC-002.2: test cases authored in `tests/Test-DiagnosticCore.ps1`; fetched-back blob `2116153a673f216d6507bf48b3bd6b4df4977084`.
+- Assertions include all non-empty `SslPolicyErrors` combinations and certificate metadata formatting using an embedded synthetic certificate.
+- Test execution NOT_RUN: Windows PowerShell 5.1 unavailable in this environment. Source implementation remains NOT_STARTED.
+- Current checklist count: 2 checked, 24 open; this is authoring progress only, not test acceptance.
