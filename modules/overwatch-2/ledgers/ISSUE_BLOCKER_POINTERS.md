@@ -305,3 +305,22 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for one synthetic-only typed envelope and deterministic local tests.
 - **Constraints:** no real/private asset, media, model, annotation, provider, account, live game, network, Lovense bridge, device, or actuation; no legal or operational authorization conclusion.
 - **Reviewed before work:** YES.
+
+## Stage 7 pointer — TASK-OW2-SRC-005 claim certification
+
+| Pointer ID | Issue / work item | Required blocker IDs | Read targets | Default gate |
+|---|---|---|---|---|
+| OW2-PTR-TASK-OW2-SRC-005-STAGE7-CERT | TASK-OW2-SRC-005 Stage 7 — certify OW2-KNOW-025 for its bounded synthetic-logic scope | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; Stage 2–6 research artifacts; Stage 7 primitive source/tests/report; KNOWLEDGE_APPLICATION_LEDGER.md; current handoff | PROCEED_WITH_LIMITS for claim certification of synthetic logic only; no rights, real-asset eligibility, or operational authorization claim |
+
+### Preflight receipt — OW2-PTR-TASK-OW2-SRC-005-STAGE7-CERT
+
+- **Branch:** community-development; current blocker register, pointer registry, task queue, checklist, Stage 3–6 artifacts, Stage 7 primitive source/tests/report, and current handoff fetched before certification.
+- **OW2-BLK-001:** USER_DECISION_PENDING; NOT_RELEVANT — separate MatchingGraphInputBoundary plan.
+- **OW2-BLK-002:** USER_DECISION_PENDING; NOT_RELEVANT — separate matching-oracle search cap.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT — separate user-reported read-only script result.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT — separate matching-oracle execution evidence.
+- **OW2-BLK-006:** EXTERNAL_EVIDENCE_GATE; CONSTRAINS any real/private asset, annotation-truth, rights, training, redistribution, empirical-transfer, production, and permission claim. It does not block certification of the synthetic truth-table implementation.
+- **Decision:** PROCEED_WITH_LIMITS for one bounded claim-certification record.
+- **Constraints:** no asset acquisition/inspection, private data, annotation adjudication, inference/training, live game/provider/account/network, bridge, device, or actuation; no legal or operational authorization conclusion.
+- **Reviewed before work:** YES.
