@@ -1404,3 +1404,11 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - Static architecture finding: implementation is a pure function with no I/O, network, filesystem, provider, or device dependency; no runtime service, middleware hop, cache, or data acquisition path added.
 - Evidence: SIMULATION / deterministic synthetic test; no empirical rights, annotation, or asset-use claim.
 - Next: Stage 5 adversarial review of malformed mappings, omitted predicates, and NOT_APPLICABLE handling.
+
+## ARCH-AUDIT-2026-12-16-OW2-SRC-005-STAGE7
+- **Run/cycle/turn:** Run 2 / Global Cycle 113 / Overwatch Module Cycle 112 / Turn 1; branch community-development.
+- **Pipeline:** synthetic predicate fixture -> pure T/F/U primitive -> result summary; typed purpose/component/asset-revision envelope remains a separate planned boundary.
+- **Finding:** replacing `permitted` with `all_supplied_predicates_true` reduces semantic overreach; rejecting scalar string/bytes avoids accidental character iteration. No middleware, persistence service, data copy, or production runtime path was added.
+- **Evidence:** STATIC_REVIEW + SYNTHETIC; 12/12 local unit tests pass, including 2,187 combinations. Runtime performance/resource costs NOT_MEASURED; py_compile/full suite/CI NOT_RUN.
+- **Risk/falsifier:** direct callers can still omit required predicates or misstate evidence. Stage 8 typed envelope must reject incomplete scope; it must not claim evidence truth or authorization.
+- **Disposition:** no production integration; proceed to Stage 8 only.
