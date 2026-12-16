@@ -1251,3 +1251,15 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** 0 duplicate IDs; 0 missing parent IDs; 0 checked parents with open descendants.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not feature acceptance or implementation correctness.
 - **Stage reconciliation:** Stage 7 certification report blob `d933e3980da689d6257c3a54471477e0c64da977` already exists; Stage 8 is next. No checklist checkbox or product implementation changed in this turn.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C125-T1
+
+- **Timing:** Second-to-last repository action for Run 3 / Global Cycle 126 / Overwatch Module Cycle 125 / Turn 1. Feature implementation, tests, queue, pointer, handoff, sign-in/out, and architecture audit were written and fetched back before this audit. Root YAML footer update and exact fetchback are reserved as the final repository action.
+- **Source:** `modules/overwatch-2/WORK_CHECKLIST.md`; branch `community-development`; pre-audit blob `bc548a94e9601906b39cc5d7e3474d933fdacb02`.
+- **Scope/method:** Active checkbox tree before `## Per-item record`; parse stable checkbox IDs, check uniqueness, require exact parent IDs for dotted children, and verify no checked parent has open descendants. Historical execution records and per-item rows excluded.
+- **Rows:** 75; checked 23; open 52.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only, not implementation correctness or task acceptance.
+- **Feature:** TASK-OW2-TEST-002-REPLAY-DIFF-001; comparator/tests/README exact fetchback verified; 12/12 focused tests pass; replay/lifecycle regression remains NOT_RUN.
+- **Next:** run combined offline replay, lifecycle, and replay-diff test suites; no other feature in this worker's next action.
