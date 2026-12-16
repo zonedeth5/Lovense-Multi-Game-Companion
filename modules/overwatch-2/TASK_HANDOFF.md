@@ -1555,3 +1555,38 @@ Stage 2 of 9 — orthogonal concept research on trusted policy distribution/regi
 ### Next
 
 Stage 4 of 9 — technical verification: write and run deterministic offline synthetic checks for global/component schema completeness, atomic result recomputation and evidence mapping, trust-gate separation, N/A conservatism, permutation invariance, and binding mutations. No real assets or product integration.
+
+
+## Run 3 / Global Cycle 118 / Overwatch Module Cycle 117 / Turn 1 — TASK-OW2-TEST-001-REPLAY-001
+
+### Objective
+Implement one usable Overwatch 2 feature now: deterministic offline replay of synthetic session/context event fixtures. This user-directed feature priority supersedes the previously queued Stage 4 remediation action as the next action; it does not delete or close the separate remediation task.
+
+### Implementation
+- Added `modules/overwatch-2/poc/offline-replay/replay.py` — standard-library CLI and pure `replay_fixture` API.
+- Added `test_replay.py`, `example_fixture.json`, and a local usage/contract README.
+- Supported events: `session.state_changed`, `match.context_updated` only.
+- Validation: exact fixture/event keys, Overwatch 2 profile/version, supported event type, non-empty IDs, non-negative increasing sequence, timezone-aware ISO timestamps, and event-specific payload allowlists.
+- Reliability: exact duplicate event IDs are suppressed; conflicting duplicates and sequence regressions are rejected.
+- Output envelopes are tagged `LOCAL_SIMULATION`, `source_health=UNKNOWN`, and `live_use_disposition=OFFLINE_ONLY`.
+
+### TDD and verification
+- RED: initial tests failed because replay module was absent — expected missing-feature failure.
+- RED: adversarial non-string event_type test failed with TypeError before validation — expected robustness defect.
+- GREEN: after explicit type validation, 9/9 tests passed.
+- CLI: example fixture produced 2 ordered envelopes; explicit assertions confirmed both remain OFFLINE_ONLY.
+- Compile: `python -m py_compile replay.py test_replay.py` exited 0.
+- Exact Git fetchback verified; fetched blobs match the local files used for tests:
+  - `test_replay.py`: `326d7439bfd8e0e74a16b6dda47c8a9a42073d46`
+  - `replay.py`: `f404c31d2e98e988111107fb7ac2a6acb9d8ff80`
+  - `example_fixture.json`: `4ef750be67a820bafeda9c38650423df2742812e`
+  - `README.md`: `b1eeda3bfccd133b2ddcbe0dbb82ca58b1913a7d`
+- Branch commit sequence: test-first `ad1cc32edff4e1279cdc8f1be4e057a06fadbf1a`; implementation `dbfcaba082bff33de579891d07391822b08f796d`; fixture `92b57dbb7e6cae93485e2c706873517f10f602c0`; README `fbbabc58971f378c9b39fe92cab875a5d8aaa4f2`; malformed-type regression test `fad0202cd33818ab19e7da9852054c61ad478145`; final validation fix `5b0fe087ac873ea63ccd2e52acc28b77ec7163ab`.
+
+### Limits
+- This is an offline fixture utility, not a live GEP adapter, full provider test harness, shared core contract, or bridge integration.
+- No real game data, assets, provider, account, network, bridge, device, or actuation was used.
+- Full repository CI was not run.
+
+### Next feature
+Implement a deterministic local session-lifecycle reducer consuming these replay envelopes, with explicit UNKNOWN/DEGRADED states and no command or bridge output. Keep it synthetic-only and continue one feature at a time.
