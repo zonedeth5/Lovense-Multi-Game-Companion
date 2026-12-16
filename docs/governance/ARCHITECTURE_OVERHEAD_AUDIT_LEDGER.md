@@ -1991,3 +1991,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static architecture finding:** exact built-in type validation blocks subclass-defined comparison behavior before the status membership check. No new adapter, middleware, dependency, queue, or transport was introduced.
 - **Measured overhead:** NOT_MEASURED. No runtime latency, memory, CPU, I/O, synchronization, or benchmark data. Fix-commit GREEN CI is NOT_RUN / NOT_VERIFIED because no Actions runs appeared at two lookups.
 - **Next:** verify the exact fix commit on CI before any further source changes.
+
+
+### Run 6 / Global Cycle 159 / Overwatch Module Cycle 158 / Turn 1 — F7 nested-boundary test-only adaptation audit
+
+- **Scope:** synthetic v2 eligibility adapter F7 nested-record boundary; test-only change.
+- **Measured:** GitHub Actions v2 suite executed 44 tests and produced 4 failures + 1 error on the exact corrected test commit; v1 compatibility executed 40 tests and passed. These are test outcomes, not runtime performance measurements.
+- **Static architecture finding:** no new service, dependency, sorting layer, snapshot layer, or middleware was added. Five tests exercise the existing dataclass composition and evaluator revalidation boundaries.
+- **Unmeasured:** runtime latency, CPU, memory, allocation, I/O, package size, and benchmark overhead NOT_MEASURED. No performance benefit or regression claimed.
+- **Next:** inspect the minimal source guard change for exact nested types at the existing composition/evaluator boundaries; keep the existing pipeline and status guard. Measure overhead only if a later design introduces copying/snapshotting or another runtime component.
