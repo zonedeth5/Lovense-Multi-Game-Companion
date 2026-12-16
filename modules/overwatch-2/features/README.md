@@ -3,46 +3,22 @@
 ## Match lifecycle projection
 
 `session_lifecycle.py` is a pure reducer for normalized Overwatch event
-envelopes. Version 0.1 supports only:
+envelopes. Version 0.1 supports only `match.started` and `match.ended`.
+It returns an immutable lifecycle state and a transition disposition
+(`APPLIED`, `DUPLICATE_IGNORED`, or `ABSTAINED`).
 
-- `match.started`
-- `match.ended`
-
-It returns a new immutable `MatchLifecycleState` and a transition
-disposition (`APPLIED`, `DUPLICATE_IGNORED`, or `ABSTAINED`).
-
-Example:
-
-```python
-from features import MatchLifecycleState, reduce_match_lifecycle
-
-state = MatchLifecycleState()
-transition = reduce_match_lifecycle(state, normalized_event)
-state = transition.state
-```
-
-The envelope must use schema version `0.1`, game ID `overwatch_2`, an
-offline source class (`LOCAL_SIMULATION` or
-`OFFLINE_ARTIFACT_ANALYSIS`), a ready source health state, and a live-use
-disposition of `OFFLINE_ONLY` or `LIVE_DISABLED`.
-
-The reducer does not invent match IDs or event times. It does not infer event
-ordering from the optional source sequence; state transitions follow input
-arrival order only. If a match ID is absent, one initial start/end pair can be
-represented, but the reducer abstains from identifying a subsequent match
-after an ID-less match has ended. Conflicting or orphan events produce
-`UNKNOWN` rather than a guessed state.
-
-Recent exact event IDs are retained for idempotency, bounded to 512 entries.
-A replay older than that retention window is not guaranteed to be recognized.
+The reducer does not invent match IDs or event times, and follows input
+arrival order only. Conflicting or orphan events produce `UNKNOWN` rather
+than a guessed state. Recent exact event IDs are retained for idempotency,
+bounded to 512 entries; older replays are not guaranteed to be recognized.
 
 ## Safety and integration boundary
 
-This feature is offline-only. It does not subscribe to Overwolf, inspect a
-game process, access an account, use network traffic, call the Lovense bridge,
-or actuate a device. It is not yet integrated with a provider adapter or
-shared application UI. Live use remains disabled and requires separate
-source, policy, core-contract, and user-approval gates.
+All components in this package are offline-only pure functions. They do not
+subscribe to Overwolf, inspect a game process, access an account, use network
+traffic, call the Lovense bridge, or actuate a device. They are not integrated
+with a provider adapter or shared application UI. Live use remains disabled
+and requires separate source, policy, core-contract, and user-approval gates.
 
 ## Tests
 
@@ -53,64 +29,52 @@ $env:PYTHONPATH = "features"
 python -m unittest discover -s features/tests -v
 ```
 
-The feature branch CI runs this suite together with the existing dataset-audit and provider-status parser regressions, then compiles the offline Python modules.
+The feature branch CI runs this suite with the existing dataset-audit and
+provider-status parser regressions, then compiles the offline Python modules.
 
 ## Match context projection
 
-`context_projection.py` projects the normalized `map`, `game_mode`,
-`game_type`, and `game_queue_type` fields from an offline envelope.
-
-- Missing or blank values remain `UNKNOWN`; non-string values become
-  `UNKNOWN` with `INVALID_VALUE` provenance.
-- Non-empty strings are preserved as `PRESENT_UNVALIDATED`. No catalog
-  validation, aliases, defaults, or inference are applied.
-- Every field carries its source adapter, source version (or `UNKNOWN`),
-  and evidence reference.
-- Wrong game, unsupported schema/source, unhealthy source, or non-offline
-  disposition abstains without emitting context.
-
-The field names are candidate normalized keys only. This component does not
-establish current Overwatch 2 retail GEP compatibility or live-use permission.
+`context_projection.py` projects normalized `map`, `game_mode`,
+`game_type`, and `game_queue_type`. Missing/blank values remain UNKNOWN;
+non-strings become UNKNOWN with INVALID_VALUE provenance; non-empty strings
+remain PRESENT_UNVALIDATED. Source adapter/version/evidence lineage is
+preserved. No catalog validation, aliases, defaults, or inference are applied.
 
 ## Context snapshot/update reducer
 
-`context_snapshot_reducer.py` applies successive `ContextProjection` results
-without inferring timestamps, ordering, or missing values. Each field reports
-`INITIALIZED`, `CHANGED`, `UNCHANGED`, `BECAME_KNOWN`, `BECAME_UNKNOWN`,
-or `UNKNOWN`. Value equality is separate from provenance changes; when values
-are unchanged, the newest accepted snapshot's provenance is retained. An
-abstained projection is a no-op and preserves the previous state object.
+`context_snapshot_reducer.py` applies successive context projections without
+inferring timestamps, ordering, or missing values. It distinguishes value
+changes from provenance changes. An abstained projection is a no-op.
 
 ## Context quality / eligibility classification
 
-`context_quality.py` classifies a `ContextProjection` without supplying
-missing values or interpreting map/mode/queue vocabulary.
-
-- `COMPLETE_UNVALIDATED`: all four fields are nonblank strings, each has
-  `PRESENT_UNVALIDATED` provenance, and each has nonblank adapter, version,
-  and evidence-reference lineage. This is structural completeness only; it
-  does not certify that values belong to a recognized catalog.
-- `PARTIAL`: at least one field is structurally usable, but one or more fields
-  are missing or invalid.
-- `UNUSABLE`: the projection abstained/is malformed or no field is usable.
-- The result separately lists usable, missing, and invalid fields. Explicit
-  `UNKNOWN`, `INVALID_VALUE`, and `PRESENT_UNVALIDATED` distinctions are
-  preserved; no defaults, aliases, or inference are applied.
-
-This classifier is an offline eligibility signal only. It does not establish
-provider compatibility, live-use permission, or production readiness.
+`context_quality.py` distinguishes COMPLETE_UNVALIDATED, PARTIAL, and
+UNUSABLE without supplying missing values or interpreting vocabulary.
+Structural completeness does not certify recognized map/mode/queue values.
 
 ## Combat event candidate policy gate
 
 `combat_event_policy.py` classifies already-normalized `combat.kill`,
-`combat.assist`, and `combat.death` candidates. Only an explicitly
-`SELF_CONFIRMED` recipient scope can be labelled `OFFLINE_CANDIDATE`;
-`OTHER` is `EXCLUDED`, and `UNKNOWN` abstains. Unsupported event types,
-non-offline sources, unhealthy sources, and policy dispositions that do not
-explicitly remain offline also abstain.
+`combat.assist`, and `combat.death` candidates. Only explicit
+SELF_CONFIRMED scope can become OFFLINE_CANDIDATE; OTHER is EXCLUDED and
+UNKNOWN abstains. Every result remains LIVE_DISABLED. It does not establish
+event truth, publisher permission, or output/actuation authorization.
 
-Every result carries `policy_status="LIVE_DISABLED"`. The classifier emits
-no player identity fields, does not parse provider payloads, does not establish
-that an event is true, and does not authorize haptic mapping, collection, or
-actuation. Exact source field mapping and publisher permission remain
-unresolved; this is a normalized synthetic contract only.
+## Roster summary and identifier minimization
+
+`roster_minimization.py` projects only the aggregate integer
+`payload.player_count` from a normalized `roster.snapshot` event.
+
+- Missing/null count remains UNKNOWN; zero is a valid count.
+- Booleans, negative values, floats, strings, and other non-integers abstain;
+  no coercion or inferred count is applied.
+- The projector reads no roster-member collection and emits no names,
+  BattleTags, account/player IDs, team assignments, event IDs, timestamps,
+  or raw payload fields.
+- Minimal source adapter, source version (or UNKNOWN), and evidence reference
+  are retained for provenance.
+- Every result remains `LIVE_DISABLED`; this is a synthetic/offline schema
+  contract, not authorization to collect or expose roster data.
+
+The aggregate count is not validated against any live provider or retail
+client schema. No individual roster information is needed for this slice.
