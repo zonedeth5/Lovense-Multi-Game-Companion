@@ -264,3 +264,18 @@ Key corrections and dispositions:
 - OW2-SRC-057..060 remain literature references, not data/model/media assets in this POC inventory.
 
 **Stage 2 evidence:** EXTERNAL + DERIVATION; public primary source pages, terms, README/LICENSE files, and existing source register. No binaries, images, model weights, private data, or annotations were downloaded or inspected. All unresolved rights remain UNKNOWN / UNREVIEWED_RESEARCH_ONLY.
+
+
+## External implementation scan supplement — OW2-EXP-001.f1b (2026-12-16)
+
+A bounded public-source scan compared event-delivery and Overwatch replay-analysis implementations for an isolated future module experiment. This does not authorize acquisition of game media or live integration.
+
+- **Preferred isolated review candidate:** `maxxab/modkit-events`, MIT, v0.2.0, Python >=3.12, pinned commit `34b0843a43aca73f5b770421de3c1bc8cd5c2dab` (OW2-SRC-076). Its immutable event model, bounded JSON codec, ordered async dispatch, and duplicate-aware claim semantics are relevant to the existing synthetic replay envelope. It is not safe to import wholesale: inspected event scalar checks use `isinstance`, and its lease/consumer semantics do not guarantee exactly-once side effects.
+- **Alternative:** `browser-use/bubus`, MIT, v1.5.6, Python >=3.11, pinned commit `dc2b3b53a129cbe1037f561a68c84ba68be4a653` (OW2-SRC-077). FIFO dispatch, causal event trees, loop prevention, and WAL persistence are useful patterns, but its runtime dependency set is substantially larger.
+- **Not forkable:** `DelicateTulip61/Overwatch-2-Kill-Feed-Analyzer` (OW2-SRC-078) has no detected license and describes a real-time tactical recommendation overlay; excluded from the current module's live/tactical feature scope.
+- **Reference only:** `RomeroPablo/obsWatch` (OW2-SRC-079) has no detected license and proposes automated replay playback; no code copied or executed.
+- Existing ORA reference OW2-SRC-054 remains a legacy GPL-3.0 custom-game/OWL analyzer, not a verified current OW2 retail implementation.
+
+No repositories were forked or cloned; no source copied; no dataset, model, clip, or weight binary downloaded. The module runtime is not yet defined and shared core contract TASK-CORE-002 remains incomplete. Therefore no dependency or event-bus integration is justified yet.
+
+**Recommendation:** after runtime and core contract are pinned, evaluate a minimal MIT-based or clean-room observation-event adapter in a separate non-production branch. Restrict it to observation records; do not place bridge commands/device control on the bus. Keep optional Redis/SQL/background services out. Compare against the existing standard-library replay path on identical synthetic fixtures. See `research/OW2-IMPLEMENTATION-SCAN-2026-12-16.md`.
