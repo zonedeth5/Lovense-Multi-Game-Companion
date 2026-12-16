@@ -188,3 +188,14 @@ Decision: PROCEED_WITH_LIMITS for the derivation and static review only. No bloc
 ## 10. Next action
 
 After this candidate disposition is recorded, the next Stage 8 governance action is the dedicated governance closeout/POC handoff specified by the queue. Do not repeat candidate 001. Do not combine OW2-BLK-002 performance-evidence processing with this candidate assessment.
+
+
+## 11. Adaptation-separation addendum
+
+The linked adaptation record ADAPT-OW2-019 was fetched from docs/governance/CLAIM_ADAPTATIONS_LEDGER.md, blob 7bf72412a3da6fac46df3293cc42e975b7a658b8, lines 373–382.
+
+- ADAPT-OW2-019 remains PROPOSED / USER_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_BENCHMARKED.
+- It proposes an isolated-oracle pre-enumeration bound and retains three alternatives: fixed per-side vertex caps, deterministic search-node/candidate budget with fail-closed abort, and a separate polynomial-time assignment solver.
+- Its acceptance requirements include preflight before enumeration, stable limit error, no partial/truncated objective result, boundary tests, raw rejection/error retention, and no performance assertion absent benchmarking.
+- This assessment does not promote ADAPT-OW2-019 or assert its implementation acceptance. The explicit user approval of the corrected MatchingGraphInputBoundary plan is a distinct authorization record; it does not supply runtime/memory evidence or satisfy the adaptation's implementation/benchmark acceptance criteria.
+- Therefore the candidate's promoted scope remains the mathematical count only. The 6×6 design choice remains unbenchmarked and separately gated under OW2-BLK-002.
