@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 6
-  cycle: 167
+  cycle: 168
   turn: "1"
-  current_step: "Run 6 / Global Cycle 167 / Overwatch Module Cycle 166 / Turn 1 — Stage 3 formal decomposition of replay-diff metamorphic relations; formal specification complete with limits; recursive audit PASS_WITH_OPEN_WORK"
-  status: "RUN6_STAGE3_COMPLETE_WITH_LIMITS; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; FOUR_RELATIONS_FORMALIZED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
+  current_step: "Run 6 / Global Cycle 168 / Overwatch Module Cycle 167 / Turn 1 — Stage 4 test-only execution plan and runner feasibility review; plan complete, execution blocked; no source/test changes"
+  status: "RUN6_STAGE4_PLAN_COMPLETE_EXECUTION_BLOCKED; TASK_OW2_TEST_002_REPLAY_DIFF_001_CLAIMED; NO_SOURCE_OR_TEST_CHANGES; TESTS_COMPILE_CLI_CI_NOT_RUN; STAGE5_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,19 +28,19 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 3
-    current_stage_title: "Stage 3 — formal decomposition of replay-diff metamorphic relations"
-    stage_status: "STAGE3_FORMAL_SPEC_COMPLETE_WITH_LIMITS; FOUR_RELATIONS_FORMALIZED; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
-    stage_position: "3 of 9"
+    current_stage: 4
+    current_stage_title: "Stage 4 — test-only execution plan and runner/CI feasibility review"
+    stage_status: "STAGE4_PLAN_COMPLETE; EXECUTION_BLOCKED_NO_RUNNER_OR_MATCHING_CI; NO_SOURCE_OR_TEST_CHANGES; NO_TESTS_OR_COMPILE_OR_CI"
+    stage_position: "4 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
-    next_stage: 4
-    next_stage_title: "Stage 4 — test-only execution plan and runner/CI feasibility review"
+    next_stage: 5
+    next_stage_title: "Stage 5 — adversarial review of metamorphic relations and accepted-input boundary"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one synthetic offline replay-diff feature; exact focused + replay/lifecycle regression verification pending"
-    claim_status: "OW2-KNOW-031 DEFINITION_PLUS_DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
-    claim_record: "OW2-KNOW-031 — four conditional comparator metamorphic laws derived from exact current implementation; not tested or promoted"
+    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; one synthetic offline replay-diff feature; Stage 4 execution plan complete but exact-revision runner unavailable"
+    claim_status: "OW2-KNOW-031 UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
+    claim_record: "OW2-KNOW-031 — four conditional comparator metamorphic laws; not tested or promoted; direct-call event_id str-subclass boundary flagged for Stage 5 challenge"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -9920,8 +9920,8 @@ run6_stage3_compliance:
     global_cycle: 168
     module_cycle: 167
     turn: 1
-    stage: "4 of 9"
-    action: "Create a test-only execution plan and confirm an authorized runner or existing CI path for exact-revision verification; no source/test edits until that gate is satisfied."
+    stage: "5 of 9"
+    action: "Adversarially review MR-1..MR-4 preconditions and the direct-call event_id str-subclass boundary, including ordering and serialization counterexamples; no source/test edits."
 
 manual_turn_run6_global_cycle_167_ow2_stage3:
   run: 6
@@ -9970,3 +9970,120 @@ manual_turn_run6_global_cycle_167_ow2_stage3:
     turn: 1
     stage: "4 of 9"
     action: "Create a test-only execution plan and confirm an authorized runner or existing CI path for exact-revision verification; no source/test edits until that gate is satisfied."
+
+
+run6_stage4_compliance:
+  run: 6
+  global_cycle: 168
+  module_cycle: 167
+  turn: 1
+  stage: "4 of 9 — test-only execution plan and runner/CI feasibility review"
+  task: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a"
+  opening_head: "c5a1b310918491e1fdaca446021d78ded217bcbd"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C168-STAGE4-001"
+  sign_in_commit: "19819a633d5974b176cbcc80b2274d2db479a9f7"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C168-STAGE4-001"
+  sign_out_commit: "4f7cfa7ccf4cad00f27c0542ba231cb20a8ade6e"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE4-TEST-EXECUTION-PLAN-2026-12-16.md"
+    commit: "cd326835815a1c86ec6ebe539f0661a868bcc70b"
+    blob: "a9fa9d11f4e870d4263c313e8fe99e59224cbc32"
+    fetched_back: true
+  runner_assessment:
+    matching_workflow: "NONE_FOUND"
+    actions_runs_for_stage3_final_commit: 0
+    arbitrary_runner_available: false
+    workflow_dispatch_tool_available: false
+    local_runner_available: false
+    task_specific_test_plan: "ABSENT — 404"
+    disposition: "BLOCKED_FOR_EXECUTION"
+  proposed_commands:
+    python: "3.12 proposed; NOT_VERIFIED"
+    focused: "python -S -m unittest -v test_compare_replays"
+    adjacent: "python -S -m unittest -v test_replay test_lifecycle"
+    combined: "python -S -m unittest -v test_compare_replays test_replay test_lifecycle"
+    compile: "python -S -m py_compile compare_replays.py replay.py lifecycle.py test_compare_replays.py test_replay.py test_lifecycle.py"
+    execution_status: "ALL_NOT_RUN"
+  static_review_issue:
+    event_id_validator: "isinstance(str) admits direct-call str subclasses; JSON CLI decoding yields built-in strings"
+    reproduction: "NOT_RUN"
+    next_review: "Stage 5 adversarial review; no fix authorized by Stage 4"
+  evidence:
+    source_changes: "NONE"
+    test_changes: "NONE"
+    workflow_changes: "NONE"
+    checklist_acceptance_changes: "NONE"
+    tests: "NOT_RUN"
+    compile: "NOT_RUN"
+    cli: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    historical_focused_tests: "12/12 reported historically; not rerun"
+  claim:
+    OW2_KNOW_031: "UNPROMOTED / NOT_TESTED"
+    ADAPT_OW2_035: "PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  architecture:
+    runtime_change: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    scope: "OFFLINE_SYNTHETIC_ONLY"
+    rights: "UNKNOWN / DEFERRED"
+    trust_gates: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 169
+    module_cycle: 168
+    turn: 1
+    stage: "5 of 9"
+    action: "Adversarially review MR-1..MR-4 preconditions and the direct-call event_id str-subclass boundary, including ordering and serialization counterexamples; no source/test edits."
+
+manual_turn_run6_global_cycle_168_ow2_stage4:
+  run: 6
+  global_cycle: 168
+  module: "Overwatch 2"
+  module_cycle: 167
+  turn: 1
+  stage: "4 of 9 — test-only execution plan and runner/CI feasibility review"
+  worker: "MOD-OW2 / Manual Integrated Coding Agent"
+  branch: "community-development"
+  starting_head: "c5a1b310918491e1fdaca446021d78ded217bcbd"
+  sign_in: "SIGNIN-2026-12-16-OW2-MANUAL-C168-STAGE4-001"
+  sign_out: "SIGNOUT-2026-12-16-OW2-MANUAL-C168-STAGE4-001"
+  report:
+    path: "modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE4-TEST-EXECUTION-PLAN-2026-12-16.md"
+    commit: "cd326835815a1c86ec6ebe539f0661a868bcc70b"
+    blob: "a9fa9d11f4e870d4263c313e8fe99e59224cbc32"
+  evidence:
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    source_test_execution: "NOT_RUN"
+    compile_cli_ci_benchmark_runtime: "NOT_RUN"
+    no_code_or_test_or_workflow_changes: true
+  runner:
+    matching_ci: "NONE_FOUND"
+    authorized_runner: "NOT_AVAILABLE"
+    execution_gate: "BLOCKED"
+  claims:
+    new_claim: "NO_NEW_CLAIM"
+    OW2_KNOW_031: "UNPROMOTED / NOT_TESTED"
+    adaptation: "ADAPT-OW2-035; PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED"
+  architecture:
+    change: "NONE"
+    runtime_overhead: "NOT_MEASURED"
+  safety:
+    offline_synthetic_only: true
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "NOT_TOUCHED"
+  next_turn:
+    run: 6
+    global_cycle: 169
+    module_cycle: 168
+    turn: 1
+    stage: "5 of 9"
+    action: "Adversarially review MR-1..MR-4 preconditions and the direct-call event_id str-subclass boundary, including ordering and serialization counterexamples; no source/test edits."
