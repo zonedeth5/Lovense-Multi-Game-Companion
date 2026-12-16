@@ -1811,3 +1811,10 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risk boundary:** key uniqueness is established only under current schema validation. Cross-language comparator and Unicode-normalization contracts remain unspecified; causal event ordering is a different semantic problem.
 - **Measured overhead:** runtime, latency, memory, CPU, I/O, CI duration, and context cost NOT_MEASURED.
 - **Disposition:** no architecture/source/test/workflow change; F7 derivation report blob 358c519c8f25b35d7735e616f99ac25931be142c; Stage 4 exact-revision execution remains required. Trust gates U; authorization NOT_EVALUATED; F3 EXTERNALLY_BLOCKED.
+
+### Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — Stage 3 F7 comparator-domain audit
+
+- **Pipeline:** typed request → shared text validation → inventory uniqueness checks → atomic record construction → stable tuple sort → aggregation/digest/result. No new runtime component is justified.
+- **Confirmed invariant:** with built-in strings, the key `(scope, scope_id, predicate_name)` is injective under unique component IDs and exact unique predicate baselines; Python tuple/string ordering is deterministic for the exact built-in strings.
+- **Adversarial gap:** shared `_required_text` uses `isinstance(value, str)`, admitting subclasses with overridden comparison. Since component IDs are unrestricted and included in the key, a custom `str.__lt__` can violate strict total-order assumptions and produce permutation-dependent sorted output. An isolated Python reproduction demonstrated this; repository module execution remains NOT_RUN.
+- **Disposition:** recommend exact built-in string validation plus a regression test. This is a boundary hardening change, not a new service/dependency. No source/test/workflow change in Stage 3; no performance measurement. Stage 4 awaits an authorized execution environment for TDD and exact-revision verification.
