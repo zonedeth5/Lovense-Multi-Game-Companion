@@ -2398,3 +2398,19 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Rights/safety: rights UNKNOWN / DEFERRED; BLK-006 remains active for real/private assets, rights, truth, training, production and live use. Offline synthetic CI only; no live game/provider/account/network/bridge/device/actuation.
 - Architecture/process: one scalar validation guard; no new layer/dependency; runtime overhead NOT_MEASURED; NO_NEW_PROCESS_ADAPTATION.
 - Next bounded action: poll Actions for exact fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; inspect raw logs and require F7 regression, v2, v1 and compile to pass. If no run exists, record runner/workflow blocker; do not claim completion.
+
+
+## Run 6 / Global Cycle 158 / Overwatch Module Cycle 157 / Turn 1 — Stage 8 F7 exact-fix CI reconciliation
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); not scheduled Checklist Worker 03.
+- **Task/scope:** TASK-OW2-SRC-005-REMEDIATION-001, F7 only. F8/F9, parent task, product integration, real/private data, live game/provider/account/network, bridge, device, and actuation remain excluded.
+- **Current branch state at review:** `community-development`; latest observed HEAD `136c6372030ec2f5b1f248cd7927a508d4c3b35b`. Branch advanced during this turn; exact F7 source/test paths were fetched back at current branch head and remain source blob `94fa0b94173fb795d77b5697818ca00fd0be5576`, test blob `c598ce213337bf76b059036bc0511cf33e097668`.
+- **Fix commit:** `7d201d21da02158aa4f5d985e95e3a0e9aed882e`. Minimal correction requires exact built-in `str` for `EvidenceReference.status`; source and test blobs fetched back at that exact commit and at current branch head.
+- **RED evidence:** test-only commit `f29c531707f9aaa44ecbf07733dff50cafb55853`; Actions runs `49785459950` and `49785459954` failed for the intended status-subclass regression (`ValueError not raised`). This is the expected RED.
+- **GREEN evidence:** exact fix-commit push runs `49787181746` and `49787181718`, both completed SUCCESS with `head_sha=7d201d21da02158aa4f5d985e95e3a0e9aed882e`. Run `49787181746`: 51 tests passed, including the new status-subclass regression, plus v1/v2 compile. Run `49787181718`: v1 compatibility 40/40 passed; v2 contract 39/39 passed; compile of v1/v2 sources and tests passed. Job logs were fetched and inspected.
+- **Disposition:** the EvidenceReference.status comparator hole is corrected and verified on the exact fix commit. This does **not** close all F7 acceptance: nested EvidenceReference/PredicateInput/ComponentInput subclass rejection, post-construction mutation/revalidation behavior, stateful subclass attribute access, and full permutation-invariance adversarial coverage remain to be reconciled against the acceptance matrix. F7 remains OPEN / ACCEPTANCE_NOT_PASSED; do not mark checklist complete or promote ADAPT-OW2-033.
+- **Claims:** NO_NEW_SCIENTIFIC_CLAIM. OW2-KNOW-028 remains bounded DERIVATION + STATIC_REVIEW, certified and unpromoted. The CI results are OBSERVATION for the exact synthetic Python test/build workflow only; no game/production empirical claim.
+- **Safety/trust:** rights UNKNOWN / DEFERRED; trust gates UNKNOWN; live-use authorization NOT_EVALUATED; OW2-BLK-006 remains unchanged.
+- **Architecture overhead:** static review only; runtime latency, memory, CPU, allocation, and benchmark overhead NOT_MEASURED. No new runtime layer or dependency.
+- **Checklist:** no acceptance checkbox changed; prior structural count 75 active / 23 checked / 52 open remains last verified, not re-audited in this turn.
+- **Next bounded action:** add tests-only F7 regressions for exact nested-record type rejection and evaluator revalidation after post-construction substitution, including a stateful attribute-access subclass; run exact-commit CI to observe RED before any further source change. Keep F8/F9 separate.
