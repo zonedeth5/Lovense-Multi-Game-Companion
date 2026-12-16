@@ -534,3 +534,12 @@ Inspection of the Tier 2 checklist establishes that the dataset-family and tempo
 - **Decision:** PROCEED_WITH_LIMITS for offline/synthetic-only v2 contract tests and code. No runtime integration, trust authority, resolver, registry, keys, or authorization.
 - **Stage 8 scope:** preserve v1; all unprovisioned trust gates U; N/A maps to U; authorization NOT_EVALUATED. One bounded action: canonicalize evidence-reference order in digest after a new regression test demonstrates the defect.
 - **Limits:** no real/private assets, live game/provider/account/network, bridge, device, actuation, or rights/permission conclusion.
+
+### Stage 8 v1 compatibility regression preflight and result — OW2-PTR-TASK-OW2-SRC-005-REMEDIATION-001
+
+- **Run/turn:** Run 3 / Global Cycle 129 / Overwatch Module Cycle 128 / Turn 1; branch `community-development`; triggering workflow commit `4f14da064aea6561f4496cbc138b0807819a5b03`.
+- **Task:** `TASK-OW2-SRC-005-REMEDIATION-001`; one bounded action: run unchanged v1 primitive and typed-envelope suites alongside v2 in GitHub Actions.
+- **Blockers:** OW2-BLK-001/002/004/005 do not constrain this offline compatibility check; OW2-BLK-003 RESOLVED; OW2-BLK-006 remains a gate for real/private assets, rights, evidence truth, source-owner authority, production, and live use. No blocker status was changed.
+- **Decision:** PROCEED_WITH_LIMITS. No runtime integration, trust authority, resolver, registry, keys, assets, live provider/account/network, bridge, device, or actuation.
+- **CI:** run `49741151936`, job `153229896710`, SUCCESS. v1 suites 40/40; v2 suite 11/11; six-module `py_compile` step SUCCESS. Raw test output stored at `modules/overwatch-2/research/ci-results/OW2-SRC-005-STAGE8-V1-COMPATIBILITY-CI-2026-12-16.md`.
+- **Trust/claims:** F1/F2 remain synthetic closure candidates pending Stage 8 acceptance matrix; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; no new scientific claim; no promotion.
