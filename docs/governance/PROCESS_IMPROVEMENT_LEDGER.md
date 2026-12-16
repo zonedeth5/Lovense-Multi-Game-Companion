@@ -651,3 +651,10 @@ Every candidate receives a stable ID and records:
 - **Disposition:** NO_NEW_PROCESS_ADAPTATION. Strict timestamp grammar and evidence handling are product-contract/code changes, not demonstrated improvements to the agent workflow.
 - **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Measurement:** workflow latency, review effort, duplicate-write recurrence, context/compute savings, and process-quality change NOT_MEASURED. This turn avoided duplicate Stage 4 code/report work after detecting the concurrent canonical completion; one observation does not establish a process improvement.
+
+
+### Run 4 / Global Cycle 137 / Overwatch Module Cycle 136 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The timestamp-boundary finding and regression/compatibility gaps concern the product adapter and its verification contract, not a demonstrated reusable agent-workflow improvement.
+- **Existing candidate:** PI-2026-12-16-OW2-010 remains PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
+- **Measurement:** review latency, duplicate-write rate, defect recurrence, CI matrix coverage, context/compute savings, and process-quality change NOT_MEASURED. No process-efficiency or quality gain claimed.
