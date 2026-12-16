@@ -9069,5 +9069,5 @@ active_f7_execution_retry:
     source_change: "NONE"
     v2_v1_tests_compile_ci_benchmark_runtime: "NOT_RUN"
   next_turn:
-    action: "Obtain an authorized execution environment with repository access; run the exact focused regression and preserve command, environment, raw output, and exit status. Do not edit source until expected RED is observed."
+    action: "Poll GitHub Actions for exact fix commit 7d201d21da02158aa4f5d985e95e3a0e9aed882e; inspect raw logs and require the focused F7 regression, full v2 suite, v1 compatibility suite, and compile to pass. If no run exists, record the runner/workflow blocker; do not claim completion."
     status: "BLOCKED_ON_EXECUTION_ENVIRONMENT"
