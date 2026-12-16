@@ -92,3 +92,15 @@ Do not block independent safe work merely because a separate decision is pending
 - **Evidence class/status:** USER_DECISION; VERIFIED as a recorded explicit user decision from conversation context; plan contents OBSERVED by exact blob fetch. No tests, compilation, CI, benchmark, or implementation performed.
 - **Safety:** Synthetic/offline scope only. No live game/provider/account/network, bridge, device, or actuation.
 - **Next:** Dedicated Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001, separately from any later processing of OW2-BLK-002.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 approval-evidence reconciliation addendum
+
+- **Superseding disposition:** RESOLVED — USER_APPROVAL_RECEIVED.
+- **Reason:** prior conversation-context retrieval recovered the explicit user response “Yes” at 2026-12-16T08:39:40Z (03:39:40 America/New_York), given in direct response to a request to approve the corrected implementation plan, including the proposed 6×6 exhaustive-search cap.
+- **Exact plan:** `docs/superpowers/plans/2026-12-15-matching-graph-input-boundary.md`; blob `ab0d597b620a5126808423bf6b9a7fb0ec8424c8`; current fetchback matched.
+- **Approval scope:** isolated synthetic matching-objective oracle plan; strict exact Fraction threshold `0 < τ ≤ 1`; deterministic stable-ID ordering and MT tie handling; production evaluator unchanged; tests-first sequence.
+- **Audit reconciliation:** the earlier Run 4 Cycle 141 provisional processing entry marked USER_DECISION_PENDING because the explicit approval was not in the visible immediate turn context. Preserve that contemporaneous entry as an audit record; this addendum supersedes its provisional disposition. The separate closure entry already appended by concurrent work is consistent with this recovered decision.
+- **BLK-002:** do not close here. The explicit decision component for the 6×6 cap is evidenced, but its separate blocker also requires performance evidence; 13,327 is a combinatorial count, not measured runtime. Process BLK-002 in its own dedicated turn.
+- **Implementation:** plan approval is established; no implementation, tests, compile, CI, or benchmark performed in this blocker turn. All remaining task and safety gates continue to apply.
+- **Report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; approval-reconciliation addendum appended; latest report blob `5dcca3785b62fbcfceaf7fe5d30d25e34eb3cb61`.
