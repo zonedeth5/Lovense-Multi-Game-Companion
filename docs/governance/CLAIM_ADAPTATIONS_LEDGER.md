@@ -756,3 +756,15 @@ No adaptation records created by this file initialization. Existing research cla
 - **Falsifiers:** strict-domain counterexample; redundancy/no incremental fault detection; measured maintenance/validation cost outweighing reliability value; or task acceptance explicitly excludes this domain.
 - **Status:** PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
 - **Report:** modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit 8dcc427b58c12a1c498e2fea03b85dae765bf5ea.
+
+
+
+### ADAPT-OW2-035 — Stage 6 contract-scope refinement
+
+- **Run/task:** Run 6 / Global Cycle 170 / Overwatch Module Cycle 169 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001.
+- **Decision:** Keep comparator semantic relations (MR-1, MR-2, MR-4) in the P0 regression scope; defer MR-3 pending demonstrated incremental fault detection. Treat recursive strict JSON-domain validation and CLI non-finite constant rejection as a separate bounded hardening child task and a prerequisite for public API acceptance. Do not mix validator changes into the metamorphic-test patch.
+- **Minimal test priorities:** MR-2 reversal; strengthen MR-4 exact snapshots; add valid sequence mutation; add non-empty MR-1. Preserve existing outer-array permutation. P1 hardening tests cover container/string subclasses, recursively invalid values, mixed/non-string keys, cycles, custom objects, non-finite direct values, and CLI NaN/Infinity rejection.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; Stage 6 report 3b02c4e73e4762dde33a1f14e76bdc76bd1f1374; no execution or incremental fault-detection measurement.
+- **Architecture:** no runtime component/dependency added. Recursive validation has O(total nested values) traversal cost by static complexity only; measured overhead NOT_MEASURED.
+- **Status:** PROPOSED / FORMALIZED / ADVERSARIALLY_REFINED / SCOPE_SYNTHESIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+- **Falsifiers:** valid JSON-domain counterexample; hardening bypass; no incremental fault detection for a proposed test; or measured validation/test maintenance cost exceeding reliability benefit.
