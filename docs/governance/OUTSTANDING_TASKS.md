@@ -1817,3 +1817,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Proposed direction (not approved):** additive v2 contract tightening; preserve v1 byte-identically; keep trust gates U and authorization NOT_EVALUATED.
 - **Governance note:** Atomic Read Map requests module governance §§1–8, but current module governance has §§1–7 only; record pointer mismatch, do not edit protected governance.
 - **Next:** obtain user selection of implementation approach; then create and approve design doc before writing the implementation plan or code.
+
+
+### TASK-OW2-SRC-005-REMEDIATION-001 — Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 state extraction
+
+- **Status:** STAGE_1_PREFLIGHT_COMPLETE; APPROACH_SELECTION_PENDING; NO_SOURCE_CHANGES.
+- **Canonical Stage 9:** F7 returned atomic-record ordering; F8 evidence-reference status semantics; F9 timestamp-equivalence/canonicalization. Canonical report blob `b31efc6b56235d5d56d503cc0b4d353e3b213de2`.
+- **Supplemental candidates:** future evidence timestamp acceptance; REVOKED/UNKNOWN support can retain T/F; explicit schema-version digest binding; missing direct tests for extra/duplicate component predicates, duplicate component IDs, and empty inventory; same-process monkeypatchability is a deployment boundary limitation. Supplemental report blob `0286d43878356715a9da939eca6d9e8295f7187a`.
+- **Verified code comparison:** v1 typed envelope rejects future-dated evidence and requires CURRENT references for T/F; v2 currently lacks those checks. v2 digest canonicalizes some inputs but returned atomic-record and evidence-reference sequences are not both canonical. No source files changed.
+- **Proposed approach A (recommended):** additive strict conservative v2 hardening; status labels remain caller-provided metadata, but only CURRENT references may support T/F content states; REVOKED/UNKNOWN support maps to U; future timestamps reject; timestamps normalize to UTC for digest; schema ID/version bound into digest; stable output ordering and focused component tests. This does not establish evidence truth, freshness policy, rights, or trust.
+- **Alternatives B/C:** retain status/timestamp spelling as descriptive/exact-byte contract (not recommended due v1 regression and semantic digest instability); or split into new v3/process-isolated trust service (out of scope and F3 blocked).
+- **Approval gates:** user selects approach; then design document approval; then implementation-plan approval; only then tests-first source changes. v1 unchanged, four trust gates U, authorization NOT_EVALUATED, no live/runtime/assets.
+- **Next:** Await approach selection; Stage 1 remains IN_PROGRESS pending this decision.
