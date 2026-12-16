@@ -446,5 +446,54 @@ class MatchingObjectiveAdversarialTests(unittest.TestCase):
         enumerator.assert_not_called()
 
 
+
+    def test_equal_objective_ties_choose_lexicographically_smallest_pair_list(self):
+        predictions = (
+            IntervalNode("P2", 0, 10, PARTITION),
+            IntervalNode("P1", 0, 10, PARTITION),
+        )
+        truths = (
+            IntervalNode("T2", 0, 10, PARTITION),
+            IntervalNode("T1", 0, 10, PARTITION),
+        )
+        edges = tuple(
+            CandidateEdge(prediction.node_id, truth.node_id, Fraction(1))
+            for prediction in predictions for truth in truths
+        )
+        graph = self.build_graph(predictions, truths, edges)
+        expected = (("P1", "T1"), ("P2", "T2"))
+        for result in objective_solver.compare_objectives(graph):
+            self.assertEqual(result.selected_pairs, expected)
+            self.assertEqual(result.optimal_matching_count, 2)
+
+    def test_objective_results_are_invariant_to_input_permutation(self):
+        original = MatchingObjectiveSharedGraphTests().objective_fixture_graph()
+        raw = original.raw_snapshot
+        permuted = normalize_matching_graph(
+            MatchingGraphInput(
+                tuple(reversed(raw.predictions)),
+                tuple(reversed(raw.truths)),
+                tuple(reversed(raw.candidate_edges)),
+                raw.threshold,
+            )
+        )
+        self.assertEqual(
+            objective_solver.compare_objectives(original),
+            objective_solver.compare_objectives(permuted),
+        )
+
+    def test_exactly_six_by_six_is_allowed_and_has_13327_partial_matchings(self):
+        predictions = tuple(IntervalNode(f"P{i}", 0, 10, PARTITION) for i in range(6))
+        truths = tuple(IntervalNode(f"T{i}", 0, 10, PARTITION) for i in range(6))
+        edges = tuple(CandidateEdge(p.node_id, t.node_id, Fraction(1))
+                      for p in predictions for t in truths)
+        graph = self.build_graph(predictions, truths, edges)
+        matchings, _ = objective_solver._enumerate_graph_matchings(graph)
+        self.assertEqual(len(matchings), 13327)
+        result = objective_solver.solve_maximum_cardinality(graph)
+        self.assertEqual(result.selected_cardinality, 6)
+        self.assertEqual(result.optimal_matching_count, 720)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
