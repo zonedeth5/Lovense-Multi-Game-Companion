@@ -1,11 +1,11 @@
 yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
-  run: 3
-  cycle: 132
+  run: 4
+  cycle: 133
   turn: "1"
-  current_step: "Run 3 / Global Cycle 132 / Overwatch Module Cycle 131 / Turn 1 — Stage 9 adversarial review reconciled; canonical F7/F8/F9 plus supplemental candidates persisted; checklist audit corrected and passed; acceptance remains open"
-  status: "STAGE_9_REVIEW_COMPLETE_ACCEPTANCE_NOT_PASSED; F7_OUTPUT_ORDER_OPEN; F8_EVIDENCE_STATUS_SEMANTICS_OPEN; F9_TIMESTAMP_CANONICALIZATION_OPEN; SUPPLEMENTAL_FUTURE_TIMESTAMP_REVOKED_SCHEMA_VERSION_AND_TEST_COVERAGE_CANDIDATES_RECORDED; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED; NO_SOURCE_CHANGES"
+  current_step: "Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1 — Stage 1 governance/state extraction complete; canonical F7/F8/F9 and supplemental findings reconciled; strict conservative v2.1 approach proposed; awaiting user approach selection; no source edits"
+  status: "STAGE_1_PREFLIGHT_COMPLETE_APPROACH_SELECTION_PENDING; DESIGN_AND_PLAN_NOT_YET_WRITTEN_OR_APPROVED; NO_SOURCE_CHANGES; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -28,17 +28,17 @@ yaml_persistence_state_footer:
   multiturn_protocol:
     version: "1.0"
     sequence_length: 9
-    current_stage: 9
-    current_stage_title: "Stage 9 complete — adversarial review and persistence reconciliation; acceptance not passed pending F7/F8/F9 and supplemental candidates"
-    stage_status: "STAGE_9_REVIEW_COMPLETE_ACCEPTANCE_NOT_PASSED; F7_F8_F9_OPEN; SUPPLEMENTAL_FINDINGS_RECORDED; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
-    stage_position: "9 of 9"
+    current_stage: 1
+    current_stage_title: "Stage 1 — state extraction complete; remediation approach selection and approval-gated design/plan pending"
+    stage_status: "STAGE_1_PREFLIGHT_COMPLETE_APPROACH_SELECTION_PENDING; F7_F8_F9_AND_SUPPLEMENTAL_FINDINGS_RECONCILED; NO_SOURCE_EDITS; F3_EXTERNALLY_BLOCKED; TRUST_STATES_U; AUTHORIZATION_NOT_EVALUATED"
+    stage_position: "1 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 1
-    next_stage_title: "Run 4 / Stage 1 — reconcile Stage 9 findings and prepare an approval-gated tests-first remediation plan"
+    next_stage_title: "Stage 1 continuation — after user selects the approach, write a short design document and request approval before the implementation plan"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Stage 9 review complete but acceptance not passed; canonical findings F7 output ordering, F8 evidence-status semantics, F9 timestamp canonicalization; supplemental future evidence timestamp, REVOKED support, schema-version digest, component test-coverage, and same-process trust-boundary candidates; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN"
+    current_task_claim: "TASK-OW2-SRC-005-REMEDIATION-001; Run 4 Stage 1 preflight complete; approach selection pending; proposed strict conservative v2.1 additive hardening; F7 output ordering, F8 evidence status, F9 timestamp canonicalization; supplemental future timestamps, schema digest version, component test coverage, same-process boundary; F3 EXTERNALLY_BLOCKED; trust gates U; authorization NOT_EVALUATED; parent TASK-OW2-SRC-005 OPEN"
     claim_status: "OW2-KNOW-025 DERIVATION CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY UNPROMOTED; ADAPT-OW2-030 PARTIALLY_IMPLEMENTED NOT_PROMOTED; RIGHTS_UNKNOWN; NO_PERMISSION_INFERRED"
     claim_record: "OW2-KNOW-025; bounded strong-Kleene eligibility primitive; DERIVATION; certified for synthetic-logic scope only; UNPROMOTED"
   governance:
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 3 / Global Cycle 132 / Overwatch Module Cycle 131 / Turn 1: Stage 9 review reconciled; no source edits; acceptance remains open pending F7/F8/F9 and supplemental hardening candidates."
+    current_task: "Run 4 / Global Cycle 133 / Overwatch Module Cycle 132 / Turn 1: Stage 1 state extraction and governance initialization; reconciled findings; proposed approach awaiting user selection; no design/plan/source edits."
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; SKILL_NOT_APPLICABLE; NO_NEW_CLAIM"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -6861,27 +6861,35 @@ persistence_reconciliation_run_3_global_cycle_132_turn_1:
   final_footer_commit: "SELF_REFERENCE_NOT_AVAILABLE; see GitHub commit history for this footer update"
 
 run_4_global_cycle_133_turn_1:
-  task: TASK-OW2-SRC-005-REMEDIATION-001
-  stage: 1
-  status: DESIGN_APPROACH_SELECTION_PENDING
-  branch: community-development
-  sign_in: SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE1-001
-  issues:
-    F7: OUTPUT_ORDER_CANONICALIZATION_OPEN
-    F8: EVIDENCE_STATUS_SEMANTICS_OPEN
-    F9: TIMESTAMP_CANONICALIZATION_OPEN
-    supplemental:
-      future_observed_at: OPEN
-      schema_baseline_digest_binding: OPEN
-      component_validation_test_coverage: OPEN
-      same_process_monkeypatching: DOCUMENT_AS_NON_SECURITY_BOUNDARY
-  design_decisions: PROPOSED_NOT_APPROVED
-  source_changes: NONE
-  tests: NOT_RUN
-  compile: NOT_RUN
-  full_ci: NOT_RUN
-  v1_preservation: REQUIRED_BYTE_IDENTICAL
-  trust_gates: U
-  authorization: NOT_EVALUATED
-  F3: EXTERNALLY_BLOCKED
-  next_action: USER_SELECTS_REMEDIATION_APPROACH
+  task: "TASK-OW2-SRC-005-REMEDIATION-001"
+  stage: "1 of 9 — state extraction and governance initialization"
+  status: "STAGE_1_PREFLIGHT_COMPLETE_APPROACH_SELECTION_PENDING"
+  branch: "community-development"
+  branch_head_before_footer: "86dbd807b47c06a5af42846997dcd40576a353ec"
+  sign_in: "SIGNIN-2026-12-16-OW2-SRC005-RUN4-STAGE1-001"
+  read_receipt_blob: "58f42b30319cfa79c9e189c2ef4aeb833dd346a1"
+  artifacts:
+    handoff_blob: "346632a8655ddf639511d5d588ecc5d907a39980"
+    queue_blob: "fe785cce615e738eb8eeb6692d51f2fe18f570f9"
+    pointer_blob: "485fe13043a45f3d4e1a7483533d03547deac80b"
+    checklist_blob: "1063427bbe671f0596e36b1ee4e8be3eaa0afd32"
+    architecture_audit_blob: "6f800b6879f05f1935b88b405788226c197b4e16"
+    process_ledger_blob: "2a4fb1522432bf65a406e723020a822338324b97"
+    knowledge_ledger_blob: "5e9b5166d71cb35ebcd61091c28da996bf73f2d6"
+    sign_in_register_blob: "9cd07a73a6fca06aa77fce742d27fb31854f2bd6"
+  findings:
+    F7: "OUTPUT_ORDER_CANONICALIZATION_OPEN"
+    F8: "EVIDENCE_STATUS_SEMANTICS_OPEN"
+    F9: "TIMESTAMP_CANONICALIZATION_OPEN"
+    supplemental: "FUTURE_OBSERVED_AT; REVOKED_UNKNOWN_SUPPORT; SCHEMA_VERSION_DIGEST_BINDING; COMPONENT_MALFORMED_INPUT_TESTS; SAME_PROCESS_MUTATION_IS_NOT_A_SECURITY_BOUNDARY"
+  proposed_approach: "STRICT_CONSERVATIVE_V2_1_ADDITIVE_HARDENING; NOT_APPROVED"
+  source_changes: "NONE"
+  tests: "NOT_RUN"
+  compile: "NOT_RUN"
+  full_ci: "NOT_RUN"
+  v1_preservation: "REQUIRED_BYTE_IDENTICAL"
+  trust_gates: "U"
+  authorization: "NOT_EVALUATED"
+  F3: "EXTERNALLY_BLOCKED"
+  checklist_audit: "75 rows; 23 checked; 52 open; 0 duplicate IDs; 0 orphan child IDs; 0 checked parents with open descendants; PASS_WITH_OPEN_WORK"
+  next_action: "USER_SELECTS_REMEDIATION_APPROACH; THEN DESIGN_DOCUMENT_REVIEW_AND_APPROVAL"
