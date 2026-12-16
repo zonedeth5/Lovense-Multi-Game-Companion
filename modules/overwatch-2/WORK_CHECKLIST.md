@@ -38,7 +38,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 ### C. Features and user experience
 - [ ] OW2-FEAT-001 Match/session lifecycle.
-  - [ ] OW2-FEAT-001.a Implement the offline normalized match lifecycle reducer for match.started/match.ended; exact-event deduplication, identity-conflict abstention, wrong-game/source-health/live-disposition gates, and deterministic synthetic tests. Parent remains open for provider/lifecycle integration.
+  - [x] OW2-FEAT-001.a Implement the offline normalized match lifecycle reducer for match.started/match.ended; exact-event deduplication, identity-conflict abstention, wrong-game/source-health/live-disposition gates, and deterministic synthetic tests. **SYNTHETICALLY_CHECKED** — GitHub Actions runs 49729184777 and 49729211523: lifecycle 17/17, dataset audit 107/107, provider-status parser 5/5, py_compile PASS. Parent remains open for provider/lifecycle integration.
 - [ ] OW2-FEAT-002 Map/mode/queue metadata.
 - [ ] OW2-FEAT-003 Kill/assist/death candidates, policy-gated.
 - [ ] OW2-FEAT-004 Roster handling and identifier minimization.
@@ -108,6 +108,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
+| OW2-FEAT-001.a | SYNTHETICALLY_CHECKED | VERIFIED — GitHub Actions runs 49729184777, 49729211523 | SIMULATION + DERIVATION | Offline normalized match lifecycle reducer; 17 dedicated tests, 107 dataset-audit regressions, 5 provider-status parser regressions, Python compile all PASS. No provider/bridge/UI/live integration. | OW2-FEAT-001.b — next adjacent offline context projection; parent remains open |
 |---|---|---|---|---|---|
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 
@@ -981,3 +982,15 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
 - **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No checkbox state changed; no semantic completion, feature correctness, or empirical validation inferred.
 - **Next:** New bounded task cycle; select one next Overwatch feature/task from the active queue and perform pointer/blocker preflight.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-C110-T1
+
+- **Source branch:** `ow2/match-session-lifecycle`.
+- **Source blob before audit receipt:** 9281c0a4d04c0a97f7aad2f578b38f8ffa261e37.
+- **Scope:** active checkbox tree before the exact `## Per-item record` heading; dated execution/audit records excluded.
+- **Method:** parse the first stable ID token after each checkbox marker; check duplicate IDs, exact parent existence for dotted child rows, and checked parents with open descendants.
+- **Rows:** 48; checked: 12; open: 36; child rows: 0.
+- **Integrity:** duplicate IDs 0; missing parent IDs 0; orphan children 0; checked parents with open descendants 0.
+- **Result:** PASS_WITH_OPEN_WORK; structural integrity only. No semantic feature completion or live validation is inferred.
+- **Feature effect:** OW2-FEAT-001.a is checked only for the offline reducer/tests; parent OW2-FEAT-001 remains open.
