@@ -504,3 +504,19 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Limits:** No binary acquisition, sample inspection, annotation truth review, training, model inference, redistribution, or legal opinion. No Overwatch publisher authorization is inferred.
 - **I/P/V/E:** I=primary platform terms, asset cards, GitHub README/LICENSE blobs, source register; P=source-by-source rights-layer comparison; V=NOT_RUN; E=EXTERNAL + DERIVATION.
 - **Status:** UNPROMOTED. Adaptation ADAPT-OW2-029 PROPOSED; no implementation or promotion.
+
+
+## OW2-KNOW-025 — Purpose-scoped three-valued eligibility decomposition
+
+- **Claim:** Asset/purpose eligibility should be represented as a component-aware conjunction over TRUE/FALSE/UNKNOWN predicates; only aggregate TRUE satisfies an operational eligibility gate, while FALSE and UNKNOWN remain distinguishable in the audit record.
+- **Class:** DERIVATION.
+- **Origin:** TASK-OW2-SRC-005 Stage 3; derived from the component/purpose evidence dimensions identified in Stage 2 and strong Kleene three-valued conjunction.
+- **Scope:** Static eligibility reasoning for inventoried external assets and specifically named purposes. Not a legal conclusion and not a grant of permission.
+- **Derivation:** For finite predicate set P, aggregate E(P)=T iff all predicates are T; E(P)=F iff any predicate is F; otherwise E(P)=U. A missing/uncertain predicate must not be coerced to T. Seven atomic predicates yield 3^7=2,187 combinations for exhaustive synthetic truth-table testing.
+- **Assumptions:** Atomic evidence values are correctly assigned; component applicability is explicitly recorded; source evidence freshness/revocation is tracked.
+- **Counterevidence / limitations:** The logic does not establish the truth of any license, authority, privacy, retention, or platform-policy predicate. It cannot resolve legal ambiguity or uploader authority.
+- **Falsifiers:** A counterexample to the truth table, unknown-to-true promotion, component/purpose rights transfer, or failure to recompute after evidence revocation.
+- **Module implication:** Use a purpose- and component-scoped eligibility record; permit any asset operation only when the aggregate result is TRUE.
+- **Adaptation:** ADAPT-OW2-030; PROPOSED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
+- **Verification:** No executable tests run in Stage 3. Stage 4 will implement a pure synthetic oracle over all 2,187 combinations.
+- **Status:** UNPROMOTED; no empirical validation; no asset use authorized.
