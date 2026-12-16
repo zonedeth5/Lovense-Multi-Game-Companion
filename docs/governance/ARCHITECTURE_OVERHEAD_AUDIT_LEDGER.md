@@ -1419,3 +1419,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification:** 8 focused synthetic tests PASS in a reconstructed local harness using fetched source-equivalent files; focused py_compile PASS. Full repository CI NOT_VERIFIED because no run/status was returned for the latest commits.
 - **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
 - **Decision:** keep classifier module-local; no shared-core extraction or extra service justified. Do not treat structural completeness as semantic validation or live eligibility.
+
+## ARCH-AUDIT-2026-12-16-OW2-C114-T1 — Combat event policy classifier
+
+- **Scope:** TASK-OW2-FEAT-COMBAT-POLICY-001 / OW2-FEAT-003.a; offline classification of already-normalized kill/assist/death candidates.
+- **Placement:** pure module-local function at the normalized-envelope → feature-policy boundary. No provider adapter, parser, scheduler, persistence service, middleware, bridge, UI, or device hop added.
+- **Decision semantics:** only explicit SELF_CONFIRMED recipient scope yields OFFLINE_CANDIDATE; OTHER is EXCLUDED; UNKNOWN abstains. All returned records carry LIVE_DISABLED. This is not truth validation or output authorization.
+- **Privacy:** result shape contains event ID/type, disposition, policy status, reason, and evidence reference only; no player identity or raw payload fields are copied.
+- **Runtime path delta:** zero additional runtime hops; no production path active.
+- **Verification:** 12 focused synthetic tests PASS in a reconstructed local harness; exact-commit GitHub Actions run 49742568283 was observed IN_PROGRESS; final CI status pending.
+- **Overhead:** latency, memory, allocation count, storage, and UI impact NOT_MEASURED.
+- **Decision:** retain as a module-local pure classifier; no shared-core extraction or extra service boundary justified. Exact GEP payload mapping and publisher permission remain unresolved and outside this slice.
