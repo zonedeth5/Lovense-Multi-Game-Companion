@@ -1987,3 +1987,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW. Current source/test blobs 3b753461b58d0c23562a89f8cd61d93b7af817d2 / 4d11bbacd2b6e996e6fe1209f53310edcfced997; test execution NOT_RUN.
 - **Knowledge:** GK-007 appended to shared knowledge; no promoted-claims ledger change.
 - **Next:** Stage 4 technical verification of F7 only against exact current blobs; preserve raw results and environment; no source edits unless a falsifier is observed and separately authorized.
+
+### Run 5 / Global Cycle 146 / Overwatch Module Cycle 145 / Turn 1 — F7 Stage 3 adversarial correction
+
+- **Status:** STAGE_3_MATHEMATICAL_REVIEW_COMPLETE_WITH_LIMITS; F7 remains OPEN / ACCEPTANCE_NOT_PASSED.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE3-F7-MATHEMATICAL-DECOMPOSITION-2026-12-16.md`; final blob `ff3744fafa7a2ebcc7ab9f3352026f506b764204`.
+- **Finding:** Existing source sorts by `(scope, scope_id, predicate_name)`, and uniqueness follows from validated fixed predicate inventories and unique component IDs. But `_required_text` accepts `str` subclasses. A custom component-ID subclass can override `__lt__`; isolated Python reproduction shows output order changes under input permutation. Thus comparator totality is not established over the full accepted input domain.
+- **Recommended minimal repair:** require `type(value) is str` in the shared text validator; add a focused regression test for a custom `str` subclass component ID. No production code/test edits yet.
+- **Verification boundary:** repository tests/compile/CI NOT_RUN. Container cannot resolve github.com; GitHub connector has no workflow-dispatch/run facility. Isolated reproduction is not repository test evidence.
+- **Next:** Stage 4 is BLOCKED_PENDING_AUTHORIZED_EXECUTION_ENVIRONMENT. Resume TDD only where a focused RED test and full suite can be run against the exact branch revision. No live-game or device access.
