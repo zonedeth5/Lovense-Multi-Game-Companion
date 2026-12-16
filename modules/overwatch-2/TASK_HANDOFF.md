@@ -2184,3 +2184,11 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - Test inputs/expected/actual/limitations are in the report. Exact adapter blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; test blob 4d11bbacd2b6e996e6fe1209f53310edcfced997.
 - No production source/test edits; no compile, repository test suite, CI or benchmark. F7 remains OPEN / ACCEPTANCE_NOT_PASSED. BLK-006 remains external; rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
 - Next: obtain an authorized repository execution environment; run the focused subclass regression RED against exact current revision before making the minimal strict-string boundary repair.
+
+## Stage 4 concurrent branch reconciliation — current test blob
+
+- A later branch update changed the test file again after the first test-only commit. Current exact test blob: `57ebf72a5976c37596e9888ceb4dcac2519be377`; prior intermediate test blob: `f831708ad97f1e4a322fe224d7b62f14b0c7ab61`.
+- Current regression test is `test_component_id_rejects_str_subclasses_with_custom_ordering`. It tests constructor rejection directly using `dataclasses.replace(request.components[0], component_id=NonTotalOrderStr(...))`; it does not need to evaluate/sort the full envelope to test the shared input guard.
+- This is the current test contract to execute. The earlier intermediate test blob remains in Git history; do not revert the newer simpler test.
+- A separate Stage 4 isolated verification report and OW2-KNOW-026 ledger entry were also added on the branch. They correctly classify the comparator demonstration as isolated Python evidence, not repository-module/test evidence. Preserve those artifacts.
+- **Correction:** an earlier Stage 4 queue addendum contains a malformed intermediate hash before the exact test hash. The authoritative current test blob is `57ebf72a5976c37596e9888ceb4dcac2519be377`; the previous exact test blob was `f831708ad97f1e4a322fe224d7b62f14b0c7ab61`. No source code has changed and RED remains NOT_OBSERVED.
