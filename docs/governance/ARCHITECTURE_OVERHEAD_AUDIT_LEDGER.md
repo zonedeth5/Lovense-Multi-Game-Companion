@@ -1725,3 +1725,12 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** NOT_MEASURED. No runtime benchmark, memory/CPU, latency, or test-duration comparison was performed this turn.
 - **Coupling/safety:** No resolver, provider, network, game, account, bridge, device, or actuation dependency added. F16 wire codec remains deferred.
 - **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION; recommendations remain design-level and unapproved for implementation.
+
+### Run 4 / Global Cycle 139 / Overwatch Module Cycle 138 / Turn 1 — Stage 7 certification architecture audit
+
+- **Scope:** v2 timestamp parser/UTC canonicalization, evidence sort and digest, test coverage, Python CI pin, and historical artifact lineage.
+- **Static finding:** F12 requires a narrow validation boundary; F13 can be tested without changing result schema if tests distinguish raw-preserving full-object permutation from semantic canonical-digest invariance. No architecture rewrite is justified by current evidence.
+- **Workflow observation:** CI targets one interpreter (3.12); no cross-version matrix. This is coverage information, not a formal support contract.
+- **Lineage:** Stage 4 historical commit and blobs are reconciled; no further history rewrite required. Current-blob CI remains the missing evidence gate.
+- **Measured overhead:** NOT_MEASURED. No runtime, latency, memory, I/O, or benchmark run.
+- **Disposition:** NO_NEW_ARCHITECTURE_ADAPTATION at Stage 7; Stage 8 may consider one additive test-plan/documentation adaptation only. No safety, bridge, device, or provider boundary changed.
