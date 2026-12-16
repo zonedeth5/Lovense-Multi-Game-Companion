@@ -80,3 +80,15 @@ Do not block independent safe work merely because a separate decision is pending
 - **Closure reviewer:** none independent; this is an agent-recorded blocker investigation, not a resolution.
 - **Processing report:** `research/OW2-BLK-001-PROCESSING-2026-12-16.md`; created in this turn, commit `eb95f494d7da347e6c49e81c6a7787cc1605b635`; exact blob pending fetchback.
 - **Safety:** documentation-only; no real/private assets, game/provider/account/network/bridge/device/actuation.
+
+
+## Run 4 / Global Cycle 141 / Overwatch Module Cycle 140 / Turn 1 — OW2-BLK-001 closure
+
+- **Blocker:** OW2-BLK-001 — corrected MatchingGraphInputBoundary implementation plan lacked explicit user approval.
+- **Disposition:** RESOLVED — USER_APPROVAL_RECEIVED. The user explicitly approved the corrected implementation plan, including its proposed 6×6 exhaustive-search cap, in the current project conversation at 2026-12-16T08:39:40Z (03:39:40 America/New_York).
+- **Exact plan evidence:** blob ab0d597b620a5126808423bf6b9a7fb0ec8424c8 fetched and inspected in full. It defines an isolated standard-library synthetic oracle boundary, shared immutable normalized graph input, separate MC/MT/LC objectives, exact Fraction arithmetic, deterministic validation, pre-enumeration caps, tests-first tasks, and explicit no-production/no-live boundaries. The plan itself remains PLAN_ONLY; this turn did not implement it.
+- **Owner:** MOD-OW2 / Checklist Worker 03; approval authority remains the user. Approval is user-decision evidence, not technical verification.
+- **Acceptance/dependencies:** OW2-BLK-001 missing-approval condition is satisfied. OW2-BLK-002 remains a separately processed blocker; the approval wording includes the 6×6 cap, but its dedicated blocker turn is not collapsed into this one. OW2-BLK-005 still requires exact committed-revision test evidence before any execution claim. OW2-BLK-006 continues to constrain real-data truth, rights, empirical transfer, production, and live-use claims.
+- **Evidence class/status:** USER_DECISION; VERIFIED as a recorded explicit user decision from conversation context; plan contents OBSERVED by exact blob fetch. No tests, compilation, CI, benchmark, or implementation performed.
+- **Safety:** Synthetic/offline scope only. No live game/provider/account/network, bridge, device, or actuation.
+- **Next:** Dedicated Stage 8 promotion-candidate processing for OW2-PROMO-CAND-001, separately from any later processing of OW2-BLK-002.
