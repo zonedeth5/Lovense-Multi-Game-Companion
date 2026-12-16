@@ -461,3 +461,13 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - I/P/V/E: I=Stage 3, Stage 5, operating standard, blocker register; P=dialectic comparison and typed-boundary derivation; V=NOT_RUN; E=DERIVATION + SYNTHESIS.
 - Module implication: Use permissive audit preservation and strict typed eligibility gates; do not implement yet.
 - Status: UNPROMOTED; Stage 7 certification is next.
+
+### OW2-KNOW-023 — Stage 7 certification addendum
+
+- **Certification artifact:** `research/CANONICAL-FEATURE-IO-STAGE7-CLAIM-CERTIFICATION-2026-12-15.md`.
+- **Disposition:** CERTIFIED FOR BOUNDED DESIGN USE ONLY AFTER NARROWING; UNPROMOTED.
+- **Narrowed invariant:** Distinguish audit-retained records from model-facing records; enforce explicit purpose-specific admission at every model-facing boundary; eligibility grants and revocations require evidence and audit history.
+- **Corrections:** Train/evaluation eligibility are purpose-specific branches, not mandatory sequential states. Eligibility may be revoked when prerequisites are invalidated; transition history, not eligibility level, is append-only. Distinct nominal types are one implementation option, not universally required.
+- **Claim class:** DERIVATION + SYNTHESIS. Provenance is repository artifacts and static logical review; no empirical validation.
+- **Promotion:** NOT_READY; promoted ledger unchanged.
+- **Turn claim count:** One existing claim assessed; NO_NEW_CLAIM.
