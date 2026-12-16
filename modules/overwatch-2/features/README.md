@@ -169,3 +169,21 @@ not retained. Processing is bounded to 10,000 events, and every result remains
 This is an offline replay utility, not evidence that a live provider exposes
 a trustworthy ordering field. Test with
 `python -m unittest discover -s features/tests -p "test_*.py" -v`.
+
+
+## Offline combat-event correlation
+
+`combat_event_correlation.py` correlates already-normalized combat candidates
+to the final active match/round snapshot from `session_timeline.py`. It
+requires an explicitly ordered combat batch whose events all follow the
+snapshot's last lifecycle order, plus matching match and round identifiers.
+The existing combat policy gate must classify the event as explicitly
+`SELF_CONFIRMED`; `OTHER` remains excluded and `UNKNOWN` abstains.
+
+This is intentionally a snapshot correlation boundary, not a historical
+interleaved event join: it does not infer lifecycle state at arbitrary earlier
+orders. Candidate events cannot modify match or round state. Output includes
+only event ID/type/order and disposition/reason; raw payloads and player
+identity fields are not retained. Processing is bounded to 10,000 events.
+Every result remains `LIVE_DISABLED`; no haptic mapping, Lovense bridge,
+provider subscription, or device actuation is implemented.
