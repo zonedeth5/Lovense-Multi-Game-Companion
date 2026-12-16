@@ -1354,3 +1354,16 @@ The v0.3 package SHA-256 is `2d5b43a34db3ea8c9e8b3a8fd8d7c6ab04859c390503bb14231
 - Status: Stage 4 COMPLETE for synthetic truth-table verification. TASK-OW2-SRC-005 and checklist OW2-SRC-005 remain OPEN; no rights or real-asset eligibility claim is promoted. No full repository test suite or CI run.
 - Architecture overhead: no production runtime component or event/bridge/device path changed. Synthetic oracle runtime was not benchmarked; production runtime/memory/latency/storage overhead NOT_MEASURED.
 - Next bounded action: Stage 5 of 9 — adversarially review the oracle for predicate omission, invalid NOT_APPLICABLE handling, malformed mappings, and purpose/component scope confusion; synthetic-only.
+
+## Run 2 / Global Cycle 111 / Overwatch Module Cycle 110 / Turn 1 — TASK-OW2-SRC-005 Stage 5
+
+- **Task/pointer:** TASK-OW2-SRC-005 / OW2-SRC-005; existing worker claim retained. No duplicate task created.
+- **Stage:** 5 of 9 — adversarial review; COMPLETE for static review only.
+- **Artifact:** `modules/overwatch-2/research/OW2-SRC-005-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md`; commit `6672f0c8cf6e19c683c157cfad9895ba94752c51`; blob `7930871fff63fe6524e6656e89e34cd3c532e9fe`; exact fetchback verified.
+- **Findings:** F1 purpose/component/asset-revision scope is not bound by the current predicate mapping; F2 `permitted` is semantically over-broad and must not be treated as authorization; F3 NOT_APPLICABLE requires a future evidence-backed resolver; F4 scalar-string input is an edge-case test gap. Strong-Kleene conjunction is consistent by code inspection; no test rerun in this stage.
+- **Decision:** Keep the current module narrowly scoped as a synthetic three-valued logic primitive. Require a typed purpose/component/revision-bound adapter and a separate authorization boundary before product use. Do not expand scope to real asset decisions.
+- **Evidence:** Static code inspection + derivation. Prior Stage 4 test pass is recorded in prior handoff but was not independently rerun in Stage 5.
+- **Execution limits:** No code modification, test, CI, benchmark, asset acquisition, private data, annotation inspection, inference/training, Colab/GPU, Windows runtime, live game/provider/account/network, Lovense bridge, device, or actuation.
+- **Claim accounting:** No new promoted claim. Findings are review observations; adaptation remains unimplemented/unpromoted.
+- **Architecture overhead:** No production runtime change; runtime/memory/latency/storage/developer-time overhead NOT_MEASURED.
+- **Next bounded action:** Stage 6 of 9 — dialectic synthesis and minimal remediation plan: compare a narrow primitive plus typed adapter against expanding the oracle API; retain the simpler design unless enforceability tests falsify it.
