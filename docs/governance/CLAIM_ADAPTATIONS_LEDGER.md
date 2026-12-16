@@ -785,3 +785,16 @@ No adaptation records created by this file initialization. Existing research cla
 - The Stage 7 certification report's initial Stage 5 report blob transcription is superseded. Correct Stage 5 report blob: 2a0cfd0a824aeb0435ccc61254f5434808199b14.
 - Current corrected Stage 7 report: modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md; blob 5cc579291693be965d7cd1e04d82fd024a793e9e.
 - This is a citation-only correction; certification status and conclusions are unchanged.
+
+
+### ADAPT-OW2-035 — Stage 8 minimal test-architecture adaptation proposal
+
+- **Run/task:** Run 6 / Global Cycle 172 / Overwatch Module Cycle 171 / Turn 1; TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a.
+- **Proposal:** Keep the current pure event-ID comparator and runtime pipeline unchanged. Organize the existing adaptation as a test-only contract layer at the comparator call boundary: direct expected-output assertions remain primary; add minimal P0 MR-1 non-empty identity, MR-2 exact direction reversal, and MR-4 valid serialization-distinct field mutation; reuse a small deterministic strict-JSON fixture builder; defer MR-3 until incremental fault-detection value is demonstrated.
+- **Separation:** recursive strict JSON-domain validation and CLI NaN/Infinity rejection remain a separate P1 hardening child and public-API acceptance prerequisite. Do not mix them into the metamorphic test patch.
+- **Rationale:** the existing pure comparator boundary requires no runtime wrapper, cache, snapshot, service, dependency, or additional pipeline hop. A small test fixture helper centralizes valid preconditions without changing comparator semantics. Direct assertions remain necessary because metamorphic relations can preserve systematic defects.
+- **Acceptance:** non-empty identity; exact reversal of added/removed and changed snapshots; valid serialization-distinct mutation with exact before/after snapshots; preserve existing outer-array permutation test; all test inputs inside the strict JSON-safe domain; exact-revision RED/GREEN and raw outputs only after runner authorization.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REVIEW; Stage 8 report modules/overwatch-2/research/OW2-TEST-002-REPLAY-DIFF-STAGE8-ARCHITECTURE-ADAPTATION-2026-12-16.md, blob 836c240229cd7c5195f683656cb9f6127c4adb52. External source OW2-SRC-080 remains bounded to its own studied systems; no effectiveness result transferred.
+- **Counterevidence/risks:** overlap with direct assertions; common-mode defect preservation; fixture helper could hide precondition defects; test maintenance cost and incremental fault detection remain unmeasured.
+- **Falsifiers:** a relation counterexample under the strict domain; direct tests already covering the same fault classes; helper coupling/invalid-input masking; no incremental detection in later authorized evaluation; or measured maintenance cost disproportionate to benefit.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No source/test/schema/dependency/workflow/acceptance changes.
