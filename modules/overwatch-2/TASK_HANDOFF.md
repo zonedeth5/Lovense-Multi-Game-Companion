@@ -2173,3 +2173,14 @@ Run 4 / Stage 7 — certify claim classes, provenance, evidence state, uncertain
 - **Execution blocker:** local container DNS resolution for github.com failed; connected GitHub integration supports file and commit operations plus reading workflow runs, but no workflow dispatch or repository execution operation. No GitHub Actions run exists for the preceding branch head. The user must provide an authorized local/remote test-runner environment or the test command output.
 - **No source changes:** `eligibility_envelope_v2.py` unchanged; no workflow/CI changes. F7 acceptance NOT_PASSED. No live-game/provider/account/device activity.
 - **Next:** execute the focused regression against the exact test blob in an authorized environment; report command, Python version, stdout/stderr, and exit code. Do not implement until RED is observed.
+
+## Run 5 / Global Cycle 147 / Overwatch Module Cycle 146 / Turn 1 — Stage 4 F7 isolated verification
+
+- Owner: Manual Integrated Coding Agent (MOD-OW2), under the prior user-authorized remediation-child transfer; not Checklist Worker 01/02/03.
+- Sign-in: MANUAL-OW2-20261216-0452; register blob at sign-in 42130d6b49abc6bf9e0c33c544268c912bfae9e8.
+- Stage 4 result: PARTIALLY_COMPLETE_WITH_LIMITS. Isolated Python comparator reproduction executed; forward/reversed inputs yield different sorted outputs for a comparison-overriding str subclass. Exact adapter/test source blobs were fetched and statically inspected; repository module/suite not run.
+- Report: modules/overwatch-2/research/OW2-SRC-005-REMEDIATION-STAGE4-F7-ISOLATED-VERIFICATION-2026-12-16.md; commit 270355f693dafcd4551b9a1cf71af08b80b228a4; blob 48dfa77c81cbd423bd1c8c5ab7e2f33e2fd42454; exact fetchback verified.
+- Knowledge: OW2-KNOW-026 appended; OBSERVATION + SIMULATION + STATIC_REVIEW; unpromoted.
+- Test inputs/expected/actual/limitations are in the report. Exact adapter blob 3b753461b58d0c23562a89f8cd61d93b7af817d2; test blob 4d11bbacd2b6e996e6fe1209f53310edcfced997.
+- No production source/test edits; no compile, repository test suite, CI or benchmark. F7 remains OPEN / ACCEPTANCE_NOT_PASSED. BLK-006 remains external; rights UNKNOWN / DEFERRED; trust gates U; authorization NOT_EVALUATED.
+- Next: obtain an authorized repository execution environment; run the focused subclass regression RED against exact current revision before making the minimal strict-string boundary repair.
