@@ -1374,6 +1374,70 @@ public final class App {
         }
     }
 
+    private void runSystemDiagnostics(String pyCmd, Path hooksFolder) {
+        log("=== LMGC System Diagnostics ===");
+        log("Python: " + pyCmd + " (exists=" + Files.isRegularFile(Path.of(pyCmd)) + ")");
+        Path modelsDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "models");
+        for (String m : new String[]{
+                "ow2_fast_detector.onnx", "ow2_row_semantics.onnx",
+                "ow2_causal_envelope_policy.onnx", "fortnite_predictive_envelope_policy.onnx"}) {
+            Path mp = modelsDir.resolve(m);
+            log("Model " + m + ": " + (Files.isRegularFile(mp) ? "OK" : "missing"));
+        }
+        if (Files.isDirectory(hooksFolder)) {
+            try (var s = Files.list(hooksFolder)) {
+                List<String> hooks = s.filter(p -> p.getFileName().toString().endsWith(".py") && !p.getFileName().toString().startsWith("_"))
+                        .map(p -> p.getFileName().toString()).sorted().toList();
+                log("Custom hooks (" + hooks.size() + "): " + hooks);
+            } catch (IOException ex) {
+                log("Custom hooks scan failed: " + ex.getMessage());
+            }
+        }
+        log("LocalEventServer: " + (api != null && api.isRunning() ? "RUNNING on 127.0.0.1:" + cfg.getInt("api.port", 47821) : "STOPPED"));
+    }
+
+    private void createCustomHookTemplate(Path hooksFolder) {
+        String slug = JOptionPane.showInputDialog(frame, "Enter hook slug (lowercase letters, digits, underscores):", "my_custom");
+        if (slug == null) return;
+        slug = slug.trim().toLowerCase(Locale.ROOT);
+        if (!slug.matches("[a-z][a-z0-9_]{1,24}")) {
+            JOptionPane.showMessageDialog(frame, "Invalid slug. Use [a-z][a-z0-9_]{1,24}.");
+            return;
+        }
+        try {
+            Files.createDirectories(hooksFolder);
+            Path target = hooksFolder.resolve(slug + "_hook.py");
+            if (Files.exists(target)) {
+                JOptionPane.showMessageDialog(frame, "Already exists: " + target.getFileName());
+                return;
+            }
+            String tpl = """
+                    from __future__ import annotations
+                    from typing import Any, Sequence
+                    import numpy as np
+                    from hud_hooks import BaseHudHook, HookDetection, crop_norm
+
+                    class CustomUserHook(BaseHudHook):
+                        name = "%s"
+                        event_type = "elimination"
+                        roi_norm = (0.40, 0.40, 0.60, 0.60)
+                        cooldown_sec = 3.0
+                        confirm_frames = 2
+
+                        def inspect(self, frame_rgb: np.ndarray, *, timestamp_sec: float, killfeed_emissions: Sequence[Any] = ()) -> HookDetection:
+                            _crop = crop_norm(frame_rgb, self.roi_norm)
+                            return HookDetection(self.name, self.event_type, self.roi_norm, 0.0, False, {})
+
+                    def register_hook() -> BaseHudHook:
+                        return CustomUserHook()
+                    """.formatted(slug);
+            Files.writeString(target, tpl, StandardCharsets.UTF_8);
+            log("Created custom hook template: " + target);
+        } catch (IOException ex) {
+            log("Failed creating custom hook: " + ex.getMessage());
+        }
+    }
+
     private JComponent integrationsTabImpl() {
         JPanel p = form();
         JTextField port = new JTextField(cfg.get("api.port"), 6);
@@ -1425,7 +1489,7 @@ public final class App {
                 JOptionPane.showMessageDialog(frame, "live_audio_bridge.py not found in prototype/dl/.");
                 return;
             }
-            ProcessBuilder pb = new ProcessBuilder(pyCmd, script.toString(), "--live", "--post");
+            ProcessBuilder pb = new ProcessBuilder(pyCmd, script.toString(), "--live");
             pb.redirectErrorStream(true);
             pb.environment().put("PYTHONUNBUFFERED", "1");
             pb.environment().put("LMGC_API", "http://127.0.0.1:" + cfg.getInt("api.port", 47821));
@@ -1457,7 +1521,7 @@ public final class App {
                 Path script = resolveDlScript("live_audio_bridge.py");
                 if (script != null) {
                     launchVodSubprocess(
-                            List.of(pyCmd, script.toString(), "--wav-file", fc.getSelectedFile().getAbsolutePath(), "--post"),
+                            List.of(pyCmd, script.toString(), "--wav-file", fc.getSelectedFile().getAbsolutePath()),
                             "Running offline WAV audio bridge on " + fc.getSelectedFile().getName());
                 }
             }
@@ -1483,16 +1547,27 @@ public final class App {
             }
         }, "api-selftest").start());
 
+        JButton diagBtn = new JButton("System Diagnostics");
+        diagBtn.addActionListener(e -> runSystemDiagnostics(pyCmd, hooksFolder));
+
+        JButton newHookBtn = new JButton("New Custom Hook...");
+        newHookBtn.addActionListener(e -> createCustomHookTemplate(hooksFolder));
+
         JPanel launchRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         launchRow.add(audioToggleBtn);
         launchRow.add(testWavBtn);
         launchRow.add(openHooksBtn);
         launchRow.add(selfTestApiBtn);
 
+        JPanel diagRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        diagRow.add(diagBtn);
+        diagRow.add(newHookBtn);
+
         row(p, 0, "Local API port:", port);
         row(p, 1, "Token:", tokRow);
         row(p, 2, "", startStop);
         row(p, 3, "Launch Center:", launchRow);
+        row(p, 4, "Diagnostics:", diagRow);
         JTextArea doc = new JTextArea("""
                 Loopback-only HTTP API for external detectors (your deep-learning screen model, AutoHotkey, Stream Deck, log tailers).
                 All requests need header  X-LMGC-Token: <token>.   Events still require ARM and pass every safety cap.
@@ -1513,7 +1588,7 @@ public final class App {
         doc.setEditable(false);
         doc.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 4;
+        c.gridy = 5;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;

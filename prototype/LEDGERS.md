@@ -41,9 +41,9 @@ Adopted selectively from OMNI-SYNTH Ω (Sections III, V, VII, VIII, IX): strict 
 | Check | Environment | Result | Scope / Limitations |
 |---|---|---|---|
 | Upstream `src/test/java/domain/` (8 suites, untouched) | Windows 11, Temurin JDK 25 (`--release 21`) | `5 passed, 3 failed` (pre-existing upstream fixture session mismatch on `community-development`, matching CI runs `49073344907` / `49073339561`) | Left untouched per non-destructive policy |
-| `prototype/build.ps1 -Package` (`AllTests` linking `src/main/java/domain/` + `prototype/src/`) | Windows 11, Temurin JDK 25 (`--release 21`) | `19 passed, 0 failed`; `lmgc.jar` & `LMGC.exe` built | Unit + loopback wire tests + `CoreDomainBridge` + `SessionRecoveryCoordinator` + YouTube URL allowlist |
-| Packaged `LMGC.exe` loopback smoke test | Windows 11 | `alive: True`; `/status`, `/event -> DISARMED`, `/estop -> ok:true` | Local process launch + loopback HTTP verification |
-| Python unit tests (`prototype/integrations` + `prototype/dl`) | Python 3.12.10 (`onnxruntime 1.32.0`, CPU) | `35 passed, 0 failed` (9 integration + 26 DL/HUD-hook/chunking/envelope/replay/multi-game) | Includes real `killfeed.onnx` smoke check, YouTube URL allowlist, CenterNet decoder, semantic tracker, 8 HUD hooks, Run 7 half-open PTS/storage/manifest tests, causal/conformal envelope policy, UE `.replay` parser, and Fortnite/universal hooks |
+| `prototype/build.ps1 -Package` (`AllTests` linking `src/main/java/domain/` + `prototype/src/`) | Windows 11, Temurin JDK 25 (`--release 21`) | `23 passed, 0 failed`; `lmgc.jar` & `LMGC.exe` built | Unit + loopback wire + `GET /stats` + `EventMapping` presets + `UiTheme` + `no-auto-rearm` + `CoreDomainBridge` |
+| Packaged `LMGC.exe` loopback smoke test | Windows 11 | `alive: True`; `/status`, `/stats`, `/event -> DISARMED`, `/estop -> ok:true` | Local process launch + loopback HTTP verification |
+| Python unit tests (`prototype/integrations` + `prototype/dl`) | Python 3.12.10 (`onnxruntime 1.32.0`, CPU) | `51 passed, 0 failed` (9 integration + 42 DL/HUD-hook/audio/visualizer/policy/parser) | Includes `killfeed.onnx`, YouTube allowlist, HUD hooks, `live_audio_bridge`, `demo_visualizer`, `game_profiles`, `uefn_marker_hook`, `experience_envelope_policy` |
 | Annotated Batch Renderer (`process_videos_annotated.py --detector cascade`) | 9 pulled public OW2 MP4s (`ow2_match_clip_01..07`, `pvp`, `venture`) | `9/9` `_processed.mp4` `readable=True`, `267` logged events (`processed_summary.json`) + E2E `01_full` ARMED `Governor` (`ACCEPTED=5`, `COOLDOWN=5`, `DUPLICATE=2`, `LOW_CONFIDENCE=4`, `Vibrate:3/2s × 5`) | Simulated `DryRunTransport` end-to-end bridge dispatch + visual verification of rendered overlay frames (`7.25s`, `13.5s`) |
 | End-to-end 45-frame OW2 ONNX replay → ARMED `Governor` + `CoreDomainBridge` + `DryRunTransport` | Windows 11 (`c00fbe7` test frames, `killfeed.onnx`) | `45` images, `29` active frames, `64` boxes, `13` emitted → `3 ACCEPTED` (`3 Vibrate`), `9 DUPLICATE`, `1 LOW_CONFIDENCE`; `p50=227.71 ms`, `p95=287.97 ms` | Real neural inference + full loopback + safety governor verification (simulated device) |
 | Live Lovense Remote (`192.168.1.39:20010` / `127-0-0-1.lovense.club:30010`) | Physical hardware | `NOT_RUN` | User must verify with Lovense Remote in Game Mode |
@@ -83,7 +83,11 @@ promote_to_main_only_when:
 
 [POINTER_VECTOR]
 branch: prototype/v0.1-desktop-bridge
-stage: PROTOTYPE_V0.1_READY_WITH_PARALLEL_EXPERIMENTS
+stage: PROTOTYPE_V0.2_COMPLETE_CI_VERIFIED
+invariants:
+  - no_auto_rearm_fsm: ENFORCED
+  - provenance_isolation: ENFORCED
+  - atomic_pointer_hydration: ENFORCED
 parallel_branches:
   - exp/ow2-workshop-log-tailer
   - exp/ow2-wasapi-audio-cues
