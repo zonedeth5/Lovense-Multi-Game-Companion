@@ -2458,3 +2458,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Safety:** OW2-BLK-006 active; YouTube references/allowed metadata remain separate from audiovisual media bytes; source-specific authority required before local media enters processing. Rights UNKNOWN / DEFERRED; live-use NOT_EVALUATED.
 - **Metrics:** 50 GB remains a planning target. Storage capacity, throughput, time-to-first-chunk, p50/p95 latency, CPU/GPU/RAM, disk I/O, storage amplification and output quality remain NOT_MEASURED.
 - **Next:** Run 7 / Global Cycle 178 / Overwatch Module Cycle 177 / Turn 1 — Stage 4 end-to-end architecture synthesis and formal contract decomposition.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review
+
+- **Status:** Stage 5 adversarial review completed with limits; parent remains CLAIMED / OPEN; all OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static design review only. OW2-BLK-006 remains a hard external gate for media bytes, rights, authority, annotation truth, training, empirical transfer, production and live use; other blockers are unrelated to this bounded review.
+- **Reviewed:** first-batch capture algorithm v0.1 blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09 and immutable charter v0.1 blob db4c688086d2a922f9dab21986301d21eda52924.
+- **Result:** NOT_READY_FOR_IMPLEMENTATION pending P0 specification closure: typed canonical ID encoding; stable frame identity and timestamp tie/missing-value semantics; write-time storage quota; and atomic output/manifest publication plus crash recovery. P1 details include source post-hash, seek/B-frame semantics, timing/quantile definitions, retry state machine, allocated-storage accounting, complete machine-readable manifest schema, and metadata privacy.
+- **Artifacts:** research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; knowledge claim OW2-KNOW-034; architecture audit ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE5.
+- **Evidence:** STATIC_REVIEW + DERIVATION only. No code, tests, compile, CI, benchmark, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB remains a planning target.
+- **Next:** Stage 6 dialectic synthesis: compare minimum viable design alternatives for the P0 gaps; preserve unresolved choices and do not implement.
