@@ -10878,8 +10878,63 @@ manual_turn_run7_global_cycle180_ow2_video_ingest_stage6:
   status: "STAGE6_SYNTHESIS_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_TESTS; NO_BENCHMARK; NO_MEDIA; NO_CANONICAL_CHANGE"
   next_turn:
     run: 7
-    global_cycle: 181
-    module_cycle: 180
+    global_cycle: 182
+    module_cycle: 181
     turn: 1
-    stage: "7 of 9 — isolated candidate contract and machine-readable manifest schema"
-    action: "Draft versioned non-operational candidate contract and manifest schema; preserve alternative designs and platform gates; no code implementation or media access."
+    stage: "8 of 9 — adversarial review of candidate schema and benchmark matrix"
+    action: "Review schema completeness, types/ranges, null semantics, metric denominators, quantile/replication protocol, equal-PTS ownership, quota accounting, and publication recovery. Preserve unresolved platform gates; no implementation or media access."
+
+
+manual_turn_run7_global_cycle181_ow2_video_ingest_stage7:
+  run: 7
+  global_cycle: 181
+  module: "Overwatch 2"
+  module_cycle: 180
+  turn: 1
+  stage: "7 of 9 — isolated candidate contract and machine-readable manifest schema"
+  worker: "MOD-VIDEO / Manual Integrated Coding Agent"
+  branch: "community-development"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    stage6_input_blob: "18a77c77574967716ffe414a9be15a3b0be0c78a"
+    stage4_algorithm_blob: "417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09"
+    stage5_review_blob: "2abb3a90546af763abfc4895694c8b8413178309"
+  artifact:
+    path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE7-CANDIDATE-CONTRACT-BENCHMARK-SCHEMA-v0.1-2026-12-17.md"
+    commit: "17227d4817ed72fea31ed33f3eff334aaea51299"
+    content_type: "LOGICAL_SCHEMA + BENCHMARK_MATRIX + DESIGN_CONTRACT"
+  deliverables:
+    schema_sections: "provenance, source, timestamp_map, chunk_plan, execution, resources, validation, publication"
+    metrics: "source throughput, decode throughput, owned-frame throughput, first usable latency, p50/p95, useful-frame fraction, storage amplification/growth, retry/rework, parallel efficiency, quota headroom, boundary coverage"
+    experiment_matrix: "E0 instrumentation; E1 duration; E2 virtual-vs-physical; E3 concurrency; E4 decoder; E5 overlap; E6 cache; E7 retry/recovery; E8 quota; E9 timestamp edge cases"
+    decision_policy: "hard correctness/resource gates then constrained Pareto comparison; no arbitrary weighted score"
+  evidence:
+    class: "DESIGN + DERIVATION + STATIC_REVIEW"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights: "UNKNOWN / DEFERRED"
+    storage_50gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  unresolved:
+    - "Exact deterministic-CBOR profile/library and cross-language vectors"
+    - "Pinned decoder timestamp precedence and frame ordering"
+    - "Filesystem/project hard quota and allocated-byte semantics"
+    - "Same-filesystem rename, fsync and directory durability"
+    - "Synthetic conformance and crash-injection tests"
+  governance:
+    OW2_BLK_006: "ACTIVE"
+    canonical_pipeline_change: "NONE"
+    implementation: "NOT_AUTHORIZED_OR_PERFORMED"
+    F8_F9: "UNTOUCHED"
+  status: "STAGE7_CANDIDATE_SPECIFICATION_DRAFTED; NOT_READY_FOR_IMPLEMENTATION"
+  next_turn:
+    run: 7
+    global_cycle: 182
+    module_cycle: 181
+    turn: 1
+    stage: "8 of 9 — adversarial review"
+    action: "Adversarially review schema, metrics, experiment controls, quota and publication recovery; no implementation or media access."
