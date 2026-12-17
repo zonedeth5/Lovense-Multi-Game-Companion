@@ -2828,3 +2828,15 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Task/issue records:** queue commit 93ca39609679a231198e655083e249d028c0a465; pointer preflight commit ab6769909e1bcccd8f9a47628a6e4987eff220db.
 - **Safety:** no code, tests, compile, CI, benchmark, platform probe, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB is a planning ceiling only. Acceptance children .a–.h remain open.
 - **Next:** Stage 7 — prepare an isolated, versioned candidate contract and machine-readable manifest schema; no implementation or media access.
+
+
+## Run 7 / Global Cycle 181 / Overwatch Module Cycle 180 / Turn 1 — Stage 7 candidate schema and benchmark matrix
+
+- **Artifact:** `research/OW2-VIDEO-INGEST-STAGE7-CANDIDATE-CONTRACT-BENCHMARK-SCHEMA-v0.1-2026-12-17.md`; commit `17227d4817ed72fea31ed33f3eff334aaea51299`.
+- **Inputs:** Stage 6 dialectic synthesis blob `18a77c77574967716ffe414a9be15a3b0be0c78a`; Stage 4 algorithm blob `417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09`; Stage 5 review blob `2abb3a90546af763abfc4895694c8b8413178309`.
+- **Deliverable:** logical machine-readable per-attempt schema; provenance, source, timestamp-map, chunk-plan, execution, resource, validation and publication records; exact metric definitions; E0–E9 pre-registered synthetic-first experiment matrix; constrained Pareto decision policy; quota/publication contract; assumptions and falsifiers.
+- **Design rules:** JSON is an inspection/interchange shape only; deterministic CBOR remains provisional. Integer PTS and rational timebase retained. Equal-PTS groups indivisible in default time-based ownership. Null telemetry is unavailable, never zero. Hard write-time quota and verified commit-marker protocol remain platform gates.
+- **Disposition:** STAGE7_CANDIDATE_SPECIFICATION_DRAFTED; NOT_READY_FOR_IMPLEMENTATION. No chunk-size, decoder, segmentation or concurrency winner selected.
+- **Evidence:** DESIGN + DERIVATION + STATIC_REVIEW only. Tests, compilation, CI, platform probes, benchmarks and media access NOT_RUN. 50 GB capacity NOT_MEASURED.
+- **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no source implementation, dependencies, workers, queues, canonical schema, media bytes or canonical pipeline changes. F8/F9 untouched.
+- **Next:** Stage 8 adversarial review of field ranges, null semantics, metric denominators, quantile/replication rules, equal-PTS ownership, quota accounting and publication recovery. No implementation or media access.
