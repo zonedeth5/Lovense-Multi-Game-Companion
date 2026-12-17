@@ -2800,3 +2800,16 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Evidence class:** DESIGN + DERIVATION. No algorithm execution, implementation, tests, compilation, CI, benchmark, media acquisition, or runtime claim.
 - **Safety:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN / DEFERRED; no audiovisual bytes accessed; F8/F9 untouched.
 - **Next bounded action:** independent adversarial review of the algorithm and manifest schema; do not implement or alter canonical pipeline until review and separate authorization/benchmark gates pass.
+
+
+## Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review of first-batch capture algorithm
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO); SIGNIN-2026-12-16-OW2-VIDEO-INGEST-STAGE4-ADVERSARIAL-001; sign-in commit 5f2df370fcb039d6d73bb9ba83a46f7407fc2d81.
+- **Turn-open compliance:** Constitution v1.3, Foundational Agent Instructions v1.1, complete Shared Agent Knowledge blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01, Atomic Read Map blob 396e6f9b7ff7964eac54d8db387843f285ed03ca, module governance v1.0, module instructions, queue, checklist, pointer/blocker registers, charter and algorithm were inspected. Pointer OW2-PTR-TASK-OW2-VIDEO-INGEST-001; preflight receipt appended to ISSUE_BLOCKER_POINTERS.md. Decision PROCEED_WITH_LIMITS for static review only.
+- **Review target:** algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09; immutable charter v0.1 blob db4c688086d2a922f9dab21986301d21eda52924.
+- **Outcome:** NOT_READY_FOR_IMPLEMENTATION. P0 issues: (1) typed canonical encoding/domain separation for deterministic IDs is underspecified; (2) frame identity and repeated/missing/negative/non-monotonic PTS semantics are incomplete; (3) boundary tie/final-exclusive-end rules need deterministic ownership; (4) job-level free-space checks do not enforce a hard write-time cap; (5) atomic publication/crash recovery semantics are unspecified. P1 issues: post-run source hash, seek/B-frame semantics, monotonic timing and quantile definitions, retry/fencing state machine, allocated-storage accounting, complete manifest schema, and metadata privacy.
+- **Report:** research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; commit dda2a6e033094f42db596b59fa8e09f42f441320.
+- **Knowledge claim:** OW2-KNOW-034 — digest reproducibility requires injective typed canonical byte encoding; DEFINITION + DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE5 appended; all runtime/resource overhead remains NOT_MEASURED.
+- **Checklist:** no acceptance checkbox changed; parent and children remain open. Rights UNKNOWN / DEFERRED; OW2-BLK-006 active. No media, source code, tests, compile, CI, benchmark, fork, vote, merge, or canonical pipeline change.
+- **Next:** Stage 6 dialectic synthesis of minimum P0 design corrections and alternatives; no implementation or media access.
