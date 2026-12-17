@@ -2840,3 +2840,17 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Evidence:** DESIGN + DERIVATION + STATIC_REVIEW only. Tests, compilation, CI, platform probes, benchmarks and media access NOT_RUN. 50 GB capacity NOT_MEASURED.
 - **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no source implementation, dependencies, workers, queues, canonical schema, media bytes or canonical pipeline changes. F8/F9 untouched.
 - **Next:** Stage 8 adversarial review of field ranges, null semantics, metric denominators, quantile/replication rules, equal-PTS ownership, quota accounting and publication recovery. No implementation or media access.
+
+
+## Run 7 / Global Cycle 182 / Overwatch Module Cycle 181 / Turn 1 — Stage 8 adversarial review
+
+- **Artifact:** `research/OW2-VIDEO-INGEST-STAGE8-ADVERSARIAL-REVIEW-2026-12-17.md`; commit `590528f26b64850c20a37ef31d119dd7d447067d`.
+- **Review target:** Stage 7 candidate contract/schema v0.1, blob `eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c`.
+- **Outcome:** STATIC REVIEW COMPLETE; CANDIDATE NOT_READY_FOR_IMPLEMENTATION.
+- **Blocking P0 findings:** (1) logical example is not a normative validator-enforceable schema; (2) repeated-PTS and terminal frame ownership cannot be reconstructed unambiguously; (3) null-plus-reason rule is not represented structurally; (4) publication durability sequence is not a platform-specific crash-consistency contract.
+- **P1 findings:** metric timing/denominators; retry/rework aggregation; p95 sample sufficiency; allocated-storage accounting; canonical ID preimage grammar; independent decoder oracle; physical segmentation/keyframe confounds; quota write-path scope; telemetry sampling/aggregation.
+- **P2 clarifications:** declared vs observed metadata; acquisition chunking scope; cache/concurrency controls; synthetic fixture strata; separation of host and artifact fingerprints.
+- **Disposition:** Stage 7 v0.1 preserved unchanged. Stage 9 to synthesize minimum v0.2 amendments and acceptance tests; no implementation.
+- **Evidence:** DESIGN + DERIVATION + STATIC_REVIEW. No code, tests, compilation, CI, platform probe, benchmark, or media bytes accessed.
+- **Safety/change control:** Rights UNKNOWN / DEFERRED; OW2-BLK-006 ACTIVE; 50 GB planning ceiling only; capacity NOT_MEASURED; canonical pipeline unchanged; F8/F9 untouched.
+- **Next:** Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1 — Stage 9 synthesis and v0.2 amendment/acceptance plan. No implementation or media access.
