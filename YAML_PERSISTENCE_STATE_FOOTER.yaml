@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 7
-  cycle: 179
+  cycle: 180
   turn: "1"
-  current_step: "Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review of first-batch capture algorithm; P0 design gaps recorded; implementation not ready"
-  status: "RUN7_STAGE5_REVIEW_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK; 50_GB_PLANNING_TARGET; STAGE6_NEXT"
+  current_step: "Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1 — Stage 6 dialectic synthesis; five P0 alternatives compared; platform dependencies remain open"
+  status: "RUN7_STAGE6_DIALECTIC_SYNTHESIS_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; OPEN_PLATFORM_DEPENDENCIES; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK; STAGE7_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -10790,3 +10790,96 @@ manual_turn_run7_global_cycle179_ow2_video_ingest_stage5:
     turn: 1
     stage: "6 of 9 — dialectic synthesis"
     action: "Compare the minimum viable alternatives for the P0 canonical encoding, frame identity/boundaries, write-time storage quota, and atomic publication/recovery contracts; preserve unresolved choices; no implementation or media access."
+
+
+manual_turn_run7_global_cycle180_ow2_video_ingest_stage6:
+  run: 7
+  global_cycle: 180
+  module: "Overwatch 2"
+  module_cycle: 179
+  turn: 1
+  stage: "6 of 9 — dialectic synthesis"
+  worker: "MOD-VIDEO / Manual Integrated Coding Agent"
+  branch: "community-development"
+  sign_in: "SIGNIN-2026-12-16-OW2-VIDEO-INGEST-STAGE6-DIALECTIC-001"
+  sign_in_commit: "b3e608740ace673387114f9411565d30fb179d5d"
+  sign_out: "SIGNOUT-2026-12-16-OW2-VIDEO-INGEST-STAGE6-DIALECTIC-001"
+  sign_out_commit: "f44aaf5bb37224e702d81260b5691f1a6fa54796"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    algorithm_blob: "417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09"
+    stage5_review_blob: "2abb3a90546af763abfc4895694c8b8413178309"
+    acceptance_children: "OW2-VIDEO-INGEST-001.a through .h remain OPEN"
+  preflight:
+    decision: "PROCEED_WITH_LIMITS"
+    blocker: "OW2-BLK-006 ACTIVE; media-byte acquisition, rights, authority, annotation truth, training, empirical transfer, production and live use remain gated"
+  synthesis:
+    disposition: "DIALECTIC_SYNTHESIS_COMPLETE_WITH_OPEN_PLATFORM_DEPENDENCIES; NOT_READY_FOR_IMPLEMENTATION"
+    provisional_candidate:
+      canonical_encoding: "Deterministic CBOR; strict typed fixed schema; schema version and domain separation; exact profile/library conformance open"
+      frame_identity: "Per-timestamp-map-revision frame ordinal; PTS/DTS retained as attributes; pinned decoder ordering open"
+      boundary_policy: "Equal-PTS groups indivisible; half-open intervals; explicit end-of-domain sentinel; synthetic proof not run"
+      storage: "Hard write-time quota on dedicated managed workspace; filesystem/project quota support open"
+      publication: "Same-filesystem staging; durable flush; immutable revision; hash-checked commit marker; platform semantics open"
+    alternatives_retained:
+      - "Strict canonical JSON"
+      - "Explicit ordinal partition of equal-PTS groups"
+      - "Free-space polling as admission/monitoring signal only"
+      - "SQLite transactional manifest for later comparison"
+    platform_gates:
+      - "Pin and verify deterministic-CBOR profile/library"
+      - "Pin decoder frame output ordering and timestamp precedence"
+      - "Verify hard quota support on target filesystem"
+      - "Verify rename/fsync/directory-flush crash-durability semantics"
+  evidence:
+    class: "STATIC_REVIEW + DERIVATION"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights: "UNKNOWN / DEFERRED"
+    runtime_overhead: "NOT_MEASURED"
+    50_gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  knowledge:
+    claim: "OW2-KNOW-035"
+    class: "DEFINITION + DERIVATION + STATIC_REVIEW"
+    status: "RECORDED; NOT_TESTED; UNPROMOTED"
+    ledger_blob: "c3c08c262155be39383c40ffda7c8c9569f91919"
+  architecture:
+    audit_blob: "6eed78d7b1b0048bdaa038611770333ecb32cfc0"
+    canonical_pipeline_change: "NONE"
+    new_service_or_worker_concurrency: "NONE_PROPOSED"
+    measured_overhead: "NOT_MEASURED"
+  checklist:
+    active_rows: 86
+    checked: 24
+    open: 62
+    duplicate_ids: 0
+    orphan_dotted_children: 0
+    checked_parents_with_open_descendants: 0
+    acceptance_checkbox_changes: "NONE"
+    recursive_audit: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+    audit_blob: "5a9fd289953466943c14a59bf0b255b4e3e5d74b"
+  repository:
+    synthesis_report_commit: "c48f9427ea59cddb3d5b4d2a3d0aaa44690bb5e4"
+    synthesis_report_blob: "18a77c77574967716ffe414a9be15a3b0be0c78a"
+    queue_commit: "93ca39609679a231198e655083e249d028c0a465"
+    pointer_preflight_commit: "ab6769909e1bcccd8f9a47628a6e4987eff220db"
+    handoff_commit: "84eeefa085780b593d3d010423eebe7c1f268725"
+    signout_commit: "f44aaf5bb37224e702d81260b5691f1a6fa54796"
+  change_control:
+    canonical_baseline: "IMMUTABLE_BY_DEFAULT"
+    candidate_isolated: "NOT_CREATED; DESIGN_REPORT_ONLY"
+    vote: "NONE"
+    merge: "NONE"
+  status: "STAGE6_SYNTHESIS_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_TESTS; NO_BENCHMARK; NO_MEDIA; NO_CANONICAL_CHANGE"
+  next_turn:
+    run: 7
+    global_cycle: 181
+    module_cycle: 180
+    turn: 1
+    stage: "7 of 9 — isolated candidate contract and machine-readable manifest schema"
+    action: "Draft versioned non-operational candidate contract and manifest schema; preserve alternative designs and platform gates; no code implementation or media access."
