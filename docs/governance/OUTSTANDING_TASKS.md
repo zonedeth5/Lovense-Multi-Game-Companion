@@ -2469,3 +2469,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Artifacts:** research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md; knowledge claim OW2-KNOW-034; architecture audit ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE5.
 - **Evidence:** STATIC_REVIEW + DERIVATION only. No code, tests, compile, CI, benchmark, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB remains a planning target.
 - **Next:** Stage 6 dialectic synthesis: compare minimum viable design alternatives for the P0 gaps; preserve unresolved choices and do not implement.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1 — Stage 6 dialectic synthesis
+
+- **Status:** Stage 6 synthesis complete with platform dependencies open; parent remains CLAIMED / OPEN; acceptance children OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static/documentary synthesis only. OW2-BLK-006 remains a hard gate for media-byte acquisition, rights, authority, annotation truth, training, empirical transfer, production and live use.
+- **Inputs:** first-batch algorithm v0.1 blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09; Stage 5 adversarial review blob 2abb3a90546af763abfc4895694c8b8413178309.
+- **Synthesis:** provisional candidate recommends deterministic typed/domain-separated CBOR; per-map-revision frame ordinals with timestamp attributes; indivisible equal-PTS groups and explicit terminal sentinel; hard write-time quota on a dedicated managed workspace; same-filesystem staging, durable flush, immutable revision, hash-checked commit marker.
+- **Alternatives retained:** strict canonical JSON; ordinal split of equal-PTS groups as an explicit future mode; free-space polling as an admission signal only; SQLite manifest transaction as a future comparison. No alternative is silently deleted.
+- **Open platform gates:** CBOR profile/library conformance; pinned decoder ordering and timestamp precedence; actual hard quota support; actual filesystem durability/rename semantics. These must be verified before candidate implementation.
+- **Artifacts:** research/OW2-VIDEO-INGEST-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md; knowledge claim OW2-KNOW-035; architecture audit ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE6.
+- **Evidence:** STATIC_REVIEW + DERIVATION only. No code, tests, compile, CI, benchmark, platform probe, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB remains a planning ceiling only.
+- **Disposition:** DIALECTIC_SYNTHESIS_COMPLETE_WITH_OPEN_PLATFORM_DEPENDENCIES; NOT_READY_FOR_IMPLEMENTATION.
+- **Next:** Stage 7 — prepare a versioned isolated candidate contract and machine-readable manifest schema; no implementation or media access.
