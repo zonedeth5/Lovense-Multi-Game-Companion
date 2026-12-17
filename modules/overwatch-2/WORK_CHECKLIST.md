@@ -1784,3 +1784,25 @@ Pair-level acceptance is conjunctive:
 - **Outcome:** DEFERRED_WITH_REASON; blocker remains EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY. The explicit user approval of the 6×6 cap is already recorded; measured performance evidence remains required.
 - **Evidence:** `research/OW2-BLK-002-PROCESSING-2026-12-16.md`; blocker register, issue pointer registry, queue, handoff and architecture audit updated with exact readback.
 - **Status:** parent OW2-GOV-009 and child OW2-GOV-009.b remain open because other blockers still require separate dedicated turns. No checkbox marked complete.
+
+
+## Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review
+
+- [x] Completed static adversarial review of the first-batch capture algorithm and manifest requirements. Report: research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md. Disposition NOT_READY_FOR_IMPLEMENTATION; P0 design ambiguities must be resolved before implementation planning. No source/test/implementation or acceptance checkbox changed.
+- [x] Appended exactly one knowledge claim, OW2-KNOW-034, to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md. Evidence class DEFINITION + DERIVATION + STATIC_REVIEW; UNPROMOTED / NOT_TESTED.
+- [x] Appended Stage 5 architecture-overhead audit; all runtime/resource overhead remains NOT_MEASURED.
+- **Safety:** OW2-BLK-006 remains ACTIVE; no audiovisual bytes, private media, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED. No tests, compilation, CI, benchmark, fork, vote, merge, or canonical pipeline change.
+- **Next:** Stage 6 dialectic synthesis of minimum P0 design corrections and alternatives; no implementation or media access.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-16-OW2-RUN7-C179-STAGE5-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review.
+- **Timing:** second-to-last repository action; root YAML footer update and exact fetchback are final.
+- **Scope/method:** active structural checkbox tree from file start through the line immediately before `## Per-item record`; historical execution records and audit narratives excluded. Stable IDs parsed from the first token; duplicate IDs, dotted-child parent existence, and checked-parent/open-child consistency checked.
+- **Exact pre-audit checklist blob:** 7af76e88f7eab99464a55889ffc3f439721891ee.
+- **Counts:** 86 active rows; 24 checked; 62 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants; 0 missing IDs.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY; this validates checklist structure only, not implementation, tests, rights, production readiness, or live authorization.
+- **Mutation:** append-only audit and turn record; no existing checklist checkbox or acceptance state changed. The new review record is historical execution evidence, not a module-completion claim.
+- **Next:** Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1 — Stage 6 dialectic synthesis of the minimum P0 design corrections and retained alternatives.
