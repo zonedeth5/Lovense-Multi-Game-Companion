@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 7
-  cycle: 177
+  cycle: 179
   turn: "1"
-  current_step: "Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1 — Stage 3 repository inspection complete; Decord, DALI and PyAV retained as benchmark/reference candidates only"
-  status: "RUN7_STAGE3_COMPLETE_WITH_LIMITS; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK; 50_GB_PLANNING_TARGET; STAGE4_NEXT"
+  current_step: "Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1 — Stage 5 adversarial review of first-batch capture algorithm; P0 design gaps recorded; implementation not ready"
+  status: "RUN7_STAGE5_REVIEW_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK; 50_GB_PLANNING_TARGET; STAGE6_NEXT"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 7 / Global Cycle 177 / Overwatch Module Cycle 176 / Turn 1: Stage 3 repository inspection complete for TASK-OW2-VIDEO-INGEST-001; Decord/DALI/PyAV are unadopted candidates; no media, tests, benchmark or canonical change"
+    current_task: "Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1: Stage 5 adversarial review complete for TASK-OW2-VIDEO-INGEST-001; NOT_READY_FOR_IMPLEMENTATION pending P0 manifest/identity/storage/publication specifications; no media, tests, benchmark or canonical change"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_V1.0_CHECKED; SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_REVALIDATED; BLK001_RESOLVED_NOT_RELEVANT; BLK002_USER_DECISION_PENDING_NOT_RELEVANT; BLK003_RESOLVED_NOT_RELEVANT; BLK004_EVIDENCE_PENDING_NOT_RELEVANT; BLK005_NOT_RUN_NOT_RECORDED_NOT_RELEVANT; BLK006_EXTERNAL_GATE_NOT_RELEVANT_TO_SYNTHETIC_SCOPE; QUEUE_CLAIMED; CHECKLIST_CHILD_ADDED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -10689,3 +10689,104 @@ manual_turn_run7_global_cycle177_ow2_video_ingest_stage3:
     stage: "4 of 9 — end-to-end architecture synthesis and formal contract decomposition"
     action: "Define source/reference, authority, media object, timebase map, virtual/physical chunk, 50 GB storage ledger, job/attempt/lease, worker observation, aggregate revision and review contracts; pre-register authorized-fixture benchmarks without changing canonical pipeline"
 
+
+manual_turn_run7_global_cycle179_ow2_video_ingest_stage5:
+  run: 7
+  global_cycle: 179
+  module: "Overwatch 2"
+  module_cycle: 178
+  turn: 1
+  stage: "5 of 9 — adversarial review (task-local video-ingestion handoff)"
+  worker: "MOD-VIDEO / Manual Integrated Coding Agent"
+  branch: "community-development"
+  sign_in: "SIGNIN-2026-12-16-OW2-VIDEO-INGEST-STAGE4-ADVERSARIAL-001"
+  sign_in_commit: "5f2df370fcb039d6d73bb9ba83a46f7407fc2d81"
+  sign_out: "SIGNOUT-2026-12-16-OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-001"
+  sign_out_commit: "3a8dafc6be900884da1ba3d8740e1419c76fa48c"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer_id: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    reviewed_algorithm_blob: "417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09"
+    charter_blob: "db4c688086d2a922f9dab21986301d21eda52924"
+    acceptance_children: "OW2-VIDEO-INGEST-001.a through .h remain OPEN"
+  preflight:
+    decision: "PROCEED_WITH_LIMITS"
+    blocker_register_blob: "09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5"
+    active_constraint: "OW2-BLK-006 ACTIVE; media-byte acquisition, rights, authority, annotation truth, training, empirical transfer, production and live use remain gated"
+    other_blockers: "BLK-001/003/007 resolved for unrelated scopes; BLK-002/004/005 unrelated to static design review"
+  evidence:
+    class: "STATIC_REVIEW + DERIVATION"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    runtime: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights: "UNKNOWN / DEFERRED"
+    trust: "UNKNOWN"
+    live_use_authorization: "NOT_EVALUATED"
+    measurements: "NOT_MEASURED"
+  findings:
+    disposition: "NOT_READY_FOR_IMPLEMENTATION"
+    P0:
+      - "Versioned typed canonical byte encoding and domain separation for deterministic IDs"
+      - "Stable per-frame identity and repeated/missing/negative/non-monotonic PTS semantics"
+      - "Deterministic boundary tie rules and exact frame ownership"
+      - "Hard write-time storage quota and declared byte-unit/accounting semantics"
+      - "Atomic output publication and crash-recovery protocol"
+    P1:
+      - "Post-run source hash verification"
+      - "Seek/keyframe/B-frame and DTS/PTS behavior"
+      - "Monotonic timing, sampling and quantile definitions"
+      - "Retry/fencing state machine"
+      - "Allocated-storage accounting"
+      - "Complete machine-readable manifest schema"
+      - "Metadata privacy/redaction"
+  artifacts:
+    report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md"
+    report_commit: "dda2a6e033094f42db596b59fa8e09f42f441320"
+    report_blob: "2abb3a90546af763abfc4895694c8b8413178309"
+    knowledge_claim: "OW2-KNOW-034"
+    knowledge_ledger_commit: "8aee85d1013487c8157160015b03ad372b760993"
+    knowledge_ledger_blob: "49066aa9d4b324a25a2fe1131ae9e73dd89c89b8"
+    architecture_audit_commit: "fe0dcb05c06149d9be8c48b7d55e868a49cba90f"
+    architecture_audit_blob: "bcf4e7981c864d7200b00868f96f6474e850e7aa"
+    queue_commit: "c999c7487efc856a7bc39f1e9a8e81edc91635f4"
+    queue_blob: "22561b0ed0ef2dba6eddb68804dfd7890a9d22f6"
+    handoff_commit: "591c60a20b248fd7a10fcc092672039df6bfac0d"
+    handoff_blob: "b1d2bf1160a7bc150f3312e78abcb493008bc758"
+    pointer_registry_commit: "1d3cbfae1790afcb7e5c7a061dce95ec39daaf85"
+    pointer_registry_blob: "351e65f30425b903b5a8adf32695a803a5c87d7d"
+    checklist_commit: "c432ae1ffbb6f849e06011bfb4ba56e45faaca6f"
+    checklist_blob: "90b64e57f6f98f2e0d9e6311b8acd03eb768839f"
+    sign_in_register_blob: "a53acae5cb30ca34695a62753b1a3271b839547d"
+  checklist:
+    active_rows: 86
+    checked: 24
+    open: 62
+    duplicate_ids: 0
+    orphan_dotted_children: 0
+    checked_parents_with_open_descendants: 0
+    acceptance_checkbox_changes: "NONE"
+    recursive_audit: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+  architecture:
+    canonical_pipeline_change: "NONE"
+    measured_overhead: "NOT_MEASURED"
+    disposition: "NO_CANONICAL_ARCHITECTURE_CHANGE"
+  immutable_change_control:
+    canonical_baseline: "IMMUTABLE_BY_DEFAULT"
+    candidate_isolation: "FORK_OR_BRANCH_REQUIRED"
+    evidence_gate: "REPRODUCIBLE_EVIDENCE_AND_ADVERSARIAL_REVIEW_REQUIRED"
+    prior_turn_ledger_promotion: "REQUIRED_BEFORE_VOTE"
+    loop_decision: "STRICT_MAJORITY_OF_PREPINNED_REGISTERED_LOOP_ROSTER"
+    electorate_and_quorum: "NOT_PINNED"
+    vote: "NONE"
+    merge: "NONE"
+  status: "STAGE5_ADVERSARIAL_REVIEW_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_TESTS; NO_BENCHMARK; NO_MEDIA; NO_CANONICAL_CHANGE"
+  next_turn:
+    run: 7
+    global_cycle: 180
+    module_cycle: 179
+    turn: 1
+    stage: "6 of 9 — dialectic synthesis"
+    action: "Compare the minimum viable alternatives for the P0 canonical encoding, frame identity/boundaries, write-time storage quota, and atomic publication/recovery contracts; preserve unresolved choices; no implementation or media access."
