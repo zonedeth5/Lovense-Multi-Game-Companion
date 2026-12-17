@@ -2183,3 +2183,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Safety/policy:** static public source review only. No media/API data, code, dependencies, runtime, tests, compilation, CI, benchmark, fork, merge or vote. OW2-BLK-006 active; no media authority or rights inferred.
 - **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; design/benchmark candidates only; no promotion.
 - **Next measurement:** compare PyAV/FFprobe timestamp maps, FFmpeg virtual-vs-stream-copy segment access, Decord batch-vs-reference frame extraction, and DALI only on verified compatible hardware using the same authorized fixtures and predeclared metrics. No benchmark executed or authorized by this audit entry.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE5 — adversarial review of first-batch capture design
+
+- **Run/task:** Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Pipeline slice:** source/authority admission → immutable source/hash → rational PTS/timebase map → virtual chunk plan → sequential job/attempt → output publication → batch closeout.
+- **Static findings:** virtual chunks and sequential execution avoid adding a new service or runtime hop. The principal overhead risk is manifest/evidence volume: per-frame timestamp maps, raw resource samples, immutable attempts and revisioned manifests add storage and writes. P0 gaps include unspecified typed canonical encoding, frame identity for repeated/missing timestamps, hard write-time storage quota, and atomic publication/recovery semantics.
+- **Measured:** runtime, manifest bytes/frame, write amplification, seek/decode overhead, resource sampling cost, storage amplification, throughput, p50/p95, and recovery time all NOT_MEASURED.
+- **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; REVIEW_NOT_READY_FOR_IMPLEMENTATION. Do not reduce provenance or raw samples to optimize overhead before a reproducible baseline. On authorized synthetic fixtures, measure manifest bytes per frame, write amplification, timestamp-map generation cost, hash/revalidation cost, and resource-sampling overhead.
+- **Evidence:** STATIC_REVIEW + DERIVATION; Stage 5 report blob pending final fetchback; reviewed algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09.
+- **Next:** Stage 6 dialectic synthesis of minimum design corrections; no code, media, fork, vote, merge, or runtime change.
