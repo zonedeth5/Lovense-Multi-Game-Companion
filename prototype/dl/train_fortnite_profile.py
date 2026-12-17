@@ -52,7 +52,30 @@ FORTNITE_VIDEO_SOURCES: list[dict[str, str]] = [
         "url": "https://archive.org/download/youtube-f6W5kf_iKpQ/f6W5kf_iKpQ.mp4",
         "license": "Public Archive",
     },
+    {
+        "filename": "fn_twitch_jetpack.mp4",
+        "url": "https://archive.org/download/twitch-clips-247260603/Jetpack_Action_in_Fortnite-247260603.mp4",
+        "license": "Public Archive",
+    },
+    {
+        "filename": "fn_twitch_combat_01.mp4",
+        "url": "https://archive.org/download/twitch-clips-205322905/FORTNITE_PRO_ZEIGT_SEINE_SKILLS_nicht-205322905.mp4",
+        "license": "Public Archive",
+    },
+    {
+        "filename": "fn_twitch_combat_02.mp4",
+        "url": "https://archive.org/download/twitch-clips-202873710/Der_absolute_ULTRA_FORTNITE_PRO_nicht-202873710.mp4",
+        "license": "Public Archive",
+    },
+    {
+        "filename": "fn_raven_gameplay.mp4",
+        "url": "https://archive.org/download/youtube-U3ddmGcax8o/U3ddmGcax8o.mp4",
+        "license": "Public Archive",
+    },
 ]
+
+FN_VAL_VIDEOS = {"fn_twitch_combat_01.mp4"}
+FN_TEST_VIDEOS = {"fn_ch4s4_gameplay.mp4", "fn_twitch_combat_02.mp4"}
 
 
 def pull_fortnite_videos(root: Path) -> list[Path]:
@@ -125,7 +148,7 @@ def train_and_export_fortnite(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
             continue
         w_arr = build_causal_history_windows(np.stack(feats, axis=0), window_len=WINDOW_LEN)
         t_dict = compute_oracle_teacher_targets(np.array(ts_list, dtype=np.float64), events)
-        split_id = 2 if mp4.name == "fn_ch4s4_gameplay.mp4" else 0
+        split_id = 2 if mp4.name in FN_TEST_VIDEOS else (1 if mp4.name in FN_VAL_VIDEOS else 0)
         all_w.append(w_arr)
         all_env.append(t_dict["envelope"])
         all_1s.append(t_dict["climax_1s"])
@@ -139,32 +162,45 @@ def train_and_export_fortnite(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
     y_3s = np.concatenate(all_3s, axis=0)
     splits = np.concatenate(all_splits, axis=0)
 
-    tr_idx = np.where(splits == 0)[0]
-    cut = int(len(tr_idx) * 0.82)
-    tr_sel, va_sel = tr_idx[:cut], tr_idx[cut:]
+    ds_cache = root / "policy_dataset" / "fortnite_trajectories_7v.npz"
+    ds_cache.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(ds_cache, windows=windows, y_env=y_env, y_1s=y_1s, y_3s=y_3s, splits=splits)
+
+    tr_sel = splits == 0
+    va_sel = splits == 1
     te = splits == 2
 
+    # 1. Reactive baseline
+    last_step = windows[te][:, -1, :]
+    reactive_score = np.clip(np.maximum.reduce([last_step[:, 0], last_step[:, 1], last_step[:, 11]]), 0.0, 1.0)
+    reactive_metrics = evaluate_envelope_predictions(
+        y_env=y_env[te], y_1s=y_1s[te], y_3s=y_3s[te],
+        q10=np.clip(reactive_score - 0.05, 0.0, 1.0), q50=reactive_score, q90=np.clip(reactive_score + 0.05, 0.0, 1.0),
+        p1s=reactive_score, p3s=reactive_score, delta_alpha=0.05,
+    )
+
+    # 2. Causal MSE student
+    mse_model = _train_student(
+        x_train=windows[tr_sel], y_env_train=y_env[tr_sel], y_1s_train=y_1s[tr_sel], y_3s_train=y_3s[tr_sel],
+        mode="mse", epochs=24,
+    )
+    mq10, mq50, mq90, mp1s, mp3s = _predict_model(mse_model, windows[te])
+    mse_metrics = evaluate_envelope_predictions(
+        y_env=y_env[te], y_1s=y_1s[te], y_3s=y_3s[te],
+        q10=mq10, q50=mq50, q90=mq90, p1s=mp1s, p3s=mp3s, delta_alpha=0.05,
+    )
+
+    # 3. DFL-Distilled Conformal Student
     model = _train_student(
-        x_train=windows[tr_sel],
-        y_env_train=y_env[tr_sel],
-        y_1s_train=y_1s[tr_sel],
-        y_3s_train=y_3s[tr_sel],
-        mode="dfl",
-        epochs=20,
+        x_train=windows[tr_sel], y_env_train=y_env[tr_sel], y_1s_train=y_1s[tr_sel], y_3s_train=y_3s[tr_sel],
+        mode="dfl", epochs=24,
     )
     vq10, _, vq90, _, _ = _predict_model(model, windows[va_sel])
     calibrator = ConformalEnvelopeCalibrator.fit(y_env[va_sel], vq10, vq90, alpha=0.15)
     dq10, dq50, dq90, dp1s, dp3s = _predict_model(model, windows[te])
     metrics = evaluate_envelope_predictions(
-        y_env=y_env[te],
-        y_1s=y_1s[te],
-        y_3s=y_3s[te],
-        q10=dq10,
-        q50=dq50,
-        q90=dq90,
-        p1s=dp1s,
-        p3s=dp3s,
-        delta_alpha=calibrator.delta_alpha,
+        y_env=y_env[te], y_1s=y_1s[te], y_3s=y_3s[te],
+        q10=dq10, q50=dq50, q90=dq90, p1s=dp1s, p3s=dp3s, delta_alpha=calibrator.delta_alpha,
     )
 
     models_dir = root / "models"
@@ -200,11 +236,16 @@ def train_and_export_fortnite(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
 
     report = {
         "videos": [v.name for v in videos],
+        "dataset_steps": {"train": int(tr_sel.sum()), "val_cal": int(va_sel.sum()), "test": int(te.sum())},
         "onnx_bytes": onnx_path.stat().st_size,
         "onnx_max_abs_parity": parity,
         "latency_cpu_ms": {"p50": round(statistics.median(lats), 4), "p95": round(lats[int(0.95 * (len(lats) - 1))], 4)},
         "conformal_delta_alpha": round(calibrator.delta_alpha, 6),
-        "heldout_test": metrics,
+        "ablation_heldout_test": {
+            "reactive_threshold_baseline": reactive_metrics,
+            "causal_mse_student": mse_metrics,
+            "dfl_distilled_conformal_student": metrics,
+        },
     }
     (DL_DIR / "FORTNITE_PROFILE_BENCHMARK.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Exported {onnx_path.name} ({report['onnx_bytes'] // 1024} KB) p50={report['latency_cpu_ms']['p50']}ms", flush=True)

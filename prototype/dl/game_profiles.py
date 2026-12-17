@@ -49,20 +49,23 @@ class FortniteHealthShieldHook(BaseHudHook):
         timestamp_sec: float,
         killfeed_emissions: Sequence[Any] = (),
     ) -> HookDetection:
-        crop = crop_norm(frame_rgb, self.roi_norm)
-        mid_y = max(1, crop.shape[0] // 2)
-        shield_crop = crop[:mid_y, :, :]
-        hp_crop = crop[mid_y:, :, :]
+        # Support both modern bottom-left HUD and OG/Reload bottom-center HUD
+        rois = (self.roi_norm, (0.310, 0.720, 0.520, 0.775))
+        shield_ratio = 0.0
+        green_ratio = 0.0
+        red_ratio = 0.0
+        for roi in rois:
+            crop = crop_norm(frame_rgb, roi)
+            mid_y = max(1, crop.shape[0] // 2)
+            sh, ss, sv = rgb_to_hsv(crop[:mid_y, :, :])
+            blue_shield = (sh >= 185.0) & (sh <= 235.0) & (ss >= 0.50) & (sv >= 0.48)
+            shield_ratio = max(shield_ratio, float(blue_shield.mean()))
 
-        sh, ss, sv = rgb_to_hsv(shield_crop)
-        blue_shield = (sh >= 185.0) & (sh <= 235.0) & (ss >= 0.50) & (sv >= 0.48)
-        shield_ratio = float(blue_shield.mean())
-
-        hh, hs, hv = rgb_to_hsv(hp_crop)
-        green_hp = (hh >= 85.0) & (hh <= 155.0) & (hs >= 0.45) & (hv >= 0.42)
-        red_hp = ((hh >= 340.0) | (hh <= 25.0)) & (hs >= 0.52) & (hv >= 0.45)
-        green_ratio = float(green_hp.mean())
-        red_ratio = float(red_hp.mean())
+            hh, hs, hv = rgb_to_hsv(crop[mid_y:, :, :])
+            green_hp = (hh >= 85.0) & (hh <= 155.0) & (hs >= 0.45) & (hv >= 0.42)
+            red_hp = ((hh >= 340.0) | (hh <= 25.0)) & (hs >= 0.52) & (hv >= 0.45)
+            green_ratio = max(green_ratio, float(green_hp.mean()))
+            red_ratio = max(red_ratio, float(red_hp.mean()))
 
         gameplay = _is_gameplay_frame(frame_rgb)
         if gameplay and shield_ratio >= 0.22:
@@ -140,6 +143,38 @@ class FortniteHealthShieldHook(BaseHudHook):
                 )
             ]
         return []
+
+
+class FortniteStormAlertHook(BaseHudHook):
+    """Detects purple Storm-edge vignette tension on left/right screen borders."""
+
+    name = "fn_storm_alert"
+    event_type = "overtime"
+    roi_norm = (0.005, 0.25, 0.035, 0.75)
+    cooldown_sec = 8.0
+    confirm_frames = 3
+    default_intensity = 7
+    default_duration_sec = 2
+
+    def inspect(
+        self,
+        frame_rgb: np.ndarray,
+        *,
+        timestamp_sec: float,
+        killfeed_emissions: Sequence[Any] = (),
+    ) -> HookDetection:
+        crop = crop_norm(frame_rgb, self.roi_norm)
+        h, s, v = rgb_to_hsv(crop)
+        purple = (h >= 265.0) & (h <= 315.0) & (s >= 0.42) & (v >= 0.38)
+        pr = float(purple.mean())
+        return HookDetection(
+            hook_name=self.name,
+            event_type=self.event_type,
+            roi_norm=self.roi_norm,
+            score=round(min(1.0, pr / 0.25), 4),
+            active=_is_gameplay_frame(frame_rgb) and pr >= 0.12,
+            metadata={"storm_purple_ratio": round(pr, 4)},
+        )
 
 
 class FortniteCombatPopupHook(BaseHudHook):
@@ -307,6 +342,7 @@ class GameProfileRegistry:
             hook_classes=(
                 RespawnIdleSuppressorHook,
                 FortniteHealthShieldHook,
+                FortniteStormAlertHook,
                 FortniteCombatPopupHook,
                 FortniteVictoryRoyaleHook,
                 CrosshairHitmarkerHook,

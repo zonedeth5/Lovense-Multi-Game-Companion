@@ -585,8 +585,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--token", default=os.environ.get("LMGC_TOKEN", ""))
     p.add_argument("--hud-hooks", dest="hud_hooks", action="store_true", help="Enable HUD telemetry & custom hooks (default)")
     p.add_argument("--no-hud-hooks", dest="hud_hooks", action="store_false", help="Disable extra HUD telemetry hooks")
+    p.add_argument("--envelope-policy", dest="envelope_policy", action="store_true", help="Enable predictive ONNX envelope policy (default if model exists)")
+    p.add_argument("--no-envelope-policy", dest="envelope_policy", action="store_false")
     p.add_argument("--game", choices=("overwatch2", "fortnite", "universal_fps"), default="overwatch2")
-    p.set_defaults(hud_hooks=True)
+    p.set_defaults(hud_hooks=True, envelope_policy=True)
     args = p.parse_args(argv)
 
     from game_profiles import GameProfileRegistry

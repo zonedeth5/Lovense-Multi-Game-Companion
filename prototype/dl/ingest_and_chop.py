@@ -236,6 +236,7 @@ def _run_single_chunk_worker(
     submitted_mono: float,
     segment_path: Path | None = None,
     segment_start_frame: int = 0,
+    game_id: str = "overwatch2",
 ) -> dict[str, Any]:
     import cv2
     import psutil
@@ -266,9 +267,12 @@ def _run_single_chunk_worker(
     if not cap.isOpened():
         raise IOError(f"Chunk worker failed to open {target_path}")
 
-    pipe = _get_thread_pipeline(detector_mode)
+    from game_profiles import GameProfileRegistry
+
+    prof = GameProfileRegistry.get_profile(game_id)
+    pipe = _get_thread_pipeline(detector_mode) if prof.uses_ow2_killfeed_onnx else None
     tracker = SemanticKillfeedTracker(confirm_frames=1 if (fps / step) < 6 else 2, refractory_sec=1.5)
-    hud_engine = HudHookEngine()
+    hud_engine = GameProfileRegistry.create_hook_engine(game_id)
 
     total_frames = int(source_entry["frame_count"])
     sampled_indices = list(range(0, total_frames, step))
@@ -308,10 +312,15 @@ def _run_single_chunk_worker(
 
                     h, w = bgr.shape[:2]
                     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                    roi_box = base_watcher.compute_roi_box(w, h)
-                    roi_img = Image.fromarray(rgb).crop(roi_box)
-                    dets, _ = pipe.analyze(roi_img)
-                    kf_ems = tracker.update(dets, vt)
+                    if pipe is not None:
+                        roi_box = base_watcher.compute_roi_box(w, h)
+                        roi_img = Image.fromarray(rgb).crop(roi_box)
+                        dets, _ = pipe.analyze(roi_img)
+                        kf_ems = tracker.update(dets, vt)
+                    else:
+                        roi_img = None
+                        dets = []
+                        kf_ems = []
                     _, hook_ems = hud_engine.process_frame(
                         rgb,
                         timestamp_sec=vt,
@@ -346,7 +355,7 @@ def _run_single_chunk_worker(
                                     "chunk_id": chunk.chunk_id,
                                 }
                             )
-                        if harvest_dir is not None and dets and harvested < 12:
+                        if harvest_dir is not None and dets and roi_img is not None and harvested < 12:
                             harvest_dir.mkdir(parents=True, exist_ok=True)
                             for di, d in enumerate(dets):
                                 x1, y1, x2, y2 = [int(round(v)) for v in d.xyxy]
@@ -480,6 +489,7 @@ def analyze_video_chunked(
     method: str = "virtual",
     harvest_crops: bool = False,
     manifest_subdir: str | None = None,
+    game_id: str = "overwatch2",
 ) -> dict[str, Any]:
     """Run virtual (or physical) temporal chunking with coverage verification."""
     video_path = Path(source_entry["canonical_path"])
@@ -504,10 +514,11 @@ def analyze_video_chunked(
             "sample_fps": sample_fps,
             "detector": detector_mode,
             "method": method,
+            "game": game_id,
             "rev": SOFTWARE_REVISION,
         }
     )
-    manifest_dir = root / (manifest_subdir or f"chunk_manifests/{video_path.stem}")
+    manifest_dir = root / (manifest_subdir or f"chunk_manifests/{video_path.stem}_{cfg_hash}")
     manifest_dir.mkdir(parents=True, exist_ok=True)
     harvest_dir = (root / "harvested_crops" / video_path.stem) if harvest_crops else None
 
@@ -551,6 +562,7 @@ def analyze_video_chunked(
                     submitted_mono=submitted,
                     segment_path=sp,
                     segment_start_frame=sf,
+                    game_id=game_id,
                 )
             )
         for fut in as_completed(futs):
@@ -606,17 +618,28 @@ def run_one_click_pipeline(
     workers: int = 2,
     harvest_crops: bool = False,
     render_annotated: bool = True,
+    game_id: str = "overwatch2",
 ) -> dict[str, Any]:
     """Full One-Click Ingest -> Virtual Chunk Analyze -> Chop -> Annotated Render."""
     dirs = _ensure_workspace_dirs(root)
     accountant = StorageAccountant(root, max_working_bytes=DEFAULT_MAX_WORKING_BYTES)
     accountant.assert_within_budget()
 
+    if pull_public and game_id == "fortnite":
+        from train_fortnite_profile import pull_fortnite_videos
+
+        pulled = pull_fortnite_videos(root)
+        inputs = list(inputs) + pulled
+        pull_public = False
+
     sources = ingest_sources(root, inputs=inputs, pull_public=pull_public, accountant=accountant)
     if not sources:
         return {"sources": [], "clips": [], "storage": accountant.measure().__dict__}
 
-    render_pipe = TwoStagePipeline(detector_mode=detector_mode) if (render_annotated and chop_mode != "virtual_only") else None
+    from game_profiles import GameProfileRegistry
+
+    prof = GameProfileRegistry.get_profile(game_id)
+    render_pipe = TwoStagePipeline(detector_mode=detector_mode) if (render_annotated and chop_mode != "virtual_only" and prof.uses_ow2_killfeed_onnx) else None
     all_clips_meta: list[dict[str, Any]] = []
     video_reports: list[dict[str, Any]] = []
     total_vsec = 0.0
@@ -634,6 +657,7 @@ def run_one_click_pipeline(
             workers=workers,
             method="virtual",
             harvest_crops=harvest_crops,
+            game_id=game_id,
         )
         total_vsec += float(src["duration_sec"])
         print(
@@ -695,13 +719,13 @@ def run_one_click_pipeline(
                     fps=float(src["fps"]),
                 )
                 cue_sheet = build_haptic_cue_sheet(src["source_id"], win)
-                policy_onnx = root / "models" / "ow2_predictive_envelope_policy.onnx"
+                policy_onnx = root / "models" / prof.policy_onnx_name
                 if policy_onnx.is_file():
                     from experience_envelope_policy import FlattenedEnvelopePolicyRunner
 
                     runner = FlattenedEnvelopePolicyRunner(
                         policy_onnx,
-                        root / "models" / "ow2_predictive_envelope_calib.json",
+                        root / "models" / prof.policy_calib_name,
                     )
                     traj = []
                     t_cur = 0.0
@@ -948,6 +972,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         workers=args.workers,
         harvest_crops=args.harvest_crops,
         render_annotated=not args.no_render,
+        game_id=args.game,
     )
     return 0
 

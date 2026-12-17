@@ -2,24 +2,57 @@
   "videos": [
     "fn_playground_gameplay.mp4",
     "fn_ch4s4_gameplay.mp4",
-    "fn_creative_island.mp4"
+    "fn_creative_island.mp4",
+    "fn_twitch_jetpack.mp4",
+    "fn_twitch_combat_01.mp4",
+    "fn_twitch_combat_02.mp4",
+    "fn_raven_gameplay.mp4"
   ],
+  "dataset_steps": {
+    "train": 1887,
+    "val_cal": 150,
+    "test": 499
+  },
   "onnx_bytes": 227204,
-  "onnx_max_abs_parity": 3.814697265625e-06,
+  "onnx_max_abs_parity": 2.288818359375e-05,
   "latency_cpu_ms": {
-    "p50": 0.1589,
-    "p95": 0.2333
+    "p50": 0.1683,
+    "p95": 0.2073
   },
   "conformal_delta_alpha": 0.0,
-  "heldout_test": {
-    "anticipation_3s_auroc": 0.3799,
-    "anticipation_3s_avg_precision": 0.5399,
-    "anticipation_1s_auroc": 0.4126,
-    "envelope_mae": 0.0929,
-    "transient_derivative_mae": 0.0541,
-    "conformal_empirical_coverage": 0.4298,
-    "mean_envelope_width": 0.0,
-    "novelty_contrast_ratio": 0.0,
-    "quiet_false_ramp_rate": 0.0
+  "ablation_heldout_test": {
+    "reactive_threshold_baseline": {
+      "anticipation_3s_auroc": 0.7063,
+      "anticipation_3s_avg_precision": 0.6561,
+      "anticipation_1s_auroc": 0.7107,
+      "envelope_mae": 0.3112,
+      "transient_derivative_mae": 0.1123,
+      "conformal_empirical_coverage": 0.5431,
+      "mean_envelope_width": 0.1368,
+      "novelty_contrast_ratio": 3.5256,
+      "quiet_false_ramp_rate": 0.2834
+    },
+    "causal_mse_student": {
+      "anticipation_3s_auroc": 0.4189,
+      "anticipation_3s_avg_precision": 0.5481,
+      "anticipation_1s_auroc": 0.4855,
+      "envelope_mae": 0.0656,
+      "transient_derivative_mae": 0.0385,
+      "conformal_empirical_coverage": 0.7575,
+      "mean_envelope_width": 0.0771,
+      "novelty_contrast_ratio": 0.0,
+      "quiet_false_ramp_rate": 0.0
+    },
+    "dfl_distilled_conformal_student": {
+      "anticipation_3s_auroc": 0.7645,
+      "anticipation_3s_avg_precision": 0.6222,
+      "anticipation_1s_auroc": 0.7355,
+      "envelope_mae": 0.0674,
+      "transient_derivative_mae": 0.0423,
+      "conformal_empirical_coverage": 0.4008,
+      "mean_envelope_width": 0.0109,
+      "novelty_contrast_ratio": 1.1852,
+      "quiet_false_ramp_rate": 0.0027
+    }
   }
 }

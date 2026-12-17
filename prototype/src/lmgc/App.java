@@ -717,6 +717,17 @@ public final class App {
             }
         });
 
+        Path fnVideosDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "fortnite", "videos");
+        Path clipsDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "clips");
+        JComboBox<String> gameProfileBox = new JComboBox<>(new String[]{"overwatch2", "fortnite", "universal_fps"});
+        gameProfileBox.addActionListener(e -> {
+            String g = (String) gameProfileBox.getSelectedItem();
+            localVideosBox.removeAllItems();
+            for (String v : listPulledVideos("fortnite".equals(g) ? fnVideosDir : videosDir, clipsDir)) {
+                localVideosBox.addItem(v);
+            }
+        });
+
         JButton replayMp4Btn = new JButton("Replay Selected MP4 -> Bridge (realtime)");
         replayMp4Btn.addActionListener(e -> {
             if (vodProcess != null && vodProcess.isAlive()) {
@@ -729,14 +740,14 @@ public final class App {
                 return;
             }
             String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
-            startLocalMp4Replay(selected, pyField.getText().trim(), modelField.getText().trim(), mode);
+            String activeGame = (String) gameProfileBox.getSelectedItem();
+            startLocalMp4Replay(selected, pyField.getText().trim(), modelField.getText().trim(), mode + " --game " + activeGame);
         });
 
         JButton pullBtn = new JButton("Pull / Refresh Public Videos");
         pullBtn.addActionListener(e -> runPullVideos(pyField.getText().trim(), videosDir, localVideosBox));
 
         Path processedDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "processed_videos");
-        Path clipsDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "clips");
         JButton processBtn = new JButton("Process Videos (Render Annotated MP4s)");
         processBtn.addActionListener(e -> {
             String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
@@ -764,8 +775,9 @@ public final class App {
             }
             String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
             String chopChoice = ((String) chopModeBox.getSelectedItem()).split(" ")[0];
+            String activeGame = (String) gameProfileBox.getSelectedItem();
             runOneClickPipeline(pyField.getText().trim(), mode, chopChoice, harvestBox.isSelected(),
-                    List.of(), videosDir, clipsDir, localVideosBox, oneClickBtn);
+                    List.of(), "fortnite".equals(activeGame) ? fnVideosDir : videosDir, clipsDir, localVideosBox, oneClickBtn, activeGame);
         });
         JButton addFilesChopBtn = new JButton("Add Video Files/Folder & Chop...");
         addFilesChopBtn.addActionListener(e -> {
@@ -777,8 +789,9 @@ public final class App {
                 for (File f : fc.getSelectedFiles()) chosen.add(f.toPath());
                 String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
                 String chopChoice = ((String) chopModeBox.getSelectedItem()).split(" ")[0];
+                String activeGame = (String) gameProfileBox.getSelectedItem();
                 runOneClickPipeline(pyField.getText().trim(), mode, chopChoice, harvestBox.isSelected(),
-                        chosen, videosDir, clipsDir, localVideosBox, oneClickBtn);
+                        chosen, "fortnite".equals(activeGame) ? fnVideosDir : videosDir, clipsDir, localVideosBox, oneClickBtn, activeGame);
             }
         });
         JButton openClipsBtn = new JButton("Open Clips Folder");
@@ -796,7 +809,6 @@ public final class App {
         processedRow.add(processBtn);
         processedRow.add(openProcessedBtn);
 
-        JComboBox<String> gameProfileBox = new JComboBox<>(new String[]{"overwatch2", "fortnite", "universal_fps"});
         JButton importReplayBtn = new JButton("Import Fortnite .replay -> Cue Sheet...");
         importReplayBtn.addActionListener(e -> {
             JFileChooser fc = new JFileChooser();
@@ -954,8 +966,13 @@ public final class App {
         List<String> cmd = new java.util.ArrayList<>();
         cmd.add(pyExe.isBlank() ? "python" : pyExe);
         cmd.add(dlScript.toString());
+        String[] modeParts = engineMode.split(" ");
         cmd.add("--detector");
-        cmd.add(engineMode);
+        cmd.add(modeParts[0]);
+        if (modeParts.length >= 3 && "--game".equals(modeParts[1])) {
+            cmd.add("--game");
+            cmd.add(modeParts[2]);
+        }
         if (!modelPath.isBlank()) {
             cmd.add("--yolov8-model");
             cmd.add(modelPath);
@@ -1045,7 +1062,8 @@ public final class App {
             Path videosDir,
             Path clipsDir,
             JComboBox<String> localVideosBox,
-            JButton oneClickBtn) {
+            JButton oneClickBtn,
+            String gameId) {
         Path script = resolveDlScript("ingest_and_chop.py");
         if (script == null) {
             JOptionPane.showMessageDialog(frame, "ingest_and_chop.py not found in prototype/dl/.");
@@ -1057,6 +1075,8 @@ public final class App {
         List<String> cmd = new java.util.ArrayList<>();
         cmd.add(pyExe.isBlank() ? "python" : pyExe);
         cmd.add(script.toString());
+        cmd.add("--game");
+        cmd.add(gameId == null || gameId.isBlank() ? "overwatch2" : gameId);
         if ("benchmark".equals(chopChoice)) {
             cmd.add("--benchmark");
         } else if ("train_policy".equals(chopChoice)) {
