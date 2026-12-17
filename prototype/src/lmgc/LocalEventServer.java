@@ -40,6 +40,10 @@ public final class LocalEventServer {
         void onEstop(String why);
 
         String status();
+
+        default String statsJson() {
+            return "{}";
+        }
     }
 
     private final Handler handler;
@@ -99,6 +103,8 @@ public final class LocalEventServer {
             String method = ex.getRequestMethod();
             if ("GET".equals(method) && "/status".equals(path)) {
                 reply(ex, 200, handler.status());
+            } else if ("GET".equals(method) && "/stats".equals(path)) {
+                reply(ex, 200, handler.statsJson());
             } else if ("POST".equals(method) && "/estop".equals(path)) {
                 handler.onEstop("local API");
                 reply(ex, 200, "{\"ok\":true}");

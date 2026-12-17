@@ -89,4 +89,46 @@ public final class EventMapping {
             }
         }
     }
+
+    /** Applies a curated game preset while keeping all values within Governor safety bounds. */
+    public synchronized void applyGamePreset(String presetName) {
+        EventMapping base = defaults();
+        patterns.clear();
+        for (String t : base.types()) {
+            Pattern p = base.get(t);
+            patterns.put(t, new Pattern(p.enabled, p.level, p.seconds, p.minConfidence));
+        }
+        String key = presetName == null ? "defaults" : presetName.trim().toLowerCase(java.util.Locale.ROOT);
+        switch (key) {
+            case "overwatch2" -> {
+                patterns.put("shield_crack", new Pattern(false, 3, 2, 0.75));
+                patterns.put("knocked", new Pattern(false, 3, 2, 0.75));
+                patterns.put("victory", new Pattern(true, 5, 3, 0.75));
+            }
+            case "fortnite" -> {
+                patterns.put("ultimate", new Pattern(false, 3, 2, 0.75));
+                patterns.put("ult_ready", new Pattern(false, 2, 2, 0.75));
+                patterns.put("on_fire", new Pattern(false, 3, 2, 0.75));
+                patterns.put("potg", new Pattern(false, 4, 3, 0.75));
+                patterns.put("shield_crack", new Pattern(true, 4, 2, 0.70));
+                patterns.put("knocked", new Pattern(true, 4, 2, 0.75));
+                patterns.put("victory", new Pattern(true, 5, 3, 0.75));
+            }
+            case "universal_fps" -> {
+                patterns.put("crit_hit", new Pattern(true, 3, 2, 0.75));
+                patterns.put("hitmarker", new Pattern(true, 2, 2, 0.78));
+                patterns.put("elimination", new Pattern(true, 4, 2, 0.75));
+                patterns.put("multikill", new Pattern(true, 5, 3, 0.75));
+            }
+            case "gentle_safe" -> {
+                for (Pattern p : patterns.values()) {
+                    p.level = Math.min(3, Math.max(1, p.level));
+                    p.seconds = 2;
+                }
+            }
+            default -> {
+                // defaults already applied
+            }
+        }
+    }
 }

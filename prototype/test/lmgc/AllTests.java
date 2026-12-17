@@ -45,6 +45,10 @@ public final class AllTests {
         run("screen watcher rising edge + refractory", AllTests::watcherEdges);
         run("config rules round trip", AllTests::configRoundTrip);
         run("youtube URI allowlist and adversarial rejection", AllTests::youtubeUriValidation);
+        run("event mapping game presets and round trip", AllTests::eventMappingPresetsAndRoundTrip);
+        run("local API GET /stats auth and payload", AllTests::apiStatsEndpoint);
+        run("ui theme palette and headless apply", AllTests::uiThemeHeadlessSafe);
+        run("governor enforces no-auto-rearm after estop", AllTests::noAutoRearmAfterEstop);
         System.out.println();
         System.out.println(passed + " passed, " + failures.size() + " failed");
         for (String f : failures) System.out.println("FAIL: " + f);
@@ -521,5 +525,71 @@ public final class AllTests {
                 // ok
             }
         }
+    }
+
+    static void eventMappingPresetsAndRoundTrip() {
+        EventMapping m = EventMapping.defaults();
+        m.applyGamePreset("fortnite");
+        check(m.get("shield_crack").enabled, "fortnite enables shield_crack");
+        check(m.get("knocked").enabled, "fortnite enables knocked");
+        check(!m.get("ultimate").enabled, "fortnite disables ultimate");
+
+        m.applyGamePreset("gentle_safe");
+        for (String t : m.types()) {
+            EventMapping.Pattern p = m.get(t);
+            check(p.level >= 1 && p.level <= 3, "gentle_safe level <= 3 for " + t);
+            eq(2, p.seconds, "gentle_safe seconds == 2 for " + t);
+        }
+
+        m.applyGamePreset("overwatch2");
+        java.util.Properties props = new java.util.Properties();
+        m.saveTo(props);
+        EventMapping loaded = new EventMapping();
+        loaded.loadFrom(props);
+        eq(m.types().size(), loaded.types().size(), "all event types round-tripped");
+    }
+
+    static void apiStatsEndpoint() throws Exception {
+        String tok = LocalEventServer.newToken();
+        LocalEventServer srv = new LocalEventServer(new LocalEventServer.Handler() {
+            @Override public Governor.Decision onEvent(GameEvent e) { return Governor.Decision.DISARMED; }
+            @Override public void onEstop(String why) { }
+            @Override public String status() { return "{\"armed\":false}"; }
+            @Override public String statsJson() { return "{\"armed\":false,\"ACCEPTED\":7}"; }
+        }, tok, null);
+        int port = srv.start(0);
+        try {
+            var client = java.net.http.HttpClient.newHttpClient();
+            var unauth = client.send(
+                    java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://127.0.0.1:" + port + "/stats")).GET().build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            eq(401, unauth.statusCode(), "GET /stats requires token");
+
+            var auth = client.send(
+                    java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://127.0.0.1:" + port + "/stats"))
+                            .header("X-LMGC-Token", tok).GET().build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            eq(200, auth.statusCode(), "GET /stats authorized");
+            check(auth.body().contains("\"ACCEPTED\":7"), "statsJson body returned");
+        } finally {
+            srv.stop();
+        }
+    }
+
+    static void uiThemeHeadlessSafe() {
+        UiTheme.apply(true);
+        UiTheme.apply(false);
+        check(UiTheme.BG_WINDOW != null && UiTheme.ACCENT_PINK != null, "palette initialized");
+    }
+
+    static void noAutoRearmAfterEstop() {
+        DryRunTransport t = new DryRunTransport(null);
+        Governor g = new Governor(t, EventMapping.defaults(), Runnable::run, Runnable::run,
+                System::currentTimeMillis, System::nanoTime, null);
+        check(g.checkHealth().ok(), "healthy");
+        check(g.arm(), "armed");
+        g.emergencyStop("test");
+        check(!g.isArmed(), "disarmed after estop");
+        eq(Governor.Decision.DISARMED, g.submit(GameEvent.manual("test")), "no auto-rearm after estop");
     }
 }

@@ -46,6 +46,7 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
+import javax.swing.JProgressBar;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -78,14 +79,18 @@ public final class App {
     private Robot robot;
     private volatile boolean deviceChecked;
     private volatile Process vodProcess;
+    private volatile Process audioProcess;
 
     private JFrame frame;
     private final JTextArea logArea = new JTextArea();
     private final JLabel deviceLbl = new JLabel();
     private final JLabel armLbl = new JLabel();
+    private final JLabel telemetryLbl = new JLabel("Accepted: 0 | Cooldown: 0 | Duplicate: 0 | LowConf: 0 | Blocked: 0 | Queue: 0 | API: OFF");
+    private final JProgressBar pulseBar = new JProgressBar(0, 5);
     private final JButton armBtn = new JButton("ARM");
     private final JButton recoverBtn = new JButton("Recover Session");
     private JButton vodToggleBtn;
+    private JButton audioToggleBtn;
     private RulesModel rulesModel;
 
     public static void main(String[] args) {
@@ -103,12 +108,8 @@ public final class App {
     }
 
     private void start() {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // default L&F
-        }
         cfg.load();
+        UiTheme.apply(cfg.getBool("ui.darkMode"));
         mapping.loadFrom(cfg.props);
         saveConfig(); // persist generated API token on first launch so external scripts keep working
         gov = new Governor(buildTransport(), mapping, dispatcher, stopper, System::currentTimeMillis, this::log);
@@ -124,17 +125,42 @@ public final class App {
         api = new LocalEventServer(new LocalEventServer.Handler() {
             @Override
             public Governor.Decision onEvent(GameEvent e) {
-                return gov.submit(e);
+                Governor.Decision d = gov.submit(e);
+                if (d == Governor.Decision.ACCEPTED) {
+                    EventMapping.Pattern p = mapping.get(e.type());
+                    int lv = p == null ? 3 : Governor.clampLevel(p.level);
+                    SwingUtilities.invokeLater(() -> {
+                        pulseBar.setValue(lv);
+                        pulseBar.setString("Pulse L" + lv);
+                    });
+                }
+                return d;
             }
 
             @Override
             public void onEstop(String why) {
+                stopAllSubprocesses();
                 gov.emergencyStop(why);
             }
 
             @Override
             public String status() {
                 return "{\"armed\":" + gov.isArmed() + ",\"healthy\":" + gov.isHealthy() + ",\"pending\":" + gov.pending() + "}";
+            }
+
+            @Override
+            public String statsJson() {
+                var st = gov.stats();
+                StringBuilder sb = new StringBuilder("{");
+                sb.append("\"armed\":").append(gov.isArmed());
+                sb.append(",\"healthy\":").append(gov.isHealthy());
+                sb.append(",\"uncertain\":").append(gov.isUncertain());
+                sb.append(",\"pending\":").append(gov.pending());
+                for (Governor.Decision dec : Governor.Decision.values()) {
+                    sb.append(",\"").append(dec.name()).append("\":").append(st.getOrDefault(dec, 0));
+                }
+                sb.append("}");
+                return sb.toString();
             }
         }, cfg.get("api.token"), this::log);
 
@@ -161,7 +187,8 @@ public final class App {
     // ------------------------------------------------------------------ UI
 
     private void buildUi() {
-        frame = new JFrame("Lovense Multi-Game Companion - prototype v0.1");
+        boolean dark = cfg.getBool("ui.darkMode");
+        frame = new JFrame("Lovense Multi-Game Companion — v0.2");
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter() {
             @Override
@@ -171,18 +198,17 @@ public final class App {
         });
 
         JButton estop = new JButton("EMERGENCY STOP  (Esc / F12)");
-        estop.setBackground(new Color(200, 20, 20));
-        estop.setForeground(Color.WHITE);
-        estop.setOpaque(true);
+        UiTheme.styleDangerButton(estop);
         estop.setFont(estop.getFont().deriveFont(Font.BOLD, 18f));
-        estop.setPreferredSize(new Dimension(360, 56));
+        estop.setPreferredSize(new Dimension(340, 52));
         estop.addActionListener(e -> {
-            stopVodWatcher();
+            stopAllSubprocesses();
             gov.emergencyStop("button");
         });
 
+        UiTheme.stylePrimaryButton(armBtn, dark);
         armBtn.setFont(armBtn.getFont().deriveFont(Font.BOLD, 16f));
-        armBtn.setPreferredSize(new Dimension(140, 56));
+        armBtn.setPreferredSize(new Dimension(130, 52));
         armBtn.addActionListener(e -> {
             if (gov.isArmed()) gov.disarm("user");
             else gov.arm();
@@ -200,7 +226,7 @@ public final class App {
         armLbl.setFont(armLbl.getFont().deriveFont(Font.BOLD, 16f));
 
         JPanel top = new JPanel(new BorderLayout());
-        top.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        top.setBorder(BorderFactory.createEmptyBorder(8, 8, 4, 8));
         top.add(status, BorderLayout.CENTER);
         JPanel topBtns = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         recoverBtn.setVisible(false);
@@ -209,6 +235,21 @@ public final class App {
         topBtns.add(armBtn);
         topBtns.add(estop);
         top.add(topBtns, BorderLayout.EAST);
+
+        pulseBar.setStringPainted(true);
+        pulseBar.setString("Idle");
+        pulseBar.setPreferredSize(new Dimension(150, 20));
+        JPanel telemetryStrip = new JPanel(new BorderLayout(8, 0));
+        telemetryStrip.setBorder(UiTheme.cardBorder(null));
+        UiTheme.styleSurface(telemetryStrip, dark);
+        telemetryLbl.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        telemetryStrip.add(telemetryLbl, BorderLayout.CENTER);
+        telemetryStrip.add(pulseBar, BorderLayout.EAST);
+
+        JPanel headerWrap = new JPanel(new BorderLayout(0, 4));
+        headerWrap.setBorder(BorderFactory.createEmptyBorder(0, 8, 4, 8));
+        headerWrap.add(top, BorderLayout.NORTH);
+        headerWrap.add(telemetryStrip, BorderLayout.SOUTH);
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Device", deviceTab());
@@ -219,19 +260,34 @@ public final class App {
 
         logArea.setEditable(false);
         logArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        UiTheme.styleTextArea(logArea, dark);
         JScrollPane logScroll = new JScrollPane(logArea);
-        logScroll.setPreferredSize(new Dimension(900, 200));
-        logScroll.setBorder(BorderFactory.createTitledBorder("Log"));
+        logScroll.setPreferredSize(new Dimension(960, 185));
 
-        frame.getContentPane().add(top, BorderLayout.NORTH);
+        JButton clearLogBtn = new JButton("Clear Log");
+        clearLogBtn.addActionListener(e -> logArea.setText(""));
+        JButton exportLogBtn = new JButton("Export Log...");
+        exportLogBtn.addActionListener(e -> exportLogToFile());
+        JPanel logHeader = new JPanel(new BorderLayout());
+        logHeader.add(new JLabel("  Activity & Safety Log"), BorderLayout.WEST);
+        JPanel logBtns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 2));
+        logBtns.add(clearLogBtn);
+        logBtns.add(exportLogBtn);
+        logHeader.add(logBtns, BorderLayout.EAST);
+        JPanel logPanel = new JPanel(new BorderLayout());
+        logPanel.setBorder(UiTheme.cardBorder(null));
+        logPanel.add(logHeader, BorderLayout.NORTH);
+        logPanel.add(logScroll, BorderLayout.CENTER);
+
+        frame.getContentPane().add(headerWrap, BorderLayout.NORTH);
         frame.getContentPane().add(tabs, BorderLayout.CENTER);
-        frame.getContentPane().add(logScroll, BorderLayout.SOUTH);
+        frame.getContentPane().add(logPanel, BorderLayout.SOUTH);
 
         JComponent root = frame.getRootPane();
         AbstractAction stopAction = new AbstractAction() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
-                stopVodWatcher();
+                stopAllSubprocesses();
                 gov.emergencyStop("hotkey");
             }
         };
@@ -239,7 +295,7 @@ public final class App {
         root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F12, 0), "estop");
         root.getActionMap().put("estop", stopAction);
 
-        frame.setSize(1000, 760);
+        frame.setSize(1080, 820);
         frame.setLocationRelativeTo(null);
         refreshStatus();
         frame.setVisible(true);
@@ -297,12 +353,47 @@ public final class App {
                 log("Device check: " + h.detail());
             }, "check").start();
         });
-        row(p, 0, "", dry);
-        row(p, 1, "Host:", host);
-        row(p, 2, "Port:", port);
-        row(p, 3, "", https);
-        row(p, 4, "", check);
-        row(p, 5, "Status:", health);
+        JCheckBox darkModeBox = new JCheckBox("Dark Slate Theme (takes full effect on restart)", cfg.getBool("ui.darkMode"));
+        darkModeBox.addActionListener(e -> {
+            cfg.set("ui.darkMode", darkModeBox.isSelected());
+            saveConfig();
+            log("Saved ui.darkMode=" + darkModeBox.isSelected());
+        });
+
+        JButton presetDry = new JButton("Dry Run (Safe Sim)");
+        presetDry.addActionListener(e -> {
+            dry.setSelected(true);
+            host.setText("127-0-0-1.lovense.club");
+            port.setText("30010");
+            https.setSelected(true);
+        });
+        JButton presetPc = new JButton("PC Lovense Remote (HTTPS :30010)");
+        presetPc.addActionListener(e -> {
+            dry.setSelected(false);
+            host.setText("127-0-0-1.lovense.club");
+            port.setText("30010");
+            https.setSelected(true);
+        });
+        JButton presetPhone = new JButton("Phone LAN Remote (HTTPS :30010)");
+        presetPhone.addActionListener(e -> {
+            dry.setSelected(false);
+            if (host.getText().contains("127-0-0-1")) host.setText("192.168.1.23");
+            port.setText("30010");
+            https.setSelected(true);
+        });
+        JPanel presetRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        presetRow.add(presetDry);
+        presetRow.add(presetPc);
+        presetRow.add(presetPhone);
+
+        row(p, 0, "Quick Presets:", presetRow);
+        row(p, 1, "", dry);
+        row(p, 2, "Host:", host);
+        row(p, 3, "Port:", port);
+        row(p, 4, "", https);
+        row(p, 5, "Appearance:", darkModeBox);
+        row(p, 6, "", check);
+        row(p, 7, "Status:", health);
         JTextArea help = new JTextArea("""
                 Setup:
                  1. Open Lovense Remote, connect your toy, enable Game Mode (Remote > Discover/Me > Game Mode).
@@ -320,7 +411,7 @@ public final class App {
         help.setOpaque(false);
         help.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 6;
+        c.gridy = 8;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;
@@ -392,6 +483,28 @@ public final class App {
             }
         };
         JTable table = new JTable(model);
+        UiTheme.styleTable(table, cfg.getBool("ui.darkMode"));
+
+        JPanel presetBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
+        presetBar.add(new JLabel("Game Presets:"));
+        for (String[] item : new String[][]{
+                {"Overwatch 2", "overwatch2"},
+                {"Fortnite", "fortnite"},
+                {"Universal FPS", "universal_fps"},
+                {"Gentle Safe (Max 3)", "gentle_safe"},
+                {"Reset Defaults", "defaults"}
+        }) {
+            JButton btn = new JButton(item[0]);
+            String key = item[1];
+            btn.addActionListener(e -> {
+                mapping.applyGamePreset(key);
+                model.fireTableDataChanged();
+                saveConfig();
+                log("Applied event preset: " + key);
+            });
+            presetBar.add(btn);
+        }
+
         JComboBox<String> which = new JComboBox<>(types.toArray(new String[0]));
         JButton fire = new JButton("Fire test event (goes through all safety checks)");
         fire.addActionListener(e -> gov.submit(GameEvent.manual((String) which.getSelectedItem())));
@@ -400,6 +513,7 @@ public final class App {
         south.add(which);
         south.add(fire);
         JPanel p = new JPanel(new BorderLayout());
+        p.add(presetBar, BorderLayout.NORTH);
         p.add(new JScrollPane(table), BorderLayout.CENTER);
         p.add(south, BorderLayout.SOUTH);
         return p;
@@ -706,17 +820,6 @@ public final class App {
         });
 
         String engineMode = ((String) engineBox.getSelectedItem()).split(" ")[0];
-        vodToggleBtn = new JButton("2. Start 2-Stage DL Watcher (YouTube)");
-        vodToggleBtn.addActionListener(e -> {
-            if (vodProcess != null && vodProcess.isAlive()) {
-                stopVodWatcher();
-            } else {
-                String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
-                startVodWatcher(urlField.getText(), (Integer) startSec.getValue(),
-                        pyField.getText().trim(), modelField.getText().trim(), bboxField.getText().trim(), mode);
-            }
-        });
-
         Path fnVideosDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "fortnite", "videos");
         Path clipsDir = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "clips");
         JComboBox<String> gameProfileBox = new JComboBox<>(new String[]{"overwatch2", "fortnite", "universal_fps"});
@@ -725,6 +828,18 @@ public final class App {
             localVideosBox.removeAllItems();
             for (String v : listPulledVideos("fortnite".equals(g) ? fnVideosDir : videosDir, clipsDir)) {
                 localVideosBox.addItem(v);
+            }
+        });
+
+        vodToggleBtn = new JButton("2. Start 2-Stage DL Watcher (YouTube)");
+        vodToggleBtn.addActionListener(e -> {
+            if (vodProcess != null && vodProcess.isAlive()) {
+                stopVodWatcher();
+            } else {
+                String mode = ((String) engineBox.getSelectedItem()).split(" ")[0];
+                String activeGame = (String) gameProfileBox.getSelectedItem();
+                startVodWatcher(urlField.getText(), (Integer) startSec.getValue(),
+                        pyField.getText().trim(), modelField.getText().trim(), bboxField.getText().trim(), mode + " --game " + activeGame);
             }
         });
 
@@ -805,9 +920,14 @@ public final class App {
         localRow.add(replayMp4Btn);
         localRow.add(pullBtn);
 
+        Path showcaseHtml = Path.of(System.getProperty("user.home"), "Downloads", "ow2-public-gameplay", "showcase", "index.html");
+        JButton showcaseBtn = new JButton("Generate & Open Demo Showcase (HTML)");
+        showcaseBtn.addActionListener(e -> runDemoShowcase(pyField.getText().trim(), clipsDir, showcaseHtml));
+
         JPanel processedRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         processedRow.add(processBtn);
         processedRow.add(openProcessedBtn);
+        processedRow.add(showcaseBtn);
 
         JButton importReplayBtn = new JButton("Import Fortnite .replay -> Cue Sheet...");
         importReplayBtn.addActionListener(e -> {
@@ -866,7 +986,9 @@ public final class App {
         c.weighty = 1;
         c.insets = new Insets(8, 4, 4, 4);
         p.add(note, c);
-        return p;
+        JScrollPane scroll = new JScrollPane(p);
+        scroll.setBorder(null);
+        return scroll;
     }
 
     private void pickVodBox(JTextField bboxField, JLabel roiLabel) {
@@ -919,9 +1041,14 @@ public final class App {
         List<String> cmd = new java.util.ArrayList<>();
         cmd.add(pyExe.isBlank() ? "python" : pyExe);
         if (dlScript != null && Files.isRegularFile(semModel)) {
+            String[] modeParts = engineMode.split(" ");
             cmd.add(dlScript.toString());
             cmd.add("--detector");
-            cmd.add(engineMode);
+            cmd.add(modeParts[0]);
+            if (modeParts.length >= 3 && "--game".equals(modeParts[1])) {
+                cmd.add("--game");
+                cmd.add(modeParts[2]);
+            }
             if (!modelPath.isBlank()) {
                 cmd.add("--yolov8-model");
                 cmd.add(modelPath);
@@ -1184,6 +1311,69 @@ public final class App {
         }
     }
 
+    private void stopAllSubprocesses() {
+        stopVodWatcher();
+        Process ap = audioProcess;
+        audioProcess = null;
+        if (ap != null && ap.isAlive()) {
+            ap.destroyForcibly();
+            log("Stopped Live Audio Bridge");
+        }
+        if (audioToggleBtn != null) {
+            SwingUtilities.invokeLater(() -> audioToggleBtn.setText("Start Live Audio Bridge (WASAPI)"));
+        }
+        Process pp = pipelineProcess;
+        pipelineProcess = null;
+        if (pp != null && pp.isAlive()) {
+            pp.destroyForcibly();
+            log("Stopped One-Click pipeline");
+        }
+    }
+
+    private void runDemoShowcase(String pyExe, Path clipsDir, Path outHtml) {
+        Path script = resolveDlScript("demo_visualizer.py");
+        if (script == null) {
+            JOptionPane.showMessageDialog(frame, "demo_visualizer.py not found in prototype/dl/.");
+            return;
+        }
+        List<String> cmd = List.of(
+                pyExe.isBlank() ? "python" : pyExe,
+                script.toString(),
+                "--input", clipsDir.toString(),
+                "--output", outHtml.toString());
+        log("Generating interactive Demo Showcase HTML...");
+        new Thread(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(cmd);
+                pb.redirectErrorStream(true);
+                Process p = pb.start();
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) log("[showcase] " + line);
+                }
+                int code = p.waitFor();
+                if (code == 0 && Files.isRegularFile(outHtml) && Desktop.isDesktopSupported()) {
+                    Desktop.getDesktop().browse(outHtml.toUri());
+                }
+            } catch (Exception ex) {
+                log("Demo showcase failed: " + ex.getMessage());
+            }
+        }, "demo-showcase").start();
+    }
+
+    private void exportLogToFile() {
+        JFileChooser fc = new JFileChooser();
+        fc.setSelectedFile(new File("lmgc-session-log.txt"));
+        if (fc.showSaveDialog(frame) == JFileChooser.APPROVE_OPTION && fc.getSelectedFile() != null) {
+            try {
+                Files.writeString(fc.getSelectedFile().toPath(), logArea.getText(), StandardCharsets.UTF_8);
+                log("Exported log -> " + fc.getSelectedFile().getAbsolutePath());
+            } catch (IOException ex) {
+                log("Log export failed: " + ex.getMessage());
+            }
+        }
+    }
+
     private JComponent integrationsTabImpl() {
         JPanel p = form();
         JTextField port = new JTextField(cfg.get("api.port"), 6);
@@ -1212,9 +1402,97 @@ public final class App {
         JPanel tokRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         tokRow.add(token);
         tokRow.add(copy);
+
+        String defPy = cfg.get("vod.python");
+        if (defPy == null || defPy.isBlank()) {
+            defPy = detectDefaultPath("python",
+                    System.getProperty("user.home") + "\\Downloads\\ow2-killfeed-baseline\\.venv\\Scripts\\python.exe");
+        }
+        String pyCmd = defPy;
+
+        audioToggleBtn = new JButton("Start Live Audio Bridge (WASAPI)");
+        audioToggleBtn.addActionListener(e -> {
+            if (audioProcess != null && audioProcess.isAlive()) {
+                Process ap = audioProcess;
+                audioProcess = null;
+                ap.destroyForcibly();
+                audioToggleBtn.setText("Start Live Audio Bridge (WASAPI)");
+                log("Stopped Live Audio Bridge");
+                return;
+            }
+            Path script = resolveDlScript("live_audio_bridge.py");
+            if (script == null) {
+                JOptionPane.showMessageDialog(frame, "live_audio_bridge.py not found in prototype/dl/.");
+                return;
+            }
+            ProcessBuilder pb = new ProcessBuilder(pyCmd, script.toString(), "--live", "--post");
+            pb.redirectErrorStream(true);
+            pb.environment().put("PYTHONUNBUFFERED", "1");
+            pb.environment().put("LMGC_API", "http://127.0.0.1:" + cfg.getInt("api.port", 47821));
+            pb.environment().put("LMGC_TOKEN", cfg.get("api.token"));
+            try {
+                Process proc = pb.start();
+                audioProcess = proc;
+                audioToggleBtn.setText("Stop Live Audio Bridge");
+                log("Started Live Audio Bridge (WASAPI -> LocalEventServer)");
+                new Thread(() -> {
+                    try (BufferedReader br = new BufferedReader(new InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = br.readLine()) != null) log("[audio] " + line);
+                    } catch (IOException ignored) {
+                        // closed
+                    } finally {
+                        SwingUtilities.invokeLater(() -> audioToggleBtn.setText("Start Live Audio Bridge (WASAPI)"));
+                    }
+                }, "audio-bridge").start();
+            } catch (IOException ex) {
+                log("Failed to start Live Audio Bridge: " + ex.getMessage());
+            }
+        });
+
+        JButton testWavBtn = new JButton("Test Offline WAV -> Bridge...");
+        testWavBtn.addActionListener(e -> {
+            JFileChooser fc = new JFileChooser();
+            if (fc.showOpenDialog(frame) == JFileChooser.APPROVE_OPTION && fc.getSelectedFile() != null) {
+                Path script = resolveDlScript("live_audio_bridge.py");
+                if (script != null) {
+                    launchVodSubprocess(
+                            List.of(pyCmd, script.toString(), "--wav-file", fc.getSelectedFile().getAbsolutePath(), "--post"),
+                            "Running offline WAV audio bridge on " + fc.getSelectedFile().getName());
+                }
+            }
+        });
+
+        Path customHooksDir = resolveRelativeScript("dl/hooks_custom/__init__.py", "prototype/dl/hooks_custom/__init__.py", "../dl/hooks_custom/__init__.py");
+        Path hooksFolder = customHooksDir != null ? customHooksDir.getParent() : Path.of("prototype/dl/hooks_custom").toAbsolutePath();
+        JButton openHooksBtn = new JButton("Open Custom Hooks Folder");
+        openHooksBtn.addActionListener(e -> openFolder(hooksFolder));
+
+        JButton selfTestApiBtn = new JButton("Test Local API (/status + /stats)");
+        selfTestApiBtn.addActionListener(e -> new Thread(() -> {
+            try {
+                int pNum = cfg.getInt("api.port", 47821);
+                var client = java.net.http.HttpClient.newHttpClient();
+                var req = java.net.http.HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + pNum + "/stats"))
+                        .header("X-LMGC-Token", cfg.get("api.token"))
+                        .GET().build();
+                var resp = client.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
+                log("[api-test] GET /stats -> HTTP " + resp.statusCode() + " " + resp.body());
+            } catch (Exception ex) {
+                log("[api-test] failed: " + ex.getMessage());
+            }
+        }, "api-selftest").start());
+
+        JPanel launchRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        launchRow.add(audioToggleBtn);
+        launchRow.add(testWavBtn);
+        launchRow.add(openHooksBtn);
+        launchRow.add(selfTestApiBtn);
+
         row(p, 0, "Local API port:", port);
         row(p, 1, "Token:", tokRow);
         row(p, 2, "", startStop);
+        row(p, 3, "Launch Center:", launchRow);
         JTextArea doc = new JTextArea("""
                 Loopback-only HTTP API for external detectors (your deep-learning screen model, AutoHotkey, Stream Deck, log tailers).
                 All requests need header  X-LMGC-Token: <token>.   Events still require ARM and pass every safety cap.
@@ -1235,7 +1513,7 @@ public final class App {
         doc.setEditable(false);
         doc.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 3;
+        c.gridy = 4;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;
@@ -1272,6 +1550,22 @@ public final class App {
         DeviceTransport.Health h = gov.lastHealth();
         deviceLbl.setText("Device: " + gov.transport().describe() + "  |  " + (gov.isHealthy() ? "READY" : "not ready")
                 + " (" + h.detail() + ")");
+        var st = gov.stats();
+        int acc = st.getOrDefault(Governor.Decision.ACCEPTED, 0);
+        int cd = st.getOrDefault(Governor.Decision.COOLDOWN, 0);
+        int dup = st.getOrDefault(Governor.Decision.DUPLICATE, 0);
+        int lc = st.getOrDefault(Governor.Decision.LOW_CONFIDENCE, 0);
+        int blk = st.getOrDefault(Governor.Decision.DISARMED, 0)
+                + st.getOrDefault(Governor.Decision.DEVICE_UNHEALTHY, 0)
+                + st.getOrDefault(Governor.Decision.SESSION_UNCERTAIN, 0)
+                + st.getOrDefault(Governor.Decision.MAPPING_DISABLED, 0);
+        telemetryLbl.setText("Accepted: " + acc + " | Cooldown: " + cd + " | Duplicate: " + dup
+                + " | LowConf: " + lc + " | Blocked: " + blk + " | Queue: " + gov.pending()
+                + " | API: " + (api != null && api.isRunning() ? "ON" : "OFF"));
+        if (!armed || uncertain) {
+            pulseBar.setValue(0);
+            pulseBar.setString("Idle");
+        }
     }
 
     private void confirmRecoverSession() {
@@ -1335,7 +1629,7 @@ public final class App {
     }
 
     private void shutdown() {
-        stopVodWatcher();
+        stopAllSubprocesses();
         watcher.stop();
         gov.disarm("exit");
         try {

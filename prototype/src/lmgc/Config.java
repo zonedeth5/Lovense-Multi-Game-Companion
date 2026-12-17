@@ -43,6 +43,7 @@ public final class Config {
         props.putIfAbsent("api.port", "47821");
         props.putIfAbsent("api.autostart", "true");
         props.putIfAbsent("watcher.fps", "8");
+        props.putIfAbsent("ui.darkMode", "true");
         if (props.getProperty("api.token", "").length() < 16) props.setProperty("api.token", LocalEventServer.newToken());
     }
 

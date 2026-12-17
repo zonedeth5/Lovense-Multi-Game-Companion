@@ -4,11 +4,19 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from prototype.dl import demo_visualizer as dv
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+try:
+    from prototype.dl import demo_visualizer as dv
+except ImportError:
+    import demo_visualizer as dv  # type: ignore[no-redef]
 
 
 class TestDemoVisualizer(unittest.TestCase):
