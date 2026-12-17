@@ -2194,3 +2194,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; REVIEW_NOT_READY_FOR_IMPLEMENTATION. Do not reduce provenance or raw samples to optimize overhead before a reproducible baseline. On authorized synthetic fixtures, measure manifest bytes per frame, write amplification, timestamp-map generation cost, hash/revalidation cost, and resource-sampling overhead.
 - **Evidence:** STATIC_REVIEW + DERIVATION; Stage 5 report blob pending final fetchback; reviewed algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09.
 - **Next:** Stage 6 dialectic synthesis of minimum design corrections; no code, media, fork, vote, merge, or runtime change.
+
+
+### ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE6 — dialectic synthesis
+
+- **Run/task:** Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Pipeline slice:** canonical ID serialization → frame/timebase map → chunk ownership → quota-controlled staging → immutable revision publication → commit-marker visibility/recovery.
+- **Alternatives compared:** canonical JSON vs deterministic CBOR; PTS-only vs per-map-revision frame ordinal; equal-PTS split vs indivisible timestamp group; free-space polling vs write-time quota; single rename vs staged durable publication plus commit marker.
+- **Provisional recommendation:** deterministic CBOR under a strict fixed typed schema and domain/version tags; per-map-revision frame ordinals with PTS/DTS retained as attributes; equal-PTS groups kept together; hard quota on dedicated managed workspace; same-filesystem staging and immutable revision with hash-checked commit marker.
+- **Measured overhead:** none. Encoding, ordinal map, quota, hashing, durable flush, recovery scan, manifest size, write amplification, CPU, storage and latency all NOT_MEASURED.
+- **Static tradeoff:** no additional worker or service is proposed. New costs are deterministic serialization, frame ordinal mapping, hard-quota accounting, hashing, durable flushes and recovery scans. Preserve raw evidence; do not optimize away auditability before synthetic measurements.
+- **Open platform gates:** exact deterministic-CBOR profile/library; pinned decoder output-order semantics; supported hard-quota mechanism; filesystem rename/fsync/directory-flush guarantees. If unavailable, candidate remains blocked rather than falling back silently.
+- **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; candidate design only; NOT_READY_FOR_IMPLEMENTATION.
+- **Evidence:** STATIC_REVIEW + DERIVATION; Stage 6 synthesis report path modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md; no tests, media, benchmark, runtime or platform probes.
