@@ -10878,11 +10878,11 @@ manual_turn_run7_global_cycle180_ow2_video_ingest_stage6:
   status: "STAGE6_SYNTHESIS_COMPLETE_WITH_LIMITS; NOT_READY_FOR_IMPLEMENTATION; NO_TESTS; NO_BENCHMARK; NO_MEDIA; NO_CANONICAL_CHANGE"
   next_turn:
     run: 7
-    global_cycle: 182
-    module_cycle: 181
+    global_cycle: 183
+    module_cycle: 182
     turn: 1
-    stage: "8 of 9 — adversarial review of candidate schema and benchmark matrix"
-    action: "Review schema completeness, types/ranges, null semantics, metric denominators, quantile/replication protocol, equal-PTS ownership, quota accounting, and publication recovery. Preserve unresolved platform gates; no implementation or media access."
+    stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+    action: "Prioritize Stage 8 P0 corrections, define minimum v0.2 contract amendments and adversarial acceptance fixtures. Preserve v0.1; no implementation or media access."
 
 
 manual_turn_run7_global_cycle181_ow2_video_ingest_stage7:
@@ -10938,3 +10938,65 @@ manual_turn_run7_global_cycle181_ow2_video_ingest_stage7:
     turn: 1
     stage: "8 of 9 — adversarial review"
     action: "Adversarially review schema, metrics, experiment controls, quota and publication recovery; no implementation or media access."
+
+
+manual_turn_run7_global_cycle182_ow2_video_ingest_stage8:
+  run: 7
+  global_cycle: 182
+  module: "Overwatch 2"
+  module_cycle: 181
+  turn: 1
+  stage: "8 of 9 — adversarial review of candidate schema and benchmark matrix"
+  worker: "MOD-VIDEO / Manual Integrated Coding Agent"
+  branch: "community-development"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    stage7_candidate_blob: "eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c"
+  artifact:
+    path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE8-ADVERSARIAL-REVIEW-2026-12-17.md"
+    commit: "590528f26b64850c20a37ef31d119dd7d447067d"
+    content_type: "STATIC_ADVERSARIAL_REVIEW"
+  findings:
+    P0:
+      - "Normative machine schema and validator absent"
+      - "Repeated-PTS and terminal ordinal ownership ambiguous"
+      - "Null telemetry reason not structurally bound to each field"
+      - "Publication durability state machine not platform-specific"
+    P1:
+      - "Metric timing/denominator and timestamp-error semantics incomplete"
+      - "Retry/rework aggregation ambiguous"
+      - "Three repetitions insufficient for selection-grade p95"
+      - "Allocated storage semantics and quota write-path scope incomplete"
+      - "Canonical ID preimage grammar unresolved"
+      - "Decoder oracle/equivalence and segmentation controls incomplete"
+      - "Telemetry sampling/aggregation semantics incomplete"
+    P2:
+      - "Source metadata declared/observed distinction"
+      - "Acquisition chunking scope"
+      - "Cache/concurrency controls and fixture strata"
+      - "Host fingerprint separation from artifact identity"
+  evidence:
+    class: "DESIGN + DERIVATION + STATIC_REVIEW"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights: "UNKNOWN / DEFERRED"
+    storage_50gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  governance:
+    OW2_BLK_006: "ACTIVE"
+    candidate_v0_1: "PRESERVED_UNCHANGED"
+    implementation: "NOT_AUTHORIZED_OR_PERFORMED"
+    canonical_pipeline_change: "NONE"
+    F8_F9: "UNTOUCHED"
+  status: "STAGE8_STATIC_REVIEW_COMPLETE; CANDIDATE_NOT_READY_FOR_IMPLEMENTATION"
+  next_turn:
+    run: 7
+    global_cycle: 183
+    module_cycle: 182
+    turn: 1
+    stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+    action: "Prioritize P0 corrections, define minimum v0.2 contract amendments and adversarial acceptance fixtures. Preserve v0.1; no implementation or media access."
