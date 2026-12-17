@@ -1029,3 +1029,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Counterevidence/limits:** Dataflow studies unbounded distributed streams; VideoScout is a 7B visual-only trained agent and its chunk schedule/benchmark results do not transfer. FFmpeg segment boundaries may move to keyframes. Queue idempotency and fencing remain design proposals; no benchmark or test validates them.
 - **Falsifiers/review triggers:** exact-revision tests expose event-time misordering, stale-lease overwrite or duplicate side effects; a source fixture shows virtual chunk mapping cannot preserve PTS; or measured contention/storage results overturn the virtual-chunk/local-queue tradeoff.
 - **Status:** PROPOSED / CERTIFIED_FOR_DESIGN_DISCUSSION_ONLY / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
+
+### OW2-KNOW-034 — Deterministic content identifiers require injective typed canonical encoding
+
+- **Run/task:** Run 7 / Global Cycle 179 / Overwatch Module Cycle 178 / Turn 1; TASK-OW2-VIDEO-INGEST-001 Stage 5.
+- **Claim:** A cryptographic digest produces a reproducible identifier for a typed input tuple only when the tuple is first mapped to a deterministic, unambiguous byte representation. The serialization must be injective over the accepted tuple domain; otherwise distinct tuples can share the same preimage bytes even when the hash function is collision-resistant. A version/domain tag and explicit field encoding are required to prevent schema reinterpretation.
+- **I/P/V/E:** I = (source_sha256, stream_index, start_pts, end_pts, config_hash); P = fixed typed encoding, canonical field order, unambiguous length/delimiter rules, version and domain separation; V = deterministic cross-run test vectors and distinct-tuple separation tests (NOT_RUN); E = static derivation from the reviewed chunk-ID definition.
+- **Evidence class:** DEFINITION + DERIVATION + STATIC_REVIEW. No collision was executed or observed.
+- **Provenance:** first-batch algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09; Stage 5 adversarial review research/OW2-VIDEO-INGEST-STAGE5-ADVERSARIAL-REVIEW-2026-12-16.md.
+- **Scope/assumptions:** Deterministic source, stream, PTS interval, and configuration identities in an offline chunk-manifest system; SHA-256 is assumed collision-resistant for the intended use. This claim concerns serialization correctness, not proof of source authority or data truth.
+- **Uncertainty/counterevidence:** The algorithm already requires an unambiguous canonical encoding, so the review identifies an underspecified contract rather than demonstrating an implementation defect. A formally specified encoding may already exist outside the reviewed artifact; none was referenced there.
+- **Falsifiers/review triggers:** Two distinct accepted typed tuples encode to identical bytes; identical tuples encode differently across supported implementations; or a schema change reinterprets an identifier without changing its domain/version tag.
+- **Module implication/adaptation:** Specify a versioned typed length-delimited encoding, domain separation, canonical source-list ordering, and published test vectors before implementing deterministic chunk/job IDs. Keep the proposal unpromoted until exact-revision tests pass.
+- **Status:** DERIVED / DESIGN REQUIREMENT / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
