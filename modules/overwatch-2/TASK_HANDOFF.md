@@ -2813,3 +2813,18 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Architecture audit:** ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE5 appended; all runtime/resource overhead remains NOT_MEASURED.
 - **Checklist:** no acceptance checkbox changed; parent and children remain open. Rights UNKNOWN / DEFERRED; OW2-BLK-006 active. No media, source code, tests, compile, CI, benchmark, fork, vote, merge, or canonical pipeline change.
 - **Next:** Stage 6 dialectic synthesis of minimum P0 design corrections and alternatives; no implementation or media access.
+
+
+## Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1 — Stage 6 dialectic synthesis
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO); SIGNIN-2026-12-16-OW2-VIDEO-INGEST-STAGE6-DIALECTIC-001; sign-in commit b3e608740ace673387114f9411565d30fb179d5d.
+- **Turn-open compliance:** Constitution v1.3, complete Shared Agent Knowledge, Atomic Read Map, module governance, agent instructions, task queue, checklist, pointer/blocker registers, algorithm, Stage 5 report, and root footer inspected. Protected governance unchanged. Preflight decision PROCEED_WITH_LIMITS for static design synthesis only; OW2-BLK-006 remains active.
+- **Stage 6 outcome:** dialectic synthesis complete with platform dependencies open; NOT_READY_FOR_IMPLEMENTATION. Report: research/OW2-VIDEO-INGEST-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md; commit c48f9427ea59cddb3d5b4d2a3d0aaa44690bb5e4.
+- **Provisional minimum candidate:** deterministic CBOR under a strict typed schema with version/domain separation; per-map-revision frame ordinals and PTS/DTS attributes; equal-PTS groups indivisible in time-based chunking with explicit end-of-domain sentinel; hard write-time quota on dedicated managed workspace; same-filesystem staging, durable flush, immutable revision, hash-checked commit marker.
+- **Alternatives retained:** canonical JSON; explicit ordinal splitting of equal-PTS groups; free-space polling as admission signal only; SQLite manifest transaction for later comparison. No canonical design selected or adopted.
+- **Open gates:** exact CBOR profile/library conformance; pinned decoder output ordering/timestamp precedence; supported filesystem/project quota; filesystem rename/fsync/directory-flush durability. No platform claims made.
+- **Knowledge claim:** OW2-KNOW-035 — PTS-only half-open intervals need explicit equal-PTS ownership semantics; DEFINITION + DERIVATION + STATIC_REVIEW; NOT_TESTED / UNPROMOTED. Ledger commit 6a83643d33709db9c31beca3afc2d6534acf54ea.
+- **Architecture audit:** ARCH-AUDIT-2026-12-16-OW2-VIDEO-INGEST-STAGE6 appended; all performance/storage overhead remains NOT_MEASURED; no service/worker/concurrency change proposed.
+- **Task/issue records:** queue commit 93ca39609679a231198e655083e249d028c0a465; pointer preflight commit ab6769909e1bcccd8f9a47628a6e4987eff220db.
+- **Safety:** no code, tests, compile, CI, benchmark, platform probe, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB is a planning ceiling only. Acceptance children .a–.h remain open.
+- **Next:** Stage 7 — prepare an isolated, versioned candidate contract and machine-readable manifest schema; no implementation or media access.
