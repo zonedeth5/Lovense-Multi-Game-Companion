@@ -1043,3 +1043,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers/review triggers:** Two distinct accepted typed tuples encode to identical bytes; identical tuples encode differently across supported implementations; or a schema change reinterprets an identifier without changing its domain/version tag.
 - **Module implication/adaptation:** Specify a versioned typed length-delimited encoding, domain separation, canonical source-list ordering, and published test vectors before implementing deterministic chunk/job IDs. Keep the proposal unpromoted until exact-revision tests pass.
 - **Status:** DERIVED / DESIGN REQUIREMENT / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
+
+### OW2-KNOW-035 — PTS-only intervals require an explicit equal-timestamp ownership rule
+
+- **Run/task:** Run 7 / Global Cycle 180 / Overwatch Module Cycle 179 / Turn 1; TASK-OW2-VIDEO-INGEST-001 Stage 6.
+- **Claim:** A PTS-only half-open interval mapping does not by itself distinguish multiple decoded frames carrying the same PTS. To guarantee exactly-one ownership without arbitrary omission or duplication, the chunking contract must either keep each equal-PTS group indivisible or introduce an explicit secondary ordinal boundary key. The chosen tie policy changes chunk cardinality/duration and must be reflected in coverage validation.
+- **I/P/V/E:** I = decoded frame records with (stream_index, PTS, frame_ordinal); P = group equal PTS values and assign each group wholly to one adjacent half-open PTS interval; V = synthetic duplicate-PTS fixtures with set-equality ownership assertions (NOT_RUN); E = mathematical derivation from non-injective mapping of multiple frame records to one PTS coordinate.
+- **Evidence class:** DEFINITION + DERIVATION + STATIC_REVIEW. No real media was inspected and no duplicate-PTS runtime case was executed.
+- **Provenance:** algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09; Stage 5 review blob 2abb3a90546af763abfc4895694c8b8413178309; Stage 6 synthesis report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md.
+- **Scope/assumptions:** Time-based chunk ownership over decoded frames with integer presentation timestamps. Does not claim that all decoders produce identical ordinals or that PTS is always available.
+- **Uncertainty/counterevidence:** The source algorithm already says each frame is assigned exactly once, but does not define behavior for repeated PTS. A separate ordinal tie-breaker can partition equal-PTS frames if explicitly specified; the recommended default groups them to preserve time-based semantics.
+- **Falsifiers/review triggers:** A formal proof or executable contract demonstrates unique ownership for equal-PTS frames without a tie rule; or the selected decoder/source guarantees strictly unique PTS for the entire accepted domain.
+- **Module implication/adaptation:** Define equal-PTS group semantics, explicit terminal-domain sentinel, and frame-ID set-equality validation before generating time-based chunk plans. Keep recommendation unpromoted until synthetic tests and exact-revision review pass.
+- **Status:** DERIVED / DESIGN REQUIREMENT / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
