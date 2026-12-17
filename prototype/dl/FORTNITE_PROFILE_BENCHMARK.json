@@ -1,0 +1,25 @@
+{
+  "videos": [
+    "fn_playground_gameplay.mp4",
+    "fn_ch4s4_gameplay.mp4",
+    "fn_creative_island.mp4"
+  ],
+  "onnx_bytes": 227204,
+  "onnx_max_abs_parity": 3.814697265625e-06,
+  "latency_cpu_ms": {
+    "p50": 0.1589,
+    "p95": 0.2333
+  },
+  "conformal_delta_alpha": 0.0,
+  "heldout_test": {
+    "anticipation_3s_auroc": 0.3799,
+    "anticipation_3s_avg_precision": 0.5399,
+    "anticipation_1s_auroc": 0.4126,
+    "envelope_mae": 0.0929,
+    "transient_derivative_mae": 0.0541,
+    "conformal_empirical_coverage": 0.4298,
+    "mean_envelope_width": 0.0,
+    "novelty_contrast_ratio": 0.0,
+    "quiet_false_ramp_rate": 0.0
+  }
+}

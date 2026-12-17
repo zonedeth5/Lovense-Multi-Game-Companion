@@ -369,6 +369,7 @@ class StorageAccountant:
 
     def measure(self, processed_video_seconds: float = 0.0) -> StorageSnapshot:
         src_n, src_t = _dir_bytes(self.root / "videos")
+        fn_src_n, fn_src_t = _dir_bytes(self.root / "fortnite" / "videos")
         inb_n, inb_t = _dir_bytes(self.root / "inbox")
         seg_n, seg_t = _dir_bytes(self.root / "clips")
         bseg_n, bseg_t = _dir_bytes(self.root / "benchmark_segments")
@@ -379,12 +380,12 @@ class StorageAccountant:
         man_n, man_t = _dir_bytes(self.root / "chunk_manifests")
         out_n, out_t = _dir_bytes(self.root / "processed_videos")
 
-        s_sources = src_n + inb_n
+        s_sources = src_n + fn_src_n + inb_n
         s_segments = seg_n + bseg_n
         s_frames = frm_n + det_n
         s_caches = ds_n + mod_n + man_n
         s_outputs = out_n
-        s_temporary = src_t + inb_t + seg_t + bseg_t + frm_t + det_t + ds_t + mod_t + man_t + out_t
+        s_temporary = src_t + fn_src_t + inb_t + seg_t + bseg_t + frm_t + det_t + ds_t + mod_t + man_t + out_t
 
         s_other = 0
         if self.root.exists():

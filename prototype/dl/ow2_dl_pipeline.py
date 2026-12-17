@@ -585,16 +585,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--token", default=os.environ.get("LMGC_TOKEN", ""))
     p.add_argument("--hud-hooks", dest="hud_hooks", action="store_true", help="Enable HUD telemetry & custom hooks (default)")
     p.add_argument("--no-hud-hooks", dest="hud_hooks", action="store_false", help="Disable extra HUD telemetry hooks")
+    p.add_argument("--game", choices=("overwatch2", "fortnite", "universal_fps"), default="overwatch2")
     p.set_defaults(hud_hooks=True)
     args = p.parse_args(argv)
 
-    pipe = TwoStagePipeline(
-        detector_mode=args.detector,
-        fast_model_path=args.fast_model,
-        yolov8_model_path=args.yolov8_model,
-        semantics_model_path=args.semantics_model,
-    )
-    hud_engine = HudHookEngine() if args.hud_hooks else None
+    from game_profiles import GameProfileRegistry
+
+    prof = GameProfileRegistry.get_profile(args.game)
+    if prof.uses_ow2_killfeed_onnx:
+        pipe = TwoStagePipeline(
+            detector_mode=args.detector,
+            fast_model_path=args.fast_model,
+            yolov8_model_path=args.yolov8_model,
+            semantics_model_path=args.semantics_model,
+        )
+    else:
+        class _NullKillfeedPipe:
+            detector_mode = args.game
+            def analyze(self, _img):
+                return [], 0.0
+        pipe = _NullKillfeedPipe()  # type: ignore[assignment]
+    hud_engine = GameProfileRegistry.create_hook_engine(args.game) if args.hud_hooks else None
 
     if args.video_file:
         summary = run_video_file(

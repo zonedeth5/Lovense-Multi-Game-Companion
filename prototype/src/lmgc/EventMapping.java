@@ -35,6 +35,11 @@ public final class EventMapping {
         m.put("ult_ready", new Pattern(true, 2, 2, 0.75));
         m.put("on_fire", new Pattern(true, 3, 2, 0.75));
         m.put("potg", new Pattern(true, 4, 3, 0.75));
+        m.put("crit_hit", new Pattern(true, 3, 2, 0.75));
+        m.put("shield_crack", new Pattern(true, 4, 2, 0.75));
+        m.put("knocked", new Pattern(true, 3, 2, 0.75));
+        m.put("victory", new Pattern(true, 5, 3, 0.75));
+        m.put("hitmarker", new Pattern(false, 1, 2, 0.75));
         m.put("overtime", new Pattern(false, 2, 2, 0.75));
         m.put("low_health", new Pattern(false, 2, 2, 0.75));
         m.put("death", new Pattern(false, 2, 2, 0.75));

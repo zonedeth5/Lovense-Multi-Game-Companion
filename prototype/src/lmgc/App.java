@@ -796,32 +796,49 @@ public final class App {
         processedRow.add(processBtn);
         processedRow.add(openProcessedBtn);
 
+        JComboBox<String> gameProfileBox = new JComboBox<>(new String[]{"overwatch2", "fortnite", "universal_fps"});
+        JButton importReplayBtn = new JButton("Import Fortnite .replay -> Cue Sheet...");
+        importReplayBtn.addActionListener(e -> {
+            JFileChooser fc = new JFileChooser();
+            if (fc.showOpenDialog(frame) == JFileChooser.APPROVE_OPTION && fc.getSelectedFile() != null) {
+                Path script = resolveDlScript("ingest_and_chop.py");
+                if (script != null) {
+                    String py = pyField.getText().trim();
+                    launchVodSubprocess(
+                            List.of(py.isBlank() ? "python" : py, script.toString(), "--replay-file", fc.getSelectedFile().getAbsolutePath()),
+                            "Parsed UE .replay -> cue sheet: " + fc.getSelectedFile().getName());
+                }
+            }
+        });
+
         JPanel oneClickRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         oneClickRow.add(oneClickBtn);
         oneClickRow.add(addFilesChopBtn);
         oneClickRow.add(openClipsBtn);
         oneClickRow.add(harvestBox);
+        oneClickRow.add(importReplayBtn);
 
-        row(p, 0, "Public OW2 Preset:", presetBox);
-        row(p, 1, "YouTube URL / ID:", urlField);
-        row(p, 2, "Start at (sec):", startSec);
-        row(p, 3, "DL Engine:", engineBox);
-        row(p, 4, "Video ROI:", roiRow);
-        row(p, 5, "Python (.venv):", pyField);
-        row(p, 6, "YOLOv8s ONNX:", modelField);
-        row(p, 7, "YouTube Mode:", actionRow);
-        row(p, 8, "Pulled MP4s:", localVideosBox);
-        row(p, 9, "Local Replay:", localRow);
-        row(p, 10, "Annotated MP4s:", processedRow);
-        row(p, 11, "Chop Mode:", chopModeBox);
-        row(p, 12, "One-Click Pipeline:", oneClickRow);
+        row(p, 0, "Game Profile:", gameProfileBox);
+        row(p, 1, "Public OW2 Preset:", presetBox);
+        row(p, 2, "YouTube URL / ID:", urlField);
+        row(p, 3, "Start at (sec):", startSec);
+        row(p, 4, "DL Engine:", engineBox);
+        row(p, 5, "Video ROI:", roiRow);
+        row(p, 6, "Python (.venv):", pyField);
+        row(p, 7, "YOLOv8s ONNX:", modelField);
+        row(p, 8, "YouTube Mode:", actionRow);
+        row(p, 9, "Pulled MP4s:", localVideosBox);
+        row(p, 10, "Local Replay:", localRow);
+        row(p, 11, "Annotated MP4s:", processedRow);
+        row(p, 12, "Chop Mode:", chopModeBox);
+        row(p, 13, "One-Click Pipeline:", oneClickRow);
 
         JTextArea note = new JTextArea("""
-                Two-Stage Multi-Class Deep Learning + HUD Telemetry Hooks (Zero Overwatch 2 Ban Risk):
+                Two-Stage Multi-Class Deep Learning + HUD Telemetry Hooks (Zero Overwatch 2 / Fortnite Ban Risk):
                  • Stage 1 localizes killfeed rows (Ow2FastKillfeedDetector 275KB 6.3ms / YOLOv8s); Stage 2 classifies ally_elimination -> elimination,
                    ultimate_or_crit_elim -> final_blow, enemy_kill -> death (disabled by default so enemy kills don't vibrate!), and drops false positives.
                  • HUD Hooks (pixels-only): self_elim_banner, ultimate_meter (ult_ready + ultimate cast), multikill_combo, on_fire_portrait,
-                   plus optional low_health_warning, overtime_objective, and user plugins under prototype/dl/hooks_custom/.
+                   crosshair_hitmarker, respawn_idle_suppressor, plus Fortnite (fn_health_shield, fn_combat_popup, fn_victory_royale) & hooks_custom/.
                  • One-Click Ingest, Chop & Process: deduplicates inputs (SHA-256), runs half-open [start_pts, end_pts) virtual chunks with a 50 GB cap,
                    cuts high-novelty highlight clips + haptic cue sheets into clips/, and renders annotated MP4s into processed_videos/.
                 """);
@@ -829,7 +846,7 @@ public final class App {
         note.setOpaque(false);
         note.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         GridBagConstraints c = new GridBagConstraints();
-        c.gridy = 13;
+        c.gridy = 14;
         c.gridx = 0;
         c.gridwidth = 2;
         c.fill = GridBagConstraints.BOTH;

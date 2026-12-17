@@ -887,17 +887,54 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--benchmark", action="store_true")
     p.add_argument("--train-policy", action="store_true")
+    p.add_argument("--game", choices=("overwatch2", "fortnite", "universal_fps"), default="overwatch2")
+    p.add_argument("--replay-file", type=Path, help="Parse offline UE/Fortnite .replay into cue sheet JSON")
     args = p.parse_args(argv)
+
+    if args.replay_file:
+        from fortnite_replay_parser import parse_replay_file, replay_events_to_lmgc_cues
+
+        summary = parse_replay_file(args.replay_file)
+        cues = replay_events_to_lmgc_cues(summary)
+        out_dir = args.root / "clips"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_json = out_dir / f"{args.replay_file.stem}_replay_cue_sheet.json"
+        out_json.write_text(
+            json.dumps(
+                {
+                    "schema": "lmgc.ue_replay_cues.v1",
+                    "friendly_name": summary.friendly_name,
+                    "length_in_ms": summary.length_in_ms,
+                    "encrypted_payload": summary.encrypted,
+                    "events_count": len(cues),
+                    "cues": cues,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(f"[replay] {args.replay_file.name}: {len(cues)} cues -> {out_json}", flush=True)
+        return 0
 
     if args.benchmark:
         run_benchmarks(args.root)
         return 0
 
     if args.train_policy:
-        from train_envelope_policy import run_training_and_export
+        if args.game == "fortnite":
+            from train_fortnite_profile import train_and_export_fortnite
 
-        run_training_and_export(args.root)
+            train_and_export_fortnite(args.root)
+        else:
+            from train_envelope_policy import run_training_and_export
+
+            run_training_and_export(args.root)
         return 0
+
+    if args.game != "overwatch2" and not args.inputs:
+        fn_vids = args.root / "fortnite" / "videos"
+        if fn_vids.is_dir():
+            args.inputs = sorted(fn_vids.glob("*.mp4"))
 
     run_one_click_pipeline(
         root=args.root,

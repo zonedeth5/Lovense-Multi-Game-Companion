@@ -544,6 +544,100 @@ class OvertimeObjectiveHook(BaseHudHook):
         )
 
 
+class CrosshairHitmarkerHook(BaseHudHook):
+    """Universal FPS crosshair X-tick hitmarker & red/gold crit burst detector."""
+
+    name = "crosshair_hitmarker"
+    event_type = "crit_hit"
+    roi_norm = (0.475, 0.465, 0.525, 0.535)
+    cooldown_sec = 1.5
+    confirm_frames = 1
+    default_intensity = 10
+    default_duration_sec = 2
+
+    def inspect(
+        self,
+        frame_rgb: np.ndarray,
+        *,
+        timestamp_sec: float,
+        killfeed_emissions: Sequence[Any] = (),
+    ) -> HookDetection:
+        crop = crop_norm(frame_rgb, self.roi_norm)
+        ch, cw = crop.shape[:2]
+        outer_ring = np.ones((ch, cw), dtype=bool)
+        y1, y2 = int(ch * 0.38), int(ch * 0.62)
+        x1, x2 = int(cw * 0.38), int(cw * 0.62)
+        if y2 > y1 and x2 > x1:
+            outer_ring[y1:y2, x1:x2] = False
+
+        h, s, v = rgb_to_hsv(crop)
+        denom = max(1, int(outer_ring.sum()))
+        white_tick = outer_ring & (s <= 0.22) & (v >= 0.88)
+        crit_tick = outer_ring & ((h >= 340.0) | (h <= 54.0)) & (s >= 0.55) & (v >= 0.65)
+        white_ratio = float(white_tick.sum()) / denom
+        crit_ratio = float(crit_tick.sum()) / denom
+
+        if crit_ratio >= 0.045:
+            ev_type = "crit_hit"
+            active = True
+            score = min(1.0, crit_ratio / 0.12)
+        elif white_ratio >= 0.065:
+            ev_type = "hitmarker"
+            active = True
+            score = min(1.0, white_ratio / 0.15)
+        else:
+            ev_type = self.event_type
+            active = False
+            score = max(crit_ratio / 0.12, white_ratio / 0.15)
+
+        return HookDetection(
+            hook_name=self.name,
+            event_type=ev_type,
+            roi_norm=self.roi_norm,
+            score=round(min(1.0, score), 4),
+            active=_is_gameplay_frame(frame_rgb) and active,
+            metadata={
+                "white_tick_ratio": round(white_ratio, 4),
+                "crit_ratio": round(crit_ratio, 4),
+            },
+        )
+
+
+class RespawnIdleSuppressorHook(BaseHudHook):
+    """Suppresses HUD hook false triggers during letterbox cutscenes or flat loading screens."""
+
+    name = "respawn_idle_suppressor"
+    event_type = "idle_state"
+    roi_norm = (0.0, 0.0, 1.0, 0.09)
+    is_suppressor = True
+    cooldown_sec = 9999.0
+
+    def inspect(
+        self,
+        frame_rgb: np.ndarray,
+        *,
+        timestamp_sec: float,
+        killfeed_emissions: Sequence[Any] = (),
+    ) -> HookDetection:
+        top_bar = crop_norm(frame_rgb, (0.0, 0.0, 1.0, 0.085))
+        bot_bar = crop_norm(frame_rgb, (0.0, 0.915, 1.0, 1.0))
+        letterbox = float(top_bar.mean()) < 12.0 and float(bot_bar.mean()) < 12.0
+        sample = frame_rgb[::16, ::16, :]
+        flat_screen = float(sample.mean()) < 14.0 and float(sample.std()) < 4.0
+        suppressed = letterbox or flat_screen
+        return HookDetection(
+            hook_name=self.name,
+            event_type=self.event_type,
+            roi_norm=self.roi_norm,
+            score=1.0 if suppressed else 0.0,
+            active=suppressed,
+            metadata={"letterbox": letterbox, "flat_screen": flat_screen},
+        )
+
+    def maybe_emit(self, detection: HookDetection, *, timestamp_sec: float) -> list[HookEmission]:
+        return []
+
+
 BUILTIN_HOOK_CLASSES: tuple[type[BaseHudHook], ...] = (
     SelfElimBannerHook,
     UltimateMeterHook,
@@ -551,6 +645,8 @@ BUILTIN_HOOK_CLASSES: tuple[type[BaseHudHook], ...] = (
     LowHealthWarningHook,
     OnFirePortraitHook,
     OvertimeObjectiveHook,
+    CrosshairHitmarkerHook,
+    RespawnIdleSuppressorHook,
 )
 
 
@@ -623,6 +719,7 @@ class HudHookEngine:
         detections: list[HookDetection] = []
         emissions: list[HookEmission] = []
 
+        suppressed = False
         for hook in self.hooks:
             if not full_frame and getattr(hook, "requires_full_frame", True):
                 continue
@@ -633,6 +730,12 @@ class HudHookEngine:
                     killfeed_emissions=killfeed_emissions,
                 )
                 detections.append(det)
+                if getattr(hook, "is_suppressor", False):
+                    if det.active:
+                        suppressed = True
+                    continue
+                if suppressed:
+                    continue
                 emitted = hook.maybe_emit(det, timestamp_sec=timestamp_sec)
                 emissions.extend(emitted)
             except Exception as exc:
