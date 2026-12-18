@@ -1886,3 +1886,16 @@ Pair-level acceptance is conjunctive:
 - **Integrity:** execution/audit records appended only; all prior checklist history preserved; no acceptance checkbox changed.
 - **Evidence boundary:** structural audit only; does not verify code, schema validator, tests, media rights, source truth, runtime, benchmark, or POC readiness.
 - **Checklist source before append:** blob 2776cf1b2451352ce195bc79215d047e4e610b84.
+
+
+## CHK-AUDIT-2026-12-18-OW2-GAMEPLAY-TELEMETRY-CYCLE186-T2 — Recursive checklist audit (second-to-last repository action)
+
+- **Scope:** Active structural region between Tier 1 and Per-item record, including the newly added independent gameplay telemetry workstream OW2-GT-001. Historical execution logs and non-checkbox text excluded.
+- **Source blob:** 05abd360850b16087f3a29aa5da68980c320bfb6.
+- **Counts:** 87 primary/dotted structural rows (24 checked, 63 open).
+- **Stable-ID integrity:** FAIL; 29 duplicate IDs: OW2-OUT-001., OW2-OUT-001., OW2-OUT-002., OW2-OUT-002., OW2-OUT-002., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-EXP-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-VIDEO-INGEST-001., OW2-GOV-009., OW2-GOV-010., OW2-GOV-011..
+- **Parent/child integrity:** PASS; 0 orphan dotted children.
+- **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
+- **New workstream:** OW2-GT-001 is unchecked/CLAIMED as expected; no acceptance checkbox was closed. Existing OW2-VIDEO-INGEST-001 remains unchecked; no chunking acceptance state changed.
+- **Result:** FAIL. Static structural audit only; does not verify paper claims, telemetry schema, code, tests, media rights, model training, runtime or live-game behavior.
+- **Evidence boundary:** Repository structure and IDs only; no empirical evidence or claim promotion.
