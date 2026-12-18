@@ -856,3 +856,30 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks:** Event identity may itself be uncertain; strict grouping can prevent useful refinement; loose grouping can merge overlapping events. No project baseline or overhead data exists.
 - **Falsifier:** Identity-constrained refinement fails to improve boundary metrics or increases false merges/splits against the unrefined baseline.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+### ADAPT-OW2-041 — Separate full timestamp-map correctness from codec-aware downstream evidence sampling
+
+- **Source claim:** OW2-KNOW-047; source OW2-SRC-100.
+- **Target:** TASK-OW2-VIDEO-INGEST-001; optional downstream frame-evidence sampler only. Does not change primary frame ownership, timestamp-map completeness, or source identity.
+- **Exact source principle/domain:** LoHi jointly allocates temporal frame count and spatial resolution under a VLM token budget and models codec GOP-dependent front-end decode latency. Its evaluation is long-video VLM QA, not complete video ingestion or Overwatch event ground truth.
+- **Project derivation:** Keep a complete, immutable timestamp map and primary ownership partition as the authoritative corpus layer. If a later model stage has a constrained frame budget, compare dense low-resolution temporal coverage plus sparse high-resolution detail frames as a separate derived evidence view. High-resolution picks must reference existing source frame ordinals; they do not acquire ownership.
+- **Proposed telemetry:** candidate_pool_frames; selected_frame_count; resolution per selected frame; GOP count touched; I/P/B frame decode counts; decode wall time; selection wall time; resize wall time; model inference wall time; peak RAM/GPU memory; queue wait; required-event interval coverage; frames per required interval; OCR/HUD recall; event recall and annotation yield per processed minute.
+- **Evaluation design:** On a future authorized, independently adjudicated corpus, compare uniform native-resolution, dense low-resolution, and dense-low-resolution-plus-sparse-high-resolution policies at matched model token/frame budgets. Keep decoder, source revision, model, prompts, and hardware fixed; stratify by event class, Moira/Kiriko, map, patch, rank and format. Report raw per-video values and confidence intervals.
+- **Acceptance criteria:** No missing or multiply owned primary frame; no timestamp-map mutation; no reduction below predeclared required-event coverage; lower end-to-end resource cost or better event quality at matched cost. Thresholds remain NOT_SET until a pilot.
+- **Risks/counterevidence:** A complete frame map may dominate decode cost; low-resolution samples may erase HUD text, cooldown cues or small effects; selected high-resolution frames may miss short actions; codec GOP structures vary.
+- **Falsifier:** The policy reduces required-event coverage or OCR/HUD recall, fails to improve event quality at matched cost, or adds more decode/selection overhead than it saves.
+- **Evidence/status:** EXTERNAL + DERIVATION; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-042 — Evaluate event-anchored keyframe selection as a review aid, not as event truth
+
+- **Source claim:** OW2-KNOW-048; source OW2-SRC-101.
+- **Target:** TASK-OW2-VIDEO-INGEST-001 downstream evidence review; later handoff to TASK-OW2-GAMEPLAY-TELEMETRY-001 only through immutable frame references.
+- **Exact source principle/domain:** EFS uses visual-similarity segments, query-to-frame relevance, and adaptive MMR to select diverse frames for long-video QA. Its benchmarks are not esports gameplay and its visual segments are only proxies for semantic events.
+- **Project derivation:** A future offline review interface may offer event-anchored candidate frames around independently annotated Moira/Kiriko support intervals. The original interval labels, uncertainty, full timestamp map and random audit frames remain authoritative. The EFS partition itself cannot become a gameplay event label.
+- **Proposed telemetry:** candidate_frame_count; unique_selected_frames; selected_frames_per_reference_interval; required_interval_recall; event-class recall; boundary support width; redundant-frame rate; query relevance score; preprocessing wall time; feature extraction wall time; selection wall time; peak memory; reviewer seconds per accepted interval; annotation yield per review minute.
+- **Evaluation design:** Compare uniform, random, and EFS-style selection at matched candidate pool and final frame budget. Use creator/video/match-grouped holdouts and human-adjudicated interval truth. Include brief ability/cooldown/healing events, overlapping team fights, HUD/OCR and no-scene-change behavior.
+- **Acceptance criteria:** Preserve recall for every required event stratum at the predeclared minimum; reduce reviewer time or improve event F1/interval localization at matched compute. Keep a random audit sample to estimate selection bias.
+- **Risks/counterevidence:** EFS's 51.3-second reported preprocessing average exceeded its 2.97-second inference average in its 16-frame VideoMME setup; DINOv2/BLIP2 preprocessing may be expensive. Visual change may miss non-visual or small HUD/ability events.
+- **Falsifier:** The selected set misses required events more often than uniform/random sampling, or preprocessing cost outweighs any verified review/model benefit.
+- **Evidence/status:** EXTERNAL + DERIVATION; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
