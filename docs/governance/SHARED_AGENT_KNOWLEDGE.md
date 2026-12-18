@@ -215,3 +215,15 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** DERIVATION + USER_REPORTED_OBSERVATION + STATIC_REPOSITORY_REVIEW. User-provided BUILD-006K CFR transcript; Stage 5 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; canonical catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e.
 - **Status/limits:** Design rule and bounded evidence interpretation only. VFR/ownership conformance, frame-level annotation, rights, and real-media truth remain NOT_TESTED / UNKNOWN / DEFERRED. OW2-BLK-006 remains active.
 - **Falsifier/review trigger:** A pinned independent oracle suite may validate specific VFR/ownership cases; an authoritative source contract may establish exact event-time semantics for a chapter field. Until then, preserve the separation and abstain from stronger claims.
+
+
+### GK-016 — Typed deterministic identity preimages must be separated from descriptive metadata and operational state
+
+- **Date/task:** 2026-12-18; TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 6.
+- **Scope:** Stable source, content, timestamp-map, chunk-plan, ownership, job and result identities across research/ingestion workers.
+- **Durable rule:** A content-addressed ID must hash a closed, versioned, type-specific identity projection, not an entire mutable operational record. Include a fixed domain tag, entity type, profile/schema version and exact parent revision references. Keep source-reference identity separate from exact media-content digest. Unknown required identity fields yield NOT_COMPUTED; never substitute null, empty strings, zeros or defaults.
+- **Serialization decision:** Proposed OW2-CID-CBOR-1 uses RFC 8949 §4.2.1 core deterministic encoding with an explicitly restricted data model, map ordering, integer bounds and duplicate-key rejection. This is a design selection only; cross-language vectors and malformed-input tests remain NOT_RUN.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW + EXTERNAL standard; formal definitions register amendment A5; RFC 8949; Stage 9 Step 6 report.
+- **Limitations:** No encoder implementation, cross-language reproduction, hash collision test, media bytes, rights determination, storage/publication platform selection or empirical throughput measurement. A hash is not authenticity, authorization or a digital signature.
+- **Falsifier/review trigger:** Any two conforming implementations produce different bytes/IDs for the same typed identity; an unknown required field produces an ID; a child ID fails to change when its identity-bearing parent revision changes; or an ID collision conflict overwrites prior content. Keep the profile proposed until exact cross-language conformance passes.
+- **Status:** DESIGN_RULE_RECORDED; IMPLEMENTATION_NOT_RUN; UNPROMOTED.
