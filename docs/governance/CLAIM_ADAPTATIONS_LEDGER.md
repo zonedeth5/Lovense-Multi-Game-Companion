@@ -834,3 +834,25 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/counterevidence:** Cold-start model outputs can create spurious boundaries; Overwatch events may overlap or lack a single-frame semantic identity; the paper's human-activity results may not transfer.
 - **Falsifier:** Boundary selection does not reduce annotation time at matched quality, or random/equidistant performs better under the same warm-start and label budget.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+
+### ADAPT-OW2-039 — Typed point annotations for low-cost event proposal supervision
+
+- **Source claim:** OW2-KNOW-045; source OW2-SRC-099.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; future offline label proposal/annotation sidecar only.
+- **Proposed adaptation:** Support explicitly typed point annotations (SALIENT_POINT, EVENT_OCCURRENCE_POINT, ONSET_HINT, OFFSET_HINT) with source/frame/timebase lineage and uncertainty. A point may seed candidate retrieval or proposal ranking; it cannot satisfy interval ground truth or adjudication acceptance.
+- **Evaluation:** Compare point-supervised proposal ranking with class-only baseline on eligible group-held-out OW2 data; measure interval recall at IoU thresholds, onset/offset error, reviewer correction rate, and point-label agreement. Include Moira/Kiriko and support-response strata.
+- **Risks:** Point semantics vary by annotator/event family; point selection can bias toward visually salient moments and miss the actual start/end.
+- **Falsifier:** Point labels do not improve candidate recall or reduce review time at matched interval quality; point semantics have poor inter-reviewer agreement.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-040 — Separate proposal scoring from event-identity-constrained boundary refinement
+
+- **Source claim:** OW2-KNOW-046; source OW2-SRC-099.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; future downstream interval proposal layer.
+- **Proposed adaptation:** Keep actionness/event presence, class probability, optional center-point evidence, and onset/offset uncertainty as distinct score channels. Any future refinement may consider nearby proposals only after candidate grouping by event class and actor/target identity; IoU is a relevance signal, not proof of shared event identity. Preserve unrefined proposal and all contributing references.
+- **Evaluation:** Compare unrefined, confidence-only, IoU-only and identity-constrained confidence+IoU variants at matched proposal counts. Report event F1, temporal IoU, boundary error, false merges/splits and per-class/hero outcomes on creator/video/match holdouts.
+- **Risks:** Event identity may itself be uncertain; strict grouping can prevent useful refinement; loose grouping can merge overlapping events. No project baseline or overhead data exists.
+- **Falsifier:** Identity-constrained refinement fails to improve boundary metrics or increases false merges/splits against the unrefined baseline.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
