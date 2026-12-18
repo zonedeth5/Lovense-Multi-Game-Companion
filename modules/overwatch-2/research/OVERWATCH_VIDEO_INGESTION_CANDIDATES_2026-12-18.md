@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 36.
+- Verified individual video URLs in this seed: 38.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (36 verified; 64 remaining to reach target):
+Expand by role and skill domain (38 verified; 62 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -242,3 +242,12 @@ Curation notes:
 - OWV-36 is a Diamond Sombra VOD coaching session with an explicit review section. It predates the October 2026 Sombra rework and must be treated as historical gameplay/decision material, not as a guide to the current kit.
 - Comparing the two may help separate durable positioning/decision concepts from kit-specific tactics. This is a research hypothesis, not a validated conclusion.
 - Metadata observed; full content review, current-patch verification and frame-level annotation remain NOT_CHECKED.
+
+## R. Coordinated dive and Grandmaster Winston coaching candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-037 | Champion Doomfist/Winston Coaching (Dive Carry-Over) | Spilo Coaching | 2026-06-08 | https://www.youtube.com/watch?v=D_-tQnieG88 | Doomfist; Winston; dive; tank role transfer; VOD review; engagement timing; teamfight decisions | YouTube title, creator, publication date, views, likes, description and VOD-review chapter observed; full video review NOT_CHECKED |
+| OWV-038 | Grandmaster Winston Coaching (The Line) | Spilo Coaching | 2025-12-20 | https://www.youtube.com/watch?v=ZgMTice9r-0 | Winston; Grandmaster coaching; dive; positioning; engagement timing; VOD review; tank decision-making | YouTube title, creator, publication date, views, likes, description and VOD-review chapter observed; full video review NOT_CHECKED |
+
+Curation notes: OWV-37 is a Champion-level Doomfist/Winston coaching session explicitly framed around dive carry-over, making it useful for comparing shared tank engagement principles across heroes. OWV-38 is a Grandmaster Winston VOD coaching session, useful for high-rank dive positioning and decision review. Both descriptions expose a VOD-review section. Full playback review, timestamps beyond the listed chapter, frame-level annotation, and current-patch validation remain NOT_CHECKED.
