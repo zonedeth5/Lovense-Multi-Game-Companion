@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 7
   cycle: 189
   turn: "1"
-  current_step: "TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 2 orthogonal research completed at task-local Run 7 / Global Cycle 187 / Module Cycle 186 / Turn 1; two full-text external claims and two proposed adaptations persisted; video-ingestion workstream preserved unchanged."
-  status: "GAMEPLAY_TELEMETRY_STAGE2_COMPLETE; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY; VIDEO_INGESTION_UNCHANGED"
+  current_step: "TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 3 mathematical decomposition completed at task-local Run 7 / Global Cycle 188 / Module Cycle 187 / Turn 1; two full-text external claims and two proposed adaptations persisted; video-ingestion workstream preserved unchanged."
+  status: "GAMEPLAY_TELEMETRY_STAGE3_COMPLETE; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; NO_TESTS; NO_SIMULATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY; VIDEO_INGESTION_UNCHANGED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -11321,32 +11321,33 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       task: "TASK-OW2-GAMEPLAY-TELEMETRY-001"
       checklist: "OW2-GT-001"
       pointer: "OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001"
-      status: "CLAIMED; STAGE2_ORTHOGONAL_RESEARCH_COMPLETE; TWO_EXTERNAL_CLAIMS_INGESTED; TWO_ADAPTATIONS_PROPOSED"
+      status: "CLAIMED; STAGE3_MATHEMATICAL_DECOMPOSITION_COMPLETE; TWO_EXTERNAL_CLAIMS_INGESTED; TWO_ADAPTATIONS_PROPOSED"
       run: 7
-      global_cycle: 187
-      module_cycle: 186
+      global_cycle: 188
+      module_cycle: 187
       turn: 1
-      current_stage: 2
-      current_stage_title: "Orthogonal concept research"
-      stage_position: "2 of 9"
-      report_path: "modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md"
-      report_blob: "20ee439183528a34a13cf9302fe50cecc7af9f3a"
-      source_register_blob: "ff857c60059ae02f96869d23152d563901848d9b"
-      knowledge_ledger_blob: "d4075a1f606295ef0886aec00ec252e510ae8910"
-      adaptation_ledger_blob: "ce1f23213d12f9cc192a6fa80f2dcdb863e4bf7b"
-      pointer_registry_blob: "5b38fa027b38115559f4df3f9ffcf14e36855074"
-      architecture_audit_blob: "ff3835106428a3c6761fe294e9d2a31e15c8797e"
-      checklist_blob: "63cb9d37e777973f8dd08f048036c95fb02145dd"
-      handoff_blob: "103adf2affb5ffb742929fd077bb0b82f4e769e6"
-      sign_in_register_blob: "e15ea17a6e8fbeaa900944887272de978c158605"
-      sign_in_register_commit: "355a16361721acfaf567561c5133a3bc1d12ba81"
+      current_stage: 3
+      current_stage_title: "Mathematical decomposition"
+      stage_position: "3 of 9"
+      report_path: "modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md"
+      report_blob: "de344e9a0fb49d9d84df4b2aac02ee009673ea0f"
+      source_register_blob: "825f3341efa692adff96f9d3c01d2fe2583409a5"
+      knowledge_ledger_blob: "afa88af30981f53902d35f021250ed99cf7f8855"
+      adaptation_ledger_blob: "fa0d607ae623f65f6f8b4658e36b6b4839e4b6d3"
+      pointer_registry_blob: "7ca19b75f6baf1c14d9d508316f4be522213b125"
+      architecture_audit_blob: "242f83ed6e6ce8b5be7d836fe5d44bfd408a08ab"
+      checklist_blob: "e635a887c806afa0e387523902990bb933e1cea1"
+      handoff_blob: "b54a9cd5b0afa429da621b279a649a1e2de5a3a0"
+      queue_blob: "bac8fdb04828790464f8a04f913d9aac2f8e50dc"
+      sign_in_register_blob: "798d654486f5e7d38e67daa488284818e5af2db6"
+      sign_in_register_commit: "519ba703111e2661f479aa99f86ee36eea25c4fd"
       new_scientific_claims_this_turn: 2
       max_new_scientific_claims_per_turn: 2
       new_external_claims_this_turn: 2
-      paper_full_text_reviews_this_turn: 2
-      source_claim_ids: ["OW2-KNOW-043", "OW2-KNOW-044"]
-      source_ids: ["OW2-SRC-097", "OW2-SRC-098"]
-      adaptation_ids: ["ADAPT-OW2-037", "ADAPT-OW2-038"]
+      paper_full_text_reviews_this_turn: 1
+      source_claim_ids: ["OW2-KNOW-045", "OW2-KNOW-046"]
+      source_ids: ["OW2-SRC-099"]
+      adaptation_ids: ["ADAPT-OW2-039", "ADAPT-OW2-040"]
       promotion_status: "BOTH_UNPROMOTED"
       process_memory: "NO_NEW_MEMORY_CHANGE"
       first_heroes: ["Moira", "Kiriko"]
@@ -11359,18 +11360,19 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       media_bytes: "NONE_ACQUIRED"
       real_annotation: "NOT_STARTED"
       tests: "NOT_RUN"
+      simulation: "NOT_RUN"
       training: "NOT_STARTED"
       real_corpus_backtest: "NOT_RUN"
       live_game: "NOT_RUN"
-      next_bounded_action: "Stage 3 mathematical decomposition of candidate event-proposal and boundary-review variables, annotation-budget objective, and cold-start gate; no implementation or media access."
+      next_bounded_action: "Stage 4 technical verification: design deterministic synthetic conformance cases for typed point semantics, boundary uncertainty, overlapping event identity and annotation-budget ranking; no real media or live game."
       next_turn:
         run: 7
-        global_cycle: 188
-        module_cycle: 187
+        global_cycle: 189
+        module_cycle: 188
         turn: 1
-        stage: 3
-        stage_title: "Mathematical decomposition"
-        action: "Formalize event proposal, temporal boundary uncertainty, human review budget, warm-start gate, and label-quality objective."
+        stage: 4
+        stage_title: "Technical verification"
+        action: "Specify deterministic synthetic conformance cases for point-label typing, uncertainty intervals, overlap identity and budget selection without accessing real media."
     shared_constraints:
       - "No media acquisition or private asset processing until rights and authority gates pass."
       - "No model training until data eligibility and a leakage-safe backtest protocol pass, with explicit user approval and verified runtime."
@@ -11830,9 +11832,9 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       user_decision_date: "2026-12-18"
       new_scientific_claims_this_turn: 2
       new_external_claims_this_turn: 2
-      claim_intake_disposition: "TWO_EXTERNAL_FULL_TEXT_CLAIMS_OW2_KNOW_043_044_RECORDED; BOTH_UNPROMOTED; ADAPT_OW2_037_038_PROPOSED"
+      claim_intake_disposition: "TWO_EXTERNAL_FULL_TEXT_CLAIMS_OW2_KNOW_045_046_RECORDED_FROM_CVPR_2024_TSP_NET; BOTH_UNPROMOTED; ADAPT_OW2_039_040_PROPOSED"
       state_reconciliation_required: false
-      status: "GAMEPLAY_TELEMETRY_STAGE2_COMPLETE; TWO_EXTERNAL_CLAIMS_RECORDED; TWO_ADAPTATIONS_PROPOSED; PROCESS_NO_NEW_MEMORY_CHANGE"
+      status: "GAMEPLAY_TELEMETRY_STAGE3_COMPLETE; TWO_EXTERNAL_CLAIMS_RECORDED; TWO_ADAPTATIONS_PROPOSED; PROCESS_NO_NEW_MEMORY_CHANGE"
 
     latest_turn:
       run: 7
