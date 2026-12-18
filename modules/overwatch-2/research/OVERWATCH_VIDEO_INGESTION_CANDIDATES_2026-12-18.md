@@ -144,3 +144,36 @@ Do not calculate an interval when either endpoint is missing, ambiguous, or draw
 - Verified video count: 22
 - Timing formula validation: NOT_CHECKED
 - Empirical validation: NOT_CHECKED
+
+## K. Temporal envelope definition — provisional mathematical specification — 2026-12-18
+
+Purpose: define a measurable interval envelope for engagement events while keeping source observations, timestamp uncertainty, and missing data explicit. This is a provisional specification, not an empirically validated model.
+
+### Event-time representation
+Represent each event time as E_i = (t_i, [l_i,u_i], q_i, s_i, b_i), where t_i is the nominal timestamp, [l_i,u_i] is its uncertainty interval, q_i is the event confidence/annotation quality, s_i identifies the source, and b_i identifies the clock/timebase. Store raw source timestamp and conversion provenance as well.
+
+### Interval representation
+For events A and B on a validated common clock, define Δt_(A→B) = t_B - t_A. With bounded timestamp uncertainty, its interval is [l_B-u_A, u_B-l_A]. If the interval straddles zero, temporal ordering is unresolved at the available precision. Do not force an ordering or clamp the interval.
+
+### Temporal envelope
+For a specified engagement anchor t_0 and a declared event set S, define the observed envelope as the minimum and maximum valid relative event times: Env(S|t_0) = [min_i(l_i-u_0), max_i(u_i-l_0)]. This envelope describes observed temporal spread only. It is not an optimal response window, causal window, or performance score.
+
+### Conditions for an undefined interval
+An interval is UNDEFINED when either event endpoint is absent; event identity is ambiguous; source clocks cannot be mapped to a common timebase; timestamp uncertainty is unbounded; or the two annotations refer to incompatible event definitions. If both endpoints exist but ordering uncertainty spans zero, retain the interval and mark ORDER_UNRESOLVED rather than UNDEFINED.
+
+### Data quality and comparison rules
+- Preserve separate states: OBSERVED, INFERRED, AMBIGUOUS, MISSING, UNDEFINED, ORDER_UNRESOLVED.
+- Keep event confidence separate from timestamp uncertainty; they are not interchangeable.
+- Use frame index and source PTS/timebase when available; wall-clock conversion must retain its mapping uncertainty.
+- Compare envelopes only after matching event definitions and stratifying by patch, role, hero, map, mode, composition, and context.
+- Never combine intervals from separate fights as though they share one engagement anchor.
+- Treat censored clips (engagement begins before clip or outcome occurs after clip) as censored, not as complete observations.
+- Report sample size, missingness, and annotation agreement with any later aggregate.
+
+### Validation status
+- Mathematical definition: DERIVED / PROVISIONAL.
+- Code implementation: NOT_CHECKED.
+- Synthetic boundary tests: NOT_CHECKED.
+- Inter-annotator agreement: NOT_CHECKED.
+- Empirical predictive validity: NOT_CHECKED.
+- No recommended timing thresholds established.
