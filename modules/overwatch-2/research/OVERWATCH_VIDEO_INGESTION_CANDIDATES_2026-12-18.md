@@ -679,3 +679,21 @@ Curation notes:
 - The creator's 12,438-hour figure is part of the title and is not independently audited.
 - The description's discussion of small decisions and attacker's advantage makes it a potentially useful source for decision-context annotation, but no specific in-match event has been verified.
 - Full playback, match rank verification, frame annotation, gameplay event timestamp extraction, and patch applicability remain NOT_CHECKED. No media was downloaded and no rights clearance is inferred.
+
+
+## AT. 2026 replay-hosted Moira and Kiriko VOD candidates — lower-tier and format-stratified continuation — 2026-12-18
+
+| ID | Title | Creator / player | Uploaded | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-111 | Moira fun match | OWReplays / player: Radiant Emblem Potions | 2026-10-05 | https://owreplays.tv/HP8HSR | Moira; Emerald 3; Competitive Role Queue; New Queen Street; 07:46; win; PC; replay-hosted VOD page | OWReplays indexed page reports Moira, Emerald 3, Competitive Role Queue, New Queen Street, 07:46, win, PC, and upload time 11:32 on October 5, 2026. Page presents a VOD embed; playback, match patch, and event annotation NOT_CHECKED. |
+| OWV-112 | Best game with Kiriko, after nerfs, 0 deaths! | OWReplays / player: Witch MiraJackson | 2026-11-05 | https://owreplays.tv/J7FX5Y | Kiriko; Gold 2; Competitive Role Queue; Paraíso; 11:39; win; PC; replay-hosted VOD page | OWReplays indexed page reports Kiriko, Gold 2, Competitive Role Queue, Paraíso, 11:39, win, PC, and upload time 05:56 on November 5, 2026. Zero-death wording is user-authored title text, not independently verified match statistics. Page presents a VOD embed; playback, patch, and event annotation NOT_CHECKED. |
+| OWV-113 | Moira 42 Elims 15.3K Healing in 6v6 Role Queue | OWReplays / player: Overwatch Dark Sombrero | 2026-12-12 | https://owreplays.tv/FBD3RS | Moira; Competitive Role Queue; 6v6; Rialto; 13:20; win; PC; 42 eliminations; 37 assists; 7,633 damage; 15,283 healing; replay-hosted VOD page | OWReplays indexed page reports Moira, Competitive Role Queue, Rialto, 13:20, win, PC, upload time 09:03 on December 12, 2026, and the displayed stat line. The title specifies 6v6; tier is not provided. Statistics are source-reported and not independently recomputed; playback and event annotation NOT_CHECKED. |
+| OWV-114 | When Moira doesn't work anymore, Sophomore solve this problem | OWReplays / player: Overwatch Dark Tokki | 2026-12-15 | https://owreplays.tv/4ZYRK3 | Moira; Kiriko; Unranked 6v6 Quick Play; Suravasa; 12:49; win; PC; replay-hosted VOD page | OWReplays indexed page reports Moira and Kiriko, Unranked 6v6 Quick Play, Suravasa, 12:49, win, PC, and upload time 12:05 on December 15, 2026. No competitive tier is available. Page presents a VOD embed; playback and event annotation NOT_CHECKED. |
+
+Curation notes:
+- These are replay-hosted VOD pages on OWReplays, not YouTube uploads. The indexed pages report embedded VOD content; this catalog admission does not claim that the media was downloaded or playback reviewed.
+- OWV-111 (Emerald 3 Moira) and OWV-112 (Gold 2 Kiriko) are the lower-tier competitive samples in this tranche. Their ranks, mode, map, duration, outcome, and upload dates are page-reported metadata.
+- OWV-113 is explicitly 6v6 Competitive Role Queue Moira. Its tier is not provided; keep it UNKNOWN rather than infer rank from the player label or statistics.
+- OWV-114 contains both Moira and Kiriko in unranked 6v6 Quick Play. It is useful for hero/format exploration but is not ranked evidence.
+- The displayed stat line on OWV-113 and title wording on OWV-112 are source-reported claims, not independently recomputed or playback-verified facts.
+- Keep 5v5, 6v6, competitive, and unranked contexts separate. No full playback review, frame annotation, gameplay event timestamp extraction, patch validation, media download, or rights clearance was performed.
