@@ -361,3 +361,84 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Synthetic validation:** NOT_CHECKED.
 - **Empirical validation:** NOT_CHECKED.
 - **Change policy:** Additive only; prior definitions and amendments remain unchanged.
+
+
+## 12. Additive amendment A3 — arXiv-derived evidence coverage and memory-bounded temporal training — 2026-12-18
+
+### ARXIV-CLAIM-001 — Audit decoded-frame coverage of every required event
+
+- **Type:** PAPER CLAIM / SYSTEM ADAPTATION.
+- **Paper:** Pengyiang Liu et al., *TRACE: Temporal Retrieval with Anchored and Convergent Evidence for Long-Horizon Video Understanding*, arXiv:2608.22516 (2026-08-23), https://arxiv.org/abs/2608.22516.
+- **Paper-reported claim:** The authors argue that a long-video answer is evidence-supported only when decoded frames cover every event on which the answer depends. Their VES-Bench contains 600 temporal-ordering/event-counting questions over 348 public videos, with jointly necessary evidence intervals. Under the paper's same-backbone audit, TRACE reached 50.7% correct answers with at least two decoded frames inside every evidence interval at 98.7 frames/question; uniform decoding at 128 frames reached 40.2%. These are the paper's benchmark results, not results on Overwatch footage.
+- **System adaptation:** For each annotated Overwatch training target or evaluation question, record its required evidence intervals and audit the decoded frames against every interval. This applies to support events such as threat onset, ally damage/critical state, healing response, Protection Suzu, Swift Step, Fade, ultimate use, elimination, and disengagement. Do not infer that an event is absent merely because the sampling plan failed to cover its interval.
+- **Formalization:** Let J_i=[a_i,b_i) be required evidence interval i on a pinned source timestamp map; let F be the set of eligible decoded frames; let t_f be each frame's presentation time in the same coordinate. Define c_i = |{f in F : t_f in J_i}|. For a predeclared minimum k_min, define g_i = 1[c_i >= k_min]. Joint evidence coverage is C_joint = min_i(g_i) when the required interval set is non-empty. A weighted diagnostic may be reported as C_weighted = (sum_i w_i g_i)/(sum_i w_i) for declared nonnegative weights with positive sum, but it does not replace C_joint.
+- **Uncertainty rule:** If a frame timestamp is represented by an admissible interval rather than a point, count it as definitely inside J_i only when its entire admissible interval is contained in J_i. Boundary-crossing frames are candidate/ambiguous evidence and must not silently satisfy the strict count.
+- **Important distinction:** The paper's two-frame audit threshold is an experimental benchmark setting, not a universal Overwatch requirement. k_min remains a declared evaluation parameter and must be selected for the target event and model.
+- **Status:** PROVISIONAL adaptation; paper claim externally reported; Overwatch usefulness NOT_TESTED.
+- **Falsifier / acceptance:** On authorized, independently annotated clips, compare uniform and candidate sampling at matched decode budgets. Report per-event coverage, C_joint, event-detection/temporal-localization performance, frame cost, and failure strata. Reject any sampler that improves aggregate scores while silently leaving required intervals uncovered.
+- **Dependencies:** DEF-TIME-001; DEF-MAP-001; DEF-EVENT-001; DEF-MEAS-001; INV-EPI-001; INV-SOURCE-001.
+
+### INV-COVER-001 — Required-event evidence coverage cannot be inferred from sample budget
+
+- **Type:** INVARIANT.
+- **Statement:** A sample or prediction may be marked evidence-covered only when every declared required evidence interval meets its predeclared k_min under the declared timestamp-membership rule. Total decoded-frame count, nominal sampling rate, or successful decoding elsewhere in the video cannot substitute for per-interval coverage.
+- **Failure handling:** An uncovered required interval is INCOMPLETE_COVERAGE; an interval with unresolved timestamp membership remains AMBIGUOUS. Neither state is a negative event label.
+- **Status:** PROVISIONAL.
+- **Falsifier:** A record marked fully covered despite at least one required interval having fewer than k_min qualifying frames violates the invariant.
+- **Dependencies:** ARXIV-CLAIM-001; DEF-MEAS-003; INV-MAP-001; INV-EPI-001.
+
+### ARXIV-CLAIM-002 — Separate execution chunking from semantic segmentation
+
+- **Type:** PAPER CLAIM / SYSTEM ADAPTATION.
+- **Paper:** Chen-Lin Zhang et al., *TimeLoc: A Unified End-to-End Framework for Precise Timestamp Localization in Long Videos*, arXiv:2503.06526 (2025-03-09), https://arxiv.org/abs/2503.06526.
+- **Paper-reported claim:** TimeLoc divides long inputs into temporal chunks for memory-bounded processing, runs chunk-level forward passes, and aggregates outputs into a complete temporal feature sequence. Its temporal gradient-checkpointing approach is reported to enable processing beyond 30,000 frames (the paper describes examples exceeding 36,000 frames), reducing peak memory at additional computation cost. This is a training/model architecture result, not proof that the same method improves our decoder or media-ingestion throughput.
+- **System adaptation:** Keep three concepts distinct: (1) primary ownership chunks, which partition eligible source frames; (2) semantic/event intervals, which describe gameplay; and (3) execution microchunks, which bound model-training or feature-extraction memory. Execution microchunks must not redefine event boundaries, source timestamps, or primary ownership. Their outputs must be reassembled in original frame-ordinal order before temporal modeling or evaluation.
+- **Formalization:** For an eligible frame-ordinal domain D=[a,b), an execution partition is an ordered family M_1,...,M_r of contiguous, pairwise-disjoint subintervals whose union is exactly D. If phi_j is the feature sequence emitted for M_j, the reassembled sequence is Phi = phi_1 concatenated with phi_2 ... concatenated with phi_r, in ordinal order. Any temporal operation whose receptive field crosses a microchunk boundary must receive the required boundary context or operate on the reassembled sequence; independent chunk processing must not silently erase cross-boundary context.
+- **Training-specific qualification:** Gradient checkpointing is relevant only when training a differentiable model. It is not a decoder setting and does not automatically reduce video decode memory or I/O. Gradient equivalence to an uncheckpointed reference is an implementation test, not an assumption.
+- **Status:** PROVISIONAL adaptation; paper-reported method; Overwatch pipeline performance NOT_TESTED.
+- **Falsifier / acceptance:** On deterministic synthetic sequences, verify exact ordinal coverage, no duplication/drop, and exact output ordering. For a supported training model, compare checkpointed and reference forward outputs/gradients within a predeclared numerical tolerance. On authorized real clips, sweep microchunk size under fixed hardware/model settings and report peak allocated memory, wall time, throughput, and any OOM/failure rate.
+- **Dependencies:** DEF-FRAME-001; DEF-CHUNK-001; INV-OWN-001; INV-TIME-001.
+
+### DEF-TRAIN-CHUNK-001 — Execution microchunk
+
+- **Type:** DEFINITION.
+- **Statement:** An execution microchunk is a contiguous subinterval of eligible frame ordinals used to bound the memory or batch size of a model operation. It is subordinate to the pinned timestamp map and does not create a new source timeline, semantic event, or primary ownership assignment.
+- **Status:** PROVISIONAL.
+- **Provenance:** System adaptation of the temporal chunking and feature aggregation described in TimeLoc (arXiv:2503.06526).
+- **Dependencies:** DEF-FRAME-001; DEF-CHUNK-001; INV-TRAIN-CHUNK-001.
+
+### INV-TRAIN-CHUNK-001 — Execution partition preserves sequence identity
+
+- **Type:** INVARIANT.
+- **Statement:** Execution microchunks must form an exact ordered partition of their declared eligible frame-ordinal domain. Reassembly must preserve every frame's identity and relative order exactly once. If model operations require temporal context across a microchunk boundary, that context must be preserved explicitly or the operation must run after sequence reassembly.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Synthetic tests for gaps, overlaps, reversed order, duplicated ordinals, and boundary-context loss; training tests compare checkpointed/reference gradients under a declared tolerance.
+- **Dependencies:** DEF-TRAIN-CHUNK-001; INV-OWN-001; INV-MAP-001.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-COVER-001 | required_evidence_interval | half-open source-time interval | interval a target/event requires decoded visual evidence | PROVISIONAL |
+| VAR-COVER-002 | minimum_frames_per_interval / k_min | positive integer | predeclared strict coverage threshold | PROVISIONAL |
+| VAR-COVER-003 | qualifying_decoded_frame_count / c_i | nonnegative integer | qualifying decoded frames inside required interval i | PROVISIONAL |
+| VAR-COVER-004 | joint_evidence_coverage / C_joint | 0 / 1 / UNAVAILABLE | all required intervals satisfy k_min; undefined when no required intervals exist | PROVISIONAL |
+| VAR-TRAIN-001 | execution_microchunk_frames | positive integer | frames per execution microchunk | PROPOSED |
+| VAR-TRAIN-002 | peak_memory_bytes | nonnegative measurement | peak model/device memory during operation | PROPOSED |
+| VAR-TRAIN-003 | training_or_feature_wall_time | nonnegative measurement | elapsed time under declared workload | PROPOSED |
+
+### Source register amendment
+
+| Source ID | Artifact | Role |
+|---|---|---|
+| SRC-ARXIV-001 | Liu et al., *TRACE*, arXiv:2608.22516, https://arxiv.org/abs/2608.22516 | Required-evidence-interval coverage audit and iterative evidence accumulation; external paper claim, not Overwatch validation |
+| SRC-ARXIV-002 | Zhang et al., *TimeLoc*, arXiv:2503.06526, https://arxiv.org/abs/2503.06526 | Memory-bounded temporal chunking, ordered feature aggregation, and temporal gradient checkpointing; external paper claim, not decoder-performance evidence |
+
+### Amendment status
+
+- **Claim count:** 2 arXiv paper claims, with two system invariants and one supporting execution-chunk definition.
+- **Implementation:** NOT_CHECKED.
+- **Synthetic validation:** NOT_CHECKED.
+- **Empirical validation on Overwatch media:** NOT_CHECKED.
+- **Rights/media acquisition:** NOT_CHECKED; no media acquired.
+- **Change policy:** Additive only; prior definitions and amendments remain unchanged.
