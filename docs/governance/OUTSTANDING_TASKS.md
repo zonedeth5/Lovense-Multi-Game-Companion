@@ -2510,3 +2510,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** USER_DIRECTION + STATIC_REPOSITORY_REVIEW. Task and pointer registration are documentation actions; no scientific claim is made this turn.
 - **Safety:** OW2-BLK-006 remains active. No media bytes, private data, model binaries, Colab, inference, training, game/provider/account/network, bridge, device or actuation.
 - **Next:** Stage 2 orthogonal concept research; inspect no more than two high-signal full-text papers and add no more than two new claims.
+
+
+### TASK-SHARED-MEDIA-TOOLCHAIN-001 — Shared reusable media toolchain dependency manager
+
+- **Status:** INITIALIZATION ARTIFACTS ADDED; runtime validation NOT_RUN; candidate branch NOT_MERGED.
+- **Branch/base:** feature/shared-media-toolchain from community-development at 9d893736dc15b193301957382b76405426d65304.
+- **Bounded slice:** Create a top-level shared module with PowerShell 5.1 dependency discovery/installation for FFmpeg/FFprobe/FFplay and opt-in Python media adapters. Keep this independent of game-specific modules and the existing OW2 ingestion design.
+- **Artifacts:** modules/shared-media-toolchain/ (module brief, protected foundation, primary governance, agent instructions, README, changelog, compatibility, checklist, handoff, source register, architecture overview, implementation module/manifest, test plan/harness, threat model, policy assessment, user guide, and process maps).
+- **Dependency profiles:** Core (FFmpeg CLI); PythonDecode (PyAV, ImageIO, imageio-ffmpeg); ComputerVision (OpenCV headless); Decord (opt-in); All (all optional Python adapters).
+- **Safety:** Exact WinGet package ID/source; no elevation, remote bootstrap script, persistent PATH mutation, automatic package upgrade, Python installation, media acquisition, game/account access, bridge/device access, or actuation. CheckOnly/WhatIf and create-new report semantics specified.
+- **Evidence:** Repository artifact writes are recorded by GitHub commit responses. Exact fetchback and parser/import execution are pending. WinGet package identity is EXTERNAL; installation and codec/hardware support are NOT_RUN.
+- **Sequence note:** The initial user-directed bootstrap writes preceded this queue claim because the module did not yet have a task row; this ordering deviation is recorded rather than concealed.
+- **Next:** Run modules/shared-media-toolchain/tests/Test-MediaToolchain.ps1 under Windows PowerShell 5.1 without installing dependencies; record exact output and exit code.
