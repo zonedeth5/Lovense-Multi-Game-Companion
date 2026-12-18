@@ -5,7 +5,7 @@ yaml_persistence_state_footer:
   cycle: 188
   turn: "7"
   current_step: "Governance correction: read current module governance and shared process memory; created governance v1.2, updated turn-open/claim rules, process memory, architecture audit, and root footer. Run/cycle/turn counters preserved from last confirmed persisted state; no task stage advanced."
-  status: "GOVERNANCE_V1_2_AND_PROCESS_RULES_PERSISTED; COUNTERS_PRESERVED_NOT_ADVANCED; NO_NEW_SCIENTIFIC_CLAIMS_THIS_TURN; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  status: "GOVERNANCE_V1_2_AND_PROCESS_RULES_PERSISTED; SIGNOUT_REGISTERED; SEQUENCE_DEVIATION_RECORDED; COUNTERS_PRESERVED_NOT_ADVANCED; NO_NEW_SCIENTIFIC_CLAIMS_THIS_TURN; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -293,7 +293,7 @@ yaml_persistence_state_footer:
       stage7_claim_certification:
         path: "modules/overwatch-2/research/OW2-SRC-005-STAGE7-CLAIM-CERTIFICATION-2026-12-16.md"
         blob: "2c93b65d58a4e1166310891233bedd742815f755"
-        status: "EXACT_FETCHBACK_VERIFIED"
+        status: "EXACT_FETCHBACK_VERIFIED; SIGNOUT_REGISTERED"
       stage9_adversarial_review:
         path: "modules/overwatch-2/research/OW2-SRC-005-STAGE9-ADVERSARIAL-REVIEW-2026-12-16.md"
         commit: "fe1e361b944cdf7c719a68156ea05d995d4a2334"
@@ -11771,8 +11771,10 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       process_improvement_ledger_blob_sha: "2f8808b0a39cbd0b2f9a611886617c70a15df3ab"
       architecture_audit_ledger_blob_sha: "474879cc9afff13e0e94999e0904a3adc993131f"
       successor_blob_sha: "3984cc159aaea8a3ab611ddd9430af71b95c8cf2"
-      agent_instructions_blob_sha: "88d5921cc7021b25462b87b81146bb5d1ac7cbcb"
-      status: "EXACT_FETCHBACK_VERIFIED"
+      agent_instructions_blob_sha: "dfc6b294fc65bcae9cca7a5becc33f7a066d4172"
+      sign_in_register_blob_sha: "980a27bddf06abb37ed40f3575c1b9b2cc5ca020"
+      status: "EXACT_FETCHBACK_VERIFIED; SIGNOUT_REGISTERED; SEQUENCE_DEVIATION_RECORDED"
+      sign_in_order_deviation: "Governance/foundation reads preceded sign-in append; no substantive research or implementation preceded sign-in."
     evidence_classes: ["DEFINITION", "DERIVATION", "OBSERVATION", "SIMULATION", "EMPIRICAL", "EXTERNAL"]
     current_claims:
       - "OW2-TOOLCHAIN-006K-001: PowerShell native-stderr handling likely caused the original launcher false failure; isolated corrected CPU encode passed; launcher fix pending."
