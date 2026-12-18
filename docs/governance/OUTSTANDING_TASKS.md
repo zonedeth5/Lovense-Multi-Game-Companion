@@ -2593,3 +2593,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. Synthetic vectors specified, NOT_EXECUTED. Tests/compile/CI/benchmark/media/annotation/training/Colab NOT_RUN. Throughput and best chunk duration NOT_ESTABLISHED.
 - **Blockers:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. Other blocker states unchanged.
 - **Next bounded action:** convert the 22 specification vectors into deterministic executable synthetic fixtures against the existing immutable source/frame/chunk-reference interfaces; do not implement a second chunker or use real media.
+
+
+### Progress — 2026-12-18 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 7 P0-01 schema/validator specification
+
+- **Status:** P0-01 schema/validator design advanced; parent TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN. OW2-VIDEO-INGEST-001.a–.h remain unchecked; no acceptance item closed.
+- **Artifacts:** `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json` blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; `OW2_P0_01_CONFORMANCE_VECTORS_0.2.0.json` blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; report `research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-NORMATIVE-SCHEMA-VALIDATOR-VECTORS-2026-12-18.md` blob 83658025f952526a245f1b59b95e0c6c02169417; formal definitions A6 blob 308a14e17eb5c3745d14a8e1c6e4137c335a4b2b.
+- **Scope:** Candidate JSON Schema draft 2020-12 for nine record types; deterministic side-effect-free semantic validator phases and draft stable error vocabulary; 36 machine-readable descriptors mapped to P01-01..P01-36.
+- **Critical limits:** The vectors are descriptors, not full fixture payloads or executable generators. Schema engine validation and semantic validator implementation NOT_RUN. Structural schema does not prove cross-record lineage, exact ordinal union, equal-PTS integrity, retry immutability or publication atomicity. Frame conditional constraints, reduced rationals and full strict nested closure need further review.
+- **Identity:** OW2-CID-CBOR-1 remains design-only; cross-language vectors and malformed-input tests NOT_RUN; hash IDs remain NOT_COMPUTED.
+- **Claims:** 0 new claims; two NO_NEW_CLAIM slots recorded; no external literature search or experiment in this bounded task turn. Existing OW2-KNOW-047/048 remain unchanged/unpromoted.
+- **Process:** NO_NEW_PROCESS_ADAPTATION; no reusable process gain measured. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW. JSON serialization/parsing and exact GitHub fetchback succeeded; no JSON Schema engine, tests, compile, CI or benchmark run.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation adjudication, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Next:** Stage 9 Step 8 architecture adaptation only after adversarial review of the schema's missing conditionals/required fields; first complete the Stage 9 Step 7 design acceptance gaps if required. Do not implement or execute tests in this turn.
