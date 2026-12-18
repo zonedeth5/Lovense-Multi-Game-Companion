@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 55 (2 additions in cycle 16).
+- Verified individual video URLs in this seed: 56 (1 addition in cycle 17).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -376,3 +376,17 @@ Curation notes:
 - OWV-055 explicitly targets Bronze, Silver, Gold, and Platinum players. Its metadata supports broad lower-rank relevance but does not establish a specific player's rank or a particular role/hero. Do not classify it as a Silver or Bronze VOD review.
 - Both sources are 2023-era Overwatch 2 material. Ability values and balance assumptions require patch stratification.
 - Full playback review, exact in-match event timestamps, frame-level annotation, and current-patch validation remain NOT_CHECKED.
+
+
+## AB. Lower-ranked tank VOD review — Silver Doomfist — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-056 | Silver 4 Doomfist on Eichenwalde (Michael) — Hold Corners On Defense! — Overwatch 2 VOD Review | Gogoplata | 2023-09-06 | https://www.youtube.com/watch?v=pNErXyMBkAA | Silver 4; Doomfist; tank; Eichenwalde; defensive corner control; commitment discipline; team line-of-sight; VOD review; historical OW2 context | YouTube title, creator, publication date, views/likes and description observed; full video review NOT_CHECKED |
+
+Curation notes:
+- The creator's description explicitly identifies the reviewed player as Silver 4 Doomfist on Eichenwalde.
+- The description's coaching notes emphasize avoiding over-commitment into disabling threats, maintaining line-of-sight to teammates, and using defensive corners to receive the enemy engagement.
+- These are creator-described coaching points, not independently verified gameplay observations.
+- This adds a lower-ranked tank example to complement the Silver 2 Tracer DPS review (OWV-054). Cross-role comparisons should distinguish role-specific duties and map context.
+- Full playback review, exact gameplay event timestamps, frame-level annotation, and current-patch validation remain NOT_CHECKED.
