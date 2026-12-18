@@ -45,8 +45,8 @@ Only the Execution Checklist mutable region below may be updated autonomously. A
 
 ## Execution Checklist — Mutable Region
 
-- [ ] G01 — Module initialization and required documents complete.
-- [ ] G02 — Dependency profiles and package-source policy reviewed.
+- [x] G01 — Module initialization and required documents complete.
+- [x] G02 — Dependency profiles and package-source policy reviewed.
 - [ ] G03 — PowerShell 5.1 parser/import tests pass.
 - [ ] G04 — Check-only, WhatIf, and exclusive report behavior verified.
 - [ ] G05 — FFmpeg installation and post-install discovery verified.
@@ -58,3 +58,5 @@ Only the Execution Checklist mutable region below may be updated autonomously. A
 | Date | Run/turn | Checklist ID | Result/evidence | Artifact/readback | Next |
 |---|---|---|---|---|---|
 | 2026-12-18 | Initial bootstrap | G01-G02 | Static design review; runtime tests NOT_RUN | feature/shared-media-toolchain | Run parser/import harness |
+
+| 2026-12-18 | Initial bootstrap | G01-G02 | Required module files created and fetchback returned non-empty content; runtime tests NOT_RUN | feature/shared-media-toolchain | Run Windows PowerShell 5.1 parser/import harness |
