@@ -789,3 +789,14 @@ Every candidate receives a stable ID and records:
 - **Measurement:** authoring/review latency, schema defects prevented, reason-enum drift, manifest-size delta, validator CPU, aggregation cost, rework, context savings, and process-quality delta NOT_MEASURED.
 - **Existing candidate PI-2026-12-16-OW2-010:** unchanged PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted.
+
+
+### PROC-OW2-GOV-001 — Full governance read, durable process-memory update, two-claim target, complete footer
+
+- **Date / source:** 2026-12-18; explicit user direction; MOD-OW2 governance successor v1.2.
+- **Change:** Require a complete current module-governance read at every project turn; read the full shared process-memory register; append durable changes or record NO_NEW_MEMORY_CHANGE; target two new high-signal source-backed claims per turn (maximum two, with explicit NO_NEW_CLAIM for unsupported slots); emit the complete YAML footer every project response and verify the root footer after repository work.
+- **Evidence:** USER_DECISION + STATIC_GOVERNANCE_REVIEW. This is a process specification, not an observed efficiency gain.
+- **Status:** ADOPTED_AS_USER_DIRECTED_PROCESS_RULE; operational effectiveness NOT_MEASURED.
+- **Guardrails:** Does not alter one-bounded-task/stage discipline, claim ownership, source/adaptation/promotion gates, safety/rights constraints, or canonical pipeline change control.
+- **Measurements:** Governance read latency, process-memory maintenance effort, claim quality/rework, footer omissions, state inconsistencies, and total turn overhead NOT_MEASURED.
+- **Falsifier / review trigger:** Repeated claim-quality regression, increased missed task acceptance, inconsistent footer state, or a later explicit user revision requires review. Never lower the evidence bar to satisfy the two-claim target.
