@@ -2349,3 +2349,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** schema size, validator CPU, encoding/hash CPU, lineage lookup, storage amplification, throughput, latency and rework NOT_MEASURED.
 - **Disposition:** STATIC_RECONCILIATION_COMPLETE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; P0-01 SPECIFICATION SELECTED AS NEXT BOUNDED ACTION; P0-04 OPEN; OW2-BLK-006 ACTIVE.
 - **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW. No empirical or simulation result.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE4
+
+- **Scope:** Static variable-to-chunk/event conformance design for TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4; synthetic fixtures only; no runtime profiling.
+- **Variable mapping:** role/hero (Support, Moira/Kiriko priority), 2026 upload eligibility, creator/video/match source groups, patch/map/mode/rank/composition/fight context, event classes, t_position_ready/t_tank_commit/t_support_response/t_enemy_response/t_space_change/t_conversion, proposal class/actionness/center signals, entropy/margin/disagreement, onset/offset uncertainty, and source PTS/timebase/frame/chunk lineage are all mapped to explicit conformance vectors.
+- **Architecture path:** ingestion-owned immutable source/timestamp-map/frame/chunk references → downstream event proposals and semantic labels → boundary/relationship uncertainty → stratified review selection → immutable annotation sidecar → creator/video/match-grouped evaluator.
+- **Boundary finding:** gameplay variables can evaluate candidate chunk configurations and define review context, but the telemetry lane must not create chunks, decode video, assign primary frame ownership, or add a second queue/storage path. A single event may reference multiple adjacent chunks without duplicate identity.
+- **Chunk comparison:** existing virtual duration sweep 5/10/20/40/80 seconds retained as baseline candidates. Evaluate event evidence coverage, true context truncation, identity fragmentation, primary-owner violations, boundary-context adequacy, reviewer effort and role/hero/source/context strata. Boundary crossing alone is not truncation.
+- **Review/sampling:** 2026 filter and healer/Moira/Kiriko priority belong at the sampling/stratification layer. Random/equidistant cold-start and independent randomized audit remain necessary before uncertainty-prioritized review. No scalar weights or duration winner selected.
+- **Runtime overhead:** no worker, service, decoder, queue, database, data copy or runtime hop added. Candidate manifest size, metadata overhead, CPU, decode/inference latency, storage, review time and throughput remain NOT_MEASURED.
+- **Disposition:** DESIGN_SPECIFICATION_CREATED; NOT_IMPLEMENTED / NOT_EXECUTED / NOT_BENCHMARKED. No canonical ingestion change. OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical results.
