@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 32.
+- Verified individual video URLs in this seed: 34.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (32 verified; 68 remaining to reach target):
+Expand by role and skill domain (34 verified; 66 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -220,3 +220,12 @@ Curation notes:
 | OWV-032 | Top 10 Player Tracer Guide (Champion 1 Player) | TimeOW | 2024-12-06 | https://www.youtube.com/watch?v=Uzi4ra4phRc | Tracer; blink mechanics; dueling; Recall; engagement timing; setup; team compositions; positioning; cover; Pulse Bomb; matchups | YouTube metadata, creator, publication date and detailed chapter timestamps observed; full video review NOT_CHECKED |
 
 Curation notes: OWV-31 is a narrated Masters-level VOD review, useful for studying decision-making in a real match context. OWV-32 has unusually detailed chapter timestamps spanning blink mechanics, duels, Recall, engagement timing, setup, team compositions, positioning, cover, Pulse Bomb and matchups. Both are Tracer-focused and complement rather than duplicate the existing Sombra coaching entry. Metadata has been checked; full video content, current-patch applicability and frame-level annotations remain NOT_CHECKED.
+
+## P. Genji coaching and VOD-review candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-033 | Masters Genji Coaching (Making Opportunities) | Spilo Coaching | 2025-06-14 | https://www.youtube.com/watch?v=gfAKHSHr0YI | Genji; Masters coaching; VOD review; creating opportunities; engagement timing; target selection | YouTube metadata, creator, publication date, duration and VOD-review chapter observed; full video review NOT_CHECKED |
+| OWV-034 | Diamond Genji Coaching (Brief Mechanics) | Spilo Coaching | 2025-06-13 | https://www.youtube.com/watch?v=56AoA_r2MfQ | Genji; mechanics; Diamond coaching; VOD review; decision-making | YouTube metadata, creator, publication date, duration and VOD-review chapter observed; full video review NOT_CHECKED |
+
+Curation note: Both sources are individual Genji coaching videos with an explicitly indexed VOD-review segment. OWV-33 emphasizes creating opportunities at Masters level; OWV-34 provides a lower-rank mechanics/coaching comparison. Their paired value is contrast across player level and coaching focus, not proof that one technique transfers unchanged across ranks. Full content review and current-patch validation remain NOT_CHECKED.
