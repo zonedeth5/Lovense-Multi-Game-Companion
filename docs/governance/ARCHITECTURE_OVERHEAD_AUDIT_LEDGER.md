@@ -2337,3 +2337,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** Stage 9 Step 6 DESIGN DECISION RECORDED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED. No canonical pipeline change.
 - **Evidence:** EXTERNAL full-text review OW2-SRC-100/101 + EXTERNAL RFC 8949/RFC 8785 + DERIVATION + STATIC_REPOSITORY_REVIEW.
 - **Next measurement:** Cross-language deterministic-CBOR vectors, duplicate-key/malformed-input tests, exact parent-revision sensitivity tests, and later authorized frame-sampling benchmarks at matched budgets.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-SELECTION
+
+- **Scope:** Static end-to-end architecture audit for the Stage 9 dependency/queue reconciliation and selection of the next P0-01 schema/validator specification task.
+- **Pipeline path reviewed:** source reference → optional authorized content digest → timestamp-map revision → segment/ordinal ownership → chunk-plan revision → chunk ownership → job/attempt/worker observations → validation/publication → independent annotation sidecar → downstream evaluator.
+- **Finding:** No new runtime worker, service, queue, API, storage system, decoder, media copy, or pipeline hop is introduced by this reconciliation. The next P0-01 schema/validator specification can preserve existing ownership boundaries and immutable revision lineage.
+- **Dependency finding:** P0-01 is the next dependency-eligible specification task after P0-02/P0-03 semantics and Stage 9 Step 6 ID-profile design. P0-04 remains later because publication durability requires a stable manifest/commit-record contract and explicit target OS/filesystem profile.
+- **Identity guard:** OW2-CID-CBOR-1 remains a proposed serialization profile; cross-language conformance is NOT_RUN. P0-01 should represent hash-derived IDs as NOT_COMPUTED and reject premature claims until conformance passes.
+- **Measured overhead:** schema size, validator CPU, encoding/hash CPU, lineage lookup, storage amplification, throughput, latency and rework NOT_MEASURED.
+- **Disposition:** STATIC_RECONCILIATION_COMPLETE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; P0-01 SPECIFICATION SELECTED AS NEXT BOUNDED ACTION; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW. No empirical or simulation result.
