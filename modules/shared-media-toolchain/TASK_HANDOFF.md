@@ -44,3 +44,13 @@ Run tests/Test-MediaToolchain.ps1 under Windows PowerShell 5.1. Do not install d
 - Review correction: Core installation condition now checks the complete FFmpeg/FFprobe/FFplay set, not FFmpeg alone.
 - Local PowerShell parser/import tests remain NOT_RUN; installation and codec smoke tests remain NOT_RUN.
 - Sequence deviation remains disclosed: initial user-directed repository writes preceded task-queue registration.
+
+
+## Final initialization readback — 2026-12-18
+
+- Branch head before root state-pointer update: debf5a0ab916049efbcd976d15e36c56f25292a4.
+- Module primary governance checklist blob: 70cf506d617072fd5bbcd9562f9c7d400dd2fcc8; G01-G02 marked complete in its mutable checklist.
+- Implementation source blob: 832c4f6d09c8b07c8d37af068eaaa849d6cf437c.
+- Test harness blob: c8b09138c7dca682c56414df4e2889474f33fe3e.
+- Outstanding task queue blob: bf21182bcc24ed072df7161a5cd7d87014047287.
+- All module paths and the task queue were fetched back; all returned non-empty content. Parser/import and installation tests remain NOT_RUN.
