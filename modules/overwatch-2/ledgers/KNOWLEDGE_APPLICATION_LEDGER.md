@@ -1188,3 +1188,31 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
 - **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
 - **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+
+
+## OW2-KNOW-045 — Salient point supervision can align proposal-center confidence, but is not an event boundary
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Claim:** TSP-Net's point-level temporal localization formulation uses a salient point and normalized proposal-center displacement to supervise a center-alignment score; it also softens center labels to avoid treating every proposal without the point as wholly negative. This is evidence for point-supervised proposal ranking, not for treating the point as an onset/offset timestamp.
+- **Evidence class:** EXTERNAL; CVPR 2024 full-text paper, not local replication.
+- **Provenance:** OW2-SRC-099; official CVF full text, retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md.
+- **Scope/method:** Point-level weakly-supervised temporal action localization on THUMOS’14, GTEA and BEOID; Sections 3.1–3.3; normalized point position within proposal interval and center-label loss.
+- **Assumptions/uncertainty:** Annotator-selected point tends to lie in a salient/central portion of the instance; individual preferences and event semantics can violate this.
+- **Alternative/counterevidence:** A support response point may mark first visible action, strongest action, or a convenient review timestamp rather than event center. Short/co-occurring events may have no stable center.
+- **Falsifier:** On a future eligible OW2 sample, point-supervised scores do not rank complete intervals better than class-only scoring, or adjudicators show poor consistency in salient-point placement.
+- **Project implication:** If point labels are used as cheap seeds, type them explicitly (SALIENT_POINT vs EVENT_OCCURRENCE_POINT); never reinterpret them as interval endpoints. Preserve interval bounds and uncertainty separately.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; TRANSFER_UNTESTED; UNPROMOTED.
+
+## OW2-KNOW-046 — Proposal confidence and interval-boundary refinement are separate signals and must be constrained by event identity
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Claim:** TSP-Net combines actionness, class probability and center score for proposal confidence, then uses confidence and IoU-weighted neighboring proposals to refine start/end boundaries. Its ablations report distinct contributions from proposal learning, center-label generation, point updating and boundary adaptation.
+- **Evidence class:** EXTERNAL; CVPR 2024 full-text paper, not local replication.
+- **Provenance:** OW2-SRC-099; Sections 3.2–3.5 and Tables 1–9; official CVF full text, retrieved 2026-12-18.
+- **Scope/method:** P-TAL benchmarks THUMOS’14, GTEA, BEOID. The paper combines semantic scores and IoU-weighted proposal-neighborhood refinement.
+- **Assumptions/uncertainty:** Neighboring high-overlap proposals may refer to the same event. This can fail for simultaneous/overlapping game events.
+- **Alternative/counterevidence:** High-IoU intervals can represent different actors, abilities or causal roles; endpoint averaging may merge distinct events or blur short actions.
+- **Falsifier:** On an eligible OW2 holdout, confidence-plus-overlap refinement worsens interval quality or increases event merge/split errors relative to unrefined proposals.
+- **Project implication:** Keep actionness, class score, center/point evidence, and boundary uncertainty distinct. Constrain any future refinement by event class, actor/target identity and adjudicated event grouping; temporal IoU alone is insufficient.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; TRANSFER_UNTESTED; UNPROMOTED.
