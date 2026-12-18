@@ -96,6 +96,10 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [ ] OW2-VIDEO-INGEST-001.g Build deterministic offline synthetic acceptance and resource/quality evaluation; record exact revisions, raw results, rights/policy gates, and no-regression evidence before any fork candidate can enter promotion review.
   - [ ] OW2-VIDEO-INGEST-001.h Apply immutable change-control charter: isolate candidate in fork/branch, certify evidence through prior-turn ledgers, pin registered loop electorate/quorum, require strict majority before reviewed merge, and preserve rejected candidates.
 
+### H. Independent gameplay telemetry research (separate from video ingestion)
+
+- [ ] OW2-GT-001 Register and develop the gameplay-telemetry and healer-support-response research workstream. Acceptance: literature claims are full-text sourced and limited to two new claims per turn; versioned telemetry records preserve immutable source/frame/timestamp references, hero/event identity, annotation state, confidence and timestamp uncertainty; Moira/Kiriko healer examples are prioritized and videos are restricted to 2026 uploads; synthetic validation and creator/video/match-grouped backtest protocol are specified before any training; no ingestion ownership, media acquisition, Colab training, empirical transfer or live use without separate gates.
+
 ## Tier 3 — First-run governance/bootstrap
 - [x] OW2-BOOT-001 Primary governance clone customized and source provenance recorded.
 - [x] OW2-BOOT-002 Custom agent instructions created.
@@ -123,6 +127,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
 | OW2-VIDEO-INGEST-001 | CLAIMED / STAGE1_COMPLETE | USER_DECISION + STATIC_REPOSITORY_REVIEW | DEFINITION | Immutable-by-default video pipeline charter v0.1; 50 GB planning target; new task/pointer and stage1 report. No media, fork, code or runtime changes. | Stage 2 orthogonal research |
+| OW2-GT-001 | CLAIMED / STAGE1_REGISTRATION | USER_DIRECTION + STATIC_REPOSITORY_REVIEW | DEFINITION | Independent gameplay-telemetry task/pointer registered; no literature full-text intake, schema, tests, media, training or live work yet. | Stage 2 orthogonal concept research; review up to two full-text papers. |
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 | TASK-OW2-SRC-005-REMEDIATION-001 | STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS | VERIFIED_LOCAL_SYNTHETIC | DERIVATION / OBSERVATION | Stage 3 decomposition complete; Stage 4 contract suite committed; 13 tests: 8 pass, 5 expected RED failures for absent global predicates, atomic result mapping, and trust-gate fields; py_compile exit 0; no adapter implementation | Stage 5 adversarial review of Stage 4 contract and unresolved F1–F6 |
 | TASK-OW2-TEST-001-REPLAY-001 | DONE_LOCALLY | VERIFIED | OBSERVATION | Synthetic-only CLI replay implemented; 9/9 unit tests, CLI fixture output, and py_compile pass; exact Git blobs match tested local files | Next: deterministic session lifecycle reducer; full TASK-OW2-TEST-001 remains blocked on its stated contract dependency |
