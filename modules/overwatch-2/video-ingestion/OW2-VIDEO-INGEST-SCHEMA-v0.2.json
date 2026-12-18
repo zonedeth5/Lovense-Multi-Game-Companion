@@ -390,6 +390,67 @@
         "provenance",
         "payload"
       ]
+    },
+    "frameRow": {
+      "type": "object",
+      "properties": {
+        "decoder_output_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packet_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "dts": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "pts": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "keyframe": {
+          "type": "boolean"
+        },
+        "presentation_segment_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "equal_pts_group_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligibility": {
+          "enum": [
+            "ELIGIBLE",
+            "QUARANTINED"
+          ]
+        },
+        "frame_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantine_reason": {
+          "enum": [
+            "MISSING_PTS",
+            "AMBIGUOUS_PRESENTATION_ORDER",
+            "INVALID_TIMESTAMP",
+            "DECODER_DISCONTINUITY",
+            "SOURCE_CORRUPTION"
+          ]
+        }
+      },
+      "required": [
+        "decoder_output_index",
+        "dts",
+        "pts",
+        "keyframe",
+        "presentation_segment_ordinal",
+        "eligibility"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [
@@ -450,10 +511,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -500,10 +561,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -559,13 +620,21 @@
                         "CBOR",
                         "PARQUET"
                       ]
+                    },
+                    "row_schema_id": {
+                      "const": "org.lovense.ow2.video-ingest.frame-row.v2"
+                    },
+                    "ordering": {
+                      "const": "DECODER_OUTPUT_INDEX_ASCENDING"
                     }
                   },
                   "required": [
                     "artifact_ref",
                     "sha256",
                     "record_count",
-                    "encoding"
+                    "encoding",
+                    "row_schema_id",
+                    "ordering"
                   ],
                   "additionalProperties": false
                 },
@@ -672,10 +741,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -741,10 +810,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -806,10 +875,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -866,10 +935,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -940,10 +1009,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -999,10 +1068,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -1120,10 +1189,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -1188,10 +1257,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     {
       "allOf": [
@@ -1324,6 +1393,21 @@
                           "ADJUDICATED",
                           "DISPUTED"
                         ]
+                      },
+                      "confidence": {
+                        "$ref": "#/$defs/metric"
+                      },
+                      "method_ref": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "reviewer_ref": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       }
                     },
                     "required": [
@@ -1334,7 +1418,10 @@
                       "evidence_spans",
                       "clock_ref",
                       "evidence_origin",
-                      "review_state"
+                      "review_state",
+                      "confidence",
+                      "method_ref",
+                      "reviewer_ref"
                     ],
                     "additionalProperties": false
                   }
@@ -1352,10 +1439,10 @@
           },
           "required": [
             "payload"
-          ],
-        "unevaluatedProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     }
   ]
 }
