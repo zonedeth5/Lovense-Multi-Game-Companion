@@ -2362,3 +2362,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Runtime overhead:** no worker, service, decoder, queue, database, data copy or runtime hop added. Candidate manifest size, metadata overhead, CPU, decode/inference latency, storage, review time and throughput remain NOT_MEASURED.
 - **Disposition:** DESIGN_SPECIFICATION_CREATED; NOT_IMPLEMENTED / NOT_EXECUTED / NOT_BENCHMARKED. No canonical ingestion change. OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical results.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7
+
+- **Scope:** P0-01 schema/semantic-validator design and machine-readable vector descriptors; static architecture review only.
+- **Pipeline path reviewed:** source reference → optional authorized media revision → timestamp-map revision → chunk-plan revision → primary chunk ownership → job/attempt/worker observations → validation result → publication revision → independent annotation sidecar → downstream telemetry evaluator.
+- **Finding:** The two new design artifacts formalize existing record boundaries; they add no runtime hop, worker, queue, service, decoder, storage system, media copy, or second chunker.
+- **Boundary:** Ingestion owns source/time/frame/chunk/job/publication lineage. Gameplay telemetry owns event/label semantics in an independently versioned sidecar consuming immutable references. Event identity may span chunks; ownership does not.
+- **Measured overhead:** schema bytes in deployed manifests, JSON parse/schema-validation CPU, semantic-validator CPU, diagnostic volume, lineage lookup latency, resource use, storage amplification, throughput and review overhead NOT_MEASURED.
+- **Potential overhead sources (static inference):** nested tagged metric objects, per-frame timestamp records, repeated parent references, diagnostic accumulation and cross-record uniqueness/coverage passes. No cost estimate asserted.
+- **Optimization guard:** do not compress away provenance, typed missingness, exact integer PTS/timebase, primary ownership, or parent lineage. Any compact projection must be derived/export-only and preserve canonical source records.
+- **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; DRAFT_SCHEMA_ONLY; VECTORS_SPECIFIED_NOT_EXECUTED; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. No profiling, simulation, benchmark or empirical result.
