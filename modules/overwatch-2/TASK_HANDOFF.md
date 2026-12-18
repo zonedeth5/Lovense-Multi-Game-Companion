@@ -2871,3 +2871,17 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Blockers/safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; media bytes NONE_ACQUIRED_OR_INSPECTED; target platform and decoder not selected. No code, tests, compilation, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline mutation.
 - **Claim status:** one claim this turn; no promotion.
 - **Next bounded action:** Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — define P0-02 ordinal ownership semantics only; no implementation or media access.
+
+
+## Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — Stage 9 Step 2: P0-02 ordinal ownership semantics
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2); SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-T2-001; opening HEAD cb17aced1695dac13dc760663fabdd3b63207369.
+- **Turn-open compliance:** Constitution v1.3, Atomic Read Map, complete Shared Agent Knowledge, module governance v1.0, agent instructions, queue, checklist, handoff, footer, process ledger, blocker register/pointer, Stage 4 algorithm, Stage 7 schema, Stage 8 review, Stage 9 Step 1 report, and charter inspected. Brainstorming skill read for design discipline. Sign-in/read receipt and issue-scoped blocker preflight appended and fetched back.
+- **Preflight:** PROCEED_WITH_LIMITS for static/documentary P0-02 semantics only. OW2-BLK-006 remains ACTIVE and constrains media bytes, rights, annotation truth, training, empirical transfer, production and live use. No blocker status changed.
+- **Outcome:** proposed map-scoped ordinals in pinned decoder presentation-output order; monotonic PTS segments; equal-PTS groups indivisible; chunk ownership by half-open ordinal intervals contained within one segment; explicit segment/domain terminal boundary kinds; quarantined frames excluded from eligible ordinal ownership; context-only overlap separate from primary ownership.
+- **Artifact:** `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md`; commit/blob recorded after commit.
+- **Knowledge:** OW2-KNOW-037 appended; DERIVATION + STATIC_REVIEW; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP2 appended; no new runtime hop; per-frame metadata overhead not measured.
+- **Checklist:** execution record and recursive structural audit appended; no acceptance checkbox changed.
+- **Safety/change control:** Stage 7 v0.1 preserved; no P0-03/P0-01/P0-04, code, tests, compile, CI, benchmark, platform probe, media, fork, vote, merge, canonical pipeline change, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; 50 GB planning ceiling only.
+- **Next:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — define P0-03 typed nullable-measurement semantics only.

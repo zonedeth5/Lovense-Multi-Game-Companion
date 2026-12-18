@@ -2220,3 +2220,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; design-only dependency order; no promotion or implementation.
 - **Evidence:** DERIVATION + STATIC_REVIEW; Stage 9 Step 1 report blob 57a7ba14ff305a7313ca882d86205583811af8; Stage 8 review blob 557b52d0759317879e47b150142b5963efe0191.
 - **Next bounded action:** Specify P0-02 ordinal ownership semantics only. No code, tests, media, fork, vote, merge, or runtime change.
+
+
+### ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP2 — ordinal ownership semantics
+
+- **Run/task:** Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Pipeline slice:** pinned decoder output → timestamp-map revision → eligible/quarantined classification → presentation segments/equal-PTS groups → ordinal chunk partition → future schema/validator.
+- **Static finding:** Making the ordinal map authoritative resolves the PTS collision at the ownership boundary without adding a runtime service, worker, queue, or middleware hop. Group and segment metadata add per-frame/per-group manifest fields; this is a likely storage/serialization cost, not a measured value.
+- **Architecture tradeoff:** Keeping equal-PTS groups indivisible can create target-duration overruns, but avoids splitting simultaneous presentation timestamps. Quarantining missing-PTS frames preserves honest uncertainty but reduces eligible coverage; map completeness must expose that loss.
+- **Measured:** manifest bytes/frame, timestamp-map CPU/time, decoder-order stability, chunk-planning time, storage amplification, and validator cost all NOT_MEASURED.
+- **Disposition:** NO_CANONICAL_PIPELINE_CHANGE; P0-02 semantic proposal only; v0.1 unchanged; not implemented or tested.
+- **Evidence:** DERIVATION + STATIC_REVIEW; report `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md` pending commit/readback.
+- **Next measurement:** after authority and implementation gates, use synthetic fixtures to measure timestamp-map bytes/frame and mapping/validation CPU cost before any optimization. No media-byte benchmark authorized or run.

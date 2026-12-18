@@ -1838,3 +1838,26 @@ Pair-level acceptance is conjunctive:
 - **Disposition:** P0-02 and P0-03 are semantic prerequisites; P0-01 encodes them in the normative schema/validator; P0-04 follows a stable manifest contract and explicit OS/filesystem profile. S8-P1-05 is a prerequisite for deterministic IDs or those IDs must remain NOT_COMPUTED.
 - **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no media bytes, code, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change. v0.1 preserved.
 - **Next:** Specify only P0-02 ordinal ownership semantics, including equal-PTS group identity and terminal ordinal semantics.
+
+
+## Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — Stage 9 Step 2
+
+- [x] Completed static semantic definition for P0-02 ordinal ownership. Report: `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md`. No implementation or test acceptance implied.
+- [x] Appended one knowledge claim, OW2-KNOW-037, to `ledgers/KNOWLEDGE_APPLICATION_LEDGER.md`; DERIVATION + STATIC_REVIEW; PROPOSED / NOT_TESTED / UNPROMOTED.
+- [x] Appended Stage 9 Step 2 architecture-overhead audit; no runtime hop added; per-frame metadata cost NOT_MEASURED.
+- **Disposition:** ordinal ownership uses a map-scoped eligible ordinal domain, pinned decoder presentation output order, monotonic PTS segments, indivisible equal-PTS groups, segment-bounded half-open chunk intervals, explicit terminal boundary kinds, and separate quarantine/context accounting.
+- **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no media bytes, code, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change. Stage 7 v0.1 preserved; P0-03 remains next.
+
+
+## Recursive checklist audit — CHK-AUDIT-2026-12-18-OW2-RUN7-C184-STAGE9-STEP2-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — Stage 9 Step 2 P0-02 ordinal ownership semantics.
+- **Timing:** second-to-last repository action for this turn; root YAML footer update and exact fetchback are final.
+- **Scope/method:** active structural checkbox tree from `## Tier 1` through the line immediately before `## Per-item record`; historical execution logs/audit narratives excluded. Stable IDs parsed from first token; checked duplicate IDs, dotted-child parent existence, and checked-parent/open-child consistency.
+- **Exact pre-audit checklist blob:** 94ad248b6cd54d7843c432fd8b2b2f8762ee0ea8.
+- **Counts:** 49 top-level rows; 37 nested rows; 86 total; 24 checked; 62 open.
+- **Integrity:** 0 duplicate IDs; 0 orphan dotted children; 0 checked parents with open descendants; 0 missing IDs.
+- **Task reconciliation:** TASK-OW2-VIDEO-INGEST-001 remains open; Stage 9 Step 2 is a semantic definition only and does not satisfy implementation, test, rights, platform, or live acceptance.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This validates checklist structure only, not semantic correctness or runtime behavior.
+- **Mutation:** append-only execution/audit records; no existing acceptance checkbox or acceptance state changed.
+- **Next:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — define P0-03 typed nullable-measurement semantics only.
