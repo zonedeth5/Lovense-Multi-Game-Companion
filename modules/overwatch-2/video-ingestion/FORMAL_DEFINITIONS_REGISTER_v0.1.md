@@ -291,3 +291,38 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 ## 9. Change log
 
 - **v0.1 (2026-12-18):** Initial register created. Captures prior timestamp, event-envelope, frame ownership, typed-measurement, provenance, rights, and change-control definitions; adds variable registry, invariant IDs, candidate patterns, and unresolved decisions. No implementation or empirical validation is claimed.
+
+
+## 10. Additive amendment A1 — match-format comparability — 2026-12-18
+
+### DEF-CONTEXT-001 — Match-format context
+
+- **Type:** DEFINITION.
+- **Statement:** `match_format` identifies the ruleset/player-count format under which a gameplay sample was recorded. Canonical initial values are `5V5`, `6V6`, `OTHER`, and `UNKNOWN`.
+- **Scope:** This field is distinct from queue/mode (for example, Competitive Role Queue or Quick Play), map, hero, patch, and season.
+- **Evidence rule:** Prefer an explicit source statement or directly observable ruleset evidence. Do not infer format solely from upload date, creator, or video title unless the title explicitly identifies the format; otherwise retain `UNKNOWN`.
+- **Status:** PROVISIONAL.
+- **Provenance:** OWV-108 is explicitly described as 6v6 ranked Moira gameplay; this exposes a comparability dimension that must not be collapsed into hero or rank labels.
+
+### INV-STRAT-002 — Match-format comparability
+
+- **Type:** INVARIANT.
+- **Statement:** Aggregate comparisons of gameplay metrics must not silently pool samples from different `match_format` values. Compare within format strata by default. Cross-format pooling requires a predeclared analysis method that explicitly models or normalizes format effects and reports per-format results alongside the aggregate.
+- **Falsifier:** A purported cross-format comparison whose source records lack match-format labels or whose analysis omits format handling violates this invariant.
+- **Status:** PROVISIONAL analysis-governance invariant.
+- **Dependencies:** DEF-CONTEXT-001; INV-STRAT-001.
+- **Provenance:** Additive consequence of the 6v6 Moira candidate and the existing hero/rank/mode/patch stratification pattern.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-CONTEXT-001 | `match_format` | `5V5` / `6V6` / `OTHER` / `UNKNOWN` | Ruleset/player-count format; separate from queue/mode | PROVISIONAL |
+
+### Amendment status
+
+- **Claim count:** 2 (one definition; one invariant).
+- **Implementation:** NOT_CHECKED.
+- **Synthetic validation:** NOT_CHECKED.
+- **Empirical validation:** NOT_CHECKED.
+- **Change policy:** Additive only; prior v0.1 entries remain unchanged.
