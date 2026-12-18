@@ -12053,3 +12053,83 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       training: "NOT_STARTED"
       live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
     next_bounded_action: "Stage 9 Step 7: define the P0-01 concrete normative schema, semantic-validator contract, and machine-readable positive/negative conformance vectors only; keep hash-derived IDs NOT_COMPUTED pending cross-language OW2-CID-CBOR-1 conformance and keep P0-04 separate."
+
+  ow2_video_labeling_scientific_ledger:
+    objective_id: "OW2-LABEL-THROUGHPUT-001"
+    objective: "Extract reliable Overwatch 2 gameplay labels from video; derive event intervals and chunk-boundary methods; compare deep-learning and simpler baselines using evidence-gated evaluation."
+    scope_boundary:
+      ingestion_owner: "TASK-OW2-VIDEO-INGEST-001 owns source eligibility, timestamp maps, frame indexing, primary chunk ownership, storage, and processing jobs."
+      downstream_label_owner: "TASK-OW2-GAMEPLAY-TELEMETRY-001 consumes immutable source/frame/timestamp/chunk references and owns semantic event labels, uncertainty, adjudication, and model-assisted review."
+      chunk_is_not_event: true
+      event_may_cross_chunks: true
+      primary_frame_ownership: "Half-open source-clock intervals; exactly one primary owner per frame; context overlap does not alter ownership."
+    counters:
+      global_run: 7
+      global_cycle: 190
+      overwatch_module_cycle: 189
+      global_turn: "1"
+      counter_policy: "Preserved from root footer; this is a parallel user-directed ledger focus and does not increment or rewrite the existing global counters."
+    branch: "community-development"
+    repository_head_before_footer_write: "7e20949ebf9d5642c542e2e0ce179fe45e81f5bc"
+    governance_readback:
+      constitution: "STATE_CONSTITUTION.md v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
+      foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1; blob 5717a88e13def88ae8267c54ddc81fc9c8e9ed00"
+      atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; blob 8280562c112a334d11b6c8851144dc39125581b1"
+      shared_agent_knowledge: "docs/governance/SHARED_AGENT_KNOWLEDGE.md; complete read; blob 84980e119f32dbf21c7a3314ad9f0129b93d7aab; updated GK-017 blob d25eb3f2b778b5216ebded735dcb3620d902314c"
+      module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md; blob 3984cc159aaea8a3ab611ddd9430af71b95c8cf2"
+      module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; updated five-claim amendment blob 24218f9f9e9aa035570f85b484af996f7ca9caed"
+      sign_in_register: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md; sign-out verified; blob cc95642861c46b32459ba14b8ccd381eebe61380"
+    claim_batch:
+      maximum_new_claims_per_turn: 5
+      claims_added:
+        - "ADAPT-OW2-043: one-second game-conditioned classification is a baseline candidate, not event-boundary truth"
+        - "ADAPT-OW2-044: boundary-focused active review follows a random/equidistant warm start"
+        - "ADAPT-OW2-045: point annotations have typed semantics and are not event endpoints"
+        - "ADAPT-OW2-046: class/actionness/center/boundary signals remain separate; IoU alone does not establish event identity"
+        - "ADAPT-OW2-047: chunk ownership and semantic event identity are separate temporal layers"
+      count: 5
+      evidence_class: "EXTERNAL_SOURCE_DOMAIN + DERIVATION + DEFINITION + STATIC_REPOSITORY_REVIEW"
+      promotion: "NONE; all five proposed/unpromoted; OW2 transfer not established"
+      source_reuse: "OW2-KNOW-043..046 and GK-015 referenced; no duplicate external paper claim records created"
+    throughput_accounting:
+      source_metadata_batched_once: true
+      metrics:
+        unique_accepted_claims_per_hour: "NOT_MEASURED"
+        claim_words_and_utf8_bytes: "NOT_MEASURED"
+        source_review_minutes: "NOT_MEASURED"
+        claim_verification_minutes: "NOT_MEASURED"
+        writing_ledger_minutes: "NOT_MEASURED"
+        shared_source_overhead_per_claim: "NOT_MEASURED"
+        accepted_bytes_per_review_minute: "NOT_MEASURED"
+        duplicate_or_rejected_rate: "NOT_MEASURED"
+        required_field_completeness: "All five entries include required fields by static ledger review; independent audit NOT_RUN"
+      optimization_rule: "Reduce repeated source metadata while preserving complete claim-specific provenance, uncertainty, alternatives, falsifiers and evaluation criteria; raw claim size is not a quality score."
+    automation:
+      requested_cadence: "HOURLY"
+      create_attempt: "REJECTED_BY_AUTOMATION_SERVICE"
+      error_code: "automation_schedule_not_available"
+      supported_frequencies_returned: ["once", "daily", "weekly", "monthly", "yearly"]
+      automation_created: false
+      substitution: "No daily or other slower schedule created without user authorization."
+    task_status:
+      task_ingest: "CLAIMED / OPEN; no acceptance item closed"
+      task_label_telemetry: "CLAIMED / OPEN; no acceptance item closed"
+      ow2_blk_006: "ACTIVE"
+      rights: "UNKNOWN_DEFERRED"
+      media_bytes: "NONE_ACQUIRED"
+      playback_annotation_adjudication: "NOT_RUN"
+      training_colab_backtest: "NOT_RUN"
+      live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
+    artifacts:
+      adaptation_ledger: "docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; blob 3821251fcdc803638d00fec921088af5323bcb89"
+      module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; blob 24218f9f9e9aa035570f85b484af996f7ca9caed"
+      shared_knowledge: "docs/governance/SHARED_AGENT_KNOWLEDGE.md; blob d25eb3f2b778b5216ebded735dcb3620d902314c"
+      task_queue: "docs/governance/OUTSTANDING_TASKS.md; blob 7bf4e243a2623b80306aaf9635e047e6c294b870"
+      task_handoff: "modules/overwatch-2/TASK_HANDOFF.md; blob 5a72b842b4bfc7f1e1c46b9bd3b7db14e376b28b"
+      sign_in_register: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md; blob cc95642861c46b32459ba14b8ccd381eebe61380"
+      final_repository_write: "This root footer append; fetch-back required."
+    current_step: "Clarified scientific objective; added five proposed OW2 labeling adaptations and measured-throughput protocol; recorded hourly scheduling limitation; no checklist acceptance closure."
+    evidence_status: "STATIC_REPOSITORY_REVIEW + EXTERNAL_SOURCE_DOMAIN + DERIVATION; NO_MEDIA; NO_TRAINING; NO_EMPIRICAL_TRANSFER"
+    next_turn:
+      step: "Design deterministic synthetic conformance cases for point-label semantics, uncertain onset/offset, overlapping event identity, cross-chunk events, and source PTS/timebase lineage."
+      scope: "Synthetic fixtures/design only; do not acquire or inspect real media; preserve immutable ingestion/label ownership boundary."
