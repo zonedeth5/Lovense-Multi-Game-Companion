@@ -665,3 +665,17 @@ Curation notes:
 - The thread response identifies ultimate timing as a useful coaching takeaway, but that single response is not a complete review summary and does not establish coaching quality.
 - The May 29 date is the community comment/link date, not a verified YouTube publication date.
 - Full playback, match context, frame annotation, gameplay event timestamp extraction, and patch applicability remain NOT_CHECKED. No media was downloaded and no rights clearance is inferred.
+
+
+## AS. 2026 narrated Moira ranked gameplay — healer-weighted continuation — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-110 | This is how a 12,438 hour Moira main DESTROYS lobbies in Overwatch | Arx_UK | 2026-09-19 | https://www.youtube.com/watch?v=Eu4N0B1ACb4 | 2026 upload; support/healer; Moira; narrated ranked gameplay; King's Row; positioning; decision explanations; attacker's advantage; specialist gameplay comparison | YouTube indexed metadata returned exact title, creator, publication date, views/likes, and description. The creator describes explaining small play details and decision-making during a King's Row match; channel description states Top 500/GM1, which is self-reported and does not establish this match's rank. Full playback and gameplay annotation NOT_CHECKED. |
+
+Curation notes:
+- OWV-110 is an individual 2026 YouTube video with exact indexed title, creator, publication date, and URL.
+- It is retained as a Moira narrated-gameplay comparison sample, not a lower-rank example. The exact match rank is not established by the available metadata.
+- The creator's 12,438-hour figure is part of the title and is not independently audited.
+- The description's discussion of small decisions and attacker's advantage makes it a potentially useful source for decision-context annotation, but no specific in-match event has been verified.
+- Full playback, match rank verification, frame annotation, gameplay event timestamp extraction, and patch applicability remain NOT_CHECKED. No media was downloaded and no rights clearance is inferred.
