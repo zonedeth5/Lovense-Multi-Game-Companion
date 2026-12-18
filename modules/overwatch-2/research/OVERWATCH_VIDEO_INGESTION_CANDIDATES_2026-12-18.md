@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 26.
+- Verified individual video URLs in this seed: 30.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (26 verified; 74 remaining to reach target):
+Expand by role and skill domain (30 verified; 70 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -195,3 +195,19 @@ Curation note: OWV-023 is a single cross-role coaching session with separate tan
 | OWV-026 | OWCS 2025 Champions Clash Grand Finals | Team Falcons vs Crazy Raccoon | Overwatch Esports | 2025-04-22 | https://www.youtube.com/watch?v=LPhoYCvZXwQ | Professional match; full competitive VOD; teamfight tempo; coordinated engagements; ultimate economy; map-level strategy | Official Overwatch Esports channel metadata, date and description observed; full match content NOT_CHECKED |
 
 Curation note: The Hadi seminar has unusually detailed chapter coverage of tempo, tank/support synchronization, cooldown timing, fight planning, and staging. The OWCS Grand Finals source is an official full-match broadcast and provides competitive team-level context. These are source candidates; neither has undergone full content review or frame-level annotation. Preserve the historical patch/season context.
+
+## N. Support ultimate, dive, D.Va, and counterplay candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-027 | The Complete Guide to OW2 Support Ultimates | Spilo | 2025-05-16 | https://www.youtube.com/watch?v=qTffeoLbVKc | Support; ultimate economy; reaction-versus-action; Ana; Baptiste; Brigitte; Illari; Juno; Kiriko; Lifeweaver; Lucio; Mercy; Moira; Zenyatta | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-028 | Narrated Gameplay and In-Depth Thought Process — Winston Dive on Dorado | gjojo | 2021-06-16 | https://www.youtube.com/watch?v=rtOeW-yQ3Yo | Historical Overwatch dive; Winston; target selection; team synchronization; narrated decision-making; Dorado | Individual video URL surfaced in OverwatchUniversity discussion; creator/context/date corroborated by discussion; full video review NOT_CHECKED; likely OW1-era and historical |
+| OWV-029 | PRO In-Depth DVA Guide for Bronze to Grandmaster | Spilo | 2023-03-19 | https://www.youtube.com/watch?v=PKqujbNUVQA | D.Va; tank fundamentals; Defense Matrix; Boosters; missiles; positioning; matchup decisions | Video title, creator, date, duration and description observed on indexed video page; full video review NOT_CHECKED; older patch |
+| OWV-030 | Overwatch 2 Counterplay Guide — Every Hero | Spilo | Date not confirmed | https://www.youtube.com/watch?v=IG2b52Vofew | Cross-role counterplay; hero matchups; adaptation; tank, damage and support matchup coverage | Canonical YouTube ID extracted from indexed video description; title and chapter coverage observed via video-summary page; publication date NOT_CHECKED; full video review NOT_CHECKED |
+
+Curation notes:
+- The support-ultimate guide has detailed hero-by-hero chapters and is a high-priority source for ultimate decision-making. It is distinct from the previously catalogued all-support fundamentals seminar.
+- The narrated Winston dive video is OW1-era historical material. Keep it only as a historical strategy reference; do not mix its ability/game-state assumptions with OW2 examples.
+- The D.Va guide is OW2-era but old-patch material; ability values and balance assumptions require revalidation.
+- The counterplay guide has a resolved individual YouTube ID but incomplete publication metadata. Confirm creator/date and review the actual video before treating it as fully validated.
+- All four are metadata-level candidates; no full content review or frame-level annotation was performed in this cycle.
