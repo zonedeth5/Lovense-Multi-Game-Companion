@@ -1137,3 +1137,11 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for two full-text external paper intakes and proposed offline label-automation adaptations; HOLD media acquisition, real-media annotation, training, real-data backtesting, empirical transfer, production and live use.
 - **Constraints:** Preserve separate TASK-OW2-VIDEO-INGEST-001; gameplay telemetry consumes immutable source/frame/timestamp references and does not own chunking/decoding/queue/storage. Keep 2026 upload filter, Moira/Kiriko healer-first focus, maximum two claims. No Colab spend or media bytes.
 - **Reviewed before bounded source review:** Existing pointer/preflight was already established for this task; current blocker register and task/acceptance state were re-fetched in this turn. The exact pointer row was re-fetched during the research pass; no scope expansion or blocker bypass occurred.
+
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
