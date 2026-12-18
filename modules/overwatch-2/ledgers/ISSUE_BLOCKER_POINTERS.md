@@ -1101,3 +1101,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for task/pointer registration and later literature/schema work; HOLD media acquisition, real-data annotation/backtesting, training, empirical transfer and live use.
 - **Constraints:** Keep TASK-OW2-VIDEO-INGEST-001 unchanged. Gameplay telemetry may reference immutable source revision, timestamp-map revision, frame index, source PTS and timebase; it must not own or duplicate chunking, decoding, queueing or storage. Initial hero focus is Moira and Kiriko, with healers overrepresented and candidate videos restricted to uploads dated in 2026. Maximum two new claims per turn. Colab credits remain user-reported 500 and unspent; no training is authorized by this task registration.
 - **Reviewed before work:** YES; current blocker register, queue, checklist, handoff, module governance/instructions, shared knowledge and atomic read map.
+
+
+### Stage 9 Step 5 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / turn:** Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — static adversarial crosswalk of Stage 8 P0/P1 findings against P0-01.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE189-TURN1-001; commit 4aeaf9450988de6330ffa7eb68c2575bbb5540cf.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing pointer retained; no new issue ID.
+- **Current blocker register:** blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; all six current rows reviewed.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to this documentary review.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no benchmark or performance claim.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no test execution in scope.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; constrains rights-dependent media bytes, annotation truth, real-data evaluation, training, empirical transfer, production and live use. It does not prohibit static schema/architecture review.
+- **Decision:** PROCEED_WITH_LIMITS for static Stage 8→P0-01 crosswalk and synthetic conformance specification only. HOLD implementation, tests, platform probes, benchmark, media acquisition, annotation adjudication, training, empirical transfer and live use.
+- **Counter/state:** Root footer confirms Run 7 / Global Cycle 188 / Module Cycle 187 / Turn 7 continuation completed Stage 9 Step 4; this turn is the recorded next task at Global Cycle 189 / Module Cycle 188 / Turn 1. No counter inference beyond that persisted next-turn pointer.
+- **Reviewed before substantive work:** YES. No blocker status changed.
