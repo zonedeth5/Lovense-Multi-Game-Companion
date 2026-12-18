@@ -2538,3 +2538,19 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Result:** Formalized proposal tuple, independent onset/offset uncertainty, candidate uncertainty terms, reviewer-minute budget objective, random/equidistant warm-start baseline, and event-identity constraints on boundary refinement. No thresholds fixed without eligible pilot evidence.
 - **Evidence:** EXTERNAL full-text + DERIVATION + STATIC_REPOSITORY_REVIEW; no simulation, tests, media, training, Colab or backtest.
 - **Next:** Stage 4 synthetic conformance specification; no real media or live game.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 canonical ID preimage and deterministic serialization
+
+- **Status:** Stage 9 Step 6 complete at design-decision level; parent remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static design, full-text literature and metadata-only discovery. OW2-BLK-006 remains ACTIVE and continues to block media bytes, rights-dependent processing, annotation truth, training, empirical transfer, production and live use.
+- **Decision/report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP6-CANONICAL-ID-PREIMAGE-AND-CBOR-DECISION-2026-12-18.md; report blob 9d0e6d72fbe501c6590beec87574df5a3f2cab84.
+- **Formal definitions:** additive amendment A5 in video-ingestion/FORMAL_DEFINITIONS_REGISTER_v0.1.md; blob 214290720bdaefd62dd84892f29a74ce22887625. Proposed OW2-CID-CBOR-1 uses RFC 8949 §4.2.1 core deterministic CBOR subset; ID grammar sha256:<64 lowercase hex>; type-specific preimage and parent revision lineage defined.
+- **Reference vector:** one 187-byte CBOR reference encoding and SHA-256 digest calculated. Cross-language reproduction NOT_RUN; no production ID emitted.
+- **Two full-text claims:** OW2-SRC-100 / OW2-KNOW-047 (LoHi, arXiv:2610.04318v1) and OW2-SRC-101 / OW2-KNOW-048 (EFS, arXiv:2603.00983v1). Both EXTERNAL, not replicated, transfer untested, unpromoted.
+- **Adaptations:** ADAPT-OW2-041 (separate full timestamp-map correctness from downstream codec-aware frame sampling) and ADAPT-OW2-042 (event-anchored selection as review aid only); both proposed, not implemented or tested.
+- **Video discovery sidecar:** new Kiriko YouTube link https://www.youtube.com/watch?v=TItIIdehWh4; ID unassigned, candidate not added to catalog in this bounded step. Moira video yPAL2JPDplw is duplicate OWV-093. Catalog remains unchanged.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP6 appended; no new runtime hop; serialization, hashing, metadata and lookup overhead NOT_MEASURED.
+- **Evidence:** EXTERNAL full-text review + EXTERNAL RFC standards + DERIVATION + STATIC_REPOSITORY_REVIEW. No encoder implementation, tests, compile, CI, benchmark, media bytes, playback, annotation, training, fork, vote, merge or canonical pipeline change.
+- **Open items:** Cross-language golden vectors, duplicate-key/malformed-input tests, exact parent-revision sensitivity tests, source-specific identity adapters, P0-04 platform durability, all P0/P1 implementation/acceptance gates.
+- **Next:** Inspect the authoritative Stage 9 roadmap and task queue to identify the exact Step 7 assignment; do not assume P0-04 or ID conformance has already been assigned. Keep the next turn to one bounded step.
