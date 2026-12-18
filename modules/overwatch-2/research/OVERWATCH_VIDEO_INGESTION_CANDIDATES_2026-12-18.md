@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 68 (2 additions in cycle 21).
+- Verified individual video URLs in this seed: 69 (1 addition in cycle 22).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -455,3 +455,17 @@ Curation notes:
 - OWV-067 is a Platinum support VOD review explicitly centered on cooldown timing and decision-making.
 - OWV-068 is a long-form Mercy guide built around a Gold 3 player's live VOD review. The creator describes the reviewer as a peak Rank 1 Mercy / Top 500 support player; this is creator-provided context, not independently verified rank evidence.
 - Both require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review. Chapter or description text must not be treated as in-match event timestamps.
+
+
+## AF. 2026 Grandmaster support coaching — Juno and Brigitte — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-069 | Grandmaster Juno/Brigitte Coaching (Understanding Support) | Spilo Coaching | 2026-06-27 | https://www.youtube.com/watch?v=Oxu7_QZ7yPs | 2026 upload; support; Juno; Brigitte; Grandmaster-level coaching; VOD review; support fundamentals; positioning; utility and decision-making | YouTube title, creator, publication date, views/likes and description observed; description identifies a VOD Review chapter beginning at 17:30; full playback review NOT_CHECKED |
+
+Curation notes:
+- This is an individual YouTube video uploaded in 2026 and qualifies under the current year filter.
+- The description identifies a VOD Review chapter at 17:30. That is a video chapter boundary, not an in-match event timestamp.
+- Both Juno and Brigitte are named in the title; exact gameplay hero sequence and coaching corrections require full playback.
+- This is the third consecutive cycle with support-focused additions; the catalog remains deliberately healer-weighted.
+- Full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review remain NOT_CHECKED.
