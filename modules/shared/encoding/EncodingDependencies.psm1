@@ -124,9 +124,20 @@ function Update-EncodingProcessPath {
     [CmdletBinding()]
     param()
 
+    $originalPath = $env:Path
     $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-    $env:Path = @($machinePath, $userPath) -join ';'
+    $allPaths = @($originalPath, $machinePath, $userPath) -join ';'
+    $seen = @{}
+    $mergedPaths = @()
+    foreach ($entry in ($allPaths -split ';')) {
+        $normalized = $entry.Trim()
+        if ($normalized -and !$seen.ContainsKey($normalized.ToLowerInvariant())) {
+            $seen[$normalized.ToLowerInvariant()] = $true
+            $mergedPaths += $normalized
+        }
+    }
+    $env:Path = $mergedPaths -join ';'
 }
 
 function Install-EncodingNativeTools {
