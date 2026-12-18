@@ -812,3 +812,25 @@ No adaptation records created by this file initialization. Existing research cla
 - **Acceptance required before promotion:** synthetic tests for VFR/non-zero PTS/time bases/keyframe-boundary drift; out-of-order and duplicate worker completion; stale lease fencing; incomplete/late coverage; overlap dedup; immutable revisions; no-clobber outputs; authorized-media PTS verification; 50 GB storage/throughput/latency measurements. Exact acceptance definitions are deferred to Stage 3 and later stages.
 - **Falsifiers:** exact tests reveal event-time/coverage model errors; stale attempt can replace a newer result; source timestamp mapping cannot be preserved; or measured virtual-chunk/queue costs exceed a compared physical-chunk/alternative-queue baseline.
 - **Status:** PROPOSED / FORMALIZED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No vote or canonical adoption.
+
+
+### ADAPT-OW2-037 — Game-conditioned one-second event classifier as baseline for offline Overwatch label proposals
+
+- **Source claim:** OW2-KNOW-043; source OW2-SRC-097.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; offline YouTube-footage label proposal layer, subject to source rights/eligibility.
+- **Proposed adaptation:** Compare a one-second clip classifier with 32-frame input and game-conditioned event prompts against a simple deterministic baseline. Keep a background class and event-specific labels. Treat model outputs as proposals only; preserve event probabilities, source/frame/timestamp-map lineage, and abstention. Do not transfer the paper's aggregate metrics or model choice directly.
+- **Dataset constraint:** The paper's OW2 subset is only 137 positive events plus 99 background intervals and has no healer support-response taxonomy. The user's healer-first Moira/Kiriko task is a different label space and a 2026-upload filtered corpus.
+- **Evaluation:** Per-class precision/recall/F1; onset/offset error; temporal IoU; false events/minute; calibration/abstention; creator/video/match holdouts; hero/role/map/patch strata; review time per video-minute. Compare FP32/INT8 only on matched held-out OW2 examples if eligible.
+- **Risks/counterevidence:** One-second windows may merge rapid co-occurring events; sparse frames can miss short abilities; class imbalance can inflate accuracy; quantization in the cited study substantially degrades OW2 results.
+- **Falsifier:** Baseline fails to outperform simple deterministic sampling/heuristics on a leakage-safe eligible holdout or yields unacceptable boundary error/abstention.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-038 — Boundary-focused human review scheduler after a measured warm start
+
+- **Source claim:** OW2-KNOW-044; source OW2-SRC-098.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; annotation queue/review prioritization only.
+- **Proposed adaptation:** Start with random/equidistant seed labels. After a predeclared warm-start gate, score candidate boundaries using local uncertainty, class-margin ambiguity, and temporal prediction change; prioritize context clips around high-value boundaries for human review. Store interval labels and uncertainty, not merely the queried point label.
+- **Evaluation:** At fixed human-label budget, compare random, equidistant, entropy-only, and boundary-composite selection. Report event F1, onset/offset error, temporal IoU, reviewer time/video-minute, label yield/review minute, false boundaries, classwise coverage, and calibration. Keep creator/video/match groups isolated.
+- **Risks/counterevidence:** Cold-start model outputs can create spurious boundaries; Overwatch events may overlap or lack a single-frame semantic identity; the paper's human-activity results may not transfer.
+- **Falsifier:** Boundary selection does not reduce annotation time at matched quality, or random/equidistant performs better under the same warm-start and label budget.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
