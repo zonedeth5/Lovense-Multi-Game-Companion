@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lovense.example/ow2/video-ingest/manifest/0.2.0",
+  "title": "OW2 Video Ingestion Candidate Record Schema",
+  "description": "DRAFT structural schema; not canonical. Semantic validation is additionally required. OW2-CID-CBOR-1 hash IDs remain NOT_COMPUTED pending cross-language conformance.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/SourceReference"
+    },
+    {
+      "$ref": "#/$defs/TimestampMapRevision"
+    },
+    {
+      "$ref": "#/$defs/ChunkPlanRevision"
+    },
+    {
+      "$ref": "#/$defs/ChunkOwnership"
+    },
+    {
+      "$ref": "#/$defs/Job"
+    },
+    {
+      "$ref": "#/$defs/Attempt"
+    },
+    {
+      "$ref": "#/$defs/ValidationResult"
+    },
+    {
+      "$ref": "#/$defs/PublicationRevision"
+    },
+    {
+      "$ref": "#/$defs/AnnotationSidecarRevision"
+    }
+  ],
+  "$defs": {
+    "idState": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "const": "NOT_COMPUTED"
+            }
+          }
+        }
+      ]
+    },
+    "revisionRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_class",
+        "origin",
+        "observed_at"
+      ],
+      "properties": {
+        "evidence_class": {
+          "enum": [
+            "DEFINITION",
+            "INVARIANT",
+            "VARIABLE",
+            "PATTERN",
+            "DERIVATION",
+            "OBSERVATION",
+            "HYPOTHESIS",
+            "SIMULATION",
+            "EXTERNAL",
+            "EMPIRICAL",
+            "DECISION"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "method_ref": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num",
+        "den"
+      ],
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": -9223372036854776000,
+          "maximum": 9223372036854776000
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854776000
+        }
+      }
+    },
+    "recordBase": {
+      "type": "object",
+      "required": [
+        "schema_id",
+        "schema_version",
+        "record_type",
+        "record_revision_id",
+        "provenance"
+      ],
+      "properties": {
+        "schema_id": {
+          "const": "org.lovense.ow2.video-ingest"
+        },
+        "schema_version": {
+          "const": "0.2.0"
+        },
+        "record_type": {
+          "type": "string"
+        },
+        "record_revision_id": {
+          "$ref": "#/$defs/idState"
+        },
+        "parent_revision_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revisionRef"
+          },
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "SourceReference": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "platform",
+            "artifact_type",
+            "canonical_identity_profile",
+            "canonical_identity",
+            "rights_state",
+            "acquisition_authorization"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "SourceReference"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "artifact_type": {
+              "enum": [
+                "YOUTUBE_VIDEO",
+                "REPLAY_PAGE",
+                "REPLAY_CODE_PAGE",
+                "OTHER"
+              ]
+            },
+            "canonical_identity_profile": {
+              "type": "string"
+            },
+            "canonical_identity": {
+              "type": "object",
+              "minProperties": 1
+            },
+            "rights_state": {
+              "enum": [
+                "UNKNOWN",
+                "AUTHORIZED",
+                "NOT_AUTHORIZED",
+                "RESTRICTED",
+                "REVIEW_REQUIRED"
+              ]
+            },
+            "acquisition_authorization": {
+              "enum": [
+                "NOT_REQUESTED",
+                "NOT_AUTHORIZED",
+                "AUTHORIZED_SCOPED",
+                "EXPIRED",
+                "REVOKED"
+              ]
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    },
+    "TimestampMapRevision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "source_reference_id",
+            "stream_selector",
+            "decoder_fingerprint",
+            "presentation_order_policy",
+            "frames",
+            "map_completeness"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "TimestampMapRevision"
+            },
+            "source_reference_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "stream_selector": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decoder_fingerprint": {
+              "type": "string"
+            },
+            "presentation_order_policy": {
+              "type": "string"
+            },
+            "map_completeness": {
+              "enum": [
+                "NOT_RUN",
+                "PARTIAL",
+                "COMPLETE",
+                "FAILED",
+                "INCOMPLETE_COVERAGE"
+              ]
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "decoder_output_index",
+                  "pts_state",
+                  "timebase",
+                  "eligibility_state"
+                ],
+                "properties": {
+                  "decoder_output_index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "pts_state": {
+                    "enum": [
+                      "PRESENT",
+                      "MISSING"
+                    ]
+                  },
+                  "pts": {
+                    "type": "integer"
+                  },
+                  "timebase": {
+                    "$ref": "#/$defs/rational"
+                  },
+                  "eligibility_state": {
+                    "enum": [
+                      "ELIGIBLE",
+                      "QUARANTINED"
+                    ]
+                  },
+                  "frame_ordinal": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "segment_id": {
+                    "type": "string"
+                  },
+                  "equal_pts_group_id": {
+                    "type": "string"
+                  },
+                  "quarantine_reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ChunkPlanRevision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "timestamp_map_revision_id",
+            "algorithm_id",
+            "algorithm_version",
+            "parameters",
+            "ownership_policy",
+            "planned_ranges_digest"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "ChunkPlanRevision"
+            },
+            "timestamp_map_revision_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "algorithm_id": {
+              "type": "string"
+            },
+            "algorithm_version": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "ownership_policy": {
+              "const": "PRIMARY_ELIGIBLE_ORDINALS_HALF_OPEN"
+            },
+            "equal_pts_policy": {
+              "const": "DO_NOT_SPLIT_GROUP"
+            },
+            "planned_ranges_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "ChunkOwnership": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "chunk_plan_revision_id",
+            "timestamp_map_revision_id",
+            "segment_id",
+            "start_frame_ordinal",
+            "end_frame_ordinal_exclusive",
+            "terminal_boundary"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "ChunkOwnership"
+            },
+            "chunk_plan_revision_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "timestamp_map_revision_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "segment_id": {
+              "type": "string"
+            },
+            "start_frame_ordinal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_frame_ordinal_exclusive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "terminal_boundary": {
+              "enum": [
+                "ORDINAL_BOUNDARY",
+                "SEGMENT_END",
+                "DOMAIN_END"
+              ]
+            },
+            "context_frame_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "metricValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "value",
+        "origin",
+        "unit",
+        "evidence_ref",
+        "method_ref"
+      ],
+      "properties": {
+        "state": {
+          "const": "VALUE"
+        },
+        "value": {
+          "type": [
+            "integer",
+            "number"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "SOURCE_REPORTED",
+            "MEASURED",
+            "DERIVED",
+            "ESTIMATED"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "evidence_ref": {
+          "type": "string"
+        },
+        "method_ref": {
+          "type": "string"
+        },
+        "estimator_revision": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "object"
+        }
+      }
+    },
+    "metricUnavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "const": "UNAVAILABLE"
+        },
+        "reason": {
+          "enum": [
+            "NOT_REQUESTED",
+            "NOT_ATTEMPTED",
+            "NOT_REPORTED_BY_SOURCE",
+            "SOURCE_EXPLICIT_UNKNOWN",
+            "NOT_APPLICABLE",
+            "UNSUPPORTED",
+            "REDACTED",
+            "MEASUREMENT_FAILED",
+            "INVALID_SOURCE_VALUE",
+            "INCOMPLETE_COVERAGE",
+            "ZERO_DENOMINATOR",
+            "INSUFFICIENT_SAMPLES",
+            "DEPENDENCY_UNAVAILABLE"
+          ]
+        },
+        "detail_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "Job": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "chunk_ownership_id",
+            "operation_type",
+            "processor_fingerprint",
+            "configuration_digest",
+            "expected_output_schema"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "Job"
+            },
+            "chunk_ownership_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "operation_type": {
+              "type": "string"
+            },
+            "processor_fingerprint": {
+              "type": "string"
+            },
+            "configuration_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "expected_output_schema": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "Attempt": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "job_id",
+            "execution_id",
+            "attempt_ordinal",
+            "attempt_state"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "Attempt"
+            },
+            "job_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "execution_id": {
+              "type": "string"
+            },
+            "attempt_ordinal": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attempt_state": {
+              "enum": [
+                "QUEUED",
+                "RUNNING",
+                "SUCCEEDED",
+                "FAILED",
+                "CANCELLED"
+              ]
+            },
+            "measurements": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/metricValue"
+                  },
+                  {
+                    "$ref": "#/$defs/metricUnavailable"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ValidationResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "validator_revision",
+            "input_revision_ids",
+            "disposition",
+            "errors"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "ValidationResult"
+            },
+            "validator_revision": {
+              "type": "string"
+            },
+            "input_revision_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revisionRef"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "disposition": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "DEFERRED",
+                "INCOMPLETE_COVERAGE"
+              ]
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "path",
+                  "expected",
+                  "observed_class"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "expected": {
+                    "type": "string"
+                  },
+                  "observed_class": {
+                    "type": "string"
+                  },
+                  "record_revision_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublicationRevision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "staged_output_digest",
+            "manifest_digest",
+            "commit_marker_state",
+            "durability_profile_id",
+            "visibility_state"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "PublicationRevision"
+            },
+            "staged_output_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "manifest_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "commit_marker_state": {
+              "enum": [
+                "ABSENT",
+                "WRITTEN",
+                "VERIFIED"
+              ]
+            },
+            "durability_profile_id": {
+              "type": "string"
+            },
+            "visibility_state": {
+              "enum": [
+                "INVISIBLE",
+                "COMMITTED_VISIBLE"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "AnnotationSidecarRevision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/recordBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "record_type",
+            "source_revision_id",
+            "timestamp_map_revision_id",
+            "annotation_schema_revision",
+            "annotations"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "AnnotationSidecarRevision"
+            },
+            "source_revision_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "timestamp_map_revision_id": {
+              "$ref": "#/$defs/revisionRef"
+            },
+            "annotation_schema_revision": {
+              "type": "string"
+            },
+            "annotations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "event_id",
+                  "label_state",
+                  "evidence_frame_refs"
+                ],
+                "properties": {
+                  "event_id": {
+                    "type": "string"
+                  },
+                  "label_state": {
+                    "enum": [
+                      "OBSERVED",
+                      "INFERRED",
+                      "AMBIGUOUS",
+                      "MISSING",
+                      "UNDEFINED",
+                      "ORDER_UNRESOLVED"
+                    ]
+                  },
+                  "evidence_frame_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "start_interval": {
+                    "type": "object"
+                  },
+                  "end_interval": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
