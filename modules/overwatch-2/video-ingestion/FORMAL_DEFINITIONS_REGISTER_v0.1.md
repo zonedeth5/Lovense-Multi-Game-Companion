@@ -326,3 +326,38 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Synthetic validation:** NOT_CHECKED.
 - **Empirical validation:** NOT_CHECKED.
 - **Change policy:** Additive only; prior v0.1 entries remain unchanged.
+
+
+## 11. Additive amendment A2 — source artifact modality and playback evidence — 2026-12-18
+
+### DEF-SOURCE-002 — Source artifact type
+
+- **Type:** DEFINITION.
+- **Statement:** `source_artifact_type` identifies what the catalog entry directly links to, independently of the underlying match or media content. Canonical values: `YOUTUBE_VIDEO`, `REPLAY_HOSTED_VOD_PAGE`, `REPLAY_CODE_ONLY`, `OTHER`, and `UNKNOWN`.
+- **Scope:** This field describes the linked artifact, not playback accessibility, downloadable media availability, rights, or completeness of match coverage.
+- **Evidence rule:** Classify from the linked page's observed host and content. A replay page that presents a VOD embed is `REPLAY_HOSTED_VOD_PAGE` even when no standalone media file was acquired. A replay code without a media page is `REPLAY_CODE_ONLY`.
+- **Status:** PROVISIONAL.
+- **Provenance:** The catalog now includes YouTube videos and OWReplays-hosted VOD pages. Treating both as generic video URLs would hide a meaningful acquisition and evidence distinction.
+
+### INV-SOURCE-001 — Source modality is not playback verification
+
+- **Type:** INVARIANT.
+- **Statement:** A catalog entry's `source_artifact_type` must not be used as a proxy for media acquisition, successful playback, complete match coverage, annotation, or rights clearance. Those are separate evidence states and must be recorded independently.
+- **Falsifier:** Any workflow that marks a record playback-verified, downloaded, fully annotated, or rights-cleared solely because its linked page is classified as `YOUTUBE_VIDEO` or `REPLAY_HOSTED_VOD_PAGE` violates this invariant.
+- **Status:** PROVISIONAL.
+- **Dependencies:** DEF-SOURCE-002; DEF-MEAS-001; INV-PROV-001; INV-RIGHTS-001.
+- **Provenance:** Derived from the difference between indexed OWReplays VOD-page metadata and direct media acquisition/playback evidence in OWV-111–OWV-114.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-SOURCE-001 | `source_artifact_type` | `YOUTUBE_VIDEO` / `REPLAY_HOSTED_VOD_PAGE` / `REPLAY_CODE_ONLY` / `OTHER` / `UNKNOWN` | Type of linked catalog artifact, not media availability or rights | PROVISIONAL |
+
+### Amendment status
+
+- **Claim count:** 2 (one definition; one invariant).
+- **Implementation:** NOT_CHECKED.
+- **Synthetic validation:** NOT_CHECKED.
+- **Empirical validation:** NOT_CHECKED.
+- **Change policy:** Additive only; prior definitions and amendments remain unchanged.
