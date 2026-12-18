@@ -192,3 +192,15 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Canonical implementation:** `modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md`; `docs/governance/ATOMIC_READ_MAP.md` MOD-OW2 overlay.
 - **Limitations:** Two claims are a quality-gated target, not permission to infer or invent evidence. Full-text review and ledger routing remain mandatory.
 - **Falsifier / review trigger:** Any future user-approved successor rule, a conflict with a protected foundation, or evidence that the two-claim cadence degrades source quality or task acceptance requires explicit review; do not silently relax the evidence gate.
+
+
+
+### GK-015 — Keep video chunk ownership and semantic event labels as separate immutable revision layers
+
+- **Date/task:** 2026-12-18; TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 4 P0-01.
+- **Scope:** Overwatch VOD chopping, timestamp-map ownership, worker outputs, and downstream gameplay annotations.
+- **Finding:** A chunk is a media-processing ownership unit, not a gameplay event. Primary frame ownership should be represented by map-revision-scoped ordinal intervals; event labels should remain separate immutable sidecars referencing source, timestamp-map, chunk, and frame evidence. Events may cross chunk boundaries and must retain one event identity with multiple evidence spans; context overlap cannot create duplicate ground truth. Metadata/chapter text cannot substitute for observed frame-level labels.
+- **Evidence class:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW; P0-01 design report, blob 37648220babdeae63007ac3e17402d23acfab762; P0-02 report blob 887221a887fed83517669f101a72dfba9d1dc409; P0-03 report blob 1083ca0d82c73aec4f0c2a39f7f0176f19b4da31.
+- **Limitations:** Proposed schema/validator semantics only. No code, synthetic conformance execution, real media, human adjudication, or empirical label accuracy. The user-provided BUILD-006K transcript validates only a small CFR decoder/timestamp fixture, not event labels or chunk-boundary correctness.
+- **Falsifier/review trigger:** Any valid event label lacks immutable frame/chunk lineage; one event is split into duplicate identities solely by chunking; overlap becomes primary ownership; or an ambiguous/missing label is promoted to observed truth.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
