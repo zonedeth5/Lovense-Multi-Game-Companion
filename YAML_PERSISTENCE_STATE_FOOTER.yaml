@@ -11095,3 +11095,95 @@ manual_turn_run7_global_cycle183_ow2_video_ingest_stage9_step1:
     stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
     action: "Specify only P0-02 ordinal ownership semantics, including equal-PTS group identity, stable frame ordering, half-open ordinal ownership, and terminal ordinal semantics"
     restrictions: "No implementation, media access, fork, vote, merge, or canonical pipeline change"
+
+
+manual_turn_run7_global_cycle184_ow2_video_ingest_stage9_step2:
+  run: 7
+  global_cycle: 184
+  module: "Overwatch 2"
+  module_cycle: 183
+  turn: 1
+  stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+  stage_step: "2 — P0-02 ordinal ownership semantics"
+  worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2)"
+  branch: "community-development"
+  branch_head_before_footer: "8bad42a17e77da12bd17d291098cd74ace541693"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    status: "CLAIMED"
+  github_connection:
+    authenticated_login: "zonedeth5"
+    installation_account: "zonedeth5"
+    repository_selection: "all"
+    repository_permissions: "admin/push"
+    status: "HEALTHY_READ_WRITE"
+    fork_operation: "NOT_AVAILABLE_IN_CONNECTED_TOOLSET; no fork created"
+  completed:
+    report:
+      path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md"
+      blob: "887221a887fed83517669f101a72dfba9d1dc409"
+    knowledge_claim:
+      id: "OW2-KNOW-037"
+      path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+      blob: "c4bde19f37cfc2ce5f854a21078f60f5ff3f635f"
+      evidence: "DERIVATION + STATIC_REVIEW"
+      status: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP2"
+      blob: "96d2300949ea07ed8e0231794c0ce1d84fab4ca3"
+      measured_overhead: "NOT_MEASURED"
+    checklist:
+      blob: "2776cf1b2451352ce195bc79215d047e4e610b84"
+      recursive_audit: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+      active_rows: 86
+      checked: 24
+      open: 62
+      duplicate_ids: 0
+      orphan_dotted_children: 0
+      checked_parents_with_open_descendants: 0
+      acceptance_checkbox_changes: "NONE"
+    handoff:
+      blob: "318b7b30ac98088d01d1e1da1c8d38d5c283ea13"
+    implementation_commit: "8bad42a17e77da12bd17d291098cd74ace541693"
+    sign_in_read_receipt:
+      commit: "5dd1bb6fbe9832f1d13827b99d96ec4547c0374b"
+      readback_blob: "81ed34301b2225bcf4f84a0742f6e4faf86f5db9"
+    blocker_preflight:
+      commit: "ffc3dca7eda6d3dec976706faae3f86b48f86947"
+      readback_blob: "316f939be28ec29f70e705d162f03b1e72e553dd"
+  findings:
+    ordinal_domain: "Contiguous zero-based ordinals for eligible frames, scoped to one immutable timestamp-map revision."
+    ordering: "Pinned decoder presentation-output order; packet decode order and DTS remain separate."
+    timestamp_segments: "Monotonic nondecreasing PTS segments; PTS decreases or explicit discontinuity starts a new segment; missing PTS quarantined; signed negative PTS retained."
+    equal_pts: "Consecutive equal-PTS frames within a segment form an indivisible group."
+    ownership: "Primary chunks use disjoint half-open ordinal intervals wholly inside one segment; boundaries align to group boundaries."
+    terminal: "One-past-last eligible ordinal N; explicit ORDINAL_BOUNDARY / SEGMENT_END / DOMAIN_END distinction; never max_pts + 1."
+    context: "Context-only overlap is separate from primary ownership."
+    quarantine: "Quarantined frames have no eligible ordinal and no primary owner."
+  evidence:
+    class: "DERIVATION + STATIC_REVIEW"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights_authority: "UNKNOWN / DEFERRED"
+    storage_50gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  governance:
+    OW2_BLK_006: "ACTIVE"
+    pipeline_v0_1: "PRESERVED_UNCHANGED"
+    canonical_pipeline_change: "NONE"
+    implementation: "NOT_PERFORMED"
+    fork_vote_merge: "NONE"
+    F8_F9: "UNTOUCHED"
+  status: "STAGE9_STEP2_COMPLETE_WITH_LIMITS; P0_02_PROPOSED; ACCEPTANCE_NOT_PASSED"
+  next_turn:
+    run: 7
+    global_cycle: 185
+    module_cycle: 184
+    turn: 1
+    stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+    action: "Define P0-03 typed nullable-measurement semantics only."
+    restrictions: "No P0-01 schema/validator, P0-04 platform durability, implementation, tests against media, media acquisition, fork, vote, merge, or canonical pipeline change."
