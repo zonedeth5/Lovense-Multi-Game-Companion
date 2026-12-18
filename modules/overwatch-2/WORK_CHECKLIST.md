@@ -1923,3 +1923,28 @@ Pair-level acceptance is conjunctive:
 - **Parent/child integrity:** PASS; 0 orphan dotted children.
 - **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
 - **Corrected result:** PASS_WITH_OPEN_WORK. Static structural audit only; no acceptance or empirical status changed.
+
+
+## Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — Stage 9 Step 5 adversarial crosswalk
+
+- [x] Completed static adversarial crosswalk of Stage 8 P0/P1 findings against Stage 9 Step 4 P0-01 requirements. Report: research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; blob 39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f.
+- [x] Appended two derived knowledge claims OW2-KNOW-041 and OW2-KNOW-042; knowledge ledger blob d062f080c083bd8f1fb1fc51d16edc7d6d63a732.
+- [x] Appended shared process memory GK-015; blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192.
+- [x] Appended Stage 5 architecture audit; blob 5e6257af02c3bf0dc531033ad4b97d26b5f9ff8c. Process-improvement screen: NO_NEW_PROCESS_ADAPTATION.
+- **Crosswalk:** P0-01 partially addressed at design level; P0-02/P0-03 semantics specified but untested; P0-04 open. P1-01/03/04/05/07/08/09 open; P1-02/06 partial. P2-01/04/05 partial; P2-02/03 open. No P0 technically closed.
+- **Evidence boundary:** BUILD-006K remains user-reported CFR synthetic smoke-test evidence only. VFR/B-frame/PTS pathology/ordinal ownership, independent oracle, quota, publication durability, 50 GB capacity, and annotation truth NOT_TESTED.
+- **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, code, schema implementation, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change. All OW2-VIDEO-INGEST-001.a–.h acceptance rows remain unchecked.
+- **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 canonical ID preimage grammar and deterministic serialization decision only.
+
+## CHK-AUDIT-2026-12-18-OW2-CYCLE189-STAGE9-STEP5 — Recursive checklist audit (second-to-last repository action)
+
+- **Scope:** Active structural checkbox region from Tier 1 through the line before Per-item record; historical execution/audit narratives excluded.
+- **Method:** Parse checkbox rows, capture uppercase/lowercase alphanumeric dotted IDs, strip terminal punctuation only, then check uniqueness, dotted-child parent existence, and checked-parent/open-descendant consistency.
+- **Source blob before append:** 9a794b3dd540aed772ab70be42de6ff7ec5ecfd7.
+- **Counts:** 87 structural rows; 24 checked; 63 open.
+- **Stable-ID integrity:** PASS; 0 duplicate IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children.
+- **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
+- **Task reconciliation:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED/OPEN; all eight child acceptance rows remain unchecked. Stage 5 is a documentary crosswalk and does not satisfy implementation, schema validation, tests, rights, platform, benchmark, or live acceptance.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. No existing checkbox or acceptance state changed.
+- **Mutation:** Append-only execution and audit records; prior history preserved.
