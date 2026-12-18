@@ -2207,3 +2207,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Open platform gates:** exact deterministic-CBOR profile/library; pinned decoder output-order semantics; supported hard-quota mechanism; filesystem rename/fsync/directory-flush guarantees. If unavailable, candidate remains blocked rather than falling back silently.
 - **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; candidate design only; NOT_READY_FOR_IMPLEMENTATION.
 - **Evidence:** STATIC_REVIEW + DERIVATION; Stage 6 synthesis report path modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE6-DIALECTIC-SYNTHESIS-2026-12-16.md; no tests, media, benchmark, runtime or platform probes.
+
+
+### ARCH-AUDIT-2026-12-17-OW2-VIDEO-INGEST-STAGE9-STEP1 — P0 dependency ordering
+
+- **Run/task:** Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Pipeline slice:** timestamp-map/frame identity → chunk ownership → nullable telemetry record → normative manifest/validator → staging/publication/commit visibility.
+- **Static findings:** The P0 corrections form a dependency chain rather than four parallel independent edits. Ownership and typed-null semantics are upstream meaning; the schema/validator encodes those meanings; publication durability relies on a stable manifest/commit-record contract and target filesystem guarantees. Canonical ID encoding is a schema dependency wherever deterministic IDs are emitted. This sequence can reduce schema churn and prevent a publication protocol from validating a structurally incomplete manifest.
+- **Architecture overhead:** No new worker, service, queue, or middleware hop is proposed. The dependency sequence adds documentation and fixture work but avoids duplicated schema revisions and validator rework. This is an inferred process benefit, not a measured reduction.
+- **Measured:** engineering time, schema revision count, manifest size, write amplification, CPU, storage, latency, fault-recovery time, and resource overhead all NOT_MEASURED.
+- **Failure risks:** premature schema freeze can encode ambiguous ownership/null semantics; premature deterministic IDs can create incompatible identities; platform-agnostic rename/flush assumptions can expose incomplete revisions. No safe shortcut identified that preserves all acceptance requirements.
+- **Disposition:** NO_CANONICAL_ARCHITECTURE_CHANGE; design-only dependency order; no promotion or implementation.
+- **Evidence:** DERIVATION + STATIC_REVIEW; Stage 9 Step 1 report blob 57a7ba14ff305a7313ca882d86205583811af8; Stage 8 review blob 557b52d0759317879e47b150142b5963efe0191.
+- **Next bounded action:** Specify P0-02 ordinal ownership semantics only. No code, tests, media, fork, vote, merge, or runtime change.
