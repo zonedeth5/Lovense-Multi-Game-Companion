@@ -516,3 +516,113 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Rights/media acquisition:** Unchanged; no media acquired.
 - **Promotion gate:** Reproduce method details where feasible; test synthetic boundary/ordering/ownership cases; benchmark against fixed-window and serial/Decord/PyAV baselines on the same authorized corpus; preserve raw per-video results and uncertainty; adversarial review before canonical change.
 - **Change policy:** Additive only; previous definitions and amendments A1–A3 remain unchanged.
+
+
+## 14. Additive amendment A5 — canonical ID preimage grammar and deterministic serialization — 2026-12-18
+
+**Scope:** Stage 9 Step 6 of TASK-OW2-VIDEO-INGEST-001. This amendment defines a proposed content-addressed identity profile only. It does not implement IDs, select a storage/publication platform, change primary ownership, or close P0-04. Amendments A1–A4 and all earlier definitions remain unchanged.
+
+### DEF-ID-001 — Typed canonical ID preimage
+
+- **Type:** DEFINITION.
+- **Statement:** A typed canonical ID preimage is a closed, versioned projection of the identity-bearing fields for one record type. It excludes the record's own ID and non-identity operational metadata. The preimage is encoded under the OW2-CID-CBOR-1 profile and hashed with SHA-256.
+- **Envelope:** The preimage is one CBOR map containing exactly: domain = org.lovense.ow2.video-ingest.id; id_profile = OW2-CID-CBOR-1; entity_type = one closed entity-type value; schema_version = positive integer; identity = the entity-type-specific identity map.
+- **ID text grammar:** sha256: followed by exactly 64 lowercase hexadecimal characters. The full 256-bit digest is retained; truncation is prohibited.
+- **Formula:** ID = "sha256:" || lowercase_hex(SHA-256(CBOR_core_deterministic(preimage))).
+- **Status:** PROPOSED DESIGN DECISION; cross-language conformance NOT_TESTED.
+
+### DEF-ID-002 — Source reference identity is distinct from content identity
+
+- **Type:** DEFINITION.
+- **Statement:** A source_reference identity is derived from a source-platform-specific canonical artifact identity, not from arbitrary URL spelling, title, uploader display name, creator reputation, publication metadata, or media bytes. A media content digest, when authorized bytes exist, identifies exact bytes independently of the source reference.
+- **Examples:** A YouTube source identity uses the platform namespace plus canonical video ID. A replay-hosted page uses the host namespace plus canonical page identity. A replay code requires the replay platform and sufficient source context under a versioned adapter. Unsupported/ambiguous identity forms remain NOT_COMPUTED.
+- **Status:** PROPOSED.
+
+### DEF-ID-003 — Revision identity binds immutable parent and transform lineage
+
+- **Type:** DEFINITION.
+- **Statement:** Derived revision IDs include the exact parent revision IDs and all identity-bearing transform/profile inputs needed to reproduce the derived artifact. A parent revision change produces a new child revision ID. Child IDs never retroactively alter or replace parent identity.
+- **Entity projections:**
+  1. source_reference: platform, artifact_type, canonical_identity_profile, canonical_identity.
+  2. media_content: SHA-256 of exact authorized media bytes; source reference remains a separate link.
+  3. timestamp_map_revision: source_reference_id, media_content_sha256, stream_selector, decoder/toolchain fingerprint, presentation-order policy, normalized rational timebase, frame_table_digest, eligibility/quarantine policy version.
+  4. chunk_plan_revision: timestamp_map_revision_id, chunk algorithm ID/version, exact parameters, primary ownership policy, equal-PTS policy, and digest of the ordered planned ownership ranges.
+  5. chunk_ownership: chunk_plan_revision_id, segment identity, start_ordinal, end_ordinal_exclusive. Primary ownership is the half-open interval [start_ordinal, end_ordinal_exclusive); context reads are not included as ownership.
+  6. job: chunk_ownership_id, operation type, processor build fingerprint, configuration digest, and expected output schema version. The deterministic job key is stable across retries.
+  7. attempt: job_id, execution_id, and monotonically increasing attempt ordinal. Each retry is a distinct immutable attempt.
+  8. result_revision: attempt_id, output content digests, validator revision, and result state.
+  9. annotation_sidecar_revision: source_reference_id, timestamp_map_revision_id, annotation schema version, adjudication revision, and ordered/sorted evidence references under the declared sequence/set semantics.
+- **Status:** PROPOSED.
+
+### INV-ID-001 — Deterministic encoding and typed domain separation
+
+- **Type:** INVARIANT.
+- **Statement:** Identical typed identity projections under the same profile MUST produce identical preimage bytes and ID strings across conforming implementations. Distinct entity types MUST be domain-separated by the fixed domain and entity_type fields. An implementation must reject malformed or non-conforming encodings rather than silently normalize ambiguous structures.
+- **Status:** PROPOSED; acceptance requires cross-language golden vectors and adversarial parser tests.
+
+### INV-ID-002 — Unknown identity cannot be hashed into a fabricated ID
+
+- **Type:** INVARIANT.
+- **Statement:** If any required identity field is unknown, ambiguous, unavailable, or unsupported by its source-specific canonicalization profile, the ID state is NOT_COMPUTED. Do not encode unknown as null, empty string, zero, a placeholder, or an arbitrary default.
+- **Status:** PROPOSED.
+
+### INV-ID-003 — Operational telemetry is not stable artifact identity
+
+- **Type:** INVARIANT.
+- **Statement:** Created/ingest timestamps, run/cycle/turn, worker instance, host fingerprint, local path, cache location, queue wait, metrics, retry count, and display metadata are excluded from stable source/content/timestamp-map/chunk-plan identity unless a future entity-specific profile explicitly makes a field identity-bearing. Attempt identity alone includes execution_id and attempt ordinal.
+- **Status:** PROPOSED.
+
+### DEF-ID-004 — OW2-CID-CBOR-1 deterministic CBOR subset
+
+- **Type:** DEFINITION.
+- **Decision:** Select RFC 8949 Section 4.2.1 Core Deterministic Encoding Requirements as the serialization basis, not RFC 8949 Section 4.2.3 length-first ordering. The profile is a deliberately restricted subset:
+  - CBOR maps use text-string keys only; duplicate keys are invalid.
+  - Map keys are ordered by bytewise lexicographic order of their deterministic encoded key bytes.
+  - Definite-length arrays, maps, byte strings and text strings only.
+  - Preferred shortest integer and length encodings.
+  - Identity integers are signed 64-bit values; rational values are two integers [numerator, denominator], with denominator > 0 and gcd(|numerator|, denominator) = 1.
+  - Allowed values are maps, arrays, byte strings, valid UTF-8 text restricted to ASCII for identity strings, and signed 64-bit integers.
+  - Floats, NaN, infinities, null, undefined, CBOR tags, indefinite-length items, duplicate map keys, mixed-type map keys, and integers outside the declared range are rejected.
+  - Sequence arrays preserve order. Set-like arrays are sorted by deterministic encoded item bytes and duplicate items are rejected.
+  - All required identity fields must be present. No implicit defaults or null substitutions are permitted.
+- **Status:** PROPOSED DESIGN DECISION; library interoperability NOT_TESTED.
+
+### DEF-ID-005 — Canonical ID preimage and exclusion rules
+
+- **Type:** DEFINITION.
+- **Statement:** The canonical preimage is the identity projection, not the full operational record. The record_id field is never included in its own preimage. Source titles, descriptions, uploader/creator display names, view counts, retrieval time, local path, host/run/worker identifiers, resource measurements and mutable annotations are excluded from source_reference identity. Metadata snapshots and annotation sidecars receive separate revision identities when their own identity profile is defined.
+- **Status:** PROPOSED.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-ID-001 | id_profile | closed enum | OW2-CID-CBOR-1 | PROPOSED |
+| VAR-ID-002 | canonical_preimage_bytes | byte string | RFC 8949 §4.2.1 deterministic CBOR bytes | PROPOSED |
+| VAR-ID-003 | preimage_sha256 | 32-byte digest | SHA-256 of canonical preimage bytes | PROPOSED |
+| VAR-ID-004 | canonical_source_identity | source-profile-specific map/byte string | Canonical identity independent of URL spelling and descriptive metadata | PROPOSED |
+| VAR-ID-005 | frame_table_digest | 32-byte digest | Digest of ordered timestamp-map frame-table content | PROPOSED |
+| VAR-ID-006 | chunk_plan_digest | 32-byte digest | Digest of ordered chunk ownership plan ranges | PROPOSED |
+| VAR-ID-007 | execution_id | opaque ASCII identifier | Stable within one execution; distinguishes immutable attempts | PROPOSED |
+
+### Reference vector — design fixture only
+
+- Logical identity envelope: domain org.lovense.ow2.video-ingest.id; entity_type source_reference; id_profile OW2-CID-CBOR-1; schema_version 1; identity = {platform: youtube, artifact_type: YOUTUBE_VIDEO, canonical_id: dQw4w9WgXcQ}.
+- Deterministic CBOR bytes (hex): a566646f6d61696e781f6f72672e6c6f76656e73652e6f77322e766964656f2d696e676573742e6964686964656e74697479a368706c6174666f726d67796f75747562656c63616e6f6e6963616c5f69646b64517734773957675863516d61727469666163745f747970656d594f55545542455f564944454f6a69645f70726f66696c65694f57322d4349442d316b656e746974795f7479706570736f757263655f7265666572656e63656e736368656d615f76657273696f6e01
+- Byte length: 187.
+- SHA-256: b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c.
+- Resulting ID text: sha256:b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c.
+- This vector was produced by one local reference-encoding calculation. It is not a cross-language conformance result, test-suite result, or implementation certification.
+
+### Amendment status
+
+- **Serialization decision:** RFC 8949 §4.2.1 core deterministic CBOR subset selected at design level.
+- **Alternative rejected for this profile:** RFC 8785 JCS. JCS requires JSON numbers to fit IEEE-754 binary64 or be represented as strings; exact PTS/ordinal integer representation would require additional string conventions. JCS also preserves Unicode strings as-is. CBOR is selected for native bounded integer/byte-string representation, not a claim of faster runtime.
+- **Canonical preimage grammar:** DRAFTED.
+- **Cross-language golden vectors:** NOT_RUN.
+- **Duplicate-key/malformed-input rejection tests:** NOT_RUN.
+- **Library/version selection:** NOT_SELECTED.
+- **Production IDs emitted under this profile:** NONE.
+- **P0-04 platform durability:** unchanged and separate.
+- **Canonical pipeline implementation/configuration:** unchanged.
+- **Change policy:** Additive only; all prior definitions and amendments preserved.
