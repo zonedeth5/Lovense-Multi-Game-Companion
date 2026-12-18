@@ -1911,3 +1911,15 @@ Pair-level acceptance is conjunctive:
 - **Parent/child integrity:** PASS; 0 orphan dotted children.
 - **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
 - **Corrected result:** FAIL. Static structural audit only.
+
+
+## CHK-AUDIT-CORRECTION-2-2026-12-18-OW2-GAMEPLAY-TELEMETRY-CYCLE186-T2
+
+- **Supersedes:** The two immediately preceding audit duplicate-ID calculations only. The first parser included terminal punctuation; the second parser failed to include lowercase dotted-child suffixes. Both produced false duplicate reports.
+- **Corrected parser:** Capture upper- and lower-case alphanumeric ID suffixes, then strip only terminal punctuation.
+- **Source blob:** 82e205124186e8c65a117057ba83cd853babc319.
+- **Corrected counts:** 87 structural rows (24 checked, 63 open).
+- **Stable-ID integrity:** PASS; 0 duplicate IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children.
+- **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
+- **Corrected result:** PASS_WITH_OPEN_WORK. Static structural audit only; no acceptance or empirical status changed.
