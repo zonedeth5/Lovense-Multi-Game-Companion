@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 30.
+- Verified individual video URLs in this seed: 32.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (30 verified; 70 remaining to reach target):
+Expand by role and skill domain (32 verified; 68 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -211,3 +211,12 @@ Curation notes:
 - The D.Va guide is OW2-era but old-patch material; ability values and balance assumptions require revalidation.
 - The counterplay guide has a resolved individual YouTube ID but incomplete publication metadata. Confirm creator/date and review the actual video before treating it as fully validated.
 - All four are metadata-level candidates; no full content review or frame-level annotation was performed in this cycle.
+
+## O. Tracer VOD review and high-rank guide candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-031 | Masters Tracer Coaching (Solving it Efficiently) | Spilo Coaching | 2025-06-28 | https://www.youtube.com/watch?v=lDPAbmO3PVA | Tracer; Masters VOD review; decision-making; positioning; engagement timing; target priority | YouTube metadata, creator, publication date, duration and VOD-review chapter observed; full video review NOT_CHECKED |
+| OWV-032 | Top 10 Player Tracer Guide (Champion 1 Player) | TimeOW | 2024-12-06 | https://www.youtube.com/watch?v=Uzi4ra4phRc | Tracer; blink mechanics; dueling; Recall; engagement timing; setup; team compositions; positioning; cover; Pulse Bomb; matchups | YouTube metadata, creator, publication date and detailed chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes: OWV-31 is a narrated Masters-level VOD review, useful for studying decision-making in a real match context. OWV-32 has unusually detailed chapter timestamps spanning blink mechanics, duels, Recall, engagement timing, setup, team compositions, positioning, cover, Pulse Bomb and matchups. Both are Tracer-focused and complement rather than duplicate the existing Sombra coaching entry. Metadata has been checked; full video content, current-patch applicability and frame-level annotations remain NOT_CHECKED.
