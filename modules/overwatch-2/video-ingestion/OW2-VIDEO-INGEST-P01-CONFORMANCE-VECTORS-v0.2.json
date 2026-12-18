@@ -270,7 +270,8 @@
       "mutation": "Unknown schema version or duplicate map key",
       "expected_disposition": "REJECT",
       "expected_error_codes": [
-        "E_SCHEMA_VERSION"
+        "E_SCHEMA_VERSION",
+        "E_DUPLICATE_KEY"
       ],
       "execution_status": "NOT_RUN"
     },
