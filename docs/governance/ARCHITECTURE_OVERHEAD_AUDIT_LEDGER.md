@@ -2294,3 +2294,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Architecture cost:** No new runtime component/hop is proposed. Additional schema/validator rules and immutable cross-record references increase metadata and validation work; bytes, CPU, lineage lookup, storage, and throughput overhead NOT_MEASURED.
 - **Disposition:** CROSSWALK_COMPLETE_WITH_OPEN_P0_AND_P1; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
 - **Next measurement:** after schema/ID profile freeze, run independent synthetic conformance vectors; after target platform selection, separately measure quota/publication fault recovery. No real media before OW2-BLK-006 and source-specific authority gates pass.
+
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE2
+
+- **Scope:** Static end-to-end review of the gameplay labeling workstream after two full-text paper intakes; no runtime profiling or media processing.
+- **Architecture path:** authorized source reference/catalog → immutable ingestion source revision → timestamp-map/frame references → sparse frame/clip feature extraction → event proposal generation → temporal boundary/relationship scoring → confidence/abstention → human review/adjudication → immutable annotation sidecar → leakage-safe event/relationship evaluation.
+- **Static finding:** The papers support a staged separation between (1) candidate event localization/classification and (2) semantic label review. This maps naturally to a proposal layer and a separate adjudicated-label layer. Boundary-centric active review is a candidate scheduler, not an annotation truth source.
+- **Overlap/duplication:** Existing ingestion already owns source identity, decoding, frame timestamps, chunk ownership, queue/retry and resource telemetry. The labeling path can consume immutable references and avoid duplicating those stages. No new runtime hop or data copy was implemented.
+- **Architecture cost:** A one-second clip proposal model adds frame sampling/inference and candidate records; active review adds boundary scoring, candidate ranking and reviewer UI/state. Inference latency, proposal count, storage amplification, review-time savings, and compute cost are NOT_MEASURED on this project.
+- **Risks:** sparse sampling can miss brief/co-occurring abilities; one-second clip labels can blur onset/offset; background imbalance can inflate accuracy; cold-start uncertainty can select spurious boundaries; model confidence is not ground truth; cross-game FPS transfer is not healer-response validation; YouTube rights and privacy gates remain independent.
+- **Disposition:** two EXTERNAL source claims ingested; two adaptations PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No canonical ingestion change, runtime component, media access, or model selection.
+- **Evidence:** EXTERNAL full-text review (OW2-SRC-097/098) + STATIC_REPOSITORY_REVIEW. No project empirical results.
+- **Next measurement:** On a future eligible, independently adjudicated OW2 sample, compare random/equidistant review with boundary-prioritized review at matched human-label budget and evaluate event F1, onset/offset error, temporal IoU, false events/minute, abstention, reviewer time/video-minute, and creator/video/match holdout.
