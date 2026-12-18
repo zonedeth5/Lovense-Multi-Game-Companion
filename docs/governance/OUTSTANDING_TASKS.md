@@ -2510,3 +2510,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** USER_DIRECTION + STATIC_REPOSITORY_REVIEW. Task and pointer registration are documentation actions; no scientific claim is made this turn.
 - **Safety:** OW2-BLK-006 remains active. No media bytes, private data, model binaries, Colab, inference, training, game/provider/account/network, bridge, device or actuation.
 - **Next:** Stage 2 orthogonal concept research; inspect no more than two high-signal full-text papers and add no more than two new claims.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — Stage 9 Step 5 adversarial crosswalk
+
+- **Status:** Stage 9 Step 5 complete with limits; parent task remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static crosswalk only. OW2-BLK-006 remains ACTIVE and constrains rights-dependent media, annotation truth, training, empirical transfer, production and live use.
+- **Inputs:** Stage 8 review blob 557b52d0759317879e47b150142b5963efe0191e; Stage 9 Step 4 P0-01 requirements blob 37648220babdeae63007ac3e17402d23acfab762; P0-02 blob 887221a887fed83517669f101a72dfba9d1dc409; P0-03 blob 1083ca0d82c73aec6dd11c8269a4bcd038c239a3; catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; commit 468655d525df569729ac1e09ce78992f5cac6e5e.
+- **Result:** P0-01/P0-02/P0-03 are addressed only at requirements/semantic design level; P0-04 remains open. P1-01/03/04/05/07/08/09 remain open; P1-02 and P1-06 partial. P2-01/04/05 partial; P2-02/03 open. No P0 closure or implementation readiness claimed.
+- **Two derived claims:** OW2-KNOW-041 (CFR decoder timestamp agreement does not certify VFR/ordinal chunk ownership) and OW2-KNOW-042 (chapters are navigation metadata, not frame-level event truth; event labels require frame/timebase lineage and uncertainty). Both DERIVATION/STATIC_REVIEW; OW2-KNOW-041 also incorporates USER_REPORTED synthetic transcript. Both UNPROMOTED.
+- **Shared process memory:** GK-015 appended; decoder smoke-test evidence and annotation-label boundary preserved. Process-improvement screen: NO_NEW_PROCESS_ADAPTATION.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP5 appended; no new runtime hop; overhead NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + USER_REPORTED_SYNTHETIC_TRANSCRIPT. No code, schema, validator, tests, compile, CI, benchmark, platform probe, media bytes, fork, vote, merge or canonical pipeline change.
+- **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access.
