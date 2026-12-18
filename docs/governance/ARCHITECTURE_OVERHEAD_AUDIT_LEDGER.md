@@ -2375,3 +2375,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Optimization guard:** do not compress away provenance, typed missingness, exact integer PTS/timebase, primary ownership, or parent lineage. Any compact projection must be derived/export-only and preserve canonical source records.
 - **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; DRAFT_SCHEMA_ONLY; VECTORS_SPECIFIED_NOT_EXECUTED; P0-04 OPEN; OW2-BLK-006 ACTIVE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. No profiling, simulation, benchmark or empirical result.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION
+
+- **Scope:** Static comparison of two draft schema/vector packets; no runtime profiling.
+- **Architecture path:** SourceReference → optional authorized MediaObjectRevision → TimestampMapRevision → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → independent AnnotationSidecarRevision → downstream telemetry.
+- **Finding:** Candidate B's 11-type model makes MediaObjectRevision and WorkerObservation explicit; Candidate A's 9-type model has a more compact envelope and nuanced validation dispositions. Neither draft is canonical or complete. Both preserve the ingestion/annotation boundary.
+- **Risk:** Parallel draft count increases review/selection overhead and can create schema-version ambiguity if both are treated as canonical. Preserve both as source candidates, select one successor through an explicit versioned reconciliation; do not merge implicitly.
+- **Runtime overhead:** no worker, service, queue, decoder, storage system, data copy or runtime hop added. Manifest bytes, schema/semantic validation CPU, metric registry size, diagnostic volume, lineage lookup and review overhead NOT_MEASURED.
+- **Optimization guard:** do not remove source/timebase/ordinal/equal-PTS/typed-missingness/parent lineage to reduce manifest size. Any compact projection must be derived-only and preserve immutable canonical records.
+- **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; TWO_DRAFTS_PRESERVED; SUCCESSOR_REQUIRED; TESTS_NOT_RUN; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION; no simulation or empirical results.
