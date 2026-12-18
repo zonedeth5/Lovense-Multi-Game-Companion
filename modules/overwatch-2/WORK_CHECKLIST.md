@@ -1828,3 +1828,13 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY; validates structure only, not implementation, tests, platform compatibility, rights, production readiness, or live authorization.
 - **Mutation:** append-only turn record and audit; no existing checklist acceptance state changed.
 - **Next:** Run 7 / Global Cycle 181 / Overwatch Module Cycle 180 / Turn 1 — Stage 7 isolated candidate contract and machine-readable manifest schema.
+
+
+## Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1 — Stage 9 Step 1
+
+- [x] Completed dependency-order synthesis for the four Stage 8 P0 corrections. Report: `research/OW2-VIDEO-INGEST-STAGE9-STEP1-P0-DEPENDENCY-ORDER-2026-12-17.md`, blob `57a7ba14ff305a7313ca882d86205583811af8d3`.
+- [x] Appended exactly one knowledge claim, OW2-KNOW-036, to `ledgers/KNOWLEDGE_APPLICATION_LEDGER.md`; DERIVATION + STATIC_REVIEW; PROPOSED / NOT_TESTED / UNPROMOTED.
+- [x] Appended Stage 9 Step 1 architecture-overhead audit; STATIC_REVIEW; measured overhead NOT_MEASURED.
+- **Disposition:** P0-02 and P0-03 are semantic prerequisites; P0-01 encodes them in the normative schema/validator; P0-04 follows a stable manifest contract and explicit OS/filesystem profile. S8-P1-05 is a prerequisite for deterministic IDs or those IDs must remain NOT_COMPUTED.
+- **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no media bytes, code, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change. v0.1 preserved.
+- **Next:** Specify only P0-02 ordinal ownership semantics, including equal-PTS group identity and terminal ordinal semantics.
