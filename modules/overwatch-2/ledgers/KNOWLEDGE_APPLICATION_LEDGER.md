@@ -1154,3 +1154,30 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier:** An authoritative source contract plus independently verified alignment could show a particular chapter field is exact event ground truth.
 - **Project implication:** Keep labels in immutable sidecars; retain event identity across chunk boundaries; never treat chunk boundaries, chapter markers, or descriptions as event truth.
 - **Status:** DERIVED; STATIC_ONLY; NOT_PROMOTED.
+
+
+## OW2-KNOW-043 — Game-conditioned FPS clip classification is a baseline candidate, with a measured low-resource Overwatch 2 penalty in the cited study
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2.
+- **Claim:** Edithal et al. describe one-second FPS clip classification using 32 sampled RGB frames and game-conditioned X-CLIP prompts. Their reported OW2 subset is 137 positive events plus 99 background intervals; non-quantized results are 89.7% accuracy / 0.90 mean F-score / 0.99 OVO AUC, while quantized results fall to 76.9% / 0.76 / 0.95.
+- **Evidence class:** EXTERNAL; full-text arXiv preprint result, not local replication.
+- **Provenance:** OW2-SRC-097; full PDF https://arxiv.org/pdf/2505.07721; retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md.
+- **Scope/method:** The paper reports a five-FPS-game, 110 GB captured dataset with 4,408 positive and 2,745 background intervals; OW2 has 137 positive and 99 background examples. It uses VIA human interval labels and a game-conditioned prompt.
+- **Assumptions/uncertainty:** Paper-reported split grouping is insufficiently detailed in the inspected text to certify creator/video/match leakage control. The dataset is not the user's YouTube catalog and has no healer-response label taxonomy.
+- **Alternative/counterevidence:** The aggregate accuracy may conceal rare-class weakness; event definitions, capture conditions, prompt construction, and class balance may explain much of the performance. Quantization may reduce resource cost but substantially reduce OW2 classification quality.
+- **Falsifier/review trigger:** Full-text correction or independent reproduction that contradicts the reported OW2 subset/metrics; future eligible OW2 corpus evaluation showing the baseline does not beat simple baselines.
+- **Project implication:** Retain one-second game-conditioned clip classification as a baseline candidate only. Compare per-class precision/recall/F1, boundary error, false events/minute, and group-held-out performance. Do not assume transfer or quantize without an OW2-specific matched evaluation.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; ADAPTATION_PROPOSED; UNPROMOTED.
+
+## OW2-KNOW-044 — Boundary-centric active review may reduce annotation cost after warm-start, but can fail during cold start
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2.
+- **Claim:** B-ACT ranks videos by mean predictive entropy, then selects candidate transition frames using neighborhood uncertainty, class ambiguity and temporal prediction change; it labels boundary frames while retaining surrounding unlabeled context. The paper reports stronger listed sparse-budget temporal segmentation metrics on GTEA, 50Salads and Breakfast at 0.16–0.5% labeled-frame budgets, but reports cold-start regimes where uncertainty-based selection can be no better than random.
+- **Evidence class:** EXTERNAL; full-text arXiv preprint result, not local replication.
+- **Provenance:** OW2-SRC-098; full text https://arxiv.org/abs/2604.15173; retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md.
+- **Scope/method:** GTEA, 50Salads and Breakfast; 10 MC-dropout passes, 20-frame context, five queried boundaries per selected video; total label budgets 0.5% GTEA and 0.16% 50Salads/Breakfast.
+- **Assumptions/uncertainty:** These are human-activity datasets, not Overwatch. Game events may overlap and require interval/relationship labels rather than a single action class at one frame.
+- **Alternative/counterevidence:** Model-predicted boundaries may be spurious during cold start; random/equidistant review may be superior before the model learns a discriminative event representation.
+- **Falsifier/review trigger:** On a future eligible OW2 pilot, boundary-prioritized review fails to reduce reviewer time at matched event-level F1 and onset/offset error, or performs worse than random/equidistant selection.
+- **Project implication:** Consider random/equidistant seed annotation followed by boundary-uncertainty prioritization only after predeclared warm-start criteria pass. Reviewers must see context while labels preserve exact source/frame/timebase lineage.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; ADAPTATION_PROPOSED; UNPROMOTED.
