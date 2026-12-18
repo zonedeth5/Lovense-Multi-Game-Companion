@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 34.
+- Verified individual video URLs in this seed: 36.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (34 verified; 66 remaining to reach target):
+Expand by role and skill domain (36 verified; 64 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -229,3 +229,16 @@ Curation notes: OWV-31 is a narrated Masters-level VOD review, useful for studyi
 | OWV-034 | Diamond Genji Coaching (Brief Mechanics) | Spilo Coaching | 2025-06-13 | https://www.youtube.com/watch?v=56AoA_r2MfQ | Genji; mechanics; Diamond coaching; VOD review; decision-making | YouTube metadata, creator, publication date, duration and VOD-review chapter observed; full video review NOT_CHECKED |
 
 Curation note: Both sources are individual Genji coaching videos with an explicitly indexed VOD-review segment. OWV-33 emphasizes creating opportunities at Masters level; OWV-34 provides a lower-rank mechanics/coaching comparison. Their paired value is contrast across player level and coaching focus, not proof that one technique transfers unchanged across ranks. Full content review and current-patch validation remain NOT_CHECKED.
+
+## Q. Sombra rework analysis and VOD coaching candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-035 | They Actually (Kinda) Fixed Sombra | Spilo | 2026-10-20 | https://www.youtube.com/watch?v=crRCuQ4pee8 | Sombra rework; Hack; Translocator; EMP; perks; ability evaluation; current-season mechanics | YouTube title, creator, publication date, views, description and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-036 | Diamond Sombra Coaching (Yet MORE Respect) | Spilo Coaching | 2025-05-30 | https://www.youtube.com/watch?v=LE2EOLFVztY | Sombra; Diamond VOD review; positioning; decision-making; matchup adaptation; pre-rework historical context | YouTube title, creator, publication date and VOD-review chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-35 is a post-rework Sombra analysis with timestamped sections for Hack, Translocator, EMP and perks. It is useful for current-era ability behavior and should be version-tagged to its publication patch; subsequent balance changes may supersede details.
+- OWV-36 is a Diamond Sombra VOD coaching session with an explicit review section. It predates the October 2026 Sombra rework and must be treated as historical gameplay/decision material, not as a guide to the current kit.
+- Comparing the two may help separate durable positioning/decision concepts from kit-specific tactics. This is a research hypothesis, not a validated conclusion.
+- Metadata observed; full content review, current-patch verification and frame-level annotation remain NOT_CHECKED.
