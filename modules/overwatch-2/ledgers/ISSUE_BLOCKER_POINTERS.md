@@ -1072,3 +1072,12 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Reviewed:** current task pointer, Stage 8 P0 finding, Stage 9 Step 1 dependency report, v0.1 charter, Stage 4 algorithm and Stage 7 candidate contract. P0-02 is a static semantic definition and does not require media bytes or runtime access.
 - **Decision:** PROCEED_WITH_LIMITS for P0-02 ordinal ownership semantics only. HOLD implementation, media acquisition, tests against real media, platform claims, P0-03, P0-01, and P0-04.
 - **Status effect:** No blocker status changed; no approval expanded; no acceptance checkbox closed.
+
+
+### Stage 9 Step 3 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001 / P0-03
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-T3-001; sign-in/read-receipt register current blob 8bf5fb04f4b7e75e2e576c13802be5b174cf6f54.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry opening blob 316f939be28ec29f70e705d162f03b1e72e553dd.
+- **Task scope:** Define typed nullable-measurement semantics for the Stage 7 candidate measurement/telemetry fields only. Do not draft the normative schema/validator (P0-01), publication/recovery contract (P0-04), implement, test, benchmark, or access media.
+- **Blocker review against current register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5:** OW2-BLK-001 RESOLVED/unrelated; OW2-BLK-002 EVIDENCE_PENDING/performance-only/unrelated; OW2-BLK-003 RESOLVED/unrelated; OW2-BLK-004 EVIDENCE_PENDING/user-run read-only evidence/unrelated; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED/exact oracle execution/unrelated; OW2-BLK-006 ACTIVE/EXTERNAL_EVIDENCE_GATE, constrains media-byte acquisition, rights, annotation truth, training, empirical transfer, production and live use but not static schema semantics; OW2-BLK-007 RESOLVED/exact F7 scope/unrelated.
+- **Decision:** PROCEED_WITH_LIMITS for static P0-03 semantics only. Preserve Stage 7 v0.1 unchanged; proposed semantics remain unimplemented and untested. No blocker status changes.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. No real/private media, code execution, tests, compile, CI, benchmark, platform probe, fork, vote, merge, live game/provider/account/network, bridge, device, or actuation.
