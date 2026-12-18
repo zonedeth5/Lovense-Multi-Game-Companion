@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 43 (2 additions in cycle 9).
+- Verified individual video URLs in this seed: 44 (1 addition in cycle 10).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -279,3 +279,16 @@ Curation notes:
 - OWV-43 explicitly includes a Dragonblade techniques section (04:49), alongside firing animation cancels and Deflect usage. It is an individual OW2-era video, but was published near the game's launch; preserve it as historical mechanics material rather than current-patch authority.
 - Both entries have individual YouTube IDs and observed metadata. Neither has undergone full playback review, gameplay timestamp extraction, frame-level annotation, or current-patch validation.
 - Existing OWV-027 already covers support ultimate decisions; it was not duplicated in this cycle.
+
+
+## U. Lucio push, peel, and pressure coaching candidate — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-044 | ADVANCED Lucio Coaching: Tips for Push, Peel, and Pressure in OW2 | Spilo | 2023-05-26 | https://www.youtube.com/watch?v=QkEGyQvyuYY | Lucio; Overwatch 2; speed; push; peel; pressure; aura management; support enabling and disengagement | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- Indexed chapters identify 0:00 Push/Peel, 2:30 Lucio Theory, 5:05 Execution, 5:55 Lucio Theory 2.0, 6:40 Execution 2.0, and 9:08 Execution 2.1.
+- This is a direct OW2-era support-coaching source and complements the existing Ana/Kiriko material with a mobility-based support perspective.
+- The chapter labels support classification for push/peel and speed decisions, but they do not establish exact in-match event times.
+- Full playback review, gameplay timestamp extraction, frame-level annotation, and current-patch validation remain NOT_CHECKED.
