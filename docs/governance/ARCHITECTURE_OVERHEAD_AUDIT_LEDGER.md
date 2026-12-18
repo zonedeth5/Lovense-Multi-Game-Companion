@@ -2283,3 +2283,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** P0-01 DESIGN DRAFTED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
 - **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW + USER_REPORTED small CFR synthetic transcript. No direct execution by this worker.
 - **Next measurement:** P0-01 synthetic conformance tests after schema freeze; then P0-04 target-filesystem fault injection and matched throughput/storage experiments only after separate authorization and platform selection.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP5
+
+- **Scope:** Static adversarial crosswalk of Stage 8 P0/P1 findings against Stage 9 Step 4 P0-01 schema/validator requirements; timestamp ownership, measurement semantics, and annotation-sidecar boundary.
+- **Architecture path:** source/catalog reference → immutable source revision (only when authorized) → timestamp-map revision → segment/ordinal ownership → chunk plan/ownership → job/attempt/worker observations → validation/publication → independent annotation sidecar → downstream event/relationship evaluator.
+- **Static finding:** Stage 4 requirements address P0-01/P0-02/P0-03 at design level but do not close the P0s technically. P0-04 remains platform-gated. P1 timing, retry/rework, p95 sufficiency, storage allocation, ID grammar, decoder oracle, physical segmentation, full write-path quota, and telemetry sampling remain open or partial.
+- **Evidence boundary:** BUILD-006K user transcript supports one synthetic CFR smoke test only. It does not support VFR, B-frame, equal-PTS, missing-PTS, discontinuity, ordinal coverage, label truth, GPU, or 50 GB claims. Chapter markers remain navigation metadata, not frame-level event evidence.
+- **Architecture cost:** No new runtime component/hop is proposed. Additional schema/validator rules and immutable cross-record references increase metadata and validation work; bytes, CPU, lineage lookup, storage, and throughput overhead NOT_MEASURED.
+- **Disposition:** CROSSWALK_COMPLETE_WITH_OPEN_P0_AND_P1; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
+- **Next measurement:** after schema/ID profile freeze, run independent synthetic conformance vectors; after target platform selection, separately measure quota/publication fault recovery. No real media before OW2-BLK-006 and source-specific authority gates pass.
