@@ -283,3 +283,10 @@ The 36 vectors in `OW2-VIDEO-INGEST-P01-CONFORMANCE-VECTORS-v0.2.json` preserve 
 This Step 7 specification slice is complete only as a documentary candidate if all three artifacts are fetched back exactly and all 36 vector IDs are present exactly once. No implementation acceptance item is closed. P0-01 implementation remains open until two independent validators conform to the same vectors and cross-language identity vectors pass.
 
 **One next bounded action:** review the candidate schema and vector set adversarially against the Stage 8/Step 4 findings, then write the first synthetic validator tests only after the schema/vector review is accepted; keep P0-04 and media rights gates separate.
+
+
+## Addendum — frame-row structural binding
+
+The JSON Schema's `$defs.frameRow` is the row contract for the immutable frame-table artifact. Each row carries `decoder_output_index`, typed `pts` and `dts`, `keyframe`, `presentation_segment_ordinal`, and `eligibility`; `frame_ordinal`, `equal_pts_group_ordinal`, and `quarantine_reason` are conditional fields. Semantic validation enforces: ELIGIBLE requires exactly one nonnegative contiguous `frame_ordinal` and no quarantine reason; QUARANTINED requires a closed `quarantine_reason` and no eligible ordinal. Rows are stored in ascending decoder-output index order. The table manifest binds row-schema ID, encoding, artifact reference, SHA-256 and row count.
+
+The outer record schema rejects undeclared envelope fields through Draft 2020-12 `unevaluatedProperties: false` on each record branch. Each payload also rejects undeclared fields. Duplicate-key detection must occur at the parser boundary before ordinary object construction can erase duplicate-key evidence.
