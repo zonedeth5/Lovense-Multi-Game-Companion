@@ -1188,3 +1188,21 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for P0-01 documentation/specification only. Keep hash-derived IDs NOT_COMPUTED and reject premature ID claims until cross-language OW2-CID-CBOR-1 vectors and malformed-input conformance pass. HOLD executable implementation/tests, P0-04 platform durability work, media acquisition, annotation adjudication, training, empirical transfer and live use.
 - **Dependency basis:** Stage 9 Step 1 dependency order; Step 4 P0-01 completion criteria; Step 5 crosswalk; Step 6 OW2-CID-CBOR-1 design report; current formal definitions amendment A5. P0-02/P0-03 semantics are specified; P0-01 remains design-only; P0-04 follows a stable manifest/commit-record contract and explicit target OS/filesystem profile.
 - **Reviewed before bounded work:** YES. All six current blocker rows reviewed; no status changed; no permission expansion.
+
+
+### Stage 4 synthetic gameplay-variable/chunk-conformance preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Run/counters:** Preserve root Run 7 / Global Cycle 190 / Turn 1; gameplay-telemetry lane Stage 4 of 9; task-local next cycle/turn UNKNOWN and not inferred.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-GT-STAGE4-VARIABLE-CHUNK-CONFORMANCE-001; exact sign-in register fetchback blob e64500dd9ce640dfa6e09adbbc18608286869c63.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; existing pointer retained.
+- **Bounded scope:** Design deterministic synthetic conformance cases that map the repository's actual OW2 variables (role/hero, 2026 source filter, Moira/Kiriko healer coverage, patch/map/mode/composition/rank/source group, event taxonomy, t_position_ready, t_tank_commit, t_support_response, t_enemy_response, t_space_change, t_conversion, proposal scores, onset/offset uncertainty, PTS/timebase and immutable frame/chunk references) into chunk-quality and event-label checks. No chunker implementation or duplicate ingestion ownership.
+- **OW2-BLK-001:** RESOLVED — NOT_RELEVANT to synthetic documentation.
+- **OW2-BLK-002:** EVIDENCE_PENDING — NOT_RELEVANT; no performance benchmark or runtime claim.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT; no f3/f4 pair acceptance change.
+- **OW2-BLK-004:** EVIDENCE_PENDING — NOT_RELEVANT; no user script evidence consumed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING for design-only vectors; no committed-oracle execution claimed.
+- **OW2-BLK-006:** ACTIVE — RELATED_NOT_BLOCKING for synthetic design; still blocks media bytes, rights-dependent annotation, adjudicated truth, real-data backtesting/training, empirical transfer, production and live use.
+- **Decision:** PROCEED_WITH_LIMITS for synthetic specification only. HOLD media access, playback, real annotation, model training, Colab, empirical evaluation and live activity. No blocker status changed.
+- **Evidence inspected:** telemetry Stage 3 report blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f; video candidate catalog blob e246e4aea8e3b41ba9741242b45ac0f674df992e; ingestion chunk-planning algorithm blob d1a6c85a32118ed3eaa45e28facc48fdd8aa0413; provenance/label contract blob dc83c3691a523df288eeb0353910f6ef64aa3e15; task handoff and checklist current branch revisions.
+- **Ownership boundary:** TASK-OW2-VIDEO-INGEST-001 remains sole owner of source eligibility, timestamp maps, frame indexing, chunk planning/ownership, decoding, storage and jobs. TASK-OW2-GAMEPLAY-TELEMETRY-001 consumes immutable references and owns semantic event labels, temporal uncertainty, event relationships, review selection and evaluation protocol.
+- **Reviewed before substantive work:** YES; no blocker closure, queue completion or permission expansion.
