@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 38.
+- Verified individual video URLs in this seed: 41.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (38 verified; 62 remaining to reach target):
+Expand by role and skill domain (41 verified; 59 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -251,3 +251,17 @@ Curation notes:
 | OWV-038 | Grandmaster Winston Coaching (The Line) | Spilo Coaching | 2025-12-20 | https://www.youtube.com/watch?v=ZgMTice9r-0 | Winston; Grandmaster coaching; dive; positioning; engagement timing; VOD review; tank decision-making | YouTube title, creator, publication date, views, likes, description and VOD-review chapter observed; full video review NOT_CHECKED |
 
 Curation notes: OWV-37 is a Champion-level Doomfist/Winston coaching session explicitly framed around dive carry-over, making it useful for comparing shared tank engagement principles across heroes. OWV-38 is a Grandmaster Winston VOD coaching session, useful for high-rank dive positioning and decision review. Both descriptions expose a VOD-review section. Full playback review, timestamps beyond the listed chapter, frame-level annotation, and current-patch validation remain NOT_CHECKED.
+
+## S. Ana/Kiriko coaching and Kiriko dive-support candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-039 | Masters Ana/Kiriko Coaching (Dynamic Cover) | Spilo Coaching | 2026-03-06 | https://www.youtube.com/watch?v=-nDlHsXKuZA | Ana; Kiriko; Masters VOD review; dynamic cover; support positioning; game-to-game decision review | YouTube title, creator, publication date, duration and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-040 | Platinum Kiriko/Ana Coaching (Right Spots) | Spilo Coaching | 2026-03-08 | https://www.youtube.com/watch?v=OfNNJKXZ4fk | Kiriko; Ana; Platinum VOD review; positioning; support rotations; duo-support decisions | YouTube title, creator, publication date, duration and VOD-review chapter observed; full video review NOT_CHECKED |
+| OWV-041 | Kiriko is the BEST DIVE Support! | Spilo | 2022-11-08 | https://www.youtube.com/watch?v=snW_t4ZgXTI | Kiriko; dive support; Swift Step; escape planning; playing with and against dive; historical OW2 context | Individual YouTube ID linked directly in Spilo's Reddit post; post date and explanatory context observed; YouTube metadata and full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-39 and OWV-40 are paired Masters/Platinum Ana-Kiriko coaching sessions. Their indexed chapter descriptions identify separate VOD-review portions; compare positioning/cover decisions across ranks without assuming rank alone explains differences.
+- OWV-41 is a historical 2022 Kiriko dive-support explainer. Retain it for the explicit Swift Step escape-planning and playing-with/against-dive discussion, but label it historical because the game and hero balance have changed.
+- Metadata confidence differs by source: the first two have YouTube metadata observed; the third has a canonical video ID linked by the creator in a Reddit post but its YouTube metadata remains NOT_CHECKED.
+- Full video review, gameplay timestamp extraction and current-patch validation remain NOT_CHECKED for all three.
