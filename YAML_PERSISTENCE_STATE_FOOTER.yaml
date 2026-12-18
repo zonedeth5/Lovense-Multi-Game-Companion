@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 7
-  cycle: 189
+  cycle: 190
   turn: "1"
-  current_step: "TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 3 mathematical decomposition completed at task-local Run 7 / Global Cycle 188 / Module Cycle 187 / Turn 1; two full-text external claims and two proposed adaptations persisted; video-ingestion workstream preserved unchanged."
-  status: "GAMEPLAY_TELEMETRY_STAGE3_COMPLETE; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; NO_TESTS; NO_SIMULATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY; VIDEO_INGESTION_UNCHANGED"
+  current_step: "TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 9 Step 6 canonical ID preimage and deterministic serialization design decision complete; two external full-text claims recorded; no implementation/tests/media."
+  status: "OW2_VIDEO_INGEST_STAGE9_STEP6_DESIGN_COMPLETE_WITH_OPEN_CONFORMANCE_AND_P0_P1; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,17 +30,17 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 9
     current_stage_title: "Stage 9 — synthesis and v0.2 amendment/acceptance plan"
-    stage_status: "STAGE9_STEP5_ADVERSARIAL_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; DERIVATION_PLUS_STATIC_REPOSITORY_REVIEW; NOT_IMPLEMENTED; NOT_TESTED; NOT_BENCHMARKED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE"
+    stage_status: "STAGE9_STEP6_CANONICAL_ID_DESIGN_DECISION_COMPLETE_WITH_OPEN_CONFORMANCE_AND_P0_P1; EXTERNAL_TWO_CLAIMS; NOT_IMPLEMENTED; NOT_TESTED; NOT_BENCHMARKED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE"
     stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 9
-    next_stage_title: "Stage 9 Step 6 — canonical ID preimage grammar and deterministic serialization decision only"
+    next_stage_title: "NOT_CHECKED — inspect the authoritative Stage 9 roadmap/task queue before assigning the next bounded step"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 5 adversarial crosswalk; static review only"
-    claim_status: "TWO_DERIVED_CLAIMS_RECORDED; OW2-KNOW-041_AND_042; UNPROMOTED; NO_EXTERNAL_FULL_TEXT_REVIEW_THIS_TURN"
-    claim_record: "OW2-KNOW-041 and OW2-KNOW-042 appended to KNOWLEDGE_APPLICATION_LEDGER.md; derived/static; no external literature claim asserted"
+    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 6 canonical ID preimage and deterministic serialization design decision only"
+    claim_status: "TWO_EXTERNAL_FULL_TEXT_CLAIMS_RECORDED; OW2-KNOW-047_AND_048; UNPROMOTED; TRANSFER_NOT_TESTED"
+    claim_record: "OW2-SRC-100/101 and OW2-KNOW-047/048 appended; ADAPT-OW2-041/042 proposed; full-text external research only; no promotion"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -91,13 +91,14 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1: Stage 9 Step 5 adversarial crosswalk complete; next Stage 9 Step 6 canonical ID preimage/serialization decision; no implementation, tests, media, training, or canonical change"
+    current_task: "Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1: Stage 9 Step 6 canonical ID preimage grammar and deterministic serialization decision complete at design level; no implementation, tests, media, training, or canonical change"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_V1.0_CHECKED; SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_REVALIDATED; BLK001_RESOLVED_NOT_RELEVANT; BLK002_USER_DECISION_PENDING_NOT_RELEVANT; BLK003_RESOLVED_NOT_RELEVANT; BLK004_EVIDENCE_PENDING_NOT_RELEVANT; BLK005_NOT_RUN_NOT_RECORDED_NOT_RELEVANT; BLK006_EXTERNAL_GATE_NOT_RELEVANT_TO_SYNTHETIC_SCOPE; QUEUE_CLAIMED; CHECKLIST_CHILD_ADDED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
     run3_stage4_compliance: "SIGN_IN_AND_SHARED_KNOWLEDGE_READ; CONSTITUTION_V1_3_AND_MODULE_GOVERNANCE_V1_0_PASS; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED; BLK_006_EXTERNAL_GATE_RETAINED; STAGE4_PREFLIGHT_RECEIPT_PERSISTED_AFTER_LOCAL_RED_RUN_AND_DEVIATION_RECORDED; 13_TESTS_8_PASS_5_EXPECTED_ASSERTION_FAILURES_0_ERRORS; PY_COMPILE_EXIT_0; TEST_AND_TRANSCRIPT_BLOBS_FETCHBACK_VERIFIED; NO_ADAPTER_IMPLEMENTATION; NO_ASSETS; NO_NEW_CLAIM"
     stage4_supplemental_compliance: "CONSTITUTION_V1.3_PASS; STAGE4_CONCURRENT_DESIGN_PRESERVED; ISOLATED_FRACTION_ORACLE_ADDED; EQUIVALENT_ORACLE_5_OF_5_PASS; COMMITTED_SCRIPT_EXECUTION_NOT_RUN; UNIQUE_SUPPLEMENTAL_IDS_KNOW_012_PI_007; CHECKLIST_PRIMARY_REGION_45_ROWS_12_CHECKED_33_OPEN; FINAL_AUDIT_APPENDED"
     stage5_compliance: "CONSTITUTION_V1.3_PASS; STAGE5_ADVERSARIAL_REVIEW_ARTIFACT_AND_CLAIM_FETCHBACK_VERIFIED; STATIC_REVIEW_ONLY; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION_OR_TESTS"
+    stage9_step6_compliance: "CONSTITUTION_V1.3_PASS; ATOMIC_READ_MAP_AND_MOD_OW2_GOVERNANCE_READ; POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; OW2_CID_CBOR_1_DESIGN_DECISION; TWO_EXTERNAL_FULL_TEXT_CLAIMS_OW2_KNOW_047_048; TWO_ADAPTATIONS_PROPOSED; CHECKLIST_87_ROWS_24_CHECKED_63_OPEN_ZERO_DUPLICATES_ORPHANS_OR_CHECKED_PARENT_ERRORS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_ENCODER_OR_TESTS; NO_MEDIA; NO_CANONICAL_PIPELINE_CHANGE; OW2_BLK_006_ACTIVE"
     stage6_compliance: "CONSTITUTION_V1.3_PASS; GOVERNING_ATOMIC_READ_MAP_STAGE6_DIALECTIC_SYNTHESIS_FOLLOWED; STAGE_ORDER_CONFLICT_WITH_TURN12_HANDOFF_RECORDED; MC_MT_LC_SYNTHESIZED; NO_OBJECTIVE_SELECTED; NO_CODE_OR_TESTS"
     run3_remediation_stage7_compliance: "EXISTING_STAGE7_REPORT_D933E3980DA689D6257C3A54471477E0C64DA977_FETCHED; CLAIM_SCOPE_CORRECTED; N_M_5_PLUS_2M; STRONG_KLEENE_LOGIC_ONLY; GK_001_002_EXTERNAL_ANALOGIES; GK_003_004_DERIVATIONS; GK_005_USER_DECISION; GK_006_SYNTHETIC_INTERFACE_OBSERVATION; F1_F2_OPEN; F3_EXTERNALLY_BLOCKED; PROMOTION_NOT_MET; NO_TESTS_OR_CODE"
     stage7_compliance: "CONSTITUTION_V1.3_PASS; PURE_PRIMITIVE_INPUT_HARDENING; 12_EXACT_BLOB_TESTS_PASS; 2187_COMBINATIONS; PY_COMPILE_PASS; CLAIM_OW2_KNOW_025_CERTIFIED_FOR_SYNTHETIC_LOGIC_ONLY; UNPROMOTED"
@@ -109,10 +110,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 183 / Module Cycle 182 / Turn 1; Stage 9 Step 1 complete; P0-02 ordinal ownership next; no implementation/test changes"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Module Cycle 189 / Turn 1; Stage 9 Step 6 design decision complete; exact next Stage 9 step NOT_CHECKED; no implementation/test changes"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — define P0-02 ordinal ownership semantics only; no implementation or media access"
+    module_next_task: "Inspect authoritative Stage 9 roadmap/task queue to identify the exact next step; preserve P0-04, cross-language conformance and OW2-BLK-006 gates"
     run6_stage7_compliance: "CONSTITUTION_V1_3_PASS; SIGN_IN_SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; OW2_KNOW_032_CERTIFIED_WITH_LIMITS; ADAPT_OW2_035_LINEAGE_CERTIFIED; PROMOTION_DEFERRED_WITH_GAPS; NO_NEW_CLAIM; NO_NEW_PROCESS_ADAPTATION; ARCHITECTURE_NO_CHANGE; NO_TESTS_COMPILE_CLI_CI_MUTATION_PROBES_OR_BENCHMARK; NO_SOURCE_OR_TEST_CHANGES; SIGN_OUT_VERIFIED"
     run6_stage7_artifacts: "STAGE7_REPORT_BLOB_5cc579291693be965d7cd1e04d82fd024a793e9e; KNOWLEDGE_LEDGER_BLOB_e1acf84d7d89fff1f7cb6a16d9062c21301747f3; ADAPTATION_LEDGER_BLOB_b8a8f7109081c48777e8af8d8aff01e82caf7b15; PROCESS_LEDGER_BLOB_9e05c7ddef9eea6f2faabf7ae7f3952989d82e8e; ARCH_AUDIT_BLOB_3274785c3cb19e0cd72991523c80b5a4158a9758; QUEUE_BLOB_1dc2954fd3e1fd0974ed2b169b5d60ac437da897; HANDOFF_BLOB_371a9ac9164d300a835a1e655fec446ab4485a9f; POINTER_BLOB_9b6cc49fcec699789ffdbe0857593bf962cf0714; CHECKLIST_AUDIT_ID_CHK_AUDIT_2026_12_16_OW2_RUN6_C171_STAGE7_001; CHECKLIST_BLOB_4cec89ff9456f8ed349fcdafc0a40fa1dd65eae7; SIGNIN_REGISTER_BLOB_ab07cd32c8c7a24b74fe8f28a63d6820aa5283d9"
     run6_stage7_evidence: "DEFINITION_DERIVATION_STATIC_REVIEW_ONLY; EXTERNAL_SOURCE_OW2_SRC_080_SCOPED_TO_STUDIED_SYSTEMS; DYNAMIC_EXECUTION_NOT_RUN; INCREMENTAL_FAULT_DETECTION_NOT_ESTABLISHED; RUNTIME_OVERHEAD_NOT_MEASURED"
@@ -11307,14 +11308,14 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
 
 
   parallel_workstreams:
-    active_workstream_this_turn: "gameplay_telemetry"
+    active_workstream_this_turn: "video_ingestion"
     existing_chunking_ingestion:
       task: "TASK-OW2-VIDEO-INGEST-001"
       pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
-      status: "ACTIVE_DESIGN; STAGE9_STEP5_COMPLETE_WITH_OPEN_P0_P1"
+      status: "ACTIVE_DESIGN; STAGE9_STEP6_DESIGN_DECISION_COMPLETE_WITH_OPEN_P0_P1_AND_CROSS_LANGUAGE_CONFORMANCE"
       current_stage: 9
-      module_cycle: 188
-      next_action: "Stage 9 Step 6: define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access."
+      module_cycle: 189
+      next_action: "Inspect authoritative Stage 9 roadmap/task queue to identify the exact next bounded step; do not infer the assignment."
       changed_this_turn: false
       canonical_pipeline_changed: false
     gameplay_telemetry:
@@ -11398,8 +11399,8 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
 
   overwatch_research_state:
     run: 7
-    global_cycle: 189
-    module_cycle: 188
+    global_cycle: 190
+    module_cycle: 189
     turn: 1
     stage: 9
     objective: "Governance and state expansion for GitHub Overwatch video catalog, automated processing, gameplay annotation, and temporal analysis"
@@ -11836,49 +11837,77 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       state_reconciliation_required: false
       status: "GAMEPLAY_TELEMETRY_STAGE3_COMPLETE; TWO_EXTERNAL_CLAIMS_RECORDED; TWO_ADAPTATIONS_PROPOSED; PROCESS_NO_NEW_MEMORY_CHANGE"
 
+
     latest_turn:
       run: 7
-      global_cycle: 189
-      module_cycle: 188
+      global_cycle: 190
+      module_cycle: 189
       turn: "1"
       task: "TASK-OW2-VIDEO-INGEST-001"
-      stage: "9 of 9 — Step 5 adversarial crosswalk"
-      step: "Crosswalk Stage 8 P0/P1 findings against P0-01; no implementation"
-      report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md"
-      report_blob_sha: "39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f"
-      handoff_blob_sha: "c208ef68ff7351c1f129edc2d8ae4a94b40f71e3"
-      queue_blob_sha: "0b141b7d2b3f41dae163cbfd32448c30dd938291"
-      checklist_blob_sha: "140e842a6c37bddee87101aea22fb68a82eaf1dc"
-      pointer_registry_blob_sha: "62ef0a5dff4c01f55c7189fe454e39d561744005"
+      stage: "9 of 9 — Step 6 canonical ID preimage grammar and deterministic serialization decision"
+      step: "Define typed identity preimages and select OW2-CID-CBOR-1 based on RFC 8949 §4.2.1; design only"
+      report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP6-CANONICAL-ID-PREIMAGE-AND-CBOR-DECISION-2026-12-18.md"
+      report_blob_sha: "9d0e6d72fbe501c6590beec87574df5a3f2cab84"
+      formal_definitions_blob_sha: "214290720bdaefd62dd84892f29a74ce22887625"
+      source_register_blob_sha: "a73cf08698976b5a8ef6511037f012369e46e3a4"
+      knowledge_ledger_blob_sha: "82a6cdb3dc0c152149fbbabedaa153b083c81ebf"
+      adaptation_ledger_blob_sha: "01db4ad3ef669efb5df58c17a782cfef3a25ac71"
+      shared_agent_knowledge_blob_sha: "84980e119f32dbf21c7a3314ad9f0129b93d7aab"
+      process_improvement_ledger_blob_sha: "c4dfa443cb89732b2e718f63de4bd28cd41d7f38"
+      architecture_audit_blob_sha: "9fc149c0fb12451ad68f5619bcb01d9a2728789d"
+      pointer_registry_blob_sha: "c08ae9ea792861cbd2b90f6ff90784b554fc8264"
       blocker_register_blob_sha: "09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5"
-      knowledge_ledger_blob_sha: "d062f080c083bd8f1fb1fc51d16edc7d6d63a732"
-      shared_agent_knowledge_blob_sha: "c8aba16a6d7df6a696fcc8570f11f5d168a7f192"
-      architecture_audit_blob_sha: "5e6257af02c3bf0dc531033ad4b97d26b5f9ff8c"
-      process_improvement_ledger_blob_sha: "12ddbf64cbbec920c5b2fda080f93045f4f53914"
-      sign_in_register_blob_sha: "649dca7c52e506c8799ed88c48f47d695407ba7e"
-      sign_in_register_commit: "720bd1f302893d968f008d3447971c386eb9463a"
-      opening_sequence: "GOVERNANCE_FIRST; full current governance and required state docs read before sign-in; deviation recorded; no substantive work before sign-in"
-      evidence_class: "DERIVATION + STATIC_REPOSITORY_REVIEW + USER_REPORTED_SYNTHETIC_TRANSCRIPT"
-      new_external_claims: 0
-      new_derived_claims: 2
-      literature_full_text_reviews: 0
-      process_memory: "GK-015 APPENDED; exact blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192"
-      local_build_evidence:
-        build_id: "BUILD-006K"
-        encode_ffprobe: "USER_REPORTED_PASS"
-        pyav_decoded_frames: 20
-        decord_decoded_frames: 20
-        synthetic_clip: "320x180; 10 fps; 2 seconds; CFR"
-        max_timestamp_error_seconds: 0.00000004768371586
-        vfr_b_frames_equal_pts_chunk_ownership: "NOT_CHECKED"
-        label_accuracy: "NOT_CHECKED"
+      queue_blob_sha: "2b3abd6777014a7957c56a75584b8c847cb17d86"
+      handoff_blob_sha: "92750f548ba26abc968a36d96a9e350415a611c3"
+      checklist_blob_sha: "3e84f9101e52e96e3c6a0ab905a29d1e98aca168"
+      sign_in_register_blob_sha: "7560de762e96ad6e2cd32a9baf52046ef20b1a56"
+      sign_in_register_commit: "74678b5a84c31e103c7a3f39b4208a556d481a2b"
+      sign_in_row_id: "SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE190-TURN1-001"
+      sign_out_row_id: "SIGNOUT-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE190-TURN1-001"
+      catalog_blob_sha: "e246e4aea8e3b41ba9741242b45ac0f674df992e"
+      catalog_records: 112
+      catalog_max_id: "OWV-114"
+      video_discovery:
+        new_candidate_url: "https://www.youtube.com/watch?v=TItIIdehWh4"
+        new_candidate_id: "UNASSIGNED; next available if accepted OWV-115"
+        duplicate_url: "https://www.youtube.com/watch?v=yPAL2JPDplw"
+        duplicate_catalog_id: "OWV-093"
+        catalog_mutation: false
+      research_claims:
+        new_external_claims: 2
+        claim_ids: ["OW2-KNOW-047", "OW2-KNOW-048"]
+        source_ids: ["OW2-SRC-100", "OW2-SRC-101"]
+        adaptation_ids: ["ADAPT-OW2-041", "ADAPT-OW2-042"]
+        promoted: false
+        full_text_review: "PASS"
+        project_transfer: "NOT_TESTED"
+      identity_design:
+        profile: "OW2-CID-CBOR-1"
+        serialization: "RFC 8949 Section 4.2.1 Core Deterministic Encoding Requirements"
+        id_format: "sha256:<64 lowercase hexadecimal characters>"
+        reference_vector_bytes: 187
+        reference_vector_sha256: "b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c"
+        cross_language_vectors: "NOT_RUN"
+        encoder_implementation: "NOT_RUN"
+        production_ids_emitted: false
+      checklist_audit:
+        audit_id: "CHK-AUDIT-2026-12-18-OW2-RUN7-G190-M189-T1-STAGE9-STEP6-001"
+        structural_rows: 87
+        checked: 24
+        open: 63
+        duplicates: 0
+        orphans: 0
+        checked_parents_with_open_descendants: 0
+        result: "PASS_WITH_OPEN_WORK"
+      evidence_class: "EXTERNAL_FULL_TEXT + EXTERNAL_STANDARDS + DERIVATION + STATIC_REPOSITORY_REVIEW"
       safety:
         ow2_blk_006: "ACTIVE"
         rights: "UNKNOWN_DEFERRED"
         media_bytes: "NONE_ACQUIRED"
+        playback: "NOT_CHECKED"
         annotation_adjudication: "NOT_STARTED"
         tests_compile_ci_benchmark: "NOT_RUN"
         training: "NOT_STARTED"
         live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
-      next_bounded_action: "Stage 9 Step 6: define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access."
-      status: "STAGE9_STEP5_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; TWO_DERIVED_CLAIMS_UNPROMOTED; NO_IMPLEMENTATION; NOT_TESTED; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+      next_bounded_action: "Inspect the authoritative Stage 9 roadmap and task queue to identify the exact next step; do not infer or assign it from the step number alone."
+      status: "STAGE9_STEP6_DESIGN_DECISION_COMPLETE_WITH_OPEN_CONFORMANCE_AND_P0_P1; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; NO_IMPLEMENTATION; NOT_TESTED; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
