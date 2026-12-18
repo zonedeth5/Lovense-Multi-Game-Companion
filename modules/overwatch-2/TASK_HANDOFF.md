@@ -2885,3 +2885,17 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Checklist:** execution record and recursive structural audit appended; no acceptance checkbox changed.
 - **Safety/change control:** Stage 7 v0.1 preserved; no P0-03/P0-01/P0-04, code, tests, compile, CI, benchmark, platform probe, media, fork, vote, merge, canonical pipeline change, live game/provider/account/network, bridge, device, or actuation. Rights UNKNOWN / DEFERRED; 50 GB planning ceiling only.
 - **Next:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — define P0-03 typed nullable-measurement semantics only.
+
+
+## Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — Stage 9 Step 3: P0-03 typed nullable-measurement semantics
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO); SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-T3-001; sign-in/read-receipt register blob 8bf5fb04f4b7e75e2e576c13802be5b174cf6f54.
+- **Turn-open receipt:** Constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617 §§2–4,12–14; Atomic Read Map blob 396e6f9b7ff7964eac54d8db387843f285ed03ca; complete Shared Agent Knowledge blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01; module governance v1.0 blob 3644d8a5780838f58139512d09662043c1ee7ff8; Agent Instructions blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7. Repository reads preceded sign-in append; sequence deviation recorded in the sign-in row.
+- **Blocker preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry updated for P0-03. PROCEED_WITH_LIMITS for static semantics only. OW2-BLK-006 remains ACTIVE and constrains media bytes, rights, annotation truth, training, empirical transfer, production and live use; other blockers unrelated. No blocker status changed.
+- **Outcome:** Proposed a typed per-metric VALUE/UNAVAILABLE union; closed reason vocabulary; origin/unit/provenance rules; paired-rational semantics; zero-denominator/dependency/partial-coverage handling; detached telemetry availability map demoted to derived reporting only; 22 synthetic acceptance/rejection cases specified.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md; blob 1083ca0d82c73aec6dd11c8269a4bcd038c239a3.
+- **Knowledge:** OW2-KNOW-038 appended to ledgers/KNOWLEDGE_APPLICATION_LEDGER.md; blob 17a08eace71ceacf4c0f2a39f7f0176f19b4da31; DERIVATION + STATIC_REPOSITORY_REVIEW; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP3 appended to docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md; blob 16ba47edd7e0640093735869f1d31244905fcc36. No new runtime hop; manifest size, serialization, validator, aggregation, and resource overhead NOT_MEASURED.
+- **Evidence:** Static repository review + derivation. No code, schema validator, tests, compile, CI, benchmark, platform probe, media bytes, fork, vote, merge, or canonical pipeline change.
+- **Safety/change control:** Stage 7 v0.1 preserved unchanged; P0-01 and P0-04 not started; OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; 50 GB remains a planning ceiling only.
+- **Next:** Run 7 / Global Cycle 186 / Overwatch Module Cycle 185 / Turn 1 — synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only; preserve unresolved ID grammar and P0-04 platform dependencies; no implementation or media access.
