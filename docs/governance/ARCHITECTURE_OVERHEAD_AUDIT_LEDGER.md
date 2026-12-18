@@ -2270,3 +2270,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** USER_DIRECTED_GOVERNANCE_UPDATE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; NO_MEASURED_EFFICIENCY_GAIN.
 - **Evidence:** USER_DECISION + STATIC_REPOSITORY_REVIEW. Module governance v1.1, Atomic Read Map, Shared Agent Knowledge, process ledger, task queue and root footer were fetched before the write sequence; successor artifacts require exact readback.
 - **Next measurement:** Record actual read/update latency and footer consistency over subsequent turns; compare claim quality and unsupported-slot frequency without relaxing evidence gates.
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP4-P0-01
+
+- **Scope:** Static end-to-end architecture review of P0-01 normative manifest/validator requirements for chunking and downstream label lineage.
+- **Pipeline boundary:** source registry → immutable source revision (when authorized) → timestamp map → segment/ordinal ownership → chunk plan/ownership → job/attempt/worker observations → validation/publication → separate annotation sidecar → downstream grouped evaluator.
+- **Static finding:** Splitting the logical record into immutable revision types reduces accidental cross-layer mutation and makes frame ownership, metric availability, worker attempts, publication state, and semantic labels independently auditable. This is a design property, not measured reliability improvement.
+- **Architecture cost:** Additional typed envelopes and cross-record references increase manifest size, validator phases, and lookup/lineage joins. No new runtime worker/service/queue/API hop is required by the schema proposal. Manifest bytes, serialization cost, validator CPU, reference cardinality, storage amplification, and processing throughput remain NOT_MEASURED.
+- **Correctness risks:** decoder output ordering may differ across toolchains; ID grammar is unresolved; partial maps may be mistaken for complete; annotation sidecars may cross source/map revisions; context overlap may be double-counted; valid zero may be confused with unavailable; metadata text may be mislabeled as observed gameplay.
+- **Disposition:** P0-01 DESIGN DRAFTED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW + USER_REPORTED small CFR synthetic transcript. No direct execution by this worker.
+- **Next measurement:** P0-01 synthetic conformance tests after schema freeze; then P0-04 target-filesystem fault injection and matched throughput/storage experiments only after separate authorization and platform selection.
