@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 84 (4 additions in cycle 27).
+- Verified individual video URLs in this seed: 87 (3 additions in cycle 28).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -549,3 +549,18 @@ Curation notes:
 - OWV-084 is a Juno-focused upload by TQQ999. Indexed YouTube metadata shows substantial channel reach and engagement; view and like counts are time-sensitive snapshots, not a quality guarantee.
 - All four are individual 2026 YouTube videos. Full playback review, exact match context, frame annotation, gameplay event timestamps, and patch applicability remain NOT_CHECKED.
 - The 2026 filter and healer-only admission rule remain in force. Chapter markers, if later found, must not be treated as in-game event timestamps.
+
+
+## AL. 2026 ranked Mercy and Ana support VOD reviews — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-086 | Secrets of a Rank 1 Mercy: How Gold Mercys Actually Reach Platinum | LIVE Overwatch Gameplay Review | RightClick | 2026-02-10 | https://www.youtube.com/watch?v=aQ1ULKMcPWk | 2026 upload; support/healer; Mercy; Gold live VOD review; reviewer self-described Rank 1/Top 500 support; nearly two-hour coaching; positioning; rotations; ultimate timing; awareness | Reddit creator post links the full YouTube VOD and describes live review with player, extensive pauses, and reviewer credentials; direct YouTube metadata not independently fetched; full playback NOT_CHECKED |
+| OWV-087 | Awareness & Decision-Making | Diamond Mercy VOD Review - Overwatch 2 | TheLatino | 2026-01-20 | https://www.youtube.com/watch?v=pa3HPwNmv4E | 2026 upload; support/healer; Mercy; Diamond VOD review; awareness; positioning; beam usage; decision-making; small optimizations | YouTube metadata and description observed; 885 views and 33 likes at indexed capture; full playback NOT_CHECKED |
+| OWV-088 | VOD REVIEWING A GOLD PC ANA THAT HAS MOIRA POSITIONING IN OVERWATCH! | aNotSoSpecialNaz - OW | 2026-07-27 | https://www.youtube.com/watch?v=TUZx_EFF-2A | 2026 upload; support/healer; Ana; Gold PC VOD review; Moira positioning comparison; cooldown management; healing priorities; Nano usage; decision-making | YouTube metadata and description observed; 112 views and 4 likes at indexed capture; creator channel indexed at approximately 1,000 followers; full playback NOT_CHECKED |
+
+Curation notes:
+- OWV-086 is a long-form live Mercy review of a Gold player. The creator's Reddit post says the review is conducted live with the player, pauses frequently, and covers positioning, rotations, ultimate timing, and awareness. The reviewer describes a peak Rank 1 / Top 500 support background. These credentials are self-reported; independent rank verification was not performed.
+- OWV-087 is an explicit Diamond Mercy VOD review with awareness, positioning, beam usage, and decision-making named in the description. This adds a distinct creator/source to the Mercy review collection.
+- OWV-088 is an explicit Gold PC Ana VOD review. Its description identifies cooldown management, healing priorities, Nano usage, and decision-making as review topics. The title references Moira positioning but the reviewed hero is Ana; do not classify it as a Moira gameplay review.
+- All three are individual 2026 YouTube videos. Full playback, match context, frame annotation, gameplay event timestamps, and patch applicability remain NOT_CHECKED. Engagement metrics are indexed snapshots, not quality guarantees.
