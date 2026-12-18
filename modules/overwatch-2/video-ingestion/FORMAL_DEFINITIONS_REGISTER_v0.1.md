@@ -442,3 +442,77 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Empirical validation on Overwatch media:** NOT_CHECKED.
 - **Rights/media acquisition:** NOT_CHECKED; no media acquired.
 - **Change policy:** Additive only; prior definitions and amendments remain unchanged.
+
+
+## 13. Additive amendment A4 — arXiv-derived semantic chunking and keyframe-parallel decode — 2026-12-18
+
+**Scope:** Two new external research claims and bounded adaptations. The prior A3 claims (TRACE evidence coverage and TimeLoc execution microchunking) are preserved unchanged. This amendment does not alter canonical frame ownership, timestamp interpretation, rights gates, or the selected decoder.
+
+### ARXIV-CLAIM-003 — Reusable semantic temporal chunks can serve multiple downstream tasks
+
+- **Type:** PAPER CLAIM / SYSTEM ADAPTATION.
+- **Paper:** Etienne Casanova, Sevan Brodjian, and Pietro Perona, *Training-Free Temporal Abstraction for General Video Understanding*, arXiv:2608.27929 (2026-08-28), https://arxiv.org/abs/2608.27929.
+- **Paper method:** STITCH embeds short adjacent video windows with a frozen video-text encoder, L2-normalizes the embeddings, detects change points in the embedding trajectory using cosine-kernel change-point detection, and reuses the resulting query-independent chunks for event-boundary detection, text-based moment retrieval, and frame selection. The paper reports 0.5–2 second windows depending on task, typically four sampled frames per window, and beta(T) = 2 Var(s) log(T), where s is successive-window cosine similarity. Short chunks may be merged when local semantic consistency improves without exceeding a maximum duration.
+- **Reported results:** 83.9 average F1 on Kinetics-GEBD and 44.8 on TAPOS. In an eight-frame VLM selection setting, the paper reports gains over uniform sampling of +8.5 on MLVU, +2.8 on LongVideoBench, and +3.0 on VideoMME. These are paper-reported results on non-Overwatch benchmarks.
+- **Limitations reported by the paper:** Frozen embeddings can miss subtle transitions; nuisance motion can cause over-segmentation; one temporal scale cannot capture all levels of event structure. The method is less competitive on fine procedural sub-action boundaries than on broader event boundaries.
+- **System adaptation:** Evaluate a semantic-boundary sidecar over the existing timestamp map. Its proposals may guide Moira/Kiriko event review, retrieval, and later frame selection. Semantic chunks are analysis annotations only; they must not replace the authoritative timestamp map, primary ordinal ownership, or exact-coverage accounting. They may overlap or nest and therefore do not create new frame owners.
+- **Overwatch constraint:** A semantic change is not automatically a teamfight boundary, heal, cooldown, elimination, ultimate, or causal transition. Sub-second gameplay events may be blurred by the paper's usual window lengths. Window duration, sampled frames per window, penalty, and minimum/maximum segment length remain experimental parameters.
+- **Candidate mathematics:** For contiguous sampled windows W_k, encode normalized embeddings z_k and compute s_k = z_k^T z_(k+1). A candidate partition P minimizes the sum of within-segment cosine-kernel costs C_cos(Z_I) plus beta(T) times the number of segments, subject to declared minimum segment length and maximum duration. beta(T) = 2 Var(s) log(T) is a paper-reproduction setting, not a tuned Overwatch constant. Map every proposed boundary back through the immutable timestamp-map revision and retain a support interval reflecting the source windows; do not convert a window-level change point into a falsely precise event timestamp.
+- **Evaluation:** Compare fixed windows, STITCH-style semantic boundaries, and no semantic segmentation on the same authorized videos, decoder/toolchain, frame budget, and annotation rubric. Measure one-to-one boundary precision/recall/F1 at predeclared tolerance epsilon; per-class recall for independently annotated support events; fragmentation rate; useful annotated media seconds per processing wall-second; and boundary-support interval width. Stratify by hero, rank, map, patch, mode, match format, and source type. Split by video/replay identity, not adjacent windows, to prevent leakage.
+- **Falsifier:** The semantic sidecar fails to improve predeclared boundary/event recall or useful review yield over fixed windows, or its apparent gain is offset by unacceptable fragmentation, interval width, or missed short-duration support events.
+- **Status:** HYPOTHESIS / NOT TESTED for Overwatch. Paper results are EXTERNAL evidence only.
+- **Dependencies:** DEF-MAP-001; DEF-CHUNK-001; DEF-EVENT-001; DEF-TIME-002; INV-OWN-001; INV-TIME-001; INV-EPI-001; PAT-SEG-001.
+
+### ARXIV-CLAIM-004 — Keyframe-aligned parallel decoding and producer/consumer overlap can reduce loading latency
+
+- **Type:** PAPER CLAIM / SYSTEM ADAPTATION.
+- **Paper:** Benjamin Schneider, Dongfu Jiang, Chao Du, Tianyu Pang, and Wenhu Chen, *QuickVideo: Real-Time Long Video Understanding with System Algorithm Co-Design*, arXiv:2505.16175v2 (2025-05-31), https://arxiv.org/abs/2505.16175.
+- **Paper method:** QuickCodec partitions a compressed video stream into approximately equal intervals beginning and ending at keyframes, decodes those intervals concurrently, and writes selected frames into shared output storage. The combined system overlaps CPU decoding with grouped GPU prefill; it schedules more keyframe-aligned intervals than workers and prioritizes earlier intervals so the consumer can start before the entire video is decoded. The paper notes that inter-frame dependencies make arbitrary-frame parallel decoding unsuitable.
+- **Reported results:** The paper reports 2–3x loading speed over compared libraries for its tested hour-long H.264 1080p source sampled at 1 FPS with resizing. Its 30-minute VideoLLM inference example falls from 69.7 to 20.0 seconds with combined decoding/prefill overlap. These results depend on its codec, hardware, sampling, model, and workload and are not Overwatch ingestion performance estimates.
+- **Important non-adoption:** QuickVideo estimates frame index by normalizing PTS over the minimum/maximum PTS range. Do not adopt this as our canonical frame identity. It may misrepresent VFR streams, discontinuities, repeated PTS, or incomplete timestamp maps. Our source PTS/rational-timebase map and ordinal assignment remain authoritative.
+- **System adaptation:** Benchmark keyframe-aligned decode shards below the existing timestamp map. A worker may seek to a preceding keyframe and decode forward; each output must then be assigned by the authoritative map to exactly one eligible ordinal or explicitly quarantined. Pre-roll frames are measured as decode overhead and do not gain primary ownership. A shard boundary must not split an equal-PTS group; adjust to a valid group boundary when required.
+- **Producer/consumer adaptation:** Evaluate bounded frame batches from decode workers into downstream validation, resizing, feature extraction, or annotation preparation. Use a bounded queue and record backpressure; do not introduce a GPU/VLM prefill stage unless a later objective requires it.
+- **Candidate timing model:** Let T_dec and T_cons be total decode and consumer work; let t_dec,first be time to the first consumable batch, t_cons,last the time for the final consumer batch, and Delta setup/scheduling overhead. The sequential baseline is T_seq = T_dec + T_cons. The paper's overlap model is T_pipe = max(T_dec + t_cons,last, T_cons + t_dec,first + Delta). Actual measured wall time remains authoritative. Define speedup = T_seq / T_pipe only when both are positive and available; define overlap_saved = T_seq - T_pipe and retain negative values when overhead makes overlap slower.
+- **Load-balance diagnostics:** For c workers with shard decode times d_j, record max_j(d_j), mean_j(d_j), and imbalance ratio max_j(d_j) / mean_j(d_j) when the mean is positive. Also record shard count, worker count, keyframe interval distribution, pre-roll frames, seeks per worker, queue wait, worker idle time, peak resident memory, bytes read, eligible/quarantined frames, and media-seconds per wall-second.
+- **Evaluation:** Compare serial reference decoding, Decord batched retrieval, and a keyframe-sharded candidate under the same authorized source bytes, decode settings, frame sampling, hardware, and resource cap. Keep PyAV as the timestamp/order reference. First run synthetic cases for keyframe boundaries, B-frame presentation ordering, repeated PTS, VFR, discontinuities, empty intervals, worker failure, and retry. Then run authorized real-video comparisons. Require exact ordinal coverage, no duplicate primary owners, deterministic mapping, and timestamp/content checks before evaluating speed.
+- **Falsifier:** Sharding fails to improve end-to-end throughput under fixed resource limits, or any gain introduces missing/duplicated eligible frames, presentation-order changes, timestamp-map disagreement, unbounded queue growth, or unacceptable memory use.
+- **Status:** HYPOTHESIS / NOT TESTED for Overwatch. Paper results are EXTERNAL evidence only.
+- **Dependencies:** DEF-TIME-001; DEF-FRAME-001; DEF-MAP-001; DEF-CHUNK-001; INV-OWN-001; INV-GROUP-001; INV-MAP-001; INV-TIME-001; INV-CTX-001.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-SEM-001 | semantic_embedding | normalized fixed-dimensional vector or UNAVAILABLE | Window representation; encoder revision required | PROPOSED |
+| VAR-SEM-002 | semantic_similarity | real value in [-1,1] or UNAVAILABLE | Adjacent-window cosine similarity | PROPOSED |
+| VAR-SEM-003 | semantic_boundary_support | bounded timestamp-map interval | Support for a proposed boundary; not an exact event time | PROPOSED |
+| VAR-SEM-004 | semantic_partition_revision | immutable identifier | Encoder, sampling, CPD, penalty, and post-processing configuration | PROPOSED |
+| VAR-DECODE-001 | decode_shard_id | stable per-run identifier | Keyframe-aligned decode task | PROPOSED |
+| VAR-DECODE-002 | decode_preroll_frames | nonnegative integer | Frames decoded before the shard's primary interval | PROPOSED |
+| VAR-DECODE-003 | decode_worker_count | positive integer | Concurrent decode workers | PROPOSED |
+| VAR-DECODE-004 | decode_shard_count | positive integer | Scheduled keyframe-aligned intervals | PROPOSED |
+| VAR-DECODE-005 | consumer_queue_wait | nonnegative duration or UNAVAILABLE | Batch wait for downstream consumption | PROPOSED |
+| VAR-DECODE-006 | pipeline_startup_latency | nonnegative duration or UNAVAILABLE | Time until first consumable batch | PROPOSED |
+| VAR-DECODE-007 | pipeline_drain_latency | nonnegative duration or UNAVAILABLE | Final completion after last producer output | PROPOSED |
+| VAR-DECODE-008 | decode_load_imbalance | nonnegative ratio or UNAVAILABLE | Maximum shard time divided by mean shard time | PROPOSED |
+
+### Source register amendment
+
+| Source ID | Artifact | Role |
+|---|---|---|
+| SRC-ARXIV-003 | Casanova et al., *Training-Free Temporal Abstraction for General Video Understanding*, arXiv:2608.27929, https://arxiv.org/abs/2608.27929 | Reusable semantic change-point chunks for event boundaries, retrieval, and frame selection; external claim, not Overwatch validation |
+| SRC-ARXIV-004 | Schneider et al., *QuickVideo*, arXiv:2505.16175v2, https://arxiv.org/abs/2505.16175 | Keyframe-aligned parallel decoding and overlapped producer/consumer processing; external claim, not our decoder benchmark |
+
+### Amendment status
+
+- **Claim count:** 2 new arXiv claims.
+- **Canonical definitions/invariants changed:** NO.
+- **Pipeline implementation or configuration changed:** NO.
+- **Decoder selected or replaced:** NO.
+- **Semantic model selected or trained:** NO.
+- **Synthetic tests:** NOT_RUN.
+- **Authorized real-video benchmark:** NOT_RUN.
+- **Empirical Overwatch validity:** NOT_ESTABLISHED.
+- **Rights/media acquisition:** Unchanged; no media acquired.
+- **Promotion gate:** Reproduce method details where feasible; test synthetic boundary/ordering/ownership cases; benchmark against fixed-window and serial/Decord/PyAV baselines on the same authorized corpus; preserve raw per-video results and uncertainty; adversarial review before canonical change.
+- **Change policy:** Additive only; previous definitions and amendments A1–A3 remain unchanged.
