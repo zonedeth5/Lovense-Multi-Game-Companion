@@ -652,3 +652,16 @@ Curation notes:
 - OWV-107 is a current-year hero-specific instructional guide. Its indexed description provides a useful chapter/topic map, but chapter markers are video-navigation markers, not in-match event timestamps.
 - OWV-108 adds Moira gameplay with creator narration and explicit 6v6 context. Keep it stratified separately from 5v5 matches; do not combine format-specific observations without a declared format variable. The creator's self-reported rank is not a verified match-rank label.
 - All three are individual video URLs. Full playback, match/rank verification, frame annotation, gameplay event timestamp extraction, and patch applicability review remain NOT_CHECKED. No media was downloaded and no rights clearance is inferred.
+
+
+## AR. 2026 Diamond 1 Kiriko VOD review — healer-weighted continuation — 2026-12-18
+
+| ID | Title | Creator/source | Published / linked | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-109 | D1 Kiriko VOD review (exact YouTube title and creator not independently confirmed) | Community reviewer linked from r/OverwatchUniversity | 2026-05-29 (completed-review link date) | https://www.youtube.com/watch?v=GBhymAt791M | 2026 upload/link; support/healer; Kiriko; Diamond 1; VOD review; ultimate timing; ability usage; decision-making; rank-comparison candidate | A May 29, 2026 comment in a D1 Kiriko VOD-review thread links this individual YouTube video. The recipient thanks the reviewer and specifically notes the insight on ultimate timing. The exact YouTube title, channel, publication date, match map, and full review contents are not independently verified; full playback NOT_CHECKED. |
+
+Curation notes:
+- OWV-109 adds a Diamond 1 Kiriko review link to the rank-stratified collection. The D1 designation is supported by the community thread title, not independently verified match metadata.
+- The thread response identifies ultimate timing as a useful coaching takeaway, but that single response is not a complete review summary and does not establish coaching quality.
+- The May 29 date is the community comment/link date, not a verified YouTube publication date.
+- Full playback, match context, frame annotation, gameplay event timestamp extraction, and patch applicability remain NOT_CHECKED. No media was downloaded and no rights clearance is inferred.
