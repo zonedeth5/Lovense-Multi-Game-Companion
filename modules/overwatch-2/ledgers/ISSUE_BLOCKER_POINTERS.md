@@ -1154,3 +1154,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Blockers:** OW2-BLK-001 RESOLVED; OW2-BLK-002 EVIDENCE_PENDING but not relevant to static derivation; OW2-BLK-003 RESOLVED; OW2-BLK-004 EVIDENCE_PENDING but not relevant; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED and not relevant; OW2-BLK-006 ACTIVE and constrains rights-dependent media, annotation truth, real-data evaluation, training, transfer, production and live use. No blocker status changed.
 - **Decision:** PROCEED_WITH_LIMITS for full-text literature review and mathematical/static derivation only. HOLD media access, real annotation, training, backtesting, production/live activity.
 - **Boundary:** Existing TASK-OW2-VIDEO-INGEST-001 owns source/chunk/decode/timestamp/queue/storage. Gameplay telemetry consumes immutable references. Keep 2026 uploads, healer overrepresentation, Moira/Kiriko priority, max two claims.
+
+
+### Stage 9 Step 6 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6. Branch community-development. Preflight opening HEAD after sign-in: 762f24ed95a214b08611ab6224e0a59250fde964.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry opening blob 7ca19b75f6baf1c14d9d508316f4be522213b125.
+- **Scope:** Static canonical ID preimage grammar and deterministic serialization decision; two full-text long-video sampling papers; metadata-only video discovery. No media bytes, implementation, tests, benchmark, platform durability decision or canonical pipeline change.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to this documentation-only task.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT to ID grammar.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to ID grammar.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT to this task.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to static ID design; no test execution authorized or claimed.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; does not block repository-only design or literature intake, but continues to HOLD media-byte acquisition, rights-dependent processing, annotation truth, real-data training/transfer, production and live use.
+- **OW2-BLK-007:** RESOLVED for its exact F7 source/test scope; NOT_RELEVANT to this task.
+- **Current blocker register:** 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5. No blocker status changed.
+- **Decision:** PROCEED_WITH_LIMITS for static design, full-text research and metadata-only discovery. HOLD implementation, cross-language conformance tests, media bytes, rights-dependent work, training and live use.
+- **Reviewed before substantive work:** YES. No blocker closure or permission expansion.
