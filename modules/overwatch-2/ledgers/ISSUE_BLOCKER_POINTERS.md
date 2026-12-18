@@ -1062,3 +1062,13 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for comparing design alternatives and drafting a non-binding candidate contract only. HOLD media processing, implementation, runtime tests, external source access, and claims of platform compatibility.
 - **Reviewed revisions:** constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Shared Agent Knowledge blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01; Atomic Read Map blob 396e6f9b7ff7964eac54d8db387843f285ed03ca; module governance blob 3644d8a5780838f58139512e09662043c1ee7ff8; agent instructions blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7; algorithm blob 417f0fb5ac75d02576d8dfb17ad5d1f622f9ec09; Stage 5 review blob 2abb3a90546af763abfc4895694c8b8413178309; blocker register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; prior handoff blob b1d2bf1160a7bc150f3312e78abcb493008bc758.
 - **Next boundary:** Stage 7 may produce an isolated, versioned design artifact and machine-readable schema; it must preserve platform gates and remain non-operational. Re-run preflight before any implementation/testing scope.
+
+
+### Stage 9 Step 2 blocker preflight — TASK-OW2-VIDEO-INGEST-001 / P0-02
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1; opening branch head observed before this preflight: cb17aced1695dac13dc760663fabdd3b63207369.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; exact task pointer already registered; no new issue ID introduced.
+- **Current blocker snapshot:** OW2-BLK-001 RESOLVED / unrelated; BLK-002 EVIDENCE_PENDING—PERFORMANCE_EVIDENCE_ONLY / unrelated; BLK-003 RESOLVED / unrelated; BLK-004 EVIDENCE_PENDING / unrelated; BLK-005 NOT_RUN_OR_NOT_RECORDED / unrelated; BLK-006 ACTIVE / EXTERNAL_EVIDENCE_GATE, constraining media-byte acquisition, rights/authority, annotation truth, training, empirical transfer, production and live use; BLK-007 RESOLVED for its exact F7 scope / unrelated.
+- **Reviewed:** current task pointer, Stage 8 P0 finding, Stage 9 Step 1 dependency report, v0.1 charter, Stage 4 algorithm and Stage 7 candidate contract. P0-02 is a static semantic definition and does not require media bytes or runtime access.
+- **Decision:** PROCEED_WITH_LIMITS for P0-02 ordinal ownership semantics only. HOLD implementation, media acquisition, tests against real media, platform claims, P0-03, P0-01, and P0-04.
+- **Status effect:** No blocker status changed; no approval expanded; no acceptance checkbox closed.
