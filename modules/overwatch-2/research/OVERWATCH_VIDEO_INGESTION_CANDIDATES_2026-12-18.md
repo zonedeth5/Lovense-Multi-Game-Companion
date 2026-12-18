@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 44 (1 addition in cycle 10).
+- Verified individual video URLs in this seed: 45 (1 addition in cycle 11).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -292,3 +292,16 @@ Curation notes:
 - This is a direct OW2-era support-coaching source and complements the existing Ana/Kiriko material with a mobility-based support perspective.
 - The chapter labels support classification for push/peel and speed decisions, but they do not establish exact in-match event times.
 - Full playback review, gameplay timestamp extraction, frame-level annotation, and current-patch validation remain NOT_CHECKED.
+
+
+## V. Nano Blade coordination and execution candidate — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-045 | How to NANO-BLADE like an OWL PRO... | Danteh Overwatch | 2021-08-14 | https://www.youtube.com/watch?v=O1kTN6InrHc | Genji; Ana; Nano Boost; Dragonblade; professional-level coordination; ultimate planning; historical Overwatch 1 context | YouTube title, creator, publication date, channel identity and description observed; full video review NOT_CHECKED |
+
+Curation notes:
+- This is a directly identified individual video by Danteh, published in 2021 and framed around executing Nano Blade at OWL-pro level.
+- Retain it as historical Overwatch 1 material. It may support study of communication, setup, initiation coordination, and ultimate sequencing, but its hero balance, ability behavior, and competitive environment must not be treated as current OW2 guidance.
+- No chapter timestamps were returned in the inspected metadata. Do not invent gameplay timestamps or infer exact activation order from the title.
+- Full playback review, frame-level annotation, gameplay timestamp extraction, and current-patch validation remain NOT_CHECKED.
