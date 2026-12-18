@@ -2258,3 +2258,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static risks:** Cross-layer duplication if telemetry copies chunk/decoder fields; clock mismatch if PTS/timebase identity is omitted; leakage if train/test grouping ignores creator/video/match families; false confidence if event confidence and timestamp uncertainty are collapsed; unsupported transfer if Overwatch-specific labels are inferred from generic esports literature.
 - **Disposition:** SEPARATE_WORKSTREAM_REGISTERED; NO_CANONICAL_ARCHITECTURE_CHANGE; NO_NEW_RUNTIME_HOP; NO_MEASURED_OVERHEAD.
 - **Next bounded action:** Stage 2 full-text review of at most two high-signal ingestion/gameplay papers; record methods, datasets, baselines, limitations and no more than two claims.
+
+
+### ARCH-AUDIT-2026-12-18-OW2-GOVERNANCE-FOOTER-CLAIM-RULES
+
+- **Scope:** MOD-OW2 turn-open governance and evidence-ledger workflow.
+- **Static finding:** Reading the full governance and shared-memory documents each turn increases document-ingestion overhead relative to section-only retrieval, but reduces reliance on cached or stale rules. A two-claim target increases source-review and ledger-write work; a hard maximum of two and explicit shortfall records bound that overhead.
+- **Architecture boundary:** No runtime worker, service, queue, API, middleware hop, or video-pipeline change is introduced. This is a governance/read/write protocol only.
+- **Measured overhead:** Full-read latency, token/compute use, claim-review time, ledger write latency, footer update time, and error-rate change NOT_MEASURED.
+- **Risks:** Larger context cost; pressure to lower claim quality; stale counters if turn increments are guessed; accidental conflict with the global one-claim rule. The MOD-OW2-only override and shortfall rule address scope/quality but do not prove reduced error.
+- **Disposition:** USER_DIRECTED_GOVERNANCE_UPDATE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; NO_MEASURED_EFFICIENCY_GAIN.
+- **Evidence:** USER_DECISION + STATIC_REPOSITORY_REVIEW. Module governance v1.1, Atomic Read Map, Shared Agent Knowledge, process ledger, task queue and root footer were fetched before the write sequence; successor artifacts require exact readback.
+- **Next measurement:** Record actual read/update latency and footer consistency over subsequent turns; compare claim quality and unsupported-slot frequency without relaxing evidence gates.
