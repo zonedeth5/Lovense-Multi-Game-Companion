@@ -2245,3 +2245,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_CANONICAL_PIPELINE_CHANGE; P0-03 semantic proposal only; v0.1 unchanged; not implemented, tested, benchmarked, or promoted.
 - **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW; Stage 9 Step 3 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md; Stage 7 schema blob eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c; Stage 8 review blob 590528f26b64850c20a37ef31d119dd7d447067d.
 - **Next bounded action:** Synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only; do not implement or access media.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-TELEMETRY-STAGE1
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 186 / Overwatch Module Cycle 185 / Turn 2.
+- **Scope:** Static architecture boundary audit for newly registered TASK-OW2-GAMEPLAY-TELEMETRY-001; no implementation or source acquisition.
+- **Candidate flow:** Existing source/video registry and ingestion-owned immutable source revisions → ingestion-owned timestamp-map/frame references → separate gameplay annotation records → versioned feature/model adapter → grouped offline evaluator. This is a proposed separation, not an implemented runtime flow.
+- **Ownership:** Video ingestion retains discovery, source identity, chunk ownership, decoding, timestamp-map generation, worker queues/leases/retries, storage, and resource measurements. Gameplay telemetry consumes references and owns hero/event/actor/target/annotation state, confidence, timestamp uncertainty, support-response labels, outcomes, and downstream model evaluation.
+- **Architecture change:** No new runtime hop, dependency, API, data copy, or canonical pipeline mutation created. Task/pointer/checklist documentation only.
+- **Measured:** No runtime, serialization, storage, memory, latency, throughput, annotation, or model measurements were taken. All overhead quantities remain NOT_MEASURED.
+- **Static risks:** Cross-layer duplication if telemetry copies chunk/decoder fields; clock mismatch if PTS/timebase identity is omitted; leakage if train/test grouping ignores creator/video/match families; false confidence if event confidence and timestamp uncertainty are collapsed; unsupported transfer if Overwatch-specific labels are inferred from generic esports literature.
+- **Disposition:** SEPARATE_WORKSTREAM_REGISTERED; NO_CANONICAL_ARCHITECTURE_CHANGE; NO_NEW_RUNTIME_HOP; NO_MEASURED_OVERHEAD.
+- **Next bounded action:** Stage 2 full-text review of at most two high-signal ingestion/gameplay papers; record methods, datasets, baselines, limitations and no more than two claims.
