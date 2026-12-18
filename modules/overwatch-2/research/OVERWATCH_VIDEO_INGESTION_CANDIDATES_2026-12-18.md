@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 49 (2 additions in cycle 13).
+- Verified individual video URLs in this seed: 51 (2 additions in cycle 14).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -334,3 +334,17 @@ Curation notes:
 - The chapter timestamps are map boundaries, not verified Genji blade activations or teamfight event timestamps.
 - These are professional player-POV match recordings, not coaching tutorials. Treat them as candidate source footage for later manual review.
 - Both are OW2-era 2024 sources; exact patch applicability to any present-day build remains NOT_CHECKED. Full playback review, frame-level annotation, and event timestamp extraction remain NOT_CHECKED.
+
+
+## Y. Kiriko coaching and Kitsune Rush fundamentals candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-050 | Masters Kiriko Coaching (S12 Strategy) | Spilo Coaching | 2024-10-06 | https://www.youtube.com/watch?v=ektu3H7svlc | Kiriko; Overwatch 2; Masters coaching; replay review; live coaching; season 12 strategy; support decision-making | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-051 | Kiriko Guide — The Best Comprehensive Guide To KIRIKO in Overwatch 2 | Paz | 2023-03-09 | https://www.youtube.com/watch?v=X4dPTLjBCpE | Kiriko; Overwatch 2; Kitsune Rush; Protection Suzu; Swift Step; positioning; synergies; win conditions; historical OW2 guide | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-050 indexed sections: Discussion 0:00; Replay Review 19:50; Live Coaching 42:00. The metadata identifies Masters Kiriko coaching and Season 12 strategy. These are chapter labels, not in-game event timestamps.
+- OWV-051 has explicit chapter markers for Kitsune Rush (10:56), win conditions (13:08), positioning (16:44), and synergies (17:36), as well as Swift Step and Protection Suzu sections. The description explicitly identifies the video as an Overwatch 2 Kiriko guide.
+- OWV-051 is a 2023 guide and therefore historical. Its conceptual coverage can guide later review, but ability values, cooldowns, and balance assumptions must not be carried forward without patch validation.
+- Neither source has undergone full playback review, frame-level annotation, gameplay event timestamp extraction, or current-patch validation.
