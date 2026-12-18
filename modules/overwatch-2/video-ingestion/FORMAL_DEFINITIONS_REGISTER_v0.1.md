@@ -626,3 +626,61 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **P0-04 platform durability:** unchanged and separate.
 - **Canonical pipeline implementation/configuration:** unchanged.
 - **Change policy:** Additive only; all prior definitions and amendments preserved.
+
+
+## 15. Additive amendment A6 — P0-01 normative schema and validator contract draft — 2026-12-18
+
+**Scope:** TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7. This amendment records a draft machine-readable schema and semantic-validator contract. It does not make the candidate schema canonical, implement a validator, certify cross-language IDs, select a publication platform, or change media/rights gates. Amendments A1–A5 remain unchanged.
+
+### DEF-SCHEMA-001 — Candidate manifest schema profile
+
+- **Type:** DEFINITION.
+- **Statement:** Candidate schema profile `org.lovense.ow2.video-ingest / 0.2.0` is represented by `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json`.
+- **Record types:** SourceReference, TimestampMapRevision, ChunkPlanRevision, ChunkOwnership, Job, Attempt, ValidationResult, PublicationRevision, AnnotationSidecarRevision.
+- **Structural mechanism:** JSON Schema draft 2020-12; closed top-level record fields; shared record envelope; explicit typed measurement VALUE/UNAVAILABLE union; rational pair definition; ID string or explicit NOT_COMPUTED state.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+
+### DEF-VALIDATOR-001 — Deterministic semantic validator
+
+- **Type:** DEFINITION.
+- **Statement:** The validator is a pure, side-effect-free, version-pinned function over immutable records. It never repairs input, performs network/media access, silently normalizes ambiguity, or emits derived IDs. It returns a ValidationResult with deterministic diagnostics.
+- **Phase order:** envelope/schema; identity/lineage; timestamp map; chunk ownership; measurements; annotation sidecar; jobs/attempts; publication; completeness.
+- **Diagnostic order:** phase order, source-record input order, JSON Pointer path bytewise lexicographic order, then stable error code.
+- **Diagnostic minimum:** code, path, expected constraint, redacted observed type/class, and implicated revision ID when available.
+- **Status:** DRAFT CONTRACT / NOT IMPLEMENTED / NOT TESTED.
+
+### INV-VALIDATOR-001 — No silent repair or evidence promotion
+
+- **Type:** INVARIANT.
+- **Statement:** Invalid, unknown, ambiguous, incomplete, or unavailable inputs remain explicit. The validator MUST reject or return a typed deferred/undefined disposition; it MUST NOT repair timestamps, synthesize IDs, convert unavailable metrics to zero, infer missing ownership, promote ambiguous labels, or make unverified publication visible.
+- **Status:** PROPOSED; requires adversarial executable tests.
+
+### INV-VALIDATOR-002 — Structural and semantic validation are separate
+
+- **Type:** INVARIANT.
+- **Statement:** JSON Schema validation checks record shape and local constraints only. Cross-record lineage, uniqueness, equal-PTS grouping, ordinal union, attempt immutability, metric dependency propagation, and publication visibility require semantic validation.
+- **Status:** PROPOSED.
+
+### VAR-SCHEMA-001 — Schema and vector versions
+
+| Variable | Value | Status |
+|---|---|---|
+| candidate schema | 0.2.0 | DRAFT |
+| JSON Schema dialect | 2020-12 | SELECTED FOR DRAFT |
+| vector set | OW2-P0-01-CONFORMANCE-0.2.0 | SPECIFIED |
+| vector count | 36 | MACHINE_READABLE_DESCRIPTORS |
+| validator implementation | NOT_RUN | NOT_IMPLEMENTED |
+| schema-engine validation | NOT_RUN | NOT_TESTED |
+| executable fixture payloads/generators | NOT_CREATED | OPEN |
+| cross-language CBOR conformance | NOT_RUN | OPEN |
+| P0-04 publication durability | NOT_SELECTED | SEPARATE OPEN DEPENDENCY |
+
+### References and acceptance boundary
+
+- Schema draft blob: `e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5`.
+- Conformance vector blob: `8e31a4d38de6ea2148ccb36bb2b404239c2123d3`.
+- Stage 9 Step 7 report blob: `83658025f952526a245f1b59b95e0c6c02169417`.
+- The 36 descriptors map P01-01..P01-36. They are not executed tests or complete fixture payloads.
+- JSON Schema format assertion, frame-state conditional rules, rational gcd reduction, cross-record uniqueness/coverage, source-specific canonicalization, immutable attempt/result lineage, and publication commit semantics remain semantic-validator requirements.
+- OW2-CID-CBOR-1 IDs remain NOT_COMPUTED pending cross-language golden vectors and malformed-input conformance.
+- OW2-BLK-006 remains ACTIVE; no media acquisition, annotation truth, training, empirical transfer, production or live use is authorized by this draft.
