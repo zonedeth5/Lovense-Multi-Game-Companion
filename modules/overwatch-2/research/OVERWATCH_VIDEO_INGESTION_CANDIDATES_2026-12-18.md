@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 87 (3 additions in cycle 28).
+- Verified individual video URLs in this seed: 90 (3 additions in cycle 29).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -564,3 +564,19 @@ Curation notes:
 - OWV-087 is an explicit Diamond Mercy VOD review with awareness, positioning, beam usage, and decision-making named in the description. This adds a distinct creator/source to the Mercy review collection.
 - OWV-088 is an explicit Gold PC Ana VOD review. Its description identifies cooldown management, healing priorities, Nano usage, and decision-making as review topics. The title references Moira positioning but the reviewed hero is Ana; do not classify it as a Moira gameplay review.
 - All three are individual 2026 YouTube videos. Full playback, match context, frame annotation, gameplay event timestamps, and patch applicability remain NOT_CHECKED. Engagement metrics are indexed snapshots, not quality guarantees.
+
+
+## AM. 2026 Moira coaching and lower-rank VOD reviews — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-090 | Gold Moira Coaching (Dark Corridors) | Spilo Coaching | 2026-03-29 | https://www.youtube.com/watch?v=EWSxj0P9Dy0 | 2026 upload; support/healer; Moira; Gold coaching; explicit VOD review chapter; specialist coaching channel; lower-rank positioning and decision-making candidate | YouTube metadata observed: published 2026-03-29; 25,900 channel followers; 1,657 views and 48 likes at indexed capture; description lists VOD review at 5:00; full playback NOT_CHECKED |
+| OWV-091 | Moira VOD review — Circuit Royal | Reviewer: GM Moira one-trick (Reddit-linked) | 2026-06-22 | https://www.youtube.com/watch?v=gTTcsdiZ8so | 2026 upload; support/healer; Moira; Gold Support player; GM Moira one-trick review; Fade discipline; survivability; target selection; positioning | Reddit thread dated 2026-06-22 identifies the reviewed player as Gold Support and links the completed YouTube review; reviewer self-identifies as mid-GM Moira one-trick; exact YouTube title/date metadata not independently fetched |
+| OWV-092 | Bronze 2 Moira VOD review — Dorado | Community reviewer: Gold Support | 2026-04-11 | https://www.youtube.com/watch?v=ZNHidt45Suk | 2026 upload; support/healer; Moira; Bronze 2 gameplay; short community VOD review; healing-versus-damage orb choice; Fade usage; target priority; positioning | Reddit thread dated 2026-04-11 identifies Bronze 2 Moira, Dorado, and links the completed short YouTube review; detailed timestamped coaching comments from a Gold Support reviewer; exact YouTube title/date metadata not independently fetched |
+
+Curation notes:
+- OWV-090 is the strongest metadata-verified entry this cycle: Spilo Coaching's YouTube metadata gives an exact 2026 publication date, and the description explicitly marks a VOD review segment. The reviewed rank is stated as Gold in the title.
+- OWV-091 is linked from a June 22, 2026 Reddit discussion. The reviewer identifies as a mid-GM Moira one-trick and gives timestamp-specific feedback on Fade discipline, target priority, survival, and positioning. The video URL is individual, but its exact YouTube title and publication metadata were not independently fetched; the date is the date the completed video was linked in the thread.
+- OWV-092 is linked from an April 11, 2026 Bronze 2 Moira VOD-review thread. A Gold Support commenter provides detailed timestamped feedback on healing/damage orb selection, Fade use, target priority, and positioning. The date is the date the completed video was linked, not independently verified YouTube publication metadata.
+- The latter two entries are retained as lower-confidence metadata candidates, explicitly labeled as such. Do not treat commenter rank or coaching accuracy as independently verified.
+- No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed.
