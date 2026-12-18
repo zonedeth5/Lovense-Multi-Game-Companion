@@ -2992,3 +2992,23 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Safety/evidence:** no media bytes, annotation, code, tests, simulation, Colab, training, real-corpus backtest, live game/provider/account/network, bridge, device or actuation. User-reported 500 Colab credits remain unspent; availability NOT_VERIFIED.
 - **Process memory:** NO_NEW_MEMORY_CHANGE. Two source-backed claims and adaptations are fully recorded in module/shared ledgers.
 - **Next:** Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — Stage 4 technical verification: design deterministic synthetic conformance cases for typed point semantics, boundary uncertainty, overlapping event identity and annotation-budget ranking; no real media or live game.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 6
+
+- **Owner/sign-in:** ChatGPT / Manual Integrated Research Agent (MOD-OW2 video-ingestion lane); SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE190-TURN1-001; sign-in commit 762f24ed95a214b08611ab6224e0a59250fde964; register opening blob 798d... and fetchback verified after append.
+- **Turn-open:** Constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map blob 8280562c112a334d11b6c8851144dc39125581b1; complete MOD-OW2 governance v1.2 blob 3984cc159aaea8a3ab611ddd9430af71b95c8cf2; complete Shared Agent Knowledge opening blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192; Agent Instructions blob dfc6b294fc65bcae9cca7a5becc33f7a066d4172; queue/checklist/handoff/pointer/blocker/formal definitions/catalog/process records read. Opening HEAD after sign-in 762f24ed95a214b08611ab6224e0a59250fde964.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static design/full-text research/metadata-only discovery. OW2-BLK-006 ACTIVE; no blocker status changed.
+- **Bounded action:** Stage 9 Step 6 only — canonical ID preimage grammar and deterministic serialization decision. No implementation, media access, platform durability choice, or canonical pipeline change.
+- **Decision:** Proposed OW2-CID-CBOR-1 using RFC 8949 §4.2.1 core deterministic CBOR subset; sha256:<64 lowercase hex> ID text; type-specific domain-separated identity projections; immutable parent revision binding; unknown identity -> NOT_COMPUTED. JCS not selected because exact PTS/ordinal integers would require string-number convention. This is a design decision only.
+- **Formal definitions:** amendment A5 appended to modules/overwatch-2/video-ingestion/FORMAL_DEFINITIONS_REGISTER_v0.1.md; blob 214290720bdaefd62dd84892f29a74ce22887625.
+- **Reference vector:** 187-byte source-reference CBOR preimage; SHA-256 b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c. Locally calculated; second-language reproduction and adversarial parser tests NOT_RUN.
+- **Literature:** OW2-SRC-100/101 appended to SOURCE_REGISTER.md; blob a73cf08698976b5a8ef6511037f012369e46e3a4. OW2-KNOW-047/048 appended to KNOWLEDGE_APPLICATION_LEDGER.md; blob 82a6cdb3dc0c152149fbbabedaa153b083c81ebf. Full texts: Dong et al. LoHi arXiv:2610.04318v1; Chen et al. EFS arXiv:2603.00983v1. Both EXTERNAL / NOT_REPLICATED / TRANSFER_UNTESTED / UNPROMOTED.
+- **Adaptations:** ADAPT-OW2-041/042 appended to CLAIM_ADAPTATIONS_LEDGER.md; blob 01db4ad3ef669efb5df58c17a782cfef3a25ac71. Both downstream-only sampling proposals; no timestamp-map, ownership or semantic-event changes.
+- **Video discovery:** Kiriko link https://www.youtube.com/watch?v=TItIIdehWh4 surfaced; candidate unassigned and not added to catalog because this turn's bounded action is Stage 9 Step 6. Moira yPAL2JPDplw is existing OWV-093. No media acquired or played.
+- **Shared process memory:** GK-016 appended to Shared Agent Knowledge; blob 84980e119f32dbf21c7a3314ad9f0129b93d7aab.
+- **Process improvement:** NO_NEW_PROCESS_ADAPTATION; process ledger blob c4dfa443cb89732b2e718f63de4bd28cd41d7f38.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP6 appended; blob 9fc149c0fb12451ad68f5619bcb01d9a2728789d. No new runtime hop; encoding/hash/manifest overhead NOT_MEASURED.
+- **Pointer preflight:** refreshed Stage 9 Step 6 receipt appended to ISSUE_BLOCKER_POINTERS.md; exact fetchback pending final verification.
+- **Evidence/safety:** No code, encoder, tests, compile, CI, benchmark, media bytes, playback, annotation, training, Colab, live game/provider/account/network, bridge, device or actuation. No source-specific acquisition authority established. No canonical pipeline change.
+- **Next:** Inspect the committed Stage 9 roadmap and task queue to identify the exact Step 7 assignment; do not invent or pre-assign it.
