@@ -1,0 +1,293 @@
+# OW2 Video Ingestion — Formal Definitions Register v0.1
+
+**Task:** TASK-OW2-VIDEO-INGEST-001  
+**Module:** Overwatch 2 video ingestion  
+**Branch:** community-development  
+**Created:** 2026-12-18  
+**Status:** DESIGN REGISTER / PROVISIONAL / NOT IMPLEMENTED  
+**Purpose:** Preserve formal definitions, variables, invariants, candidate patterns, and unresolved semantics for later synthesis, flattening, schema design, and testing.
+
+## 1. Governance and epistemic rules
+
+This register is a durable reference database, not an implementation contract unless a later version explicitly promotes selected entries into a normative schema.
+
+1. Entries are append-only. Corrections create a superseding entry; do not silently rewrite historical definitions.
+2. Every entry has a stable ID, type, formal statement, scope, assumptions, provenance, status, falsifier or acceptance condition, and dependencies where applicable.
+3. Preserve the distinction between:
+   - **DEFINITION:** stipulated meaning or notation.
+   - **INVARIANT:** property that must hold for every conforming state.
+   - **VARIABLE:** named quantity with domain and unit.
+   - **PATTERN:** recurring relationship or candidate regularity; not automatically causal.
+   - **DERIVATION:** consequence of definitions and stated assumptions.
+   - **OBSERVATION:** directly recorded source or execution evidence.
+   - **HYPOTHESIS:** testable proposition not yet established.
+   - **DECISION:** selected policy or design choice; not evidence of truth.
+4. Evidence labels and uncertainty are not collapsed into one confidence score.
+5. Mathematical derivation does not establish implementation correctness, empirical validity, or predictive usefulness.
+6. Synthetic fixtures validate specified logic only; they do not establish real-video behavior.
+7. No media acquisition, playback, or training permission is implied by an entry in this register. The immutable pipeline charter v0.1 remains controlling for rights and acquisition gates.
+8. When definitions are later flattened into a canonical schema, preserve source IDs and versioned migration links.
+
+## 2. Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| PROPOSED | Suggested definition or rule awaiting review. |
+| DERIVED | Follows from stated definitions and assumptions; not necessarily tested. |
+| PROVISIONAL | Suitable for design use, but unresolved assumptions or edge cases remain. |
+| OBSERVED | Directly supported by recorded evidence; evidence reference required. |
+| SYNTHETICALLY_TESTED | Tested against named synthetic fixtures; scope limited to those fixtures. |
+| EMPIRICALLY_VALIDATED | Supported by authorized real-data evaluation with a documented method and limitations. |
+| NORMATIVE | Explicitly adopted into a versioned contract/schema. |
+| DEPRECATED | Retained for history but superseded; replacement ID required. |
+| UNRESOLVED | Competing definitions or insufficient evidence remain. |
+
+## 3. Core definitions
+
+### DEF-TIME-001 — Source presentation time
+
+- **Type:** DEFINITION
+- **Statement:** A source presentation timestamp is an integer PTS interpreted only with its declared rational stream timebase and stream identity.
+- **Representation:** `t = PTS × time_base`, where `PTS ∈ ℤ` and `time_base = p/q`, with `p,q ∈ ℤ`, `p > 0`, `q > 0`.
+- **Constraints:** Preserve signed PTS. Do not silently convert through floating point or substitute DTS for presentation order.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 2 ordinal-ownership design.
+- **Dependencies:** DEF-FRAME-001; VAR-TIME-001.
+
+### DEF-FRAME-001 — Timestamp-map-scoped frame identity
+
+- **Type:** DEFINITION
+- **Statement:** Within a pinned timestamp-map revision, a decoded frame is identified by `(timestamp_map_revision, stream_index, decoder_output_index)`. A separate contiguous zero-based `frame_ordinal` is assigned to eligible frames in the accepted presentation sequence.
+- **Constraints:** Decoder output order, packet submission order, and DTS are distinct concepts. Do not emit hash-based frame IDs until canonical ID preimage serialization is frozen.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 2 P0-02 proposal.
+- **Dependencies:** DEF-TIME-001; DEF-MAP-001; INV-OWN-001.
+
+### DEF-MAP-001 — Timestamp-map revision
+
+- **Type:** DEFINITION
+- **Statement:** An immutable mapping revision scoped to the exact source reference/content identity, video stream, pinned decoder/toolchain fingerprint, presentation-order policy, timestamp interpretation, and eligibility/quarantine rules.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 2 P0-02 proposal.
+- **Dependencies:** DEF-FRAME-001.
+
+### DEF-CHUNK-001 — Primary chunk ownership interval
+
+- **Type:** DEFINITION
+- **Statement:** A primary chunk owns a half-open interval of eligible frame ordinals `[start_ordinal, end_ordinal)` within exactly one timestamp-map segment.
+- **Constraints:** Context/overlap references do not create additional primary ownership. Time-range descriptions must map to ordinal ownership.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 2 P0-02 proposal.
+- **Dependencies:** DEF-FRAME-001; INV-OWN-001; INV-GROUP-001.
+
+### DEF-MEAS-001 — Typed measurement
+
+- **Type:** DEFINITION
+- **Statement:** An in-scope numeric measurement is a discriminated value with either a VALUE state or an UNAVAILABLE state.
+- **VALUE variant:** typed non-null value, canonical unit, origin, evidence reference, and method reference. Estimated values additionally require uncertainty and estimator revision.
+- **UNAVAILABLE variant:** closed-vocabulary reason; value absent. A valid measured zero is VALUE with numeric value zero, never a missing sentinel.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 3 P0-03 proposal.
+- **Dependencies:** DEF-MEAS-002; INV-MEAS-001.
+
+### DEF-MEAS-002 — Measurement origin
+
+- **Type:** DEFINITION
+- **Allowed values:** `SOURCE_REPORTED`, `MEASURED`, `DERIVED`, `ESTIMATED`.
+- **Meaning:** Source supplied; directly instrumented; deterministically calculated from referenced inputs; or estimated by a model/estimator respectively.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 3 P0-03 proposal.
+
+### DEF-MEAS-003 — Unavailable reason vocabulary
+
+- **Type:** DEFINITION
+- **Closed values:** `NOT_REQUESTED`, `NOT_ATTEMPTED`, `NOT_REPORTED_BY_SOURCE`, `SOURCE_EXPLICIT_UNKNOWN`, `NOT_APPLICABLE`, `UNSUPPORTED`, `REDACTED`, `MEASUREMENT_FAILED`, `INVALID_SOURCE_VALUE`, `INCOMPLETE_COVERAGE`, `ZERO_DENOMINATOR`, `INSUFFICIENT_SAMPLES`, `DEPENDENCY_UNAVAILABLE`.
+- **Constraint:** Adding a reason requires a versioned amendment; free-form strings are not canonical reasons.
+- **Status:** PROVISIONAL.
+- **Provenance:** Stage 9 Step 3 P0-03 proposal.
+
+### DEF-EVENT-001 — Event evidence envelope
+
+- **Type:** DEFINITION
+- **Statement:** Represent a candidate event as `E_i = (t_i, [l_i,u_i], q_i, s_i, b_i)`.
+- **Fields:** `t_i) nominal/anchor time when available; `[l_i,u_i]) admissible timestamp interval; `q_i) event-confidence value or typed state; `s_i) evidence/source reference; `b_i) event-boundary or annotation provenance.
+- **Constraint:** Event confidence and timestamp uncertainty are separate dimensions. Missing or ambiguous values remain explicitly typed, not imputed silently.
+- **Status:** PROVISIONAL; formal field types and interval endpoint semantics still require schema-level review.
+- **Provenance:** Prior video-ingestion timing notes retrieved 2026-12-18.
+
+### DEF-TIME-002 — Pairwise event-time difference interval
+
+- **Type:** DERIVATION
+- **Statement:** If event A occurs within `[l_A,u_A]` and event B within `[l_B,u_B]`, then the interval for `B-A` is `Δ(A→B) = [l_B-u_A, u_B-l_A]`.
+- **Assumption:** Both event intervals are expressed in the same time coordinate system and units.
+- **Status:** DERIVED / PROVISIONAL.
+- **Falsifier:** A counterexample under ordinary interval arithmetic with the stated assumptions.
+
+### DEF-TIME-003 — Engagement envelope
+
+- **Type:** DEFINITION / DERIVATION
+- **Statement:** Given a declared anchor interval `[l_0,u_0]) and a set of event intervals `[l_i,u_i]`, define the outer engagement envelope as `[min_i(l_i-u_0), max_i(u_i-l_0)]`.
+- **Constraint:** This is an outer temporal envelope relative to the anchor, not proof that all events belong to one fight or one causal episode.
+- **Status:** PROVISIONAL.
+- **Open issue:** Event inclusion/episode membership requires an independent rule; do not merge fights based only on temporal overlap.
+
+## 4. Variables and measurement registry
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-TIME-001 | `PTS` | signed integer | stream ticks | PROVISIONAL |
+| VAR-TIME-002 | `time_base` | positive rational `p/q` | seconds per tick | PROVISIONAL |
+| VAR-FRAME-001 | `decoder_output_index` | nonnegative integer | decoder presentation output position | PROVISIONAL |
+| VAR-FRAME-002 | `frame_ordinal` | contiguous nonnegative integer | eligible-frame ownership index | PROVISIONAL |
+| VAR-MAP-001 | `timestamp_map_revision` | immutable revision identifier | map identity | PROVISIONAL |
+| VAR-CHUNK-001 | `start_ordinal` | nonnegative integer | inclusive start | PROVISIONAL |
+| VAR-CHUNK-002 | `end_ordinal` | integer, greater than start | exclusive end | PROVISIONAL |
+| VAR-CHUNK-003 | `target_duration` | positive duration | planning target, not ownership authority | PROPOSED |
+| VAR-CHUNK-004 | `actual_duration` | nonnegative measured duration | seconds | PROPOSED |
+| VAR-CHUNK-005 | `target_overrun` | nonnegative duration or ratio | actual minus target under declared definition | PROPOSED |
+| VAR-MEAS-001 | `measurement.value` | metric-specific typed scalar/tuple | canonical metric unit | PROVISIONAL |
+| VAR-MEAS-002 | `measurement.state` | VALUE / UNAVAILABLE | availability discriminator | PROVISIONAL |
+| VAR-MEAS-003 | `measurement.origin` | closed enum | source/measured/derived/estimated | PROVISIONAL |
+| VAR-VIDEO-001 | `source_video_id` | platform-scoped identifier | source identity; not proof of rights | PROPOSED |
+| VAR-VIDEO-002 | `source_content_hash` | digest or unavailable state | byte identity where authorized bytes exist | PROPOSED |
+| VAR-VIDEO-003 | `rights_disposition` | controlled state | acquisition/use authorization record | REQUIRED GATE; schema unresolved |
+| VAR-PROC-001 | `processing_wall_time` | nonnegative measurement | seconds | PROPOSED |
+| VAR-PROC-002 | `processed_media_seconds` | nonnegative measurement | seconds of source media processed | PROPOSED |
+| VAR-PROC-003 | `throughput` | derived measurement | media-seconds / wall-second | PROPOSED; undefined if denominator unavailable/zero |
+| VAR-ANN-001 | `annotation_confidence` | typed numeric/state | confidence under declared method; not timestamp precision | PROPOSED |
+| VAR-ANN-002 | `timestamp_uncertainty` | nonnegative duration or interval | temporal uncertainty | PROPOSED |
+| VAR-ANN-003 | `evidence_status` | OBSERVED / INFERRED / AMBIGUOUS / MISSING / UNDEFINED / ORDER_UNRESOLVED | epistemic/availability state | PROVISIONAL |
+
+## 5. Invariants
+
+### INV-OWN-001 — Exactly-one primary ownership
+
+For each timestamp-map segment with eligible ordinal domain `D_s=[a_s,b_s)), primary chunk intervals `I_{s,1},...,I_{s,k}` must be pairwise disjoint and their union must equal `D_s`.
+
+Equivalent checks:
+- Pairwise disjointness: `I_{s,i} ∩ I_{s,j} = ∅` for `i ≠ j`.
+- Exact coverage: `⋃ I_{s,i} = D_s`.
+- Count reconciliation: `Σ(end_i-start_i) = b_s-a_s`.
+- **Status:** DERIVED / PROVISIONAL.
+- **Provenance:** Stage 9 Step 2.
+- **Acceptance:** Synthetic ownership validator proves every eligible ordinal has exactly one primary owner, or is explicitly quarantined before ordinal assignment.
+
+### INV-GROUP-001 — Equal-PTS group integrity
+
+Every equal-PTS group is wholly contained in exactly one primary chunk interval by default; no primary boundary may split the group.
+- **Status:** PROVISIONAL design invariant.
+- **Trade-off:** A group larger than the target may create an oversized chunk; correctness takes priority over target duration.
+- **Acceptance:** Synthetic repeated-PTS and oversized-group fixtures.
+
+### INV-MAP-001 — Decoded-frame classification completeness
+
+For a completed timestamp map, `N_decoded = N_eligible + N_quarantined`, with every decoded output classified exactly once. If classification is incomplete, the map cannot be marked complete.
+- **Status:** DERIVED / PROVISIONAL.
+- **Acceptance:** Synthetic map fixtures including missing PTS and discontinuities.
+
+### INV-MEAS-001 — Null is not zero
+
+An unavailable measurement has no numeric value and must carry a reason. A measured zero is represented as a VALUE state with value zero.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Validator rejects null-as-zero, mixed variants, missing reasons, and contradictory value/status combinations.
+
+### INV-MEAS-002 — Derived metric dependency closure
+
+If a derived metric requires one or more unavailable inputs, the derived metric is UNAVAILABLE with reason DEPENDENCY_UNAVAILABLE and references to those dependencies. A zero denominator yields ZERO_DENOMINATOR, not zero, infinity, NaN, or epsilon substitution.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Synthetic dependency and zero-denominator cases.
+
+### INV-PROV-001 — Provenance for every value
+
+Every VALUE measurement must identify the evidence/input and method revision sufficient to reconstruct how the value was obtained. A digest proves byte/record binding only, not truth, authority, rights, or permission.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Schema/validator and audit fixtures.
+
+### INV-EPI-001 — Evidence-state preservation
+
+Preserve `OBSERVED`, `INFERRED`, `AMBIGUOUS`, `MISSING`, `UNDEFINED`, and `ORDER_UNRESOLVED` as distinct states. Do not coerce unknown or conflicting observations into a single best guess.
+- **Status:** PROVISIONAL.
+- **Provenance:** Prior ingestion-state rules retrieved 2026-12-18.
+
+### INV-TIME-001 — Timestamp-coordinate consistency
+
+Any arithmetic between event/frame times must use a common, explicitly declared time coordinate and unit. Retain source integer PTS and rational timebase; conversion and rounding policy must be explicit and versioned.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Rational-timebase and signed-PTS synthetic fixtures.
+
+### INV-CTX-001 — Context references do not own frames
+
+Overlap/context windows may reference frames owned by another chunk but cannot create a second primary owner or inflate exact-coverage counts.
+- **Status:** PROVISIONAL.
+- **Acceptance:** Overlap-boundary synthetic fixture.
+
+### INV-RIGHTS-001 — Acquisition authority gate
+
+No media bytes enter the processing store unless the acquisition method and intended purpose are authorized and recorded, with source/owner authority basis, restrictions, retention, and review status. Public visibility or possession of a URL is insufficient.
+- **Status:** NORMATIVE USER-DIRECTED GOVERNANCE RULE via pipeline charter v0.1.
+- **Provenance:** PIPELINE_CHANGE_CONTROL_CHARTER_v0.1.md, section 4.
+
+### INV-CHANGE-001 — Immutable pipeline change control
+
+Canonical pipeline changes require isolated candidate development, reproducible evidence, adversarial review, applicable claim/adaptation promotion, a strict majority of registered loops after evidence certification, reviewed minimal-diff merge, migration/rollback notes, and post-merge verification.
+- **Status:** NORMATIVE USER-DIRECTED GOVERNANCE RULE via pipeline charter v0.1.
+- **Provenance:** PIPELINE_CHANGE_CONTROL_CHARTER_v0.1.md, sections 2–3.
+
+## 6. Candidate patterns — not yet established
+
+### PAT-SEG-001 — Event-aware windows may improve useful telemetry density
+
+- **Pattern statement:** Event-aware segmentation may retain more useful annotated gameplay per unit of processing time than fixed windows.
+- **Candidate metric:** `useful_annotated_media_seconds / processing_wall_seconds`.
+- **Controls:** Same source videos, decoder/toolchain, resolution, sampling policy, annotation rubric, and resource limits.
+- **Falsifier:** Fixed windows equal or exceed event-aware windows on predeclared quality-adjusted throughput without unacceptable loss of event recall or timestamp accuracy.
+- **Status:** HYPOTHESIS / NOT TESTED.
+
+### PAT-STRAT-001 — Hero/rank stratification may improve evaluation reliability
+
+- **Pattern statement:** Stratifying samples by hero, rank, mode, patch, and map may reveal distribution shift hidden by aggregate scores.
+- **Test:** Report per-stratum and aggregate metrics on group-disjoint held-out data.
+- **Falsifier:** Stratification does not materially change interpretation, uncertainty, or detected failure rates under the declared evaluation.
+- **Status:** HYPOTHESIS / NOT TESTED.
+
+### PAT-TIME-001 — Temporal response intervals can represent timing without false precision
+
+- **Pattern statement:** Representing events with admissible time intervals and pairwise difference intervals avoids false point precision when timestamps are uncertain.
+- **Test:** Compare interval annotations across independent annotators and source timestamp precision.
+- **Falsifier:** Interval representation adds no measurable reliability or produces misleadingly wide intervals under the declared annotation protocol.
+- **Status:** DERIVED representation proposal; empirical usefulness NOT TESTED.
+
+### PAT-SUPPORT-001 — Support action sequences may be compared through relative temporal features
+
+- **Pattern statement:** Candidate support behaviors can be studied using intervals among threat onset, ally damage/health change, healing response, cooldown use, positioning change, and disengagement.
+- **Constraint:** These are candidate observable variables, not causal labels. Do not infer intent or optimality from sequence alone.
+- **Status:** HYPOTHESIS / NOT TESTED.
+- **Dependencies:** DEF-EVENT-001; DEF-TIME-002; INV-EPI-001.
+
+## 7. Open definitions and unresolved decisions
+
+1. Normative v0.2 JSON/schema field types, numeric ranges, enums, conditional requirements, and unknown-field policy (P0-01).
+2. Canonical ID preimage grammar and cross-language golden vectors (P1-05); hash-derived IDs remain NOT_COMPUTED until frozen.
+3. Exact discontinuity segmentation and segment identity rules.
+4. Decoder presentation-order stability/conformance and pinned toolchain identity.
+5. Timestamp interval endpoint inclusivity and event-anchor semantics.
+6. Formal event membership/fight segmentation; temporal proximity alone is insufficient.
+7. Annotation rubric, confidence calibration, inter-annotator agreement, and timestamp uncertainty measurement.
+8. Exact metric definitions for useful annotated seconds, event recall, telemetry density, throughput, and processing cost.
+9. Target duration/overlap policy and resource-aware chunk sizing; remain experimental parameters, not invariants.
+10. Platform/filesystem-specific crash consistency and publication/recovery semantics (P0-04).
+11. Whether a compact telemetry-availability summary is derived from per-field measurement envelopes; it must not become independently authoritative.
+
+## 8. Source register
+
+| Source ID | Artifact | Role |
+|---|---|---|
+| SRC-CHARTER-001 | `modules/overwatch-2/video-ingestion/PIPELINE_CHANGE_CONTROL_CHARTER_v0.1.md` | User-directed immutable governance and rights boundary |
+| SRC-STAGE9-001 | `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP1-P0-DEPENDENCY-ORDER-2026-12-17.md` | P0 dependency ordering |
+| SRC-STAGE9-002 | `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md` | Frame/ordinal ownership proposal |
+| SRC-STAGE9-003 | `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md` | Typed measurement/null semantics |
+| SRC-CATALOG-001 | `modules/overwatch-2/research/OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md` | Candidate source URLs and metadata provenance; not gameplay truth |
+
+## 9. Change log
+
+- **v0.1 (2026-12-18):** Initial register created. Captures prior timestamp, event-envelope, frame ownership, typed-measurement, provenance, rights, and change-control definitions; adds variable registry, invariant IDs, candidate patterns, and unresolved decisions. No implementation or empirical validation is claimed.
