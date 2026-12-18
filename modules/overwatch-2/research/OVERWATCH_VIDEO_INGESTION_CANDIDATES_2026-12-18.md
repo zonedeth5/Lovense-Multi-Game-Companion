@@ -24,6 +24,11 @@ A link is marked VERIFIED when an individual video URL/title/creator was returne
 | OWV-010 | T1 vs Vesta Crew — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/-44flwmzUNI | VERIFIED |
 | OWV-011 | Poker Face vs Falcons — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/M6OMo5hyv0w | VERIFIED |
 | OWV-012 | Crazy Raccoon vs From The Gamer — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/zeVj-5r57Gk | VERIFIED |
+| OWV-013 | The COMPLETE Guide to OW2 (Strategy/Macro for Beginners, Pros, and Coaches) | Spilo | Space, map control, fight plans, timing, positioning, mechanics, ult tracking, team composition, communication | https://www.youtube.com/watch?v=_xGt0YF1pZ8 | VERIFIED |
+| OWV-014 | THE COMPLETE OVERWATCH 2 HERO GUIDE | Kajor | Long-form hero-by-hero guide spanning tank, damage, and support roles; older game-era material, patch context required | https://www.youtube.com/watch?v=DH8VOYAUjEQ | VERIFIED |
+| OWV-015 | The ULTIMATE Dva Guide for Tank Matchups in Overwatch 2 | Emongg | Tank matchup analysis and D.Va-specific decision-making | https://www.youtube.com/watch?v=Y14TrcdEsZU | VERIFIED |
+| OWV-016 | DPS Positioning: The Fundamentals of OW2 (Guide for Beginners AND Pros) | Spilo | Angles, effective range, high ground, role-specific positioning fundamentals | https://www.youtube.com/watch?v=jdGKdgPQZmw | VERIFIED |
+| OWV-017 | The KEY to OW2 Positioning (Bronze to Grandmaster) | Spilo | Off-angle definition, hero suitability, cover, and tank/DPS/support examples | https://www.youtube.com/watch?v=E3qWnzSGecQ | VERIFIED |
 
 ## B. High-value source collections for expansion
 These are discovery sources, not counted as individual videos:
@@ -40,20 +45,17 @@ These were mentioned in the prior working conversation but their individual vide
 - https://youtu.be/HdfkA-4fJ78
 - https://www.youtube.com/watch?v=kftgChgubtc
 - https://www.youtube.com/watch?v=v_QVBHABA4A
-- https://www.youtube.com/watch?v=_xGt0YF1pZ8
 - https://youtu.be/yvuTgVhLx-Q
 - https://youtu.be/MhxKfCtn8k8
 - https://youtu.be/GhecOC7GkAM
-- https://youtu.be/DH8VOYAUjEQ
 - https://www.youtube.com/watch?v=1ktIX9h3Ezs
-- https://www.youtube.com/watch?v=Y14TrcdEsZU
 
 ## D. Ingestion record schema
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 12.
-- Additional carried-forward URLs awaiting recheck: 11.
+- Verified individual video URLs in this seed: 17.
+- Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
 - Metadata completeness: PARTIAL.
@@ -61,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain:
+Expand by role and skill domain (17 verified; 83 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
