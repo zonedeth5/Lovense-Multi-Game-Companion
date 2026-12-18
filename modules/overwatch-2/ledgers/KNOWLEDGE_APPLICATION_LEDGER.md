@@ -1216,3 +1216,32 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier:** On an eligible OW2 holdout, confidence-plus-overlap refinement worsens interval quality or increases event merge/split errors relative to unrefined proposals.
 - **Project implication:** Keep actionness, class score, center/point evidence, and boundary uncertainty distinct. Constrain any future refinement by event class, actor/target identity and adjudicated event grouping; temporal IoU alone is insufficient.
 - **Status:** SOURCE_INGESTED; NOT_REPLICATED; TRANSFER_UNTESTED; UNPROMOTED.
+
+
+## OW2-KNOW-047 — Candidate-pool decoding cost is distinct from downstream frame/token budget
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 9 Step 6.
+- **Claim:** LoHi models front-end decode latency as dependent on the codec GOPs touched and the in-GOP decode depths of selected P-frames, approximately T_dec = G·t_I + (Σ d_k)·t_P in its simplified P-frame treatment. In its tested long-video setup, dense 1-FPS candidate decoding had a decode-latency gap up to 7.4× versus a fixed 256-frame pool on 60-minute videos. Therefore, a fixed downstream VLM token budget does not by itself bound candidate-pool decoding work.
+- **Evidence class:** EXTERNAL; full-text arXiv v1, not local replication.
+- **Provenance:** OW2-SRC-100; Dong et al., arXiv:2610.04318v1; Sections 3.3–5 and appendices; retrieved 2026-12-18.
+- **Scope/method:** Long-video VLM inference, H.264 GOP dependencies, frame/resolution allocation, Qwen3-VL-4B/8B, VideoMME/MLVU/LVBench and 10/30/60-minute profiling. The paper's reported hardware, codecs, model and frame policies define its evaluation context.
+- **Assumptions:** GOP/I-frame/P-frame approximation is applicable to the codec stream and decode policy being profiled; the measured candidate-pool behavior is representative only of the paper's tested configurations.
+- **Uncertainty/confounders:** B-frames, codec, GOP structure, hardware decode, seek strategy, frame cache, sampling density, resize path and decoder implementation can change the latency relation. A complete authoritative timestamp/frame map may require more decode work than a downstream VLM evidence sampler.
+- **Alternative explanation:** The observed speedup may result from the fixed candidate pool and codec structure rather than the cross-resolution VLM representation alone.
+- **Project implication:** Keep full timestamp-map/ownership correctness independent from optional downstream evidence sampling. Measure candidate-pool decode cost separately from selected-frame inference cost; never let a VLM frame budget redefine primary frame ownership.
+- **Falsifier:** On matched authorized fixtures, candidate-pool size and GOP/decode depth do not explain material decode-time differences, or a reduced candidate pool causes unacceptable required-event evidence loss.
+- **Verification:** Full-text inspected; project transfer NOT_TESTED; not promoted.
+
+## OW2-KNOW-048 — Event-anchored sampling can improve fixed-budget VLM QA but adds substantial preprocessing and uses visual segments as event proxies
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 9 Step 6.
+- **Claim:** EFS partitions 1-FPS candidate frames into visually homogeneous segments using DINOv2 similarity structure, selects a query-relevant anchor per segment using BLIP2-ITM, and globally refines the set using adaptive MMR for relevance and diversity. Its full text reports LLaVA-Video-7B gains of +4.7/+4.9/+8.8 points at an 8-frame budget and +1.0/+3.3/+2.8 at 64 frames on VideoMME/LongVideoBench/MLVU. In a separate 16-frame VideoMME setup, average preprocessing was 51.3 seconds versus 2.97 seconds LVLM inference on one A800.
+- **Evidence class:** EXTERNAL; full-text arXiv v1, not local replication.
+- **Provenance:** OW2-SRC-101; Chen et al., arXiv:2603.00983v1; Sections 3–6 and Tables 1–6; retrieved 2026-12-18.
+- **Scope/method:** Long-video question answering, not event-boundary ground truth or esports gameplay labeling. Visual segments are proxies for semantic events.
+- **Assumptions:** DINOv2 feature similarity and BLIP2-ITM query relevance provide useful segment/anchor signals for the evaluated datasets; the query is known at selection time.
+- **Uncertainty/confounders:** Visual homogeneity is not the same as a gameplay event; ability, healing, threat and cooldown events can occur without scene changes. Upstream model domain gap, 1-FPS candidate sampling, event-count and MMR hyperparameters, and preprocessing cost may dominate transfer.
+- **Alternative explanation:** Gains may reflect query-specific frame relevance and redundancy reduction rather than reliable recovery of event boundaries.
+- **Project implication:** Treat EFS only as a downstream frame-selection candidate. Do not use its visual segments as semantic event truth, primary chunks, or timestamp-map boundaries. Compare at fixed frame budget against uniform/random sampling with independently adjudicated OW2 event intervals.
+- **Falsifier:** EFS-style selection reduces required-event interval recall, misses brief support actions, or fails to improve downstream event/QA quality enough to offset preprocessing cost at matched resources.
+- **Verification:** Full-text inspected; project transfer NOT_TESTED; not promoted.
