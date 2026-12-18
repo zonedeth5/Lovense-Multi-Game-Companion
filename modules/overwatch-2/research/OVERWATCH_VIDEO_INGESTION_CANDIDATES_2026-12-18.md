@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 80 (6 additions in cycle 26).
+- Verified individual video URLs in this seed: 84 (4 additions in cycle 27).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -532,3 +532,20 @@ Curation notes:
 - The titles and index metadata support classification as support-focused candidates, but do not establish the exact gameplay share, hero identity in the lowest-win-rate video, player rank, match context, or current-patch applicability.
 - No full playback review, event annotation, or gameplay timestamp extraction was performed. These remain research candidates, not verified behavioral examples.
 - Upload dates and durations are channel-index metadata; individual video IDs were obtained from the index's linked video-detail URLs. Direct YouTube metadata was not independently re-fetched in this cycle.
+
+
+## AK. 2026 high-signal support VOD reviews and Juno POVs — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-081 | Secrets of a Rank 1 Mercy: This Mercy Should NOT Be Diamond | Overwatch VOD Review | RightClick | 2026-03-13 | https://www.youtube.com/watch?v=XZBEFj34ELU | 2026 upload; support/healer; Mercy; Diamond VOD review; Top 500/Rank 1 reviewer; cover discipline; resurrection decisions; beam management; ultimate economy | YouTube metadata and description observed; reviewer self-identifies as peak Rank 1/Top 500 support; target gameplay described as Diamond Mercy; full playback NOT_CHECKED |
+| OWV-082 | Secrets of a Rank 1 Mercy: Why This New Player Won’t Stay Gold Long | Overwatch VOD Review | RightClick | 2026-05-04 | https://www.youtube.com/watch?v=WAfzrT6zlrY | 2026 upload; support/healer; Mercy; Gold VOD review; Top 500/Rank 1 reviewer; positioning; movement; Valkyrie timing; fight prediction | YouTube metadata and description observed; reviewer self-identifies as peak Rank 1/Top 500 support; target gameplay described as Gold Mercy; full playback NOT_CHECKED |
+| OWV-083 | 🏆 Aspen’s 33-3 Juno Gameplay — Full Support POV Overwatch Season 4 | Overwatch Archive (Aspen gameplay) | 2026-09-28 | https://www.youtube.com/watch?v=ItM6TRhTxgI | 2026 upload; support/healer; Juno; full support POV; 33 eliminations/3 deaths claim; aggressive positioning; high-impact gameplay | YouTube metadata and description observed; archive states footage used with permission and Creative Commons Attribution 4.0; performance figures are publisher description claims, not independently verified |
+| OWV-084 | [New Meta] Buffed Juno goes red-hot support with lightning-fast lock-on【Overwatch】 | TQQ999 | 2026-08-19 | https://www.youtube.com/watch?v=C0u2zetIqGo | 2026 upload; support/healer; Juno; support gameplay; post-buff hero evaluation; high-engagement creator upload | YouTube metadata observed: 142K-channel followers, 91,587 views, 602 likes at indexed capture; description identifies Juno; full playback and exact patch applicability NOT_CHECKED |
+
+Curation notes:
+- OWV-081 and OWV-082 are explicit Mercy VOD reviews, with target ranks stated as Diamond and Gold respectively. The reviewer describes a peak Rank 1/Top 500 support background. This pairing is particularly useful for comparing coaching feedback across two lower competitive tiers, but actual gameplay has not been independently reviewed.
+- OWV-083 is a full Juno support POV from Aspen gameplay, published by an archive channel. The publisher description claims 33 eliminations and 3 deaths and states footage was used with permission under CC BY 4.0. Those statements are publisher claims, not independent verification of the original source rights or match statistics.
+- OWV-084 is a Juno-focused upload by TQQ999. Indexed YouTube metadata shows substantial channel reach and engagement; view and like counts are time-sensitive snapshots, not a quality guarantee.
+- All four are individual 2026 YouTube videos. Full playback review, exact match context, frame annotation, gameplay event timestamps, and patch applicability remain NOT_CHECKED.
+- The 2026 filter and healer-only admission rule remain in force. Chapter markers, if later found, must not be treated as in-game event timestamps.
