@@ -2012,3 +2012,15 @@ Pair-level acceptance is conjunctive:
 - **Task reconciliation:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked. Stage 9 Step 7 is selected as the next bounded specification task, not marked complete by this audit.
 - **Evidence boundary:** Static repository audit only. No implementation, tests, compile, CI, benchmark, media, annotation, training, platform probe, or live activity.
 - **Next:** Stage 9 Step 7 P0-01 concrete normative schema, semantic-validator contract, and machine-readable conformance-vector specification only; keep hash-derived IDs NOT_COMPUTED until cross-language CBOR conformance and keep P0-04 platform durability separate.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4
+
+- [ ] OW2-GT-001 remains OPEN; Stage 4 synthetic conformance specification drafted; no parent acceptance closure.
+- **Artifact:** research/OW2-GAMEPLAY-TELEMETRY-STAGE4-SYNTHETIC-LABEL-CHUNK-CONFORMANCE-2026-12-18.md; blob c2fc63ba5de184d5ce1a1ec0554be256413b334a.
+- **Repository variables:** 2026 upload filter; creator/video/match group; patch/map/mode/rank/composition; role/hero; Moira/Kiriko healer sampling priority; event taxonomy; six timing anchors; proposal signals; onset/offset uncertainty; PTS/timebase/frame ordinal/chunk lineage.
+- **Coverage:** 22 synthetic vectors specified for point/interval semantics, boundary uncertainty, overlap identity, cross-chunk continuity, PTS pathology, event density, role/hero sampling, source filtering/leakage, model-signal separation, cold-start and matched-budget review, and duration sweep.
+- **Evidence:** DESIGN + DERIVATION + STATIC_REPOSITORY_REVIEW. No tests, simulation execution, compile, CI, benchmark, media, annotation, training, Colab, real backtest or live activity.
+- **Ownership:** no change to ingestion-owned chunk creation/ownership; telemetry only consumes immutable references and evaluates candidate completeness.
+- **Status:** SPECIFICATION_COMPLETE_WITH_LIMITS; EXECUTABLE_FIXTURES_NOT_CREATED; NOT_EXECUTED; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Next:** convert the 22 vectors into deterministic executable synthetic fixtures against existing immutable source/frame/chunk-reference interfaces; no second chunker and no real media.
