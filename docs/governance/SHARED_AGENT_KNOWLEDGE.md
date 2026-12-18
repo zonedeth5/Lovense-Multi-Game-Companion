@@ -180,3 +180,15 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** OW2-SRC-081..087; full-text Dataflow Model and VideoScout inspected; official YouTube, FFmpeg, RabbitMQ and SQLite documentation inspected. Stage 2 report: modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE2-ORTHOGONAL-RESEARCH-2026-12-16.md.
 - **Status/limits:** EXTERNAL + DERIVATION + STATIC_REVIEW; design guidance only, NOT_IMPLEMENTED / NOT_TESTED. Dataflow is an unbounded-stream model adapted conceptually to finite media; VideoScout is an arXiv preprint with no verified venue and no Overwatch transfer evidence. No rights determination or runtime claim.
 - **Review trigger:** exact-revision tests disprove event-time ordering/idempotency/coverage requirements, media fixtures expose PTS mapping failures, or a platform-policy review approves a narrower documented YouTube API/content-owner arrangement.
+
+
+### GK-014 — Every MOD-OW2 project turn reads current governance, updates process memory, targets two claims, and emits the complete YAML footer
+
+- **Date / source:** 2026-12-18; explicit user instruction in the active Overwatch project conversation.
+- **Scope:** All future MOD-OW2 research and project turns.
+- **Decision:** At the beginning of every project turn, read the complete current Overwatch module primary governance document and the complete Shared Agent Knowledge process-memory document; verify and record exact blob revisions. After work, append durable process knowledge when warranted or record `NO_NEW_MEMORY_CHANGE`. Target two new high-signal source-backed claims per turn, maximum two; if fewer than two satisfy the evidence gate, record the actual search scope and `NO_NEW_CLAIM` for each unfilled slot rather than fabricating. End every project response with the complete valid YAML persistence footer, and update/fetch back the canonical root footer after repository work.
+- **Precedence:** This user-authorized MOD-OW2 rule supersedes the earlier one-claim-per-turn wording only for this module's turns. One bounded task/stage, claim ownership, source/adaptation/promotion separation, and all safety/rights gates remain unchanged.
+- **Evidence class/status:** USER_DECISION; governance change requested explicitly. No new scientific or empirical claim is made by this process rule.
+- **Canonical implementation:** `modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md`; `docs/governance/ATOMIC_READ_MAP.md` MOD-OW2 overlay.
+- **Limitations:** Two claims are a quality-gated target, not permission to infer or invent evidence. Full-text review and ledger routing remain mandatory.
+- **Falsifier / review trigger:** Any future user-approved successor rule, a conflict with a protected foundation, or evidence that the two-claim cadence degrades source quality or task acceptance requires explicit review; do not silently relax the evidence gate.
