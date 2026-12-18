@@ -2309,3 +2309,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** two EXTERNAL source claims ingested; two adaptations PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No canonical ingestion change, runtime component, media access, or model selection.
 - **Evidence:** EXTERNAL full-text review (OW2-SRC-097/098) + STATIC_REPOSITORY_REVIEW. No project empirical results.
 - **Next measurement:** On a future eligible, independently adjudicated OW2 sample, compare random/equidistant review with boundary-prioritized review at matched human-label budget and evaluate event F1, onset/offset error, temporal IoU, false events/minute, abstention, reviewer time/video-minute, and creator/video/match holdout.
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE3
+
+- **Scope:** Static end-to-end architecture and mathematical audit of Stage 3 candidate scoring, boundary uncertainty and annotation-budget selection; no runtime execution.
+- **Pipeline:** authorized catalog reference → immutable source/timestamp-map/frame references → sparse features → candidate proposals → separate class/actionness/point/boundary uncertainty signals → review scheduler → human adjudication → immutable annotation sidecar → leakage-safe evaluator.
+- **Static finding:** Separating point/center evidence from interval endpoints prevents a salient timestamp from being silently treated as event onset/offset. Separating proposal confidence from boundary refinement prevents a single score from obscuring distinct event-localization errors.
+- **Architecture cost:** Proposed scoring adds metadata and ranking arithmetic only if implemented inside the existing downstream annotation layer. No new worker, service, queue, database, decoder, or media copy is required by the mathematical model. CPU, latency, candidate count, storage and reviewer-time effects are NOT_MEASURED.
+- **Overlap risks:** IoU-based neighbor refinement can merge distinct overlapping events; event identity uncertainty can make hard grouping brittle; confidence may be uncalibrated; review-policy selection can bias the labeled set.
+- **Guardrails:** preserve raw proposals and revisions; use random audit sample; retain source/frame/timebase lineage; enforce 2026 and healer/Moira/Kiriko sampling at the catalog/stratum layer; no duplicated decoding or chunking ownership.
+- **Disposition:** two external claims ingested; two adaptations proposed only. No architecture selection, implementation, tests, media access, model training, or canonical ingestion changes.
+- **Measurement plan:** future eligible pilot compares random/equidistant/entropy/boundary/combined review at equal reviewer-minute budgets, with event F1, temporal IoU, onset/offset error, calibration, abstention, reviewer time, false merge/split and group holdouts. All thresholds remain NOT_SET until pre-pilot registration.
+- **Evidence:** EXTERNAL full-text CVPR 2024 + DERIVATION + STATIC_REPOSITORY_REVIEW. No local empirical results.
