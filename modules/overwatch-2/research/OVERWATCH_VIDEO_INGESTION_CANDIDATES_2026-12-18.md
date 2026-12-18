@@ -54,10 +54,12 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 100 (5 additions in cycle 31).
-- Additional carried-forward URLs awaiting recheck: 8.
+- Existing catalog at checkpoint: 100 unique individual video URLs, represented by OWV-001 through OWV-102 with numbering gaps at OWV-085 and OWV-089.
+- Additional carried-forward URLs awaiting recheck: 8; these are excluded from the verified count until revalidated.
+- New candidates appended in section AP: 3 individual video URLs (OWV-103 through OWV-105).
+- Current unique individual video URL count: 103.
 - Target: at least 100 verified individual videos.
-- Target status: NOT MET.
+- Target status: MET (103 unique individual video URLs recorded; metadata/playback review remains partial).
 - Metadata completeness: PARTIAL.
 - Rights clearance: NOT ESTABLISHED.
 - Media downloads: NOT STARTED.
@@ -619,3 +621,19 @@ Curation notes:
 - OWV-101 and OWV-102 are metadata-verified Kiriko coaching videos from Tale Overwatch, covering Diamond and Master gameplay respectively. They provide higher-rank comparison material alongside the Bronze 2 review.
 - For OWV-099 and OWV-100, dates are completed-video link dates, not independently verified YouTube publication dates. Both are supported by 2026 dated discussions linking individual video URLs.
 - No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed. Creator rank and coaching experience are self-reported descriptions, not independently audited credentials.
+
+
+## AP. 2026 Kiriko and Moira VOD reviews — healer-weighted continuation beyond 100 — 2026-12-18
+
+| ID | Title | Creator | Published / linked | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-103 | Grandmaster Kiriko Coaching (Second-Guessing) | Spilo Coaching | 2026-06-05 | https://www.youtube.com/watch?v=C5mhkT7VMas | 2026 upload; support/healer; Kiriko; Grandmaster coaching; decision confidence; VOD review; positioning and cooldown decisions | YouTube indexed metadata directly returned title, creator, publication date, views, likes, and description; description marks a VOD review at 13:47; full playback and gameplay annotation NOT_CHECKED. |
+| OWV-104 | Kiriko VOD review (47-minute review; exact YouTube title not independently confirmed) | Sandstarmie | 2026-09-02 (community link date) | https://www.youtube.com/watch?v=8thwBgrgIys | 2026 upload/link; support/healer; Kiriko; long-form VOD review; Champion-level reviewer self-report; coaching-method candidate; positioning and decision-making | A dated September 2, 2026 Reddit post by the reviewer links this individual YouTube URL and describes the review as approximately 47 minutes; reviewer states Champion on DPS and support. Exact YouTube title/publication metadata not independently fetched; full playback NOT_CHECKED. |
+| OWV-105 | Moira VOD review — B95EO5 (unlisted) | Community reviewer: self-described Champion Brig/Moira player | 2026-06-08 (community link date) | https://www.youtube.com/watch?v=roChfwBHzw8 | 2026 link; support/healer; Moira; Diamond 5 player context; short-game VOD review; aggressive positioning; engage/disengage decisions; lower-rank comparison | A June 7, 2026 MoiraMains thread describes a Moira player who climbed from Gold 1 to Diamond 5 and requested coaching; a commenter self-identifying as a Champion Brig/Moira player posted this unlisted individual YouTube review on June 8. Exact video title/publication metadata and reviewed match rank not independently verified; full playback NOT_CHECKED. |
+
+Curation notes:
+- OWV-103 is the strongest metadata-confirmed addition: Spilo Coaching's indexed YouTube metadata supplies the exact title, creator, and June 5, 2026 publication date. The description identifies the review segment but does not by itself establish the quality of the coaching.
+- OWV-104 is retained because the dated creator post links a specific long-form Kiriko review. The reviewer’s Champion rank is self-reported; the video’s exact YouTube title and upload date remain unverified.
+- OWV-105 adds a Moira review from a dated community thread. The reviewed player’s climb context is Gold 1 to Diamond 5, but that does not establish the rank in the reviewed match. The video is described as unlisted; access may be limited to people with the link.
+- All three are 2026 support/healer candidates. No full playback review, frame annotation, gameplay event timestamp extraction, patch validation, or rights clearance was performed.
+- These are metadata-discovery records only. No third-party media was downloaded.
