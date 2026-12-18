@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 53 (2 additions in cycle 15).
+- Verified individual video URLs in this seed: 55 (2 additions in cycle 16).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -362,3 +362,17 @@ Curation notes:
 - OWV-053 is a CH0R0NG Lucio POV for the DreamHack Dallas OWCS Grand Finals. The description specifically calls out boop plays and a King's Row bash interaction; these are creator-described highlights, not independently verified frame annotations.
 - OWV-053 indexed map starts: Oasis 0:00; New Junk City 15:57; Gibraltar 30:01; New Queen Street 45:25; King's Row 56:12; Ilios 1:12:42. These are map boundaries, not Lucio event timestamps.
 - Both are 2024-era OW2 sources. Exact patch applicability to current builds remains NOT_CHECKED. Full playback review, event-level timestamp extraction, and frame annotation remain NOT_CHECKED.
+
+
+## AA. Lower-ranked Overwatch 2 coaching and VOD-review examples — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-054 | How to improve in Overwatch 2? VOD REVIEW - Coaching a Silver Tracer | VinnyG | 2023-02-22 | https://www.youtube.com/watch?v=9Nfg_g4BuoI | Silver 2; Tracer; DPS; VOD review; coaching; target selection; positioning; engagement timing; historical OW2 launch-era context | YouTube title, creator, publication date, view/like metadata, and description observed; full video review NOT_CHECKED |
+| OWV-055 | How to ESCAPE Elo hell (Bronze, Silver, Gold, Plat) — Overwatch 2 | Coach_Mills | 2023-09-01 | https://www.youtube.com/watch?v=4myZoyikV7U | Bronze; Silver; Gold; Platinum; ranked improvement; fundamentals; cross-rank coaching; historical OW2 context | YouTube title, creator, publication date, view/like metadata, and description observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-054 is explicitly described by the creator as coaching a Silver 2 Tracer player. This is a direct lower-rank VOD-review example, suitable for comparing engagement timing, target selection, recall/blink resource use, and positioning against higher-ranked coaching sources after playback review.
+- OWV-055 explicitly targets Bronze, Silver, Gold, and Platinum players. Its metadata supports broad lower-rank relevance but does not establish a specific player's rank or a particular role/hero. Do not classify it as a Silver or Bronze VOD review.
+- Both sources are 2023-era Overwatch 2 material. Ability values and balance assumptions require patch stratification.
+- Full playback review, exact in-match event timestamps, frame-level annotation, and current-patch validation remain NOT_CHECKED.
