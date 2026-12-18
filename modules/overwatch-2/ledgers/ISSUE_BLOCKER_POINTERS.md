@@ -35,6 +35,8 @@ Quick review is not a blocker-closure exercise. It does not resolve blockers, gr
 
 | OW2-PTR-TASK-OW2-SRC-005 | TASK-OW2-SRC-005 / checklist OW2-SRC-005 — source licensing, version, privacy, and retention review for inventoried research assets | OW2-BLK-001, OW2-BLK-002, OW2-BLK-003, OW2-BLK-004, OW2-BLK-005, OW2-BLK-006 | BLOCKER_REGISTER.md; WORK_CHECKLIST.md OW2-SRC-005; SOURCE_REGISTER.md OW2-SRC-048..060; OW2-POC-RESEARCH-ASSET-INVENTORY.md; existing policy/retention records | PROCEED_WITH_LIMITS for public-source terms and privacy documentation only; no asset download, private-data processing, annotation adjudication, training, redistribution, production, or live-use authorization |
 
+| OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001 | TASK-OW2-GAMEPLAY-TELEMETRY-001 / checklist OW2-GT-001 — independent healer-first Overwatch gameplay telemetry, annotation and support-response modeling; consumes immutable source/frame/timestamp references from the separate video-ingestion task | OW2-BLK-001 through OW2-BLK-006 (fallback scan; no assumed relevance) | BLOCKER_REGISTER.md; OUTSTANDING_TASKS.md task row; WORK_CHECKLIST.md OW2-GT-001; SOURCE_REGISTER.md; KNOWLEDGE_APPLICATION_LEDGER.md; module handoff; immutable source/frame/timestamp interface from TASK-OW2-VIDEO-INGEST-001 | PROCEED_WITH_LIMITS for literature intake, metadata/schema design and synthetic-only validation; HOLD media-byte acquisition, rights-dependent annotation, real-data backtesting/training, empirical transfer, production and live use until separate evidence and authorization gates pass |
+
 ## Fallback for unmapped or newly created issues
 
 - Search the active blocker register by affected acceptance criterion, dependency, data/source, approval, test, implementation, and transfer boundary.
@@ -1081,3 +1083,21 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Blocker review against current register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5:** OW2-BLK-001 RESOLVED/unrelated; OW2-BLK-002 EVIDENCE_PENDING/performance-only/unrelated; OW2-BLK-003 RESOLVED/unrelated; OW2-BLK-004 EVIDENCE_PENDING/user-run read-only evidence/unrelated; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED/exact oracle execution/unrelated; OW2-BLK-006 ACTIVE/EXTERNAL_EVIDENCE_GATE, constrains media-byte acquisition, rights, annotation truth, training, empirical transfer, production and live use but not static schema semantics; OW2-BLK-007 RESOLVED/exact F7 scope/unrelated.
 - **Decision:** PROCEED_WITH_LIMITS for static P0-03 semantics only. Preserve Stage 7 v0.1 unchanged; proposed semantics remain unimplemented and untested. No blocker status changes.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. No real/private media, code execution, tests, compile, CI, benchmark, platform probe, fork, vote, merge, live game/provider/account/network, bridge, device, or actuation.
+
+
+## Preflight receipt — TASK-OW2-GAMEPLAY-TELEMETRY-001 / Run 7 Global Cycle 186 Turn 2
+
+- **Issue:** TASK-OW2-GAMEPLAY-TELEMETRY-001; checklist OW2-GT-001.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001.
+- **Branch head reviewed:** b0425b78201c3e8d29d271070388a59d526daf9c (sign-in commit; latest confirmed repository write before this preflight).
+- **Review timing:** Before task registration and any substantive gameplay-telemetry research.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT (unrelated MatchingGraphInputBoundary approval).
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT (unrelated matching-search benchmark).
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to task registration and literature intake (historical annotation-pipeline prerequisites remain separate).
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT (unrelated user-reported read-only script result).
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to this documentation-only registration (matching-oracle execution evidence).
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; CONSTRAINS any rights-dependent media acquisition, annotation truth, real-data evaluation, model training, empirical transfer, production and live use; does not block documentary task registration or literature review.
+- **Fallback scan:** All six current blocker-register rows reviewed against the proposed task scope and acceptance outcomes; no new blocker inferred and no status changed.
+- **Decision:** PROCEED_WITH_LIMITS for task/pointer registration and later literature/schema work; HOLD media acquisition, real-data annotation/backtesting, training, empirical transfer and live use.
+- **Constraints:** Keep TASK-OW2-VIDEO-INGEST-001 unchanged. Gameplay telemetry may reference immutable source revision, timestamp-map revision, frame index, source PTS and timebase; it must not own or duplicate chunking, decoding, queueing or storage. Initial hero focus is Moira and Kiriko, with healers overrepresented and candidate videos restricted to uploads dated in 2026. Maximum two new claims per turn. Colab credits remain user-reported 500 and unspent; no training is authorized by this task registration.
+- **Reviewed before work:** YES; current blocker register, queue, checklist, handoff, module governance/instructions, shared knowledge and atomic read map.
