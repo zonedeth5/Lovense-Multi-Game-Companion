@@ -11893,3 +11893,102 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
       next_bounded_action: "Adversarially crosswalk schema 0.2.0 and P01-01..P01-36; identify missing conditionals/required fields and amend only the draft."
       status: "P0_01_DRAFT_SPECIFICATION_RECORDED; DESIGN_INCOMPLETE; SCHEMA_ENGINE_NOT_RUN; VECTORS_NOT_EXECUTED; NO_IMPLEMENTATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+
+  parallel_p0_01_candidate_reconciliation:
+    task_id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    run: 7
+    global_cycle: 190
+    module_cycle: 189
+    root_turn_counter: "PRESERVED_FROM_EXISTING_FOOTER"
+    local_sequence: "SUPPLEMENTAL_RECONCILIATION_AFTER_STAGE9_STEP7_PARALLEL_COMPLETION"
+    sign_in_id: "SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-001"
+    sign_out_id: "SIGNOUT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-001"
+    opening_known_commit: "bbd500e134072abb5e04e86aa2be94f779c66eba"
+    branch_head_before_footer_write: "a999cf9679a291cbf96ab30bdaf06ad203ce40fe"
+    disposition: "PARALLEL_DRAFTS_PRESERVED; NO_CANONICAL_SELECTION; NO_IMPLEMENTATION; NO_TESTS; NO_MEDIA"
+    candidate_a:
+      schema_path: "modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json"
+      schema_blob: "e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5"
+      vectors_path: "modules/overwatch-2/video-ingestion/OW2_P0_01_CONFORMANCE_VECTORS_0.2.0.json"
+      vectors_blob: "8e31a4d38de6ea2148ccb36bb2b404239c2123d3"
+      report_blob: "83658025f952526a245f1b59b95e0c6c02169417"
+      record_type_count: 9
+      vector_count: 36
+      unique_p01_ids: 36
+      status: "DRAFT_NOT_CANONICAL_NOT_TESTED"
+    candidate_b:
+      schema_path: "modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-SCHEMA-v0.2.json"
+      schema_blob: "bda214f60636f81d4b7c193ab1007d55677ace4a"
+      vectors_path: "modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P01-CONFORMANCE-VECTORS-v0.2.json"
+      vectors_blob: "ef80f5755bb782d716e8b20739570acdcbebbf64"
+      report_blob: "51b32e7d4d046c399b674990a5dafcd4ee017b6f"
+      record_type_count: 11
+      vector_count: 36
+      unique_p01_ids: 36
+      status: "SUPPLEMENTAL_DRAFT_NOT_CANONICAL_NOT_TESTED"
+    reconciliation:
+      report_path: "modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md"
+      report_blob: "e953d18a499a5a98e0a4de2fdee8a57d9a68741c"
+      formal_definitions_amendment: "A7"
+      formal_definitions_blob: "c6596c8f8850241b1820a28e67dc6efe74372733"
+      findings:
+        - "Candidate A omits MediaObjectRevision and WorkerObservation; Job idempotency key and typed parent/creation lineage need strengthening."
+        - "Candidate A needs frame-state, estimated-metric, annotation, and nested-object conditionals; P01-26 combines distinct error causes."
+        - "Candidate B adds eleven record types, typed parent refs, reason-coded NOT_COMPUTED identity and frame-row structure."
+        - "Candidate B still needs a unified version convention, typed unavailable intervals, metric registry and additional conditionals."
+        - "Both candidates lack executable fixture payloads/generators and independent expected-frame decoder oracle results."
+      evidence_class: "STATIC_REPOSITORY_REVIEW + DERIVATION"
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      blob: "68191c34944d64a7a2c74d7e793ffc2994c51e8"
+      video_ingest_parent_and_children: 9
+      checked: 0
+      open: 9
+      global_duplicate_orphan_audit: "NOT_CHECKED; lightweight scan found repeated IDs across legacy/summary sections"
+    latest_artifact_overrides:
+      task_queue_blob: "5e8ab34bf5d10290398f64300c64db0920a72256"
+      task_handoff_blob: "19af7bd2eb45c9b32b7f924762db8f65643d7198"
+      architecture_audit_blob: "697b8a7d2c0b58f2c768d6aaa90ef664464d65ac"
+      sign_in_register_blob: "1e74097c788403dcf8d41fda000a1373d7005754"
+      formal_definitions_blob: "c6596c8f8850241b1820a28e67dc6efe74372733"
+      checklist_blob: "68191c34944d64a7a2c74d7e793ffc2994c51e8"
+      parallel_reconciliation_report_blob: "e953d18a499a5a98e0a4de2fdee8a57d9a68741c"
+    claims:
+      new_claims: 0
+      claim_slots: 2
+      status: "NO_NEW_CLAIM; NO_NEW_CLAIM"
+      scope: "Repository-only schema/vector review; no external literature or new experiment."
+      existing_ow2_know_047_048: "PRESERVED_UNPROMOTED"
+    process_memory: "NO_NEW_MEMORY_CHANGE"
+    process_improvement: "NO_NEW_PROCESS_ADAPTATION; no measured reusable efficiency gain"
+    verification:
+      exact_fetchbacks:
+        candidate_b_report: "PASS"
+        candidate_b_schema: "PASS"
+        candidate_b_vectors: "PASS"
+        reconciliation_report: "PASS"
+        formal_definitions_a7: "PASS"
+        queue: "PASS"
+        handoff: "PASS"
+        architecture_audit: "PASS"
+        checklist: "PASS"
+        sign_out_register: "PASS"
+      json_parse:
+        candidate_b_schema: "PASS_JSON_PARSE_ONLY"
+        candidate_b_vectors: "PASS_JSON_PARSE_ONLY"
+        json_schema_engine: "NOT_RUN"
+      vector_integrity: "PASS_36_UNIQUE_IDS_PER_CANDIDATE; EXECUTION_NOT_RUN"
+      tests_compile_ci_benchmark: "NOT_RUN"
+      media_playback_annotation_training: "NOT_RUN"
+    safety:
+      ow2_blk_006: "ACTIVE"
+      rights: "UNKNOWN_DEFERRED"
+      media_bytes: "NONE_ACQUIRED"
+      playback: "NOT_CHECKED"
+      annotation_adjudication: "NOT_STARTED"
+      training_colab_backtest: "NOT_RUN"
+      live_game_provider_account_network: "NOT_RUN_NOT_AUTHORIZED"
+      bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
+    next_bounded_action: "Create a versioned successor schema draft resolving A-01..A-10 while preserving both original candidates and all P01 identifiers; no implementation or media access."
+    status: "PARALLEL_CANDIDATES_PRESERVED; SUCCESSOR_REQUIRED; P0_01_DESIGN_INCOMPLETE; P0_04_OPEN; OW2_BLK_006_ACTIVE"
