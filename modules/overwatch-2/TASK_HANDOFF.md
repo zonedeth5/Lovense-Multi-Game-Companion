@@ -2854,3 +2854,20 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Evidence:** DESIGN + DERIVATION + STATIC_REVIEW. No code, tests, compilation, CI, platform probe, benchmark, or media bytes accessed.
 - **Safety/change control:** Rights UNKNOWN / DEFERRED; OW2-BLK-006 ACTIVE; 50 GB planning ceiling only; capacity NOT_MEASURED; canonical pipeline unchanged; F8/F9 untouched.
 - **Next:** Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1 — Stage 9 synthesis and v0.2 amendment/acceptance plan. No implementation or media access.
+
+
+## Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1 — Stage 9 Step 1: P0 dependency order
+
+- **Owner:** ChatGPT / Manual Integrated Coding Agent (MOD-OW2).
+- **Task/pointer:** TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **Sign-in:** SIGNIN-2026-12-17-OW2-VIDEO-INGEST-STAGE9-T1-001; complete shared knowledge read blob `ebe5e3cb53119488ef46a4e0bac601f41dc95e01); constitution v1.3 blob `30997c74d967e44928452b6bff6d5010cd786617`; turn-open read receipt appended to sign-in register.
+- **Compliance receipt:** Foundation PASS; module governance v1.0 unchanged PASS; task and acceptance criteria resolved PASS; claim/dependency state checked PASS; blocker preflight PASS_WITH_LIMITS; safety/policy gates PASS; brainstorming skill loaded for design-synthesis discipline; one bounded next action identified PASS.
+- **Stage 8 review:** Exact report blob `557b52d0759317879e47b150142b5963efe0191`; four P0 issues remain blocking before implementation.
+- **Stage 9 Step 1 artifact:** `research/OW2-VIDEO-INGEST-STAGE9-STEP1-P0-DEPENDENCY-ORDER-2026-12-17.md`; commit `d5fcd5a7b6c52fba49fdab9355ca8e82750f8ce6`; blob `57a7ba14ff305a7313ca882d86205583811af8d3`; exact fetchback verified.
+- **Dependency conclusion:** P0-02 ordinal ownership and P0-03 typed-null semantics precede P0-01 normative schema/validator. P0-04 platform-specific publication/recovery follows a stable manifest contract and explicit target OS/filesystem selection. S8-P1-05 canonical ID grammar must be frozen before deterministic IDs are emitted, or IDs remain NOT_COMPUTED.
+- **Knowledge:** OW2-KNOW-036 appended; ledger blob `94bf1e11cad2b992a6c9946b90c5af5b5857fd6f`; DERIVATION + STATIC_REVIEW; PROPOSED / NOT_TESTED / UNPROMOTED.
+- **Architecture audit:** ARCH-AUDIT-2026-12-17-OW2-VIDEO-INGEST-STAGE9-STEP1 appended; blob `4335ce5b582350c0436ce2775ef12c4a3bcc56fb`; overhead measurements NOT_MEASURED.
+- **Checklist:** Stage 9 Step 1 execution record appended; exact readback verified; no acceptance checkbox changed.
+- **Blockers/safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; media bytes NONE_ACQUIRED_OR_INSPECTED; target platform and decoder not selected. No code, tests, compilation, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline mutation.
+- **Claim status:** one claim this turn; no promotion.
+- **Next bounded action:** Run 7 / Global Cycle 184 / Overwatch Module Cycle 183 / Turn 1 — define P0-02 ordinal ownership semantics only; no implementation or media access.
