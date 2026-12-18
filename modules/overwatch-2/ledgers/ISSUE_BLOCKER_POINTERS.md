@@ -1145,3 +1145,12 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
 - **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
 - **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+## Stage 3 mathematical-decomposition preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Counters:** Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-GT-STAGE3-CYCLE188-TURN1-001; register blob after sign-in 15b4b08f4ce2a7443cd963527634f621433b6b6b.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; existing pointer retained.
+- **Blockers:** OW2-BLK-001 RESOLVED; OW2-BLK-002 EVIDENCE_PENDING but not relevant to static derivation; OW2-BLK-003 RESOLVED; OW2-BLK-004 EVIDENCE_PENDING but not relevant; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED and not relevant; OW2-BLK-006 ACTIVE and constrains rights-dependent media, annotation truth, real-data evaluation, training, transfer, production and live use. No blocker status changed.
+- **Decision:** PROCEED_WITH_LIMITS for full-text literature review and mathematical/static derivation only. HOLD media access, real annotation, training, backtesting, production/live activity.
+- **Boundary:** Existing TASK-OW2-VIDEO-INGEST-001 owns source/chunk/decode/timestamp/queue/storage. Gameplay telemetry consumes immutable references. Keep 2026 uploads, healer overrepresentation, Moira/Kiriko priority, max two claims.
