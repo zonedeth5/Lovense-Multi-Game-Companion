@@ -1968,3 +1968,16 @@ Pair-level acceptance is conjunctive:
 - **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
 - **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
 - **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+## Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1 — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 3
+
+- [ ] OW2-GT-001 remains OPEN; Stage 3 mathematical decomposition completed, acceptance incomplete.
+- **Research note:** modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md; blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f.
+- **Source:** OW2-SRC-099, Xia et al., CVPR 2024 TSP-Net; official CVF full text inspected; peer-reviewed conference publication.
+- **Claims:** OW2-KNOW-045/046; EXTERNAL, unreplicated, unpromoted.
+- **Adaptations:** ADAPT-OW2-039/040; proposed only.
+- **Mathematics:** candidate proposal tuple; independent onset/offset uncertainty intervals; entropy/margin/disagreement and transparent hero/role stratification; budgeted review utility; warm-start comparison against random/equidistant policy at matched reviewer-minute budgets.
+- **Important constraint:** point annotations are not interval endpoints; IoU overlap alone cannot establish shared event identity. No numeric acceptance thresholds selected without pilot evidence.
+- **Architecture:** downstream label layer only; no duplicate decode/chunk pipeline, new runtime hop, or measured overhead.
+- **Verification:** full-text and static derivation PASS; tests/simulation NOT_RUN; media NONE; Colab 0 credits spent; training/backtest/live NOT_RUN; OW2-BLK-006 ACTIVE.
+- **Next:** Stage 4 technical verification — design deterministic synthetic conformance cases for typed point semantics, boundary uncertainty, overlapping event identities and annotation-budget ranking; no real media or live game.
