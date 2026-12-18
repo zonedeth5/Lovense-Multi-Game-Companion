@@ -1861,3 +1861,23 @@ Pair-level acceptance is conjunctive:
 - **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. This validates checklist structure only, not semantic correctness or runtime behavior.
 - **Mutation:** append-only execution/audit records; no existing acceptance checkbox or acceptance state changed.
 - **Next:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — define P0-03 typed nullable-measurement semantics only.
+
+
+## Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — Stage 9 Step 3: P0-03 typed nullable-measurement semantics
+
+- [x] Execution record — Define P0-03 typed nullable-measurement semantics only. Evidence: DERIVATION + STATIC_REPOSITORY_REVIEW; report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md; blob 1083ca0d82c73aec6dd11c8269a4bcd038c239a3. OW2-KNOW-038 appended; Stage 9 Step 3 architecture audit appended. No acceptance checkbox changed.
+- **Outcome:** Proposed per-metric VALUE/UNAVAILABLE union, closed unavailable reason vocabulary, origin/unit/provenance rules, rational-pair semantics, zero-denominator/dependency/partial-coverage handling, and 22 synthetic acceptance/rejection cases. P0-03 remains PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+- **Safety/change control:** Stage 7 v0.1 unchanged; P0-01/P0-04 not started; OW2-BLK-006 ACTIVE; rights UNKNOWN / DEFERRED; no media bytes, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change.
+
+## CHK-AUDIT-2026-12-18-OW2-CYCLE185-001 — Recursive checklist audit (second-to-last repository action)
+
+- **Active structural region:** between `## Tier 1` and `## Per-item record`.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **Structural checklist rows:** 86; checked 24; open 62.
+- **Duplicate structural IDs:** NONE.
+- **Orphan dotted children:** NONE.
+- **Checked parents with open descendants:** NONE.
+- **OW2-VIDEO-INGEST-001:** parent remains unchecked; children .a–.h remain unchecked. This is correct because no child acceptance criterion was completed by this static P0-03 definition step.
+- **Integrity:** execution/audit records appended only; all prior checklist history preserved; no acceptance checkbox changed.
+- **Evidence boundary:** structural audit only; does not verify code, schema validator, tests, media rights, source truth, runtime, benchmark, or POC readiness.
+- **Checklist source before append:** blob 2776cf1b2451352ce195bc79215d047e4e610b84.
