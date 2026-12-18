@@ -1171,3 +1171,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Current blocker register:** 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5. No blocker status changed.
 - **Decision:** PROCEED_WITH_LIMITS for static design, full-text research and metadata-only discovery. HOLD implementation, cross-language conformance tests, media bytes, rights-dependent work, training and live use.
 - **Reviewed before substantive work:** YES. No blocker closure or permission expansion.
+
+
+### Stage 9 Step 7 candidate issue-scoped preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Reconciliation turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN (root footer counters preserved); branch community-development; starting HEAD after sign-in 809563bed862218a080c27ef3c8f861250b12e4d.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RECONCILE-001; sign-in commit 809563bed862218a080c27ef3c8f861250b12e4d; register blob after sign-in 6391f59ea37fa342b92c52b802199db579b5080b.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing pointer retained; no new issue ID.
+- **Candidate bounded scope:** P0-01 concrete normative schema, semantic-validator contract, and machine-readable positive/negative conformance-vector specification only. No executable validator, test execution, P0-04 platform selection, media, or canonical pipeline change.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to documentary schema design.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no performance claim or benchmark.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no read-only execution evidence claimed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to schema specification; no tests claimed.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; CONSTRAINS media-byte acquisition, rights-dependent processing, annotation truth, real-data evaluation, training, empirical transfer, production and live use; does not block static schema/validator specification.
+- **Decision:** PROCEED_WITH_LIMITS for P0-01 documentation/specification only. Keep hash-derived IDs NOT_COMPUTED and reject premature ID claims until cross-language OW2-CID-CBOR-1 vectors and malformed-input conformance pass. HOLD executable implementation/tests, P0-04 platform durability work, media acquisition, annotation adjudication, training, empirical transfer and live use.
+- **Dependency basis:** Stage 9 Step 1 dependency order; Step 4 P0-01 completion criteria; Step 5 crosswalk; Step 6 OW2-CID-CBOR-1 design report; current formal definitions amendment A5. P0-02/P0-03 semantics are specified; P0-01 remains design-only; P0-04 follows a stable manifest/commit-record contract and explicit target OS/filesystem profile.
+- **Reviewed before bounded work:** YES. All six current blocker rows reviewed; no status changed; no permission expansion.
