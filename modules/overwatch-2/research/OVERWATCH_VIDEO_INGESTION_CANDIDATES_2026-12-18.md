@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 74 (1 addition in cycle 25).
+- Verified individual video URLs in this seed: 80 (6 additions in cycle 26).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -513,3 +513,22 @@ Curation notes:
 - The description/chapter list identifies four support segments: Ana, Kiriko, Juno, and Baptiste. It is gameplay content, not a formal VOD review.
 - Creator metadata identifies mL7 as a verified channel; the description does not establish the rank of every segment or a single match context. Do not assume all segments are from one match.
 - Chapter markers are video-navigation boundaries, not in-match event timestamps. Full playback review, match/rank identification, event extraction, frame annotation, and patch applicability remain NOT_CHECKED.
+
+
+## AJ. 2026 mL7 support-role and hero-specific uploads — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-075 | SUPPORT POV: 6V6 PLACEMENTS | mL7 | 2026-12-11 | https://www.youtube.com/watch?v=Lo3Vy4gshMc | 2026 upload; support/healer; support role POV; 6v6 placements; long-form gameplay; composition and role adaptation | Channel upload index lists a 01:00:42 video and its upload date; individual video ID recovered from its linked detail URL; exact YouTube metadata and hero sequence NOT_CHECKED |
+| OWV-076 | THEY GIGANERFED ANA | mL7 | 2026-12-10 | https://www.youtube.com/watch?v=1b8WVCRgjpQ | 2026 upload; support/healer; Ana; support balance discussion; gameplay context candidate | Channel upload index lists a 00:15:21 video and its upload date; individual video ID recovered from its linked detail URL; detailed content and gameplay share NOT_CHECKED |
+| OWV-077 | Kiriko is still THE BEST SUPPORT w/ reactions | mL7 | 2026-11-30 | https://www.youtube.com/watch?v=LFzCQj6SRKw | 2026 upload; support/healer; Kiriko; support gameplay; reactions; hero evaluation | Channel upload index lists a 00:15:15 video and its upload date; individual video ID recovered from its linked detail URL; detailed content and gameplay share NOT_CHECKED |
+| OWV-078 | The HARDEST FOUGHT Support WINSTREAK | mL7 | 2026-11-27 | https://www.youtube.com/watch?v=24VQOx08kVQ | 2026 upload; support/healer; support; multi-match win streak; long-form gameplay; decision-making candidate | Channel upload index lists a 01:12:46 video and its upload date; individual video ID recovered from its linked detail URL; exact hero sequence and match ranks NOT_CHECKED |
+| OWV-079 | DOMINATING with the LOWEST WINRATE Support in Overwatch | mL7 | 2026-11-24 | https://www.youtube.com/watch?v=42qD4l07pfI | 2026 upload; support/healer; support; low-pick/low-win-rate hero context; 00:28:51 gameplay; hero performance | Channel upload index lists a 00:28:51 video and its upload date; individual video ID recovered from its linked detail URL; exact hero identity and balance context NOT_CHECKED |
+| OWV-080 | Did they BUFF ILLARI out of Trash Tier? | mL7 | 2026-11-05 | https://www.youtube.com/watch?v=wZ_GFtIRzLI | 2026 upload; support/healer; Illari; support balance; hero evaluation; gameplay context candidate | Channel upload index lists a 00:14:56 video and its upload date; individual video ID recovered from its linked detail URL; detailed content and gameplay share NOT_CHECKED |
+
+Curation notes:
+- All six are individual YouTube video URLs linked from the creator's latest-video index, which lists upload dates and durations. The source index was last updated December 13, 2026.
+- The selection intentionally over-represents support content: dedicated Ana, Kiriko, and Illari coverage; a support POV/placements video; a support win-streak video; and a support hero performance video.
+- The titles and index metadata support classification as support-focused candidates, but do not establish the exact gameplay share, hero identity in the lowest-win-rate video, player rank, match context, or current-patch applicability.
+- No full playback review, event annotation, or gameplay timestamp extraction was performed. These remain research candidates, not verified behavioral examples.
+- Upload dates and durations are channel-index metadata; individual video IDs were obtained from the index's linked video-detail URLs. Direct YouTube metadata was not independently re-fetched in this cycle.
