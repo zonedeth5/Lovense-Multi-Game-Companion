@@ -11000,3 +11000,92 @@ manual_turn_run7_global_cycle182_ow2_video_ingest_stage8:
     turn: 1
     stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
     action: "Prioritize P0 corrections, define minimum v0.2 contract amendments and adversarial acceptance fixtures. Preserve v0.1; no implementation or media access."
+
+
+manual_turn_run7_global_cycle183_ow2_video_ingest_stage9_step1:
+  run: 7
+  global_cycle: 183
+  module: "Overwatch 2"
+  module_cycle: 182
+  turn: 1
+  stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+  step: "1 — establish dependency order for the four Stage 8 P0 corrections"
+  worker: "ChatGPT / Manual Integrated Coding Agent (MOD-OW2)"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    status: "CLAIMED"
+  branch: "community-development"
+  branch_head_before_footer: "f82e0e5b3883f66b8d034b69bd88df6d01595132"
+  foundation:
+    constitution: "STATE_CONSTITUTION.md v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
+    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; blob 396e6f9b7ff7964eac54d8db387843f285ed03ca"
+    shared_agent_knowledge: "docs/governance/SHARED_AGENT_KNOWLEDGE.md; complete read; blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01"
+    module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md v1.0; blob 3644d8a5780838f58139512e09662043c1ee7ff8"
+    module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7"
+  compliance:
+    sign_in_id: "SIGNIN-2026-12-17-OW2-VIDEO-INGEST-STAGE9-T1-001"
+    sign_in_register_readback_blob: "e244b3921fe26afc9ee6360d8ecc8576b45d4a9c"
+    sign_out_id: "SIGNOUT-2026-12-17-OW2-VIDEO-INGEST-STAGE9-T1-001"
+    sign_out_register_readback_blob: "0935f4f69604fbb329f539c774fbcc24cd77515f"
+    blocker_preflight: "PROCEED_WITH_LIMITS; OW2-BLK-006 ACTIVE and constrains media-byte acquisition, rights, annotation truth, training, empirical transfer, production and live use; other current blockers checked and unrelated to this static synthesis"
+    skill: "superpowers brainstorming loaded; writing-plans not invoked because this turn only records dependency analysis, not an approved implementation plan"
+  completed_work:
+    artifact:
+      path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP1-P0-DEPENDENCY-ORDER-2026-12-17.md"
+      commit: "d5fcd5a7b6c52fba49fdab9355ca8e82750f8ce6"
+      blob: "57a7ba14ff305a7313ca882d86205583811af8d3"
+      fetchback: "EXACT_CONTENT_VERIFIED"
+    knowledge_claim:
+      id: "OW2-KNOW-036"
+      ledger_blob: "94bf1e11cad2b992a6c9946b90c5af5b5857fd6f"
+      evidence: "DERIVATION + STATIC_REVIEW"
+      status: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-17-OW2-VIDEO-INGEST-STAGE9-STEP1"
+      ledger_blob: "4335ce5b582350c0436ce2775ef12c4a3bcc56fb"
+      measured_overhead: "NOT_MEASURED"
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      blob: "94ad248b6cd54d7843c432fd8b2b2f8762ee0ea8"
+      status: "APPEND_ONLY_EXECUTION_RECORD_ADDED; no acceptance checkbox changed"
+    handoff:
+      path: "modules/overwatch-2/TASK_HANDOFF.md"
+      blob: "a0fe4a1f4ad9e23187f12c3a1a4aa495ab2a86e2"
+      status: "APPEND_ONLY_HANDOFF_ADDED"
+  findings:
+    p0_dependency_order:
+      - "P0-02 ordinal ownership semantics"
+      - "P0-03 typed-null measurement semantics"
+      - "P0-01 normative schema and semantic validator"
+      - "P0-04 platform-specific publication and recovery"
+    cross_cutting_dependency: "S8-P1-05 canonical ID preimage grammar must be frozen before deterministic IDs are emitted; otherwise IDs remain NOT_COMPUTED and validator rejects premature claims"
+    target_platform: "UNKNOWN / NOT_SELECTED"
+    decoder_ordering: "NOT_PINNED"
+  evidence:
+    class: "DERIVATION + STATIC_REVIEW"
+    status: "STAGE9_STEP1_COMPLETE_WITH_LIMITS"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    ci: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights_authority: "UNKNOWN / DEFERRED"
+    storage_50gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  governance:
+    pipeline_v0_1: "PRESERVED_UNCHANGED"
+    canonical_pipeline_change: "NONE"
+    fork_vote_merge: "NONE"
+    implementation: "NOT_AUTHORIZED_OR_PERFORMED"
+    OW2_BLK_006: "ACTIVE"
+    F8_F9: "UNTOUCHED"
+  status: "STAGE9_IN_PROGRESS; ACCEPTANCE_NOT_PASSED"
+  next_turn:
+    run: 7
+    global_cycle: 184
+    module_cycle: 183
+    turn: 1
+    stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+    action: "Specify only P0-02 ordinal ownership semantics, including equal-PTS group identity, stable frame ordering, half-open ordinal ownership, and terminal ordinal semantics"
+    restrictions: "No implementation, media access, fork, vote, merge, or canonical pipeline change"
