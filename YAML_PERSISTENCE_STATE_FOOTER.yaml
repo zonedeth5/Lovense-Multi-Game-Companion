@@ -11762,12 +11762,15 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       live_game_test: "NOT_RUN"
       lovense_actuation: "NOT_AUTHORIZED"
     governance_successor:
-      path: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
-      version: "1.1"
-      source_governance_blob_sha: "3644d8a5780838f58139512e09662043c1ee7ff8"
-      source_footer_blob_sha: "b3a24b43dcd798b4994bc7640316391fca59fca5"
-      catalog_blob_sha: "e246e4aea8e3b41ba9741242b45ac0f674df992e"
-      status: "CREATED_IN_THIS_TURN; READBACK_PENDING"
+      path: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md"
+      version: "1.2"
+      predecessor_path: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
+      predecessor_blob_sha: "c317f8d897b8511a419a4faae90a80d45038c994"
+      atomic_read_map_blob_sha: "8280562c112a334d11b6c8851144dc39125581b1"
+      shared_agent_knowledge_blob_sha: "9ddb727cc67464838b559a5e439f1087b52b9428"
+      process_improvement_ledger_blob_sha: "2f8808b0a39cbd0b2f9a611886617c70a15df3ab"
+      architecture_audit_ledger_blob_sha: "474879cc9afff13e0e94999e0904a3adc993131f"
+      status: "SUCCESSOR_CREATED; READBACK_PENDING"
     evidence_classes: ["DEFINITION", "DERIVATION", "OBSERVATION", "SIMULATION", "EMPIRICAL", "EXTERNAL"]
     current_claims:
       - "OW2-TOOLCHAIN-006K-001: PowerShell native-stderr handling likely caused the original launcher false failure; isolated corrected CPU encode passed; launcher fix pending."
@@ -11784,3 +11787,19 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - "Automatic annotation prototype not implemented."
     next_action: "Specify the first synthetic Threat-to-Support-Response annotation schema and test matrix; do not acquire or process real media."
 
+
+    turn_open_process_rules:
+      mandatory_full_module_governance_read: true
+      governance_path: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md"
+      mandatory_complete_shared_memory_read: true
+      process_memory_path: "docs/governance/SHARED_AGENT_KNOWLEDGE.md"
+      process_memory_update: "APPEND_DURABLE_CHANGE_OR_RECORD_NO_NEW_MEMORY_CHANGE"
+      target_new_claims_per_turn: 2
+      maximum_new_claims_per_turn: 2
+      unsupported_claim_slot_rule: "RECORD_SEARCH_SCOPE_AND_NO_NEW_CLAIM; NEVER_FABRICATE"
+      claim_count_override: "MOD_OW2_ONLY; SUPERSEDES_PRIOR_ONE_CLAIM_WORDING"
+      complete_yaml_footer_every_project_response: true
+      root_footer_fetchback_after_repository_work: true
+      counter_policy: "PRESERVE_LAST_CONFIRMED_COUNTERS; DO_NOT_INFER_NEXT_COUNTER"
+      user_decision_date: "2026-12-18"
+      status: "USER_DIRECTED; GOVERNANCE_AND_PROCESS_MEMORY_WRITES_PENDING_READBACK"
