@@ -11357,14 +11357,15 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       branch: "feature/shared-media-toolchain"
       base_branch: "community-development"
       base_commit: "9d893736dc15b193301957382b76405426d65304"
-      head_before_state_update: "db8e6ff6ab86fe65a838d5831aa4ee86315fb7a3"
+      head_before_state_update: "7bfb3dff0699a1edc919f3bca3ec303081a3ab23"
       status: "MODULE_BOOTSTRAPPED; FETCHBACK_NONEMPTY; LOCAL_TESTS_NOT_RUN; NOT_MERGED"
       module_artifacts: 20
       implementation: "implementation/MediaToolchain.psm1 + MediaToolchain.psd1"
       package_profiles: ["Core", "PythonDecode", "ComputerVision", "Decord", "All"]
       default_package_id: "Gyan.FFmpeg"
       queue_blob: "bf21182bcc24ed072df7161a5cd7d87014047287"
-      handoff_blob: "48d3caf41a7ad05a00573569e292d40cec687e93"
+      handoff_blob: "c7d06b5e9b4dec5f323b17fef1e64db9cc0a705f"
+      module_primary_governance_blob: "70cf506d617072fd5bbcd9562f9c7d400dd2fcc8"
       module_fetchback: "20 paths returned non-empty; code/test markers inspected"
       package_installation: "NOT_RUN"
       powershell_parser_import: "NOT_RUN"
