@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 41.
+- Verified individual video URLs in this seed: 43 (2 additions in cycle 9).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -265,3 +265,17 @@ Curation notes:
 - OWV-41 is a historical 2022 Kiriko dive-support explainer. Retain it for the explicit Swift Step escape-planning and playing-with/against-dive discussion, but label it historical because the game and hero balance have changed.
 - Metadata confidence differs by source: the first two have YouTube metadata observed; the third has a canonical video ID linked by the creator in a Reddit post but its YouTube metadata remains NOT_CHECKED.
 - Full video review, gameplay timestamp extraction and current-patch validation remain NOT_CHECKED for all three.
+
+
+## T. Ana utility and Genji ability / Dragonblade candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-042 | Ana Guide — The BEST Ana Guide in Overwatch 2 | Kajor | 2023-02-04 | https://www.youtube.com/watch?v=6sT8k4-XNII | Ana; Biotic Rifle; Biotic Grenade; Sleep Dart; Nano Boost; positioning; rotations; support synergy | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-043 | Tips for Each Genji Ability Overwatch 2 | Hcpeful | 2022-10-14 | https://www.youtube.com/watch?v=ZIVAmgfvwoI | Genji; ability mechanics; Deflect; Dragonblade techniques; historical OW2 launch-era context | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-42 provides timestamped sections for Nano Boost usage (06:10), positioning/playstyle/rotations (08:08), and support synergy (12:16). It is a useful Ana-side companion to the existing Genji coaching material, but its 2023 patch context is historical and ability/balance details require revalidation.
+- OWV-43 explicitly includes a Dragonblade techniques section (04:49), alongside firing animation cancels and Deflect usage. It is an individual OW2-era video, but was published near the game's launch; preserve it as historical mechanics material rather than current-patch authority.
+- Both entries have individual YouTube IDs and observed metadata. Neither has undergone full playback review, gameplay timestamp extraction, frame-level annotation, or current-patch validation.
+- Existing OWV-027 already covers support ultimate decisions; it was not duplicated in this cycle.
