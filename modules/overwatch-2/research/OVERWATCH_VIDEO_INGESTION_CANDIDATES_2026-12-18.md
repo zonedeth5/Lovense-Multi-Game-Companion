@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 47 (2 additions in cycle 12).
+- Verified individual video URLs in this seed: 49 (2 additions in cycle 13).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -319,3 +319,18 @@ Curation notes:
 - OWV-047 description identifies the OWCS Korea Stage 1 playoff match WAY vs T1, played February 28, 2025, and lists Genji among the heroes played. Indexed map starts are 0:00, 14:49, 30:01, 46:01, and 53:39; these are map chapter boundaries, not verified Genji engagement timestamps.
 - OWV-047 is professional match POV material, not a coaching tutorial. Use it to locate candidate teamfight sequences only after playback review.
 - Both are OW2-era sources but remain patch-specific historical evidence. Full playback review, frame-level annotation, event timestamp extraction, and current-patch validation remain NOT_CHECKED.
+
+
+## X. OWCS professional Genji player-POV match candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-048 | [Proper] Genji GOD — Team Falcons vs Twisted Minds — Upper Quarterfinals — OWCS World Finals | ObsSojourn | 2024-12-07 | https://www.youtube.com/watch?v=weBEyEo6gLM | Genji; Proper; Team Falcons; Twisted Minds; OWCS World Finals; professional player POV; Oasis; New Junk City; King's Row | YouTube title, creator, publication date, match, hero list and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-049 | [Proper POV] One of the GREATEST Genji Performances of All TIME — Team Falcons vs Crazy Raccoon | ObsSojourn | 2024-10-07 | https://www.youtube.com/watch?v=3zgYNsawGfU | Genji; Proper; Team Falcons; Crazy Raccoon; OWCS Asia LAN Stage 2 Grand Finals; professional player POV; multi-map match | YouTube title, creator, publication date, match, hero list and chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-048 description lists Genji as the hero played and identifies the OWCS World Finals upper-quarterfinal match. Indexed map starts: Oasis 0:00; New Junk City 10:49; King's Row 22:13.
+- OWV-049 description identifies the OWCS Asia LAN Stage 2 Grand Finals between Team Falcons and Crazy Raccoon. Listed heroes include Genji, Echo, and Widow. Indexed map starts: Lijiang Tower 0:00; Gibraltar 11:19; Runasapi 27:36; Suravasa 38:12; King's Row 46:53; New Junk City 1:04:02; Ilios 1:17:39.
+- The chapter timestamps are map boundaries, not verified Genji blade activations or teamfight event timestamps.
+- These are professional player-POV match recordings, not coaching tutorials. Treat them as candidate source footage for later manual review.
+- Both are OW2-era 2024 sources; exact patch applicability to any present-day build remains NOT_CHECKED. Full playback review, frame-level annotation, and event timestamp extraction remain NOT_CHECKED.
