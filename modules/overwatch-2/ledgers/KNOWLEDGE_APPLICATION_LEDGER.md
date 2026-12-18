@@ -1125,3 +1125,32 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Search scope:** Same bounded P0-01 synthesis; no independent external full-text source intake performed.
 - **Reason:** Second claim slot remains unfilled rather than inventing a second source-backed claim.
 - **Status:** NO_NEW_CLAIM; no source/adaptation/promotion entry created.
+
+
+## OW2-KNOW-041 — CFR timestamp agreement does not certify VFR or ordinal chunk ownership
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1; Stage 9 Step 5.
+- **Claim:** Agreement between two decoders on a short CFR synthetic clip is a narrow compatibility observation; it does not establish VFR timestamp correctness, B-frame presentation order, repeated-PTS group integrity, discontinuity classification, or exact ordinal chunk coverage.
+- **Evidence class:** DERIVATION + USER_REPORTED_OBSERVATION + STATIC_REVIEW.
+- **Provenance:** User-provided BUILD-006K transcript; Stage 4 P0-01 report blob 37648220babdeae63007ac3e17402d23acfab762; Stage 8 E9 requirements blob 557b52d0759317879e47b150142b5963efe0191e; P0-02 semantics blob 887221a887fed83517669f101a72dfba9d1dc409; Stage 5 report blob pending final fetchback.
+- **Scope/method:** Compare the reported 20-frame/2-second/10-fps CFR result with the explicitly untested PTS pathologies and ordinal invariants. No independent local execution or real media was used.
+- **Assumptions:** The supplied fixture was generated as CFR and the captured command output is accurate.
+- **Uncertainty/alternative:** The observed timestamp agreement applies only to the supplied fixture and exact tool versions; it may not generalize to VFR, other codecs, or timestamp pathologies.
+- **Counterevidence:** A pinned-decoder synthetic suite with independently specified VFR/B-frame/PTS expected maps could validate those specific cases; it has not been run.
+- **Falsifier:** Repeated pinned-input runs or oracle comparisons showing that the CFR fixture alone exercises all listed pathologies would challenge this scope distinction; otherwise broader fixtures are required.
+- **Project implication:** Keep VFR/B-frame/PTS/ordinal coverage as separate correctness gates; do not promote BUILD-006K CFR evidence to general chunk correctness.
+- **Status:** DERIVED; NOT_TESTED beyond the user-reported CFR fixture; UNPROMOTED.
+
+## OW2-KNOW-042 — Event labels require frame evidence and clock uncertainty; chapters are not event ground truth
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1; Stage 9 Step 5.
+- **Claim:** A video chapter marker or creator description can guide navigation and candidate selection but cannot establish a frame-level gameplay event timestamp. An event label must retain immutable frame/source/timebase lineage, observed-versus-inferred status, and timestamp uncertainty; cross-chunk events retain one event identity with multiple evidence references.
+- **Evidence class:** DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Provenance:** Canonical catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e (temporal-envelope section and repeated chapter-vs-event warnings); Stage 4 P0-01 annotation-sidecar requirements blob 37648220babdeae63007ac3e17402d23acfab762; Stage 5 report blob pending final fetchback.
+- **Scope/method:** Reconcile event-time uncertainty representation with ingestion's immutable frame/chunk ownership and the independent gameplay-telemetry sidecar boundary.
+- **Assumptions:** Event times come from frame-level evidence or a separately identified annotation process, not chapter metadata alone.
+- **Uncertainty/alternative:** Chapters are useful weak priors/search hints; they may become evidence only after independent frame-level review.
+- **Counterevidence:** A source-authoritative chapter contract could establish exact event-time semantics for a specific field; none is established for the catalog entries.
+- **Falsifier:** An authoritative source contract plus independently verified alignment could show a particular chapter field is exact event ground truth.
+- **Project implication:** Keep labels in immutable sidecars; retain event identity across chunk boundaries; never treat chunk boundaries, chapter markers, or descriptions as event truth.
+- **Status:** DERIVED; STATIC_ONLY; NOT_PROMOTED.
