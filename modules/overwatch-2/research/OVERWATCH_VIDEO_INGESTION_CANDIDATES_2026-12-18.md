@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 71 (2 additions in cycle 23).
+- Verified individual video URLs in this seed: 73 (2 additions in cycle 24).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -485,3 +485,18 @@ Curation notes:
 - OWV-071 publication metadata is from a third-party video index; direct YouTube metadata remains NOT_CHECKED. Retain that provenance distinction.
 - Neither video has been fully reviewed. Chapter timestamps and creator-written critique summaries are not in-match event timestamps.
 - Both require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review.
+
+
+## AH. 2026 mL7 support-wide educational and hero-change videos — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-072 | How to play EVERY SUPPORT in Overwatch Season 5 | mL7 | 2026-10-09 | https://www.youtube.com/watch?v=YCsBedVmdBY | 2026 upload; support; all-support guide; Ana; Baptiste; Brigitte; Illari; Juno; Kiriko; Lifeweaver; Lucio; Mercy; Mizuki; Moira; Wuyang; Zenyatta; hero-specific instruction; chapter-indexed | YouTube title, creator, publication date, views/likes, description and chapter list observed; full playback review NOT_CHECKED |
+| OWV-073 | I CHANGED EVERY SUPPORT IN OVERWATCH | mL7 | 2026-06-30 | https://www.youtube.com/watch?v=S5Gt3WnPJXs | 2026 upload; support; all-support hero coverage; subrole passives; Ana; Baptiste; Brigitte; Illari; Juno; Kiriko; Lifeweaver; Lucio; Mercy; Mizuki; Moira; Wuyang; Zenyatta; role mechanics; hero changes | YouTube title, creator, publication date, views/likes, description and chapter list observed; full playback review NOT_CHECKED |
+
+Curation notes:
+- Both are individual YouTube videos uploaded in calendar year 2026 and satisfy the active admission filter.
+- OWV-072 is a broad instructional guide with chaptered segments for the support roster. It may support hero-specific sampling, but each chapter must be inspected before extracting gameplay or coaching claims.
+- OWV-073 covers support subrole passives and hero-specific changes, with chapter markers for the support roster. It is educational/overview content rather than a formal player VOD review.
+- Both sources are from mL7. Treat creator identity and metadata as observed; do not infer that the material reflects current live balance beyond its stated Season 5 context.
+- Chapter timestamps are video-navigation markers, not in-match event timestamps. Full playback review, event extraction, frame annotation, and patch applicability remain NOT_CHECKED.
