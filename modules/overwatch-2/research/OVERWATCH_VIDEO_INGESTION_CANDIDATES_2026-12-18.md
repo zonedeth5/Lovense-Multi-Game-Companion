@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 51 (2 additions in cycle 14).
+- Verified individual video URLs in this seed: 53 (2 additions in cycle 15).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -348,3 +348,17 @@ Curation notes:
 - OWV-051 has explicit chapter markers for Kitsune Rush (10:56), win conditions (13:08), positioning (16:44), and synergies (17:36), as well as Swift Step and Protection Suzu sections. The description explicitly identifies the video as an Overwatch 2 Kiriko guide.
 - OWV-051 is a 2023 guide and therefore historical. Its conceptual coverage can guide later review, but ability values, cooldowns, and balance assumptions must not be carried forward without patch validation.
 - Neither source has undergone full playback review, frame-level annotation, gameplay event timestamp extraction, or current-patch validation.
+
+
+## Z. OWCS support player-POV and multi-match support footage — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-052 | SUPPORT POV: TEAM SCHMUNGUS FULL GAMES FOR OWCS STAGE 2 QUALIFIERS | mL7 | 2024-04-10 | https://www.youtube.com/watch?v=8sBwjOJLEJk | Support; OWCS Stage 2 qualifiers; Team Schmungus; Ana; Illari; Lifeweaver; Brigitte; Kiriko; Moira; Baptiste; multi-match POV; historical 2024 OW2 context | YouTube title, creator, publication date, description, and match/hero chapter labels observed; full video review NOT_CHECKED |
+| OWV-053 | [CH0R0NG POV] Crazy Raccoon vs Team Falcons - Grand Finals - DH Dallas OWCS | ObsSojourn | 2024-06-05 | https://www.youtube.com/watch?v=N8jQVEKJEKk | Lucio; CH0R0NG; Crazy Raccoon; Team Falcons; DreamHack Dallas; OWCS Grand Finals; professional player POV; boop; displacement; historical 2024 OW2 context | YouTube title, creator, publication date, description, match context, and map chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-052 is a multi-match support POV compilation. Its description indexes 11 opponent/match segments and identifies hero pools per segment, including Ana/Illari/Lifeweaver/Brigitte, Kiriko/Moira, and Baptiste. Segment boundaries are match/chapter boundaries, not verified in-game event timestamps.
+- OWV-053 is a CH0R0NG Lucio POV for the DreamHack Dallas OWCS Grand Finals. The description specifically calls out boop plays and a King's Row bash interaction; these are creator-described highlights, not independently verified frame annotations.
+- OWV-053 indexed map starts: Oasis 0:00; New Junk City 15:57; Gibraltar 30:01; New Queen Street 45:25; King's Row 56:12; Ilios 1:12:42. These are map boundaries, not Lucio event timestamps.
+- Both are 2024-era OW2 sources. Exact patch applicability to current builds remains NOT_CHECKED. Full playback review, event-level timestamp extraction, and frame annotation remain NOT_CHECKED.
