@@ -127,3 +127,16 @@ This additive module instruction implements the repository-wide coordination req
 - If a required register/document cannot be read or written, stop substantive work and record the blocker; do not bypass the gate.
 - When a durable finding, user decision, reusable method, or cross-loop warning materially affects other agents, append one evidence-labelled entry to `SHARED_AGENT_KNOWLEDGE.md` with source, scope, limitations, status, and falsifier/review trigger. Do not copy secrets, personal data, or private assets.
 - The current user-directed hybrid policy design is recorded as GK-005. Apply it as a design preference only: immutable versioned baseline schema plus host-resolved trusted policy instances. Host trust owner, registry, trust root, and inventory authority remain unidentified; do not invent them.
+
+
+## User-directed mandatory governance read, process memory, two-claim cadence, and complete footer — 2026-12-18
+
+This additive instruction implements the current user-authorized process rule. It supersedes earlier one-claim-per-turn wording in historical amendments below/above while preserving the one-feature-at-a-time rule and all task/safety constraints.
+
+- At the beginning of every MOD-OW2 project turn, read the complete current `MODULE_PRIMARY_GOVERNANCE_v1.2.md` or later successor; verify its blob SHA/version. Do not rely on cached excerpts.
+- Read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` every turn. Append durable process knowledge after work when warranted; otherwise record `NO_NEW_MEMORY_CHANGE`.
+- Target two new high-signal, source-backed claims per turn, maximum two. Full-text sources and exact provenance are required for literature claims. Each record includes methods, scope, assumptions, limitations, uncertainty/confounders, alternative explanations, counterevidence, falsifier, evidence class, verification status, and project implication.
+- If fewer than two claims pass the evidence gate, record the actual search scope and `NO_NEW_CLAIM` for each unfilled slot. Never fabricate a claim or lower the evidence bar.
+- Keep one bounded task/stage per turn. Route source claims, adaptations, synthetic/math claims, and promoted claims to their correct ledgers; preserve ownership and promotion gates.
+- Every user-visible project response ends with the complete valid YAML persistence footer. After repository work, update the canonical root footer additively and fetch it back exactly before claiming persistence.
+- These rules do not authorize media acquisition, real-media annotation, training, empirical transfer, production, live-game activity, or device actuation. OW2-BLK-006 and all existing gates remain active.
