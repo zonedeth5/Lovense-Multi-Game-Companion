@@ -2607,3 +2607,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW. JSON serialization/parsing and exact GitHub fetchback succeeded; no JSON Schema engine, tests, compile, CI or benchmark run.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation adjudication, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
 - **Next:** Stage 9 Step 8 architecture adaptation only after adversarial review of the schema's missing conditionals/required fields; first complete the Stage 9 Step 7 design acceptance gaps if required. Do not implement or execute tests in this turn.
+
+
+### Progress — 2026-12-18 — TASK-OW2-VIDEO-INGEST-001 parallel P0-01 candidate reconciliation
+
+- **Status:** Static adversarial comparison completed. The registered Stage 9 Step 7 candidate A remains DRAFT / NOT_CANONICAL / NOT_TESTED. A separately authored candidate B was preserved as a parallel alternative; neither is promoted and no acceptance checkbox is closed.
+- **Candidate A:** schema blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; vectors blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; report blob 83658025f952526a245f1b59b95e0c6c02169417.
+- **Candidate B:** schema blob bda214f60636f81d4b7c193ab1007d55677ace4a; vectors blob ef80f5755bb782d716e8b20739570acdcbebbf64; report blob 51b32e7d4d046c399b674990a5dafcd4ee017b6f.
+- **Reconciliation:** modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md; blob e953d18a499a5a98e0a4de2fdee8a57d9a68741c. Formal Definitions Register amendment A7 appended; blob c6596c8f8850241b1820a28e67dc6efe74372733.
+- **Key gaps:** Candidate A omits MediaObjectRevision/WorkerObservation and Job idempotency key; parent references/creation timestamp are incomplete; frame, metric and annotation conditionals and nested closure need strengthening; P01-26 combines two distinct error causes. Candidate B supplies more lifecycle types and typed references but still has interval-null, metric-registry, conditional-schema and authority-null gaps.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. Both vector sets have 36 unique IDs but remain descriptors with execution_status NOT_RUN. No schema engine, tests, compile, CI, benchmark or media activity.
+- **Claims/process:** two NO_NEW_CLAIM slots; NO_NEW_MEMORY_CHANGE; NO_NEW_PROCESS_ADAPTATION.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Next bounded action:** create a versioned successor schema draft that resolves the A-01..A-10 gaps while preserving both original candidates and all P01 identifiers; no implementation or media access.
