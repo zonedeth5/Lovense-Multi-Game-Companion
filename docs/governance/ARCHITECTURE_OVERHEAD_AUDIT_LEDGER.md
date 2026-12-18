@@ -2232,3 +2232,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_CANONICAL_PIPELINE_CHANGE; P0-02 semantic proposal only; v0.1 unchanged; not implemented or tested.
 - **Evidence:** DERIVATION + STATIC_REVIEW; report `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP2-P0-02-ORDINAL-OWNERSHIP-2026-12-18.md` pending commit/readback.
 - **Next measurement:** after authority and implementation gates, use synthetic fixtures to measure timestamp-map bytes/frame and mapping/validation CPU cost before any optimization. No media-byte benchmark authorized or run.
+
+### ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP3 — typed nullable-measurement semantics
+
+- **Run/task:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1; TASK-OW2-VIDEO-INGEST-001.
+- **Pipeline slice:** source/timestamp/resource/validation measurements → per-metric availability envelope → worker result aggregation → manifest validation.
+- **Static finding:** Binding the value or unavailability reason inside each metric record removes the detached telemetry-availability lookup and its key-synchronization risk. This is a schema/validation simplification, not a runtime optimization result.
+- **Architecture overhead:** No new worker, service, queue, middleware hop, or runtime dependency is proposed. A per-metric envelope increases manifest field/serialization size and may increase validator work; this cost is expected but not measured. It can also increase evidence-reference cardinality.
+- **Correctness tradeoff:** Explicit per-metric reasons make partial measurements visible and prevent zero substitution, but add enum/version maintenance and require aggregation to preserve each field's status and provenance. A compact detached map is retained only as a derived reporting view, never as the source of truth.
+- **Measured:** manifest bytes/metric, serialization CPU, validator CPU, aggregation latency, evidence-reference cardinality, storage amplification, and worker throughput all NOT_MEASURED.
+- **Failure risks:** An incomplete reason enum may encourage free-form values; field wrappers can be malformed unless the future P0-01 validator enforces a strict discriminated union; a structurally valid value can still be false or unauthorized.
+- **Disposition:** NO_CANONICAL_PIPELINE_CHANGE; P0-03 semantic proposal only; v0.1 unchanged; not implemented, tested, benchmarked, or promoted.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW; Stage 9 Step 3 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md; Stage 7 schema blob eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c; Stage 8 review blob 590528f26b64850c20a37ef31d119dd7d447067d.
+- **Next bounded action:** Synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only; do not implement or access media.
