@@ -1,0 +1,72 @@
+# Overwatch 2 High-Signal Video Ingestion Candidates
+Date: 2026-12-18
+Status: WORKING SEED — NOT YET 100 VERIFIED VIDEOS
+Branch: community-development
+Purpose: Curate high-signal Overwatch instructional and competitive videos for metadata-first ingestion.
+
+## Curation policy
+Prioritize long-form coaching, role/hero guides, positioning, timing, cooldown/ultimate tracking, map control, VOD review, and professional match VODs. Prefer original creator uploads and official esports sources. Avoid duplicate compilations, Shorts, generic highlights, and low-context clips.
+A link is marked VERIFIED when an individual video URL/title/creator was returned by the current research pass or was independently enumerated in a cited source. Older carried-forward candidates are marked NEEDS_RECHECK. Metadata discovery does not grant download rights; acquire only content the user owns or is otherwise authorized to archive. Store metadata and source URLs otherwise.
+
+## A. Verified individual video candidates
+
+| ID | Video | Creator/source | Signal | URL | Verification |
+|---|---|---|---|---|---|
+| OWV-001 | Overwatch 2 Beginner Guide | mL7 Two | Broad fundamentals; maps, regrouping, roles, hero introductions | https://www.youtube.com/watch?v=hiGCWJX89uY | VERIFIED |
+| OWV-002 | I Coached the BEST Educator in OW2 (Pro Support Coaching!) | Spilo feat. KarQ | Pro-level support macro/micro, positioning, timing | https://www.youtube.com/watch?v=PWdACSRG9GQ | VERIFIED |
+| OWV-003 | Educational Unranked To GM — Tracer | A10 | High-level mechanics, decision-making, rank progression | https://www.youtube.com/watch?v=mXi6fbNbHmA | VERIFIED |
+| OWV-004 | Educational Unranked To GM — Zarya | A10 | Tank fundamentals and applied gameplay | https://www.youtube.com/watch?v=sEdQXCgs1JM | VERIFIED |
+| OWV-005 | Overwatch 2 Best Settings — Complete Guide | KarQ | Settings, controls, hero-specific settings, audio/HUD | https://www.youtube.com/watch?v=0gBculFJSJQ | VERIFIED |
+| OWV-006 | The COMPLETE OW2 TANK GUIDE (2024) | Spilo | Tank fundamentals, matchups, cooldowns, ultimates, space | https://www.youtube.com/watch?v=1CrDa2pkKjA | VERIFIED |
+| OWV-007 | Falcons vs New Era — OWCS Korea | CommanderX VOD collection | Full competitive match; teamfight and coordination examples | https://youtu.be/3q8TRmC7HpA | VERIFIED |
+| OWV-008 | Crazy Raccoon vs ZETA Division — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/W0H-E_Dgw3Y | VERIFIED |
+| OWV-009 | Poker Face vs Way — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/janYO4VGXoM | VERIFIED |
+| OWV-010 | T1 vs Vesta Crew — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/-44flwmzUNI | VERIFIED |
+| OWV-011 | Poker Face vs Falcons — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/M6OMo5hyv0w | VERIFIED |
+| OWV-012 | Crazy Raccoon vs From The Gamer — OWCS Korea | CommanderX VOD collection | Full competitive match | https://youtu.be/zeVj-5r57Gk | VERIFIED |
+
+## B. High-value source collections for expansion
+These are discovery sources, not counted as individual videos:
+- Spilo coaching library: https://coachspilo.com/
+- Spilo/Upwatch strategy guide: https://upwatch.gg/guides/macro-fundamentals
+- KarQ gameplay tips guide: https://upwatch.gg/guides/practical-overwatch-tips
+- Upwatch guide index: https://upwatch.gg/
+- Official Overwatch Esports channel: https://www.youtube.com/@ow_esports
+- GameLeap Overwatch channel catalog: https://www.youtube.com/@GameLeapOverwatch
+
+## C. Additional carried-forward candidates — recheck before ingestion
+These were mentioned in the prior working conversation but their individual video metadata has not been revalidated in this pass. Do not count them toward the verified total until checked:
+- https://www.youtube.com/watch?v=p1OocKT2d60
+- https://youtu.be/HdfkA-4fJ78
+- https://www.youtube.com/watch?v=kftgChgubtc
+- https://www.youtube.com/watch?v=v_QVBHABA4A
+- https://www.youtube.com/watch?v=_xGt0YF1pZ8
+- https://youtu.be/yvuTgVhLx-Q
+- https://youtu.be/MhxKfCtn8k8
+- https://youtu.be/GhecOC7GkAM
+- https://youtu.be/DH8VOYAUjEQ
+- https://www.youtube.com/watch?v=1ktIX9h3Ezs
+- https://www.youtube.com/watch?v=Y14TrcdEsZU
+
+## D. Ingestion record schema
+Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
+
+## E. Current completion accounting
+- Verified individual video URLs in this seed: 12.
+- Additional carried-forward URLs awaiting recheck: 11.
+- Target: at least 100 verified individual videos.
+- Target status: NOT MET.
+- Metadata completeness: PARTIAL.
+- Rights clearance: NOT ESTABLISHED.
+- Media downloads: NOT STARTED.
+
+## F. Next curation batch
+Expand by role and skill domain:
+1. Tank: space creation, engage/disengage, matchup and cooldown guides.
+2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
+3. Support: positioning, sightlines, cooldown trading, ult economy.
+4. Game sense: fight planning, regrouping, tempo, map control, ult tracking.
+5. Competitive: official OWCS match VODs and high-level team analysis.
+6. VOD reviews: annotated decision-making across ranks.
+
+Deduplicate by YouTube video ID. Do not substitute search-result pages for individual video URLs. Do not fabricate IDs. Do not bulk-download third-party media absent authorization.
