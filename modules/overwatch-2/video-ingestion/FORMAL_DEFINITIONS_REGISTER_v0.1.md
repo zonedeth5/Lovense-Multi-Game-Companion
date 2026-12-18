@@ -684,3 +684,17 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - JSON Schema format assertion, frame-state conditional rules, rational gcd reduction, cross-record uniqueness/coverage, source-specific canonicalization, immutable attempt/result lineage, and publication commit semantics remain semantic-validator requirements.
 - OW2-CID-CBOR-1 IDs remain NOT_COMPUTED pending cross-language golden vectors and malformed-input conformance.
 - OW2-BLK-006 remains ACTIVE; no media acquisition, annotation truth, training, empirical transfer, production or live use is authorized by this draft.
+
+
+## 16. Additive amendment A7 — parallel P0-01 schema candidate reconciliation — 2026-12-18
+
+- **Scope:** Static comparison of two independently authored P0-01 schema/vector candidates on `community-development`; neither is canonical.
+- **Candidate A:** `OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json` blob `e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5`; vectors blob `8e31a4d38de6ea2148ccb36bb2b404239c2123d3`; Stage 9 Step 7 report blob `83658025f952526a245f1b59b95e0c6c02169417`.
+- **Candidate B:** `OW2-VIDEO-INGEST-SCHEMA-v0.2.json` blob `bda214f60636f81d4b7c193ab1007d55677ace4a`; vectors blob `ef80f5755bb782d716e8b20739570acdcbebbf64`; report blob `51b32e7d4d046c399b674990a5dafcd4ee017b6f`.
+- **Reconciliation report:** `modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md`; blob `e953d18a499a5a98e0a4de2fdee8a57d9a68741c`.
+- **Definition:** Both candidates preserve P01-01..P01-36 exactly once and remain DRAFT / NOT_CANONICAL / NOT_TESTED. Candidate A has nine record types and richer ACCEPT_AS_UNDEFINED / ACCEPT_AS_ORDER_UNRESOLVED / DEFER_PUBLICATION dispositions. Candidate B has eleven record types, typed parent references, reason-coded NOT_COMPUTED identity, and a separate frame-row schema.
+- **Adversarial findings:** Candidate A still needs required parent refs/creation time, typed parent refs, MediaObjectRevision and WorkerObservation, Job idempotency key, frame-state conditionals, DTS/packet/keyframe fields, nested-object closure, estimated-metric conditionals, complete annotation clock/evidence/adjudication fields, split P01-26 subcases, and an independent expected-frame oracle. Candidate B still needs a unified version convention, typed unavailable intervals, a versioned metric registry, schema conditionals, authority null semantics, and pinned frame-row validation.
+- **Decision:** Preserve both candidates; do not overwrite or promote either. A successor must merge their strengths, address the listed gaps, retain all original vector IDs, and remain design-only until schema-engine/semantic-validator conformance is executed.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. No tests, schema engine, compile, CI, benchmark, media, playback, annotation, training or external literature.
+- **Status:** PARALLEL_DRAFTS_PRESERVED; CANONICAL_SELECTION_DEFERRED; P0-04 OPEN; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Falsifier/review trigger:** A successor schema that still omits a Step 4 record/field or accepts one of the 36 prohibited cases requires further amendment. Independent validators disagreeing on a vector blocks promotion.
