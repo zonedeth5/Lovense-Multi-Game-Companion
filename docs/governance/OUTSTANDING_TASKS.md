@@ -2524,3 +2524,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP5 appended; no new runtime hop; overhead NOT_MEASURED.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + USER_REPORTED_SYNTHETIC_TRANSCRIPT. No code, schema, validator, tests, compile, CI, benchmark, platform probe, media bytes, fork, vote, merge or canonical pipeline change.
 - **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access.
+
+
+
+
+### TASK-OW2-GAMEPLAY-TELEMETRY-001 — Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1 — Stage 3 mathematical decomposition
+
+- **Status:** Stage 3 complete at derivation/design level; parent task remains CLAIMED / OPEN.
+- **Preflight:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; PROCEED_WITH_LIMITS for full-text research and static math only; OW2-BLK-006 ACTIVE.
+- **Source/claims:** OW2-SRC-099 (CVPR 2024 TSP-Net); OW2-KNOW-045/046 EXTERNAL, unreplicated and unpromoted.
+- **Adaptations:** ADAPT-OW2-039/040 proposed only.
+- **Report:** modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md; blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f.
+- **Result:** Formalized proposal tuple, independent onset/offset uncertainty, candidate uncertainty terms, reviewer-minute budget objective, random/equidistant warm-start baseline, and event-identity constraints on boundary refinement. No thresholds fixed without eligible pilot evidence.
+- **Evidence:** EXTERNAL full-text + DERIVATION + STATIC_REPOSITORY_REVIEW; no simulation, tests, media, training, Colab or backtest.
+- **Next:** Stage 4 synthetic conformance specification; no real media or live game.
