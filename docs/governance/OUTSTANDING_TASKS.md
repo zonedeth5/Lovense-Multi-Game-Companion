@@ -2483,3 +2483,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** STATIC_REVIEW + DERIVATION only. No code, tests, compile, CI, benchmark, platform probe, media acquisition, fork, vote, merge, or canonical pipeline change. Rights UNKNOWN / DEFERRED; 50 GB remains a planning ceiling only.
 - **Disposition:** DIALECTIC_SYNTHESIS_COMPLETE_WITH_OPEN_PLATFORM_DEPENDENCIES; NOT_READY_FOR_IMPLEMENTATION.
 - **Next:** Stage 7 — prepare a versioned isolated candidate contract and machine-readable manifest schema; no implementation or media access.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 185 — Stage 9 Step 3: P0-03 typed nullable-measurement semantics
+
+- **Status:** Stage 9 Step 3 complete with limits; parent remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static P0-03 semantics only. OW2-BLK-006 remains ACTIVE and constrains media-byte acquisition, rights, annotation truth, training, empirical transfer, production and live use.
+- **Inputs:** Stage 7 candidate schema v0.1 blob eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c; Stage 8 adversarial review blob 590528f26b64850c20a37ef31d119dd7d447067d; Stage 9 dependency-order report blob 57a7ba14ff305a7313ca882d86205583811af8d3; Stage 9 Step 2 ordinal semantics report blob 887221a887fed83517669f101a72dfba9d1dc409.
+- **Semantics proposed:** Typed per-metric VALUE/UNAVAILABLE union; closed unavailable-reason vocabulary; origin/unit/provenance rules; paired rational values; zero-denominator and dependency-unavailable handling; incomplete-coverage semantics; detached telemetry_availability is non-authoritative and may only be a derived summary.
+- **Artifacts:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md; blob 1083ca0d82c73aec6dd11c8269a4bcd038c239a3. Knowledge claim OW2-KNOW-038 appended; architecture audit ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP3 appended.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW. Twenty-two synthetic acceptance/rejection cases specified but NOT_EXECUTED. No code, schema validator, tests, compile, CI, benchmark, platform probe, media acquisition, fork, vote, merge, or canonical pipeline change.
+- **Disposition:** P0-03 semantics PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED. Stage 7 v0.1 preserved unchanged; P0-01 and P0-04 not started.
+- **Next:** Run 7 / Global Cycle 186 / Overwatch Module Cycle 185 / Turn 1 — synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only; preserve unresolved ID grammar and P0-04 platform dependencies; no implementation or media access.
