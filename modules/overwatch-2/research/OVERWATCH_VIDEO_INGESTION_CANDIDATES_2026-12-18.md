@@ -98,3 +98,49 @@ Note: OWV-006 (the full Spilo tank seminar) was checked as a duplicate and not r
 | OWV-022 | Positioning Guide: The BEST Basic Positioning Guide to SUPPORT in Overwatch 2 | Creator not confirmed in retrieved result | 2023-era listing | https://www.youtube.com/watch?v=Cw2roZk8gvE | Support; team-relative positioning; high ground; composition-dependent spacing; dive/brawl/spam matchup | Glasp highlight page resolves to canonical YouTube ID and contains timestamped notes; creator/date require direct verification; full video review NOT_CHECKED |
 
 The support seminar includes timestamped hero sections and VOD-review segments, including pressure, target priority, off-angle positioning, and supporting the aggressor. The positioning guide's creator and exact publication date remain unconfirmed in this pass, so its metadata completeness is PARTIAL. Older-patch material must be labeled historical and ability-specific advice revalidated.
+
+## J. Research notes retained for envelope / engagement-timing mathematics — 2026-12-18
+
+These notes preserve the source material as inputs to future timing-math decisions. They are not validated coefficients, thresholds, or causal findings. Keep the user's phrase “envelope timing math” as the working label until the intended mathematical construct is explicitly defined.
+
+### Candidate evidence to retain
+- OWV-013 and OWV-018: DPS positioning, off-angle decisions, and engagement timing.
+- OWV-019: Sigma positioning, cooldown expenditure, pressure, and space creation.
+- OWV-020 through OWV-022: support positioning, utility timing, and response to tank engagements.
+- OWV-006: existing full tank seminar; retain as a reference, do not duplicate.
+
+### Timing variables to preserve jointly
+| Variable | Operational meaning | Evidence requirement |
+|---|---|---|
+| t_position_ready | Earliest time a role has a usable position/angle with cover and an exit route | Timestamped visual/game-state observation; otherwise UNKNOWN |
+| t_tank_commit | First observable tank commitment to engage or contest space | Timestamped action; distinguish intent inference from visible action |
+| t_support_response | First observable support utility/healing/damage response relevant to that commitment | Timestamped action and ability identity where observable |
+| t_enemy_response | First observable opposing resource or pressure response | Timestamped action; unknown if not visible |
+| t_space_change | First observable gain/loss/abandonment of relevant space | Explicit spatial/positional annotation; avoid inferring from kill alone |
+| t_conversion | First observable conversion into advantage, disengage, or lost fight state | Outcome label with confidence and temporal window |
+
+### Derived intervals for later testing
+- Position-to-commit lead: Δt_position_commit = t_tank_commit - t_position_ready.
+- Commit-to-support response: Δt_support = t_support_response - t_tank_commit.
+- Commit-to-enemy response: Δt_enemy = t_enemy_response - t_tank_commit.
+- Commit-to-space-change: Δt_space = t_space_change - t_tank_commit.
+- Commit-to-conversion: Δt_conversion = t_conversion - t_tank_commit.
+
+Do not calculate an interval when either endpoint is missing, ambiguous, or drawn from incompatible clocks. Preserve raw timestamps, source timebase, frame/sample index, and uncertainty. Negative intervals may be valid when support or enemy actions precede the tank commitment; do not clamp them to zero.
+
+### Guardrails
+1. Separate observed timestamps from inferred intent and inferred causal relationships.
+2. Preserve missingness; do not impute unknown event times as zero.
+3. Align all event times to a validated common timeline before subtracting.
+4. Record uncertainty bounds for frame-level or chapter-level timestamps.
+5. Stratify by role, hero, map, mode, composition, patch, and fight context before comparing intervals.
+6. Treat coaching videos as explanatory sources, not ground-truth labels for what happened in every match.
+7. No timing threshold or “optimal window” is admitted until tested against independently labeled VOD segments and confounders.
+8. Keep source rights and acquisition authorization separate from research-note retention.
+
+### Status
+- Notes persisted: YES
+- New video records: 0
+- Verified video count: 22
+- Timing formula validation: NOT_CHECKED
+- Empirical validation: NOT_CHECKED
