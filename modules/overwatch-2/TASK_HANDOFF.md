@@ -3096,3 +3096,16 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Evidence:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW. GitHub exact readback PASS. JSON Schema engine validation, tests, compile, CI, benchmark, simulation, media, playback, annotation, training and live activity NOT_RUN.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media acquisition or live/device operations.
 - **Next bounded action:** adversarially crosswalk the 0.2.0 schema and 36 descriptors against Stage 4 P01-01..P01-36; identify missing conditionals/fields and amend only the draft. No implementation or test execution.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 — parallel P0-01 candidate reconciliation
+
+- **Bounded action:** Static adversarial comparison of the registered Stage 9 Step 7 schema/vector draft with a supplemental parallel candidate; preserve both and identify gaps for a successor.
+- **Candidate A:** schema `OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json` blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; vector packet blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; report blob 83658025f952526a245f1b59b95e0c6c02169417.
+- **Candidate B:** schema `OW2-VIDEO-INGEST-SCHEMA-v0.2.json` blob bda214f60636f81d4b7c193ab1007d55677ace4a; vector packet blob ef80f5755bb782d716e8b20739570acdcbebbf64; supplemental report blob 51b32e7d4d046c399b674990a5dafcd4ee017b6f.
+- **Comparison:** reconciliation report `OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md`; blob e953d18a499a5a98e0a4de2fdee8a57d9a68741c. Formal Definitions A7 blob c6596c8f8850241b1820a28e67dc6efe74372733.
+- **Finding:** Candidate A has nuanced semantic dispositions but omits MediaObjectRevision/WorkerObservation, typed parent refs, required Job idempotency, and several conditional/strict nested fields. Candidate B adds these lifecycle types, typed parent refs, reason-coded NOT_COMPUTED identity and frame-row structure, but has unresolved nullable intervals, metric registry and conditional constraints. Both vector packets have exactly 36 unique P01 IDs; neither is executed.
+- **Disposition:** preserve both drafts; no canonical selection, no overwrite, no promotion, no P0 closure. P0-04 and OW2-BLK-006 unchanged.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. Schema engine, tests, compile, CI, benchmark, simulation, media, playback, annotation and training NOT_RUN.
+- **Claims:** two NO_NEW_CLAIM slots; existing OW2-KNOW-047/048 unchanged. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE; process improvement NO_NEW_PROCESS_ADAPTATION.
+- **Next bounded action:** create a versioned successor schema draft addressing A-01..A-10, preserve both original candidates and P01-01..P01-36 identifiers; do not implement or access media.
