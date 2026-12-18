@@ -1960,3 +1960,11 @@ Pair-level acceptance is conjunctive:
 - Architecture audit: ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE2 appended; no runtime hop or measured overhead.
 - Evidence limits: No media bytes, annotation, model training, Colab, tests, real-corpus backtest, live game/provider, bridge/device or actuation. OW2-BLK-006 ACTIVE.
 - Next: Stage 3 mathematical decomposition of event proposal + boundary-review selection variables and annotation-budget objective; no implementation or media access.
+
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
