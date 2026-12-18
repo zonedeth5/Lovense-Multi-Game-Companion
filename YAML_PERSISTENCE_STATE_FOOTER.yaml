@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 7
-  cycle: 188
-  turn: "7"
-  current_step: "MOD-OW2 governance compliance: read complete current governance v1.2 and complete Shared Agent Knowledge; verified two-claim and full-footer rules; recorded NO_NEW_MEMORY_CHANGE and two NO_NEW_CLAIM slots; preserved counters and task stage."
-  status: "GOVERNANCE_COMPLIANCE_VERIFIED; SIGNOUT_REGISTERED; COUNTERS_PRESERVED_NOT_ADVANCED; STAGE_CONFLICT_RETAINED; NO_NEW_MEMORY_CHANGE; TWO_NO_NEW_CLAIM_SLOTS; NO_IMPLEMENTATION; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  cycle: 189
+  turn: "1"
+  current_step: "TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 5 adversarial crosswalk completed; Stage 8 P0/P1 findings mapped against P0-01; two derived claims and GK-015 persisted; exact fetchbacks verified; no implementation or media access."
+  status: "STAGE9_STEP5_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; TWO_DERIVED_CLAIMS_UNPROMOTED; NO_IMPLEMENTATION; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,17 +30,17 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 9
     current_stage_title: "Stage 9 — synthesis and v0.2 amendment/acceptance plan"
-    stage_status: "STAGE9_STEP4_P0_01_DESIGN_DRAFTED_WITH_LIMITS; DERIVATION_PLUS_STATIC_REPOSITORY_REVIEW; NOT_IMPLEMENTED; NOT_TESTED; NOT_BENCHMARKED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE"
+    stage_status: "STAGE9_STEP5_ADVERSARIAL_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; DERIVATION_PLUS_STATIC_REPOSITORY_REVIEW; NOT_IMPLEMENTED; NOT_TESTED; NOT_BENCHMARKED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE"
     stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 9
-    next_stage_title: "Stage 9 — complete P0 semantic definitions and recursive persistence audit"
+    next_stage_title: "Stage 9 Step 6 — canonical ID preimage grammar and deterministic serialization decision only"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 4 P0-01 normative schema/validator requirements; design only"
-    claim_status: "NO_NEW_EXTERNAL_CLAIM_THIS_TURN; TWO_NO_NEW_CLAIM_SLOTS_RECORDED; P0-01_DESIGN_DERIVATION_RECORDED_SEPARATELY"
-    claim_record: "Prior OW2-KNOW-038 retained; no new literature claim this turn; see P0-01 report and two NO_NEW_CLAIM entries"
+    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 5 adversarial crosswalk; static review only"
+    claim_status: "TWO_DERIVED_CLAIMS_RECORDED; OW2-KNOW-041_AND_042; UNPROMOTED; NO_EXTERNAL_FULL_TEXT_REVIEW_THIS_TURN"
+    claim_record: "OW2-KNOW-041 and OW2-KNOW-042 appended to KNOWLEDGE_APPLICATION_LEDGER.md; derived/static; no external literature claim asserted"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Run 2 / Global Cycle 93 / Turn 1: focus-pair method setup; Worker02 owns Fortnite lifecycle+context; Worker01 owns core session-bound admission+dispatch; Worker03 owns OW2 dataset integrity+temporal grouping."
-    current_task: "Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 7 continuation: Stage 9 Step 4 P0-01 design drafted; next Stage 9 Step 5 adversarial crosswalk; no implementation, tests, media, training, or canonical change"
+    current_task: "Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1: Stage 9 Step 5 adversarial crosswalk complete; next Stage 9 Step 6 canonical ID preimage/serialization decision; no implementation, tests, media, training, or canonical change"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_V1.0_CHECKED; SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_REVALIDATED; BLK001_RESOLVED_NOT_RELEVANT; BLK002_USER_DECISION_PENDING_NOT_RELEVANT; BLK003_RESOLVED_NOT_RELEVANT; BLK004_EVIDENCE_PENDING_NOT_RELEVANT; BLK005_NOT_RUN_NOT_RECORDED_NOT_RELEVANT; BLK006_EXTERNAL_GATE_NOT_RELEVANT_TO_SYNTHETIC_SCOPE; QUEUE_CLAIMED; CHECKLIST_CHILD_ADDED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -11307,14 +11307,14 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
 
 
   parallel_workstreams:
-    active_workstream_this_turn: "gameplay_telemetry"
+    active_workstream_this_turn: "video_ingestion"
     existing_chunking_ingestion:
       task: "TASK-OW2-VIDEO-INGEST-001"
       pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
-      status: "ACTIVE_DESIGN; STAGE9_P0_01_NEXT"
+      status: "ACTIVE_DESIGN; STAGE9_STEP5_COMPLETE_WITH_OPEN_P0_P1"
       current_stage: 9
-      module_cycle: 185
-      next_action: "Synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only."
+      module_cycle: 188
+      next_action: "Stage 9 Step 6: define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access."
       changed_this_turn: false
       canonical_pipeline_changed: false
     gameplay_telemetry:
@@ -11376,10 +11376,10 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
 
   overwatch_research_state:
     run: 7
-    global_cycle: 188
-    module_cycle: 187
-    turn: 7
-    stage: 3
+    global_cycle: 189
+    module_cycle: 188
+    turn: 1
+    stage: 9
     objective: "Governance and state expansion for GitHub Overwatch video catalog, automated processing, gameplay annotation, and temporal analysis"
     repository: "zonedeth5/Lovense-Multi-Game-Companion"
     branch: "community-development"
@@ -11767,16 +11767,18 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       predecessor_path: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.1.md"
       predecessor_blob_sha: "c317f8d897b8511a419a4faae90a80d45038c994"
       atomic_read_map_blob_sha: "8280562c112a334d11b6c8851144dc39125581b1"
-      shared_agent_knowledge_blob_sha: "6454da574013ea5b7de236f3ae0cba5dbc2b0048"
-      process_improvement_ledger_blob_sha: "b43d4acfd7165782461139778a8332ad715ed8d0"
-      architecture_audit_ledger_blob_sha: "765a757c9b3a8b14c78bd708122f0800323331bb"
+      shared_agent_knowledge_blob_sha: "c8aba16a6d7df6a696fcc8570f11f5d168a7f192"
+      process_improvement_ledger_blob_sha: "12ddbf64cbbec920c5b2fda080f93045f4f53914"
+      architecture_audit_ledger_blob_sha: "5e6257af02c3bf0dc531033ad4b97d26b5f9ff8c"
       successor_blob_sha: "3984cc159aaea8a3ab611ddd9430af71b95c8cf2"
       agent_instructions_blob_sha: "dfc6b294fc65bcae9cca7a5becc33f7a066d4172"
-      sign_in_register_blob_sha: "d42758972b57fd0f3ade9014accb9f3bff11d849"
+      sign_in_register_blob_sha: "649dca7c52e506c8799ed88c48f47d695407ba7e"
       status: "EXACT_FETCHBACK_VERIFIED; SIGNOUT_REGISTERED; SEQUENCE_DEVIATION_RECORDED"
       sign_in_order_deviation: "Governance/foundation reads preceded sign-in append; no substantive research or implementation preceded sign-in."
     evidence_classes: ["DEFINITION", "DERIVATION", "OBSERVATION", "SIMULATION", "EMPIRICAL", "EXTERNAL"]
     current_claims:
+      - "OW2-KNOW-041: CFR decoder timestamp agreement is a narrow smoke-test observation and does not certify VFR or ordinal chunk ownership; DERIVATION/USER_REPORTED/STATIC; UNPROMOTED."
+      - "OW2-KNOW-042: video chapters/descriptions are navigation metadata, not frame-level event truth; event labels require frame/timebase lineage and uncertainty; DERIVATION/STATIC; UNPROMOTED."
       - "OW2-TOOLCHAIN-006K-001: PowerShell native-stderr handling likely caused the original launcher false failure; isolated corrected CPU encode passed; launcher fix pending."
       - "OW2-TOOLCHAIN-006K-002: Decord timestamp retrieval returned a NumPy ndarray in this environment; corrected .tolist() call passed."
       - "OW2-LIT-188-001: Long-video temporal chunking is a documented approach; project adaptation unimplemented."
@@ -11789,7 +11791,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - "50 GB sustained processing capacity not measured."
       - "Catalog completion counts require reconciliation."
       - "Automatic annotation prototype not implemented."
-    next_action: "Resolve the root-footer stage 3 versus latest handoff Stage 9 Step 4 completion discrepancy; then perform Stage 9 Step 5 adversarial crosswalk only after stage reconciliation."
+    next_action: "Stage 9 Step 6: define canonical ID preimage grammar and deterministic serialization decision only; keep IDs NOT_COMPUTED until a successor profile and cross-language vectors pass."
 
 
     turn_open_process_rules:
@@ -11806,34 +11808,35 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       root_footer_fetchback_after_repository_work: true
       counter_policy: "PRESERVE_LAST_CONFIRMED_COUNTERS; DO_NOT_INFER_NEXT_COUNTER"
       user_decision_date: "2026-12-18"
-      new_scientific_claims_this_turn: 0
-      claim_intake_disposition: "GOVERNANCE_ONLY_TURN; SEARCH_SCOPE_NONE; NO_FULL_TEXT_SOURCE_REVIEWED; SLOT_1_NO_NEW_CLAIM; SLOT_2_NO_NEW_CLAIM; REASON_SCOPE_LIMITED_TO_GOVERNANCE_COMPLIANCE"
-      state_reconciliation_required: true
-      status: "CURRENT_TURN_GOVERNANCE_AND_PROCESS_MEMORY_READ_VERIFIED; NO_NEW_MEMORY_CHANGE; TWO_CLAIM_SLOTS_NO_NEW_CLAIM"
+      new_scientific_claims_this_turn: 2
+      new_external_claims_this_turn: 0
+      claim_intake_disposition: "TWO_DERIVED_CLAIMS_OW2_KNOW_041_042_RECORDED; NO_EXTERNAL_FULL_TEXT_REVIEW; BOTH_UNPROMOTED"
+      state_reconciliation_required: false
+      status: "STAGE9_STEP5_COMPLETE; TWO_DERIVED_CLAIMS_RECORDED; GK_015_APPENDED; PROCESS_NO_NEW_ADAPTATION"
 
     latest_turn:
       run: 7
-      global_cycle: 188
-      module_cycle: 187
-      turn: "7"
-      task: "MOD-OW2-GOVERNANCE-COMPLIANCE"
-      stage: "9"
-      step: "Governance compliance only; no task-stage advancement"
-      report_path: "NOT_CREATED"
-      report_blob_sha: "NOT_CREATED"
-      handoff_blob_sha: "7ccf2e40176a212d2050ebd5ddf61e71ae9c1827"
-      knowledge_ledger_blob_sha: "6a3b880653dceca0f4eaf62342ecbc12ebab6964"
-      shared_agent_knowledge_blob_sha: "6454da574013ea5b7de236f3ae0cba5dbc2b0048"
-      architecture_audit_blob_sha: "765a757c9b3a8b14c78bd708122f0800323331bb"
-      process_improvement_ledger_blob_sha: "b43d4acfd7165782461139778a8332ad715ed8d0"
-      sign_in_register_blob_sha: "d42758972b57fd0f3ade9014accb9f3bff11d849"
-      sign_in_register_commit: "abfdc60b5c59c425a65653d29755cd39de9df749"
-      opening_sequence: "DEVIATION_RECORDED; complete governance/foundation reads preceded current sign-in append; no substantive work preceded sign-in"
-      evidence_class: "USER_DECISION + STATIC_GOVERNANCE_REVIEW"
+      global_cycle: 189
+      module_cycle: 188
+      turn: "1"
+      task: "TASK-OW2-VIDEO-INGEST-001"
+      stage: "9 of 9 — Step 5 adversarial crosswalk"
+      step: "Crosswalk Stage 8 P0/P1 findings against P0-01; no implementation"
+      report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md"
+      report_blob_sha: "39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f"
+      handoff_blob_sha: "c208ef68ff7351c1f129edc2d8ae4a94b40f71e3"
+      knowledge_ledger_blob_sha: "d062f080c083bd8f1fb1fc51d16edc7d6d63a732"
+      shared_agent_knowledge_blob_sha: "c8aba16a6d7df6a696fcc8570f11f5d168a7f192"
+      architecture_audit_blob_sha: "5e6257af02c3bf0dc531033ad4b97d26b5f9ff8c"
+      process_improvement_ledger_blob_sha: "12ddbf64cbbec920c5b2fda080f93045f4f53914"
+      sign_in_register_blob_sha: "649dca7c52e506c8799ed88c48f47d695407ba7e"
+      sign_in_register_commit: "720bd1f302893d968f008d3447971c386eb9463a"
+      opening_sequence: "GOVERNANCE_FIRST; full current governance and required state docs read before sign-in; deviation recorded; no substantive work before sign-in"
+      evidence_class: "DERIVATION + STATIC_REPOSITORY_REVIEW + USER_REPORTED_SYNTHETIC_TRANSCRIPT"
       new_external_claims: 0
-      no_new_claim_slots: 2
+      new_derived_claims: 2
       literature_full_text_reviews: 0
-      process_memory: "NO_NEW_MEMORY_CHANGE; GK-014, GK-015, and PROC-OW2-GOV-001 already contain the durable rule"
+      process_memory: "GK-015 APPENDED; exact blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192"
       local_build_evidence:
         build_id: "BUILD-006K"
         encode_ffprobe: "USER_REPORTED_PASS"
@@ -11851,5 +11854,5 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         tests_compile_ci_benchmark: "NOT_RUN"
         training: "NOT_STARTED"
         live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
-      next_bounded_action: "Reconcile root-footer stage 3 versus handoff Stage 9 Step 4 complete; then perform Stage 9 Step 5 adversarial crosswalk if confirmed; no implementation or media access."
-      status: "GOVERNANCE_COMPLIANCE_VERIFIED; NO_NEW_MEMORY_CHANGE; TWO_NO_NEW_CLAIM_SLOTS; NO_IMPLEMENTATION; NOT_TESTED; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+      next_bounded_action: "Stage 9 Step 6: define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access."
+      status: "STAGE9_STEP5_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; TWO_DERIVED_CLAIMS_UNPROMOTED; NO_IMPLEMENTATION; NOT_TESTED; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
