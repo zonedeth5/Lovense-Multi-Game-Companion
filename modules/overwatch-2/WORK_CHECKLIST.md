@@ -1981,3 +1981,19 @@ Pair-level acceptance is conjunctive:
 - **Architecture:** downstream label layer only; no duplicate decode/chunk pipeline, new runtime hop, or measured overhead.
 - **Verification:** full-text and static derivation PASS; tests/simulation NOT_RUN; media NONE; Colab 0 credits spent; training/backtest/live NOT_RUN; OW2-BLK-006 ACTIVE.
 - **Next:** Stage 4 technical verification — design deterministic synthetic conformance cases for typed point semantics, boundary uncertainty, overlapping event identities and annotation-budget ranking; no real media or live game.
+
+
+### CHK-AUDIT-2026-12-18-OW2-RUN7-G190-M189-T1-STAGE9-STEP6-001 — recursive checklist audit and Stage 9 Step 6 execution record
+
+- **Pre-audit branch HEAD:** 044f381def153fa77cb98407ecfd63416b413d55.
+- **Checklist opening blob:** e635a887c806afa0e387523902990bb933e1cea1.
+- **Structural region:** lines 7–125; Tier 1 through Tier 3, ending before Per-item record.
+- **Checkbox rows:** 87; checked 24; open 63.
+- **Duplicate stable IDs:** 0.
+- **Orphan dotted-child IDs:** 0.
+- **Checked parents with open descendants:** 0.
+- **Structural result:** PASS_WITH_OPEN_WORK; open work remains open.
+- **Scope:** Stage 9 Step 6 design decision only. No checklist item was marked complete by this audit; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Execution artifacts:** report blob 9d0e6d72fbe501c6590beec87574df5a3f2cab84; formal definitions A5 blob 214290720bdaefd62dd84892f29a74ce22887625; source register blob a73cf08698976b5a8ef6511037f012369e46e3a4; knowledge ledger blob 82a6cdb3dc0c152149fbbabedaa153b083c81ebf; adaptation ledger blob 01db4ad3ef669efb5df58c17a782cfef3a25ac71; Shared Agent Knowledge blob 84980e119f32dbf21c7a3314ad9f0129b93d7aab; process ledger blob c4dfa443cb89732b2e718f63de4bd28cd41d7f38; architecture audit blob 9fc149c0fb12451ad68f5619bcb01d9a2728789d; pointer registry blob c08ae9ea792861cbd2b90f6ff90784b554fc8264; queue blob 2b3abd6777014a7957c56a75584b8c847cb17d86; handoff blob 92750f548ba26abc968a36d96a9e350415a611c3; sign-in/sign-out register blob 7560de762e96ad6e2cd32a9baf52046ef20b1a56.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + EXTERNAL full-text research + DERIVATION. Encoder, cross-language tests, malformed-input tests, compile, CI, benchmark, media playback, annotation, acquisition, training and live operations NOT_RUN.
+- **Next bounded objective:** inspect authoritative Stage 9 roadmap/task queue to identify the exact next step; do not infer or assign it from the step number alone.
