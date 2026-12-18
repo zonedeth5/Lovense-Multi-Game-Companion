@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 69 (1 addition in cycle 22).
+- Verified individual video URLs in this seed: 71 (2 additions in cycle 23).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -469,3 +469,19 @@ Curation notes:
 - Both Juno and Brigitte are named in the title; exact gameplay hero sequence and coaching corrections require full playback.
 - This is the third consecutive cycle with support-focused additions; the catalog remains deliberately healer-weighted.
 - Full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review remain NOT_CHECKED.
+
+
+## AG. 2026 support VOD review and all-support gameplay — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-070 | HELP THE TEAM! \| Juno VOD Review \| Overwatch | CalamityPandaVT_OW | 2026-08-20 | https://www.youtube.com/watch?v=5vVgO6vz20c | 2026 upload; support; Juno; VOD review; torpedo targeting; vertical positioning; healbotting; damage contribution; survivability; coaching corrections | YouTube title, creator, publication date and description observed; description includes creator-authored critique summary; full playback review NOT_CHECKED |
+| OWV-071 | Overwatch But I Cant Stop Until I WIN With Every Support | Kyrsynn | 2026-10-17 | https://www.youtube.com/watch?v=6-T4kE35f9o | 2026 upload; support; all-support hero coverage; Ana; Baptiste; Brigitte; Illari; Juno; Kiriko; Lifeweaver; Lucio; Mercy; Moira; Zenyatta; Wuyang; Mizuki; multi-hero gameplay | Individual video URL, title, creator, publication date and chapter/hero list indexed by Zolotube; direct YouTube metadata not independently retrieved; full playback review NOT_CHECKED |
+
+Curation notes:
+- Both additions have 2026 publication dates in the retrieved source evidence and satisfy the current calendar-year filter.
+- OWV-070 is a dedicated Juno VOD review. Its creator-provided critique summary identifies torpedo usage, positioning/verticality, unnecessary healbotting, aggression, and survivability as review themes. These are source-described coaching points, not independently verified gameplay observations.
+- OWV-071 is a single individual video covering a win challenge across the support roster. It expands hero breadth but is not classified as a formal VOD review or coaching session. The indexed chapter list names Ana, Baptiste, Brigitte, Illari, Juno, Kiriko, Lifeweaver, Lucio, Mercy, Moira, Zenyatta, Wuyang, and Mizuki.
+- OWV-071 publication metadata is from a third-party video index; direct YouTube metadata remains NOT_CHECKED. Retain that provenance distinction.
+- Neither video has been fully reviewed. Chapter timestamps and creator-written critique summaries are not in-match event timestamps.
+- Both require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review.
