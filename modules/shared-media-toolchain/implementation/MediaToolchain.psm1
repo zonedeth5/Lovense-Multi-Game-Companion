@@ -178,7 +178,7 @@ function Install-MediaToolchain {
     $selectedPackages = @($script:Profiles[$Profile])
     $status = Get-MediaToolchainStatus -PythonExecutable $PythonExecutable
 
-    if (-not $CheckOnly -and -not $status.ffmpeg.available) {
+    if (-not $CheckOnly -and (-not $status.ffmpeg.available -or -not $status.ffprobe.available -or -not $status.ffplay.available)) {
         $winget = Get-Command -Name 'winget.exe' -CommandType Application -ErrorAction SilentlyContinue |
             Select-Object -First 1
         if ($null -eq $winget) {
