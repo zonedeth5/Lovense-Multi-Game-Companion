@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 73 (2 additions in cycle 24).
+- Verified individual video URLs in this seed: 74 (1 addition in cycle 25).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -500,3 +500,16 @@ Curation notes:
 - OWV-073 covers support subrole passives and hero-specific changes, with chapter markers for the support roster. It is educational/overview content rather than a formal player VOD review.
 - Both sources are from mL7. Treat creator identity and metadata as observed; do not infer that the material reflects current live balance beyond its stated Season 5 context.
 - Chapter timestamps are video-navigation markers, not in-match event timestamps. Full playback review, event extraction, frame annotation, and patch applicability remain NOT_CHECKED.
+
+
+## AI. 2026 multi-hero support gameplay POV — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-074 | 22 minutes of peak aura support gameplay | mL7 | 2026-07-31 | https://www.youtube.com/watch?v=DPtGIJdYOEw | 2026 upload; support; Ana; Kiriko; Juno; Baptiste; multi-hero support gameplay; high-ranked creator POV; hero transitions; positioning and utility observation candidate | YouTube title, creator, publication date, views/likes, description and chapter list observed; full playback review NOT_CHECKED |
+
+Curation notes:
+- This is an individual YouTube video uploaded in 2026 and satisfies the current admission filter.
+- The description/chapter list identifies four support segments: Ana, Kiriko, Juno, and Baptiste. It is gameplay content, not a formal VOD review.
+- Creator metadata identifies mL7 as a verified channel; the description does not establish the rank of every segment or a single match context. Do not assume all segments are from one match.
+- Chapter markers are video-navigation boundaries, not in-match event timestamps. Full playback review, match/rank identification, event extraction, frame annotation, and patch applicability remain NOT_CHECKED.
