@@ -2579,3 +2579,17 @@ These assignments apply to the three existing Checklist Worker automations. They
 - Throughput baseline: NOT_MEASURED (source-review minutes, claim-verification minutes, writing minutes, claim words/bytes, useful claims/hour, accepted bytes/review-minute).
 - OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. All ingestion and label implementation acceptance items remain open.
 - Next bounded action: construct deterministic synthetic label/chunk conformance cases for point-label semantics, uncertain onset/offset, overlapping event identity, cross-chunk events, and PTS lineage; no real media.
+
+
+### Progress — 2026-12-18 — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4 synthetic label/chunk conformance design
+
+- **Status:** Stage 4 design specification created; parent task remains CLAIMED / OPEN; OW2-GT-001 remains unchecked. No acceptance checkbox closed.
+- **Artifact:** modules/overwatch-2/research/OW2-GAMEPLAY-TELEMETRY-STAGE4-SYNTHETIC-LABEL-CHUNK-CONFORMANCE-2026-12-18.md; blob c2fc63ba5de184d5ce1a1ec0554be256413b334a.
+- **Project-variable integration:** explicit mapping for 2026 upload eligibility, creator/video/match grouping, patch/map/mode/rank/composition, role/hero with Support/Moira/Kiriko sampling priority, event families, t_position_ready, t_tank_commit, t_support_response, t_enemy_response, t_space_change, t_conversion, proposal scores, independent boundary uncertainty, PTS/timebase, frame ordinals and immutable chunk references.
+- **Synthetic conformance design:** 22 vectors cover typed point semantics, bounded and unresolved timing, missing/incompatible clocks, negative lead intervals, overlapping event identity, cross-chunk event continuity, equal-PTS and quarantined frames, high/low event density, healer stratification, 2026 filter, patch/context stratification, source-group leakage, model-signal separation, cold-start review, matched-budget evaluation and the 5/10/20/40/80-second candidate sweep.
+- **Ownership:** video ingestion remains sole owner of chunk planning and primary frame ownership; telemetry consumes immutable chunk/frame references and scores candidate configurations only. No chunker implementation or canonical pipeline change.
+- **Claims:** 0 new claims; existing OW2-KNOW-043..046 and ADAPT-OW2-037..040 referenced, not duplicated. No external full-text review in this bounded design turn.
+- **Process memory:** NO_NEW_MEMORY_CHANGE; no new cross-loop invariant.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. Synthetic vectors specified, NOT_EXECUTED. Tests/compile/CI/benchmark/media/annotation/training/Colab NOT_RUN. Throughput and best chunk duration NOT_ESTABLISHED.
+- **Blockers:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. Other blocker states unchanged.
+- **Next bounded action:** convert the 22 specification vectors into deterministic executable synthetic fixtures against the existing immutable source/frame/chunk-reference interfaces; do not implement a second chunker or use real media.
