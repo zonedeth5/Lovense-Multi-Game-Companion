@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 45 (1 addition in cycle 11).
+- Verified individual video URLs in this seed: 47 (2 additions in cycle 12).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -305,3 +305,17 @@ Curation notes:
 - Retain it as historical Overwatch 1 material. It may support study of communication, setup, initiation coordination, and ultimate sequencing, but its hero balance, ability behavior, and competitive environment must not be treated as current OW2 guidance.
 - No chapter timestamps were returned in the inspected metadata. Do not invent gameplay timestamps or infer exact activation order from the title.
 - Full playback review, frame-level annotation, gameplay timestamp extraction, and current-patch validation remain NOT_CHECKED.
+
+
+## W. OW2 Ana coaching and OWCS Genji player-POV candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-046 | Ana Coaching from a PRO Coach | Sooshi | 2024-05-10 | https://www.youtube.com/watch?v=aFp1at5G7PQ | Ana; Overwatch 2; Spilo coaching; VOD review; live coaching; positioning; ability usage; support decision-making | YouTube title, creator, publication date, description and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-047 | [WhoRU] One of the Most INSANE Genji Performances — WAY vs T1 — Playoffs — OWCS Korea Stage 1 | ObsSojourn | 2025-03-02 | https://www.youtube.com/watch?v=VlQnVbpdGt0 | Genji; OWCS Korea Stage 1; WAY vs T1; professional player POV; playoff match; map-by-map analysis; historical 2025 patch context | YouTube title, creator, publication date, match context, hero list and chapter timestamps observed; full video review NOT_CHECKED |
+
+Curation notes:
+- OWV-046 description identifies a coaching session with Spilo and indexed segments for discussion/goals (0:52–11:48), VOD review (11:49–35:00), live coaching (35:01–48:16), and review of a prior map (48:17–56:41). These are video chapter ranges, not gameplay event timestamps.
+- OWV-047 description identifies the OWCS Korea Stage 1 playoff match WAY vs T1, played February 28, 2025, and lists Genji among the heroes played. Indexed map starts are 0:00, 14:49, 30:01, 46:01, and 53:39; these are map chapter boundaries, not verified Genji engagement timestamps.
+- OWV-047 is professional match POV material, not a coaching tutorial. Use it to locate candidate teamfight sequences only after playback review.
+- Both are OW2-era sources but remain patch-specific historical evidence. Full playback review, frame-level annotation, event timestamp extraction, and current-patch validation remain NOT_CHECKED.
