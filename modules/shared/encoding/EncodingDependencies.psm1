@@ -55,6 +55,41 @@ function Get-EncodingExecutablePath {
     return $null
 }
 
+function Get-EncodingExecutableStatus {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [ValidateSet('ffmpeg', 'ffprobe')]
+        [string] $Name
+    )
+
+    $path = Get-EncodingExecutablePath -Name $Name
+    if (!$path) {
+        return [pscustomobject]@{
+            Available  = $false
+            Path       = $null
+            ExitCode   = $null
+            Version    = $null
+            Error      = 'Executable not found.'
+        }
+    }
+
+    $versionOutput = @(& $path -version 2>&1)
+    $exitCode = $LASTEXITCODE
+    $versionLine = $null
+    if ($versionOutput.Count -gt 0) {
+        $versionLine = [string]$versionOutput[0]
+    }
+
+    [pscustomobject]@{
+        Available = ($exitCode -eq 0)
+        Path      = $path
+        ExitCode  = $exitCode
+        Version   = $versionLine
+        Error     = if ($exitCode -eq 0) { $null } else { ($versionOutput | Out-String).Trim() }
+    }
+}
+
 function Get-EncodingPythonModuleStatus {
     [CmdletBinding()]
     param(
@@ -94,8 +129,8 @@ function Get-EncodingDependencyStatus {
         [string[]] $PythonPackages = @()
     )
 
-    $ffmpegPath = Get-EncodingExecutablePath -Name ffmpeg
-    $ffprobePath = Get-EncodingExecutablePath -Name ffprobe
+    $ffmpegStatus = Get-EncodingExecutableStatus -Name ffmpeg
+    $ffprobeStatus = Get-EncodingExecutableStatus -Name ffprobe
 
     $pythonStatus = @()
     if ($PythonPackages.Count -gt 0) {
@@ -107,14 +142,8 @@ function Get-EncodingDependencyStatus {
 
     [pscustomobject]@{
         CheckedAtUtc = [DateTime]::UtcNow.ToString('o')
-        FFmpeg = [pscustomobject]@{
-            Available = [bool]$ffmpegPath
-            Path      = $ffmpegPath
-        }
-        FFprobe = [pscustomobject]@{
-            Available = [bool]$ffprobePath
-            Path      = $ffprobePath
-        }
+        FFmpeg = $ffmpegStatus
+        FFprobe = $ffprobeStatus
         PythonPackages = @($pythonStatus)
         WingetAvailable = [bool](Get-Command winget.exe -CommandType Application -ErrorAction SilentlyContinue)
     }
