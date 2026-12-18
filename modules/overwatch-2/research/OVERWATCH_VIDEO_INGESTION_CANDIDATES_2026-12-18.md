@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 22.
+- Verified individual video URLs in this seed: 24.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (22 verified; 78 remaining to reach target):
+Expand by role and skill domain (24 verified; 76 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -177,3 +177,12 @@ An interval is UNDEFINED when either event endpoint is absent; event identity is
 - Inter-annotator agreement: NOT_CHECKED.
 - Empirical predictive validity: NOT_CHECKED.
 - No recommended timing thresholds established.
+
+## L. Cross-role and specialist VOD-review candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-023 | Fixing Overwatch With Durpee | Spilo | 2026-01-19 | https://www.youtube.com/watch?v=YUb5vM4hCzI | Cross-role coaching; tank; damage; support; role-specific decision-making; patch context | YouTube title, creator, publication date, description, and chapter timestamps observed; full video review NOT_CHECKED |
+| OWV-024 | Masters Sombra Coaching (The Support Sombra) | Spilo Coaching | 2026-10-11 | https://www.youtube.com/watch?v=uVtU1dGdnMI | Sombra; support/DPS role overlap; positioning; pressure; VOD review; target selection | Video metadata and chapter description observed on indexed video page; canonical YouTube ID resolved; full video review NOT_CHECKED |
+
+Curation note: OWV-023 is a single cross-role coaching session with separate tank, damage, and support sections, making it useful for comparing role decisions within one source. OWV-024 is a specialist Sombra coaching/VOD-review candidate with support-role framing. Metadata relevance is not equivalent to full content review or correctness. Preserve patch context and independently verify all tactical claims before treating them as current guidance.
