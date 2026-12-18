@@ -1084,3 +1084,20 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers:** any eligible ordinal is missing/duplicated; two pinned identical inputs produce different ordinal maps; a chunk splits an equal-PTS group or crosses a segment; interval union/disjointness fails; or a quarantined frame is assigned primary ownership.
 - **Module implication:** v0.2 should make ordinal ranges authoritative, retain PTS/DTS as attributes, encode segment/group/boundary kinds, and reject premature hash IDs until canonical preimage grammar is fixed.
 - **Status:** PROPOSED / DERIVED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
+
+### OW2-KNOW-038 — Per-metric tagged availability prevents zero/missing conflation and detached-reason ambiguity
+
+- **Origin:** Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1; TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 3, P0-03.
+- **Claim:** For numeric telemetry, a typed per-metric union that requires either a non-null typed value with origin/unit/provenance or an unavailable state with a closed reason bound to that same metric makes zero-versus-unavailable semantics explicit and removes the detached-reason synchronization ambiguity present in the v0.1 example.
+- **Evidence class:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Provenance:** Stage 7 schema v0.1 blob eef7bbdb03de4b8833a7069f6f1e181ff5acbd7c; Stage 8 review blob 590528f26b64850c20a37ef31d119dd7d447067d; Stage 9 dependency-order blob 57a7ba14ff305a7313ca882d86205583811af8d3; Stage 9 Step 3 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md.
+- **Method:** Static comparison of the v0.1 nullable scalar fields and detached telemetry_availability object; derived mutually exclusive VALUE/UNAVAILABLE semantics, a closed reason vocabulary, paired-rational rules, and adversarial acceptance/rejection fixtures.
+- **Assumptions:** Metric field types and canonical units are defined by the eventual versioned schema; provenance references resolve to immutable evidence records.
+- **Counterevidence / limitations:** A tagged union can still contain false measurements or false provenance; it does not prove source truth, authority, rights, instrumentation accuracy, or correct formulas. Strict semantic enforcement requires P0-01 implementation and tests.
+- **Falsifier:** Any accepted record permits a null VALUE, a value in an UNAVAILABLE variant, an unbound/missing reason, a contradictory value/reason pair, or a half-present rational measurement.
+- **I/P/V/E:** I=repository schema/review/dependency artifacts; P=not applicable; V=static review and derived synthetic case definitions only, no execution; E=no new external source intake in this contract-definition step.
+- **Module implication:** P0-01 must encode each metric as a discriminated value/unavailable union and reject detached or contradictory availability data; later aggregation must preserve per-metric origin, reason, unit, and lineage.
+- **Adaptation tests:** N01–N22 specified in the Stage 9 Step 3 report; NOT_RUN.
+- **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
