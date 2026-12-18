@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 24.
+- Verified individual video URLs in this seed: 26.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (24 verified; 76 remaining to reach target):
+Expand by role and skill domain (26 verified; 74 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -186,3 +186,12 @@ An interval is UNDEFINED when either event endpoint is absent; event identity is
 | OWV-024 | Masters Sombra Coaching (The Support Sombra) | Spilo Coaching | 2026-10-11 | https://www.youtube.com/watch?v=uVtU1dGdnMI | Sombra; support/DPS role overlap; positioning; pressure; VOD review; target selection | Video metadata and chapter description observed on indexed video page; canonical YouTube ID resolved; full video review NOT_CHECKED |
 
 Curation note: OWV-023 is a single cross-role coaching session with separate tank, damage, and support sections, making it useful for comparing role decisions within one source. OWV-024 is a specialist Sombra coaching/VOD-review candidate with support-role framing. Metadata relevance is not equivalent to full content review or correctness. Preserve patch context and independently verify all tactical claims before treating them as current guidance.
+
+## M. Tank seminar and official competitive VOD candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-025 | Hadi Seminar w/ ELMT (All Things Tank) | ELMT | 2025-10-11 | https://www.youtube.com/watch?v=E3T-atJozSA | Tank fundamentals; dive/brawl; tempo; cooldown timing; fight planning; tank-support synchronization; team communication | YouTube metadata, creator, date, description and extensive chapter list observed; full video review NOT_CHECKED |
+| OWV-026 | OWCS 2025 Champions Clash Grand Finals | Team Falcons vs Crazy Raccoon | Overwatch Esports | 2025-04-22 | https://www.youtube.com/watch?v=LPhoYCvZXwQ | Professional match; full competitive VOD; teamfight tempo; coordinated engagements; ultimate economy; map-level strategy | Official Overwatch Esports channel metadata, date and description observed; full match content NOT_CHECKED |
+
+Curation note: The Hadi seminar has unusually detailed chapter coverage of tempo, tank/support synchronization, cooldown timing, fight planning, and staging. The OWCS Grand Finals source is an official full-match broadcast and provides competitive team-level context. These are source candidates; neither has undergone full content review or frame-level annotation. Preserve the historical patch/season context.
