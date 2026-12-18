@@ -1899,3 +1899,15 @@ Pair-level acceptance is conjunctive:
 - **New workstream:** OW2-GT-001 is unchecked/CLAIMED as expected; no acceptance checkbox was closed. Existing OW2-VIDEO-INGEST-001 remains unchecked; no chunking acceptance state changed.
 - **Result:** FAIL. Static structural audit only; does not verify paper claims, telemetry schema, code, tests, media rights, model training, runtime or live-game behavior.
 - **Evidence boundary:** Repository structure and IDs only; no empirical evidence or claim promotion.
+
+
+## CHK-AUDIT-CORRECTION-2026-12-18-OW2-GAMEPLAY-TELEMETRY-CYCLE186-T2
+
+- **Supersedes:** The immediately preceding audit's duplicate-ID result only. Its parser retained sentence-ending periods as part of checklist IDs and therefore produced false duplicate reports for parent rows.
+- **Corrected normalization:** Strip terminal punctuation from captured checkbox IDs before uniqueness and parent/child checks.
+- **Source blob:** a6889d7458ffcf7f223ccc4c36abda4df0d0697b.
+- **Corrected counts:** 87 structural rows (24 checked, 63 open).
+- **Stable-ID integrity:** FAIL; 37 duplicate IDs: OW2-OUT-001, OW2-OUT-001, OW2-OUT-001, OW2-OUT-002, OW2-OUT-002, OW2-OUT-002, OW2-OUT-002, OW2-TEST-003, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-EXP-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001, OW2-GOV-009, OW2-GOV-009, OW2-GOV-010, OW2-GOV-010, OW2-GOV-011, OW2-GOV-011.
+- **Parent/child integrity:** PASS; 0 orphan dotted children.
+- **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
+- **Corrected result:** FAIL. Static structural audit only.
