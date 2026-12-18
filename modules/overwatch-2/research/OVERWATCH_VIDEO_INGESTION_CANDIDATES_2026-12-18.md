@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 66 (2 additions in cycle 20).
+- Verified individual video URLs in this seed: 68 (2 additions in cycle 21).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -440,3 +440,18 @@ Curation notes:
 - These are spectating videos, not confirmed formal coaching VOD reviews. Do not label them as such or infer the exact tank hero, match outcome, or coaching corrections from metadata alone.
 - OWV-065 dates to the early Overwatch 2 period; OWV-066 is a 2026 publication. Patch/build applicability must be independently established before combining gameplay observations.
 - Both require full playback review, hero identification, gameplay event timestamp extraction, frame annotation, and patch applicability review.
+
+
+## AE. 2026 support VOD reviews — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-067 | Better Distance, Better Cooldowns \| Plat Ana & Kiriko VOD Review - Overwatch 2 | TheLatino | 2026-01-10 | https://www.youtube.com/watch?v=Cr3xn-3KfwM | 2026 upload; support; Ana; Kiriko; Platinum; VOD review; cooldown discipline; positioning; decision-making | YouTube title, creator, publication date, views/likes and description observed; full playback review NOT_CHECKED |
+| OWV-068 | The Most Comprehensive Mercy Season 2 Guide: Flash Heal, Vanity Stats & What Actually Wins Games | RightClick | 2026-05-13 | https://www.youtube.com/watch?v=_41HRquije8 | 2026 upload; support; Mercy; Gold 3 VOD review; Rank 1 reviewer; Flash Heal; proactive value; Resurrect judgment; camera awareness; positioning | YouTube title, creator, publication date, views/likes and description observed; creator description identifies a 2-hour live VOD review of a Gold 3 Mercy player; full playback review NOT_CHECKED |
+
+Curation notes:
+- This cycle applies the user's new year filter: both newly admitted videos have explicit 2026 publication dates. Earlier catalog records remain preserved for provenance, but future additions must be uploaded in calendar year 2026 unless the user changes this filter.
+- Healer/support sources are deliberately over-represented: both additions are support-focused, covering Ana/Kiriko and Mercy.
+- OWV-067 is a Platinum support VOD review explicitly centered on cooldown timing and decision-making.
+- OWV-068 is a long-form Mercy guide built around a Gold 3 player's live VOD review. The creator describes the reviewer as a peak Rank 1 Mercy / Top 500 support player; this is creator-provided context, not independently verified rank evidence.
+- Both require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review. Chapter or description text must not be treated as in-match event timestamps.
