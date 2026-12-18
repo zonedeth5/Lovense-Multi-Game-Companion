@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 95 (5 additions in cycle 30).
+- Verified individual video URLs in this seed: 100 (5 additions in cycle 31).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -600,3 +600,22 @@ Curation notes:
 - OWV-097 is a Bronze Moira review linked in a July 5, 2026 thread; the reviewer posts the completed YouTube link on July 7 and identifies as a GM Moira one-trick. The reviewer credential is self-reported.
 - For OWV-095 through OWV-097, the date is the date the completed video was linked in the thread, not independently verified YouTube publication metadata. They are retained with explicit provenance caveats.
 - No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed. Engagement metrics are indexed snapshots and are not treated as quality proof.
+
+
+## AO. 2026 Moira and Kiriko coaching and ranked VOD reviews — final minimum tranche — 2026-12-18
+
+| ID | Title | Creator | Published / linked | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-098 | I Spectated a Bronze Moira… It Was PAINFUL | BKAir | 2026-04-24 | https://www.youtube.com/watch?v=ndj2Gpult4k | 2026 upload; support/healer; Moira; Bronze VOD spectating; low-rank support mistakes; Fade decisions; damage-versus-healing balance; educational breakdown | YouTube indexed metadata observed: published 2026-04-24; description explicitly says the creator spectated a real Bronze Moira VOD and discusses Fade, DPS-heavy play, and common Bronze mistakes; full playback NOT_CHECKED. |
+| OWV-099 | Moira VOD review — close match (player rank not specified in linked review) | Community reviewer: self-described mid-GM Moira one-trick | 2026-06-12 | https://www.youtube.com/watch?v=vlr-hOv3cjI | 2026 upload; support/healer; Moira; full VOD review; mid-GM specialist feedback; positioning and aggression decision-making candidate | MoiraMains thread dated 2026-06-07 records the player reaching Diamond 1 after climbing from Gold 5 and seeking coaching; a self-described mid-GM Moira one-trick offers a review and posts this completed YouTube URL on 2026-06-12. The specific reviewed match rank and exact YouTube publication metadata are not independently verified. |
+| OWV-100 | Bronze 2 Kiriko VOD review | Community reviewer (Reddit-linked) | 2026-04-27 | https://www.youtube.com/watch?v=R6-cG7E--7U | 2026 upload; support/healer; Kiriko; Bronze 2; King's Row; VOD review; positioning; teammate awareness; healing-versus-damage balance; ultimate placement | OverwatchUniversity thread dated 2026-04-27 identifies Bronze 2 Kiriko on King's Row; reviewer posts this individual YouTube URL and detailed feedback on positioning, DPS awareness, heal/damage balance, and ultimate timing. Exact YouTube publication metadata not independently fetched. |
+| OWV-101 | I coached a Diamond Kiriko to have Pro positioning | Tale Overwatch | 2026-08-17 | https://www.youtube.com/watch?v=Lf2cH2X9Pxk | 2026 upload; support/healer; Kiriko; Diamond coaching; Eichenwalde; positioning; angles; support VOD review; T500/Champion coach | YouTube metadata observed: published 2026-08-17; 13,855 views and 399 likes at indexed capture; description identifies a Diamond Role Queue Kiriko VOD review and states coach has T500/Champion rank and 300+ coaching hours; full playback NOT_CHECKED. |
+| OWV-102 | I taught a scared Support player how to carry a bad team — Kiriko Coaching | Tale Overwatch | 2026-08-01 | https://www.youtube.com/watch?v=RC-cZd9DXHg | 2026 upload; support/healer; Kiriko; Master coaching; Neon Junction; support decision-making; confidence and playmaking; VOD review | YouTube metadata observed: published 2026-08-01; 4,774 views and 146 likes at indexed capture; description identifies Master Role Queue Kiriko gameplay and an educational VOD review; full playback NOT_CHECKED. |
+
+Curation notes:
+- OWV-098 is a directly indexed 2026 YouTube upload. The description explicitly frames the footage as a real Bronze Moira VOD and identifies Fade decisions and excessive damage-oriented play as review topics. Engagement figures are snapshots, not evidence of coaching quality.
+- OWV-099 is a completed individual Moira VOD review linked on June 12, 2026. The originating discussion describes a player who had climbed from Gold 5 to Diamond 1, but does not establish the rank of the specific reviewed match. The reviewer self-identifies as a mid-GM Moira one-trick. Keep the rank field unspecified rather than infer it.
+- OWV-100 is a Bronze 2 Kiriko VOD review linked in an April 27, 2026 community thread. The reviewer provides concrete feedback on positioning, teammate awareness, balancing healing and damage, and ultimate timing. Exact YouTube publication metadata was not independently retrieved.
+- OWV-101 and OWV-102 are metadata-verified Kiriko coaching videos from Tale Overwatch, covering Diamond and Master gameplay respectively. They provide higher-rank comparison material alongside the Bronze 2 review.
+- For OWV-099 and OWV-100, dates are completed-video link dates, not independently verified YouTube publication dates. Both are supported by 2026 dated discussions linking individual video URLs.
+- No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed. Creator rank and coaching experience are self-reported descriptions, not independently audited credentials.
