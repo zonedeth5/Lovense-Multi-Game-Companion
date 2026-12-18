@@ -3077,3 +3077,22 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Verification:** variable mapping STATIC_REPOSITORY_REVIEW PASS; 22 synthetic vectors specified but NOT_EXECUTED; tests/compile/CI/benchmark NOT_RUN; media/annotation/training/Colab/backtest/live activity NOT_RUN. Real-data accuracy, best chunk duration and throughput NOT_ESTABLISHED.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation adjudication, training, live game/provider/account/network, bridge, device or actuation.
 - **Next bounded action:** convert the 22 specification vectors into deterministic executable synthetic fixtures against the existing immutable source/frame/chunk-reference interfaces; do not implement a second chunker or use real media.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 7
+
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE190-TURN2-001; opening branch HEAD bbd500e134072abb5e04e86aa2be94f779c66eba; sign-in commit 684b6c63fcfeda1fcc09d44e918da29e7f85eee0; register blob 8bba10d994b1a93df3cff264657a2c0585775c41; exact fetchback PASS.
+- **Turn-open governance:** constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map blob 8280562c112a334d11b6c8851144dc39125581b1; complete MOD-OW2 governance v1.2 blob 3984cc159aaea8a3ab611ddd9430af71b95c8cf2; complete Shared Agent Knowledge opening blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192. Initial state retrieval preceded sign-in due turn-order reconciliation; deviation recorded in sign-in row; no substantive artifact edit preceded sign-in.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static schema/validator specification. OW2-BLK-006 ACTIVE; no blocker status changed. Other blocker rows remain as recorded in blocker register.
+- **Bounded action:** Stage 9 Step 7 P0-01 candidate schema, semantic-validator contract and machine-readable conformance-vector specification only.
+- **Schema:** `OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json`; blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; JSON Schema draft 2020-12, nine record types, common provenance/revision envelope, typed measurement union, rational values, ID NOT_COMPUTED state; DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+- **Vectors:** `OW2_P0_01_CONFORMANCE_VECTORS_0.2.0.json`; blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; 36 descriptors P01-01..P01-36; seed 0; all NOT_RUN; not full fixture payloads or executable tests.
+- **Report:** `research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-NORMATIVE-SCHEMA-VALIDATOR-VECTORS-2026-12-18.md`; blob 83658025f952526a245f1b59b95e0c6c02169417.
+- **Formal definitions:** additive A6 appended; blob 308a14e17eb5c3745d14a8e1c6e4137c335a4b2b. A1–A5 preserved.
+- **Validation design:** deterministic pure validator with nine ordered phases and stable draft error taxonomy. JSON Schema structural validation explicitly separated from cross-record semantic checks.
+- **Known design gaps:** frame-state conditional constraints not fully expressed in schema; full nested unknown-field closure incomplete; rational gcd, source-specific canonicalization, exact owner union, retry immutability and publication atomicity remain semantic checks; vectors lack concrete payloads/generators.
+- **Claims:** NO_NEW_CLAIM; two slots unfilled after bounded repository-only search; no external research or experiment. Existing OW2-KNOW-047/048 and ADAPT-OW2-041/042 preserved.
+- **Architecture:** no runtime hop, worker, queue, service, decoder, storage layer or media copy added. Validator CPU, schema bytes at corpus scale, diagnostics and lookup overhead NOT_MEASURED.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW. GitHub exact readback PASS. JSON Schema engine validation, tests, compile, CI, benchmark, simulation, media, playback, annotation, training and live activity NOT_RUN.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media acquisition or live/device operations.
+- **Next bounded action:** adversarially crosswalk the 0.2.0 schema and 36 descriptors against Stage 4 P01-01..P01-36; identify missing conditionals/fields and amend only the draft. No implementation or test execution.
