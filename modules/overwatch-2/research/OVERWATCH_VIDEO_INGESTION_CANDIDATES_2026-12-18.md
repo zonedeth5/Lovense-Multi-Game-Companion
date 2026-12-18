@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 17.
+- Verified individual video URLs in this seed: 18.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (17 verified; 83 remaining to reach target):
+Expand by role and skill domain (18 verified; 82 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -72,3 +72,11 @@ Expand by role and skill domain (17 verified; 83 remaining to reach target):
 6. VOD reviews: annotated decision-making across ranks.
 
 Deduplicate by YouTube video ID. Do not substitute search-result pages for individual video URLs. Do not fabricate IDs. Do not bulk-download third-party media absent authorization.
+
+## G. Newly verified candidate — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-018 | 5 Things Every DPS Does WRONG in Overwatch 2 | Cooruja | 2026-01-20 | https://www.youtube.com/watch?v=iC2J29SZt4A | DPS; positioning; engage timing; teamfight decisions; ultimate usage; Season 20 context | Search metadata and description observed; full video review NOT_CHECKED |
+
+Source metadata: YouTube search result returned title, creator, publication date, views, likes, and a description explicitly discussing positioning and engage timing. URL is an individual video URL. Patch/season relevance must be retained as historical context rather than assumed current.
