@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 90 (3 additions in cycle 29).
+- Verified individual video URLs in this seed: 95 (5 additions in cycle 30).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -580,3 +580,23 @@ Curation notes:
 - OWV-092 is linked from an April 11, 2026 Bronze 2 Moira VOD-review thread. A Gold Support commenter provides detailed timestamped feedback on healing/damage orb selection, Fade use, target priority, and positioning. The date is the date the completed video was linked, not independently verified YouTube publication metadata.
 - The latter two entries are retained as lower-confidence metadata candidates, explicitly labeled as such. Do not treat commenter rank or coaching accuracy as independently verified.
 - No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed.
+
+
+## AN. 2026 Moira and Kiriko gameplay and ranked VOD reviews — healer-weighted ingestion — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-093 | 8 Years of Moira Experience in Overwatch... This is how I rank up to Champion. | Arx_UK | 2026-07-31 | https://www.youtube.com/watch?v=yPAL2JPDplw | 2026 upload; support/healer; Moira; 6v6 gameplay; narrated decision-making; experienced Moira specialist; creator states Top 500/GM1 background; mid/high-level tactics candidate | YouTube metadata observed: 40,100 channel followers, 15,854 views, 928 likes at indexed capture; description says gameplay is not at the highest ranks and is narrated; creator states Top 500/GM1 background; full playback NOT_CHECKED |
+| OWV-094 | Gold Kiriko/Tracer Coaching (Trust the Process) | Spilo Coaching | 2026-02-21 | https://www.youtube.com/watch?v=ctBX9g_l83Q | 2026 upload; support/healer; Kiriko; Gold coaching; explicit Kiriko VOD review segment 9:40–43:35; cooldowns; positioning; decision-making | YouTube metadata observed: published 2026-02-21; 29,600 channel followers; 2,304 views, 60 likes at indexed capture; description lists Kiriko VOD review at 9:40; full playback NOT_CHECKED |
+| OWV-095 | Gold 1 Kiriko VOD review — Suravasa | Community reviewer (Reddit-linked) | 2026-07-07 | https://www.youtube.com/watch?v=gEy5nI3GYOY | 2026 upload; support/healer; Kiriko; Gold 1; Suravasa; VOD review; Kitsune Rush placement; Suzu discipline; cooldown management; objective pressure | Reddit thread dated 2026-07-06 identifies Gold 1 Kiriko and links a completed YouTube review in a July 7 comment; reviewer feedback describes ultimate placement and unnecessary Suzu use; exact YouTube title/date metadata not independently fetched |
+| OWV-096 | Silver 1 Kiriko VOD review — King's Row | Community reviewer (Reddit-linked) | 2026-03-16 | https://www.youtube.com/watch?v=ldzvlBCPwpU | 2026 upload; support/healer; Kiriko; Silver 1; King's Row; VOD review; positioning; Suzu discipline; awareness; teammate sightlines; target prioritization | Reddit thread dated 2026-03-15 identifies Silver 1 Kiriko and links a completed YouTube review in a March 16 comment; review summary highlights positioning, wasted Suzu, awareness, and over-prioritizing tank fight; exact YouTube title/date metadata not independently fetched |
+| OWV-097 | Bronze Moira gameplay review — KQWB7V | Community reviewer: GM Moira one-trick (Reddit-linked) | 2026-07-07 | https://www.youtube.com/watch?v=mJdfAkcQq1E | 2026 upload; support/healer; Moira; Bronze gameplay; GM Moira one-trick VOD review; positioning; resource management; decision-making; low-rank coaching | Reddit thread dated 2026-07-05 identifies Bronze Moira gameplay; reviewer offers review and posts YouTube link on July 7; exact YouTube title/date metadata not independently fetched |
+
+Curation notes:
+- OWV-093 is a narrated Moira gameplay video from Arx_UK. The description states that the gameplay is not currently at the highest ranks, while the creator identifies a Top 500/GM1 background and links a Moira education series. This makes it a potentially useful bridge between specialist knowledge and accessible gameplay, but its exact match rank is not established.
+- OWV-094 is a metadata-verified Gold Kiriko coaching video from Spilo Coaching. The description explicitly marks the Kiriko VOD review from 9:40 to 43:35, followed by a separate Tracer review. Only the Kiriko segment is relevant to this healer catalog.
+- OWV-095 is a Gold 1 Kiriko review linked in a July 6, 2026 community thread; a July 7 comment provides the completed YouTube review. The review summary identifies Kitsune Rush placement and unnecessary Suzu use as coaching points.
+- OWV-096 is a Silver 1 Kiriko review linked in a March 15, 2026 community thread; a March 16 comment provides the completed YouTube review. The review summary identifies positioning, wasted Suzu, awareness, and sightline management.
+- OWV-097 is a Bronze Moira review linked in a July 5, 2026 thread; the reviewer posts the completed YouTube link on July 7 and identifies as a GM Moira one-trick. The reviewer credential is self-reported.
+- For OWV-095 through OWV-097, the date is the date the completed video was linked in the thread, not independently verified YouTube publication metadata. They are retained with explicit provenance caveats.
+- No full playback review, frame annotation, gameplay event timestamp extraction, or patch validation was performed. Engagement metrics are indexed snapshots and are not treated as quality proof.
