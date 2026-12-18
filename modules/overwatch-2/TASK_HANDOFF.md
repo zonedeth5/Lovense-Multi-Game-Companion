@@ -3012,3 +3012,11 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Pointer preflight:** refreshed Stage 9 Step 6 receipt appended to ISSUE_BLOCKER_POINTERS.md; exact fetchback pending final verification.
 - **Evidence/safety:** No code, encoder, tests, compile, CI, benchmark, media bytes, playback, annotation, training, Colab, live game/provider/account/network, bridge, device or actuation. No source-specific acquisition authority established. No canonical pipeline change.
 - **Next:** Inspect the committed Stage 9 roadmap and task queue to identify the exact Step 7 assignment; do not invent or pre-assign it.
+
+
+### Stage 9 Step 6 handoff metadata correction
+
+- Sign-in register blob before sign-in append: 798d654486f5e7d38e67daa488284818e5af2db6.
+- Sign-in register blob after sign-in append: 4fde40ad70c7f1f87d33fdc32dd6a4effdac2380; sign-in row present on exact fetchback.
+- Pointer preflight append: commit ddc663e55a24cad006e5fe09be9d73ba24423afd; blob c08ae9ea792861cbd2b90f6ff90784b554fc8264; exact suffix fetchback PASS. The earlier phrase “fetchback pending” is superseded.
+- The prior handoff line abbreviating the opening register blob as “798d...” is superseded by the exact full blob SHA above.
