@@ -2051,3 +2051,12 @@ Pair-level acceptance is conjunctive:
 - **Evidence boundary:** static repository review only. Tests, schema engine, compile, CI, benchmark, media, playback, annotation, training and live activity NOT_RUN.
 - **Result:** pending exact fetchback and structural count calculation.
 - **Next bounded action:** create a versioned successor schema draft that resolves the documented candidate gaps while preserving both original drafts and all P01 identifiers.
+
+
+#### CHK-AUDIT-2026-12-18-OW2-P0-01-PARALLEL-CANDIDATE-001 — audit result addendum
+
+- **Exact fetchback:** PASS; checklist blob `154c517f797bc69e1cb355f813f9618fedeece11` before this addendum.
+- **Video-ingestion acceptance rows:** parent plus children .a–.h = 9 rows; 0 checked, 9 open. No ingestion acceptance criterion was closed.
+- **Global checklist scan:** 138 checkbox rows beginning with OW2 stable IDs; 138 ID occurrences; 95 distinct IDs; 43 repeated occurrences across 20 repeated ID values. These may include historical/summary repeats; no canonical-vs-historical reconciliation was performed, so global duplicate-free status is NOT_CHECKED (not PASS).
+- **Scope limitation:** this was a lightweight static scan, not a full recursive hierarchy/orphan audit. Prior audit results remain historical and were not overwritten.
+- **Result:** PASS for exact fetchback and preservation of the nine open video-ingestion rows; NOT_CHECKED for global duplicate/orphan certification.
