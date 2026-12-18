@@ -2567,3 +2567,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claim intake:** Two slots recorded NO_NEW_CLAIM. Search scope was limited to the authoritative repository roadmap, queue, handoff, formal definitions, P0-01 requirements, blocker/pointer records and current ledgers; no external literature search or new experiment was conducted because the bounded objective was task reconciliation. Existing claims were not duplicated.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION for task ordering; no implementation or conformance result.
 - **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN (preserve root counters) — execute Stage 9 Step 7 P0-01 normative schema/validator specification only.
+
+
+### Progress — 2026-12-18 — TASK-OW2-GAMEPLAY-TELEMETRY-001 / five-claim labeling throughput amendment
+
+- User clarified that the scientific objective is extracting trustworthy labels from Overwatch 2 videos to determine event intervals and chunking/labeling methods, including deep-learning and simpler baselines.
+- Added five proposed downstream adaptations ADAPT-OW2-043..047 to docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; source claims OW2-KNOW-043..046 and GK-015 were reused, not duplicated. None promoted.
+- Added a five-claim ceiling and claim-size/verification-overhead measurement protocol to modules/overwatch-2/AGENT_INSTRUCTIONS.md and the adaptation ledger. Existing ingestion/chunk ownership remains distinct from semantic event labels.
+- Hourly recurring automation was attempted and rejected by the current plan; supported frequencies returned were once/daily/weekly/monthly/yearly. No automation exists and no slower schedule was substituted.
+- Evidence: USER_DECISION + EXTERNAL source-domain references + DERIVATION + STATIC_REPOSITORY_REVIEW. No media bytes, playback, human adjudication, tests, model training, Colab, or empirical OW2 transfer.
+- Throughput baseline: NOT_MEASURED (source-review minutes, claim-verification minutes, writing minutes, claim words/bytes, useful claims/hour, accepted bytes/review-minute).
+- OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. All ingestion and label implementation acceptance items remain open.
+- Next bounded action: construct deterministic synthetic label/chunk conformance cases for point-label semantics, uncertain onset/offset, overlapping event identity, cross-chunk events, and PTS lineage; no real media.
