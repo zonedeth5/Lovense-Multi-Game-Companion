@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 62 (6 additions in cycle 18).
+- Verified individual video URLs in this seed: 64 (2 additions in cycle 19).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -412,3 +412,17 @@ Curation notes:
 - Publication dates for OWV-057 through OWV-060 are from the indexed review-channel/video catalog; direct YouTube metadata was not independently retrieved for those four records.
 - OWV-062's canonical video URL is confirmed by the creator's Reddit post, but YouTube metadata itself remains NOT_CHECKED.
 - All six require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review.
+
+
+## AC. Bronze support and Gold DPS VOD-review examples — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-063 | Coaching a Viewer's Ana Gameplay — Overwatch 2 VOD Review (Bronze) | TheLatino | 2025-09-09 | https://www.youtube.com/watch?v=UxQqHVv3KK4 | Bronze; Ana; support; full viewer VOD review; decision-making; positioning; ability usage; recent OW2 context | YouTube title, creator, publication date, view/like metadata and description observed; full playback review NOT_CHECKED |
+| OWV-064 | Gold 2 DPS VOD Review — Soldier/Tracer (Ilios) | Reviewer identity not confirmed from retrieved source | 2023-09-24 | https://www.youtube.com/watch?v=pRkLAS_HUG8 | Gold 2; DPS; Soldier: 76; Tracer; Ilios; VOD review; tilt/decision-making; historical OW2 context | Canonical YouTube URL linked in a Reddit VOD-review thread; original post identifies player rank, role, map and heroes; linked review video metadata NOT_CHECKED |
+
+Curation notes:
+- OWV-063 is an explicit Bronze Ana viewer VOD review. The creator says the video breaks down a viewer's match and discusses decisions that could have been better. This is a useful low-rank support source; the specific coaching corrections require playback review.
+- OWV-064's source thread identifies the submitted player as Gold 2 DPS on Ilios, playing Soldier: 76 and Tracer, and links the review video. The reviewer identity and YouTube metadata could not be independently confirmed from the retrieved source, so the catalog records the evidence limitation rather than guessing.
+- The original Reddit thread is a VOD-review request and the linked video is the reviewer response. The rank attribution refers to the reviewed player, not the reviewer.
+- Both sources require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review. OWV-064's source thread is from 2023; exact game build/patch remains NOT_CHECKED.
