@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 7
   cycle: 189
   turn: "1"
-  current_step: "TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 5 adversarial crosswalk completed; Stage 8 P0/P1 findings mapped against P0-01; two derived claims and GK-015 persisted; exact fetchbacks verified; no implementation or media access."
-  status: "STAGE9_STEP5_CROSSWALK_COMPLETE_WITH_OPEN_P0_P1; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK; TWO_DERIVED_CLAIMS_UNPROMOTED; NO_IMPLEMENTATION; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  current_step: "TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 2 orthogonal research completed at task-local Run 7 / Global Cycle 187 / Module Cycle 186 / Turn 1; two full-text external claims and two proposed adaptations persisted; video-ingestion workstream preserved unchanged."
+  status: "GAMEPLAY_TELEMETRY_STAGE2_COMPLETE; EXACT_FETCHBACK_PASS; SIGNOUT_REGISTERED; TWO_EXTERNAL_CLAIMS_UNPROMOTED; TWO_ADAPTATIONS_PROPOSED; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY; VIDEO_INGESTION_UNCHANGED"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -11307,7 +11307,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
 
 
   parallel_workstreams:
-    active_workstream_this_turn: "video_ingestion"
+    active_workstream_this_turn: "gameplay_telemetry"
     existing_chunking_ingestion:
       task: "TASK-OW2-VIDEO-INGEST-001"
       pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
@@ -11321,25 +11321,34 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       task: "TASK-OW2-GAMEPLAY-TELEMETRY-001"
       checklist: "OW2-GT-001"
       pointer: "OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001"
-      status: "CLAIMED; STAGE1_REGISTRATION_COMPLETE"
-      current_stage: 1
-      current_stage_title: "State extraction and governance initialization"
-      stage_position: "1 of 9"
-      queue_blob: "ec1743563476390077bbe3c2e3593ec1e0cab795"
-      pointer_blob: "21842092aef8aa51e35099e0cc80e7173edf1fce"
-      checklist_blob: "9a794b3dd540aed772ab70be42de6ff7ec5ecfd7"
-      knowledge_ledger_blob: "a7d28403835ee6f0d8712e3ee7c2173baad0da6e"
-      architecture_audit_blob: "97ffb73d5d43c67f8ca0cb744ac32e11bdca6de3"
-      handoff_blob: "4df64c372f8071cad9985ef63fda9ec4be3a8525"
-      sign_in_register_blob: "3f88ddbce26d5f9a38048e055563ecd0fd21607b"
-      new_scientific_claims_this_turn: 0
+      status: "CLAIMED; STAGE2_ORTHOGONAL_RESEARCH_COMPLETE; TWO_EXTERNAL_CLAIMS_INGESTED; TWO_ADAPTATIONS_PROPOSED"
+      run: 7
+      global_cycle: 187
+      module_cycle: 186
+      turn: 1
+      current_stage: 2
+      current_stage_title: "Orthogonal concept research"
+      stage_position: "2 of 9"
+      report_path: "modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md"
+      report_blob: "20ee439183528a34a13cf9302fe50cecc7af9f3a"
+      source_register_blob: "ff857c60059ae02f96869d23152d563901848d9b"
+      knowledge_ledger_blob: "d4075a1f606295ef0886aec00ec252e510ae8910"
+      adaptation_ledger_blob: "ce1f23213d12f9cc192a6fa80f2dcdb863e4bf7b"
+      pointer_registry_blob: "5b38fa027b38115559f4df3f9ffcf14e36855074"
+      architecture_audit_blob: "ff3835106428a3c6761fe294e9d2a31e15c8797e"
+      checklist_blob: "63cb9d37e777973f8dd08f048036c95fb02145dd"
+      handoff_blob: "103adf2affb5ffb742929fd077bb0b82f4e769e6"
+      sign_in_register_blob: "e15ea17a6e8fbeaa900944887272de978c158605"
+      sign_in_register_commit: "355a16361721acfaf567561c5133a3bc1d12ba81"
+      new_scientific_claims_this_turn: 2
       max_new_scientific_claims_per_turn: 2
-      paper_full_text_reviews_this_turn: 0
-      literature_discovery_candidates_only:
-        - "Switchboard — 2026 SSRN preprint; journal volume listing indicates January 2027 publication"
-        - "QuickVideo — TMLR 2026"
-        - "Facilitating Esports Video Retrospective through Data Visualization and Sensemaking — University of Cincinnati MS thesis, 2026"
-        - "Diagnosing Performance in Invasion-Based Esports — CHI PLAY 2026 candidate; full-text verification pending"
+      new_external_claims_this_turn: 2
+      paper_full_text_reviews_this_turn: 2
+      source_claim_ids: ["OW2-KNOW-043", "OW2-KNOW-044"]
+      source_ids: ["OW2-SRC-097", "OW2-SRC-098"]
+      adaptation_ids: ["ADAPT-OW2-037", "ADAPT-OW2-038"]
+      promotion_status: "BOTH_UNPROMOTED"
+      process_memory: "NO_NEW_MEMORY_CHANGE"
       first_heroes: ["Moira", "Kiriko"]
       healer_overrepresentation: true
       candidate_video_upload_year: 2026
@@ -11348,9 +11357,20 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       colab_credits_spent: 0
       colab_availability: "NOT_VERIFIED"
       media_bytes: "NONE_ACQUIRED"
+      real_annotation: "NOT_STARTED"
+      tests: "NOT_RUN"
       training: "NOT_STARTED"
+      real_corpus_backtest: "NOT_RUN"
       live_game: "NOT_RUN"
-      next_bounded_action: "Stage 2 orthogonal concept research; inspect at most two full-text papers and add no more than two claims."
+      next_bounded_action: "Stage 3 mathematical decomposition of candidate event-proposal and boundary-review variables, annotation-budget objective, and cold-start gate; no implementation or media access."
+      next_turn:
+        run: 7
+        global_cycle: 188
+        module_cycle: 187
+        turn: 1
+        stage: 3
+        stage_title: "Mathematical decomposition"
+        action: "Formalize event proposal, temporal boundary uncertainty, human review budget, warm-start gate, and label-quality objective."
     shared_constraints:
       - "No media acquisition or private asset processing until rights and authority gates pass."
       - "No model training until data eligibility and a leakage-safe backtest protocol pass, with explicit user approval and verified runtime."
@@ -11364,15 +11384,15 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       duplicate_ids: 0
       orphan_dotted_children: 0
       checked_parents_with_open_descendants: 0
-      final_audit_blob: "9a794b3dd540aed772ab70be42de6ff7ec5ecfd7"
+      final_audit_blob: "63cb9d37e777973f8dd08f048036c95fb02145dd"
     next_turn:
       run: 7
-      global_cycle: 187
-      module_cycle: 186
+      global_cycle: 188
+      module_cycle: 187
       turn: 1
-      stage: 2
-      stage_title: "Orthogonal concept research"
-      action: "Review at most two high-signal full-text papers covering video ingestion and Overwatch/esports gameplay analysis; record no more than two claims."
+      stage: 3
+      stage_title: "Mathematical decomposition"
+      action: "Formalize event proposal, temporal boundary uncertainty, human review budget, warm-start gate, and label-quality objective."
 
   overwatch_research_state:
     run: 7
@@ -11809,10 +11829,10 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       counter_policy: "PRESERVE_LAST_CONFIRMED_COUNTERS; DO_NOT_INFER_NEXT_COUNTER"
       user_decision_date: "2026-12-18"
       new_scientific_claims_this_turn: 2
-      new_external_claims_this_turn: 0
-      claim_intake_disposition: "TWO_DERIVED_CLAIMS_OW2_KNOW_041_042_RECORDED; NO_EXTERNAL_FULL_TEXT_REVIEW; BOTH_UNPROMOTED"
+      new_external_claims_this_turn: 2
+      claim_intake_disposition: "TWO_EXTERNAL_FULL_TEXT_CLAIMS_OW2_KNOW_043_044_RECORDED; BOTH_UNPROMOTED; ADAPT_OW2_037_038_PROPOSED"
       state_reconciliation_required: false
-      status: "STAGE9_STEP5_COMPLETE; TWO_DERIVED_CLAIMS_RECORDED; GK_015_APPENDED; PROCESS_NO_NEW_ADAPTATION"
+      status: "GAMEPLAY_TELEMETRY_STAGE2_COMPLETE; TWO_EXTERNAL_CLAIMS_RECORDED; TWO_ADAPTATIONS_PROPOSED; PROCESS_NO_NEW_MEMORY_CHANGE"
 
     latest_turn:
       run: 7
