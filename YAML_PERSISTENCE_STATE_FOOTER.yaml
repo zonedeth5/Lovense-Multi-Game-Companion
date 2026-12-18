@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 7
   cycle: 188
   turn: "7"
-  current_step: "Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 7 — Added successor governance v1.1 variable registry and expanded root state for video ingestion, processing, gameplay telemetry, temporal envelopes, annotation, and evaluation."
-  status: "RUN7_CYCLE188_TURN7_GOVERNANCE_V1_1_AND_TRACKED_VARIABLES_PERSISTED; STRATEGY_AND_SCHEMA_ONLY; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  current_step: "Governance correction: read current module governance and shared process memory; created governance v1.2, updated turn-open/claim rules, process memory, architecture audit, and root footer. Run/cycle/turn counters preserved from last confirmed persisted state; no task stage advanced."
+  status: "GOVERNANCE_V1_2_AND_PROCESS_RULES_PERSISTED; COUNTERS_PRESERVED_NOT_ADVANCED; NO_NEW_SCIENTIFIC_CLAIMS_THIS_TURN; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -59,7 +59,7 @@ yaml_persistence_state_footer:
     module_instructions: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
     module_checklist: "modules/core-command-safety/WORK_CHECKLIST.md"
     module_handoff: "modules/core-command-safety/TASK_HANDOFF.md; modules/overwatch-2/TASK_HANDOFF.md"
-    overwatch_2_module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md v1.0"
+    overwatch_2_module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md v1.2; predecessor v1.1 preserved"
     overwatch_2_module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md"
     overwatch_2_module_checklist: "modules/overwatch-2/WORK_CHECKLIST.md"
     overwatch_2_module_foundation: "modules/overwatch-2/MODULE_FOUNDATION.md v1.0"
@@ -77,7 +77,7 @@ yaml_persistence_state_footer:
     evidence_status: "NOT_REVERIFIED; joint verification deferred"
   execution:
     scheduled_agents: "three coordinated checklist workers: Worker01 core app, Worker02 Fortnite Zero Build, Worker03 Overwatch 2; schedules and bindings unchanged"
-    task_policy: "one independently identifiable feature at a time; canonical I/O and one versioned adapter; no mandatory feature-pair convergence; one bounded slice and one knowledge claim per completed turn"
+    task_policy: "one independently identifiable feature at a time; canonical I/O and one versioned adapter; no mandatory feature-pair convergence; one bounded slice; MOD-OW2 target two high-signal source-backed claims per turn, maximum two, with explicit NO_NEW_CLAIM for unsupported slots"
     planning_allocation: "INCLUDED_IN_PRODUCT_TASK_ALLOCATION; no separate compute claim"
     process_improvement_allocation: "1 percent per-turn operational review target; separate constitutional approximately 10 percent per-run/cycle planning language unchanged"
     housekeeping_allocation: "0.5 percent target; queue/checklist integrity"
@@ -11770,7 +11770,9 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       shared_agent_knowledge_blob_sha: "9ddb727cc67464838b559a5e439f1087b52b9428"
       process_improvement_ledger_blob_sha: "2f8808b0a39cbd0b2f9a611886617c70a15df3ab"
       architecture_audit_ledger_blob_sha: "474879cc9afff13e0e94999e0904a3adc993131f"
-      status: "SUCCESSOR_CREATED; READBACK_PENDING"
+      successor_blob_sha: "3984cc159aaea8a3ab611ddd9430af71b95c8cf2"
+      agent_instructions_blob_sha: "88d5921cc7021b25462b87b81146bb5d1ac7cbcb"
+      status: "EXACT_FETCHBACK_VERIFIED"
     evidence_classes: ["DEFINITION", "DERIVATION", "OBSERVATION", "SIMULATION", "EMPIRICAL", "EXTERNAL"]
     current_claims:
       - "OW2-TOOLCHAIN-006K-001: PowerShell native-stderr handling likely caused the original launcher false failure; isolated corrected CPU encode passed; launcher fix pending."
@@ -11785,7 +11787,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - "50 GB sustained processing capacity not measured."
       - "Catalog completion counts require reconciliation."
       - "Automatic annotation prototype not implemented."
-    next_action: "Specify the first synthetic Threat-to-Support-Response annotation schema and test matrix; do not acquire or process real media."
+    next_action: "At the next MOD-OW2 turn, read the complete current v1.2 governance and Shared Agent Knowledge, then reconcile the active task/stage against the queue, checklist, handoff, and footer before substantive work; preserve the two-claim target."
 
 
     turn_open_process_rules:
@@ -11802,4 +11804,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       root_footer_fetchback_after_repository_work: true
       counter_policy: "PRESERVE_LAST_CONFIRMED_COUNTERS; DO_NOT_INFER_NEXT_COUNTER"
       user_decision_date: "2026-12-18"
-      status: "USER_DIRECTED; GOVERNANCE_AND_PROCESS_MEMORY_WRITES_PENDING_READBACK"
+      new_scientific_claims_this_turn: 0
+      claim_intake_disposition: "GOVERNANCE_ONLY_TURN; NO_FULL_TEXT_SOURCE_REVIEWED; TWO_CLAIM_TARGET_APPLIES_TO_NEXT_RESEARCH_TURN"
+      state_reconciliation_required: true
+      status: "EXACT_FETCHBACK_VERIFIED"
