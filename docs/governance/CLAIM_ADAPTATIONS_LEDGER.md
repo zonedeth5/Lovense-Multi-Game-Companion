@@ -883,3 +883,105 @@ No adaptation records created by this file initialization. Existing research cla
 - **Risks/counterevidence:** EFS's 51.3-second reported preprocessing average exceeded its 2.97-second inference average in its 16-frame VideoMME setup; DINOv2/BLIP2 preprocessing may be expensive. Visual change may miss non-visual or small HUD/ability events.
 - **Falsifier:** The selected set misses required events more often than uniform/random sampling, or preprocessing cost outweighs any verified review/model benefit.
 - **Evidence/status:** EXTERNAL + DERIVATION; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+
+## ADAPT-OW2-043 — Game-conditioned one-second classification as a baseline, not event-boundary truth
+
+- **Source claim:** OW2-KNOW-043; source OW2-SRC paper intake in `modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md` (Edithal et al., arXiv:2505.07721v1; full text inspected 2026-12-18; preprint, peer-reviewed venue/DOI not verified).
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; downstream event-label proposal and model-baseline layer only.
+- **Exact source-domain claim:** The paper describes game-conditioned X-CLIP classification of one-second FPS clips using 32 RGB frames and an explicit background class. Its OW2 subset is reported as 137 positive events plus 99 background intervals (66 kills, 38 deaths, 33 power-use examples). Reported OW2 results: non-quantized accuracy 89.7%, mean F-score 0.90, OVO AUC 0.99; INT8 accuracy 76.9%, mean F-score 0.76. These are the paper's dataset results, not project results.
+- **Project hypothesis:** Use one-second/32-frame classification only as a reproducible baseline for candidate event presence/classification. Preserve native source PTS and label intervals separately; a one-second classification window is not a chunking optimum or a ground-truth event boundary. Include simpler visual/OCR/template and random/equidistant baselines before model complexity.
+- **Not transferred:** No performance estimate, calibration, class coverage, patch robustness, creator-video generalization, support-response taxonomy, or annotation efficiency transfers to the user's catalog.
+- **Evaluation:** On authorized, independently adjudicated media only, compare deterministic baseline and model at matched source groups; report per-class precision/recall/F1, false events/minute, event tIoU, onset/offset error, calibration/abstention, and reviewer minutes. Group splits by creator/video/match; preserve raw TP/FP/FN.
+- **Assumptions/uncertainty:** Paper split grouping and leakage controls are incompletely established in the inspected text; OW2 sample is small and event taxonomy is narrow.
+- **Counterevidence/alternative:** Event performance may be driven by dataset/capture conditions or class mix; frame-window classification can miss short/overlapping events and may not improve boundary localization.
+- **Falsifier:** On a qualified OW2 holdout, the model fails to outperform a simple baseline at matched review/compute budget, or harms rare-class recall/calibration.
+- **Evidence/status:** EXTERNAL source-domain evidence + INFERRED project hypothesis; NOT_REPLICATED; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED. Media bytes/training remain blocked by OW2-BLK-006 and rights gates.
+
+### ADAPT-OW2-044 — Boundary-focused active review only after a random/equidistant warm start
+
+- **Source claim:** OW2-KNOW-044; Helvaci and Cheung, B-ACT, arXiv:2604.15173v1 (submitted 2026-04-16; full arXiv text inspected 2026-12-18; peer-reviewed venue/DOI not verified).
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; annotation scheduler, not ingestion ownership.
+- **Exact source-domain claim:** B-ACT ranks videos using mean predictive entropy and selects candidate transition frames using local uncertainty, class ambiguity/margin and temporal prediction change. It reports results on GTEA, 50Salads and Breakfast at low labeled-frame budgets, but documents cold-start conditions where uncertainty selection may be no better than random.
+- **Project hypothesis:** Begin OW2 annotation with randomized/equidistant samples stratified by creator/video/match, role/hero and event family. Activate boundary/entropy-prioritized human review only after the baseline demonstrates usable calibration, class coverage and proposal quality. Human reviewers see contextual clips; labels remain event intervals with explicit onset/offset uncertainty.
+- **Not transferred:** No OW2 annotation-efficiency gain, threshold, model architecture, budget, or metric result is established by the human-activity datasets.
+- **Evaluation:** Compare random, equidistant, entropy-only and boundary-uncertainty policies at equal reviewer-minute budgets. Report event F1, tIoU, onset/offset error, rare-class/hero coverage, false proposals, abstention, and accepted labels per reviewer-minute; retain an independent random audit sample.
+- **Assumptions/uncertainty:** Requires a minimally informative model and a label vocabulary that reviewers can identify from the displayed context; OW2 overlapping team fights may violate simple transition assumptions.
+- **Counterevidence/alternative:** Cold-start predictions may direct reviewers to false boundaries; random/equidistant review may be more efficient and less biased.
+- **Falsifier:** Boundary-prioritized review does not improve quality per reviewer minute over random/equidistant sampling, or it degrades rare-event coverage.
+- **Evidence/status:** EXTERNAL + INFERRED; adaptation PROPOSED; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-045 — Point annotations require typed semantics and cannot be treated as event endpoints
+
+- **Source claim:** OW2-KNOW-045; Xia et al., CVPR 2024, "Realigning Confidence with Temporal Saliency Information for Point-Level Weakly-Supervised Temporal Action Localization"; official CVF full text inspected 2026-12-18.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; low-cost annotation seed and temporal proposal review.
+- **Exact source-domain claim:** P-TAL uses a point annotation within a candidate interval to learn a proposal-center alignment score. The paper's benchmark scope is THUMOS'14, GTEA and BEOID, not Overwatch.
+- **Project hypothesis:** Any point annotation must carry an explicit semantic type such as SALIENT_POINT or EVENT_OCCURRENCE_POINT. It may supervise candidate ranking or identify a known instant, but it must never be silently converted to event onset, offset, or a complete interval. Adjudicated intervals retain separate start/end uncertainty bounds.
+- **Not transferred:** No OW2 event duration, point-placement bias, interval accuracy, or label agreement is established.
+- **Evaluation:** Compare point-assisted proposal ranking against class-only and random proposals on a future authorized, independently adjudicated OW2 set; measure interval recall, tIoU, onset/offset error and reviewer correction rate.
+- **Assumptions/uncertainty:** Human points may be central/salient, off-center, or attached to a semantically different instant; event classes can have variable duration.
+- **Counterevidence/alternative:** A point may be sufficient for coarse event-occurrence detection but insufficient for temporal segmentation; manual interval annotation may outperform point-only supervision for short events.
+- **Falsifier:** Point-derived scores fail to rank complete event intervals better than class-only baselines, or annotator point semantics show poor agreement.
+- **Evidence/status:** EXTERNAL + DERIVATION; transfer untested; NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-046 — Keep event confidence, actionness, point/center evidence and boundary uncertainty as separate signals
+
+- **Source claim:** OW2-KNOW-046; Xia et al., CVPR 2024, same full-text source as ADAPT-OW2-045.
+- **Target:** TASK-OW2-GAMEPLAY-TELEMETRY-001; candidate-event proposal and boundary-refinement layer.
+- **Exact source-domain claim:** TSP-Net combines actionness, class probability and center score for proposal confidence, then uses confidence and IoU-weighted neighboring proposals for boundary adaptation on THUMOS'14/GTEA/BEOID.
+- **Project hypothesis:** Preserve separate fields for class score, event-presence/actionness, point/center score, onset interval, offset interval, and any temporal-overlap score. A future boundary-refinement method must also constrain by event class and actor/target identity where those are explicitly evidenced. IoU alone is not proof that two proposals describe the same event; overlapping events remain distinct unless identity evidence supports association.
+- **Not transferred:** No Overwatch detector accuracy, score calibration, event identity, merge threshold, or boundary-refinement gain is established.
+- **Evaluation:** Compare unrefined proposals, confidence-only refinement, overlap-only refinement and identity-constrained confidence+overlap refinement. Report event F1, tIoU, onset/offset error, false merges/splits and per-class/hero outcomes on creator/video/match holdouts.
+- **Assumptions/uncertainty:** Actor/target identity can itself be unknown; overlapping team-fight actions may share time but not identity; probability-like scores may be uncalibrated.
+- **Counterevidence/alternative:** Strict identity constraints may prevent useful refinement; loose constraints may merge distinct events. Unrefined intervals may be safer than smoothing.
+- **Falsifier:** Refinement does not improve interval quality or increases false merges/splits against the unrefined baseline.
+- **Evidence/status:** EXTERNAL + DERIVATION; PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED.
+
+### ADAPT-OW2-047 — Chunk ownership and semantic event identity are separate temporal layers
+
+- **Source basis:** GK-015 and the immutable video-ingestion P0-01/P0-02/P0-03 design references; `modules/overwatch-2/research/OW2-VIDEO-INGEST-FIRST-BATCH-CAPTURE-AND-CHUNK-PLANNING-ALGORITHM-v0.1.md`; `modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md`.
+- **Target:** TASK-OW2-VIDEO-INGEST-001 and its downstream consumer TASK-OW2-GAMEPLAY-TELEMETRY-001; interface only.
+- **Exact design claim:** Primary media ownership is assigned by immutable, timestamp-map-revision-scoped half-open intervals; semantic event annotations are separate immutable records referencing source/frame/timebase/chunk evidence. An event may cross chunk boundaries while retaining one event identity and multiple evidence spans. Context overlap does not create a second primary owner or a second ground-truth event.
+- **Project derivation:** Keep PTS and rational timebase as source-clock truth; do not derive boundaries from nominal FPS alone. For timebase a/b, time = PTS*a/b; chunk ownership is [start_pts,end_pts), with equal boundary PTS owned once. A planned duration sweep {5,10,20,40,80}s is an experiment grid only, not a production optimum. Event start/end intervals are independently annotated and may be uncertain.
+- **Evaluation:** Synthetic conformance must cover exact boundary PTS, equal PTS groups, VFR, B-frame presentation order, event spans crossing chunks, context overlap, duplicate event proposals, and missing/ambiguous labels. Later eligible media evaluation compares event recall, boundary error, tIoU, duplicate ownership, and false split/merge rates.
+- **Assumptions/uncertainty:** A valid timestamp map and source-frame index are prerequisites; VFR/index completeness and actual decoder ownership remain unverified until independent fixtures pass.
+- **Counterevidence/alternative:** Physical clip extraction may simplify model batching but can reset timestamps, keyframe-shift boundaries, and duplicate context. It is not selected without a reversible source-to-segment map and parity evidence.
+- **Falsifier:** Any frame has zero or multiple primary owners; an event identity is duplicated solely by chunk boundaries; context overlap changes ownership; or event intervals are fabricated from chunk edges.
+- **Evidence/status:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW; design only; implementation/tests/media/training NOT_RUN; NOT_PROMOTED.
+
+
+## Claim-throughput accounting protocol — user-directed, 2026-12-18
+
+**Purpose:** Increase useful, auditable knowledge per unit of review effort without reducing evidence completeness. The maximum is five new claims per turn; this is a ceiling, not a quota.
+
+### Shared-source packet and atomic claim payload
+
+- Create one immutable source packet per source/revision containing full citation, authors, exact version/date, venue/peer-review status, stable URL, retrieval date, full-text sections inspected, methods, datasets, metrics, and source-level limitations.
+- Each atomic claim references the source packet ID and contains only claim-specific: exact bounded statement; domain; evidence class/status; assumptions; uncertainty/confounders; counterevidence/alternative; falsifier; project implication; acceptance/evaluation design; and verification/promotion state.
+- Do not repeat the full bibliography or methods across claims from the same paper. Do not omit source lineage, caveats, or claim-specific evidence. Preserve the full source note as the authoritative record.
+- Deduplicate by normalized claim meaning + source revision + scope, not merely title or wording. A rephrasing is not a new claim. Corrections append a superseding record.
+
+### Throughput variables (record actual values only)
+
+Let n = unique accepted claims in a batch; T_s = shared source-review minutes; T_i = claim-specific verification minutes; T_w = writing/ledger minutes; B_i = UTF-8 bytes for claim-specific payload; W_i = words in that payload; D = duplicate/rejected claim count.
+
+- useful_claims_per_hour = 60*n/(T_s + sum(T_i) + T_w), when all time inputs are measured.
+- accepted_bytes_per_review_minute = sum(B_i)/(T_s + sum(T_i) + T_w).
+- shared_source_overhead_per_claim = T_s/n for n>0.
+- verification_minutes_per_claim = sum(T_i)/n for n>0.
+- duplicate_or_rejected_rate = D/(n+D), when the full candidate count is known.
+- claim_size_words and claim_size_bytes are descriptive size measures, not quality scores.
+- knowledge_completeness = required_fields_present / required_fields_total, reported per claim; missing required fields block acceptance rather than being compensated by more words.
+
+All denominators must be measured with a declared timing method. If not measured, emit NOT_MEASURED. Do not estimate elapsed work from token count or tool-call count. Compare throughput only across batches with comparable source difficulty and verification depth; retain quality guardrails (source traceability, required-field completeness, novelty, falsifiability, and no project-transfer overclaim).
+
+### Current batch accounting
+
+- New adaptation records appended this turn: 5 (ADAPT-OW2-043 through ADAPT-OW2-047).
+- Shared source packets reused: OW2-KNOW-043/044 (Stage 2 full-text report), OW2-KNOW-045/046 (Stage 3 CVPR full-text decomposition), GK-015 and immutable chunking design artifacts.
+- Unique new external source papers ingested in this turn: 0; existing full-text source records were adapted, not duplicated.
+- Claim-specific word/byte counts: NOT_MEASURED.
+- Source-review, verification, writing minutes: NOT_MEASURED.
+- Useful claims/hour and accepted bytes/review minute: NOT_MEASURED.
+- Duplicate candidates: no deliberate duplicate record added; corpus-wide deduplication audit NOT_RUN.
+- Promotion: none; all five adaptations remain proposed/unpromoted.
