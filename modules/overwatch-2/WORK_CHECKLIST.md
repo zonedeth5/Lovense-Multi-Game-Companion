@@ -2041,3 +2041,13 @@ Pair-level acceptance is conjunctive:
 - **Evidence boundary:** static recursive audit only. No tests, compile, CI, benchmark, media, annotation, training or live activity.
 - **Result:** PASS_WITH_OPEN_WORK; structural only. No acceptance checkbox was changed by this audit.
 - **Next bounded action:** convert the 22 Stage 4 specification vectors into deterministic executable synthetic fixtures against existing immutable source/frame/chunk-reference interfaces; no second chunker or real media.
+
+
+### CHK-AUDIT-2026-12-18-OW2-P0-01-PARALLEL-CANDIDATE-001 — recursive checklist audit
+
+- **Scope:** Record the parallel P0-01 candidate reconciliation only. No acceptance checkbox was changed; TASK-OW2-VIDEO-INGEST-001.a–.h remain unchecked/open.
+- **Artifacts:** parallel candidate reconciliation report blob e953d18a499a5a98e0a4de2fdee8a57d9a68741c; formal definitions A7 blob c6596c8f8850241b1820a28e67dc6efe74372733; queue blob 5e8ab34bf5d10290398f64300c64db0920a72256; handoff blob 19af7bd2eb45c9b32b7f924762db8f65643d7198; architecture audit blob 697b8a7d2c0b58f2c768d6aaa90ef664464d65ac.
+- **Audit method:** recursive static scan of checklist checkbox rows and stable task/checklist IDs; no checklist content was executed.
+- **Evidence boundary:** static repository review only. Tests, schema engine, compile, CI, benchmark, media, playback, annotation, training and live activity NOT_RUN.
+- **Result:** pending exact fetchback and structural count calculation.
+- **Next bounded action:** create a versioned successor schema draft that resolves the documented candidate gaps while preserving both original drafts and all P01 identifiers.
