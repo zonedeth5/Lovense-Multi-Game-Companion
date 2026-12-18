@@ -1181,3 +1181,10 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier/review trigger:** On a future eligible OW2 pilot, boundary-prioritized review fails to reduce reviewer time at matched event-level F1 and onset/offset error, or performs worse than random/equidistant selection.
 - **Project implication:** Consider random/equidistant seed annotation followed by boundary-uncertainty prioritization only after predeclared warm-start criteria pass. Reviewers must see context while labels preserve exact source/frame/timebase lineage.
 - **Status:** SOURCE_INGESTED; NOT_REPLICATED; ADAPTATION_PROPOSED; UNPROMOTED.
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
