@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.lovense.example/ow2/video-ingest/manifest/0.2.0",
+  "$id": "urn:lovense:ow2:video-ingest:manifest:0.2.0",
   "title": "OW2 Video Ingestion Candidate Record Schema",
   "description": "DRAFT structural schema; not canonical. Semantic validation is additionally required. OW2-CID-CBOR-1 hash IDs remain NOT_COMPUTED pending cross-language conformance.",
   "oneOf": [
@@ -771,5 +771,6 @@
         }
       ]
     }
-  }
+  },
+  "unevaluatedProperties": false
 }
