@@ -1057,3 +1057,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifiers/review triggers:** A formal proof or executable contract demonstrates unique ownership for equal-PTS frames without a tie rule; or the selected decoder/source guarantees strictly unique PTS for the entire accepted domain.
 - **Module implication/adaptation:** Define equal-PTS group semantics, explicit terminal-domain sentinel, and frame-ID set-equality validation before generating time-based chunk plans. Keep recommendation unpromoted until synthetic tests and exact-revision review pass.
 - **Status:** DERIVED / DESIGN REQUIREMENT / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
+
+### OW2-KNOW-036 — P0 schema and publication repairs have a semantic dependency order
+
+- **Run/task:** Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1; TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 1.
+- **Claim:** The Stage 8 P0 corrections are dependency-linked: ordinal frame ownership (P0-02) and field-level nullable-measurement semantics (P0-03) must be defined before they can be encoded reliably in a normative schema/validator (P0-01); publication durability (P0-04) must then be specified against the stable manifest/commit-record contract and an explicitly selected OS/filesystem profile. Canonical ID preimage grammar (S8-P1-05) is a prerequisite to emitting deterministic IDs; otherwise IDs must remain explicitly unavailable until the profile is fixed.
+- **I/P/V/E:** I = Stage 8 P0-01..04 findings, Stage 8 cross-cutting amendments, Stage 6 OW2-KNOW-035 equal-PTS ownership finding, and charter v0.1; P = semantic primitives → normative schema/validator → platform-specific publication protocol; V = independent schema/validator agreement, synthetic ordinal/null fixtures, canonical-byte vectors where IDs are enabled, and platform-specific fault injection (NOT_RUN); E = dependency derivation from the required semantics and outputs of each contract layer.
+- **Evidence class:** DERIVATION + STATIC_REVIEW.
+- **Provenance:** Stage 8 review blob 557b52d0759317879e47b150142b5963efe0191; Stage 6 OW2-KNOW-035 in this ledger; charter v0.1 blob db4c688086d2a922f9dab21986301d21eda52924; Stage 9 Step 1 report blob 57a7ba14ff305a7313ca882d86205583811af8d3.
+- **Scope/assumptions:** Design dependency order for the v0.2 video-ingestion contract only. Assumes the manifest requires deterministic chunk/frame identity and that publication uses a commit/visibility protocol. No target platform or decoder is selected.
+- **Uncertainty/counterevidence:** Some schema fields can be drafted before all semantics are final, and P0-04 platform research can proceed in parallel; the ordering concerns final normative acceptance, not every preparatory investigation. The target OS/filesystem remains unspecified.
+- **Falsifiers/review triggers:** An independently specified and tested validator proves ownership/null semantics unambiguous without prior semantic decisions; deterministic IDs are proven by an already-pinned canonical profile; or the publication platform profile changes.
+- **Module implication/adaptation:** Process P0-02 and P0-03 as separate bounded turns, integrate them in P0-01, then complete P0-04 after platform selection. Elevate S8-P1-05 to a schema dependency if deterministic IDs are mandatory; otherwise validator must reject premature IDs or mark them NOT_COMPUTED.
+- **Status:** DERIVED / PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
