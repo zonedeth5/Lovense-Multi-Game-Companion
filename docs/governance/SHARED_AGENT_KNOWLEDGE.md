@@ -204,3 +204,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Limitations:** Proposed schema/validator semantics only. No code, synthetic conformance execution, real media, human adjudication, or empirical label accuracy. The user-provided BUILD-006K transcript validates only a small CFR decoder/timestamp fixture, not event labels or chunk-boundary correctness.
 - **Falsifier/review trigger:** Any valid event label lacks immutable frame/chunk lineage; one event is split into duplicate identities solely by chunking; overlap becomes primary ownership; or an ambiguous/missing label is promoted to observed truth.
 - **Status:** PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED.
+
+
+### GK-015 — Separate decoder timestamp smoke tests from ownership conformance and event-label truth
+
+- **Date/task:** 2026-12-18; TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 5.
+- **Scope:** Synthetic video-toolchain validation, chunk ownership, and downstream Overwatch annotation lineage.
+- **Durable rule:** A short CFR encode/decode and timestamp-agreement test is a narrow toolchain smoke test. It does not validate VFR, B-frame presentation order, repeated/missing/negative/non-monotonic PTS, segment boundaries, or exact ordinal ownership. Those require separate synthetic fixtures with independently specified expected frame maps and ownership partitions.
+- **Annotation boundary:** Video chapter markers and creator descriptions are navigation/metadata evidence, not frame-level gameplay event truth. Event labels require immutable frame/source/timestamp-map lineage, observed-versus-inferred state, clock identity, and uncertainty. One event may cross chunk boundaries while retaining one event identity and multiple evidence references; chunk boundaries do not define event boundaries.
+- **Evidence:** DERIVATION + USER_REPORTED_OBSERVATION + STATIC_REPOSITORY_REVIEW. User-provided BUILD-006K CFR transcript; Stage 5 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; canonical catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e.
+- **Status/limits:** Design rule and bounded evidence interpretation only. VFR/ownership conformance, frame-level annotation, rights, and real-media truth remain NOT_TESTED / UNKNOWN / DEFERRED. OW2-BLK-006 remains active.
+- **Falsifier/review trigger:** A pinned independent oracle suite may validate specific VFR/ownership cases; an authoritative source contract may establish exact event-time semantics for a chapter field. Until then, preserve the separation and abstain from stronger claims.
