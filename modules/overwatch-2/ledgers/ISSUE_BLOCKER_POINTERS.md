@@ -1118,3 +1118,22 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for static Stage 8→P0-01 crosswalk and synthetic conformance specification only. HOLD implementation, tests, platform probes, benchmark, media acquisition, annotation adjudication, training, empirical transfer and live use.
 - **Counter/state:** Root footer confirms Run 7 / Global Cycle 188 / Module Cycle 187 / Turn 7 continuation completed Stage 9 Step 4; this turn is the recorded next task at Global Cycle 189 / Module Cycle 188 / Turn 1. No counter inference beyond that persisted next-turn pointer.
 - **Reviewed before substantive work:** YES. No blocker status changed.
+
+
+
+
+## Stage 2 literature-intake preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Run/turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2 orthogonal concept research.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-LABEL-AUTO-CYCLE190-TURN1-001; sign-in commit 57d3ca09903f7746682ec4575e2cb24317c5fa50.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; exact existing pointer retained; no new issue ID.
+- **Current blocker register:** blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; all six rows reviewed for literature intake.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to literature review.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no performance benchmark performed.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to external literature intake.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT to literature review.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no committed-oracle execution.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; constrains media bytes, rights-dependent annotation, truth adjudication, real-data backtesting, training, empirical transfer, production and live use; does not block full-text literature review or documentary adaptation proposals.
+- **Decision:** PROCEED_WITH_LIMITS for two full-text external paper intakes and proposed offline label-automation adaptations; HOLD media acquisition, real-media annotation, training, real-data backtesting, empirical transfer, production and live use.
+- **Constraints:** Preserve separate TASK-OW2-VIDEO-INGEST-001; gameplay telemetry consumes immutable source/frame/timestamp references and does not own chunking/decoding/queue/storage. Keep 2026 upload filter, Moira/Kiriko healer-first focus, maximum two claims. No Colab spend or media bytes.
+- **Reviewed before bounded source review:** Existing pointer/preflight was already established for this task; current blocker register and task/acceptance state were re-fetched in this turn. The exact pointer row was re-fetched during the research pass; no scope expansion or blocker bypass occurred.
