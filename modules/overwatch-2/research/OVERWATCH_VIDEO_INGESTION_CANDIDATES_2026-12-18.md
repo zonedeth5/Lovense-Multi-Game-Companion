@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 64 (2 additions in cycle 19).
+- Verified individual video URLs in this seed: 66 (2 additions in cycle 20).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -426,3 +426,17 @@ Curation notes:
 - OWV-064's source thread identifies the submitted player as Gold 2 DPS on Ilios, playing Soldier: 76 and Tracer, and links the review video. The reviewer identity and YouTube metadata could not be independently confirmed from the retrieved source, so the catalog records the evidence limitation rather than guessing.
 - The original Reddit thread is a VOD-review request and the linked video is the reviewer response. The rank attribution refers to the reviewed player, not the reviewer.
 - Both sources require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review. OWV-064's source thread is from 2023; exact game build/patch remains NOT_CHECKED.
+
+
+## AD. Bronze tank spectating examples — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-065 | The BRONZE who NEVER played tank before... \| Spectating Ranked | emongg | 2022-12-11 | https://www.youtube.com/watch?v=vUyQzCTjli8 | Bronze; tank; ranked spectating; inexperienced tank player; team awareness; early Overwatch 2 era | YouTube title, creator, publication date, views/likes and description observed; description invites replay submissions for VOD reviews; full playback review NOT_CHECKED |
+| OWV-066 | This BRONZE Tank Thinks They Let Their Supports Down... - Overwatch Spectating | emongg | 2026-02-15 | https://www.youtube.com/watch?v=g4bSa4Cdt7s | Bronze; tank; ranked spectating; support relationship; team responsibility; current-era OW2 context | YouTube title, creator, publication date, views/likes and description observed; full playback review NOT_CHECKED |
+
+Curation notes:
+- OWV-065 and OWV-066 add two individual Bronze tank gameplay/spectating videos from the same creator, enabling a within-creator comparison across different publication eras and presentation themes.
+- These are spectating videos, not confirmed formal coaching VOD reviews. Do not label them as such or infer the exact tank hero, match outcome, or coaching corrections from metadata alone.
+- OWV-065 dates to the early Overwatch 2 period; OWV-066 is a 2026 publication. Patch/build applicability must be independently established before combining gameplay observations.
+- Both require full playback review, hero identification, gameplay event timestamp extraction, frame annotation, and patch applicability review.
