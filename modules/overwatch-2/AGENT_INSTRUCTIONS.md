@@ -9,7 +9,7 @@
 - Goal: build an isolated Overwatch 2 event-provider module that emits normalized events and integrates only through the shared Lovense bridge boundary.
 - Acceptance: see `MODULE_PRIMARY_GOVERNANCE.md` Sections 2, 5–7 and `WORK_CHECKLIST.md`.
 - Current task: TASK-OW2-BOOT-001 until bootstrap is complete.
-- Primary governance: `MODULE_PRIMARY_GOVERNANCE.md` (protected; only its append-only execution checklist is autonomously mutable).
+- Primary governance: `MODULE_PRIMARY_GOVERNANCE_v1.2.md` (current successor; read the complete document at the beginning of every MOD-OW2 project turn; prior versions are preserved).
 - Work checklist: `WORK_CHECKLIST.md`.
 - Source of truth: `TASK_HANDOFF.md`.
 - Shared contracts: `../../docs/ARCHITECTURE.md`; `../../docs/INTEGRATION_CONSOLIDATION_PLAN.md`; future `../../modules/core-command-safety/architecture/contracts/COMMAND_INTENT_CONTRACT.md`.
