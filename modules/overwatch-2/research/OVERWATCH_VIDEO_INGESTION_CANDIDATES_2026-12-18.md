@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 56 (1 addition in cycle 17).
+- Verified individual video URLs in this seed: 62 (6 additions in cycle 18).
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -390,3 +390,25 @@ Curation notes:
 - These are creator-described coaching points, not independently verified gameplay observations.
 - This adds a lower-ranked tank example to complement the Silver 2 Tracer DPS review (OWV-054). Cross-role comparisons should distinguish role-specific duties and map context.
 - Full playback review, exact gameplay event timestamps, frame-level annotation, and current-patch validation remain NOT_CHECKED.
+
+
+## AC. Lower-ranked Overwatch 2 role-specific VOD reviews — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-057 | Gold 4 Ana on King's Row (hatebeat) — Playing w/ an Overextending Tank — Overwatch 2 VOD Review | Gogoplata | 2024-07-01 | https://www.youtube.com/watch?v=BhqifOmHrTo | Gold 4; Ana; support; King's Row; supporting overextended tank; positioning; VOD review | Individual video ID and title/creator/date indexed by Let's Play Index; rank and map explicit in title; full playback review NOT_CHECKED |
+| OWV-058 | Overwatch 2 Vod Review Brigitte - Kiriko - Gold 3 - Season 11 | TheOWcoach | 2024-06-26 | https://www.youtube.com/watch?v=hFzRWvy_P40 | Gold 3; Brigitte; Kiriko; support; Season 11; hero swapping; support positioning; VOD review | Individual video ID and title/creator/date indexed by Let's Play Index; rank and heroes explicit in title; full playback review NOT_CHECKED |
+| OWV-059 | The CRAZIEST Silver Moira Vod Review [Overwatch 2] | Emiliath | 2024-07-04 | https://www.youtube.com/watch?v=whhyMBttlOQ | Silver; Moira; support; VOD review; lower-rank gameplay; historical Season 11-era context | Individual video ID and title/creator/date indexed by Let's Play Index; rank and hero explicit in title; full playback review NOT_CHECKED |
+| OWV-060 | telling a silver DPS player how to stop 'being an idiot' (silver DPS vod review) | Szyl | 2024-06-26 | https://www.youtube.com/watch?v=Mb9p1hBmUZ8 | Silver; DPS; VOD review; decision-making; positioning; target priority; historical OW2 context | Individual video ID and title/creator/date indexed by Let's Play Index; rank and role explicit in title; full playback review NOT_CHECKED |
+| OWV-061 | Platinum Reinhardt/DVA Coaching (Corner, Corner) | Spilo Coaching | 2025-11-26 | https://www.youtube.com/watch?v=04olkZdrdJE | Platinum; Reinhardt; D.Va; tank; corner control; space management; VOD review; recent historical OW2 context | YouTube title, creator, publication date, views/likes and chapter labels observed; full playback review NOT_CHECKED |
+| OWV-062 | Secrets of a Rank 1 Mercy: Climbing out of Gold — Overwatch 2 VOD Review | RightClick | 2025-06-10 | https://www.youtube.com/watch?v=DdWC2gLnV-s | Gold player VOD; Mercy; support; natural cover; risky Resurrect decisions; role understanding; positioning; climb analysis | Canonical YouTube URL linked by creator in Reddit post; title, date, creator identity and review themes observed; YouTube metadata and full playback review NOT_CHECKED |
+
+Curation notes:
+- OWV-057 and OWV-058 add specific Gold-rank support examples across Ana, Brigitte, and Kiriko.
+- OWV-059 adds a Silver Moira example, expanding support coverage below Gold.
+- OWV-060 adds a Silver DPS review. The title does not name a hero; do not infer one.
+- OWV-061 is a Platinum tank coaching session, with a chapter marker for the VOD review at 19:40. This is a chapter boundary, not an in-match event timestamp.
+- OWV-062 is a Gold Mercy VOD reviewed by a creator who describes their own rank as Rank 1. The creator's description highlights risky Resurrects, natural cover, role understanding, and positioning. Treat these as creator-described review themes, not independently verified gameplay observations.
+- Publication dates for OWV-057 through OWV-060 are from the indexed review-channel/video catalog; direct YouTube metadata was not independently retrieved for those four records.
+- OWV-062's canonical video URL is confirmed by the creator's Reddit post, but YouTube metadata itself remains NOT_CHECKED.
+- All six require full playback review, gameplay event timestamp extraction, frame annotation, and patch applicability review.
