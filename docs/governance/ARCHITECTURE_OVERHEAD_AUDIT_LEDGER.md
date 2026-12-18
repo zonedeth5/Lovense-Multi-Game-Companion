@@ -2323,3 +2323,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** two external claims ingested; two adaptations proposed only. No architecture selection, implementation, tests, media access, model training, or canonical ingestion changes.
 - **Measurement plan:** future eligible pilot compares random/equidistant/entropy/boundary/combined review at equal reviewer-minute budgets, with event F1, temporal IoU, onset/offset error, calibration, abstention, reviewer time, false merge/split and group holdouts. All thresholds remain NOT_SET until pre-pilot registration.
 - **Evidence:** EXTERNAL full-text CVPR 2024 + DERIVATION + STATIC_REPOSITORY_REVIEW. No local empirical results.
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP6
+
+- **Scope:** Static architecture review of the canonical ID preimage and deterministic serialization decision, plus two downstream frame-sampling research adaptations.
+- **Architecture path:** source reference → optional authorized content digest → timestamp-map revision → chunk-plan revision → chunk ownership → deterministic job/idempotency key → immutable attempt/result → independent annotation sidecar.
+- **Static finding:** Type-specific identity projections prevent source URLs, display metadata, worker/host/run state, and mutable measurements from contaminating stable source identity. Parent revision references make timestamp-map and chunk-plan identities sensitive to the exact decoder/order/policy inputs that produced them.
+- **Serialization decision:** Proposed RFC 8949 §4.2.1 core deterministic CBOR subset. RFC 8785 JCS was not selected because exact signed 64-bit PTS/ordinal semantics would require a string-number convention; the selected CBOR profile still requires cross-language golden vectors and malformed-input rejection before implementation.
+- **Pipeline boundary:** Hash identity is metadata/provenance only. It does not grant source rights, establish playback, change frame ownership, define semantic intervals, select a decoder, or prove storage durability. Content hashing requires authorized bytes.
+- **Research adaptation:** LoHi and EFS are downstream frame-selection candidates. Their methods must not replace the complete timestamp map, primary ownership partition, or independently adjudicated event intervals. EFS visual segments are not gameplay event truth.
+- **Architecture cost:** No new runtime worker, service, queue, storage system, decoder, media copy, or pipeline hop is proposed. Canonical encoding CPU, hash throughput, metadata bytes, lineage lookup and storage overhead are NOT_MEASURED.
+- **Risks:** URL canonicalization ambiguity; schema/profile version drift; cross-language map-order differences; int64 overflow; unknown/null substitution; decoder changes not reflected in timestamp-map identity; chunk-policy changes not reflected in plan identity; source/content identity conflation; cryptographic collision handling; expensive frame-selection preprocessing.
+- **Disposition:** Stage 9 Step 6 DESIGN DECISION RECORDED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED. No canonical pipeline change.
+- **Evidence:** EXTERNAL full-text review OW2-SRC-100/101 + EXTERNAL RFC 8949/RFC 8785 + DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Next measurement:** Cross-language deterministic-CBOR vectors, duplicate-key/malformed-input tests, exact parent-revision sensitivity tests, and later authorized frame-sampling benchmarks at matched budgets.
