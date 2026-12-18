@@ -2,10 +2,10 @@ yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
   schema_version: "1.2"
   run: 7
-  cycle: 183
+  cycle: 185
   turn: "1"
-  current_step: "Run 7 / Global Cycle 183 / Overwatch Module Cycle 182 / Turn 1 — Stage 9 Step 1 dependency order complete; root state reconciled to latest handoff"
-  status: "RUN7_STAGE9_STEP1_COMPLETE_WITH_LIMITS; ROOT_STATE_RECONCILED; NEXT_P0_02_ORDINAL_OWNERSHIP; NOT_READY_FOR_IMPLEMENTATION; NO_CANONICAL_PIPELINE_CHANGE; NO_MEDIA_ACQUISITION; NO_TESTS_OR_BENCHMARK"
+  current_step: "Run 7 / Global Cycle 185 / Overwatch Module Cycle 184 / Turn 1 — Stage 9 Step 3 P0-03 typed nullable-measurement semantics complete with limits"
+  status: "RUN7_STAGE9_STEP3_COMPLETE_WITH_LIMITS; P0_03_PROPOSED_NOT_IMPLEMENTED_NOT_TESTED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE; CHECKLIST_AUDIT_PASS_WITH_OPEN_WORK"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -30,7 +30,7 @@ yaml_persistence_state_footer:
     sequence_length: 9
     current_stage: 9
     current_stage_title: "Stage 9 — synthesis and v0.2 amendment/acceptance plan"
-    stage_status: "STAGE9_STEP1_COMPLETE_WITH_LIMITS; DERIVATION_PLUS_STATIC_REVIEW; UNPROMOTED; NOT_TESTED; NO_MEDIA_BYTES; NO_SOURCE_OR_TEST_CHANGES"
+    stage_status: "STAGE9_STEP3_COMPLETE_WITH_LIMITS; DERIVATION_PLUS_STATIC_REPOSITORY_REVIEW; OW2-KNOW-038_UNPROMOTED; NOT_IMPLEMENTED; NOT_TESTED; NO_MEDIA_BYTES; NO_CANONICAL_PIPELINE_CHANGE"
     stage_position: "9 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
@@ -38,9 +38,9 @@ yaml_persistence_state_footer:
     next_stage: 9
     next_stage_title: "Stage 9 — complete P0 semantic definitions and recursive persistence audit"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-TEST-002-REPLAY-DIFF-001 / OW2-TEST-003.a; Stage 7 certified OW2-KNOW-032 static JSON-domain claim and ADAPT-OW2-035 lineage with limits; no promotion; runner unavailable"
-    claim_status: "OW2-KNOW-032 CERTIFIED_WITH_LIMITS/DERIVATION_PLUS_STATIC_REVIEW/UNPROMOTED/NOT_TESTED; ADAPT-OW2-035 PROPOSED/FORMALIZED/ADVERSARIALLY_REFINED/SCOPE_SYNTHESIZED/CERTIFIED_WITH_LIMITS/NOT_IMPLEMENTED/NOT_TESTED/NOT_PROMOTED"
-    claim_record: "OW2-KNOW-032 — direct Python API and CLI validation do not enforce the proposed strict JSON-safe accepted domain; static review only, no reproduced failure"
+    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 3 P0-03 typed nullable-measurement semantics; P0-03 proposed only"
+    claim_status: "OW2-KNOW-038 PROPOSED / DERIVATION_PLUS_STATIC_REPOSITORY_REVIEW / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED"
+    claim_record: "OW2-KNOW-038 — typed per-metric VALUE/UNAVAILABLE semantics bind zero-versus-unavailable state and reason to the exact metric; static derivation only"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -11187,3 +11187,120 @@ manual_turn_run7_global_cycle184_ow2_video_ingest_stage9_step2:
     stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
     action: "Define P0-03 typed nullable-measurement semantics only."
     restrictions: "No P0-01 schema/validator, P0-04 platform durability, implementation, tests against media, media acquisition, fork, vote, merge, or canonical pipeline change."
+
+
+manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
+  run: 7
+  global_cycle: 185
+  module: "Overwatch 2"
+  module_cycle: 184
+  turn: 1
+  stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+  stage_step: "3 — P0-03 typed nullable-measurement semantics"
+  worker: "ChatGPT / Manual Integrated Coding Agent (MOD-VIDEO)"
+  task:
+    id: "TASK-OW2-VIDEO-INGEST-001"
+    pointer: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+    status: "CLAIMED / OPEN; acceptance children .a–.h remain unchecked"
+  branch: "community-development"
+  branch_head_before_footer: "046d81f07b76b62305e29a9c3065effa4933509a"
+  foundation:
+    constitution: "STATE_CONSTITUTION.md v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
+    atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; blob 396e6f9b7ff7964eac54d8db387843f285ed03ca"
+    shared_agent_knowledge: "docs/governance/SHARED_AGENT_KNOWLEDGE.md; complete read; blob ebe5e3cb53119488ef46a4e0bac601f41dc95e01"
+    module_governance: "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE.md v1.0; blob 3644d8a5780838f58139512d09662043c1ee7ff8"
+    module_instructions: "modules/overwatch-2/AGENT_INSTRUCTIONS.md; blob 18fcfa79f28a99daf0bb77af2c3ff0dbeab42be7"
+  compliance:
+    sign_in_id: "SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-T3-001"
+    sign_in_commit: "637c76a187f7695f84dfe0b8918583b64b16b59e"
+    read_receipt_commit: "228c41fc60f9fdc0a22dbbd9cc259b0af021a36b"
+    blocker_preflight_commit: "3d34a742fd9dd614910c3f3b4ab4a623f3545b4e"
+    sign_out_commit: "50063f4ae0d343a2ffdc5d6e20094e629e3c64f9"
+    sign_out_readback_blob: "bea10d7ba128b01858e9a479b894be31e8fad3cd"
+    sequence_deviation: "Repository reads preceded sign-in append; deviation recorded in sign-in row; complete read receipt subsequently appended."
+    blocker_preflight: "PROCEED_WITH_LIMITS for static P0-03 semantics only; OW2-BLK-006 ACTIVE; no blocker status changed"
+    skills: "superpowers using-superpowers and brainstorming read; writing-plans not applicable; no implementation planned"
+  completed:
+    report:
+      path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP3-P0-03-TYPED-NULL-MEASUREMENTS-2026-12-18.md"
+      commit: "c9f8c7d00be50c99584074a6f9a6814af9d68390"
+      blob: "1083ca0d82c73aec6dd11c8269a4bcd038c239a3"
+      fetchback: "EXACT_CONTENT_VERIFIED"
+    knowledge_claim:
+      id: "OW2-KNOW-038"
+      path: "modules/overwatch-2/ledgers/KNOWLEDGE_APPLICATION_LEDGER.md"
+      commit: "1cf471c13b32f72984f4e608fa8d8041beb2448c"
+      blob: "17a08eace71ceacf4c0f2a39f7f0176f19b4da31"
+      evidence: "DERIVATION + STATIC_REPOSITORY_REVIEW"
+      status: "PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / UNPROMOTED"
+    architecture_audit:
+      id: "ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP3"
+      commit: "27c1dde69e00a226c29fb4e799e364681ff0156d"
+      blob: "16ba47edd7e0640093735869f1d31244905fcc36"
+      measured_overhead: "NOT_MEASURED"
+    handoff:
+      path: "modules/overwatch-2/TASK_HANDOFF.md"
+      commit: "8c4eeb8d4ab19618ca45972886eaf4f1d309edf3"
+      blob: "32dbe4cdc56fc7a0e162671c32320dfe2518658d"
+    queue:
+      path: "docs/governance/OUTSTANDING_TASKS.md"
+      commit: "de9aba5fba6885935126c75ae620f73cbc95516e"
+      blob: "b0605eddc48df79ee6537f39a0bfec01d7f739d2"
+    process_ledger:
+      path: "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+      commit: "99d1401dd3af508a6782702312641079a26ae46c"
+      blob: "cd48612fff9cd46ed60f75c7b2015f6bc8939fb7"
+    issue_pointer_preflight:
+      path: "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
+      commit: "3d34a742fd9dd614910c3f3b4ab4a623f3545b4e"
+      blob: "1ee7589083823b144883ed69e249105f884f7543"
+    sign_in_register:
+      path: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
+      sign_out_readback_blob: "bea10d7ba128b01858e9a479b894be31e8fad3cd"
+    checklist:
+      path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      commit: "046d81f07b76b62305e29a9c3065effa4933509a"
+      blob: "d167f3e3495ca5bdecbd4990ff5e05d35f83dda2"
+      recursive_audit: "PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY"
+      active_rows: 86
+      checked: 24
+      open: 62
+      duplicate_ids: 0
+      orphan_dotted_children: 0
+      checked_parents_with_open_descendants: 0
+      acceptance_checkbox_changes: "NONE"
+  findings:
+    value_semantics: "Each numeric measurement is a discriminated VALUE or UNAVAILABLE variant; VALUE requires non-null typed value, origin, canonical unit and provenance; UNAVAILABLE requires a closed reason bound to that metric and omits value."
+    origins: ["SOURCE_REPORTED", "MEASURED", "DERIVED", "ESTIMATED"]
+    unavailable_reasons: ["NOT_REQUESTED", "NOT_ATTEMPTED", "NOT_REPORTED_BY_SOURCE", "SOURCE_EXPLICIT_UNKNOWN", "NOT_APPLICABLE", "UNSUPPORTED", "REDACTED", "MEASUREMENT_FAILED", "INVALID_SOURCE_VALUE", "INCOMPLETE_COVERAGE", "ZERO_DENOMINATOR", "INSUFFICIENT_SAMPLES", "DEPENDENCY_UNAVAILABLE"]
+    rational_values: "Atomic numerator/denominator pair; denominator positive; zero numerator valid; half-present pair rejected."
+    derived_metrics: "Zero denominator -> ZERO_DENOMINATOR; unavailable dependency -> DEPENDENCY_UNAVAILABLE; incomplete required coverage -> INCOMPLETE_COVERAGE."
+    detached_availability_map: "Non-authoritative; future compact map only derived from canonical per-metric envelopes."
+    synthetic_cases: "N01–N22 specified; NOT_EXECUTED."
+  evidence:
+    class: "DERIVATION + STATIC_REPOSITORY_REVIEW"
+    tests: "NOT_RUN"
+    compilation: "NOT_RUN"
+    CI: "NOT_RUN"
+    benchmark: "NOT_RUN"
+    platform_probe: "NOT_RUN"
+    media_bytes: "NONE_ACQUIRED_OR_INSPECTED"
+    rights_authority: "UNKNOWN / DEFERRED"
+    storage_50gb: "PLANNING_CEILING_ONLY; CAPACITY_NOT_MEASURED"
+  governance:
+    OW2_BLK_006: "ACTIVE"
+    pipeline_v0_1: "PRESERVED_UNCHANGED"
+    canonical_pipeline_change: "NONE"
+    implementation: "NOT_AUTHORIZED_OR_PERFORMED"
+    fork_vote_merge: "NONE"
+    P0_01: "NOT_STARTED"
+    P0_04: "NOT_STARTED"
+  status: "STAGE9_STEP3_COMPLETE_WITH_LIMITS; P0_03_PROPOSED; NOT_READY_FOR_IMPLEMENTATION"
+  next_turn:
+    run: 7
+    global_cycle: 186
+    module_cycle: 185
+    turn: 1
+    stage: "9 of 9 — synthesis and v0.2 amendment/acceptance plan"
+    action: "Synthesize P0-02 and P0-03 semantics into P0-01 normative schema/validator requirements only; preserve unresolved ID grammar and P0-04 platform dependencies; no implementation or media access."
+    restrictions: "No schema implementation, tests, media acquisition, platform probe, fork, vote, merge, or canonical pipeline change."
