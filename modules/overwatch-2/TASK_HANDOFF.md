@@ -3020,3 +3020,10 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - Sign-in register blob after sign-in append: 4fde40ad70c7f1f87d33fdc32dd6a4effdac2380; sign-in row present on exact fetchback.
 - Pointer preflight append: commit ddc663e55a24cad006e5fe09be9d73ba24423afd; blob c08ae9ea792861cbd2b90f6ff90784b554fc8264; exact suffix fetchback PASS. The earlier phrase “fetchback pending” is superseded.
 - The prior handoff line abbreviating the opening register blob as “798d...” is superseded by the exact full blob SHA above.
+
+
+### Stage 9 Step 6 sign-out receipt
+
+- Sign-out row: SIGNOUT-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE190-TURN1-001.
+- Sign-in register append commit: 74678b5a84c31e103c7a3f39b4208a556d481a2b; resulting blob: 7560de762e96ad6e2cd32a9baf52046ef20b1a56; exact fetchback PASS.
+- Final recursive checklist audit and root YAML footer update/fetchback remain the two required closing repository actions; root footer must be the final repository write.
