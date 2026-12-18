@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 18.
+- Verified individual video URLs in this seed: 20.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (18 verified; 82 remaining to reach target):
+Expand by role and skill domain (20 verified; 80 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -80,3 +80,12 @@ Deduplicate by YouTube video ID. Do not substitute search-result pages for indiv
 | OWV-018 | 5 Things Every DPS Does WRONG in Overwatch 2 | Cooruja | 2026-01-20 | https://www.youtube.com/watch?v=iC2J29SZt4A | DPS; positioning; engage timing; teamfight decisions; ultimate usage; Season 20 context | Search metadata and description observed; full video review NOT_CHECKED |
 
 Source metadata: YouTube search result returned title, creator, publication date, views, likes, and a description explicitly discussing positioning and engage timing. URL is an individual video URL. Patch/season relevance must be retained as historical context rather than assumed current.
+
+## H. Newly verified tank/support candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-019 | The COMPLETE OW2 Sigma Guide: Tips and Tricks for Bronze to T500 | Spilo | 2023-05-07 | https://www.youtube.com/watch?v=r05i7EEfFqc | Tank; Sigma; cooldowns; positioning; target priority; pressure; peeling | Search metadata, creator, publication date, and chapter description observed; full video review NOT_CHECKED |
+| OWV-020 | How to play support like a pro in Overwatch 2 | Spilo | 2025-03-20 | https://www.youtube.com/watch?v=MnbbDEQ7dK8 | Support; safe angles; pressure; utility timing; tank-engagement synchronization | Glasp video page and transcript summary observed; canonical YouTube video ID resolved; full video review NOT_CHECKED |
+
+Note: OWV-006 (the full Spilo tank seminar) was checked as a duplicate and not recounted. The Sigma guide is older patch-era material; retain its publication date and validate ability details before using it as current instruction. The support guide metadata is supported by a Glasp page that resolves to the YouTube video ID; direct full-video review remains outstanding.
