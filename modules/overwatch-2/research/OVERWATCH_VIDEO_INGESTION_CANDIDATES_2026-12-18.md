@@ -54,7 +54,7 @@ These were mentioned in the prior working conversation but their individual vide
 Each accepted record should capture: stable video ID; canonical URL; title; channel/creator; publication date; duration; view/like counts when available; description; language; game/version/patch; role; hero; map; mode; category; timestamp chapters; source discovery query; observed-vs-inferred labels; rights/acquisition status; duplicate key; last checked timestamp; ingestion state; and error/retry history.
 
 ## E. Current completion accounting
-- Verified individual video URLs in this seed: 20.
+- Verified individual video URLs in this seed: 22.
 - Additional carried-forward URLs awaiting recheck: 8.
 - Target: at least 100 verified individual videos.
 - Target status: NOT MET.
@@ -63,7 +63,7 @@ Each accepted record should capture: stable video ID; canonical URL; title; chan
 - Media downloads: NOT STARTED.
 
 ## F. Next curation batch
-Expand by role and skill domain (20 verified; 80 remaining to reach target):
+Expand by role and skill domain (22 verified; 78 remaining to reach target):
 1. Tank: space creation, engage/disengage, matchup and cooldown guides.
 2. Damage: off-angles, timing, target priority, tracking/flick mechanics.
 3. Support: positioning, sightlines, cooldown trading, ult economy.
@@ -89,3 +89,12 @@ Source metadata: YouTube search result returned title, creator, publication date
 | OWV-020 | How to play support like a pro in Overwatch 2 | Spilo | 2025-03-20 | https://www.youtube.com/watch?v=MnbbDEQ7dK8 | Support; safe angles; pressure; utility timing; tank-engagement synchronization | Glasp video page and transcript summary observed; canonical YouTube video ID resolved; full video review NOT_CHECKED |
 
 Note: OWV-006 (the full Spilo tank seminar) was checked as a duplicate and not recounted. The Sigma guide is older patch-era material; retain its publication date and validate ability details before using it as current instruction. The support guide metadata is supported by a Glasp page that resolves to the YouTube video ID; direct full-video review remains outstanding.
+
+## I. Newly verified support candidates — 2026-12-18
+
+| ID | Title | Creator | Published | URL | Research tags | Evidence |
+|---|---|---|---|---|---|---|
+| OWV-021 | The COMPLETE OW2 SUPPORT GUIDE 2024: Tips and Tricks for EVERY Hero | Spilo | 2023-04-04 | https://www.youtube.com/watch?v=hX-eiEjf8mw | Support; positioning; cover; pressure; map control; cooldowns; ultimates; hero-specific VOD review segments | YouTube metadata and chapter list observed; full video review NOT_CHECKED |
+| OWV-022 | Positioning Guide: The BEST Basic Positioning Guide to SUPPORT in Overwatch 2 | Creator not confirmed in retrieved result | 2023-era listing | https://www.youtube.com/watch?v=Cw2roZk8gvE | Support; team-relative positioning; high ground; composition-dependent spacing; dive/brawl/spam matchup | Glasp highlight page resolves to canonical YouTube ID and contains timestamped notes; creator/date require direct verification; full video review NOT_CHECKED |
+
+The support seminar includes timestamped hero sections and VOD-review segments, including pressure, target priority, off-angle positioning, and supporting the aggressor. The positioning guide's creator and exact publication date remain unconfirmed in this pass, so its metadata completeness is PARTIAL. Older-patch material must be labeled historical and ability-specific advice revalidated.
