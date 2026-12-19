@@ -3125,3 +3125,17 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Architecture:** no runtime hop, worker, queue, service, decoder, storage system or media copy added; overhead NOT_MEASURED.
 - **Safety:** no media bytes, playback, annotation, training, live game/provider/account/network, bridge, device or actuation.
 - **Next bounded action:** second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors, focusing on Draft 2020-12 correctness and schema-versus-semantic responsibility; no validator implementation or media access.
+
+
+## Parallel workstream — TASK-OW2-PS1-POC-001 / Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2
+
+- **Purpose:** user-directed continuation of the Overwatch/Lovense PowerShell branch. This is a separate offline/mock POC and does not replace the active video-ingestion task or its Stage 9 Step 7 handoff.
+- **Pointer:** OW2-PTR-TASK-OW2-PS1-POC-001; queue entry CLAIMED.
+- **Successor branch:** integration/ow2-lovense-ps1-successor; base community-development HEAD 689c2b4b2cf0d7e0722931f7f4237d17de499bd0; latest observed branch commit 6f5ea4529b0e758d0354a11e342962cf78351b2d.
+- **Legacy source:** old branch integration/lovense-combined-powershell-audit preserved unchanged; script blob e2e8de17729175f25626ed4c2b0908ccc8fd1b24.
+- **Artifacts:** design blob 659d35fd761bc8ddbe8323f01c025e8aef6adefb; plan blob 729a750874647ba9814e145d1f6b370b2fa6029b; test blob 4441c5542569f5926b0365ea0be3774868e0250a; core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941.
+- **Test-first:** RED runs 50430576634 and 50430665210 completed on Windows PowerShell 5.1 with expected missing-core failure. Core authored; run 50430722786 was IN_PROGRESS at last check; no GREEN claim yet.
+- **Safety:** mock-only; no game/provider/network/bridge/device/actuation. Real integration remains dependent on TASK-CORE-002 and independent Lovense endpoint/authorization gates. OW2-BLK-006 remains active for real-data/live use.
+- **Claims:** PS1-CLAIM-001 and PS1-CLAIM-002 recorded in the branch handoff; static repository observations only. No external literature claim added.
+- **Process improvement:** NO_NEW_PROCESS_ADAPTATION. Plugin Creator skill was reviewed and deferred because this task is a repository PowerShell application, not a ChatGPT plugin; no measurable workflow bottleneck justifies a plugin artifact.
+- **Next bounded action:** inspect completed Windows PowerShell 5.1 run(s), fix only observed failures, and fetch back exact core/test/workflow files before beginning the UI.
