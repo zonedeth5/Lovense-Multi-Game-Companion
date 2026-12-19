@@ -29,3 +29,4 @@ jobs:
           .\tests\powershell\Test-Ow2LovenseAudit.ps1
           .\tests\powershell\Test-Ow2LovenseAuditReader.ps1
           .\tests\powershell\Test-Ow2LovenseUiState.ps1
+          .\tests\powershell\Test-Ow2LovenseUi.ps1
