@@ -69,6 +69,8 @@ $cacheDir = Join-Path (Join-Path $testRoot "pipeline-output") "download-cache"
 $env:OW2_TEST_DOWNLOAD_SOURCE = $sourceVideo
 $env:OW2_TEST_DOWNLOAD_DEST = Join-Path $cacheDir ("OW2-IT-SYNTHETIC-001-" + $urlHash + ".mp4")
 $env:PATH = $shimDir + [IO.Path]::PathSeparator + $env:PATH
+$aria2Resolved = Get-Command aria2c -ErrorAction Stop
+Assert-IT ($aria2Resolved.Source -eq $downloadShim) "synthetic aria2c shim resolves ahead of system commands"
 
 # The URL is deliberately a reserved example domain; the shim intercepts aria2c.
 $manifest = [ordered]@{
