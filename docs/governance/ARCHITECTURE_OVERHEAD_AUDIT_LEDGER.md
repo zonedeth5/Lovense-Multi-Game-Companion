@@ -2387,3 +2387,17 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Optimization guard:** do not remove source/timebase/ordinal/equal-PTS/typed-missingness/parent lineage to reduce manifest size. Any compact projection must be derived-only and preserve immutable canonical records.
 - **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; TWO_DRAFTS_PRESERVED; SUCCESSOR_REQUIRED; TESTS_NOT_RUN; P0-04 OPEN; OW2-BLK-006 ACTIVE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION; no simulation or empirical results.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-P0-01-SUCCESSOR-0.3.0
+
+- **Scope:** Static schema/registry/vector reconciliation and selected branch-delta review.
+- **Architecture path:** SourceReference → optional authorized MediaObjectRevision → TimestampMapRevision/frame table → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → independent AnnotationSidecarRevision → downstream evaluator.
+- **Finding:** Successor 0.3.0 adds no runtime worker, service, queue, API, decoder, storage system, media copy or pipeline hop. It formalizes existing record boundaries.
+- **Data-model improvement:** Explicit MediaObjectRevision and WorkerObservation preserve byte identity and sampled resource telemetry as separate immutable record types. Typed parent references improve lineage inspectability. Metric registry names and missingness are closed by a versioned reference.
+- **Potential overhead (static inference only):** More typed parent objects, required frame-row metadata, uncertainty objects, and registry references increase manifest bytes and parse/validation work. No cost estimate is asserted.
+- **Measured overhead:** schema bytes per real manifest, JSON parse/schema validation CPU, semantic validation CPU, lineage lookup, diagnostic volume, throughput, memory and storage amplification NOT_MEASURED.
+- **Optimization guard:** do not compress away PTS/DTS/timebase, ordinal ownership, equal-PTS grouping, typed missingness, parent lineage, uncertainty, or rights state. Compact projections must remain derived-only.
+- **Disposition:** DRAFT_0.3.0_CREATED; NOT_CANONICAL; NOT_ENGINE_VALIDATED; VECTORS_NOT_EXECUTED; NO_RUNTIME_CHANGE; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical result.
+- **Next measurement:** first complete Draft 2020-12 structural validation and semantic test harness against synthetic fixture oracles; no media benchmark before separate rights gate.
