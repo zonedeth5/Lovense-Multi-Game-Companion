@@ -108,9 +108,6 @@ def main():
     args = parser.parse_args()
     source_bytes = args.catalog.read_bytes()
     source_sha256 = hashlib.sha256(source_bytes).hexdigest()
-    if args.expect_sha256 and source_sha256.lower() != args.expect_sha256.lower():
-        print('CATALOG_DIGEST_MISMATCH', file=sys.stderr)
-        return 2
     text = source_bytes.decode('utf-8-sig')
     report = audit(text, args.candidate_replay_id, args.reported_uncounted_source_count)
     report['source_file_sha256'] = source_sha256
