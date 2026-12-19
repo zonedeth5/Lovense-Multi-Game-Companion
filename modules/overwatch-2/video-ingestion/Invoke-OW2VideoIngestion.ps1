@@ -11,6 +11,10 @@ param(
 )
 # PowerShell 5.1 single-file candidate orchestrator. NONCANONICAL.
 # Public URLs are references, not rights. No scraping, cookies, browser sessions, or stream extraction.
+# Dependencies for -Materialize: ffmpeg, ffprobe, aria2c, rclone on PATH; rclone must be configured for the user-approved Drive folder.
+# Catalog-only: -CatalogPath <catalog.md> -OutputRoot <folder> (creates reference-only template + work-remaining report).
+# Process: -InputManifest <approved.json> -Materialize -DriveRemotePath <configuredRemote:folder> -OutputRoot <folder>.
+# ChunkSeconds selects one experimental physical pass; the 5/10/20/40/80 sweep is also emitted as virtual PTS plans.
 $ErrorActionPreference = "Stop"
 $script:Version = "0.1.0-candidate"
 $script:Sweep = @(5,10,20,40,80)
@@ -126,6 +130,10 @@ function Invoke-SelfTest {
     $e=[pscustomobject]@{start_pts=4700;end_pts=5600}
     $cross=@($p | Where-Object {$e.start_pts -lt $_.ownership_end_pts_exclusive -and $e.end_pts -gt $_.ownership_start_pts})
     Assert-True ($cross.Count -eq 2) "one event may reference both chunks it overlaps"
+    $edge=[pscustomobject]@{start_pts=5000;end_pts=5100}
+    $edgeMatches=@($p | Where-Object {$edge.start_pts -lt $_.ownership_end_pts_exclusive -and $edge.end_pts -gt $_.ownership_start_pts})
+    Assert-True ($edgeMatches.Count -eq 1 -and $edgeMatches[0].chunk_index -eq 1) "half-open boundary belongs to exactly the next chunk"
+    Assert-True ($p[0].chunk_id -eq (New-VirtualChunkPlan 0 20000 1 1000 5)[0].chunk_id) "deterministic chunk identity"
     $unknown=[pscustomobject]@{authority_status="UNKNOWN";acquisition_method=$null}
     Assert-True (-not (Test-AuthorizedSource $unknown).Eligible) "unknown rights fail closed"
     $evidence=[IO.Path]::GetTempFileName()
@@ -140,6 +148,8 @@ function Invoke-SelfTest {
         Assert-True ((Test-AuthorizedSource $ok).Eligible) "owner-supplied direct file with hashed evidence and human review can pass preflight"
         $badHash=[pscustomobject]($base + @{authority_evidence_sha256=("0"*64);acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
         Assert-True ((Test-AuthorizedSource $badHash).Reasons -contains "AUTHORITY_EVIDENCE_HASH_MISMATCH") "authority evidence hash mismatch blocks source"
+        $noRetention=[pscustomobject]($base + @{retention_policy_ref=$null;acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        Assert-True ((Test-AuthorizedSource $noRetention).Reasons -contains "RETENTION_POLICY_MISSING") "missing retention policy blocks source"
     } finally { [IO.File]::Delete($evidence) }
     Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
     Write-Output ("PASS: {0} synthetic assertions" -f $script:Assertions)
