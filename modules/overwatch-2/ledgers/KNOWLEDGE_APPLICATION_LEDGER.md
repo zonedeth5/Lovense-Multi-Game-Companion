@@ -1304,3 +1304,29 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Disposition:** The earlier entries titled “Signed-int64 schema limits must use exact decimal bounds” and “A metric registry requires semantic binding beyond a name allowlist” are superseded as claim records and retained only as static findings in report F-01/F-02. The canonical OW2-KNOW-049/050 entries from A9 control the IDs.
 - **Quota:** Two claims total for the turn, OW2-KNOW-049 and OW2-KNOW-050. No OW2-KNOW-051/052 created. The signed-int64, publication-state, duplicate-key parser, and other findings remain review findings, not separately counted claims.
 - **Source of reconciliation:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573; corrected continuation report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
+
+
+## OW2-KNOW-051 — Stream-copy segment boundaries remain keyframe-constrained
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; single-file PowerShell candidate repair; 2026-12-19.
+- **Claim:** FFmpeg's segment muxer does not guarantee that a requested segment duration is an exact media boundary when stream-copying; a new segment begins at the next reference-stream keyframe unless the input keyframes align with the intended split points.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Provenance:** Official FFmpeg Formats documentation, segment/stream_segment/ssegment section, inspected 2026-12-19: https://www.ffmpeg.org/ffmpeg-formats.html#segment_002c-stream_005fsegment_002c-ssegment. Candidate runner: `modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1`, blob `4d88cd0af0b752561d5ae682d0980c7f31f761f1`.
+- **Method/scope:** Compared the documented segmenter boundary rule with the candidate runner's `-c copy -f segment -segment_time` invocation.
+- **Assumptions/uncertainty:** Behavior depends on reference-stream keyframe placement, muxer, stream time bases, and input characteristics. This claim does not quantify boundary error for the complete catalog.
+- **Alternative/counterevidence:** A controlled transcode that inserts keyframes at chosen boundaries may produce tighter timing, at added compute cost and with a derived media object rather than byte-preserving stream copy.
+- **Falsifier:** A pinned FFmpeg build and reproducible set of inputs demonstrate exact requested boundaries under stream copy despite nonaligned reference keyframes, contrary to the documented rule.
+- **Module implication:** Physical stream-copy chunks remain materialized processing units, not canonical frame-ordinal ownership partitions. Keep requested duration and actual segment intervals separately recorded.
+- **Verification/status:** Official documentation reviewed; static code crosswalk complete; no full Windows runner test or benchmark in this turn. SUPPORTED / NOT_PROMOTED.
+
+## OW2-KNOW-052 — Segment-file start PTS is not a safe substitute for source-frame ownership
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; single-file PowerShell candidate repair; 2026-12-19.
+- **Claim:** In the tested synthetic FFmpeg stream-copy segmentation, the output chunk's FFprobe stream start PTS did not directly match the segment-list start time when interpreted against the source stream time base; therefore the chunk file's own start PTS cannot be treated as canonical source-frame ownership without an independently validated source clock/frame map.
+- **Evidence class:** OBSERVATION + DERIVATION + SIMULATION.
+- **Provenance:** Command-level synthetic experiment on 2026-12-19 using installed FFmpeg/FFprobe: generated a 21-second, 30 fps synthetic MP4; split with `-c copy -f segment -segment_time 5 -segment_list_type csv -reset_timestamps 0`; observed five chunks and segment-list intervals 0–5.021354, 5.021354–10.021354, 10.021354–15.021354, 15.021354–20.021354, and 20.021354–21.021354 seconds. Per-chunk FFprobe start PTS values were not direct equivalents of those CSV start values in the source time base. Report: `modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-PS1-CANDIDATE-REPAIR-2026-12-19.md`.
+- **Assumptions/uncertainty:** This is one synthetic CFR fixture and one local FFmpeg build. It does not establish behavior for VFR, B-frames, discontinuities, or all containers/codecs.
+- **Alternative/counterevidence:** A frame-level source index may establish an exact mapping between source presentation timestamps, source frame ordinals, and physical chunk intervals; PyAV can serve as an independent timestamp reference.
+- **Falsifier:** A pinned cross-container test suite with independent FFprobe/PyAV frame indexes proves that the current chunk start PTS mapping yields exact source-frame ownership for all admitted frame cases, including boundary and discontinuity fixtures.
+- **Module implication:** Keep `frame_index_status=NOT_BUILT`; do not promote physical segment labels to canonical frame ownership. Build and validate source frame index, timestamp map, and half-open ordinal ownership as a separate next step.
+- **Verification/status:** FFmpeg/FFprobe command-level synthetic experiment executed; PowerShell runner/integration harness NOT_RUN; no empirical real-media claim. SUPPORTED_WITH_LIMITS / NOT_PROMOTED.
