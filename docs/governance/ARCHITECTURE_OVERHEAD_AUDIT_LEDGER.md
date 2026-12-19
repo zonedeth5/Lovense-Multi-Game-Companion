@@ -2387,3 +2387,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Optimization guard:** do not remove source/timebase/ordinal/equal-PTS/typed-missingness/parent lineage to reduce manifest size. Any compact projection must be derived-only and preserve immutable canonical records.
 - **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; TWO_DRAFTS_PRESERVED; SUCCESSOR_REQUIRED; TESTS_NOT_RUN; P0-04 OPEN; OW2-BLK-006 ACTIVE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION; no simulation or empirical results.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-PS1-AUDIT-READER
+
+- **Scope:** Addition of a pure in-memory audit JSON reader/validator beside the existing session core and audit exporter.
+- **Pipeline reviewed:** Core session → audit snapshot → JSON serialization → in-memory JSON parser/validator → validated simulation record. No GUI consumer added yet.
+- **Static finding:** One additional module/function boundary and one parse/validation pass are introduced for a future consumer. No new worker, process, service, queue, database, network hop, file write, bridge, device, or game interaction was added.
+- **Measured overhead:** import time, JSON parse/validation latency, memory allocation, and large-record scaling NOT_MEASURED. No benchmark was run.
+- **Potential overhead (static inference):** repeated property checks, per-ID linear duplicate scans (O(n²) in event/toy count), and JSON object allocation. Current fixture sizes are small; no threshold or performance conclusion is asserted.
+- **Optimization guard:** retain schema/evidence/target/dispatch checks; if larger inputs become relevant, benchmark before replacing duplicate scans with a different data structure.
+- **Disposition:** ADDITIVE_OFFLINE_MODULE; WINDOWS_POWERSHELL_5_1_CI_GREEN; NO_LIVE_OR_PRODUCTION_CHANGE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION of Actions run 50452905630; no runtime profile or empirical workload.
