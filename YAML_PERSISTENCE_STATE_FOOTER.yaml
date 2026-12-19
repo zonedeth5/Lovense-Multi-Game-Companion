@@ -12898,6 +12898,48 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
     candidate_script_blob: "b92fa2f31253b52b6f9343b95652669ee4c74890"
     candidate_workflow: ".github/workflows/ow2-video-ingestion-ps1-candidate.yml"
     candidate_workflow_blob: "77bd508f194827f08c3dfd343b294119a0c1f756"
+    community_head_before_final_footer: "b7fefbd9ef3e31a194461dbf4f224de5d1325269"
+    root_footer_blob_before_final_update: "de4ad373e1fce9f32935b2f3e11a26ab30a6ad0c"
+    governance_artifact_blobs:
+      source_register: "8c8fe21439f8bb38b11ce7a82f26a62e91b500f5"
+      knowledge_claim_ledger: "d79e10e5a553d3c1c0e502c7a1b9686bb9fffa07"
+      claim_adaptations_ledger: "c95d1dcadd7afcc210e82269009735625c4b9c5f"
+      shared_agent_knowledge: "a39c9ac428de4786b64b5c7c1c5a864bcea350d5"
+      task_handoff: "dd9ae4db5e025401b135300b13a5fd29d7ea2626"
+      work_checklist: "c2ef5f4996eec8ea9be601d85fb615e1ec50fb49"
+      outstanding_tasks: "827736712ea23105623d78e5877cfe353cc01c2c"
+      issue_blocker_pointer: "93f9f4fce6be26d1ce936f4fab4e1397364a9d23"
+      architecture_overhead_audit: "5945b6eafa4f6dfe46e3b8dc8b66e7139797e493"
+      process_improvement_ledger: "f88814e37cac1feaa41bfe2f37a001776a30ed29"
+      sign_in_register: "89a0cf54a06eb234b6ca3ff0530403018efdb4e9"
+    ci_evidence:
+      actions_run: "50476723737"
+      job: "155749684392"
+      tested_commit: "9a37591722cff35adc27b34d0c1b197b9d2e531f"
+      conclusion: "SUCCESS"
+      runtime: "Windows PowerShell 5.1.26100.34029; Windows Server 2025"
+      synthetic_assertions: 15
+      real_catalog_parser: "PASS; 112 unique IDs; 17 metadata VERIFIED; 95 STATUS_NOT_EXPLICIT; 50 ISO 2026 upload dates; 23 upload dates unknown/unparsed"
+      catalog_rights: "112 UNKNOWN; 0 authorized"
+      media_bytes_accessed: 0
+    static_scan:
+      patterns_checked: 25
+      network_http_clients: "ZERO_MATCHES"
+      process_control_apis: "ZERO_MATCHES"
+      lovense_bridge_names_and_ports: "ZERO_MATCHES"
+      platform_host_matches: "EXPECTED_DENYLIST_STRINGS_ONLY"
+      intentional_external_tools: ["aria2c", "ffmpeg", "ffprobe", "rclone"]
+      scope: "Bounded source-text scan; not a formal proof or full-runtime audit"
+    materialization:
+      actual_media_download: "NOT_RUN"
+      ffmpeg_physical_segmentation: "NOT_RUN"
+      pyav_comparison: "NOT_RUN"
+      decord_benchmark: "NOT_RUN"
+      dali: "NOT_USED"
+      rclone_drive_remote: "NOT_CONFIGURED_OR_VERIFIED"
+      drive_backup: "NOT_RUN"
+      local_windows_execution: "NOT_RUN"
+      50gb_real_workload: "NOT_RUN"
     merge: "NOT_PERFORMED"
     pull_request: "NOT_CREATED"
     canonical_pipeline_or_schema_changed: false
