@@ -261,3 +261,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** VERIFIED_FOR_SYNTHETIC_SCHEMA_AND_INVARIANT_TESTS; not cryptographic authenticity, evidence truth, authorization, GUI, live integration, or device safety evidence.
 - **Limitations:** JSON is supplied as an in-memory string. No file import/export, user interface, network, bridge, device, live game, real event source, or production integration is implemented or validated.
 - **Falsifier/review trigger:** A conforming malformed record passes the validator; a valid exporter record is rejected; or a new schema revision changes required invariants without corresponding versioned tests.
+
+
+### GK-020 — PowerShell Windows Forms event handlers require captured constructor state
+
+- **Date/task:** 2026-12-19; TASK-OW2-PS1-POC-001, offline/manual Windows Forms UI slice.
+- **Scope:** PowerShell 5.1 Windows Forms event handlers registered from inside a form-construction function.
+- **Finding:** In this POC, handlers registered with `add_SelectedIndexChanged` and `add_Click` could not resolve constructor-local control variables when the event later fired; CI reported that `$profileSelector` was unavailable. Applying `.GetNewClosure()` to the deferred handler scriptblocks preserved the required local references, and the exact revised form passed its STA interaction suite.
+- **Evidence:** OBSERVATION from failed Windows PowerShell 5.1 Actions run `50469415090`, job `155726796917` (error: local `$profileSelector` unavailable), followed by GREEN run `50469463008`, job `155726946749`; final UI module blob `7fe29b8de7e685fc9866821ee04c12b0321e99e6`; UI test blob `be484943e823f4653c45a7b2f507ab4dec429e68`.
+- **Status:** VERIFIED_FOR_THIS_POWERSHELL_5_1_FORM_AND_25_INTERACTION_ASSERTIONS; reusable implementation caution, not a universal statement about every event/delegate context.
+- **Limitations:** One Windows Server 2025 hosted runner; no local Windows execution, cross-version PowerShell test, or independent UI usability review.
+- **Falsifier/review trigger:** A reproducible PowerShell 5.1 test showing the same deferred handler can access required local variables without closure capture, or a later runtime/context change that alters closure behavior, requires revising this guidance.
