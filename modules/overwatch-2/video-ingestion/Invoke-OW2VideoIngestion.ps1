@@ -99,10 +99,10 @@ function Get-CatalogRows([string]$Path) {
             foreach ($field in $p) { if ($field -in @("VERIFIED","NEEDS_RECHECK","PENDING_VERIFICATION")) { $verification=$field; break } }
         }
         $catalogEvidence=if($headerAligned -and $fields.ContainsKey("evidence")){$fields["evidence"]}else{$null}
-        $host=([Uri]$url).Host
+        $platformHost=([Uri]$url).Host
         $rows.Add([ordered]@{
             source_id=$p[0]; title=$title; creator_or_source=$creator; signal=$signal
-            reference_url=$url; platform_host=$host; catalog_verification=$verification
+            reference_url=$url; platform_host=$platformHost; catalog_verification=$verification
             catalog_evidence=$catalogEvidence; catalog_headers=$headers; catalog_row_fields=$p; catalog_header_alignment=$headerAligned
             submitted_at_utc=[DateTime]::UtcNow.ToString("o")
             upload_date=$uploadDate; patch=$null; map=$null; mode=$null; rank=$null; composition=$null; role=$null; hero=$null
