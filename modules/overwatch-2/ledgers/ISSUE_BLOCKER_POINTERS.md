@@ -1101,3 +1101,179 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for task/pointer registration and later literature/schema work; HOLD media acquisition, real-data annotation/backtesting, training, empirical transfer and live use.
 - **Constraints:** Keep TASK-OW2-VIDEO-INGEST-001 unchanged. Gameplay telemetry may reference immutable source revision, timestamp-map revision, frame index, source PTS and timebase; it must not own or duplicate chunking, decoding, queueing or storage. Initial hero focus is Moira and Kiriko, with healers overrepresented and candidate videos restricted to uploads dated in 2026. Maximum two new claims per turn. Colab credits remain user-reported 500 and unspent; no training is authorized by this task registration.
 - **Reviewed before work:** YES; current blocker register, queue, checklist, handoff, module governance/instructions, shared knowledge and atomic read map.
+
+
+### Stage 9 Step 5 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / turn:** Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — static adversarial crosswalk of Stage 8 P0/P1 findings against P0-01.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RUN7-CYCLE189-TURN1-001; commit 4aeaf9450988de6330ffa7eb68c2575bbb5540cf.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing pointer retained; no new issue ID.
+- **Current blocker register:** blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; all six current rows reviewed.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to this documentary review.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no benchmark or performance claim.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no test execution in scope.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; constrains rights-dependent media bytes, annotation truth, real-data evaluation, training, empirical transfer, production and live use. It does not prohibit static schema/architecture review.
+- **Decision:** PROCEED_WITH_LIMITS for static Stage 8→P0-01 crosswalk and synthetic conformance specification only. HOLD implementation, tests, platform probes, benchmark, media acquisition, annotation adjudication, training, empirical transfer and live use.
+- **Counter/state:** Root footer confirms Run 7 / Global Cycle 188 / Module Cycle 187 / Turn 7 continuation completed Stage 9 Step 4; this turn is the recorded next task at Global Cycle 189 / Module Cycle 188 / Turn 1. No counter inference beyond that persisted next-turn pointer.
+- **Reviewed before substantive work:** YES. No blocker status changed.
+
+
+
+
+## Stage 2 literature-intake preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Run/turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2 orthogonal concept research.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-LABEL-AUTO-CYCLE190-TURN1-001; sign-in commit 57d3ca09903f7746682ec4575e2cb24317c5fa50.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; exact existing pointer retained; no new issue ID.
+- **Current blocker register:** blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; all six rows reviewed for literature intake.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to literature review.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no performance benchmark performed.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to external literature intake.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT to literature review.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no committed-oracle execution.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; constrains media bytes, rights-dependent annotation, truth adjudication, real-data backtesting, training, empirical transfer, production and live use; does not block full-text literature review or documentary adaptation proposals.
+- **Decision:** PROCEED_WITH_LIMITS for two full-text external paper intakes and proposed offline label-automation adaptations; HOLD media acquisition, real-media annotation, training, real-data backtesting, empirical transfer, production and live use.
+- **Constraints:** Preserve separate TASK-OW2-VIDEO-INGEST-001; gameplay telemetry consumes immutable source/frame/timestamp references and does not own chunking/decoding/queue/storage. Keep 2026 upload filter, Moira/Kiriko healer-first focus, maximum two claims. No Colab spend or media bytes.
+- **Reviewed before bounded source review:** Existing pointer/preflight was already established for this task; current blocker register and task/acceptance state were re-fetched in this turn. The exact pointer row was re-fetched during the research pass; no scope expansion or blocker bypass occurred.
+
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+## Stage 3 mathematical-decomposition preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Counters:** Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-GT-STAGE3-CYCLE188-TURN1-001; register blob after sign-in 15b4b08f4ce2a7443cd963527634f621433b6b6b.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; existing pointer retained.
+- **Blockers:** OW2-BLK-001 RESOLVED; OW2-BLK-002 EVIDENCE_PENDING but not relevant to static derivation; OW2-BLK-003 RESOLVED; OW2-BLK-004 EVIDENCE_PENDING but not relevant; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED and not relevant; OW2-BLK-006 ACTIVE and constrains rights-dependent media, annotation truth, real-data evaluation, training, transfer, production and live use. No blocker status changed.
+- **Decision:** PROCEED_WITH_LIMITS for full-text literature review and mathematical/static derivation only. HOLD media access, real annotation, training, backtesting, production/live activity.
+- **Boundary:** Existing TASK-OW2-VIDEO-INGEST-001 owns source/chunk/decode/timestamp/queue/storage. Gameplay telemetry consumes immutable references. Keep 2026 uploads, healer overrepresentation, Moira/Kiriko priority, max two claims.
+
+
+### Stage 9 Step 6 issue-scoped blocker preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Run / cycle / turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6. Branch community-development. Preflight opening HEAD after sign-in: 762f24ed95a214b08611ab6224e0a59250fde964.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; pointer registry opening blob 7ca19b75f6baf1c14d9d508316f4be522213b125.
+- **Scope:** Static canonical ID preimage grammar and deterministic serialization decision; two full-text long-video sampling papers; metadata-only video discovery. No media bytes, implementation, tests, benchmark, platform durability decision or canonical pipeline change.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to this documentation-only task.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT to ID grammar.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT to ID grammar.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT to this task.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to static ID design; no test execution authorized or claimed.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; does not block repository-only design or literature intake, but continues to HOLD media-byte acquisition, rights-dependent processing, annotation truth, real-data training/transfer, production and live use.
+- **OW2-BLK-007:** RESOLVED for its exact F7 source/test scope; NOT_RELEVANT to this task.
+- **Current blocker register:** 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5. No blocker status changed.
+- **Decision:** PROCEED_WITH_LIMITS for static design, full-text research and metadata-only discovery. HOLD implementation, cross-language conformance tests, media bytes, rights-dependent work, training and live use.
+- **Reviewed before substantive work:** YES. No blocker closure or permission expansion.
+
+
+### Stage 9 Step 7 candidate issue-scoped preflight — TASK-OW2-VIDEO-INGEST-001
+
+- **Reconciliation turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN (root footer counters preserved); branch community-development; starting HEAD after sign-in 809563bed862218a080c27ef3c8f861250b12e4d.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-VIDEO-INGEST-RECONCILE-001; sign-in commit 809563bed862218a080c27ef3c8f861250b12e4d; register blob after sign-in 6391f59ea37fa342b92c52b802199db579b5080b.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing pointer retained; no new issue ID.
+- **Candidate bounded scope:** P0-01 concrete normative schema, semantic-validator contract, and machine-readable positive/negative conformance-vector specification only. No executable validator, test execution, P0-04 platform selection, media, or canonical pipeline change.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to documentary schema design.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no performance claim or benchmark.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no read-only execution evidence claimed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT to schema specification; no tests claimed.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; CONSTRAINS media-byte acquisition, rights-dependent processing, annotation truth, real-data evaluation, training, empirical transfer, production and live use; does not block static schema/validator specification.
+- **Decision:** PROCEED_WITH_LIMITS for P0-01 documentation/specification only. Keep hash-derived IDs NOT_COMPUTED and reject premature ID claims until cross-language OW2-CID-CBOR-1 vectors and malformed-input conformance pass. HOLD executable implementation/tests, P0-04 platform durability work, media acquisition, annotation adjudication, training, empirical transfer and live use.
+- **Dependency basis:** Stage 9 Step 1 dependency order; Step 4 P0-01 completion criteria; Step 5 crosswalk; Step 6 OW2-CID-CBOR-1 design report; current formal definitions amendment A5. P0-02/P0-03 semantics are specified; P0-01 remains design-only; P0-04 follows a stable manifest/commit-record contract and explicit target OS/filesystem profile.
+- **Reviewed before bounded work:** YES. All six current blocker rows reviewed; no status changed; no permission expansion.
+
+
+### Stage 4 synthetic gameplay-variable/chunk-conformance preflight — TASK-OW2-GAMEPLAY-TELEMETRY-001
+
+- **Run/counters:** Preserve root Run 7 / Global Cycle 190 / Turn 1; gameplay-telemetry lane Stage 4 of 9; task-local next cycle/turn UNKNOWN and not inferred.
+- **Sign-in:** SIGNIN-2026-12-18-OW2-GT-STAGE4-VARIABLE-CHUNK-CONFORMANCE-001; exact sign-in register fetchback blob e64500dd9ce640dfa6e09adbbc18608286869c63.
+- **Pointer:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; existing pointer retained.
+- **Bounded scope:** Design deterministic synthetic conformance cases that map the repository's actual OW2 variables (role/hero, 2026 source filter, Moira/Kiriko healer coverage, patch/map/mode/composition/rank/source group, event taxonomy, t_position_ready, t_tank_commit, t_support_response, t_enemy_response, t_space_change, t_conversion, proposal scores, onset/offset uncertainty, PTS/timebase and immutable frame/chunk references) into chunk-quality and event-label checks. No chunker implementation or duplicate ingestion ownership.
+- **OW2-BLK-001:** RESOLVED — NOT_RELEVANT to synthetic documentation.
+- **OW2-BLK-002:** EVIDENCE_PENDING — NOT_RELEVANT; no performance benchmark or runtime claim.
+- **OW2-BLK-003:** RESOLVED — NOT_RELEVANT; no f3/f4 pair acceptance change.
+- **OW2-BLK-004:** EVIDENCE_PENDING — NOT_RELEVANT; no user script evidence consumed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED — RELATED_NOT_BLOCKING for design-only vectors; no committed-oracle execution claimed.
+- **OW2-BLK-006:** ACTIVE — RELATED_NOT_BLOCKING for synthetic design; still blocks media bytes, rights-dependent annotation, adjudicated truth, real-data backtesting/training, empirical transfer, production and live use.
+- **Decision:** PROCEED_WITH_LIMITS for synthetic specification only. HOLD media access, playback, real annotation, model training, Colab, empirical evaluation and live activity. No blocker status changed.
+- **Evidence inspected:** telemetry Stage 3 report blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f; video candidate catalog blob e246e4aea8e3b41ba9741242b45ac0f674df992e; ingestion chunk-planning algorithm blob d1a6c85a32118ed3eaa45e28facc48fdd8aa0413; provenance/label contract blob dc83c3691a523df288eeb0353910f6ef64aa3e15; task handoff and checklist current branch revisions.
+- **Ownership boundary:** TASK-OW2-VIDEO-INGEST-001 remains sole owner of source eligibility, timestamp maps, frame indexing, chunk planning/ownership, decoding, storage and jobs. TASK-OW2-GAMEPLAY-TELEMETRY-001 consumes immutable references and owns semantic event labels, temporal uncertainty, event relationships, review selection and evaluation protocol.
+- **Reviewed before substantive work:** YES; no blocker closure, queue completion or permission expansion.
+
+
+## TASK-OW2-PS1-POC-001 — Offline Overwatch/Lovense PowerShell POC
+
+| Canonical issue ID | Pointer ID | Scope | Required blocker IDs | Read targets |
+|---|---|---|---|---|
+| TASK-OW2-PS1-POC-001 | OW2-PTR-TASK-OW2-PS1-POC-001 | Standalone Windows PowerShell 5.1 offline/mock GUI; manual Overwatch profile; synthetic event preview; mock Lovense target/state; command preview only. No live game/provider, network, bridge, device, or actuation. | OW2-BLK-001 through OW2-BLK-007 reviewed; no blocker presumed applicable | BLOCKER_REGISTER.md; STATE_CONSTITUTION.md §§2–4,12–14; docs/INTEGRATION_CONSOLIDATION_PLAN.md; current integration branch script; MODULE_PRIMARY_GOVERNANCE_v1.2.md; TASK_HANDOFF.md; WORK_CHECKLIST.md; exact POC design/plan/tests. |
+
+### Preflight receipt — TASK-OW2-PS1-POC-001 / Run 7 Global Cycle 190 Turn 2
+
+- **Pointer:** OW2-PTR-TASK-OW2-PS1-POC-001 (new stable mapping).
+- **Branch basis:** community-development HEAD 41d95d64f9e4812526661f70665fc2129efba2c6; reference branch integration/lovense-combined-powershell-audit retained; its source is one commit ahead / 226 behind the previously compared development base.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to offline/mock POC.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no benchmark/performance claim.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no user-run script result consumed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no matching-oracle execution.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; DOES NOT BLOCK offline synthetic GUI/model work; continues to HOLD media acquisition, rights-dependent annotation, training, empirical transfer, production and live use.
+- **OW2-BLK-007:** RESOLVED for its exact F7 source/test scope; NOT_RELEVANT.
+- **Task-local dependency:** offline/mock POC has no dependency on TASK-CORE-002. Any real Lovense bridge integration remains blocked on TASK-CORE-002 and the separate endpoint/authorization gates.
+- **Decision:** PROCEED_WITH_LIMITS for successor-branch registration, documentation, synthetic tests and mock-only implementation. HOLD live game/provider, arbitrary network, bridge, device discovery, actuation and production integration.
+- **Reviewed before implementation:** YES; this preflight does not close blockers or expand permissions.
+
+
+## Preflight receipt — SIGNIN-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001
+
+- **Issue:** TASK-OW2-VIDEO-INGEST-001 / Stage 9 Step 7 second adversarial static review of schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; exact existing mapping resolved.
+- **Branch revision:** sign-in commit 78bcea0fbc24f5f560ae36f06d86daf4789df7a9; current branch content re-fetched after sign-in. Opening branch HEAD was 758f8fcc7613a0c3fa89c67989aa2504fd77f192.
+- **Blockers reviewed:** OW2-BLK-001 RESOLVED — NOT_RELEVANT (unrelated matching-boundary approval); OW2-BLK-002 EVIDENCE_PENDING — NOT_RELEVANT (unrelated matching-search performance); OW2-BLK-003 RESOLVED — NOT_RELEVANT (unrelated dataset prerequisite traceability); OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (unrelated user script result); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution); OW2-BLK-006 ACTIVE EXTERNAL_EVIDENCE_GATE — CONSTRAINS media-byte acquisition, rights-dependent processing, annotation truth, training, empirical transfer, production and live use, but does not block static schema/registry/vector review; OW2-BLK-007 RESOLVED for its exact F7 source/test scope — NOT_RELEVANT.
+- **Evidence checked:** current BLOCKER_REGISTER.md rows and closure addenda; exact OW2-PTR-TASK-OW2-VIDEO-INGEST-001 row; current task queue; current module handoff; Stage 9 Step 7 successor report; formal definitions A6–A8; schema/registry/vector fetchback identities. Rights remain UNKNOWN / DEFERRED.
+- **Decision:** PROCEED_WITH_LIMITS for static Draft 2020-12 schema review, metric registry consistency review and vector-descriptor coverage review only. HOLD executable validator, schema-engine execution, vector execution, media acquisition/playback, annotation, training, empirical transfer, P0-04 platform durability, production and live use.
+- **Reviewed before work:** YES.
+
+### Orientation preflight — TASK-OW2-VIDEO-INGEST-001 / Run 7 Global Cycle 190 / orientation turn 3
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; exact mapping confirmed in this file.
+- **Branch basis:** orientation sign-in commit 68e74ed74f04c9e935ec777a658e02da8e2df627; all listed source files fetched again from community-development after sign-in.
+- **Scope:** repository state reconciliation only; no schema, parser, validator, vector, media, or runtime changes.
+- **Blocker snapshot:** OW2-BLK-001 RESOLVED — NOT_RELEVANT; OW2-BLK-002 EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY, NOT_RELEVANT; OW2-BLK-003 RESOLVED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING, NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED, NOT_RELEVANT; OW2-BLK-006 ACTIVE — EXTERNAL_EVIDENCE_GATE, CONSTRAINS media acquisition, rights-dependent processing, annotation truth, training, empirical transfer, production and live use. No blocker status changed.
+- **Task/claim state:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN; parent and .a–.h remain unchecked. OW2-KNOW-049/050 remain the only canonical claims from the prior review; no new claim IDs created.
+- **Evidence checked:** current BLOCKER_REGISTER.md; exact pointer row; OUTSTANDING_TASKS.md concurrent-review reconciliation; TASK_HANDOFF.md A9 reconciliation; WORK_CHECKLIST.md scoped and active structural audit; root footer current values and stale handoff fields; complete Shared Agent Knowledge blob 82a1054f50dd2a54864cd42b959fffc04441b140.
+- **Decision:** PROCEED_WITH_LIMITS for documentation-only state reconciliation. No rights, media, test, implementation, or live-use permission inferred.
+- **Reviewed before this turn's state writes:** YES.
+
+## Preflight receipt — OW2-EXP-001.f3 / manual turn 1
+
+- **Worker/task claim:** ChatGPT / Manual Integrated Research Agent (MOD-OW2); bounded task OW2-EXP-001.f3 under TASK-OW2-POC-001; sign-in SIGNIN-2026-12-19-OW2-EXP001-F3-MANUAL-TURN1-001; starting branch head `bda878815199fc18e9de921ff142f1535f1d5395`; sign-in commit `2a9de3e6b30bf1d2223c8f3ec9e1f6c409cc0a9d`.
+- **Canonical pointer:** OW2-PTR-EXP-001-F3. Deprecated alias OW2-PTR-PAIR-001-F3 not used.
+- **Blockers checked against current branch register:** OW2-BLK-003 = RESOLVED for prerequisite traceability only; its closure does not close .a–.e or f3. OW2-BLK-006 = ACTIVE EXTERNAL_EVIDENCE_GATE; blocks real-data annotation truth, real-data transfer, training, production and promotion.
+- **Relevance:** BLK-003 = RELATED_NOT_BLOCKING for this Stage 1 repository/synthetic orientation; BLK-006 = CONSTRAINS, but does not block a synthetic-only audit-tool review.
+- **Evidence freshness:** blocker register blob `09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5`; checklist blob `85d3757276cd28aa795180389afe9355ea17e441`; pointer registry prior blob `e172e197c2143b799d7a37e8905d5e5039bbe662`.
+- **Decision:** PROCEED_WITH_LIMITS for repository inspection and offline/synthetic audit-tool work only. HOLD real image/annotation inspection, duplicate-rate/class-balance claims, real source-group independence, training, and production transfer pending authorized assets and BLK-006 evidence.
+- **Current dependency observation:** .a is PARTIALLY_COMPLETE; .b READY; .c/.d/.e have synthetic prototype/CI evidence in the historical register but their canonical checklist items remain open. These are not promoted to complete by this preflight.
+- **Next action:** inspect the existing `tools/dataset-audit/audit_dataset.py` and focused tests before deciding whether a new manifest parser is needed; avoid duplicating the existing YOLO/COCO audit implementation.
+
+
+### Preflight receipt — TASK-OW2-VIDEO-INGEST-001.i / single-file PowerShell candidate / 2026-12-19
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **User instruction:** consolidate acquisition, chunking, labels, storage, manifests and Drive backup into one deployable PS1 candidate to measure remaining work.
+- **Candidate isolation:** candidate/ow2-single-ps1-video-ingestion; HEAD 9a37591722cff35adc27b34d0c1b197b9d2e531f. No merge/PR/canonical schema mutation.
+- **Decision:** PROCEED_WITH_LIMITS for metadata-only catalog parsing, synthetic PowerShell self-tests, and isolated candidate code. HOLD media-byte acquisition, actual platform downloads, rights-dependent processing, semantic truth, training, production and live use until source-specific gates pass.
+- **OW2-BLK-006:** ACTIVE — rights/authority/real-media truth external gate. No rights status changed. All 112 catalog source references remain UNKNOWN; zero media sources authorized.
+- **OW2-BLK-002/004/005:** EVIDENCE_PENDING or NOT_RUN as previously recorded; not dependencies of this metadata-only candidate implementation. No benchmark or gameplay oracle claim.
+- **Platform policy:** YouTube/youtu.be/googlevideo direct URLs are denied by candidate script. A local owner export or owner-supplied direct media file still requires hashed source-specific evidence, named reviewer, purpose and retention reference. The evidence hash binds a file but does not prove legal authority.
+- **Retention:** required as a source field; no automatic deletion/cleanup implemented. Download cache and outputs are append-only; user-managed retention review remains required.
+- **Drive:** script requires explicit rclone remote path and copy/check; no Google Drive folder or rclone remote was verified/configured in this turn. No upload was performed.
+- **Candidate CI:** Windows PowerShell 5.1.26100.34029; run 50476723737 / job 155749684392; 15 synthetic assertions PASS; actual catalog parse 112 rows and rights UNKNOWN. No media bytes accessed.
+- **End-to-end:** NOT_RUN. FFmpeg/ffprobe media segmentation, PyAV comparison, local rclone remote, Google Drive backup, 50 GB real workload and human label review remain open.
+- **No blocker closure, rights determination, permission expansion, or promotion vote inferred.**

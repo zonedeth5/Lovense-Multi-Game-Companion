@@ -167,12 +167,17 @@ public final class SessionUncertaintyLatchTest {
             AuthorizationGrantValidator grants) {
         return new CommandAdmissionService(
                 new StopTargetValidator(Duration.ofSeconds(5), clock::get), grants,
-                () -> snapshot(clock.get()), session::get, latch);
+                () -> snapshot(clock.get(), session.get()), session::get, latch);
     }
 
     private static StopTargetValidator.DiscoverySnapshot snapshot(long now) {
         return new StopTargetValidator.DiscoverySnapshot(
                 "snapshot-1", 3L, now, List.of("toy-A", "toy-B"));
+    }
+
+    private static StopTargetValidator.DiscoverySnapshot snapshot(long now, long bridgeSessionGeneration) {
+        return new StopTargetValidator.DiscoverySnapshot(
+                "snapshot-1", 3L, now, List.of("toy-A", "toy-B"), bridgeSessionGeneration);
     }
 
     private static CommandAdmissionQueue.Intent intent(

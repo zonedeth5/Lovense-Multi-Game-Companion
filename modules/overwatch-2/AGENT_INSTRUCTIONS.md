@@ -9,7 +9,7 @@
 - Goal: build an isolated Overwatch 2 event-provider module that emits normalized events and integrates only through the shared Lovense bridge boundary.
 - Acceptance: see `MODULE_PRIMARY_GOVERNANCE.md` Sections 2, 5–7 and `WORK_CHECKLIST.md`.
 - Current task: TASK-OW2-BOOT-001 until bootstrap is complete.
-- Primary governance: `MODULE_PRIMARY_GOVERNANCE.md` (protected; only its append-only execution checklist is autonomously mutable).
+- Primary governance: `MODULE_PRIMARY_GOVERNANCE_v1.2.md` (current successor; read the complete document at the beginning of every MOD-OW2 project turn; prior versions are preserved).
 - Work checklist: `WORK_CHECKLIST.md`.
 - Source of truth: `TASK_HANDOFF.md`.
 - Shared contracts: `../../docs/ARCHITECTURE.md`; `../../docs/INTEGRATION_CONSOLIDATION_PLAN.md`; future `../../modules/core-command-safety/architecture/contracts/COMMAND_INTENT_CONTRACT.md`.
@@ -127,3 +127,30 @@ This additive module instruction implements the repository-wide coordination req
 - If a required register/document cannot be read or written, stop substantive work and record the blocker; do not bypass the gate.
 - When a durable finding, user decision, reusable method, or cross-loop warning materially affects other agents, append one evidence-labelled entry to `SHARED_AGENT_KNOWLEDGE.md` with source, scope, limitations, status, and falsifier/review trigger. Do not copy secrets, personal data, or private assets.
 - The current user-directed hybrid policy design is recorded as GK-005. Apply it as a design preference only: immutable versioned baseline schema plus host-resolved trusted policy instances. Host trust owner, registry, trust root, and inventory authority remain unidentified; do not invent them.
+
+
+## User-directed mandatory governance read, process memory, two-claim cadence, and complete footer — 2026-12-18
+
+This additive instruction implements the current user-authorized process rule. It supersedes earlier one-claim-per-turn wording in historical amendments below/above while preserving the one-feature-at-a-time rule and all task/safety constraints.
+
+- At the beginning of every MOD-OW2 project turn, read the complete current `MODULE_PRIMARY_GOVERNANCE_v1.2.md` or later successor; verify its blob SHA/version. Do not rely on cached excerpts.
+- Read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` every turn. Append durable process knowledge after work when warranted; otherwise record `NO_NEW_MEMORY_CHANGE`.
+- Target two new high-signal, source-backed claims per turn, maximum two. Full-text sources and exact provenance are required for literature claims. Each record includes methods, scope, assumptions, limitations, uncertainty/confounders, alternative explanations, counterevidence, falsifier, evidence class, verification status, and project implication.
+- If fewer than two claims pass the evidence gate, record the actual search scope and `NO_NEW_CLAIM` for each unfilled slot. Never fabricate a claim or lower the evidence bar.
+- Keep one bounded task/stage per turn. Route source claims, adaptations, synthetic/math claims, and promoted claims to their correct ledgers; preserve ownership and promotion gates.
+- Every user-visible project response ends with the complete valid YAML persistence footer. After repository work, update the canonical root footer additively and fetch it back exactly before claiming persistence.
+- These rules do not authorize media acquisition, real-media annotation, training, empirical transfer, production, live-game activity, or device actuation. OW2-BLK-006 and all existing gates remain active.
+
+
+## User-directed scientific-claim throughput amendment — 2026-12-18
+
+This additive amendment supersedes the earlier two-claim-per-turn ceiling for the Overwatch video-labeling/chunking scientific workstream only. It does not alter task ownership, one-bounded-objective-per-turn, source/adaptation/promotion separation, rights gates, or evidence standards.
+
+- Ingest **up to five** new, high-signal claims per completed turn. Five is a ceiling, not a quota. Use fewer when fewer pass the evidence and novelty gates. Never split one claim artificially or pad a batch.
+- Scope: extracting reliable Overwatch 2 labels from video, identifying temporal event/chunk boundaries, frame/PTS evidence, visual/HUD/OCR/temporal models, annotation protocols, model-assisted review, chunk/event lineage, and measurable annotation/processing efficiency. Keep the video-ingestion owner and downstream label/telemetry owner distinct; label work consumes immutable source/frame/timestamp references and does not own decoding/chunk ownership.
+- Batch shared source metadata once per source packet; individual claims reference its stable source ID and only repeat claim-specific evidence. Preserve full-text provenance, exact paper/version/date/venue status, methods, datasets, reported metrics, assumptions, limitations, uncertainty, counterevidence, alternative explanations, falsifier, project implication, evaluation criteria, and verification status.
+- Each claim must be atomic, non-duplicative, bounded to its source domain, and explicitly separated into EXTERNAL, DERIVATION, DEFINITION, OBSERVATION, SIMULATION, or EMPIRICAL. External results do not establish Overwatch-corpus transfer. No claim promotion from literature or simulation alone.
+- Optimize knowledge throughput by measuring, not assuming: (a) unique accepted claims/hour; (b) accepted claim words and UTF-8 bytes; (c) source-review minutes; (d) claim-verification minutes; (e) shared-source overhead per claim; (f) duplicate/rejected claim rate; (g) accepted knowledge bytes per review minute; and (h) reviewer effort per independently verified claim. Report unavailable measures as NOT_MEASURED. Do not use raw word count as a quality score.
+- Efficiency method: amortize shared source packet metadata across its claims; keep claim-specific reasoning concise but complete; link canonical full-text/source notes rather than duplicating long bibliographies; retain one complete provenance pointer and immutable source revision per claim. Any compression must preserve every required evidence field and must not collapse source claims into project adaptations.
+- Hourly automation was requested. On 2026-12-18 the automation service rejected FREQ=HOURLY because the current plan allows only once/daily/weekly/monthly/yearly schedules. Do not claim an hourly task exists or silently substitute a slower cadence. Continue manually when prompted unless the user authorizes a supported cadence or account capability changes.
+- Current source corpus already contains OW2-KNOW-043/044 (Stage 2) and OW2-KNOW-045/046 (Stage 3); do not duplicate those source claims. New adaptation records must reference these IDs and preserve their source-domain status.

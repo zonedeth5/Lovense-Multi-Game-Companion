@@ -39,6 +39,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | TASK-CORE-001-D-SESSION-SNAPSHOT-B | P0 | Enforce snapshot/receipt/current-session equality at dispatch before adapter entry. | BLOCKED | TASK-CORE-001-D-SESSION-SNAPSHOT-A | Exact-commit offline tests pass; unbound/mismatch yields zero adapter calls; matching session dispatches once. |
 | TASK-CORE-002 | P1 | Define and implement the shared versioned bridge adapter boundary used by every module. | READY | TASK-CORE-001-D COMPLETE | Typed command/event contracts, mock adapter, error model, compatibility tests, and no module-owned device transport. |
 | TASK-POC-TLS-001 | P1 | Ship a standalone Windows TLS identity diagnostic for the documented Lovense PC Remote endpoint. | CLAIMED | User-approved design/plan; Stage 4 synthetic acceptance matrix checked; Stage 5 adversarial review next; PowerShell test-first implementation remains open | Windows PowerShell 5.1 GUI; DNS/TCP/strict TLS validation/negative hostname control; no HTTP, device commands, report files, or telemetry; 12/12 policy and 11/11 model scenarios checked synthetically only; PowerShell/Windows/endpoint tests NOT_RUN. |
+| TASK-OW2-PS1-POC-001 | P2 | Build an offline-first Windows PowerShell 5.1 Overwatch/Lovense desktop proof of concept from the existing combined-audit branch. | CLAIMED | None for offline/mock-only POC; production bridge integration remains dependent on TASK-CORE-002 and all source/policy gates | Windows PowerShell 5.1 GUI; manual Overwatch profile; synthetic event input; mock toy state; command preview only; deterministic tests; no game/provider/network/bridge/device/actuation; exact fetchback. |
 | TASK-OW2-001 | P2 | Build the Overwatch 2 module from source inventory through complete offline feature implementation. | READY | TASK-CORE-002 | Feature inventory and three-tier checklist complete; local/synthetic acceptance suite passes where executable. |
 | TASK-FN-ZB-001 | P2 | Build the Fortnite Battle Royale Zero Build profile using the shared game-provider contract and mode-specific event mapping. | READY | TASK-CORE-002; TASK-OW2-001 | Shared lifecycle/contract tests pass; mode-specific mapping and policy dossier are complete; local/synthetic acceptance suite passes where executable. |
 | FTNZB-OUT-002 | P2 | Verify Fortnite Zero Build profile/source identity and source/output policy gates. | COMPLETE_WITH_LIVE_USE_BLOCKED | None; module checklist FTNZB-OUT-001 complete | Official source identity/fields and policy disposition documented; current health/runtime mapping and live-use permission remain explicitly UNKNOWN/BLOCKED; offline POC 8/8. |
@@ -73,7 +74,7 @@ P0 safety-critical correction; P1 foundational module/core dependency; P2 active
 | CANONICAL-FEATURE-IO-001 | P2 | Define and technically verify one canonical feature I/O contract and representative algorithm projection. | PARTIALLY_COMPLETE | OW2-PTR-CANONICAL-FEATURE-IO-001; Stages 1–3 documented; BLK-006 applies only to real/private data, training, empirical transfer and production claims | Stage 4 deterministic offline/synthetic verification of target isolation, dependency split closure, train-only transforms, typed mapping, unknown-state preservation and result lineage; raw outputs retained; no production implementation. |
 | TASK-OW2-EXP-001 | P4 | Register and develop the monthly Overwatch visual-effects atlas and chronological walk-forward backtest. | PARTIALLY_COMPLETE | Monthly official patch-note source index is populated; authorized screenshot assets and later implementation remain open | Experiment register, source/adaptation lineage, data dictionary, 24-month index with monthly source IDs, authorized screenshot/effect annotations, deterministic baseline, matched temporal comparison, leakage-safe monthly backtest, raw results, and limitations report. |
 | TASK-OW2-POC-001 | P2 | Run an offline visual-to-event proof of concept using public Overwatch 2 datasets/models. | IN_PROGRESS | None; independent of live game and shared bridge contract | Private source/model staging with hashes; exact metadata/labels inspected; pretrained killfeed baseline reproduced with raw TP/FP/FN and p50/p95 latency; ability dataset duplicate/class/split audit; temporal event metrics where labels permit; no public media/weights or live integration. |
-| TASK-OW2-VIDEO-INGEST-001 | P2 | Design and build an authorized offline video discovery/intake, 50 GB storage-managed chunking, and multi-loop processing pipeline under immutable fork/evidence/majority-vote change control. | CLAIMED — ChatGPT / Manual Integrated Coding Agent, 2026-12-16 | Independent of TASK-OW2-POC-001 model execution and shared bridge runtime; OW2-BLK-006 constrains media bytes, rights, annotation truth, training, empirical transfer, production and live use. | Versioned registry/source-eligibility, 50 GB storage/retention model, timestamp-preserving chunk manifest, idempotent shared queue/leases/retries, per-loop evidence outputs, cross-loop reconciliation, deterministic offline acceptance, resource/quality report, and immutable fork→evidence→promotion→majority-vote adoption process. No unauthorized acquisition or live operation. |
+| TASK-OW2-VIDEO-INGEST-001 | P2 | Design and build an authorized offline video discovery/intake, 50 GB storage-managed chunking, and multi-loop processing pipeline under immutable fork/evidence/majority-vote change control. | CLAIMED — ChatGPT / Manual Integrated Research Agent, 2026-12-19T01:11:00-05:00 | Independent of TASK-OW2-POC-001 model execution and shared bridge runtime; OW2-BLK-006 constrains media bytes, rights, annotation truth, training, empirical transfer, production and live use. | Versioned registry/source-eligibility, 50 GB storage/retention model, timestamp-preserving chunk manifest, idempotent shared queue/leases/retries, per-loop evidence outputs, cross-loop reconciliation, deterministic offline acceptance, resource/quality report, and immutable fork→evidence→promotion→majority-vote adoption process. No unauthorized acquisition or live operation. |
 | TASK-OW2-GAMEPLAY-TELEMETRY-001 | P2 | Design an independent Overwatch gameplay-telemetry, event-annotation and healer-support-response modeling workstream; consume immutable video/frame/timestamp references without owning ingestion. | CLAIMED — ChatGPT / Integrated Research Agent, 2026-12-18 | Independent of TASK-OW2-VIDEO-INGEST-001 and TASK-OW2-POC-001; OW2-BLK-006 constrains rights-dependent media, annotation truth, real-data backtesting, training, empirical transfer, production and live use. | Full-text literature intake; versioned telemetry schema and event taxonomy; provenance/uncertainty/abstention; Moira/Kiriko healer-first focus with 2026-upload filter; synthetic validation; creator/video/match-grouped backtest protocol and baseline/model comparison; no media download, Colab training or live game before separate gates. |
 | OW2-PAIR-001.a | P2 | Define the canonical provenance/label record contract consumed by f3 audit and f4 temporal grouping. | PARTIALLY_COMPLETE | OW2-EXP-001.f3/f4 focus pair; synthetic records only | Versioned design specifies provenance, annotation semantics, lineage, temporal-reference evidence, explicit unknown/ambiguous states, and f4 admission boundary; implementation requires separate design approval and later offline tests. |
 | OW2-PAIR-001.b | P2 | Validate source-group identity, duplicates, and cross-version leakage before split assignment or temporal grouping. | READY | OW2-PAIR-001.a draft contract; synthetic-only | Offline validator rejects missing/contradictory source groups, duplicate families crossing splits, and unproven cross-version independence; raw JSON report and adversarial fixtures retained. |
@@ -2510,3 +2511,216 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence:** USER_DIRECTION + STATIC_REPOSITORY_REVIEW. Task and pointer registration are documentation actions; no scientific claim is made this turn.
 - **Safety:** OW2-BLK-006 remains active. No media bytes, private data, model binaries, Colab, inference, training, game/provider/account/network, bridge, device or actuation.
 - **Next:** Stage 2 orthogonal concept research; inspect no more than two high-signal full-text papers and add no more than two new claims.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — Stage 9 Step 5 adversarial crosswalk
+
+- **Status:** Stage 9 Step 5 complete with limits; parent task remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static crosswalk only. OW2-BLK-006 remains ACTIVE and constrains rights-dependent media, annotation truth, training, empirical transfer, production and live use.
+- **Inputs:** Stage 8 review blob 557b52d0759317879e47b150142b5963efe0191e; Stage 9 Step 4 P0-01 requirements blob 37648220babdeae63007ac3e17402d23acfab762; P0-02 blob 887221a887fed83517669f101a72dfba9d1dc409; P0-03 blob 1083ca0d82c73aec6dd11c8269a4bcd038c239a3; catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; commit 468655d525df569729ac1e09ce78992f5cac6e5e.
+- **Result:** P0-01/P0-02/P0-03 are addressed only at requirements/semantic design level; P0-04 remains open. P1-01/03/04/05/07/08/09 remain open; P1-02 and P1-06 partial. P2-01/04/05 partial; P2-02/03 open. No P0 closure or implementation readiness claimed.
+- **Two derived claims:** OW2-KNOW-041 (CFR decoder timestamp agreement does not certify VFR/ordinal chunk ownership) and OW2-KNOW-042 (chapters are navigation metadata, not frame-level event truth; event labels require frame/timebase lineage and uncertainty). Both DERIVATION/STATIC_REVIEW; OW2-KNOW-041 also incorporates USER_REPORTED synthetic transcript. Both UNPROMOTED.
+- **Shared process memory:** GK-015 appended; decoder smoke-test evidence and annotation-label boundary preserved. Process-improvement screen: NO_NEW_PROCESS_ADAPTATION.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP5 appended; no new runtime hop; overhead NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + USER_REPORTED_SYNTHETIC_TRANSCRIPT. No code, schema, validator, tests, compile, CI, benchmark, platform probe, media bytes, fork, vote, merge or canonical pipeline change.
+- **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 define canonical ID preimage grammar and deterministic serialization decision only; no implementation or media access.
+
+
+
+
+### TASK-OW2-GAMEPLAY-TELEMETRY-001 — Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1 — Stage 3 mathematical decomposition
+
+- **Status:** Stage 3 complete at derivation/design level; parent task remains CLAIMED / OPEN.
+- **Preflight:** OW2-PTR-TASK-OW2-GAMEPLAY-TELEMETRY-001; PROCEED_WITH_LIMITS for full-text research and static math only; OW2-BLK-006 ACTIVE.
+- **Source/claims:** OW2-SRC-099 (CVPR 2024 TSP-Net); OW2-KNOW-045/046 EXTERNAL, unreplicated and unpromoted.
+- **Adaptations:** ADAPT-OW2-039/040 proposed only.
+- **Report:** modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md; blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f.
+- **Result:** Formalized proposal tuple, independent onset/offset uncertainty, candidate uncertainty terms, reviewer-minute budget objective, random/equidistant warm-start baseline, and event-identity constraints on boundary refinement. No thresholds fixed without eligible pilot evidence.
+- **Evidence:** EXTERNAL full-text + DERIVATION + STATIC_REPOSITORY_REVIEW; no simulation, tests, media, training, Colab or backtest.
+- **Next:** Stage 4 synthetic conformance specification; no real media or live game.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 canonical ID preimage and deterministic serialization
+
+- **Status:** Stage 9 Step 6 complete at design-decision level; parent remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static design, full-text literature and metadata-only discovery. OW2-BLK-006 remains ACTIVE and continues to block media bytes, rights-dependent processing, annotation truth, training, empirical transfer, production and live use.
+- **Decision/report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP6-CANONICAL-ID-PREIMAGE-AND-CBOR-DECISION-2026-12-18.md; report blob 9d0e6d72fbe501c6590beec87574df5a3f2cab84.
+- **Formal definitions:** additive amendment A5 in video-ingestion/FORMAL_DEFINITIONS_REGISTER_v0.1.md; blob 214290720bdaefd62dd84892f29a74ce22887625. Proposed OW2-CID-CBOR-1 uses RFC 8949 §4.2.1 core deterministic CBOR subset; ID grammar sha256:<64 lowercase hex>; type-specific preimage and parent revision lineage defined.
+- **Reference vector:** one 187-byte CBOR reference encoding and SHA-256 digest calculated. Cross-language reproduction NOT_RUN; no production ID emitted.
+- **Two full-text claims:** OW2-SRC-100 / OW2-KNOW-047 (LoHi, arXiv:2610.04318v1) and OW2-SRC-101 / OW2-KNOW-048 (EFS, arXiv:2603.00983v1). Both EXTERNAL, not replicated, transfer untested, unpromoted.
+- **Adaptations:** ADAPT-OW2-041 (separate full timestamp-map correctness from downstream codec-aware frame sampling) and ADAPT-OW2-042 (event-anchored selection as review aid only); both proposed, not implemented or tested.
+- **Video discovery sidecar:** new Kiriko YouTube link https://www.youtube.com/watch?v=TItIIdehWh4; ID unassigned, candidate not added to catalog in this bounded step. Moira video yPAL2JPDplw is duplicate OWV-093. Catalog remains unchanged.
+- **Architecture audit:** ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP6 appended; no new runtime hop; serialization, hashing, metadata and lookup overhead NOT_MEASURED.
+- **Evidence:** EXTERNAL full-text review + EXTERNAL RFC standards + DERIVATION + STATIC_REPOSITORY_REVIEW. No encoder implementation, tests, compile, CI, benchmark, media bytes, playback, annotation, training, fork, vote, merge or canonical pipeline change.
+- **Open items:** Cross-language golden vectors, duplicate-key/malformed-input tests, exact parent-revision sensitivity tests, source-specific identity adapters, P0-04 platform durability, all P0/P1 implementation/acceptance gates.
+- **Next:** Inspect the authoritative Stage 9 roadmap and task queue to identify the exact Step 7 assignment; do not assume P0-04 or ID conformance has already been assigned. Keep the next turn to one bounded step.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Stage 9 Step 7 selection after roadmap/queue reconciliation — 2026-12-18
+
+- **Reconciliation status:** The prior Step 6 handoff explicitly required inspection of the authoritative Stage 9 dependency roadmap and current task queue before assigning Step 7. The current queue and handoff contained no pre-existing Step 7 assignment; the root footer marked the next step NOT_CHECKED. No claim is made that Step 7 had already been assigned.
+- **Authoritative dependency basis:** Stage 9 Step 1 orders P0-02 ordinal ownership and P0-03 typed measurement semantics before P0-01 normative schema/validator, with P0-04 publication durability after the manifest/commit-record contract is stable and a target OS/filesystem is selected. Stage 9 Steps 2 and 3 specify P0-02/P0-03 at design level. Step 4 lists P0-01 design-completion criteria. Step 5 says those criteria remain design-only and requires the requirements to become a concrete normative schema plus semantic validator and conformance vectors. Step 6 selects the proposed OW2-CID-CBOR-1 profile but explicitly leaves cross-language vectors/malformed-input conformance NOT_RUN.
+- **Selected next bounded action:** **Stage 9 Step 7 — P0-01 concrete normative schema, semantic-validator contract, and machine-readable conformance-vector specification only.** This is the next eligible dependency-derived task; it is selected now, not represented as a previously existing queue assignment.
+- **Acceptance criteria:** (1) define versioned normative record schemas and required/optional/conditional fields; (2) encode P0-02 ordinal, segment, equal-PTS, quarantine and terminal-boundary rules; (3) encode P0-03 VALUE/UNAVAILABLE typed measurement union, closed reasons, zero semantics and rational constraints; (4) define deterministic side-effect-free validator phases and stable error-code/path taxonomy; (5) provide machine-readable positive/negative vectors covering the Stage 4 P01-01..P01-36 matrix; (6) preserve separate immutable source/map/plan/ownership/job/attempt/result/annotation revisions; (7) keep hash-derived IDs NOT_COMPUTED and require validator rejection of premature ID claims until cross-language OW2-CID-CBOR-1 golden vectors and malformed-input tests pass; (8) trace each Stage 8 P0/P1 finding to a normative rule or explicit deferred dependency; (9) do not select a platform or close P0-04.
+- **Explicit exclusions:** No executable validator/encoder, test execution, compile, CI, benchmark, platform selection, publication durability implementation, media acquisition/playback, annotation adjudication, training, fork/vote/merge, canonical pipeline change, live game/provider/account/network, bridge, device, or actuation.
+- **Preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for static schema/validator specification only. OW2-BLK-001/003 RESOLVED; OW2-BLK-002/004 EVIDENCE_PENDING but not relevant; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED but not relevant to design; OW2-BLK-006 ACTIVE and continues to constrain media, rights, annotation truth, training, empirical transfer, production and live use. No blocker status changed.
+- **Claim intake:** Two slots recorded NO_NEW_CLAIM. Search scope was limited to the authoritative repository roadmap, queue, handoff, formal definitions, P0-01 requirements, blocker/pointer records and current ledgers; no external literature search or new experiment was conducted because the bounded objective was task reconciliation. Existing claims were not duplicated.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION for task ordering; no implementation or conformance result.
+- **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN (preserve root counters) — execute Stage 9 Step 7 P0-01 normative schema/validator specification only.
+
+
+### Progress — 2026-12-18 — TASK-OW2-GAMEPLAY-TELEMETRY-001 / five-claim labeling throughput amendment
+
+- User clarified that the scientific objective is extracting trustworthy labels from Overwatch 2 videos to determine event intervals and chunking/labeling methods, including deep-learning and simpler baselines.
+- Added five proposed downstream adaptations ADAPT-OW2-043..047 to docs/governance/CLAIM_ADAPTATIONS_LEDGER.md; source claims OW2-KNOW-043..046 and GK-015 were reused, not duplicated. None promoted.
+- Added a five-claim ceiling and claim-size/verification-overhead measurement protocol to modules/overwatch-2/AGENT_INSTRUCTIONS.md and the adaptation ledger. Existing ingestion/chunk ownership remains distinct from semantic event labels.
+- Hourly recurring automation was attempted and rejected by the current plan; supported frequencies returned were once/daily/weekly/monthly/yearly. No automation exists and no slower schedule was substituted.
+- Evidence: USER_DECISION + EXTERNAL source-domain references + DERIVATION + STATIC_REPOSITORY_REVIEW. No media bytes, playback, human adjudication, tests, model training, Colab, or empirical OW2 transfer.
+- Throughput baseline: NOT_MEASURED (source-review minutes, claim-verification minutes, writing minutes, claim words/bytes, useful claims/hour, accepted bytes/review-minute).
+- OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. All ingestion and label implementation acceptance items remain open.
+- Next bounded action: construct deterministic synthetic label/chunk conformance cases for point-label semantics, uncertain onset/offset, overlapping event identity, cross-chunk events, and PTS lineage; no real media.
+
+
+### Progress — 2026-12-18 — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4 synthetic label/chunk conformance design
+
+- **Status:** Stage 4 design specification created; parent task remains CLAIMED / OPEN; OW2-GT-001 remains unchecked. No acceptance checkbox closed.
+- **Artifact:** modules/overwatch-2/research/OW2-GAMEPLAY-TELEMETRY-STAGE4-SYNTHETIC-LABEL-CHUNK-CONFORMANCE-2026-12-18.md; blob c2fc63ba5de184d5ce1a1ec0554be256413b334a.
+- **Project-variable integration:** explicit mapping for 2026 upload eligibility, creator/video/match grouping, patch/map/mode/rank/composition, role/hero with Support/Moira/Kiriko sampling priority, event families, t_position_ready, t_tank_commit, t_support_response, t_enemy_response, t_space_change, t_conversion, proposal scores, independent boundary uncertainty, PTS/timebase, frame ordinals and immutable chunk references.
+- **Synthetic conformance design:** 22 vectors cover typed point semantics, bounded and unresolved timing, missing/incompatible clocks, negative lead intervals, overlapping event identity, cross-chunk event continuity, equal-PTS and quarantined frames, high/low event density, healer stratification, 2026 filter, patch/context stratification, source-group leakage, model-signal separation, cold-start review, matched-budget evaluation and the 5/10/20/40/80-second candidate sweep.
+- **Ownership:** video ingestion remains sole owner of chunk planning and primary frame ownership; telemetry consumes immutable chunk/frame references and scores candidate configurations only. No chunker implementation or canonical pipeline change.
+- **Claims:** 0 new claims; existing OW2-KNOW-043..046 and ADAPT-OW2-037..040 referenced, not duplicated. No external full-text review in this bounded design turn.
+- **Process memory:** NO_NEW_MEMORY_CHANGE; no new cross-loop invariant.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. Synthetic vectors specified, NOT_EXECUTED. Tests/compile/CI/benchmark/media/annotation/training/Colab NOT_RUN. Throughput and best chunk duration NOT_ESTABLISHED.
+- **Blockers:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED. Other blocker states unchanged.
+- **Next bounded action:** convert the 22 specification vectors into deterministic executable synthetic fixtures against the existing immutable source/frame/chunk-reference interfaces; do not implement a second chunker or use real media.
+
+
+### Progress — 2026-12-18 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 7 P0-01 schema/validator specification
+
+- **Status:** P0-01 schema/validator design advanced; parent TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN. OW2-VIDEO-INGEST-001.a–.h remain unchecked; no acceptance item closed.
+- **Artifacts:** `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json` blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; `OW2_P0_01_CONFORMANCE_VECTORS_0.2.0.json` blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; report `research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-NORMATIVE-SCHEMA-VALIDATOR-VECTORS-2026-12-18.md` blob 83658025f952526a245f1b59b95e0c6c02169417; formal definitions A6 blob 308a14e17eb5c3745d14a8e1c6e4137c335a4b2b.
+- **Scope:** Candidate JSON Schema draft 2020-12 for nine record types; deterministic side-effect-free semantic validator phases and draft stable error vocabulary; 36 machine-readable descriptors mapped to P01-01..P01-36.
+- **Critical limits:** The vectors are descriptors, not full fixture payloads or executable generators. Schema engine validation and semantic validator implementation NOT_RUN. Structural schema does not prove cross-record lineage, exact ordinal union, equal-PTS integrity, retry immutability or publication atomicity. Frame conditional constraints, reduced rationals and full strict nested closure need further review.
+- **Identity:** OW2-CID-CBOR-1 remains design-only; cross-language vectors and malformed-input tests NOT_RUN; hash IDs remain NOT_COMPUTED.
+- **Claims:** 0 new claims; two NO_NEW_CLAIM slots recorded; no external literature search or experiment in this bounded task turn. Existing OW2-KNOW-047/048 remain unchanged/unpromoted.
+- **Process:** NO_NEW_PROCESS_ADAPTATION; no reusable process gain measured. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE.
+- **Evidence:** DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW. JSON serialization/parsing and exact GitHub fetchback succeeded; no JSON Schema engine, tests, compile, CI or benchmark run.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation adjudication, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Next:** Stage 9 Step 8 architecture adaptation only after adversarial review of the schema's missing conditionals/required fields; first complete the Stage 9 Step 7 design acceptance gaps if required. Do not implement or execute tests in this turn.
+
+
+### Progress — 2026-12-18 — TASK-OW2-VIDEO-INGEST-001 parallel P0-01 candidate reconciliation
+
+- **Status:** Static adversarial comparison completed. The registered Stage 9 Step 7 candidate A remains DRAFT / NOT_CANONICAL / NOT_TESTED. A separately authored candidate B was preserved as a parallel alternative; neither is promoted and no acceptance checkbox is closed.
+- **Candidate A:** schema blob e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5; vectors blob 8e31a4d38de6ea2148ccb36bb2b404239c2123d3; report blob 83658025f952526a245f1b59b95e0c6c02169417.
+- **Candidate B:** schema blob bda214f60636f81d4b7c193ab1007d55677ace4a; vectors blob ef80f5755bb782d716e8b20739570acdcbebbf64; report blob 51b32e7d4d046c399b674990a5dafcd4ee017b6f.
+- **Reconciliation:** modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md; blob e953d18a499a5a98e0a4de2fdee8a57d9a68741c. Formal Definitions Register amendment A7 appended; blob c6596c8f8850241b1820a28e67dc6efe74372733.
+- **Key gaps:** Candidate A omits MediaObjectRevision/WorkerObservation and Job idempotency key; parent references/creation timestamp are incomplete; frame, metric and annotation conditionals and nested closure need strengthening; P01-26 combines two distinct error causes. Candidate B supplies more lifecycle types and typed references but still has interval-null, metric-registry, conditional-schema and authority-null gaps.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. Both vector sets have 36 unique IDs but remain descriptors with execution_status NOT_RUN. No schema engine, tests, compile, CI, benchmark or media activity.
+- **Claims/process:** two NO_NEW_CLAIM slots; NO_NEW_MEMORY_CHANGE; NO_NEW_PROCESS_ADAPTATION.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Next bounded action:** create a versioned successor schema draft that resolves the A-01..A-10 gaps while preserving both original candidates and all P01 identifiers; no implementation or media access.
+
+
+### TASK-OW2-PS1-POC-001 claim — Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2
+
+- **Claimant:** ChatGPT / Integrated Coding Agent (MOD-OW2); 2026-12-18T21:11:00-05:00.
+- **Bounded slice:** successor-branch preflight and offline/mock-only PowerShell 5.1 POC scaffold; preserve the old integration branch; no live game/provider/network/bridge/device/actuation.
+- **Branch basis:** current community-development HEAD after sign-in 41d95d64f9e4812526661f70665fc2129efba2c6; stale integration source branch retained as reference only.
+- **Acceptance for this slice:** task/pointer registered, branch created from current development, legacy audit script carried forward unchanged, design and plan written, exact fetchback. No production integration acceptance implied.
+- **Safety:** offline/synthetic only. Real bridge/device commands are out of scope; production adapter remains dependent on TASK-CORE-002.
+
+
+### Progress — 2026-12-18 — TASK-OW2-PS1-POC-001 Task 1 Windows PowerShell 5.1 GREEN
+
+- **Status:** Parent remains CLAIMED / OPEN. Task 1 pure offline core and tests are GREEN; the desktop POC is not complete.
+- **Branch:** integration/ow2-lovense-ps1-successor; exact tested commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9.
+- **Test evidence:** GitHub Actions 50430754847 / job 155603344129 completed SUCCESS; Windows PowerShell 5.1.0.26100.34029; PASS: 39 assertions. Raw job log inspected.
+- **Artifacts:** core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; test blob 4441c5542569f5926b0365ea0be3774868e0250a; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941; task handoff blob e14e963465268ed94eee7400ce880e5e3253f4ef.
+- **Evidence class:** SIMULATION + OBSERVATION of exact Windows CI run. No live game, provider, network, bridge, endpoint, or physical device.
+- **Next bounded action:** add adversarial synthetic fixture cases for malformed/duplicate events, disconnected target, and invalid event state; keep the WinForms UI and launcher as later checklist items.
+- **Process:** PI-2026-12-18-OW2-011 proposed; GK-019 appended; plugin creator deferred because no plugin requirement or measured process bottleneck.
+
+
+### Claim — TASK-OW2-VIDEO-INGEST-001 / Run 7 / Global Cycle 190 / manual continuation sequence 4
+
+- **Claimant:** ChatGPT / Manual Integrated Research Agent (MOD-OW2).
+- **Timestamp:** 2026-12-19T01:11:00-05:00.
+- **Pointer/preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; receipt SIGNIN-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001; PROCEED_WITH_LIMITS for static review only.
+- **Bounded slice:** second adversarial static pass over the exact schema 0.3.0, metric registry v1.0.0 and 36 conformance descriptors, focusing Draft 2020-12 behavior, cross-artifact consistency, structural/semantic responsibility, and falsifiable gaps. No implementation, schema-engine execution, vector execution, media, or live activity.
+- **Dependencies:** prior Candidate A/B reconciliation and schema successor 0.3.0 exact blobs; A8 formal definitions; blocker preflight.
+- **Acceptance:** inspect all 11 record branches and reusable definitions; check closed object boundaries, references, required/conditional fields, dialect-sensitive behavior, metric registry name/unit/value/domain/dependency alignment, vector coverage/status and independent oracle; report exact path-level findings, severity, structural versus semantic disposition, acceptance tests/falsifiers, and no canonical promotion. Fetch back report and all changed governance paths.
+- **Starting revision:** community-development HEAD 758f8fcc7613a0c3fa89c67989aa2504fd77f192; sign-in commit 78bcea0fbc24f5f560ae36f06d86daf4789df7a9; preflight pointer receipt commit 43d2c3bdce952374580f626fd63da1e1578359c8.
+- **Status at claim:** CLAIMED; no review findings or tests claimed yet.
+
+
+### Progress — 2026-12-19 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 7 second adversarial static review
+
+- **Status:** Second adversarial static review completed with design gaps. Successor schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. No schema/registry/vector artifact was modified.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md; blob 7d19506b237b13aa6c40e24c87462d51c3805dfc.
+- **Inputs:** schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; registry blob 36ace79207674f2161db775785b70068cc798e14; vector packet blob f228eced3680887ca715f88234c5d8697ce1f9d2; formal definitions blob faaafca4bb9ea6ae6d7c497554a95538a64bb448.
+- **Findings:** F-01 signed-int64 limits are too wide by 192 below / 193 above; F-02 25-name registry has no dependency/formula declarations and generic metric schema does not bind unit/value_kind/domain; F-03 COMMITTED publication permits null commit marker/durability profile; F-04 duplicate serialized keys need pre-materialization parser rejection; F-05 format: date-time is annotation by default, not guaranteed assertion; F-06 36 vectors remain descriptors without complete executable fixture inputs/mutations/checkers.
+- **Integrity:** 11 record branches; 25 metric entries with no duplicate names; 36 unique IDs P01-01..P01-36 with no gaps; P01-26a/b present; two independent oracle descriptors; all 36 vectors and both oracle descriptors NOT_RUN.
+- **Claims:** OW2-KNOW-049 and OW2-KNOW-050 appended to KNOWLEDGE_APPLICATION_LEDGER.md; blob 967d0631cf438047889799bd9dc8ebac0c0db152. GK-020 appended to Shared Agent Knowledge; blob 82496dee3ae65e3caec08e8822baf0b691fbd601. Both claims are DERIVATION / STATIC_REPOSITORY_REVIEW, not empirical and not promoted.
+- **Standards:** Official JSON Schema Draft 2020-12 Core §§4.2.1, 6.3, 11.3 and Validation §§7.2.1–7.2.2 reviewed. No arXiv search in this bounded review; no arXiv claims invented.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. JSON Schema engine, semantic validator, raw parser fixture, executable vectors, tests, compile, CI and benchmark NOT_RUN.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN. No media bytes, playback, acquisition, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Architecture:** no runtime hop added; overhead NOT_MEASURED. NO_NEW_PROCESS_ADAPTATION.
+- **Next:** prepare an additive schema 0.4.0 amendment plan addressing F-01..F-06, preserving schema 0.3.0, Candidates A/B and P01-01..P01-36; no implementation, engine execution, vector execution or media access.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Stage 9 Step 7 second adversarial review disposition (2026-12-19)
+
+- **Slice status:** DONE_LOCALLY for static review/report and ledger updates; parent remains CLAIMED / OPEN.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md; blob af9300b7c7b98794e805106f08540d8883579573.
+- **Findings:** F01–F11; remediation required. No schema/registry/vector files changed; no acceptance checkbox closed.
+- **Verification:** exact fetchback of three inputs; JSON syntax parse PASS; 11 branches, 25 metric names/reasons exact, 36 unique vectors; JSON Schema engine NOT_RUN, semantic validator NOT_IMPLEMENTED, vectors NOT_EXECUTED.
+- **Claims:** OW2-KNOW-049/050; adaptations ADAPT-OW2-048/049 proposed/unpromoted.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; media and live operations NOT_RUN.
+- **Next:** prepare versioned 0.3.1 remediation matrix/delta proposal, preserving 0.3.0 and P01 IDs; no schema mutation or validator implementation in that slice.
+
+ 
+### Superseding handoff correction — Stage 9 Step 7 A9 cross-review and claim-ID reconciliation
+
+- **Supersedes prior continuation wording:** The metric registry does contain top-level derived_metric_dependencies. The unresolved gap is three derived metrics referencing four dependency symbols absent from the 25 metric entries and absent from any typed raw-input registry in the reviewed packet. The generic metric schema still lacks metric-specific unit/value_kind/domain binding.
+- **A9 consolidated review:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573. Eleven findings F01–F11 are now the authoritative consolidated remediation set.
+- **Continuation report:** second-pass report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7, with Addendum A correcting dependency wording and claim-ID collisions.
+- **Claims:** OW2-KNOW-049 and OW2-KNOW-050 are already assigned canonically by A9 to format-annotation behavior (OW2-SRC-102) and unresolved derived-metric dependency inputs. The earlier duplicate entries from this continuation are superseded; no extra claims or claim IDs are counted. Two claim slots total.
+- **Checklist:** scoped recursive audit PASS_WITH_OPEN_WORK; 9 video-ingestion task rows, all 9 open, 0 duplicate IDs. Global historical duplicate-ID finding remains unresolved.
+- **Next bounded action:** prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11, preserving schema 0.3.0, Candidates A/B and all P01 IDs. Do not modify schema files or implement a validator in that planning slice.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media, playback, annotation, training, empirical transfer, production or live activity.
+
+
+### Concurrent Stage 9 Step 7 review reconciliation — TASK-OW2-VIDEO-INGEST-001 (2026-12-19)
+
+- **Parent status:** CLAIMED / OPEN; bounded second-pass review slice complete. No child acceptance checkbox or P0 gate closed.
+- **Parallel reports:** second-pass report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7 (F-01..F-06 plus addendum); expanded report blob af9300b7c7b98794e805106f08540d8883579573 (F01–F11). Both target identical schema/registry/vector blobs.
+- **Canonical remediation scope:** Formal Definitions A9 F01–F11. Claim-ID reconciliation: OW2-KNOW-049/050 only; no additional claim IDs for signed-int64/publication/parser/vector findings.
+- **Disposition:** RECONCILIATION_REQUIRED before successor schema work. Do not select 0.3.1 or 0.4.0 from conflicting historical next-step notes; produce one F01–F11 matrix/delta proposal and recommend a version.
+- **Next bounded action:** consolidate each finding into one requirement with severity, responsible layer (JSON Schema / raw parser / semantic validator / publication protocol), exact conformance vector or new subcase, and acceptance/falsifier; preserve 0.3.0 and P01 IDs. No schema mutation, validator implementation, engine/vector execution or media access.
+
+### Manual claim — OW2-EXP-001.f3 / Run 7 Global Cycle 190 Turn 1
+
+- **Claim ID:** CLAIM-2026-12-19-OW2-EXP001-F3-MANUAL-TURN1.
+- **Claimant:** ChatGPT / Manual Integrated Research Agent (MOD-OW2).
+- **Claim time:** 2026-12-19T10:17:34.592Z.
+- **Starting branch head:** `bda878815199fc18e9de921ff142f1535f1d5395`; sign-in commit `2a9de3e6b30bf1d2223c8f3ec9e1f6c409cc0a9d`.
+- **Bounded slice:** Stage 1 state extraction and governance initialization for the canonical dataset-family audit `OW2-EXP-001.f3`, under parent `TASK-OW2-POC-001`.
+- **Expected output:** canonical pointer/blocker preflight, reconciliation of existing .a–.e dependencies and current audit utility, and one next bounded action. No source-code implementation in this Stage 1 slice.
+- **Limits:** synthetic/repository-only; no media acquisition, private assets, annotation adjudication, training, live game/provider/account/network, bridge, device, or actuation. Parent `TASK-OW2-POC-001` remains IN_PROGRESS.
+
+
+### User-directed candidate implementation progress — TASK-OW2-VIDEO-INGEST-001.i — 2026-12-19
+
+- **User objective:** consolidate the disparate video intake/acquisition, chunk planning, physical segmentation, metadata/event labeling, storage accounting, manifests and Drive backup into one PowerShell 5.1 orchestrator so remaining work can be measured.
+- **Disposition:** CANDIDATE_IMPLEMENTED; PURE_AND_CATALOG_CI_PASS; END_TO_END_NOT_RUN; PARENT_TASK_CLAIMED / OPEN.
+- **Isolation:** candidate branch candidate/ow2-single-ps1-video-ingestion; HEAD 9a37591722cff35adc27b34d0c1b197b9d2e531f. No PR, merge, or canonical pipeline/schema mutation.
+- **Artifact:** modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1; blob b92fa2f31253b52b6f9343b95652669ee4c74890. Candidate workflow .github/workflows/ow2-video-ingestion-ps1-candidate.yml; blob 77bd508f194827f08c3dfd343b294119a0c1f756.
+- **CI:** Windows PowerShell 5.1.26100.34029 on Windows Server 2025; Actions run 50476723737 / job 155749684392; exact tested commit 9a37591722cff35adc27b34d0c1b197b9d2e531f; 15 synthetic assertions PASS. Real catalog parser also passed: 112 unique IDs; 17 metadata VERIFIED; 95 STATUS_NOT_EXPLICIT; 50 with ISO 2026 upload dates; 23 date unknown/unparsed. Platform references: 102 www.youtube.com, 6 youtu.be, 4 OWReplays. All 112 authority states UNKNOWN; zero authorized media.
+- **Safety boundary:** CI did not access media bytes. Script denies YouTube/youtu.be/googlevideo direct media URLs, requires source-specific hashed evidence plus named human review/purpose/retention, and marks the authority result USER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED. No legal authority is inferred from a hash.
+- **Pipeline scope:** candidate has catalog intake, preflight, owner-export/local or owner-supplied direct-file acquisition, aria2c resume cache, ffprobe source PTS/time_base, virtual 5/10/20/40/80-second PTS plans, FFmpeg stream-copy physical segmentation, explicit source/event labels, 50 GB estimate/cap, append-only manifests and rclone copy/check. 20 seconds is an experimental default, not a selected optimum.
+- **Known gaps:** no FFmpeg physical media execution, no PyAV timestamp comparison, no Decord/DALI, no frame index, no independently verified chunk-end PTS, no semantic event inference/adjudication, no actual Drive remote/upload, no measured 50 GB workload, no retention deletion, no canonical P0-01 0.3.0 validator or F01-F11 closure. No source media acquired.
+- **Task reconciliation:** new child OW2-VIDEO-INGEST-001.i added and remains unchecked. Parent and .a–.h remain unchecked. This candidate does not close existing design/specification children or satisfy promotion gates.
+- **OW2-BLK-006:** ACTIVE; rights/media truth/training/production/live-use constraints unchanged.
+- **Next bounded action:** construct a synthetic-media end-to-end Windows PowerShell 5.1 harness using generated local fixture media and a disposable local rclone remote; verify chunk files, PTS metadata, labels, storage guard, append-only manifests, and copy/check. Do not use catalog media or a real Drive destination without source-specific authorization and explicit destination configuration.

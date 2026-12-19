@@ -789,3 +789,79 @@ Every candidate receives a stable ID and records:
 - **Measurement:** authoring/review latency, schema defects prevented, reason-enum drift, manifest-size delta, validator CPU, aggregation cost, rework, context savings, and process-quality delta NOT_MEASURED.
 - **Existing candidate PI-2026-12-16-OW2-010:** unchanged PROPOSED / NOT_ADOPTED / NOT_TESTED / NOT_PROMOTED.
 - **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted.
+
+
+### PROC-OW2-GOV-001 — Full governance read, durable process-memory update, two-claim target, complete footer
+
+- **Date / source:** 2026-12-18; explicit user direction; MOD-OW2 governance successor v1.2.
+- **Change:** Require a complete current module-governance read at every project turn; read the full shared process-memory register; append durable changes or record NO_NEW_MEMORY_CHANGE; target two new high-signal source-backed claims per turn (maximum two, with explicit NO_NEW_CLAIM for unsupported slots); emit the complete YAML footer every project response and verify the root footer after repository work.
+- **Evidence:** USER_DECISION + STATIC_GOVERNANCE_REVIEW. This is a process specification, not an observed efficiency gain.
+- **Status:** ADOPTED_AS_USER_DIRECTED_PROCESS_RULE; operational effectiveness NOT_MEASURED.
+- **Guardrails:** Does not alter one-bounded-task/stage discipline, claim ownership, source/adaptation/promotion gates, safety/rights constraints, or canonical pipeline change control.
+- **Measurements:** Governance read latency, process-memory maintenance effort, claim quality/rework, footer omissions, state inconsistencies, and total turn overhead NOT_MEASURED.
+- **Falsifier / review trigger:** Repeated claim-quality regression, increased missed task acceptance, inconsistent footer state, or a later explicit user revision requires review. Never lower the evidence bar to satisfy the two-claim target.
+
+
+
+### Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 7 continuation — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. P0-01 is a product-schema derivation using existing source/revision, immutable lineage, and evidence-gate controls. This single design turn does not demonstrate a reusable process-quality or efficiency improvement.
+- **Evidence:** P0-01 report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP4-P0-01-NORMATIVE-SCHEMA-VALIDATOR-2026-12-18.md; report blob 37648220babdeae63007ac3e17402d23acfab762.
+- **Measurements:** schema authoring/review time, validator implementation cost, manifest bytes, lineage lookup cost, defect detection, rework, throughput, and process-quality delta NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no new process candidate created or promoted. Existing PI-2026-12-16-OW2-010 remains unchanged.
+
+
+### Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The Stage 5 work is a task-specific adversarial crosswalk of existing schema and timestamp/annotation requirements. It does not demonstrate a reusable process-quality or efficiency improvement.
+- **Evidence:** Stage 5 crosswalk modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; report commit 468655d525df569729ac1e09ce78992f5cac6e5e.
+- **Measurements:** crosswalk time, defect detection, later validator defects prevented, review rework, throughput, and process-quality delta NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no candidate created or promoted. Existing process rules and PI entries remain unchanged.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. Stage 9 Step 6 defines a task-specific typed identity preimage and deterministic serialization profile. This single design turn does not demonstrate reusable process-quality or efficiency improvement.
+- **Evidence:** Formal Definitions Register amendment A5; Stage 9 Step 6 report; RFC 8949 §4.2.1 and RFC 8785.
+- **Potential reusable lesson:** Stable artifact identity should be derived from a closed typed projection and explicit serialization profile; mutable operational metadata remains outside the identity preimage. This is recorded in GK-016 as a design rule, not an adopted process optimization.
+- **Measurements:** Encoding CPU, serialized bytes, manifest growth, hash throughput, cross-language defect rate, rework, review latency and process-quality delta NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted. Existing PI-2026-12-16-OW2-010 remains unchanged.
+
+
+### PI-2026-12-18-OW2-011 — Use pinned Windows PowerShell 5.1 CI for offline PS1 test-first verification
+
+- **Category:** AGENT_METHOD; TEST_AUTOMATION; WINDOWS_COMPATIBILITY.
+- **Origin:** TASK-OW2-PS1-POC-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2.
+- **Problem:** The connected authoring environment does not provide an observed Windows PowerShell 5.1 runtime, so exact target-runtime RED/GREEN evidence cannot be produced locally.
+- **Method:** Add a path-filtered GitHub Actions workflow on windows-latest using `shell: powershell` (not `pwsh`); print `$PSVersionTable.PSVersion`; execute the exact dependency-free test script; fetch run/job logs and bind results to the exact commit SHA. Keep the test harness offline and do not use Actions to probe live endpoints or devices.
+- **Observed evidence:** Windows PowerShell 5.1.0.26100.34029 was reported by runner logs. Two expected RED runs (50430576634, 50430665210) failed specifically because the core module was absent. Core implementation was subsequently authored; GREEN remains pending at run 50430722786.
+- **Expected benefit:** Reproducible target-runtime verification without requiring the user to run local commands; earlier syntax/compatibility feedback and exact-commit evidence.
+- **Guardrails:** CI is not a substitute for the user's Windows endpoint acceptance. Do not claim live TLS, bridge, game, or device behavior from this workflow. Preserve raw logs and exact commit/test blobs.
+- **Evaluation:** Measure workflow queue time, run duration, repeatability, failure-localization time, local/user effort avoided, and RED-to-GREEN rework across multiple completed slices. Current baseline and process-efficiency delta NOT_MEASURED.
+- **Falsifier/review trigger:** Runner no longer supplies Windows PowerShell 5.1, the workflow silently executes pwsh, or results cannot be tied to the exact tested commit; then suspend or revise this method.
+- **Status:** PROPOSED / MODULE_LOCAL / NOT_ADOPTED_AS_GLOBAL_STANDARD / NOT_PROMOTED. GREEN NOT_YET_OBSERVED.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation sequence 4 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The Stage 9 Step 7 second pass identified schema/registry defects and improved the review record, but this single static review does not demonstrate a reusable process-quality or efficiency improvement.
+- **Evidence:** `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`; exact schema/registry/vector blobs cited therein.
+- **Measurements:** review minutes, defect detection rate, false-positive rate, downstream rework prevented, validator effort, and accepted knowledge bytes per review minute NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation sequence 4 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The Stage 9 Step 7 second pass identified schema/registry defects and improved the review record, but this single static review does not demonstrate a reusable process-quality or efficiency improvement.
+- **Evidence:** `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`; exact schema/registry/vector blobs cited therein.
+- **Measurements:** review minutes, defect detection rate, false-positive rate, downstream rework prevented, validator effort, and accepted knowledge bytes per review minute NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2 — single-file video-ingestion candidate process review
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The candidate reused the existing PowerShell 5.1 and synthetic-first test workflow. The actual catalog parsing step was added to CI and exposed catalog row/header inconsistency; the parser was revised to preserve raw fields, use header mapping only when the URL column aligns, and recover URLs/dates conservatively.
+- **Evidence:** candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890; workflow blob 77bd508f194827f08c3dfd343b294119a0c1f756; Actions run 50476723737 / job 155749684392; 15 synthetic assertions PASS; actual catalog 112 IDs parsed.
+- **Observed process value:** CI catches PowerShell runtime-specific behavior (hashtable duplicate-key mutation and reserved automatic variable Host) and the actual catalog integration catches malformed assumptions that fixture-only tests miss. These are task-local defect discoveries, not a measured process-quality delta.
+- **Measurements:** implementation time, rework time, review effort, defect-prevention rate, CI duration improvement, compute allocation and process-efficiency gain NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no process improvement promoted; 10% process-improvement budget remains a target, not a measured result.

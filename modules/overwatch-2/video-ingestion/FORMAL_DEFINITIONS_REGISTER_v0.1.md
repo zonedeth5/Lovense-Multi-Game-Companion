@@ -516,3 +516,244 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Rights/media acquisition:** Unchanged; no media acquired.
 - **Promotion gate:** Reproduce method details where feasible; test synthetic boundary/ordering/ownership cases; benchmark against fixed-window and serial/Decord/PyAV baselines on the same authorized corpus; preserve raw per-video results and uncertainty; adversarial review before canonical change.
 - **Change policy:** Additive only; previous definitions and amendments A1–A3 remain unchanged.
+
+
+## 14. Additive amendment A5 — canonical ID preimage grammar and deterministic serialization — 2026-12-18
+
+**Scope:** Stage 9 Step 6 of TASK-OW2-VIDEO-INGEST-001. This amendment defines a proposed content-addressed identity profile only. It does not implement IDs, select a storage/publication platform, change primary ownership, or close P0-04. Amendments A1–A4 and all earlier definitions remain unchanged.
+
+### DEF-ID-001 — Typed canonical ID preimage
+
+- **Type:** DEFINITION.
+- **Statement:** A typed canonical ID preimage is a closed, versioned projection of the identity-bearing fields for one record type. It excludes the record's own ID and non-identity operational metadata. The preimage is encoded under the OW2-CID-CBOR-1 profile and hashed with SHA-256.
+- **Envelope:** The preimage is one CBOR map containing exactly: domain = org.lovense.ow2.video-ingest.id; id_profile = OW2-CID-CBOR-1; entity_type = one closed entity-type value; schema_version = positive integer; identity = the entity-type-specific identity map.
+- **ID text grammar:** sha256: followed by exactly 64 lowercase hexadecimal characters. The full 256-bit digest is retained; truncation is prohibited.
+- **Formula:** ID = "sha256:" || lowercase_hex(SHA-256(CBOR_core_deterministic(preimage))).
+- **Status:** PROPOSED DESIGN DECISION; cross-language conformance NOT_TESTED.
+
+### DEF-ID-002 — Source reference identity is distinct from content identity
+
+- **Type:** DEFINITION.
+- **Statement:** A source_reference identity is derived from a source-platform-specific canonical artifact identity, not from arbitrary URL spelling, title, uploader display name, creator reputation, publication metadata, or media bytes. A media content digest, when authorized bytes exist, identifies exact bytes independently of the source reference.
+- **Examples:** A YouTube source identity uses the platform namespace plus canonical video ID. A replay-hosted page uses the host namespace plus canonical page identity. A replay code requires the replay platform and sufficient source context under a versioned adapter. Unsupported/ambiguous identity forms remain NOT_COMPUTED.
+- **Status:** PROPOSED.
+
+### DEF-ID-003 — Revision identity binds immutable parent and transform lineage
+
+- **Type:** DEFINITION.
+- **Statement:** Derived revision IDs include the exact parent revision IDs and all identity-bearing transform/profile inputs needed to reproduce the derived artifact. A parent revision change produces a new child revision ID. Child IDs never retroactively alter or replace parent identity.
+- **Entity projections:**
+  1. source_reference: platform, artifact_type, canonical_identity_profile, canonical_identity.
+  2. media_content: SHA-256 of exact authorized media bytes; source reference remains a separate link.
+  3. timestamp_map_revision: source_reference_id, media_content_sha256, stream_selector, decoder/toolchain fingerprint, presentation-order policy, normalized rational timebase, frame_table_digest, eligibility/quarantine policy version.
+  4. chunk_plan_revision: timestamp_map_revision_id, chunk algorithm ID/version, exact parameters, primary ownership policy, equal-PTS policy, and digest of the ordered planned ownership ranges.
+  5. chunk_ownership: chunk_plan_revision_id, segment identity, start_ordinal, end_ordinal_exclusive. Primary ownership is the half-open interval [start_ordinal, end_ordinal_exclusive); context reads are not included as ownership.
+  6. job: chunk_ownership_id, operation type, processor build fingerprint, configuration digest, and expected output schema version. The deterministic job key is stable across retries.
+  7. attempt: job_id, execution_id, and monotonically increasing attempt ordinal. Each retry is a distinct immutable attempt.
+  8. result_revision: attempt_id, output content digests, validator revision, and result state.
+  9. annotation_sidecar_revision: source_reference_id, timestamp_map_revision_id, annotation schema version, adjudication revision, and ordered/sorted evidence references under the declared sequence/set semantics.
+- **Status:** PROPOSED.
+
+### INV-ID-001 — Deterministic encoding and typed domain separation
+
+- **Type:** INVARIANT.
+- **Statement:** Identical typed identity projections under the same profile MUST produce identical preimage bytes and ID strings across conforming implementations. Distinct entity types MUST be domain-separated by the fixed domain and entity_type fields. An implementation must reject malformed or non-conforming encodings rather than silently normalize ambiguous structures.
+- **Status:** PROPOSED; acceptance requires cross-language golden vectors and adversarial parser tests.
+
+### INV-ID-002 — Unknown identity cannot be hashed into a fabricated ID
+
+- **Type:** INVARIANT.
+- **Statement:** If any required identity field is unknown, ambiguous, unavailable, or unsupported by its source-specific canonicalization profile, the ID state is NOT_COMPUTED. Do not encode unknown as null, empty string, zero, a placeholder, or an arbitrary default.
+- **Status:** PROPOSED.
+
+### INV-ID-003 — Operational telemetry is not stable artifact identity
+
+- **Type:** INVARIANT.
+- **Statement:** Created/ingest timestamps, run/cycle/turn, worker instance, host fingerprint, local path, cache location, queue wait, metrics, retry count, and display metadata are excluded from stable source/content/timestamp-map/chunk-plan identity unless a future entity-specific profile explicitly makes a field identity-bearing. Attempt identity alone includes execution_id and attempt ordinal.
+- **Status:** PROPOSED.
+
+### DEF-ID-004 — OW2-CID-CBOR-1 deterministic CBOR subset
+
+- **Type:** DEFINITION.
+- **Decision:** Select RFC 8949 Section 4.2.1 Core Deterministic Encoding Requirements as the serialization basis, not RFC 8949 Section 4.2.3 length-first ordering. The profile is a deliberately restricted subset:
+  - CBOR maps use text-string keys only; duplicate keys are invalid.
+  - Map keys are ordered by bytewise lexicographic order of their deterministic encoded key bytes.
+  - Definite-length arrays, maps, byte strings and text strings only.
+  - Preferred shortest integer and length encodings.
+  - Identity integers are signed 64-bit values; rational values are two integers [numerator, denominator], with denominator > 0 and gcd(|numerator|, denominator) = 1.
+  - Allowed values are maps, arrays, byte strings, valid UTF-8 text restricted to ASCII for identity strings, and signed 64-bit integers.
+  - Floats, NaN, infinities, null, undefined, CBOR tags, indefinite-length items, duplicate map keys, mixed-type map keys, and integers outside the declared range are rejected.
+  - Sequence arrays preserve order. Set-like arrays are sorted by deterministic encoded item bytes and duplicate items are rejected.
+  - All required identity fields must be present. No implicit defaults or null substitutions are permitted.
+- **Status:** PROPOSED DESIGN DECISION; library interoperability NOT_TESTED.
+
+### DEF-ID-005 — Canonical ID preimage and exclusion rules
+
+- **Type:** DEFINITION.
+- **Statement:** The canonical preimage is the identity projection, not the full operational record. The record_id field is never included in its own preimage. Source titles, descriptions, uploader/creator display names, view counts, retrieval time, local path, host/run/worker identifiers, resource measurements and mutable annotations are excluded from source_reference identity. Metadata snapshots and annotation sidecars receive separate revision identities when their own identity profile is defined.
+- **Status:** PROPOSED.
+
+### Variable registry amendment
+
+| ID | Symbol / field | Domain | Unit / interpretation | Status |
+|---|---|---|---|---|
+| VAR-ID-001 | id_profile | closed enum | OW2-CID-CBOR-1 | PROPOSED |
+| VAR-ID-002 | canonical_preimage_bytes | byte string | RFC 8949 §4.2.1 deterministic CBOR bytes | PROPOSED |
+| VAR-ID-003 | preimage_sha256 | 32-byte digest | SHA-256 of canonical preimage bytes | PROPOSED |
+| VAR-ID-004 | canonical_source_identity | source-profile-specific map/byte string | Canonical identity independent of URL spelling and descriptive metadata | PROPOSED |
+| VAR-ID-005 | frame_table_digest | 32-byte digest | Digest of ordered timestamp-map frame-table content | PROPOSED |
+| VAR-ID-006 | chunk_plan_digest | 32-byte digest | Digest of ordered chunk ownership plan ranges | PROPOSED |
+| VAR-ID-007 | execution_id | opaque ASCII identifier | Stable within one execution; distinguishes immutable attempts | PROPOSED |
+
+### Reference vector — design fixture only
+
+- Logical identity envelope: domain org.lovense.ow2.video-ingest.id; entity_type source_reference; id_profile OW2-CID-CBOR-1; schema_version 1; identity = {platform: youtube, artifact_type: YOUTUBE_VIDEO, canonical_id: dQw4w9WgXcQ}.
+- Deterministic CBOR bytes (hex): a566646f6d61696e781f6f72672e6c6f76656e73652e6f77322e766964656f2d696e676573742e6964686964656e74697479a368706c6174666f726d67796f75747562656c63616e6f6e6963616c5f69646b64517734773957675863516d61727469666163745f747970656d594f55545542455f564944454f6a69645f70726f66696c65694f57322d4349442d316b656e746974795f7479706570736f757263655f7265666572656e63656e736368656d615f76657273696f6e01
+- Byte length: 187.
+- SHA-256: b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c.
+- Resulting ID text: sha256:b44f0161e99c24bb57b7fa5952c2f1de120a8aed57aedd29ca9b1c8ca845f07c.
+- This vector was produced by one local reference-encoding calculation. It is not a cross-language conformance result, test-suite result, or implementation certification.
+
+### Amendment status
+
+- **Serialization decision:** RFC 8949 §4.2.1 core deterministic CBOR subset selected at design level.
+- **Alternative rejected for this profile:** RFC 8785 JCS. JCS requires JSON numbers to fit IEEE-754 binary64 or be represented as strings; exact PTS/ordinal integer representation would require additional string conventions. JCS also preserves Unicode strings as-is. CBOR is selected for native bounded integer/byte-string representation, not a claim of faster runtime.
+- **Canonical preimage grammar:** DRAFTED.
+- **Cross-language golden vectors:** NOT_RUN.
+- **Duplicate-key/malformed-input rejection tests:** NOT_RUN.
+- **Library/version selection:** NOT_SELECTED.
+- **Production IDs emitted under this profile:** NONE.
+- **P0-04 platform durability:** unchanged and separate.
+- **Canonical pipeline implementation/configuration:** unchanged.
+- **Change policy:** Additive only; all prior definitions and amendments preserved.
+
+
+## 15. Additive amendment A6 — P0-01 normative schema and validator contract draft — 2026-12-18
+
+**Scope:** TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7. This amendment records a draft machine-readable schema and semantic-validator contract. It does not make the candidate schema canonical, implement a validator, certify cross-language IDs, select a publication platform, or change media/rights gates. Amendments A1–A5 remain unchanged.
+
+### DEF-SCHEMA-001 — Candidate manifest schema profile
+
+- **Type:** DEFINITION.
+- **Statement:** Candidate schema profile `org.lovense.ow2.video-ingest / 0.2.0` is represented by `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json`.
+- **Record types:** SourceReference, TimestampMapRevision, ChunkPlanRevision, ChunkOwnership, Job, Attempt, ValidationResult, PublicationRevision, AnnotationSidecarRevision.
+- **Structural mechanism:** JSON Schema draft 2020-12; closed top-level record fields; shared record envelope; explicit typed measurement VALUE/UNAVAILABLE union; rational pair definition; ID string or explicit NOT_COMPUTED state.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+
+### DEF-VALIDATOR-001 — Deterministic semantic validator
+
+- **Type:** DEFINITION.
+- **Statement:** The validator is a pure, side-effect-free, version-pinned function over immutable records. It never repairs input, performs network/media access, silently normalizes ambiguity, or emits derived IDs. It returns a ValidationResult with deterministic diagnostics.
+- **Phase order:** envelope/schema; identity/lineage; timestamp map; chunk ownership; measurements; annotation sidecar; jobs/attempts; publication; completeness.
+- **Diagnostic order:** phase order, source-record input order, JSON Pointer path bytewise lexicographic order, then stable error code.
+- **Diagnostic minimum:** code, path, expected constraint, redacted observed type/class, and implicated revision ID when available.
+- **Status:** DRAFT CONTRACT / NOT IMPLEMENTED / NOT TESTED.
+
+### INV-VALIDATOR-001 — No silent repair or evidence promotion
+
+- **Type:** INVARIANT.
+- **Statement:** Invalid, unknown, ambiguous, incomplete, or unavailable inputs remain explicit. The validator MUST reject or return a typed deferred/undefined disposition; it MUST NOT repair timestamps, synthesize IDs, convert unavailable metrics to zero, infer missing ownership, promote ambiguous labels, or make unverified publication visible.
+- **Status:** PROPOSED; requires adversarial executable tests.
+
+### INV-VALIDATOR-002 — Structural and semantic validation are separate
+
+- **Type:** INVARIANT.
+- **Statement:** JSON Schema validation checks record shape and local constraints only. Cross-record lineage, uniqueness, equal-PTS grouping, ordinal union, attempt immutability, metric dependency propagation, and publication visibility require semantic validation.
+- **Status:** PROPOSED.
+
+### VAR-SCHEMA-001 — Schema and vector versions
+
+| Variable | Value | Status |
+|---|---|---|
+| candidate schema | 0.2.0 | DRAFT |
+| JSON Schema dialect | 2020-12 | SELECTED FOR DRAFT |
+| vector set | OW2-P0-01-CONFORMANCE-0.2.0 | SPECIFIED |
+| vector count | 36 | MACHINE_READABLE_DESCRIPTORS |
+| validator implementation | NOT_RUN | NOT_IMPLEMENTED |
+| schema-engine validation | NOT_RUN | NOT_TESTED |
+| executable fixture payloads/generators | NOT_CREATED | OPEN |
+| cross-language CBOR conformance | NOT_RUN | OPEN |
+| P0-04 publication durability | NOT_SELECTED | SEPARATE OPEN DEPENDENCY |
+
+### References and acceptance boundary
+
+- Schema draft blob: `e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5`.
+- Conformance vector blob: `8e31a4d38de6ea2148ccb36bb2b404239c2123d3`.
+- Stage 9 Step 7 report blob: `83658025f952526a245f1b59b95e0c6c02169417`.
+- The 36 descriptors map P01-01..P01-36. They are not executed tests or complete fixture payloads.
+- JSON Schema format assertion, frame-state conditional rules, rational gcd reduction, cross-record uniqueness/coverage, source-specific canonicalization, immutable attempt/result lineage, and publication commit semantics remain semantic-validator requirements.
+- OW2-CID-CBOR-1 IDs remain NOT_COMPUTED pending cross-language golden vectors and malformed-input conformance.
+- OW2-BLK-006 remains ACTIVE; no media acquisition, annotation truth, training, empirical transfer, production or live use is authorized by this draft.
+
+
+## 16. Additive amendment A7 — parallel P0-01 schema candidate reconciliation — 2026-12-18
+
+- **Scope:** Static comparison of two independently authored P0-01 schema/vector candidates on `community-development`; neither is canonical.
+- **Candidate A:** `OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json` blob `e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5`; vectors blob `8e31a4d38de6ea2148ccb36bb2b404239c2123d3`; Stage 9 Step 7 report blob `83658025f952526a245f1b59b95e0c6c02169417`.
+- **Candidate B:** `OW2-VIDEO-INGEST-SCHEMA-v0.2.json` blob `bda214f60636f81d4b7c193ab1007d55677ace4a`; vectors blob `ef80f5755bb782d716e8b20739570acdcbebbf64`; report blob `51b32e7d4d046c399b674990a5dafcd4ee017b6f`.
+- **Reconciliation report:** `modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION-2026-12-18.md`; blob `e953d18a499a5a98e0a4de2fdee8a57d9a68741c`.
+- **Definition:** Both candidates preserve P01-01..P01-36 exactly once and remain DRAFT / NOT_CANONICAL / NOT_TESTED. Candidate A has nine record types and richer ACCEPT_AS_UNDEFINED / ACCEPT_AS_ORDER_UNRESOLVED / DEFER_PUBLICATION dispositions. Candidate B has eleven record types, typed parent references, reason-coded NOT_COMPUTED identity, and a separate frame-row schema.
+- **Adversarial findings:** Candidate A still needs required parent refs/creation time, typed parent refs, MediaObjectRevision and WorkerObservation, Job idempotency key, frame-state conditionals, DTS/packet/keyframe fields, nested-object closure, estimated-metric conditionals, complete annotation clock/evidence/adjudication fields, split P01-26 subcases, and an independent expected-frame oracle. Candidate B still needs a unified version convention, typed unavailable intervals, a versioned metric registry, schema conditionals, authority null semantics, and pinned frame-row validation.
+- **Decision:** Preserve both candidates; do not overwrite or promote either. A successor must merge their strengths, address the listed gaps, retain all original vector IDs, and remain design-only until schema-engine/semantic-validator conformance is executed.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. No tests, schema engine, compile, CI, benchmark, media, playback, annotation, training or external literature.
+- **Status:** PARALLEL_DRAFTS_PRESERVED; CANONICAL_SELECTION_DEFERRED; P0-04 OPEN; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Falsifier/review trigger:** A successor schema that still omits a Step 4 record/field or accepts one of the 36 prohibited cases requires further amendment. Independent validators disagreeing on a vector blocks promotion.
+
+
+## 17. Additive amendment A8 — P0-01 reconciled successor schema 0.3.0 — 2026-12-18
+
+**Scope:** Static reconciliation of the preserved Candidate A and Candidate B schema/vector packets. Neither source candidate is changed or promoted. The successor remains DRAFT / NOT_CANONICAL / NOT_TESTED.
+
+### DEF-SCHEMA-002 — Reconciled successor manifest profile
+- **Statement:** The successor structural profile is `org.lovense.ow2.video-ingest / 0.3.0`, represented by `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json`.
+- **Version convention:** semantic string `0.3.0`; Candidate B's integer `2` remains confined to its preserved input.
+- **Record types:** SourceReference, MediaObjectRevision, TimestampMapRevision, ChunkPlanRevision, ChunkOwnership, Job, Attempt, WorkerObservation, ValidationResult, PublicationRevision, AnnotationSidecarRevision.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+
+### DEF-SCHEMA-003 — Versioned typed metric registry
+- **Statement:** Worker metric names are closed by `OW2-VIDEO-METRIC-REGISTRY-v1.0.0`, represented by `OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json`.
+- **Coverage:** 25 metric names, units, value kinds, domains, definitions, origin classes, unavailable-reason vocabulary and derived dependency declarations.
+- **Missingness:** VALUE(0) is a measured/derived zero; UNAVAILABLE carries a closed reason. ZERO_DENOMINATOR and DEPENDENCY_UNAVAILABLE remain explicit; no epsilon substitution.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_TESTED.
+
+### INV-SCHEMA-003 — Typed parent and identity lineage
+- Parent references are typed by relation, record type and identity state; exact immutable resolution and type/relation compatibility remain semantic checks.
+- SourceReference is the only root record with zero parents. Other record types require at least one parent.
+- NOT_COMPUTED identity requires a reason code. Computed OW2-CID-CBOR-1 IDs remain gated on cross-language conformance.
+
+### INV-SCHEMA-004 — Frame, metric and annotation conditional state
+- Frame rows distinguish decoder output index, packet index, DTS, PTS, keyframe, presentation segment, equal-PTS group, eligibility, eligible ordinal and quarantine reason. Structural conditionals enforce ELIGIBLE/QUARANTINED combinations; ordering, uniqueness, contiguous ordinals and equal-PTS integrity remain semantic.
+- ESTIMATED metrics require estimator revision and typed uncertainty; non-estimated metrics reject estimate-only fields.
+- Annotation nominal/uncertainty intervals use PRESENT/UNAVAILABLE unions. OBSERVED and INFERRED labels have separate evidence/method requirements; ambiguous/missing/undefined/unresolved states retain abstention reasons.
+- P01-26 is retained with two independent subcases: unknown schema version and duplicate serialized map key.
+
+### INV-SCHEMA-005 — Independent decoder oracle
+P01-01 and P01-02 now specify independent expected frame count, presentation PTS sequence and (for B-frame ordering) packet-index sequence. These are fixture specifications, not generated media or decoder test results. Color range, pixel format, crop and rotation remain separate comparison dimensions.
+
+### References and status
+- Candidate A schema/vector/report and Candidate B schema/vector/report remain preserved; see amendment A7.
+- Successor schema blob: `7cd561692356e630d0e6c8ac2abfa0049124a735`.
+- Metric registry blob: `36ace79207674f2161db775785b70068cc798e14`.
+- Successor vector packet blob: `f228eced3680887ca715f88234c5d8697ce1f9d2`.
+- Successor report: `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-SUCCESSOR-SCHEMA-0.3.0-2026-12-18.md`.
+- Exact GitHub fetchback and JSON syntax parse: PASS for schema (`7cd561692356e630d0e6c8ac2abfa0049124a735`), metric registry (`36ace79207674f2161db775785b70068cc798e14`), and vectors (`f228eced3680887ca715f88234c5d8697ce1f9d2`). JSON Schema engine, semantic validator, executable fixtures and 36 vectors: NOT_RUN.
+- P0-04 remains OPEN; OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED.
+- No media bytes, playback, annotation, training, benchmark, compile, CI, production or live activity.
+- Evidence: STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION.
+- **Falsifier/review trigger:** Any Draft 2020-12 engine rejection, missing/duplicate P01 identifier, schema/registry disagreement, unrepresented Step 4 invariant, or disagreement between independent validators requires another versioned amendment.
+
+
+## 18. Additive amendment A9 — Stage 9 Step 7 second adversarial review of schema 0.3.0 — 2026-12-19
+
+**Scope:** Static review of the reconciled P0-01 schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors. No schema, registry or vector artifact was changed or promoted.
+
+### Review status
+
+- **Schema dialect:** Draft 2020-12 declared; 11 closed record branches. `prefixItems` and `unevaluatedProperties` are appropriate Draft 2020-12 constructs. Engine/metaschema validation NOT_RUN.
+- **Cross-artifact integrity:** 25 metric names and unavailable reasons match exactly; metric-registry revision matches; all 36 P01 IDs are unique; P01-26a/b are distinct subcases; P01-01/P01-02 have independent oracle specifications.
+- **Findings:** F01 default `format` is annotation, not guaranteed assertion; F02 signed-int64 numeric bounds are outside exact int64 limits; F03 four derived-metric dependency symbols lack typed definitions; F04 authority status and allowed operations are not coupled; F05 uncertainty kinds are incomplete; F06 frame quarantine reason can contradict PTS state; F07 frame-row schema resource ID is not declared by the reviewed resource; F08 TimestampMapRevision can omit its decoded media-object reference; F09 publication state is not coupled to marker/durability fields; F10 semantic-validator rules need explicit contracts and stable codes; F11 MISSING/UNDEFINED annotation evidence minima require semantic clarification.
+- **Report:** `research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`; report blob `af9300b7c7b98794e805106f08540d8883579573`.
+- **Disposition:** DRAFT_0.3.0_REMEDIATION_REQUIRED; NOT_CANONICAL; JSON_SCHEMA_ENGINE_NOT_RUN; SEMANTIC_VALIDATOR_NOT_IMPLEMENTED; VECTORS_NOT_EXECUTED. P0-01 is not closed.
+- **Claims:** OW2-KNOW-049 (EXTERNAL + DERIVATION) and OW2-KNOW-050 (OBSERVATION + DERIVATION); both unpromoted. Proposed adaptations ADAPT-OW2-048/049.
+- **Safety:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, production or live operation.
+- **Falsifier/review trigger:** A pinned Draft 2020-12 engine/metaschema run, exact semantic validator, executable vectors, or a new versioned schema that resolves the listed findings requires a fresh exact-revision review.

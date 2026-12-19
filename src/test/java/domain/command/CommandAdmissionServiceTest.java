@@ -128,10 +128,13 @@ public final class CommandAdmissionServiceTest {
         var intent = intent("stop-replay", CommandAdmissionQueue.Kind.FUNCTION_STOP, "toy-A");
         var grant = grant(intent, "grant-replay", clock);
         var validator = grantValidator(clock);
+        Supplier<StopTargetValidator.DiscoverySnapshot> snapshot =
+                () -> new StopTargetValidator.DiscoverySnapshot(
+                        "snapshot-1", 3L, now, List.of("toy-A"), 11L);
         var first = new CommandAdmissionService(new StopTargetValidator(Duration.ofSeconds(5), clock::get),
-                validator, () -> snapshot(now, "toy-A"), () -> 11L);
+                validator, snapshot, () -> 11L);
         var second = new CommandAdmissionService(new StopTargetValidator(Duration.ofSeconds(5), clock::get),
-                validator, () -> snapshot(now, "toy-A"), () -> 11L);
+                validator, snapshot, () -> 11L);
         check(first.submit(intent, grant).accepted(), "first admission consumes and accepts grant");
         var replay = second.submit(intent, grant);
         check(!replay.accepted(), "second service cannot replay consumed grant");

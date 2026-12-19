@@ -58,9 +58,9 @@ All manual and scheduled loops use a generic queue-driven process. Each run clai
 
 ## Development
 
-The community contribution branch is community-development. Please target pull requests to that branch unless a maintainer specifies otherwise.
+The default and integration branch is `main`. Work in `community-development` and target pull requests to `main` unless a maintainer specifies otherwise.
 
-No runtime, build system, or test command is defined yet for the companion application. The diagnostics POC is a separate utility and does not establish application or device-integration readiness.
+No runtime, build system, or test command is defined yet for the companion application. Do not infer that a feature is implemented merely because it appears in design documentation. The diagnostics POC is a separate utility and does not establish application or device-integration readiness.
 
 ## License and trademarks
 

@@ -95,6 +95,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [ ] OW2-VIDEO-INGEST-001.f Define cross-loop aggregation, disagreement retention, event identity, deduplication, and human adjudication without treating model agreement as ground truth.
   - [ ] OW2-VIDEO-INGEST-001.g Build deterministic offline synthetic acceptance and resource/quality evaluation; record exact revisions, raw results, rights/policy gates, and no-regression evidence before any fork candidate can enter promotion review.
   - [ ] OW2-VIDEO-INGEST-001.h Apply immutable change-control charter: isolate candidate in fork/branch, certify evidence through prior-turn ledgers, pin registered loop electorate/quorum, require strict majority before reviewed merge, and preserve rejected candidates.
+  - [ ] OW2-VIDEO-INGEST-001.i Build and validate a single-file PowerShell 5.1 orchestration candidate for authorized intake, resumable direct-file acquisition, PTS/timebase chunk planning, FFmpeg physical chunking, source/event labels, 50 GB storage guard, append-only manifests, and verified Google Drive backup. Candidate code and pure/catalog CI are not sufficient: require synthetic-media end-to-end execution, local rclone backup/check, frame-boundary validation, and source-rights gates before acceptance or promotion.
 
 ### H. Independent gameplay telemetry research (separate from video ingestion)
 
@@ -1923,3 +1924,224 @@ Pair-level acceptance is conjunctive:
 - **Parent/child integrity:** PASS; 0 orphan dotted children.
 - **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
 - **Corrected result:** PASS_WITH_OPEN_WORK. Static structural audit only; no acceptance or empirical status changed.
+
+
+## Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1 — Stage 9 Step 5 adversarial crosswalk
+
+- [x] Completed static adversarial crosswalk of Stage 8 P0/P1 findings against Stage 9 Step 4 P0-01 requirements. Report: research/OW2-VIDEO-INGEST-STAGE9-STEP5-ADVERSARIAL-CROSSWALK-2026-12-18.md; blob 39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f.
+- [x] Appended two derived knowledge claims OW2-KNOW-041 and OW2-KNOW-042; knowledge ledger blob d062f080c083bd8f1fb1fc51d16edc7d6d63a732.
+- [x] Appended shared process memory GK-015; blob c8aba16a6d7df6a696fcc8570f11f5d168a7f192.
+- [x] Appended Stage 5 architecture audit; blob 5e6257af02c3bf0dc531033ad4b97d26b5f9ff8c. Process-improvement screen: NO_NEW_PROCESS_ADAPTATION.
+- **Crosswalk:** P0-01 partially addressed at design level; P0-02/P0-03 semantics specified but untested; P0-04 open. P1-01/03/04/05/07/08/09 open; P1-02/06 partial. P2-01/04/05 partial; P2-02/03 open. No P0 technically closed.
+- **Evidence boundary:** BUILD-006K remains user-reported CFR synthetic smoke-test evidence only. VFR/B-frame/PTS pathology/ordinal ownership, independent oracle, quota, publication durability, 50 GB capacity, and annotation truth NOT_TESTED.
+- **Safety/change control:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, code, schema implementation, tests, compile, CI, benchmark, platform probe, fork, vote, merge, or canonical pipeline change. All OW2-VIDEO-INGEST-001.a–.h acceptance rows remain unchecked.
+- **Next:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — Stage 9 Step 6 canonical ID preimage grammar and deterministic serialization decision only.
+
+## CHK-AUDIT-2026-12-18-OW2-CYCLE189-STAGE9-STEP5 — Recursive checklist audit (second-to-last repository action)
+
+- **Scope:** Active structural checkbox region from Tier 1 through the line before Per-item record; historical execution/audit narratives excluded.
+- **Method:** Parse checkbox rows, capture uppercase/lowercase alphanumeric dotted IDs, strip terminal punctuation only, then check uniqueness, dotted-child parent existence, and checked-parent/open-descendant consistency.
+- **Source blob before append:** 9a794b3dd540aed772ab70be42de6ff7ec5ecfd7.
+- **Counts:** 87 structural rows; 24 checked; 63 open.
+- **Stable-ID integrity:** PASS; 0 duplicate IDs.
+- **Parent/child integrity:** PASS; 0 orphan dotted children.
+- **Checked-parent integrity:** PASS; 0 checked parents with open descendants.
+- **Task reconciliation:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED/OPEN; all eight child acceptance rows remain unchecked. Stage 5 is a documentary crosswalk and does not satisfy implementation, schema validation, tests, rights, platform, benchmark, or live acceptance.
+- **Result:** PASS_WITH_OPEN_WORK; STRUCTURAL_ONLY. No existing checkbox or acceptance state changed.
+- **Mutation:** Append-only execution and audit records; prior history preserved.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 2
+
+- [ ] OW2-GT-001 remains OPEN. Stage 2 literature intake completed; acceptance is not complete.
+- Full-text report: research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md; commit 403a8a0ee59231214e843cca84bfaff0f8b5d8aa; fetchback pending final verification.
+- Sources: OW2-SRC-097 Gameplay Highlights Generation (arXiv:2505.07721v1); OW2-SRC-098 Boundary-Centric Active Learning (arXiv:2604.15173v1). Both full texts inspected; peer-reviewed venue/DOI not verified.
+- Claims: OW2-KNOW-043 and OW2-KNOW-044 appended; source-reported EXTERNAL, not replicated, unpromoted.
+- Adaptations: ADAPT-OW2-037 one-second game-conditioned classifier baseline; ADAPT-OW2-038 warm-start boundary-focused human-review scheduler. Both proposed only.
+- Architecture audit: ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE2 appended; no runtime hop or measured overhead.
+- Evidence limits: No media bytes, annotation, model training, Colab, tests, real-corpus backtest, live game/provider, bridge/device or actuation. OW2-BLK-006 ACTIVE.
+- Next: Stage 3 mathematical decomposition of event proposal + boundary-review selection variables and annotation-budget objective; no implementation or media access.
+
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+## Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1 — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 3
+
+- [ ] OW2-GT-001 remains OPEN; Stage 3 mathematical decomposition completed, acceptance incomplete.
+- **Research note:** modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md; blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f.
+- **Source:** OW2-SRC-099, Xia et al., CVPR 2024 TSP-Net; official CVF full text inspected; peer-reviewed conference publication.
+- **Claims:** OW2-KNOW-045/046; EXTERNAL, unreplicated, unpromoted.
+- **Adaptations:** ADAPT-OW2-039/040; proposed only.
+- **Mathematics:** candidate proposal tuple; independent onset/offset uncertainty intervals; entropy/margin/disagreement and transparent hero/role stratification; budgeted review utility; warm-start comparison against random/equidistant policy at matched reviewer-minute budgets.
+- **Important constraint:** point annotations are not interval endpoints; IoU overlap alone cannot establish shared event identity. No numeric acceptance thresholds selected without pilot evidence.
+- **Architecture:** downstream label layer only; no duplicate decode/chunk pipeline, new runtime hop, or measured overhead.
+- **Verification:** full-text and static derivation PASS; tests/simulation NOT_RUN; media NONE; Colab 0 credits spent; training/backtest/live NOT_RUN; OW2-BLK-006 ACTIVE.
+- **Next:** Stage 4 technical verification — design deterministic synthetic conformance cases for typed point semantics, boundary uncertainty, overlapping event identities and annotation-budget ranking; no real media or live game.
+
+
+### CHK-AUDIT-2026-12-18-OW2-RUN7-G190-M189-T1-STAGE9-STEP6-001 — recursive checklist audit and Stage 9 Step 6 execution record
+
+- **Pre-audit branch HEAD:** 044f381def153fa77cb98407ecfd63416b413d55.
+- **Checklist opening blob:** e635a887c806afa0e387523902990bb933e1cea1.
+- **Structural region:** lines 7–125; Tier 1 through Tier 3, ending before Per-item record.
+- **Checkbox rows:** 87; checked 24; open 63.
+- **Duplicate stable IDs:** 0.
+- **Orphan dotted-child IDs:** 0.
+- **Checked parents with open descendants:** 0.
+- **Structural result:** PASS_WITH_OPEN_WORK; open work remains open.
+- **Scope:** Stage 9 Step 6 design decision only. No checklist item was marked complete by this audit; OW2-VIDEO-INGEST-001.a–.h remain unchecked.
+- **Execution artifacts:** report blob 9d0e6d72fbe501c6590beec87574df5a3f2cab84; formal definitions A5 blob 214290720bdaefd62dd84892f29a74ce22887625; source register blob a73cf08698976b5a8ef6511037f012369e46e3a4; knowledge ledger blob 82a6cdb3dc0c152149fbbabedaa153b083c81ebf; adaptation ledger blob 01db4ad3ef669efb5df58c17a782cfef3a25ac71; Shared Agent Knowledge blob 84980e119f32dbf21c7a3314ad9f0129b93d7aab; process ledger blob c4dfa443cb89732b2e718f63de4bd28cd41d7f38; architecture audit blob 9fc149c0fb12451ad68f5619bcb01d9a2728789d; pointer registry blob c08ae9ea792861cbd2b90f6ff90784b554fc8264; queue blob 2b3abd6777014a7957c56a75584b8c847cb17d86; handoff blob 92750f548ba26abc968a36d96a9e350415a611c3; sign-in/sign-out register blob 7560de762e96ad6e2cd32a9baf52046ef20b1a56.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + EXTERNAL full-text research + DERIVATION. Encoder, cross-language tests, malformed-input tests, compile, CI, benchmark, media playback, annotation, acquisition, training and live operations NOT_RUN.
+- **Next bounded objective:** inspect authoritative Stage 9 roadmap/task queue to identify the exact next step; do not infer or assign it from the step number alone.
+
+
+### CHK-AUDIT-2026-12-18-OW2-RUN7-G190-M189-STAGE9-RECONCILE-001 — recursive checklist audit and Stage 9 next-step reconciliation
+
+- **Pre-audit branch HEAD:** d95ec1ecf6632501acc823b2c95b4a4bcad01802.
+- **Checklist opening blob:** 3e84f9101e52e96e3c6a0ab905a29d1e98aca168.
+- **Structural region:** lines 7–125; per-item history below the structural checklist excluded from the structural count.
+- **Checkbox rows:** 87; checked 24; open 63.
+- **Stable IDs parsed:** 87; unique 87; duplicate IDs 0.
+- **Dotted child IDs:** 37; orphan dotted children 0.
+- **Checked parents with open descendants:** 0.
+- **Structural result:** PASS_WITH_OPEN_WORK; structural only. Existing acceptance work remains open.
+- **Task reconciliation:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN; OW2-VIDEO-INGEST-001.a–.h remain unchecked. Stage 9 Step 7 is selected as the next bounded specification task, not marked complete by this audit.
+- **Evidence boundary:** Static repository audit only. No implementation, tests, compile, CI, benchmark, media, annotation, training, platform probe, or live activity.
+- **Next:** Stage 9 Step 7 P0-01 concrete normative schema, semantic-validator contract, and machine-readable conformance-vector specification only; keep hash-derived IDs NOT_COMPUTED until cross-language CBOR conformance and keep P0-04 platform durability separate.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn UNKNOWN — TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4
+
+- [ ] OW2-GT-001 remains OPEN; Stage 4 synthetic conformance specification drafted; no parent acceptance closure.
+- **Artifact:** research/OW2-GAMEPLAY-TELEMETRY-STAGE4-SYNTHETIC-LABEL-CHUNK-CONFORMANCE-2026-12-18.md; blob c2fc63ba5de184d5ce1a1ec0554be256413b334a.
+- **Repository variables:** 2026 upload filter; creator/video/match group; patch/map/mode/rank/composition; role/hero; Moira/Kiriko healer sampling priority; event taxonomy; six timing anchors; proposal signals; onset/offset uncertainty; PTS/timebase/frame ordinal/chunk lineage.
+- **Coverage:** 22 synthetic vectors specified for point/interval semantics, boundary uncertainty, overlap identity, cross-chunk continuity, PTS pathology, event density, role/hero sampling, source filtering/leakage, model-signal separation, cold-start and matched-budget review, and duration sweep.
+- **Evidence:** DESIGN + DERIVATION + STATIC_REPOSITORY_REVIEW. No tests, simulation execution, compile, CI, benchmark, media, annotation, training, Colab, real backtest or live activity.
+- **Ownership:** no change to ingestion-owned chunk creation/ownership; telemetry only consumes immutable references and evaluates candidate completeness.
+- **Status:** SPECIFICATION_COMPLETE_WITH_LIMITS; EXECUTABLE_FIXTURES_NOT_CREATED; NOT_EXECUTED; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Next:** convert the 22 vectors into deterministic executable synthetic fixtures against existing immutable source/frame/chunk-reference interfaces; no second chunker and no real media.
+
+
+### CHK-AUDIT-2026-12-18-OW2-RUN7-G190-M189-STAGE4-GT-001 — recursive checklist audit
+
+- **Pre-audit branch HEAD:** 681d13a1d8d16c50cb8708ff647b03058762c7d0.
+- **Checklist opening blob:** f2aaf280f327373d238555b5b007c0402eb16db2.
+- **Structural region:** lines 7–125; execution history and appended Stage 4 record excluded from structural checkbox counts.
+- **Checkbox rows:** 87; checked 24; open 63.
+- **Stable IDs parsed:** 87; unique 87; duplicate IDs 0.
+- **Dotted child IDs:** 37; orphan dotted children 0.
+- **Checked parents with open descendants:** 0.
+- **OW2-GT-001:** remains unchecked/open; Stage 4 design specification does not satisfy executable synthetic fixture or full task acceptance.
+- **OW2-VIDEO-INGEST-001.a–.h:** remain unchecked/open; no ingestion acceptance item changed.
+- **Structure/pointer check:** PASS_WITH_OPEN_WORK; no duplicate or orphan checklist IDs found. Report, queue, handoff and architecture-audit paths resolve to exact current branch files.
+- **Evidence boundary:** static recursive audit only. No tests, compile, CI, benchmark, media, annotation, training or live activity.
+- **Result:** PASS_WITH_OPEN_WORK; structural only. No acceptance checkbox was changed by this audit.
+- **Next bounded action:** convert the 22 Stage 4 specification vectors into deterministic executable synthetic fixtures against existing immutable source/frame/chunk-reference interfaces; no second chunker or real media.
+
+
+### CHK-AUDIT-2026-12-18-OW2-P0-01-PARALLEL-CANDIDATE-001 — recursive checklist audit
+
+- **Scope:** Record the parallel P0-01 candidate reconciliation only. No acceptance checkbox was changed; TASK-OW2-VIDEO-INGEST-001.a–.h remain unchecked/open.
+- **Artifacts:** parallel candidate reconciliation report blob e953d18a499a5a98e0a4de2fdee8a57d9a68741c; formal definitions A7 blob c6596c8f8850241b1820a28e67dc6efe74372733; queue blob 5e8ab34bf5d10290398f64300c64db0920a72256; handoff blob 19af7bd2eb45c9b32b7f924762db8f65643d7198; architecture audit blob 697b8a7d2c0b58f2c768d6aaa90ef664464d65ac.
+- **Audit method:** recursive static scan of checklist checkbox rows and stable task/checklist IDs; no checklist content was executed.
+- **Evidence boundary:** static repository review only. Tests, schema engine, compile, CI, benchmark, media, playback, annotation, training and live activity NOT_RUN.
+- **Result:** pending exact fetchback and structural count calculation.
+- **Next bounded action:** create a versioned successor schema draft that resolves the documented candidate gaps while preserving both original drafts and all P01 identifiers.
+
+
+#### CHK-AUDIT-2026-12-18-OW2-P0-01-PARALLEL-CANDIDATE-001 — audit result addendum
+
+- **Exact fetchback:** PASS; checklist blob `154c517f797bc69e1cb355f813f9618fedeece11` before this addendum.
+- **Video-ingestion acceptance rows:** parent plus children .a–.h = 9 rows; 0 checked, 9 open. No ingestion acceptance criterion was closed.
+- **Global checklist scan:** 138 checkbox rows beginning with OW2 stable IDs; 138 ID occurrences; 95 distinct IDs; 43 repeated occurrences across 20 repeated ID values. These may include historical/summary repeats; no canonical-vs-historical reconciliation was performed, so global duplicate-free status is NOT_CHECKED (not PASS).
+- **Scope limitation:** this was a lightweight static scan, not a full recursive hierarchy/orphan audit. Prior audit results remain historical and were not overwritten.
+- **Result:** PASS for exact fetchback and preservation of the nine open video-ingestion rows; NOT_CHECKED for global duplicate/orphan certification.
+
+
+### CHK-AUDIT-2026-12-18-OW2-P0-01-SUCCESSOR-0.3.0 — successor draft audit
+
+- **Scope:** Record creation and static crosswalk of schema 0.3.0, metric registry v1.0.0 and vector packet 0.3.0. This does not close any ingestion acceptance row.
+- **Candidate preservation:** A and B source artifacts remain unchanged; successor is additive and noncanonical.
+- **P01 integrity:** successor retains P01-01..P01-36 exactly once; P01-26 has two subcases; P01-01/P01-02 carry independent oracle specifications.
+- **Schema status:** JSON syntax/readback verification is required; JSON Schema engine and semantic validator remain NOT_RUN.
+- **Checklist state:** OW2-VIDEO-INGEST-001.a–.h remain unchecked/open. Global duplicate-ID audit remains FAIL/UNRESOLVED (prior report: 37 duplicates); no claim of global checklist PASS.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media bytes, playback, annotation, training, empirical transfer, production or live use.
+- **Next bounded action:** second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors; no implementation or media access.
+
+
+## Parallel POC checklist — TASK-OW2-PS1-POC-001
+
+- [x] OW2-PS1-POC-001.a — Register task and issue pointer; offline/mock-only boundary and dependencies recorded.
+- [x] OW2-PS1-POC-001.b — Create additive successor branch from current community-development; preserve original branch.
+- [x] OW2-PS1-POC-001.c — Carry forward legacy combined audit script unchanged.
+- [x] OW2-PS1-POC-001.d — Record POC design and implementation plan.
+- [x] OW2-PS1-POC-001.e — Author deterministic tests before core implementation.
+- [x] OW2-PS1-POC-001.f — Observe expected RED on Windows PowerShell 5.1 (Actions 50430576634, 50430665210).
+- [x] OW2-PS1-POC-001.g — Author pure mock-only session/preview core.
+- [x] OW2-PS1-POC-001.h — Obtain GREEN Windows PowerShell 5.1 run and inspect raw logs (Actions 50430754847; 39 assertions).
+- [ ] OW2-PS1-POC-001.i — Build synthetic fixture schema and malformed/duplicate tests.
+- [ ] OW2-PS1-POC-001.j — Build WinForms UI with explicit preview action only.
+- [ ] OW2-PS1-POC-001.k — Add relative-path launcher and user instructions.
+- [ ] OW2-PS1-POC-001.l — Static safety scan, exact fetchback, and final acceptance audit.
+
+**Boundary:** This POC does not close TASK-APP-001, TASK-CORE-002, TASK-POC-TLS-001, any Overwatch live-source policy gate, or any physical-device acceptance criterion.
+
+
+### Task 1 GREEN verification addendum (PS1 POC)
+
+- Actions 50430754847 SUCCESS; job 155603344129; exact commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9; Windows PowerShell 5.1.0.26100.34029; 39 assertions.
+- Task 1 core tests closed only; UI, fixture expansion, launcher, and live integration remain open or prohibited.
+
+ 
+## CHK-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-PASS-001 — scoped recursive checklist audit
+
+- **Pre-audit checklist blob:** ef015dbbb43e83b5acb56e98811082aa3d9290e2.
+- **Scope:** H. Automated video ingestion and multi-loop processing pipeline; lines 87–98.
+- **Matching task rows:** 9; checked 0; open 9.
+- **Stable IDs:** OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001.a, OW2-VIDEO-INGEST-001.b, OW2-VIDEO-INGEST-001.c, OW2-VIDEO-INGEST-001.d, OW2-VIDEO-INGEST-001.e, OW2-VIDEO-INGEST-001.f, OW2-VIDEO-INGEST-001.g, OW2-VIDEO-INGEST-001.h.
+- **Duplicate IDs in scoped rows:** 0.
+- **Result:** PASS_WITH_OPEN_WORK; no task row changed or marked complete by this audit.
+- **Task disposition:** Stage 9 Step 7 second adversarial static review is complete with design gaps; task acceptance remains open. OW2-VIDEO-INGEST-001.a–.h remain open/unchecked.
+- **Known wider audit limitation:** Historical global checklist duplicate-ID audit remains FAIL_RETAINED (37 duplicates previously recorded); this scoped audit does not clear or re-run that global finding.
+- **Evidence:** STATIC_REPOSITORY_REVIEW. No tests, schema engine, vector execution, media or runtime work.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation sequence 4 — Stage 9 Step 7 second adversarial review
+
+- **Review:** OW2-P0-01-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.
+- **Report:** research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md; blob af9300b7c7b98794e805106f08540d8883579573.
+- **Inputs:** schema 0.3.0 blob 7cd561692356e630d0e6c8ac2abfa0049124a735; metric registry v1.0.0 blob 36ace79207674f2161db775785b70068cc798e14; vectors 0.3.0 blob f228eced3680887ca715f88234c5d8697ce1f9d2.
+- **Result:** REVIEW_COMPLETE / REMEDIATION_REQUIRED. Eleven findings F01–F11 recorded. JSON syntax parse PASS; JSON Schema engine NOT_RUN; semantic validator NOT_IMPLEMENTED; all 36 vectors NOT_EXECUTED.
+- **Cross-artifact checks:** 11 record branches; 25 metric names and unavailable reasons exact-match; registry revision exact-match; 36 unique P01 IDs; P01-26a/b separate; independent P01-01/P01-02 oracle specifications present.
+- **Claims:** OW2-KNOW-049 and OW2-KNOW-050 appended; ADAPT-OW2-048/049 proposed and unpromoted. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE; process ledger NO_NEW_PROCESS_ADAPTATION.
+- **Acceptance state:** no checkbox changed. OW2-VIDEO-INGEST-001 parent and children .a–.h remain unchecked/open. P0-01 remains design-only and not closed.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, production or live operation.
+
+ 
+## CHK-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-A9-RECONCILIATION-001 — final scoped recursive checklist audit
+
+- **Pre-audit checklist blob:** 2fef7ef7a49ccdaa738750e1edd3dd102fe53243.
+- **Scope:** H. Automated video ingestion and multi-loop processing pipeline; lines 87–98.
+- **Rows:** 9; checked 0; open 9.
+- **IDs:** OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001.a, OW2-VIDEO-INGEST-001.b, OW2-VIDEO-INGEST-001.c, OW2-VIDEO-INGEST-001.d, OW2-VIDEO-INGEST-001.e, OW2-VIDEO-INGEST-001.f, OW2-VIDEO-INGEST-001.g, OW2-VIDEO-INGEST-001.h.
+- **Duplicate scoped IDs:** 0.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **No acceptance mutation:** no checklist item was marked complete; OW2-VIDEO-INGEST-001 and children .a–.h remain open.
+- **Global audit limitation:** prior global checklist audit FAIL_RETAINED (37 historical duplicate IDs) remains unresolved; this scoped check does not clear it.
+- **Reconciliation:** A9 formal definitions/report findings F01–F11 supersede the earlier six-finding summary; schema 0.3.0 remains draft and noncanonical.
+- **Evidence:** STATIC_REPOSITORY_REVIEW only; no tests, schema engine, vectors, media or runtime.
+
+
+### CHK-AUDIT-2026-12-19-OW2-RUN7-G190-M189-STAGE9-STEP7-RECONCILIATION-001 — recursive active-checklist structural audit
+
+- **Scope:** canonical active checkbox region from Tier 1 through Tier 3 and governance queue, ending before the Per-item record and historical execution log. Historical log entries were excluded from stable-ID counting.
+- **Counts:** 87 active rows; 24 checked; 63 unchecked.
+- **Structural checks:** duplicate stable IDs 0; orphan children 0; child-before-parent ordering violations 0; checked parents with open descendants 0.
+- **Video-ingestion subtree:** parent and children .a–.h remain unchecked/open; no Stage 9 review changed any acceptance checkbox.
+- **Result:** PASS_WITH_OPEN_WORK for the active structural region. This does not erase the separate historical global audit warning about duplicate IDs in the execution-log/history region, which was outside this audit scope.
+- **Governance reconciliation:** two concurrent Stage 9 Step 7 review reports remain preserved; F01–F11 are the consolidated Formal Definitions A9 findings. Next task is one remediation matrix/delta proposal before schema changes.

@@ -1,0 +1,383 @@
+{
+  "schema_id": "org.lovense.ow2.video-ingest",
+  "schema_version": 2,
+  "packet_id": "OW2-VIDEO-INGEST-P01-CONFORMANCE-VECTORS-v0.2",
+  "status": "SPECIFICATION_ONLY_NOT_EXECUTED",
+  "source_matrix": "Stage 9 Step 4 P01-01..P01-36",
+  "fixture_policy": "Deterministic synthetic fixtures only; no media bytes required or authorized by this packet.",
+  "vectors": [
+    {
+      "id": "P01-01",
+      "category": "timestamp_map",
+      "fixture_family": "CFR-20-frame-reference",
+      "mutation": "PyAV and Decord expose equal frame count and timestamps within declared tolerance",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-02",
+      "category": "timestamp_map",
+      "fixture_family": "B-frame-order",
+      "mutation": "Packet/DTS order differs from pinned decoder presentation output order",
+      "expected_disposition": "ACCEPT_PRESERVE_PRESENTATION_ORDER",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-03",
+      "category": "chunk_ownership",
+      "fixture_family": "equal_pts_boundary",
+      "mutation": "Proposed ownership boundary splits an equal-PTS group",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_EQUAL_PTS_SPLIT"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-04",
+      "category": "timestamp_map",
+      "fixture_family": "negative_pts",
+      "mutation": "Valid negative PTS with positive rational timebase",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-05",
+      "category": "timestamp_map",
+      "fixture_family": "missing_pts",
+      "mutation": "Frame has missing PTS and is assigned an eligible ordinal or owner",
+      "expected_disposition": "REJECT_AND_QUARANTINE",
+      "expected_error_codes": [
+        "E_QUARANTINE_OWNER"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-06",
+      "category": "timestamp_map",
+      "fixture_family": "pts_decrease",
+      "mutation": "PTS decreases relative to prior eligible output frame without sorting",
+      "expected_disposition": "ACCEPT_NEW_SEGMENT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-07",
+      "category": "timestamp_map",
+      "fixture_family": "large_positive_gap",
+      "mutation": "Large positive PTS gap with no discontinuity signal",
+      "expected_disposition": "ACCEPT_SAME_SEGMENT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-08",
+      "category": "timestamp_map",
+      "fixture_family": "same_pts_different_segments",
+      "mutation": "Same integer PTS appears in separate presentation segments",
+      "expected_disposition": "ACCEPT_DISTINCT_GROUPS",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-09",
+      "category": "chunk_ownership",
+      "fixture_family": "duplicate_primary_owner",
+      "mutation": "Two ownership records include the same eligible ordinal",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_DUPLICATE_OWNER"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-10",
+      "category": "chunk_ownership",
+      "fixture_family": "unowned_eligible_ordinal",
+      "mutation": "Eligible ordinal absent from all primary ownership ranges while plan claims complete",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_OWNERSHIP_GAP"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-11",
+      "category": "chunk_ownership",
+      "fixture_family": "cross_segment_range",
+      "mutation": "One chunk ownership range spans two presentation segments",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_SEGMENT_CROSSING"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-12",
+      "category": "chunk_ownership",
+      "fixture_family": "max_pts_plus_one_terminal",
+      "mutation": "Terminal range uses max_pts plus one instead of exact terminal ordinal and typed terminal kind",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_TERMINAL_BOUNDARY"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-13",
+      "category": "chunk_ownership",
+      "fixture_family": "context_counted_as_owner",
+      "mutation": "Context-only frame is counted as primary ownership",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_CONTEXT_AS_OWNER"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-14",
+      "category": "coverage",
+      "fixture_family": "incomplete_map_marked_complete",
+      "mutation": "Timestamp map is incomplete but coverage status is COMPLETE",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_INCOMPLETE_AS_COMPLETE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-15",
+      "category": "metric",
+      "fixture_family": "measured_zero",
+      "mutation": "Metric value zero with VALUE state and evidence/method references",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-16",
+      "category": "metric",
+      "fixture_family": "null_without_local_reason",
+      "mutation": "Metric field is null or absent instead of a metric-local UNAVAILABLE variant",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_METRIC_REASON"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-17",
+      "category": "metric",
+      "fixture_family": "value_with_unavailable_reason",
+      "mutation": "VALUE variant also contains unavailable reason",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_METRIC_VARIANT"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-18",
+      "category": "metric",
+      "fixture_family": "unavailable_with_value",
+      "mutation": "UNAVAILABLE variant also contains a value",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_METRIC_VARIANT"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-19",
+      "category": "metric",
+      "fixture_family": "unknown_unavailable_reason",
+      "mutation": "UNAVAILABLE reason not in closed vocabulary",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_METRIC_REASON"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-20",
+      "category": "metric",
+      "fixture_family": "invalid_rational",
+      "mutation": "Rational denominator zero, negative, absent, or pair half-present",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_RATIONAL"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-21",
+      "category": "metric",
+      "fixture_family": "zero_denominator_ratio",
+      "mutation": "Derived ratio denominator is zero and result is typed UNAVAILABLE/ZERO_DENOMINATOR",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-22",
+      "category": "metric",
+      "fixture_family": "unavailable_dependency",
+      "mutation": "Derived metric depends on unavailable input and is typed UNAVAILABLE/DEPENDENCY_UNAVAILABLE",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-23",
+      "category": "metric",
+      "fixture_family": "estimate_without_uncertainty",
+      "mutation": "ESTIMATED value lacks estimator revision or uncertainty",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_ESTIMATE_UNCERTAINTY"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-24",
+      "category": "metric",
+      "fixture_family": "incompatible_unit_aggregation",
+      "mutation": "Incompatible units aggregated without explicit conversion lineage",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_UNIT_MISMATCH"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-25",
+      "category": "identity",
+      "fixture_family": "premature_hash_id",
+      "mutation": "Hash-derived ID claimed before OW2-CID-CBOR-1 cross-language and malformed-input conformance",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_IDENTITY_STATE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-26",
+      "category": "envelope",
+      "fixture_family": "unknown_version_or_duplicate_key",
+      "mutation": "Unknown schema version or duplicate map key",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_SCHEMA_VERSION",
+        "E_DUPLICATE_KEY"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-27",
+      "category": "attempt",
+      "fixture_family": "retry_overwrite",
+      "mutation": "Retry mutates or overwrites prior attempt/result revision",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_RETRY_OVERWRITE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-28",
+      "category": "annotation",
+      "fixture_family": "wrong_source_map_lineage",
+      "mutation": "Annotation references incompatible source or timestamp-map revision",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_ANNOTATION_LINEAGE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-29",
+      "category": "annotation",
+      "fixture_family": "cross_chunk_single_event",
+      "mutation": "One event spans adjacent chunks with one event identity and multiple evidence spans",
+      "expected_disposition": "ACCEPT",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-30",
+      "category": "annotation",
+      "fixture_family": "ambiguous_promoted_positive",
+      "mutation": "AMBIGUOUS or MISSING state promoted to positive ground truth",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_LABEL_PROMOTION"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-31",
+      "category": "annotation",
+      "fixture_family": "metadata_as_observed_label",
+      "mutation": "Title, creator description, or chapter metadata treated as observed frame-level gameplay label",
+      "expected_disposition": "REJECT",
+      "expected_error_codes": [
+        "E_METADATA_AS_LABEL"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-32",
+      "category": "annotation",
+      "fixture_family": "missing_evidence_observed",
+      "mutation": "OBSERVED label has no evidence-frame references; explicit MISSING record remains permitted",
+      "expected_disposition": "REJECT_OBSERVED_ACCEPT_MISSING",
+      "expected_error_codes": [
+        "E_ANNOTATION_EVIDENCE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-33",
+      "category": "annotation",
+      "fixture_family": "incompatible_clocks",
+      "mutation": "Timestamp interval endpoints use incompatible clocks/timebases",
+      "expected_disposition": "REJECT_NUMERIC_DELTA",
+      "expected_error_codes": [
+        "E_CLOCK_INCOMPATIBLE"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-34",
+      "category": "annotation",
+      "fixture_family": "uncertainty_intervals_overlap",
+      "mutation": "Event order uncertainty intervals overlap zero and cannot establish strict order",
+      "expected_disposition": "ACCEPT_ORDER_UNRESOLVED",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-35",
+      "category": "annotation",
+      "fixture_family": "duplicate_context_event",
+      "mutation": "Duplicate observations from context overlap retain one event identity and preserve all evidence lineage",
+      "expected_disposition": "ACCEPT_DEDUPLICATED",
+      "expected_error_codes": [],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-36",
+      "category": "publication",
+      "fixture_family": "missing_commit_marker",
+      "mutation": "Publication lacks a validated commit marker and attempts to expose result",
+      "expected_disposition": "REJECT_KEEP_UNCOMMITTED",
+      "expected_error_codes": [
+        "E_PUBLICATION_UNCOMMITTED"
+      ],
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

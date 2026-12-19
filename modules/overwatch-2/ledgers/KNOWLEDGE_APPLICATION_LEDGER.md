@@ -1111,3 +1111,221 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Evidence:** USER_DIRECTION + STATIC_REPOSITORY_REVIEW; no scientific claim.
 - **Status:** NO_NEW_CLAIM; no source ledger, adaptation ledger or promoted-claims ledger entry created.
 - **Next:** Stage 2 orthogonal concept research; inspect at most two full-text papers and record no more than two new claims.
+
+
+
+### NO_NEW_CLAIM — Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 7 continuation — slot 1
+- **Task:** TASK-OW2-VIDEO-INGEST-001 / Stage 9 Step 4 P0-01.
+- **Search scope:** No external literature search or full-text paper review; bounded work was static synthesis of Stage 7 schema, Stage 8 adversarial review, and Stage 9 P0-02/P0-03 specifications.
+- **Reason:** No external source claim meets the full-text evidence gate in this turn. The P0-01 design derivation is recorded in its report and is not counted as a literature claim.
+- **Status:** NO_NEW_CLAIM; no source/adaptation/promotion entry created.
+
+### NO_NEW_CLAIM — Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 7 continuation — slot 2
+- **Task:** TASK-OW2-VIDEO-INGEST-001 / Stage 9 Step 4 P0-01.
+- **Search scope:** Same bounded P0-01 synthesis; no independent external full-text source intake performed.
+- **Reason:** Second claim slot remains unfilled rather than inventing a second source-backed claim.
+- **Status:** NO_NEW_CLAIM; no source/adaptation/promotion entry created.
+
+
+## OW2-KNOW-041 — CFR timestamp agreement does not certify VFR or ordinal chunk ownership
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1; Stage 9 Step 5.
+- **Claim:** Agreement between two decoders on a short CFR synthetic clip is a narrow compatibility observation; it does not establish VFR timestamp correctness, B-frame presentation order, repeated-PTS group integrity, discontinuity classification, or exact ordinal chunk coverage.
+- **Evidence class:** DERIVATION + USER_REPORTED_OBSERVATION + STATIC_REVIEW.
+- **Provenance:** User-provided BUILD-006K transcript; Stage 4 P0-01 report blob 37648220babdeae63007ac3e17402d23acfab762; Stage 8 E9 requirements blob 557b52d0759317879e47b150142b5963efe0191e; P0-02 semantics blob 887221a887fed83517669f101a72dfba9d1dc409; Stage 5 report blob 39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f.
+- **Scope/method:** Compare the reported 20-frame/2-second/10-fps CFR result with the explicitly untested PTS pathologies and ordinal invariants. No independent local execution or real media was used.
+- **Assumptions:** The supplied fixture was generated as CFR and the captured command output is accurate.
+- **Uncertainty/alternative:** The observed timestamp agreement applies only to the supplied fixture and exact tool versions; it may not generalize to VFR, other codecs, or timestamp pathologies.
+- **Counterevidence:** A pinned-decoder synthetic suite with independently specified VFR/B-frame/PTS expected maps could validate those specific cases; it has not been run.
+- **Falsifier:** Repeated pinned-input runs or oracle comparisons showing that the CFR fixture alone exercises all listed pathologies would challenge this scope distinction; otherwise broader fixtures are required.
+- **Project implication:** Keep VFR/B-frame/PTS/ordinal coverage as separate correctness gates; do not promote BUILD-006K CFR evidence to general chunk correctness.
+- **Status:** DERIVED; NOT_TESTED beyond the user-reported CFR fixture; UNPROMOTED.
+
+## OW2-KNOW-042 — Event labels require frame evidence and clock uncertainty; chapters are not event ground truth
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 189 / Overwatch Module Cycle 188 / Turn 1; Stage 9 Step 5.
+- **Claim:** A video chapter marker or creator description can guide navigation and candidate selection but cannot establish a frame-level gameplay event timestamp. An event label must retain immutable frame/source/timebase lineage, observed-versus-inferred status, and timestamp uncertainty; cross-chunk events retain one event identity with multiple evidence references.
+- **Evidence class:** DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Provenance:** Canonical catalog/math blob e246e4aea8e3b41ba9741242b45ac0f674df992e (temporal-envelope section and repeated chapter-vs-event warnings); Stage 4 P0-01 annotation-sidecar requirements blob 37648220babdeae63007ac3e17402d23acfab762; Stage 5 report blob 39015bac02b3fe4d8b72fe1d8ebf6179dce0c14f.
+- **Scope/method:** Reconcile event-time uncertainty representation with ingestion's immutable frame/chunk ownership and the independent gameplay-telemetry sidecar boundary.
+- **Assumptions:** Event times come from frame-level evidence or a separately identified annotation process, not chapter metadata alone.
+- **Uncertainty/alternative:** Chapters are useful weak priors/search hints; they may become evidence only after independent frame-level review.
+- **Counterevidence:** A source-authoritative chapter contract could establish exact event-time semantics for a specific field; none is established for the catalog entries.
+- **Falsifier:** An authoritative source contract plus independently verified alignment could show a particular chapter field is exact event ground truth.
+- **Project implication:** Keep labels in immutable sidecars; retain event identity across chunk boundaries; never treat chunk boundaries, chapter markers, or descriptions as event truth.
+- **Status:** DERIVED; STATIC_ONLY; NOT_PROMOTED.
+
+
+## OW2-KNOW-043 — Game-conditioned FPS clip classification is a baseline candidate, with a measured low-resource Overwatch 2 penalty in the cited study
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2.
+- **Claim:** Edithal et al. describe one-second FPS clip classification using 32 sampled RGB frames and game-conditioned X-CLIP prompts. Their reported OW2 subset is 137 positive events plus 99 background intervals; non-quantized results are 89.7% accuracy / 0.90 mean F-score / 0.99 OVO AUC, while quantized results fall to 76.9% / 0.76 / 0.95.
+- **Evidence class:** EXTERNAL; full-text arXiv preprint result, not local replication.
+- **Provenance:** OW2-SRC-097; full PDF https://arxiv.org/pdf/2505.07721; retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md.
+- **Scope/method:** The paper reports a five-FPS-game, 110 GB captured dataset with 4,408 positive and 2,745 background intervals; OW2 has 137 positive and 99 background examples. It uses VIA human interval labels and a game-conditioned prompt.
+- **Assumptions/uncertainty:** Paper-reported split grouping is insufficiently detailed in the inspected text to certify creator/video/match leakage control. The dataset is not the user's YouTube catalog and has no healer-response label taxonomy.
+- **Alternative/counterevidence:** The aggregate accuracy may conceal rare-class weakness; event definitions, capture conditions, prompt construction, and class balance may explain much of the performance. Quantization may reduce resource cost but substantially reduce OW2 classification quality.
+- **Falsifier/review trigger:** Full-text correction or independent reproduction that contradicts the reported OW2 subset/metrics; future eligible OW2 corpus evaluation showing the baseline does not beat simple baselines.
+- **Project implication:** Retain one-second game-conditioned clip classification as a baseline candidate only. Compare per-class precision/recall/F1, boundary error, false events/minute, and group-held-out performance. Do not assume transfer or quantize without an OW2-specific matched evaluation.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; ADAPTATION_PROPOSED; UNPROMOTED.
+
+## OW2-KNOW-044 — Boundary-centric active review may reduce annotation cost after warm-start, but can fail during cold start
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 2.
+- **Claim:** B-ACT ranks videos by mean predictive entropy, then selects candidate transition frames using neighborhood uncertainty, class ambiguity and temporal prediction change; it labels boundary frames while retaining surrounding unlabeled context. The paper reports stronger listed sparse-budget temporal segmentation metrics on GTEA, 50Salads and Breakfast at 0.16–0.5% labeled-frame budgets, but reports cold-start regimes where uncertainty-based selection can be no better than random.
+- **Evidence class:** EXTERNAL; full-text arXiv preprint result, not local replication.
+- **Provenance:** OW2-SRC-098; full text https://arxiv.org/abs/2604.15173; retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE2-ORTHOGONAL-RESEARCH-2026-12-18.md.
+- **Scope/method:** GTEA, 50Salads and Breakfast; 10 MC-dropout passes, 20-frame context, five queried boundaries per selected video; total label budgets 0.5% GTEA and 0.16% 50Salads/Breakfast.
+- **Assumptions/uncertainty:** These are human-activity datasets, not Overwatch. Game events may overlap and require interval/relationship labels rather than a single action class at one frame.
+- **Alternative/counterevidence:** Model-predicted boundaries may be spurious during cold start; random/equidistant review may be superior before the model learns a discriminative event representation.
+- **Falsifier/review trigger:** On a future eligible OW2 pilot, boundary-prioritized review fails to reduce reviewer time at matched event-level F1 and onset/offset error, or performs worse than random/equidistant selection.
+- **Project implication:** Consider random/equidistant seed annotation followed by boundary-uncertainty prioritization only after predeclared warm-start criteria pass. Reviewers must see context while labels preserve exact source/frame/timebase lineage.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; ADAPTATION_PROPOSED; UNPROMOTED.
+
+### Counter correction — Stage 2 gameplay telemetry literature intake
+
+- **Supersedes:** The provisional Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1 labels written in the Stage 2 gameplay-telemetry sign-in, report, pointer preflight, checklist and handoff entries. Those counters were mistakenly borrowed from the separate video-ingestion continuation.
+- **Authoritative task-local counters:** The prior gameplay-telemetry handoff (Stage 1 registration) explicitly records its next action as Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1 — Stage 2. The root footer independently records the gameplay-telemetry lane at Stage 1 registration and points to Stage 2 as its next bounded action. The root footer's overall video-ingestion lane remains Run 7 / Global Cycle 189 and is not overwritten or regressed.
+- **Effective counters for this gameplay-telemetry turn:** Run 7 / Global Cycle 187 / Overwatch Module Cycle 186 / Turn 1; Stage 2. This correction changes metadata only; it does not alter the two claims, sources, methods, artifacts, or evidence status.
+- **Status:** COUNTER_METADATA_CORRECTED; historical entries preserved.
+
+
+
+## OW2-KNOW-045 — Salient point supervision can align proposal-center confidence, but is not an event boundary
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Claim:** TSP-Net's point-level temporal localization formulation uses a salient point and normalized proposal-center displacement to supervise a center-alignment score; it also softens center labels to avoid treating every proposal without the point as wholly negative. This is evidence for point-supervised proposal ranking, not for treating the point as an onset/offset timestamp.
+- **Evidence class:** EXTERNAL; CVPR 2024 full-text paper, not local replication.
+- **Provenance:** OW2-SRC-099; official CVF full text, retrieved 2026-12-18; research note modules/overwatch-2/research/OW2-GAMEPLAY-LABEL-AUTOMATION-STAGE3-MATHEMATICAL-DECOMPOSITION-2026-12-18.md.
+- **Scope/method:** Point-level weakly-supervised temporal action localization on THUMOS’14, GTEA and BEOID; Sections 3.1–3.3; normalized point position within proposal interval and center-label loss.
+- **Assumptions/uncertainty:** Annotator-selected point tends to lie in a salient/central portion of the instance; individual preferences and event semantics can violate this.
+- **Alternative/counterevidence:** A support response point may mark first visible action, strongest action, or a convenient review timestamp rather than event center. Short/co-occurring events may have no stable center.
+- **Falsifier:** On a future eligible OW2 sample, point-supervised scores do not rank complete intervals better than class-only scoring, or adjudicators show poor consistency in salient-point placement.
+- **Project implication:** If point labels are used as cheap seeds, type them explicitly (SALIENT_POINT vs EVENT_OCCURRENCE_POINT); never reinterpret them as interval endpoints. Preserve interval bounds and uncertainty separately.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; TRANSFER_UNTESTED; UNPROMOTED.
+
+## OW2-KNOW-046 — Proposal confidence and interval-boundary refinement are separate signals and must be constrained by event identity
+
+- **Task/stage:** TASK-OW2-GAMEPLAY-TELEMETRY-001; Run 7 / Global Cycle 188 / Overwatch Module Cycle 187 / Turn 1; Stage 3.
+- **Claim:** TSP-Net combines actionness, class probability and center score for proposal confidence, then uses confidence and IoU-weighted neighboring proposals to refine start/end boundaries. Its ablations report distinct contributions from proposal learning, center-label generation, point updating and boundary adaptation.
+- **Evidence class:** EXTERNAL; CVPR 2024 full-text paper, not local replication.
+- **Provenance:** OW2-SRC-099; Sections 3.2–3.5 and Tables 1–9; official CVF full text, retrieved 2026-12-18.
+- **Scope/method:** P-TAL benchmarks THUMOS’14, GTEA, BEOID. The paper combines semantic scores and IoU-weighted proposal-neighborhood refinement.
+- **Assumptions/uncertainty:** Neighboring high-overlap proposals may refer to the same event. This can fail for simultaneous/overlapping game events.
+- **Alternative/counterevidence:** High-IoU intervals can represent different actors, abilities or causal roles; endpoint averaging may merge distinct events or blur short actions.
+- **Falsifier:** On an eligible OW2 holdout, confidence-plus-overlap refinement worsens interval quality or increases event merge/split errors relative to unrefined proposals.
+- **Project implication:** Keep actionness, class score, center/point evidence, and boundary uncertainty distinct. Constrain any future refinement by event class, actor/target identity and adjudicated event grouping; temporal IoU alone is insufficient.
+- **Status:** SOURCE_INGESTED; NOT_REPLICATED; TRANSFER_UNTESTED; UNPROMOTED.
+
+
+## OW2-KNOW-047 — Candidate-pool decoding cost is distinct from downstream frame/token budget
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 9 Step 6.
+- **Claim:** LoHi models front-end decode latency as dependent on the codec GOPs touched and the in-GOP decode depths of selected P-frames, approximately T_dec = G·t_I + (Σ d_k)·t_P in its simplified P-frame treatment. In its tested long-video setup, dense 1-FPS candidate decoding had a decode-latency gap up to 7.4× versus a fixed 256-frame pool on 60-minute videos. Therefore, a fixed downstream VLM token budget does not by itself bound candidate-pool decoding work.
+- **Evidence class:** EXTERNAL; full-text arXiv v1, not local replication.
+- **Provenance:** OW2-SRC-100; Dong et al., arXiv:2610.04318v1; Sections 3.3–5 and appendices; retrieved 2026-12-18.
+- **Scope/method:** Long-video VLM inference, H.264 GOP dependencies, frame/resolution allocation, Qwen3-VL-4B/8B, VideoMME/MLVU/LVBench and 10/30/60-minute profiling. The paper's reported hardware, codecs, model and frame policies define its evaluation context.
+- **Assumptions:** GOP/I-frame/P-frame approximation is applicable to the codec stream and decode policy being profiled; the measured candidate-pool behavior is representative only of the paper's tested configurations.
+- **Uncertainty/confounders:** B-frames, codec, GOP structure, hardware decode, seek strategy, frame cache, sampling density, resize path and decoder implementation can change the latency relation. A complete authoritative timestamp/frame map may require more decode work than a downstream VLM evidence sampler.
+- **Alternative explanation:** The observed speedup may result from the fixed candidate pool and codec structure rather than the cross-resolution VLM representation alone.
+- **Project implication:** Keep full timestamp-map/ownership correctness independent from optional downstream evidence sampling. Measure candidate-pool decode cost separately from selected-frame inference cost; never let a VLM frame budget redefine primary frame ownership.
+- **Falsifier:** On matched authorized fixtures, candidate-pool size and GOP/decode depth do not explain material decode-time differences, or a reduced candidate pool causes unacceptable required-event evidence loss.
+- **Verification:** Full-text inspected; project transfer NOT_TESTED; not promoted.
+
+## OW2-KNOW-048 — Event-anchored sampling can improve fixed-budget VLM QA but adds substantial preprocessing and uses visual segments as event proxies
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 1; Stage 9 Step 6.
+- **Claim:** EFS partitions 1-FPS candidate frames into visually homogeneous segments using DINOv2 similarity structure, selects a query-relevant anchor per segment using BLIP2-ITM, and globally refines the set using adaptive MMR for relevance and diversity. Its full text reports LLaVA-Video-7B gains of +4.7/+4.9/+8.8 points at an 8-frame budget and +1.0/+3.3/+2.8 at 64 frames on VideoMME/LongVideoBench/MLVU. In a separate 16-frame VideoMME setup, average preprocessing was 51.3 seconds versus 2.97 seconds LVLM inference on one A800.
+- **Evidence class:** EXTERNAL; full-text arXiv v1, not local replication.
+- **Provenance:** OW2-SRC-101; Chen et al., arXiv:2603.00983v1; Sections 3–6 and Tables 1–6; retrieved 2026-12-18.
+- **Scope/method:** Long-video question answering, not event-boundary ground truth or esports gameplay labeling. Visual segments are proxies for semantic events.
+- **Assumptions:** DINOv2 feature similarity and BLIP2-ITM query relevance provide useful segment/anchor signals for the evaluated datasets; the query is known at selection time.
+- **Uncertainty/confounders:** Visual homogeneity is not the same as a gameplay event; ability, healing, threat and cooldown events can occur without scene changes. Upstream model domain gap, 1-FPS candidate sampling, event-count and MMR hyperparameters, and preprocessing cost may dominate transfer.
+- **Alternative explanation:** Gains may reflect query-specific frame relevance and redundancy reduction rather than reliable recovery of event boundaries.
+- **Project implication:** Treat EFS only as a downstream frame-selection candidate. Do not use its visual segments as semantic event truth, primary chunks, or timestamp-map boundaries. Compare at fixed frame budget against uniform/random sampling with independently adjudicated OW2 event intervals.
+- **Falsifier:** EFS-style selection reduces required-event interval recall, misses brief support actions, or fails to improve downstream event/QA quality enough to offset preprocessing cost at matched resources.
+- **Verification:** Full-text inspected; project transfer NOT_TESTED; not promoted.
+
+
+## OW2-KNOW-049 — Signed-int64 schema limits must use exact decimal bounds
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 adversarial static review.
+- **Claim:** The 0.3.0 schema's declared signed-int64 limits are wider than the intended domain by 192 below and 193 above.
+- **Provenance:** Exact schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; $defs.rational.prefixItems[0] and $defs.timestamp.properties.value; mathematical comparison with [-9223372036854775808, 9223372036854775807].
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW; official JSON Schema Core §§4.2.1 and 6.3.
+- **Assumptions/uncertainty:** Intended domain is signed 64-bit integer as stated by the field design and prior definitions; no engine behavior is asserted.
+- **Alternative:** Larger bounds may have been intended as a decimal-safe approximation; that conflicts with an exact int64 contract unless explicitly changed.
+- **Falsifier:** A superseding formal definition specifying a wider domain and corrected boundary vectors.
+- **Status:** SUPPORTED_STATIC_FINDING; NOT_ENGINE_VALIDATED; NOT_TESTED; NOT_PROMOTED.
+
+## OW2-KNOW-050 — A metric registry requires semantic binding beyond a name allowlist
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 adversarial static review.
+- **Claim:** A closed metric-name allowlist plus generic metric value schema does not enforce per-metric unit, value kind, domain or dependency semantics; these require an explicit semantic validator or a more expressive contract.
+- **Provenance:** Schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; registry blob 36ace79207674f2161db775785b70068cc798e14; Formal Definitions A8 blob faaafca4bb9ea6ae6d7c497554a95538a64bb448.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Assumptions/uncertainty:** Registry entries are intended to be normative, not descriptive only; semantic validator is not implemented.
+- **Alternative:** If registry is informational only, remove claims that it normatively constrains metric instances and document that weaker contract.
+- **Falsifier:** A pinned semantic validator or revised schema rejecting mismatched unit/value-kind/domain/dependency cases with deterministic errors.
+- **Status:** SUPPORTED_DESIGN_GAP; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
+
+
+## OW2-KNOW-049 — Draft 2020-12 format is annotation by default, not guaranteed assertion
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 second adversarial review.
+- **Claim:** Under the default JSON Schema Draft 2020-12 dialect, the `format` keyword is handled by the format-annotation vocabulary; date-time format values are not guaranteed to fail validation when malformed. Format assertion is a separate vocabulary/dialect choice.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Provenance:** OW2-SRC-102; official JSON Schema 2020-12 release notes and Core/Validation specification, inspected 2026-12-19; project schema blob `7cd561692356e630d0e6c8ac2abfa0049124a735`.
+- **Scope/method:** Five `format: date-time` fields inspected: envelope created_at_utc, optional_datetime.value, Attempt started_at_utc/ended_at_utc, WorkerObservation observed_at_utc. The schema declares the default 2020-12 meta-schema and no custom format-assertion vocabulary.
+- **Assumptions/uncertainty:** A particular validator may offer an opt-in format checker; that configuration must be explicitly recorded and tested. The source specification defines default semantics, not behavior of a particular unrun engine.
+- **Alternative/counterevidence:** A future validator may assert date-time through configuration or a custom dialect; the current schema alone does not prove it.
+- **Falsifier:** A pinned validator/dialect configuration demonstrably rejects malformed date-time instances and the exact version/configuration is made part of the acceptance contract.
+- **Project implication:** Use a documented format-assertion dialect/configuration or an explicit semantic RFC 3339/UTC parser; add malformed and offset conformance cases.
+- **Verification:** Specification inspected; project schema static inspection VERIFIED; schema engine NOT_RUN; not promoted.
+
+
+## OW2-KNOW-050 — Derived metric dependency graph is not closed over defined inputs
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 second adversarial review.
+- **Claim:** Metric registry v1.0.0 declares three derived metrics whose dependency graph references four symbols absent from its 25-entry metric registry: `shard_wall_time_samples`, `required_event_intervals`, `eligible_frame_evidence`, and `accepted_annotation_count`. The current artifacts do not define whether these are non-metric inputs or omitted metrics, nor their units, producers, provenance and missingness.
+- **Evidence class:** OBSERVATION + DERIVATION.
+- **Provenance:** Exact schema blob `7cd561692356e630d0e6c8ac2abfa0049124a735`; exact registry blob `36ace79207674f2161db775785b70068cc798e14`; review report `OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`.
+- **Scope/method:** Compared every `derived_metric_dependencies` symbol against all registry entry names; exact metric-name enum and unavailable-reason crosswalks otherwise match.
+- **Assumptions/uncertainty:** These names may intentionally denote raw inputs outside the metric namespace; the current registry does not specify such an input namespace.
+- **Alternative/counterevidence:** A separate authoritative input schema may exist outside the reviewed packet; none is referenced by registry v1.0.0.
+- **Falsifier:** A versioned dependency-input contract is produced with types, units, producer, lineage, completeness and unavailable semantics for all four symbols, and every dependency resolves against it.
+- **Project implication:** Define a closed typed input registry or add the missing dependencies as metric entries before semantic dependency propagation can be accepted.
+- **Verification:** Exact repository files fetched and cross-compared; no validator or metric computation executed; not promoted.
+
+
+## Claim-ID collision reconciliation — Stage 9 Step 7 second adversarial review (2026-12-19)
+
+- **Correction:** This continuation initially appended two draft entries under OW2-KNOW-049 and OW2-KNOW-050. A concurrent same-scope A9 review subsequently registered those same IDs with distinct canonical statements and provenance: OW2-KNOW-049 = EXTERNAL + DERIVATION format-annotation behavior, source OW2-SRC-102; OW2-KNOW-050 = OBSERVATION + DERIVATION for the four undefined dependency symbols. Duplicate IDs are not valid additional claims.
+- **Disposition:** The earlier entries titled “Signed-int64 schema limits must use exact decimal bounds” and “A metric registry requires semantic binding beyond a name allowlist” are superseded as claim records and retained only as static findings in report F-01/F-02. The canonical OW2-KNOW-049/050 entries from A9 control the IDs.
+- **Quota:** Two claims total for the turn, OW2-KNOW-049 and OW2-KNOW-050. No OW2-KNOW-051/052 created. The signed-int64, publication-state, duplicate-key parser, and other findings remain review findings, not separately counted claims.
+- **Source of reconciliation:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573; corrected continuation report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
+
+
+## OW2-KNOW-051 — YouTube audiovisual acquisition requires a separate authority route
+
+- **Classification:** EXTERNAL + DERIVATION.
+- **Statement:** A public YouTube reference or API metadata lookup does not grant a video-ingestion pipeline permission to download/store the audiovisual media. YouTube API Services Developer Policies prohibit API clients from downloading/importing/backing up/caching/storing YouTube audiovisual content without YouTube prior written approval and prohibit scraping/non-API retrieval of API data/content. The Data Portability schema separately documents export of the authenticated account owner's uploaded video media; it is not an authorization route for other creators' uploads.
+- **Provenance:** OW2-SRC-103 (official YouTube API Services Developer Policies, Sections E.1/E.6/I.14); OW2-SRC-106 (official YouTube Data Portability YouTube schema); candidate script modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1, blob b92fa2f31253b52b6f9343b95652669ee4c74890.
+- **Assumptions:** The policy is applied conservatively to the proposed API-client/video-ingestion workflow. A source-specific creator agreement, YouTube written approval, or the account owner's official portability export may establish a different authorized path; each must be reviewed independently.
+- **Uncertainty/limits:** This is a reading of platform developer policy, not legal advice or a determination of copyright ownership. No source-specific permission evidence has been supplied for the 112 catalog entries.
+- **Alternative explanation:** A creator may separately provide an authorized downloadable original file or documented license, or the user may export their own uploaded videos using an official account portability route.
+- **Falsifier/review trigger:** Source-specific written permission/YouTube approval and an applicable documented acquisition route are produced and reviewed, or the official policy changes.
+- **Project consequence:** Keep all catalog references metadata-only; deny YouTube/youtu.be/googlevideo direct media URLs; permit only a locally supplied owner export or an owner-supplied direct file URL with a hashed authority evidence artifact, named reviewer, purpose and retention reference. The script records user attestation and does not independently authenticate legal authority.
+- **Verification:** OFFICIAL_POLICY_REVIEWED; CANDIDATE_GATE_SYNTHETICALLY_TESTED; RIGHTS_FOR_CATALOG_UNKNOWN; NO_MEDIA_ACQUIRED.
+
+## OW2-KNOW-052 — FFmpeg stream-copy segment boundaries are keyframe-dependent
+
+- **Classification:** EXTERNAL + DERIVATION.
+- **Statement:** FFmpeg's segment_time is a target, and segmentation may be inaccurate unless the reference stream has keyframes at the requested boundaries; stream-copy segmentation follows available keyframe/GOP boundaries. Therefore a nominal 5/10/20/40/80-second target is not proof of exact fixed-duration or frame-exact chunks.
+- **Provenance:** OW2-SRC-104 (official FFmpeg Formats Documentation, segment muxer); OW2-SRC-105 (PyAV stream time_base and frame PTS definitions); candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890.
+- **Assumptions:** The candidate uses FFmpeg segment muxer with codec stream copy, a single target duration per physical pass, and timestamp preservation requested via reset_timestamps=0.
+- **Uncertainty/limits:** No media file has been segmented. The script's current mapping checks chunk stream time_base and start PTS against FFmpeg's CSV segment start within 1.5 source ticks; it explicitly does not independently verify the chunk end boundary or build a frame index.
+- **Alternative explanation:** Re-encoding with forced keyframes or frame-index-based extraction could produce different boundary precision at higher compute/storage cost and may alter the source encoding.
+- **Falsifier/review trigger:** A synthetic and then authorized-media conformance run shows exact frame/PTS boundaries across supported containers, including independent first/last-frame and source-to-chunk clock reconciliation.
+- **Project consequence:** Treat physical chunk edges as KEYFRAME_ALIGNED_APPROXIMATE; keep exact rational PTS ownership plans separate; preserve source time_base and frame PTS; use PyAV as an independent timestamp reference and Decord only after a separate reader benchmark.
+- **Verification:** OFFICIAL_DOC_REVIEWED; MATHEMATICAL/ARCHITECTURAL_DERIVATION; SCRIPT_SELFTEST_DOES_NOT_EXERCISE_PHYSICAL_SEGMENTATION; NO_MEDIA_RUN.

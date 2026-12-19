@@ -1,0 +1,742 @@
+{
+  "schema_id": "org.lovense.ow2.video-ingest.metric-registry",
+  "registry_revision": "OW2-VIDEO-METRIC-REGISTRY-v1.0.0",
+  "status": "DRAFT_NOT_CANONICAL_NOT_EXECUTED",
+  "evidence_class": "DEFINITION",
+  "entries": [
+    {
+      "name": "source_duration_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "source duration from stream/container metadata",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "decoded_frame_count",
+      "unit": "frame",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "decoder output row count",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "eligible_frame_count",
+      "unit": "frame",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "frames admitted to ordinal ownership",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "quarantined_frame_count",
+      "unit": "frame",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "decoded frames excluded from eligible ownership",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "unique_pts_count",
+      "unit": "timestamp_tick",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "unique PTS values within declared stream/segment scope",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "equal_pts_group_count",
+      "unit": "group",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "count of repeated-PTS groups within presentation segments",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "timestamp_discontinuity_count",
+      "unit": "discontinuity",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "explicit presentation-segment discontinuity count",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "chunk_count",
+      "unit": "chunk",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "primary ownership chunk count",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "chunk_duration_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "derived duration from frame PTS/timebase and declared boundaries",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "chunk_overrun_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "positive overrun against target duration; zero means no overrun",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "decode_wall_time_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "measured wall duration for decode operation",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "processing_wall_time_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "measured wall duration for downstream processing operation",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "processed_media_duration_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "source media duration represented by successfully processed inputs",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "decode_throughput_fps",
+      "unit": "frame_per_second",
+      "value_kind": "rational",
+      "domain": "nonnegative",
+      "definition": "decoded frames divided by decode wall seconds",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "media_seconds_per_wall_second",
+      "unit": "ratio",
+      "value_kind": "rational",
+      "domain": "nonnegative",
+      "definition": "processed media seconds divided by processing wall seconds",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "peak_memory_bytes",
+      "unit": "byte",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "maximum observed resident/allocated memory under declared measurement method",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "queue_occupancy",
+      "unit": "item",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "sampled queued work-item count",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "producer_idle_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "producer idle wall duration",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "consumer_idle_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "consumer idle wall duration",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "load_imbalance_ratio",
+      "unit": "ratio",
+      "value_kind": "rational",
+      "domain": "nonnegative",
+      "definition": "maximum shard wall time divided by mean shard wall time",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "event_interval_coverage",
+      "unit": "ratio",
+      "value_kind": "rational",
+      "domain": "unit_interval",
+      "definition": "required event evidence coverage fraction",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "frames_per_required_interval",
+      "unit": "frame",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "eligible frames available per required event interval",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "annotation_yield_per_processed_minute",
+      "unit": "event_per_minute",
+      "value_kind": "rational",
+      "domain": "nonnegative",
+      "definition": "accepted annotations divided by processed media minutes",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "timestamp_uncertainty_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "uncertainty bound for source timestamp mapping",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    },
+    {
+      "name": "semantic_boundary_uncertainty_ns",
+      "unit": "nanosecond",
+      "value_kind": "integer",
+      "domain": "nonnegative",
+      "definition": "uncertainty bound for semantic event onset/offset",
+      "allowed_origins": [
+        "SOURCE_REPORTED",
+        "MEASURED",
+        "DERIVED",
+        "ESTIMATED"
+      ],
+      "unavailable_reasons": [
+        "NOT_REQUESTED",
+        "NOT_ATTEMPTED",
+        "NOT_REPORTED_BY_SOURCE",
+        "SOURCE_EXPLICIT_UNKNOWN",
+        "NOT_APPLICABLE",
+        "UNSUPPORTED",
+        "REDACTED",
+        "MEASUREMENT_FAILED",
+        "INVALID_SOURCE_VALUE",
+        "INCOMPLETE_COVERAGE",
+        "ZERO_DENOMINATOR",
+        "INSUFFICIENT_SAMPLES",
+        "DEPENDENCY_UNAVAILABLE"
+      ]
+    }
+  ],
+  "derived_metric_dependencies": {
+    "decode_throughput_fps": [
+      "decoded_frame_count",
+      "decode_wall_time_ns"
+    ],
+    "media_seconds_per_wall_second": [
+      "processed_media_duration_ns",
+      "processing_wall_time_ns"
+    ],
+    "load_imbalance_ratio": [
+      "shard_wall_time_samples"
+    ],
+    "event_interval_coverage": [
+      "required_event_intervals",
+      "eligible_frame_evidence"
+    ],
+    "annotation_yield_per_processed_minute": [
+      "accepted_annotation_count",
+      "processed_media_duration_ns"
+    ]
+  },
+  "rules": [
+    "A zero denominator yields UNAVAILABLE/ZERO_DENOMINATOR, never an epsilon-adjusted value.",
+    "Unavailable inputs propagate UNAVAILABLE/DEPENDENCY_UNAVAILABLE.",
+    "Rational values require positive denominator and reduced form; semantic validator enforces gcd.",
+    "Unit conversion requires explicit conversion lineage and method revision.",
+    "ESTIMATED values require estimator revision and typed uncertainty.",
+    "Missing metrics are UNAVAILABLE with a closed reason; zero remains a VALUE."
+  ],
+  "limitations": [
+    "Metric registry defines names/units/types and dependencies only; no measurement has been made.",
+    "Metric-specific operational thresholds are not selected.",
+    "Registry completeness and schema binding remain untested."
+  ]
+}

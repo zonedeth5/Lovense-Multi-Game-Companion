@@ -2258,3 +2258,231 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static risks:** Cross-layer duplication if telemetry copies chunk/decoder fields; clock mismatch if PTS/timebase identity is omitted; leakage if train/test grouping ignores creator/video/match families; false confidence if event confidence and timestamp uncertainty are collapsed; unsupported transfer if Overwatch-specific labels are inferred from generic esports literature.
 - **Disposition:** SEPARATE_WORKSTREAM_REGISTERED; NO_CANONICAL_ARCHITECTURE_CHANGE; NO_NEW_RUNTIME_HOP; NO_MEASURED_OVERHEAD.
 - **Next bounded action:** Stage 2 full-text review of at most two high-signal ingestion/gameplay papers; record methods, datasets, baselines, limitations and no more than two claims.
+
+
+### ARCH-AUDIT-2026-12-18-OW2-GOVERNANCE-FOOTER-CLAIM-RULES
+
+- **Scope:** MOD-OW2 turn-open governance and evidence-ledger workflow.
+- **Static finding:** Reading the full governance and shared-memory documents each turn increases document-ingestion overhead relative to section-only retrieval, but reduces reliance on cached or stale rules. A two-claim target increases source-review and ledger-write work; a hard maximum of two and explicit shortfall records bound that overhead.
+- **Architecture boundary:** No runtime worker, service, queue, API, middleware hop, or video-pipeline change is introduced. This is a governance/read/write protocol only.
+- **Measured overhead:** Full-read latency, token/compute use, claim-review time, ledger write latency, footer update time, and error-rate change NOT_MEASURED.
+- **Risks:** Larger context cost; pressure to lower claim quality; stale counters if turn increments are guessed; accidental conflict with the global one-claim rule. The MOD-OW2-only override and shortfall rule address scope/quality but do not prove reduced error.
+- **Disposition:** USER_DIRECTED_GOVERNANCE_UPDATE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; NO_MEASURED_EFFICIENCY_GAIN.
+- **Evidence:** USER_DECISION + STATIC_REPOSITORY_REVIEW. Module governance v1.1, Atomic Read Map, Shared Agent Knowledge, process ledger, task queue and root footer were fetched before the write sequence; successor artifacts require exact readback.
+- **Next measurement:** Record actual read/update latency and footer consistency over subsequent turns; compare claim quality and unsupported-slot frequency without relaxing evidence gates.
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP4-P0-01
+
+- **Scope:** Static end-to-end architecture review of P0-01 normative manifest/validator requirements for chunking and downstream label lineage.
+- **Pipeline boundary:** source registry → immutable source revision (when authorized) → timestamp map → segment/ordinal ownership → chunk plan/ownership → job/attempt/worker observations → validation/publication → separate annotation sidecar → downstream grouped evaluator.
+- **Static finding:** Splitting the logical record into immutable revision types reduces accidental cross-layer mutation and makes frame ownership, metric availability, worker attempts, publication state, and semantic labels independently auditable. This is a design property, not measured reliability improvement.
+- **Architecture cost:** Additional typed envelopes and cross-record references increase manifest size, validator phases, and lookup/lineage joins. No new runtime worker/service/queue/API hop is required by the schema proposal. Manifest bytes, serialization cost, validator CPU, reference cardinality, storage amplification, and processing throughput remain NOT_MEASURED.
+- **Correctness risks:** decoder output ordering may differ across toolchains; ID grammar is unresolved; partial maps may be mistaken for complete; annotation sidecars may cross source/map revisions; context overlap may be double-counted; valid zero may be confused with unavailable; metadata text may be mislabeled as observed gameplay.
+- **Disposition:** P0-01 DESIGN DRAFTED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW + USER_REPORTED small CFR synthetic transcript. No direct execution by this worker.
+- **Next measurement:** P0-01 synthetic conformance tests after schema freeze; then P0-04 target-filesystem fault injection and matched throughput/storage experiments only after separate authorization and platform selection.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP5
+
+- **Scope:** Static adversarial crosswalk of Stage 8 P0/P1 findings against Stage 9 Step 4 P0-01 schema/validator requirements; timestamp ownership, measurement semantics, and annotation-sidecar boundary.
+- **Architecture path:** source/catalog reference → immutable source revision (only when authorized) → timestamp-map revision → segment/ordinal ownership → chunk plan/ownership → job/attempt/worker observations → validation/publication → independent annotation sidecar → downstream event/relationship evaluator.
+- **Static finding:** Stage 4 requirements address P0-01/P0-02/P0-03 at design level but do not close the P0s technically. P0-04 remains platform-gated. P1 timing, retry/rework, p95 sufficiency, storage allocation, ID grammar, decoder oracle, physical segmentation, full write-path quota, and telemetry sampling remain open or partial.
+- **Evidence boundary:** BUILD-006K user transcript supports one synthetic CFR smoke test only. It does not support VFR, B-frame, equal-PTS, missing-PTS, discontinuity, ordinal coverage, label truth, GPU, or 50 GB claims. Chapter markers remain navigation metadata, not frame-level event evidence.
+- **Architecture cost:** No new runtime component/hop is proposed. Additional schema/validator rules and immutable cross-record references increase metadata and validation work; bytes, CPU, lineage lookup, storage, and throughput overhead NOT_MEASURED.
+- **Disposition:** CROSSWALK_COMPLETE_WITH_OPEN_P0_AND_P1; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED; no canonical pipeline change.
+- **Next measurement:** after schema/ID profile freeze, run independent synthetic conformance vectors; after target platform selection, separately measure quota/publication fault recovery. No real media before OW2-BLK-006 and source-specific authority gates pass.
+
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE2
+
+- **Scope:** Static end-to-end review of the gameplay labeling workstream after two full-text paper intakes; no runtime profiling or media processing.
+- **Architecture path:** authorized source reference/catalog → immutable ingestion source revision → timestamp-map/frame references → sparse frame/clip feature extraction → event proposal generation → temporal boundary/relationship scoring → confidence/abstention → human review/adjudication → immutable annotation sidecar → leakage-safe event/relationship evaluation.
+- **Static finding:** The papers support a staged separation between (1) candidate event localization/classification and (2) semantic label review. This maps naturally to a proposal layer and a separate adjudicated-label layer. Boundary-centric active review is a candidate scheduler, not an annotation truth source.
+- **Overlap/duplication:** Existing ingestion already owns source identity, decoding, frame timestamps, chunk ownership, queue/retry and resource telemetry. The labeling path can consume immutable references and avoid duplicating those stages. No new runtime hop or data copy was implemented.
+- **Architecture cost:** A one-second clip proposal model adds frame sampling/inference and candidate records; active review adds boundary scoring, candidate ranking and reviewer UI/state. Inference latency, proposal count, storage amplification, review-time savings, and compute cost are NOT_MEASURED on this project.
+- **Risks:** sparse sampling can miss brief/co-occurring abilities; one-second clip labels can blur onset/offset; background imbalance can inflate accuracy; cold-start uncertainty can select spurious boundaries; model confidence is not ground truth; cross-game FPS transfer is not healer-response validation; YouTube rights and privacy gates remain independent.
+- **Disposition:** two EXTERNAL source claims ingested; two adaptations PROPOSED / NOT_IMPLEMENTED / NOT_TESTED / NOT_PROMOTED. No canonical ingestion change, runtime component, media access, or model selection.
+- **Evidence:** EXTERNAL full-text review (OW2-SRC-097/098) + STATIC_REPOSITORY_REVIEW. No project empirical results.
+- **Next measurement:** On a future eligible, independently adjudicated OW2 sample, compare random/equidistant review with boundary-prioritized review at matched human-label budget and evaluate event F1, onset/offset error, temporal IoU, false events/minute, abstention, reviewer time/video-minute, and creator/video/match holdout.
+
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE3
+
+- **Scope:** Static end-to-end architecture and mathematical audit of Stage 3 candidate scoring, boundary uncertainty and annotation-budget selection; no runtime execution.
+- **Pipeline:** authorized catalog reference → immutable source/timestamp-map/frame references → sparse features → candidate proposals → separate class/actionness/point/boundary uncertainty signals → review scheduler → human adjudication → immutable annotation sidecar → leakage-safe evaluator.
+- **Static finding:** Separating point/center evidence from interval endpoints prevents a salient timestamp from being silently treated as event onset/offset. Separating proposal confidence from boundary refinement prevents a single score from obscuring distinct event-localization errors.
+- **Architecture cost:** Proposed scoring adds metadata and ranking arithmetic only if implemented inside the existing downstream annotation layer. No new worker, service, queue, database, decoder, or media copy is required by the mathematical model. CPU, latency, candidate count, storage and reviewer-time effects are NOT_MEASURED.
+- **Overlap risks:** IoU-based neighbor refinement can merge distinct overlapping events; event identity uncertainty can make hard grouping brittle; confidence may be uncalibrated; review-policy selection can bias the labeled set.
+- **Guardrails:** preserve raw proposals and revisions; use random audit sample; retain source/frame/timebase lineage; enforce 2026 and healer/Moira/Kiriko sampling at the catalog/stratum layer; no duplicated decoding or chunking ownership.
+- **Disposition:** two external claims ingested; two adaptations proposed only. No architecture selection, implementation, tests, media access, model training, or canonical ingestion changes.
+- **Measurement plan:** future eligible pilot compares random/equidistant/entropy/boundary/combined review at equal reviewer-minute budgets, with event F1, temporal IoU, onset/offset error, calibration, abstention, reviewer time, false merge/split and group holdouts. All thresholds remain NOT_SET until pre-pilot registration.
+- **Evidence:** EXTERNAL full-text CVPR 2024 + DERIVATION + STATIC_REPOSITORY_REVIEW. No local empirical results.
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP6
+
+- **Scope:** Static architecture review of the canonical ID preimage and deterministic serialization decision, plus two downstream frame-sampling research adaptations.
+- **Architecture path:** source reference → optional authorized content digest → timestamp-map revision → chunk-plan revision → chunk ownership → deterministic job/idempotency key → immutable attempt/result → independent annotation sidecar.
+- **Static finding:** Type-specific identity projections prevent source URLs, display metadata, worker/host/run state, and mutable measurements from contaminating stable source identity. Parent revision references make timestamp-map and chunk-plan identities sensitive to the exact decoder/order/policy inputs that produced them.
+- **Serialization decision:** Proposed RFC 8949 §4.2.1 core deterministic CBOR subset. RFC 8785 JCS was not selected because exact signed 64-bit PTS/ordinal semantics would require a string-number convention; the selected CBOR profile still requires cross-language golden vectors and malformed-input rejection before implementation.
+- **Pipeline boundary:** Hash identity is metadata/provenance only. It does not grant source rights, establish playback, change frame ownership, define semantic intervals, select a decoder, or prove storage durability. Content hashing requires authorized bytes.
+- **Research adaptation:** LoHi and EFS are downstream frame-selection candidates. Their methods must not replace the complete timestamp map, primary ownership partition, or independently adjudicated event intervals. EFS visual segments are not gameplay event truth.
+- **Architecture cost:** No new runtime worker, service, queue, storage system, decoder, media copy, or pipeline hop is proposed. Canonical encoding CPU, hash throughput, metadata bytes, lineage lookup and storage overhead are NOT_MEASURED.
+- **Risks:** URL canonicalization ambiguity; schema/profile version drift; cross-language map-order differences; int64 overflow; unknown/null substitution; decoder changes not reflected in timestamp-map identity; chunk-policy changes not reflected in plan identity; source/content identity conflation; cryptographic collision handling; expensive frame-selection preprocessing.
+- **Disposition:** Stage 9 Step 6 DESIGN DECISION RECORDED; NOT_IMPLEMENTED / NOT_TESTED / NOT_BENCHMARKED / NOT_PROMOTED. No canonical pipeline change.
+- **Evidence:** EXTERNAL full-text review OW2-SRC-100/101 + EXTERNAL RFC 8949/RFC 8785 + DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Next measurement:** Cross-language deterministic-CBOR vectors, duplicate-key/malformed-input tests, exact parent-revision sensitivity tests, and later authorized frame-sampling benchmarks at matched budgets.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-SELECTION
+
+- **Scope:** Static end-to-end architecture audit for the Stage 9 dependency/queue reconciliation and selection of the next P0-01 schema/validator specification task.
+- **Pipeline path reviewed:** source reference → optional authorized content digest → timestamp-map revision → segment/ordinal ownership → chunk-plan revision → chunk ownership → job/attempt/worker observations → validation/publication → independent annotation sidecar → downstream evaluator.
+- **Finding:** No new runtime worker, service, queue, API, storage system, decoder, media copy, or pipeline hop is introduced by this reconciliation. The next P0-01 schema/validator specification can preserve existing ownership boundaries and immutable revision lineage.
+- **Dependency finding:** P0-01 is the next dependency-eligible specification task after P0-02/P0-03 semantics and Stage 9 Step 6 ID-profile design. P0-04 remains later because publication durability requires a stable manifest/commit-record contract and explicit target OS/filesystem profile.
+- **Identity guard:** OW2-CID-CBOR-1 remains a proposed serialization profile; cross-language conformance is NOT_RUN. P0-01 should represent hash-derived IDs as NOT_COMPUTED and reject premature claims until conformance passes.
+- **Measured overhead:** schema size, validator CPU, encoding/hash CPU, lineage lookup, storage amplification, throughput, latency and rework NOT_MEASURED.
+- **Disposition:** STATIC_RECONCILIATION_COMPLETE; NO_CANONICAL_PIPELINE_CHANGE; NO_RUNTIME_CHANGE; P0-01 SPECIFICATION SELECTED AS NEXT BOUNDED ACTION; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW. No empirical or simulation result.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-GAMEPLAY-LABEL-STAGE4
+
+- **Scope:** Static variable-to-chunk/event conformance design for TASK-OW2-GAMEPLAY-TELEMETRY-001 Stage 4; synthetic fixtures only; no runtime profiling.
+- **Variable mapping:** role/hero (Support, Moira/Kiriko priority), 2026 upload eligibility, creator/video/match source groups, patch/map/mode/rank/composition/fight context, event classes, t_position_ready/t_tank_commit/t_support_response/t_enemy_response/t_space_change/t_conversion, proposal class/actionness/center signals, entropy/margin/disagreement, onset/offset uncertainty, and source PTS/timebase/frame/chunk lineage are all mapped to explicit conformance vectors.
+- **Architecture path:** ingestion-owned immutable source/timestamp-map/frame/chunk references → downstream event proposals and semantic labels → boundary/relationship uncertainty → stratified review selection → immutable annotation sidecar → creator/video/match-grouped evaluator.
+- **Boundary finding:** gameplay variables can evaluate candidate chunk configurations and define review context, but the telemetry lane must not create chunks, decode video, assign primary frame ownership, or add a second queue/storage path. A single event may reference multiple adjacent chunks without duplicate identity.
+- **Chunk comparison:** existing virtual duration sweep 5/10/20/40/80 seconds retained as baseline candidates. Evaluate event evidence coverage, true context truncation, identity fragmentation, primary-owner violations, boundary-context adequacy, reviewer effort and role/hero/source/context strata. Boundary crossing alone is not truncation.
+- **Review/sampling:** 2026 filter and healer/Moira/Kiriko priority belong at the sampling/stratification layer. Random/equidistant cold-start and independent randomized audit remain necessary before uncertainty-prioritized review. No scalar weights or duration winner selected.
+- **Runtime overhead:** no worker, service, decoder, queue, database, data copy or runtime hop added. Candidate manifest size, metadata overhead, CPU, decode/inference latency, storage, review time and throughput remain NOT_MEASURED.
+- **Disposition:** DESIGN_SPECIFICATION_CREATED; NOT_IMPLEMENTED / NOT_EXECUTED / NOT_BENCHMARKED. No canonical ingestion change. OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical results.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7
+
+- **Scope:** P0-01 schema/semantic-validator design and machine-readable vector descriptors; static architecture review only.
+- **Pipeline path reviewed:** source reference → optional authorized media revision → timestamp-map revision → chunk-plan revision → primary chunk ownership → job/attempt/worker observations → validation result → publication revision → independent annotation sidecar → downstream telemetry evaluator.
+- **Finding:** The two new design artifacts formalize existing record boundaries; they add no runtime hop, worker, queue, service, decoder, storage system, media copy, or second chunker.
+- **Boundary:** Ingestion owns source/time/frame/chunk/job/publication lineage. Gameplay telemetry owns event/label semantics in an independently versioned sidecar consuming immutable references. Event identity may span chunks; ownership does not.
+- **Measured overhead:** schema bytes in deployed manifests, JSON parse/schema-validation CPU, semantic-validator CPU, diagnostic volume, lineage lookup latency, resource use, storage amplification, throughput and review overhead NOT_MEASURED.
+- **Potential overhead sources (static inference):** nested tagged metric objects, per-frame timestamp records, repeated parent references, diagnostic accumulation and cross-record uniqueness/coverage passes. No cost estimate asserted.
+- **Optimization guard:** do not compress away provenance, typed missingness, exact integer PTS/timebase, primary ownership, or parent lineage. Any compact projection must be derived/export-only and preserve canonical source records.
+- **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; DRAFT_SCHEMA_ONLY; VECTORS_SPECIFIED_NOT_EXECUTED; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION. No profiling, simulation, benchmark or empirical result.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-P0-01-PARALLEL-CANDIDATE-RECONCILIATION
+
+- **Scope:** Static comparison of two draft schema/vector packets; no runtime profiling.
+- **Architecture path:** SourceReference → optional authorized MediaObjectRevision → TimestampMapRevision → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → independent AnnotationSidecarRevision → downstream telemetry.
+- **Finding:** Candidate B's 11-type model makes MediaObjectRevision and WorkerObservation explicit; Candidate A's 9-type model has a more compact envelope and nuanced validation dispositions. Neither draft is canonical or complete. Both preserve the ingestion/annotation boundary.
+- **Risk:** Parallel draft count increases review/selection overhead and can create schema-version ambiguity if both are treated as canonical. Preserve both as source candidates, select one successor through an explicit versioned reconciliation; do not merge implicitly.
+- **Runtime overhead:** no worker, service, queue, decoder, storage system, data copy or runtime hop added. Manifest bytes, schema/semantic validation CPU, metric registry size, diagnostic volume, lineage lookup and review overhead NOT_MEASURED.
+- **Optimization guard:** do not remove source/timebase/ordinal/equal-PTS/typed-missingness/parent lineage to reduce manifest size. Any compact projection must be derived-only and preserve immutable canonical records.
+- **Disposition:** NO_RUNTIME_CHANGE; NO_CANONICAL_PIPELINE_CHANGE; TWO_DRAFTS_PRESERVED; SUCCESSOR_REQUIRED; TESTS_NOT_RUN; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION; no simulation or empirical results.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-VIDEO-INGEST-P0-01-SUCCESSOR-0.3.0
+
+- **Scope:** Static schema/registry/vector reconciliation and selected branch-delta review.
+- **Architecture path:** SourceReference → optional authorized MediaObjectRevision → TimestampMapRevision/frame table → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → independent AnnotationSidecarRevision → downstream evaluator.
+- **Finding:** Successor 0.3.0 adds no runtime worker, service, queue, API, decoder, storage system, media copy or pipeline hop. It formalizes existing record boundaries.
+- **Data-model improvement:** Explicit MediaObjectRevision and WorkerObservation preserve byte identity and sampled resource telemetry as separate immutable record types. Typed parent references improve lineage inspectability. Metric registry names and missingness are closed by a versioned reference.
+- **Potential overhead (static inference only):** More typed parent objects, required frame-row metadata, uncertainty objects, and registry references increase manifest bytes and parse/validation work. No cost estimate is asserted.
+- **Measured overhead:** schema bytes per real manifest, JSON parse/schema validation CPU, semantic validation CPU, lineage lookup, diagnostic volume, throughput, memory and storage amplification NOT_MEASURED.
+- **Optimization guard:** do not compress away PTS/DTS/timebase, ordinal ownership, equal-PTS grouping, typed missingness, parent lineage, uncertainty, or rights state. Compact projections must remain derived-only.
+- **Disposition:** DRAFT_0.3.0_CREATED; NOT_CANONICAL; NOT_ENGINE_VALIDATED; VECTORS_NOT_EXECUTED; NO_RUNTIME_CHANGE; P0-04 OPEN; OW2-BLK-006 ACTIVE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical result.
+- **Next measurement:** first complete Draft 2020-12 structural validation and semantic test harness against synthetic fixture oracles; no media benchmark before separate rights gate.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-PS1-POC-001
+
+- **Scope:** Successor-branch preflight and Task 1 pure offline PowerShell session/preview model; static architecture review plus Windows PowerShell 5.1 test-first execution.
+- **Architecture path:** Manual UI action (UI NOT YET IMPLEMENTED) → pure PowerShell session model → synthetic event/mock-target state → command-preview record. No bridge, transport, network, game/provider, or device path exists in the POC core.
+- **Legacy artifact:** The old combined audit script was carried forward unchanged as a separate audit harness; it is not imported by the POC core and is not the desktop application.
+- **Runtime architecture delta:** One pure core module and one test workflow added; no product runtime hop, worker, queue, service, network request, bridge adapter, device transport, polling, background task, or persistent data store added.
+- **CI process observation:** GitHub Actions Windows runner executed the test script using Windows PowerShell 5.1.0.26100.34029. Two RED runs confirmed the expected missing-core failure before source creation. Core GREEN run 50430722786 was still IN_PROGRESS at audit time; no GREEN claim.
+- **Potential process gain:** The Windows runner supplies the target PowerShell 5.1 runtime when the connected development environment cannot execute it locally. This is a reusable candidate method, but end-to-end efficiency and rework reduction are NOT_MEASURED; no promotion.
+- **Measured overhead:** Product runtime CPU/memory/latency = NOT_MEASURED (no app/UI runtime). CI runner duration/cost = NOT_RECONCILED. No performance claim.
+- **Static risk review:** Core source contains no Invoke-WebRequest, Invoke-RestMethod, TcpClient, HttpClient, Start-Process, Get-Process, Get-CimInstance, or WebSocket use. Documentation mentions WebSocket only in an explicit prohibition/non-goal.
+- **Optimization/safety guard:** Keep mock target IDs synthetic; keep preview object non-dispatchable; do not add an adapter/transport or live event source in this POC. Any later production path requires TASK-CORE-002 and separate authorization/endpoint gates.
+- **Disposition:** OFFLINE_CORE_AUTHORED; TESTS_RED_CONFIRMED; GREEN_PENDING; GUI_NOT_STARTED; NO_LIVE_ACCESS; NO_CANONICAL_PRODUCT_CHANGE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION from Actions logs; no simulation beyond test fixtures, no empirical gameplay/device behavior.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-PASS
+
+- **Scope:** Static adversarial review of P0-01 schema 0.3.0, metric registry v1.0.0 and 36 conformance vector descriptors.
+- **Architecture path:** Source reference → media revision → timestamp-map/frame table → chunk plan/ownership → job/attempt/worker observations → validation result → publication revision; annotation sidecar remains a separately versioned evidence layer. No runtime path was executed or changed.
+- **Findings:** F-01 exact signed-int64 bounds wrong by 192/193; F-02 registry-to-metric value/unit/domain/dependency binding absent; F-03 COMMITTED publication may carry null commit-marker/durability reference; F-04 duplicate serialized keys require raw parser rejection before materialization; F-05 date-time format is not guaranteed assertion by default; F-06 vectors remain descriptors without complete executable inputs/mutations/checkers.
+- **Static integrity:** 11 record branches; 25 metric names; 36 unique vector IDs; P01-26 has two subcases; P01-01/02 have independent oracle descriptors. All vector/oracle execution remains NOT_RUN.
+- **Runtime architecture delta:** None. No worker, queue, decoder, storage, parser, validator, media copy, publication service, annotation path, or pipeline hop added.
+- **Measured overhead:** CPU, memory, latency, parser cost, schema-validation cost, vector execution cost, throughput and storage overhead NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. Exact report blob 7d19506b237b13aa6c40e24c87462d51c3805dfc.
+- **Disposition:** DESIGN_GAPS_IDENTIFIED; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. No canonical pipeline change.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW
+
+- **Scope:** Static second-pass review of P0-01 schema 0.3.0, metric registry v1.0.0 and 36 conformance descriptors; exact blobs `7cd561692356e630d0e6c8ac2abfa0049124a735`, `36ace79207674f2161db775785b70068cc798e14`, `f228eced3680887ca715f88234c5d8697ce1f9d2`.
+- **Architecture path:** SourceReference → MediaObjectRevision → TimestampMapRevision/frame table → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → AnnotationSidecarRevision. Review only; no runtime component added.
+- **Findings:** 11 review findings (F01–F11) recorded in the adversarial report. Cross-artifact checks confirm 11 record types, exact 25-name metric/reason crosswalk, and 36 unique vector IDs. Default date-time format semantics, int64 bounds, metric dependency closure, authority operation coupling, uncertainty representation, frame quarantine consistency, frame-row schema identity, media-object lineage, publication state, semantic validation, and annotation evidence semantics remain remediation items.
+- **Runtime delta:** no worker, queue, service, decoder, API, storage component, media copy, process, or pipeline hop added or changed.
+- **Potential overhead:** none measured; review artifacts add repository documentation only. Schema bytes, parse/validation CPU, semantic validation CPU, lineage lookup, manifest size, throughput and memory remain NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + EXTERNAL specification intake + DERIVATION. JSON syntax parse PASS; JSON Schema engine NOT_RUN; vectors NOT_EXECUTED; semantic validator NOT_IMPLEMENTED.
+- **Safety:** no media bytes/playback/annotation/training/live activity; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Disposition:** REVIEW_COMPLETE / REMEDIATION_REQUIRED / NO_RUNTIME_CHANGE / NO_PERFORMANCE_CLAIM.
+
+ 
+### ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-A9-CROSS-REVIEW-RECONCILIATION
+
+- **Correction:** The metric registry contains a top-level derived_metric_dependencies map. Three derived metrics refer to four dependency symbols that are not among the 25 metric entries and have no typed raw-input registry in the reviewed packet. Earlier wording that no dependency declarations exist is superseded.
+- **Additional review:** Formal Definitions amendment A9 / report blob af9300b7c7b98794e805106f08540d8883579573 adds authority-operation coupling, uncertainty-kind completeness, frame quarantine consistency, frame-row resource identity, timestamp-map media-object lineage, semantic validator stable rules, and MISSING/UNDEFINED annotation evidence minima.
+- **Claim reconciliation:** OW2-KNOW-049/050 are the canonical A9 claims (format annotation; undefined dependency input symbols). Duplicate same-ID claims from the parallel continuation were marked superseded in the knowledge ledger; no extra claim slots are counted.
+- **Updated continuation report:** blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
+- **Runtime architecture:** unchanged; no runtime hop, worker, queue, decoder, storage, parser, validator, media copy or pipeline hop added. Overhead NOT_MEASURED.
+- **Disposition:** consolidated review complete; schema 0.3.0 REMEDIATION_REQUIRED / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+
+## ARCH-AUDIT-2026-12-19-OW2-ORIENTATION-TURN3
+
+- **Scope:** Turn-open governance, queue, pointer, blocker, checklist, handoff, shared knowledge and root-footer reconciliation for TASK-OW2-VIDEO-INGEST-001. Documentation-only; no runtime pipeline or media work.
+- **Structural observations:** No runtime worker, queue, decoder, parser, validator, storage component, media copy or pipeline hop added or changed. One current pointer preflight receipt is appended to preserve the exact issue/blocker snapshot. Root footer state was stale relative to the latest A9 handoff and requires additive field reconciliation.
+- **Measured overhead:** CPU, memory, latency, I/O, parsing, throughput, storage and review-time overhead NOT_MEASURED. No baseline or runtime telemetry available in this slice.
+- **Evidence:** STATIC_REPOSITORY_REVIEW; exact current branch file fetches; no execution.
+- **Risk/limitation:** GitHub Contents API fetches are sequential for writes; no parallel writes to same file. Root footer is a large historical YAML document; update only existing state fields and preserve all history.
+- **Disposition:** NO_RUNTIME_CHANGE / NO_PERFORMANCE_CLAIM / ORIENTATION_STATE_RECONCILIATION.
+- **Next action:** Produce the consolidated F01–F11 remediation matrix as one bounded planning artifact, with no schema or validator edits.
+
+## ARCH-AUDIT-2026-12-19-OW2-F3-ORIENTATION-001
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root Turn 1; branch `community-development`; starting head `bda878815199fc18e9de921ff142f1535f1d5395`.
+- **Scope:** f3 public metadata/audit note → existing single-export YOLO/COCO audit utility → .a provenance envelope → .b source-group/exact-hash audit → .c semantic/lineage gate → .d TEMP-A grouping → .e synthetic integration tests → future cross-version family report.
+- **Evidence:** STATIC_REVIEW of exact fetched repository blobs; no runtime profiling, test execution, dataset bytes, or local performance measurements.
+- **Finding 1:** The existing `audit_dataset.py` already handles a single export's class/object counts, image hashes, dHash candidates, split counts, optional manifest source-group metadata, annotation geometry, and read-only behavior. A second parser would duplicate existing work unless a specific gap is demonstrated.
+- **Finding 2:** The .a–.e validators form a separate synthetic provenance/semantic/temporal admission pipeline; they do not by themselves establish real Roboflow source identity, actual annotation semantics, or cross-project duplicate overlap.
+- **Potential boundary:** A future f3 family-level utility may need to reconcile multiple version manifests and cross-version identity/group relations, but that is a candidate only until the existing utility's complete report schema and manifest contract are inspected.
+- **Unmeasured:** wall time, memory, I/O, duplicate-search cost, parser overhead, and authoring effort.
+- **Risks/falsifiers:** A family-level wrapper may duplicate existing fields or incorrectly infer source independence from matching totals/filenames. Falsified if an exact audit of the existing contract shows it already performs complete cross-version grouping and report reconciliation.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; retain current utility; Stage 2/3 static design before any implementation.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2 — single-file video-ingestion candidate architecture audit
+
+- **Scope:** isolated candidate branch candidate/ow2-single-ps1-video-ingestion; PowerShell 5.1 orchestrator only. Script blob b92fa2f31253b52b6f9343b95652669ee4c74890; tested branch head 9a37591722cff35adc27b34d0c1b197b9d2e531f.
+- **Architecture:** one sequential PS1 entry point. Optional acquisition uses aria2c continuation cache; media probe and physical segmentation use ffprobe/FFmpeg; Drive backup uses rclone copy/check. No worker pool, browser automation, game/provider client, Lovense bridge, device adapter, or dispatch path.
+- **Pipeline outputs:** reference-only intake template; batch/source/chunk manifests; virtual chunk candidates for 5/10/20/40/80-second PTS intervals; probe hash records; source clock maps; metadata/event label sidecars; storage ledger; work-remaining report; remote backup verification state.
+- **Rights/safety boundary:** source status must be AUTHORIZED plus evidence file SHA-256, source owner, authority basis, reviewer/time, permitted purpose and retention reference. This is explicitly user-attested and not independently verified. YouTube/youtu.be/googlevideo platform media URLs are denied; no cookies, scraping, browser session, platform API extraction or stream manifests. CI did not access media.
+- **CI evidence:** Windows PowerShell 5.1.26100.34029 on Windows Server 2025; Actions run 50476723737 / job 155749684392; 15 pure synthetic assertions PASS; real catalog parser passed for 112 unique IDs. Catalog metadata: 17 VERIFIED, 95 STATUS_NOT_EXPLICIT, 50 ISO 2026 upload dates, 23 unknown/unparsed dates. All 112 rights UNKNOWN.
+- **Static scan:** candidate script inspected for selected web request/client, process-control, Lovense bridge/port and prohibited platform-acquisition patterns. No Invoke-WebRequest/Invoke-RestMethod/WebClient/HttpClient/TcpClient/UdpClient/Start-Process/Stop-Process/Get-Process/Remove-Item/Set-Content/Out-File/Lovense bridge or known bridge-port matches. The script does intentionally invoke aria2c, FFmpeg/ffprobe and rclone only in explicit materialization mode.
+- **Potential overhead (static inference):** serial downloads and serial per-source ffprobe/FFmpeg work; chunk-sidecar JSON write per chunk; persistent download cache; virtual sweep count scales with source duration divided by target chunk length. No concurrency or GPU acceleration. The script avoids a large frame-index materialization at this stage.
+- **Measured performance/resource overhead:** NOT_MEASURED. The 50 GB gate is a conservative estimate, not measured peak storage; storage ledger captures free space and byte totals during a real run but has not yet been exercised. Throughput, RAM, CPU, boundary drift, Drive upload time and peak working set NOT_RUN.
+- **Correctness limitation:** FFmpeg segment_time is a target; stream-copy physical cuts are keyframe/GOP aligned approximate. Candidate currently checks time_base and segment start correspondence within 1.5 source ticks; end boundary and full frame index remain unverified. PyAV/Decord/DALI not executed.
+- **Disposition:** CANDIDATE_CODE_AND_METADATA_CI_PASS; END_TO_END_NOT_RUN; NOT_PROMOTED; NO_PERFORMANCE_CLAIM; NO_MEDIA_ACQUIRED.

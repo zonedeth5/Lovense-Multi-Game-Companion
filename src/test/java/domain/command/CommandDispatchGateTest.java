@@ -258,7 +258,7 @@ public final class CommandDispatchGateTest {
                 new StopTargetValidator(Duration.ofSeconds(5), clock::get),
                 new AuthorizationGrantValidator(Duration.ofSeconds(5), clock::get,
                         new AuthorizationGrantValidator.ReplayRegistry()),
-                () -> snapshot(clock.get(), "toy-A"), () -> session);
+                () -> snapshot(clock.get(), session, "toy-A"), () -> session);
         return new Fixture(service, clock);
     }
 
@@ -285,6 +285,12 @@ public final class CommandDispatchGateTest {
 
     private static StopTargetValidator.DiscoverySnapshot snapshot(long now, String... toyIds) {
         return new StopTargetValidator.DiscoverySnapshot("snapshot-1", 3L, now, List.of(toyIds));
+    }
+
+    private static StopTargetValidator.DiscoverySnapshot snapshot(
+            long now, long bridgeSessionGeneration, String... toyIds) {
+        return new StopTargetValidator.DiscoverySnapshot(
+                "snapshot-1", 3L, now, List.of(toyIds), bridgeSessionGeneration);
     }
 
     private record Fixture(CommandAdmissionService service, AtomicLong clock) { }

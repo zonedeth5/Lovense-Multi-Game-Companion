@@ -132,3 +132,18 @@ Every LLM, scheduled worker, automation, and manual continuation MUST:
 **Failure behavior:** If sign-in cannot be recorded, the shared knowledge document cannot be read, or the register conflicts with the queue, stop the affected substantive task and record the blocker. Do not silently bypass the protocol.
 
 **Scope:** This is an additive coordination protocol. It does not change product priorities, protected foundations, safety gates, permissions, evidence standards, or the nine-stage task sequence.
+
+
+## MOD-OW2 per-turn governance and claim-intake override — user-authorized 2026-12-18
+
+This additive rule applies only to Overwatch module project turns and supplements the nine-stage protocol.
+
+1. **Full governance read:** At the beginning of every MOD-OW2 project turn, read the complete current `modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md` (or its later successor), verify its exact blob SHA/version, and record it in the sign-in/read receipt. Do not use a cached excerpt as the turn-open governance read.
+2. **Process memory:** Read the complete `docs/governance/SHARED_AGENT_KNOWLEDGE.md` every turn. Append durable process decisions/facts/corrections after work when warranted; otherwise record `NO_NEW_MEMORY_CHANGE`.
+3. **Two claims:** Target two new high-signal, source-backed claims per MOD-OW2 turn, maximum two. Each must pass the provenance/method/scope/assumption/limitation/uncertainty/counterevidence/falsifier/evidence-class/verification requirements. Route claims to the correct source, adaptation, or research ledger.
+4. **Shortfall:** Never fabricate claims or weaken source quality to fill a quota. If fewer than two qualify, record the actual search scope and `NO_NEW_CLAIM` for each unfilled slot, with reason.
+5. **Precedence:** For MOD-OW2 only, this rule supersedes the earlier “one knowledge claim or explicit NO_NEW_CLAIM per completed turn” sentence in the nine-turn protocol. It does not change one-stage/one-bounded-task discipline or claim ownership.
+6. **Footer:** Every user-visible MOD-OW2 project response ends with the complete valid YAML persistence footer. After repository work, update the canonical root footer additively and fetch back the exact contents before claiming persistence.
+7. **No counter inference:** Read the root footer at turn opening and preserve its latest confirmed run/cycle/turn counters; never infer a new counter from chat-turn numbering.
+
+This is a user-authorized process overlay, not a product feature, safety permission, media-rights grant, or canonical video-pipeline change.
