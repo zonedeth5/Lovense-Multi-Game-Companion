@@ -2134,3 +2134,13 @@ Pair-level acceptance is conjunctive:
 - **Global audit limitation:** prior global checklist audit FAIL_RETAINED (37 historical duplicate IDs) remains unresolved; this scoped check does not clear it.
 - **Reconciliation:** A9 formal definitions/report findings F01–F11 supersede the earlier six-finding summary; schema 0.3.0 remains draft and noncanonical.
 - **Evidence:** STATIC_REPOSITORY_REVIEW only; no tests, schema engine, vectors, media or runtime.
+
+
+### CHK-AUDIT-2026-12-19-OW2-RUN7-G190-M189-STAGE9-STEP7-RECONCILIATION-001 — recursive active-checklist structural audit
+
+- **Scope:** canonical active checkbox region from Tier 1 through Tier 3 and governance queue, ending before the Per-item record and historical execution log. Historical log entries were excluded from stable-ID counting.
+- **Counts:** 87 active rows; 24 checked; 63 unchecked.
+- **Structural checks:** duplicate stable IDs 0; orphan children 0; child-before-parent ordering violations 0; checked parents with open descendants 0.
+- **Video-ingestion subtree:** parent and children .a–.h remain unchecked/open; no Stage 9 review changed any acceptance checkbox.
+- **Result:** PASS_WITH_OPEN_WORK for the active structural region. This does not erase the separate historical global audit warning about duplicate IDs in the execution-log/history region, which was outside this audit scope.
+- **Governance reconciliation:** two concurrent Stage 9 Step 7 review reports remain preserved; F01–F11 are the consolidated Formal Definitions A9 findings. Next task is one remediation matrix/delta proposal before schema changes.
