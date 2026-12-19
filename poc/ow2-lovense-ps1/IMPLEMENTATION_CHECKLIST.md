@@ -10,7 +10,7 @@
 - [x] PS1-POC-005 Offline core tests authored first.
 - [x] PS1-POC-006 Windows PowerShell 5.1 RED observed on missing core module (Actions runs 50430576634 and 50430665210).
 - [x] PS1-POC-007 Pure offline core module authored.
-- [ ] PS1-POC-008 Windows PowerShell 5.1 GREEN test run and raw-log inspection.
+- [x] PS1-POC-008 Windows PowerShell 5.1 GREEN test run and raw-log inspection (Actions 50430754847; 39 assertions).
 - [ ] PS1-POC-009 Expand synthetic fixture schema and malformed/duplicate/unknown cases.
 - [ ] PS1-POC-010 Build Windows Forms UI with manual profile selection and explicit preview button.
 - [ ] PS1-POC-011 Add one-click relative-path launcher.
@@ -31,3 +31,10 @@
 | Workflow | FETCHBACK_VERIFIED | blob d4a7143b8eea669acbac81461219a5141fb7d941 |
 | GUI | NOT_STARTED | NOT_RUN |
 | Live endpoint/device | NOT_AUTHORIZED / NOT_RUN | no access |
+
+
+## GREEN evidence addendum
+
+- Run 50430754847 completed SUCCESS; job 155603344129; PowerShell 5.1.0.26100.34029; `PASS: 39 assertions`.
+- Exact core/test/workflow blobs: `0bc91b1691ca8019b0348fad8baa8e4e91f29555` / `4441c5542569f5926b0365ea0be3774868e0250a` / `d4a7143b8eea669acbac81461219a5141fb7d941`.
+- This closes only Task 1's offline model tests. UI, fixture expansion, launcher, real endpoint, live game, bridge, and device remain open or prohibited.
