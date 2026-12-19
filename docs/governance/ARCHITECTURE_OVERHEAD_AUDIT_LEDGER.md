@@ -2428,3 +2428,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** CPU, memory, latency, parser cost, schema-validation cost, vector execution cost, throughput and storage overhead NOT_MEASURED.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. Exact report blob 7d19506b237b13aa6c40e24c87462d51c3805dfc.
 - **Disposition:** DESIGN_GAPS_IDENTIFIED; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. No canonical pipeline change.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW
+
+- **Scope:** Static second-pass review of P0-01 schema 0.3.0, metric registry v1.0.0 and 36 conformance descriptors; exact blobs `7cd561692356e630d0e6c8ac2abfa0049124a735`, `36ace79207674f2161db775785b70068cc798e14`, `f228eced3680887ca715f88234c5d8697ce1f9d2`.
+- **Architecture path:** SourceReference → MediaObjectRevision → TimestampMapRevision/frame table → ChunkPlanRevision → ChunkOwnership → Job/Attempt/WorkerObservation → ValidationResult → PublicationRevision → AnnotationSidecarRevision. Review only; no runtime component added.
+- **Findings:** 11 review findings (F01–F11) recorded in the adversarial report. Cross-artifact checks confirm 11 record types, exact 25-name metric/reason crosswalk, and 36 unique vector IDs. Default date-time format semantics, int64 bounds, metric dependency closure, authority operation coupling, uncertainty representation, frame quarantine consistency, frame-row schema identity, media-object lineage, publication state, semantic validation, and annotation evidence semantics remain remediation items.
+- **Runtime delta:** no worker, queue, service, decoder, API, storage component, media copy, process, or pipeline hop added or changed.
+- **Potential overhead:** none measured; review artifacts add repository documentation only. Schema bytes, parse/validation CPU, semantic validation CPU, lineage lookup, manifest size, throughput and memory remain NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + EXTERNAL specification intake + DERIVATION. JSON syntax parse PASS; JSON Schema engine NOT_RUN; vectors NOT_EXECUTED; semantic validator NOT_IMPLEMENTED.
+- **Safety:** no media bytes/playback/annotation/training/live activity; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
+- **Disposition:** REVIEW_COMPLETE / REMEDIATION_REQUIRED / NO_RUNTIME_CHANGE / NO_PERFORMANCE_CLAIM.
