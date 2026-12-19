@@ -26,3 +26,4 @@ jobs:
         run: |
           $PSVersionTable.PSVersion
           .\tests\powershell\Test-Ow2LovenseCore.ps1
+          .\tests\powershell\Test-Ow2LovenseAudit.ps1
