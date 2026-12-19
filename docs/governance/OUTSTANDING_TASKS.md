@@ -2668,3 +2668,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN. No media bytes, playback, acquisition, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
 - **Architecture:** no runtime hop added; overhead NOT_MEASURED. NO_NEW_PROCESS_ADAPTATION.
 - **Next:** prepare an additive schema 0.4.0 amendment plan addressing F-01..F-06, preserving schema 0.3.0, Candidates A/B and P01-01..P01-36; no implementation, engine execution, vector execution or media access.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — Stage 9 Step 7 second adversarial review disposition (2026-12-19)
+
+- **Slice status:** DONE_LOCALLY for static review/report and ledger updates; parent remains CLAIMED / OPEN.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md; blob af9300b7c7b98794e805106f08540d8883579573.
+- **Findings:** F01–F11; remediation required. No schema/registry/vector files changed; no acceptance checkbox closed.
+- **Verification:** exact fetchback of three inputs; JSON syntax parse PASS; 11 branches, 25 metric names/reasons exact, 36 unique vectors; JSON Schema engine NOT_RUN, semantic validator NOT_IMPLEMENTED, vectors NOT_EXECUTED.
+- **Claims:** OW2-KNOW-049/050; adaptations ADAPT-OW2-048/049 proposed/unpromoted.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; media and live operations NOT_RUN.
+- **Next:** prepare versioned 0.3.1 remediation matrix/delta proposal, preserving 0.3.0 and P01 IDs; no schema mutation or validator implementation in that slice.
