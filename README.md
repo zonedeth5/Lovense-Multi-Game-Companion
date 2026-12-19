@@ -42,7 +42,7 @@ All manual and scheduled loops use a generic queue-driven process. Each run clai
 - docs/governance/PROCESS_IMPROVEMENT_LEDGER.md — 10% process-improvement allocation and reusable learning.
 - docs/governance/MODULE_WORKSPACE_TEMPLATE.md — cloneable structure for each module.
 - STATE_CONSTITUTION.md — protected project constitution.
-- YAML_PERSISTENCE_STATE_FOOTER.yaml — current state pointer.
+- YAML_PERSISTENCE_STATE_FOOTER.yaml — canonical current state; YAML_PERSISTENCE_STATE_HISTORY.yaml — preserved prior state records.
 - docs/verification/ — deferred joint verification records.
 
 ## Repository layout

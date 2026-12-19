@@ -53,7 +53,7 @@ yaml_persistence_state_footer:
     atomic_read_map: "docs/governance/ATOMIC_READ_MAP.md; per-turn claim routing and architecture audit added 2026-12-11; nine-turn stage protocol added 2026-12-15"
     module_development_pointer: "docs/MODULE_DEVELOPMENT.md"
     single_feature_io_standard: "docs/governance/SINGLE_FEATURE_IO_OPERATING_STANDARD_v0.1.md; proposed v0.1; canonical source→normalizer→feature record→algorithm adapter→result pipeline"
-    home_governance: "home-governance/README.md; USER_VERIFIED_REQUIREMENTS.md; powershell/; YAML_PERSISTENCE_STATE_FOOTER.yaml mirror (root remains canonical)"
+    home_governance: "home-governance/README.md; USER_VERIFIED_REQUIREMENTS.md; powershell/; current state in root YAML_PERSISTENCE_STATE_FOOTER.yaml; prior state records in YAML_PERSISTENCE_STATE_HISTORY.yaml"
     module_workspace: "modules/core-command-safety/; modules/overwatch-2/; modules/fortnite-zero-build/"
     module_primary_governance: "modules/core-command-safety/MODULE_PRIMARY_GOVERNANCE.md v1.0"
     module_instructions: "modules/core-command-safety/AGENT_INSTRUCTIONS.md"
