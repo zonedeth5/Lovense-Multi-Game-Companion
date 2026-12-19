@@ -87,3 +87,14 @@
 | Local Windows execution | NOT_RUN | No local computer session used |
 | Launcher / user instructions | NOT_STARTED | NOT_RUN |
 | Live game / provider / network / bridge / device | NOT_AUTHORIZED / NOT_RUN | no access or actuation |
+
+
+## Stage 9 recursive acceptance audit — 2026-12-19
+
+- **Audit report:** `poc/ow2-lovense-ps1/STAGE9_RECURSIVE_ACCEPTANCE_AUDIT_2026-12-19.md`; report commit `bc4244a002cac2ec6c08935e97d8374c59bae6ba`.
+- **Disposition:** PARENT POC NOT COMPLETE. The hosted UI slice is GREEN, but the complete POC acceptance is not met.
+- **Superseding current status:** UI-state controller and Windows Forms UI are implemented and passed the 138-assertion hosted CI run. The old evidence-table row saying GUI NOT_STARTED is stale historical text; it is not deleted. See the later UI evidence addendum and Stage 9 report.
+- **Audit-reader integration:** OPEN. The form currently renders the UI-state preview; it does not call `New-Ow2SessionAuditRecord`, `ConvertTo-Ow2LovenseAuditJson`, or `Read-Ow2LovenseAuditRecord`. AUDIT-READER-007 remains unchecked.
+- **Still open:** PS1-POC-009 fixture expansion; PS1-POC-011 launcher; PS1-POC-012 complete runtime-reachable static scan; PS1-POC-013 user instructions; PS1-POC-014 final exact fetchback/acceptance package. UI-009 launcher and UI-010 final scan/instructions remain open.
+- **Verification:** prior Actions run `50469463008` remains the exact 138-assertion GREEN evidence; this audit did not rerun tests, compile, launch locally, or inspect live integrations.
+- **Next bounded action:** add relative-path, no-elevation PowerShell 5.1 launcher and launcher-path tests only. Keep all live paths disabled.
