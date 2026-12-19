@@ -67,20 +67,34 @@ function Test-AuthorizedSource($Source) {
 function Get-CatalogRows([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Catalog not found: $Path" }
     $rows=New-Object System.Collections.Generic.List[object]
+    $headers=@()
     foreach ($line in [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $Path).Path)) {
+        if ($line -match '^\|\s*ID\s*\|') {
+            $headers=@($line.Trim().Trim("|").Split("|") | ForEach-Object {$_.Trim()})
+            continue
+        }
         if ($line -notmatch '^\|\s*(OWV-\d+)\s*\|') { continue }
         $p=@($line.Trim().Trim("|").Split("|") | ForEach-Object {$_.Trim()})
         if ($p.Count -lt 3) { continue }
+        $fields=@{}
+        for ($i=0; $i -lt [Math]::Min($headers.Count,$p.Count); $i++) { $fields[$headers[$i].ToLowerInvariant()]=$p[$i] }
         $url=$null
-        foreach ($field in $p) { if ($field -match '^https?://') { $url=$field; break } }
-        if (-not $url) { continue }
-        $verification="STATUS_NOT_EXPLICIT"
-        foreach ($field in $p) { if ($field -in @("VERIFIED","NEEDS_RECHECK","PENDING_VERIFICATION")) { $verification=$field; break } }
+        if ($fields.ContainsKey("url")) { $url=$fields["url"] }
+        if (-not $url) { foreach ($field in $p) { if ($field -match '^https?://') { $url=$field; break } } }
+        if (-not $url -or $url -notmatch '^https?://') { continue }
+        $title=if($fields.ContainsKey("title")){$fields["title"]}elseif($fields.ContainsKey("video")){$fields["video"]}else{$p[1]}
+        $creator=if($fields.ContainsKey("creator/source")){$fields["creator/source"]}elseif($fields.ContainsKey("creator / player")){$fields["creator / player"]}elseif($fields.ContainsKey("creator")){$fields["creator"]}else{$p[2]}
+        $signal=if($fields.ContainsKey("signal")){$fields["signal"]}elseif($fields.ContainsKey("research tags")){$fields["research tags"]}else{$null}
+        $uploadDate=if($fields.ContainsKey("published")){$fields["published"]}elseif($fields.ContainsKey("published / linked")){$fields["published / linked"]}elseif($fields.ContainsKey("uploaded")){$fields["uploaded"]}else{$null}
+        $verification=if($fields.ContainsKey("verification")){$fields["verification"]}else{"STATUS_NOT_EXPLICIT"}
+        $catalogEvidence=if($fields.ContainsKey("evidence")){$fields["evidence"]}else{$null}
+        $host=([Uri]$url).Host
         $rows.Add([ordered]@{
-            source_id=$p[0]; title=$p[1]; creator_or_source=$p[2]
-            signal=if($p.Count -gt 3){$p[3]}else{$null}; reference_url=$url; catalog_verification=$verification
-            catalog_row_fields=$p; submitted_at_utc=[DateTime]::UtcNow.ToString("o")
-            upload_date=$null; patch=$null; map=$null; mode=$null; rank=$null; composition=$null; role=$null; hero=$null
+            source_id=$p[0]; title=$title; creator_or_source=$creator; signal=$signal
+            reference_url=$url; platform_host=$host; catalog_verification=$verification
+            catalog_evidence=$catalogEvidence; catalog_headers=$headers; catalog_row_fields=$p
+            submitted_at_utc=[DateTime]::UtcNow.ToString("o")
+            upload_date=$uploadDate; patch=$null; map=$null; mode=$null; rank=$null; composition=$null; role=$null; hero=$null
             creator_group_id=$null; match_group_id=$null; events=@()
             authority_status="UNKNOWN"; authority_evidence_ref=$null; authority_evidence_path=$null; authority_evidence_sha256=$null
             source_owner=$null; authority_basis=$null; authority_reviewed_by=$null; authority_reviewed_at_utc=$null
