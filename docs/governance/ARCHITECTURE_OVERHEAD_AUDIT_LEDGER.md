@@ -2461,3 +2461,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** NO_RUNTIME_CHANGE / NO_PERFORMANCE_CLAIM / ORIENTATION_STATE_RECONCILIATION.
 - **Next action:** Produce the consolidated F01–F11 remediation matrix as one bounded planning artifact, with no schema or validator edits.
 
+## ARCH-AUDIT-2026-12-19-OW2-F3-ORIENTATION-001
+
+- **Run/cycle/turn:** Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root Turn 1; branch `community-development`; starting head `bda878815199fc18e9de921ff142f1535f1d5395`.
+- **Scope:** f3 public metadata/audit note → existing single-export YOLO/COCO audit utility → .a provenance envelope → .b source-group/exact-hash audit → .c semantic/lineage gate → .d TEMP-A grouping → .e synthetic integration tests → future cross-version family report.
+- **Evidence:** STATIC_REVIEW of exact fetched repository blobs; no runtime profiling, test execution, dataset bytes, or local performance measurements.
+- **Finding 1:** The existing `audit_dataset.py` already handles a single export's class/object counts, image hashes, dHash candidates, split counts, optional manifest source-group metadata, annotation geometry, and read-only behavior. A second parser would duplicate existing work unless a specific gap is demonstrated.
+- **Finding 2:** The .a–.e validators form a separate synthetic provenance/semantic/temporal admission pipeline; they do not by themselves establish real Roboflow source identity, actual annotation semantics, or cross-project duplicate overlap.
+- **Potential boundary:** A future f3 family-level utility may need to reconcile multiple version manifests and cross-version identity/group relations, but that is a candidate only until the existing utility's complete report schema and manifest contract are inspected.
+- **Unmeasured:** wall time, memory, I/O, duplicate-search cost, parser overhead, and authoring effort.
+- **Risks/falsifiers:** A family-level wrapper may duplicate existing fields or incorrectly infer source independence from matching totals/filenames. Falsified if an exact audit of the existing contract shows it already performs complete cross-version grouping and report reconciliation.
+- **Disposition:** NO_ARCHITECTURE_CHANGE; retain current utility; Stage 2/3 static design before any implementation.
