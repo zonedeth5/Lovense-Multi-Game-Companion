@@ -87,3 +87,22 @@ Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core
 - **Static safety scan:** no matches for the selected network, process, filesystem-write, Lovense adapter, or dispatch API signatures in either audit module. This is a bounded textual scan, not a formal proof.
 - **Limits:** reader consumes only JSON strings supplied in memory; no filesystem import/export UI, GUI, game, network, bridge, device, or actuation is implemented or tested. The parser's validation is not cryptographic authenticity, source authorization, or proof of truth.
 - **Next bounded action:** implement the thin Windows Forms consumer using the core, audit exporter, and reader; retain manual profile selection and explicit preview only; add UI-state tests before implementation.
+
+
+**PS1-CLAIM-005 — Audit-reader validation boundary**
+- **Classification:** OBSERVATION.
+- **Statement:** The offline reader rejects malformed JSON, unsupported schema/evidence, inconsistent event counts, duplicate event/toy IDs, invalid selected targets, and preview dispatch/transport violations before returning a record.
+- **Provenance:** Reader source blob `35d8e9ea42898280e61c33317b9a92aac4b49948`; tests blob `fdbdc81198e14c80c05b093ff3c2577ccbd13426`; Actions run `50452905630`, job `155674892522`.
+- **Assumptions/limits:** Exact schema 1.0.0 and SIMULATION-only contract; tests use synthetic JSON, not untrusted real-world datasets or live sources.
+- **Alternative explanation:** Passing fixtures establish only tested invariants; untested malformed shapes may remain.
+- **Falsifier:** Any malformed record within the declared contract passes, or a valid exporter record is rejected.
+- **Status:** VERIFIED_FOR_21_SYNTHETIC_ASSERTIONS.
+
+**PS1-CLAIM-006 — Shared Windows PowerShell 5.1 CI sequence**
+- **Classification:** OBSERVATION.
+- **Statement:** The branch workflow executes the core, exporter, and reader test scripts sequentially under Windows PowerShell 5.1; the exact reader implementation commit passed all three scripts (77 assertions total).
+- **Provenance:** Workflow blob `2243f381f50a3861440df50be1a7950e7b8fe608`; Actions run `50452905630`, job `155674892522`; raw job log inspected.
+- **Assumptions/limits:** 77 is the sum of assertion counts emitted by the three test scripts, not statement/branch coverage. One Windows Server 2025 hosted runner; no local-machine or cross-platform claim.
+- **Alternative explanation:** The workflow may not yet exercise future GUI/launcher code because those artifacts do not exist.
+- **Falsifier:** Re-run of the same commit shows a missing test invocation or a non-passing script.
+- **Status:** VERIFIED_FOR_THIS_EXACT_CI_RUN.
