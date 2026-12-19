@@ -2144,3 +2144,13 @@ Pair-level acceptance is conjunctive:
 - **Video-ingestion subtree:** parent and children .a–.h remain unchecked/open; no Stage 9 review changed any acceptance checkbox.
 - **Result:** PASS_WITH_OPEN_WORK for the active structural region. This does not erase the separate historical global audit warning about duplicate IDs in the execution-log/history region, which was outside this audit scope.
 - **Governance reconciliation:** two concurrent Stage 9 Step 7 review reports remain preserved; F01–F11 are the consolidated Formal Definitions A9 findings. Next task is one remediation matrix/delta proposal before schema changes.
+
+
+## Candidate-only execution note — TASK-OW2-VIDEO-INGEST-001 (2026-12-19)
+
+- The isolated candidate branch contains a single-file Windows PowerShell 5.1 runner, an integration harness, and a CI workflow.
+- Exact synthetic Windows CI run `50481571970`: 15 embedded assertions PASS; catalog preflight PASS (112/112 rows, 17 metadata VERIFIED, 50 dated 2026, all rights UNKNOWN); full synthetic downloader/probe/chunk/label/manifest/local-backup integration PASS.
+- Raw evidence artifact: `ow2-video-ingestion-synthetic-evidence`, artifact ID `17306399012`.
+- The final work-remaining report now records local-emulator backup verification and preserves frame-index/semantic/benchmark gaps.
+- **No acceptance checkbox changed.** The parent and children `OW2-VIDEO-INGEST-001` and `.a–.h` remain open. This synthetic candidate pass does not satisfy multi-loop orchestration, schema conformance, canonical frame-ordinal ownership, rights, Google Drive, real-media, or production acceptance.
+- Next: implement the source frame index and independently validate timestamp mapping before claiming canonical ownership intervals.
