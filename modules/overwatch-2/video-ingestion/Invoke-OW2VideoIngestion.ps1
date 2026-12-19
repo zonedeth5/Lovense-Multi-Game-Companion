@@ -107,6 +107,7 @@ foreach ($src in $manifest) {
       $record.acquisition_state='BLOCKED_OR_NOT_REQUESTED'
     }
 
+    if ($Mode -eq 'Process' -and $local -and (-not $rights -or -not $authority -or -not $purpose)) { throw 'Processing blocked: local-file ownership is not rights clearance. Set acquisitionAuthorized=true and provide authorityBasis and allowedPurpose.' }
     if ($local -and (Test-Path -LiteralPath $local -PathType Leaf)) {
       if ($Mode -eq 'Inventory') {
         $record.acquisition_state='LOCAL_FILE_DISCOVERED'
