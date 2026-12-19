@@ -79,11 +79,13 @@ function Get-CatalogRows([string]$Path) {
         $rows.Add([ordered]@{
             source_id=$p[0]; title=$p[1]; creator_or_source=$p[2]
             signal=if($p.Count -gt 3){$p[3]}else{$null}; reference_url=$url; catalog_verification=$verification
-            catalog_row_fields=$p
+            catalog_row_fields=$p; submitted_at_utc=[DateTime]::UtcNow.ToString("o")
+            upload_date=$null; patch=$null; map=$null; mode=$null; rank=$null; composition=$null; role=$null; hero=$null
+            creator_group_id=$null; match_group_id=$null; events=@()
             authority_status="UNKNOWN"; authority_evidence_ref=$null; authority_evidence_path=$null; authority_evidence_sha256=$null
             source_owner=$null; authority_basis=$null; authority_reviewed_by=$null; authority_reviewed_at_utc=$null
             permitted_purpose=$null; retention_policy_ref=$null; acquisition_method=$null; local_file=$null
-            direct_file_url=$null; expected_bytes=$null
+            direct_file_url=$null; expected_bytes=$null; expected_sha256=$null
             note="REFERENCE_ONLY; PUBLIC_VISIBILITY_IS_NOT_ACQUISITION_PERMISSION"
         })
     }
@@ -234,7 +236,7 @@ if ($Materialize) {
                 else { throw "Existing partial cache file has no aria2 resume control file; manual review required: $id" }
             }
             if ($needsDownload) {
-                Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--dir=$resumeDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
+                Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--max-redirect=0","--dir=$resumeDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
             }
             $downloadedSize=(Get-Item -LiteralPath $media).Length
             if ($downloadedSize -ne [long]$s.expected_bytes) { throw "Downloaded byte count differs from expected_bytes for $id; partial object retained in resume cache." }
@@ -286,7 +288,7 @@ if ($Materialize) {
                     game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;upload_year=if([string]$s.upload_date -match "^(?<year>\d{4})-\d{2}-\d{2}"){[int]$Matches.year}else{"UNKNOWN"};patch=if($s.patch){$s.patch}else{"UNKNOWN"}
                     map=if($s.map){$s.map}else{"UNKNOWN"};mode=if($s.mode){$s.mode}else{"UNKNOWN"};rank=if($s.rank){$s.rank}else{"UNKNOWN"}
                     composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
-                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role -eq "SUPPORT") -and ([string]$s.hero -in @("MOIRA","KIRIKO")) ){"SUPPORT_MOIRA_KIRIKO"}elseif([string]$s.role -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if([string]$s.upload_date -match "^2026-\d{2}-\d{2}"){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif([string]$s.upload_date -match "^\d{4}-\d{2}-\d{2}"){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
+                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role).ToUpperInvariant() -eq "SUPPORT" -and ([string]$s.hero).ToUpperInvariant() -in @("MOIRA","KIRIKO")){"SUPPORT_MOIRA_KIRIKO"}elseif(([string]$s.role).ToUpperInvariant() -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if([string]$s.upload_date -match "^2026-\d{2}-\d{2}"){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif([string]$s.upload_date -match "^\d{4}-\d{2}-\d{2}"){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
                 }
                 source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_TIMEBASE_AND_SEGMENT_START_MATCH; END_BOUNDARY_NOT_INDEPENDENTLY_VERIFIED"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
                 event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
