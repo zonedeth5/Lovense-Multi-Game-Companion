@@ -122,3 +122,21 @@ Next bounded objective: prepare an additive schema 0.4.0 amendment plan addressi
 - OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN.
 - No schema, registry, vector, canonical pipeline or production artifact modified.
 - Architecture/runtime overhead NOT_MEASURED; no process-efficiency improvement claimed.
+
+
+## Addendum A — cross-review reconciliation and claim-ID collision correction (2026-12-19)
+
+A parallel same-scope review was appended to the Formal Definitions Register as amendment A9 and recorded in report blob af9300b7c7b98794e805106f08540d8883579573. That report and A9 are later repository evidence than the A8 snapshot used at the opening of this review.
+
+### Corrections to this report
+
+1. **Metric dependency correction:** The registry does contain a top-level derived_metric_dependencies map. The earlier statement that the registry has no dependency declarations is superseded. The precise gap is that three derived metrics reference four dependency symbols not defined among the 25 metric entries: shard_wall_time_samples, required_event_intervals, eligible_frame_evidence, accepted_annotation_count. The registry does not specify whether these are raw inputs or omitted metrics, nor provide their type/unit/producer/lineage/missingness contract. Separately, the generic metric schema still does not enforce per-name value_kind, unit or domain against the pinned registry.
+2. **Claim-ID collision:** The A9 review already assigns OW2-KNOW-049 to the EXTERNAL + DERIVATION format-annotation finding (source OW2-SRC-102), and OW2-KNOW-050 to the OBSERVATION + DERIVATION undefined metric-dependency-input finding. The two claim entries appended by this report under those same IDs are duplicate assignments and are superseded as claim records. They are not additional claims and must not be counted toward the per-turn quota. The canonical claim definitions are the A9 entries in KNOWLEDGE_APPLICATION_LEDGER.md.
+3. The signed-int64 finding remains a valid static report finding but is not assigned a separate claim ID in this turn; the two claim slots are already occupied by canonical OW2-KNOW-049/050.
+4. The next handoff is superseded by the later A9 decision: prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 findings F01–F11, preserving 0.3.0 and all P01 identifiers. Do not modify schema files or implement a validator in that planning slice.
+
+### Additional A9 findings incorporated into the review boundary
+
+The A9 report also records: authority status/allowed-operation coupling; incomplete uncertainty-kind shapes; contradictory frame quarantine reason/PTS combinations; unresolved frame-row schema resource identity; optional media-object reference on decoded timestamp maps; explicit semantic-validator rules/stable error codes; and MISSING/UNDEFINED annotation evidence-minimum ambiguity. These findings are not erased by this report's narrower F-01..F-06 list. Use A9's F01–F11 as the authoritative consolidated remediation set.
+
+**Consolidated disposition:** schema 0.3.0 remains DRAFT / NOT_CANONICAL / REMEDIATION_REQUIRED. No engine, semantic validator, parser fixture, vector execution, tests, compile, CI, benchmark or media work was performed.
