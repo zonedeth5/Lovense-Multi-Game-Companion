@@ -11,7 +11,7 @@ Set-StrictMode -Version 2
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $script:UiStatePath = Join-Path $PSScriptRoot 'Ow2LovenseUiState.psm1'
-Import-Module -Name $script:UiStatePath -Force
+Import-Module -Name $script:UiStatePath
 
 function New-Ow2LovensePocForm {
     [CmdletBinding()]
