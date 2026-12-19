@@ -996,3 +996,14 @@ All denominators must be measured with a declared timing method. If not measured
 - **Risks/limits:** validator implementation and configuration are not selected; format libraries differ on leap seconds and edge cases. The source establishes standard semantics, not project runtime behavior.
 - **Acceptance/falsifier:** pinned exact validator/dialect/config plus valid/invalid timestamp vectors; if malformed strings are rejected and UTC semantics enforced, the proposed gap is closed.
 - **Status:** PROPOSED / UNPROMOTED / NOT_IMPLEMENTED.
+
+
+### ADAPT-OW2-049 — Close the metric dependency-input namespace
+
+- **Origin:** OW2-KNOW-050; TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7 second adversarial review.
+- **Source:** Exact schema/registry blobs listed in OW2-KNOW-050.
+- **Adaptation (PROPOSED):** Add a versioned typed dependency-input registry for `shard_wall_time_samples`, `required_event_intervals`, `eligible_frame_evidence`, and `accepted_annotation_count`, or add them as metric entries if they are genuinely metrics. Bind each input to producer, type, unit, provenance, completeness and unavailable reason; validate graph closure and unit-compatible derivations.
+- **Expected benefit:** semantic validators can distinguish missing producer evidence from missing metric values and can compute dependency-unavailable outcomes reproducibly.
+- **Risks/limits:** current records do not establish whether these are intended as metrics or raw inputs. No measurements or derived values were computed.
+- **Acceptance/falsifier:** every dependency symbol resolves exactly once to a typed metric/input contract; unit and missingness tests pass. A pre-existing referenced contract would falsify the claim that the input definitions are absent from the complete project.
+- **Status:** PROPOSED / UNPROMOTED / NOT_IMPLEMENTED.
