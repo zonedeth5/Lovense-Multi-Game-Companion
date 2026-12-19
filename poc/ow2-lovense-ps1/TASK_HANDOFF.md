@@ -50,3 +50,14 @@
 ## Next bounded action
 
 Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core/test revisions, fix only observed failures, and fetch back the exact test/core/workflow blobs. Do not start the GUI until the core tests are GREEN.
+
+
+## Windows PowerShell 5.1 GREEN verification — 2026-12-18
+
+- **Run:** GitHub Actions 50430754847; job 155603344129; completed SUCCESS.
+- **Exact tested commit:** 449eb7b2cc0acbd174add0409911e4377cf4d0c9.
+- **Runtime:** Windows PowerShell 5.1.0.26100.34029 on Microsoft Windows Server 2025.
+- **Result:** PASS: 39 assertions.
+- **Exact files:** core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; test blob 4441c5542569f5926b0365ea0be3774868e0250a; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941.
+- **Interpretation:** the pure session/profile/synthetic-event/mock-target/command-preview model passes its 39 offline assertions on the target PowerShell runtime. This is SIMULATION/TEST evidence only; it does not validate the WinForms UI, real Lovense endpoint, bridge, physical device, Overwatch source, publisher policy, or production integration.
+- **Next bounded action:** add adversarial fixture tests for malformed, duplicate, unknown, and disconnected states, then proceed to the UI only after those remain GREEN.
