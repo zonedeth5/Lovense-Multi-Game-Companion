@@ -6,6 +6,7 @@ on:
       - candidate/ow2-single-ps1-video-ingestion
     paths:
       - 'modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1'
+      - 'modules/overwatch-2/video-ingestion/Test-OW2VideoIngestion.Integration.ps1'
       - '.github/workflows/ow2-video-ingestion-ps1-candidate.yml'
   pull_request:
     branches:
