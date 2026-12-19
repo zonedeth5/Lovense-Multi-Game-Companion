@@ -2440,3 +2440,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + EXTERNAL specification intake + DERIVATION. JSON syntax parse PASS; JSON Schema engine NOT_RUN; vectors NOT_EXECUTED; semantic validator NOT_IMPLEMENTED.
 - **Safety:** no media bytes/playback/annotation/training/live activity; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
 - **Disposition:** REVIEW_COMPLETE / REMEDIATION_REQUIRED / NO_RUNTIME_CHANGE / NO_PERFORMANCE_CLAIM.
+
+ 
+### ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-A9-CROSS-REVIEW-RECONCILIATION
+
+- **Correction:** The metric registry contains a top-level derived_metric_dependencies map. Three derived metrics refer to four dependency symbols that are not among the 25 metric entries and have no typed raw-input registry in the reviewed packet. Earlier wording that no dependency declarations exist is superseded.
+- **Additional review:** Formal Definitions amendment A9 / report blob af9300b7c7b98794e805106f08540d8883579573 adds authority-operation coupling, uncertainty-kind completeness, frame quarantine consistency, frame-row resource identity, timestamp-map media-object lineage, semantic validator stable rules, and MISSING/UNDEFINED annotation evidence minima.
+- **Claim reconciliation:** OW2-KNOW-049/050 are the canonical A9 claims (format annotation; undefined dependency input symbols). Duplicate same-ID claims from the parallel continuation were marked superseded in the knowledge ledger; no extra claim slots are counted.
+- **Updated continuation report:** blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
+- **Runtime architecture:** unchanged; no runtime hop, worker, queue, decoder, storage, parser, validator, media copy or pipeline hop added. Overhead NOT_MEASURED.
+- **Disposition:** consolidated review complete; schema 0.3.0 REMEDIATION_REQUIRED / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
