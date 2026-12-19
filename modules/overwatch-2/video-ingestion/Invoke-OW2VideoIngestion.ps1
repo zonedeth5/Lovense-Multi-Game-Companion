@@ -300,7 +300,8 @@ if ($Materialize) {
         $pattern=Join-Path $oneDir ("chunk_%06d"+$sourceExtension)
         Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0",$pattern) "FFmpeg segmentation" | Out-Null
         if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "FFmpeg segment list missing: $id" }
-        $rows=@([IO.File]::ReadAllLines($csv) | Where-Object {-not [string]::IsNullOrWhiteSpace($_)} | ConvertFrom-Csv -Header @("start_seconds","end_seconds","file_name"))
+        # FFmpeg segment CSV column order is: filename,start_time,end_time (not start,end,filename).
+        $rows=@([IO.File]::ReadAllLines($csv) | Where-Object {-not [string]::IsNullOrWhiteSpace($_)} | ConvertFrom-Csv -Header @("file_name","start_seconds","end_seconds"))
         foreach ($row in $rows) {
             $clip=[string]$row.file_name
             if (-not [IO.Path]::IsPathRooted($clip)) { $clip=Join-Path $oneDir $clip }
