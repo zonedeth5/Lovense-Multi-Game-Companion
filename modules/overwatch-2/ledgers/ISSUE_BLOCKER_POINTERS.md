@@ -1239,3 +1239,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Evidence checked:** current BLOCKER_REGISTER.md rows and closure addenda; exact OW2-PTR-TASK-OW2-VIDEO-INGEST-001 row; current task queue; current module handoff; Stage 9 Step 7 successor report; formal definitions A6–A8; schema/registry/vector fetchback identities. Rights remain UNKNOWN / DEFERRED.
 - **Decision:** PROCEED_WITH_LIMITS for static Draft 2020-12 schema review, metric registry consistency review and vector-descriptor coverage review only. HOLD executable validator, schema-engine execution, vector execution, media acquisition/playback, annotation, training, empirical transfer, P0-04 platform durability, production and live use.
 - **Reviewed before work:** YES.
+
+### Orientation preflight — TASK-OW2-VIDEO-INGEST-001 / Run 7 Global Cycle 190 / orientation turn 3
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; exact mapping confirmed in this file.
+- **Branch basis:** orientation sign-in commit 68e74ed74f04c9e935ec777a658e02da8e2df627; all listed source files fetched again from community-development after sign-in.
+- **Scope:** repository state reconciliation only; no schema, parser, validator, vector, media, or runtime changes.
+- **Blocker snapshot:** OW2-BLK-001 RESOLVED — NOT_RELEVANT; OW2-BLK-002 EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY, NOT_RELEVANT; OW2-BLK-003 RESOLVED — NOT_RELEVANT; OW2-BLK-004 EVIDENCE_PENDING, NOT_RELEVANT; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED, NOT_RELEVANT; OW2-BLK-006 ACTIVE — EXTERNAL_EVIDENCE_GATE, CONSTRAINS media acquisition, rights-dependent processing, annotation truth, training, empirical transfer, production and live use. No blocker status changed.
+- **Task/claim state:** TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN; parent and .a–.h remain unchecked. OW2-KNOW-049/050 remain the only canonical claims from the prior review; no new claim IDs created.
+- **Evidence checked:** current BLOCKER_REGISTER.md; exact pointer row; OUTSTANDING_TASKS.md concurrent-review reconciliation; TASK_HANDOFF.md A9 reconciliation; WORK_CHECKLIST.md scoped and active structural audit; root footer current values and stale handoff fields; complete Shared Agent Knowledge blob 82a1054f50dd2a54864cd42b959fffc04441b140.
+- **Decision:** PROCEED_WITH_LIMITS for documentation-only state reconciliation. No rights, media, test, implementation, or live-use permission inferred.
+- **Reviewed before this turn's state writes:** YES.
+
