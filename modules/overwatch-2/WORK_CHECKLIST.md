@@ -2091,7 +2091,7 @@ Pair-level acceptance is conjunctive:
 **Boundary:** This POC does not close TASK-APP-001, TASK-CORE-002, TASK-POC-TLS-001, any Overwatch live-source policy gate, or any physical-device acceptance criterion.
 
 
-### OW2-PS1-POC-001.h verification addendum
+### Task 1 GREEN verification addendum (PS1 POC)
 
 - Actions 50430754847 SUCCESS; job 155603344129; exact commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9; Windows PowerShell 5.1.0.26100.34029; 39 assertions.
 - Task 1 core tests closed only; UI, fixture expansion, launcher, and live integration remain open or prohibited.
