@@ -24,6 +24,9 @@ on:
       - '.github/workflows/ow2-video-ingestion-ps1-candidate.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   powershell-51-synthetic:
     runs-on: windows-2025
