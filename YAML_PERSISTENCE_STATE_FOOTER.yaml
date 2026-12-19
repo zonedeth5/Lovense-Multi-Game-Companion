@@ -12897,3 +12897,78 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       action: "Stage 9 — perform the recursive POC checklist/acceptance audit, reconcile queue and handoff, and verify every changed artifact; root footer remains the final repository write."
       scope: "Audit only; do not implement launcher or expand scope in Stage 9. Preserve live game/provider/network/bridge/device/dispatch as NOT_RUN and DISABLED."
     footer_addendum_end: true
+
+
+  ps1_stage9_recursive_audit:
+    task_id: "TASK-OW2-PS1-POC-001"
+    pointer_id: "OW2-PTR-TASK-OW2-PS1-POC-001"
+    run: 7
+    global_cycle: 190
+    module_cycle: 189
+    manual_continuation_turn: "4"
+    stage: "Stage 9 — recursive POC acceptance audit"
+    status: "AUDIT_COMPLETE; PARENT_POC_NOT_COMPLETE; LIVE_DISABLED"
+    branch: "integration/ow2-lovense-ps1-successor"
+    branch_head_before_final_footer: "cd5e3aa40cdc2d8982757ee514a86a4218773fda"
+    current_step: "Completed recursive static acceptance audit; reconciled root-footer/handoff/queue next-action conflict; documented stale checklist status; verified current UI does not invoke audit exporter/reader; preserved all live-use gates."
+    audit_report: "poc/ow2-lovense-ps1/STAGE9_RECURSIVE_ACCEPTANCE_AUDIT_2026-12-19.md"
+    audit_report_commit: "bc4244a002cac2ec6c08935e97d8374c59bae6ba"
+    acceptance:
+      core: "PRESENT; prior 39 assertions PASS"
+      audit_exporter: "PRESENT; prior 17 assertions PASS; NOT_INTEGRATED_IN_UI"
+      audit_reader: "PRESENT; prior 21 assertions PASS; NOT_INTEGRATED_IN_UI; AUDIT-READER-007 OPEN"
+      ui_state: "PRESENT; prior 36 assertions PASS"
+      windows_forms: "PRESENT; prior 25 STA assertions PASS"
+      latest_ci: "50469463008; SUCCESS; 138 assertions; exact tested commit 1a8db7e96257e460c64b400f0dad15aabaad53d3"
+      tests_this_turn: "NOT_RUN"
+      launcher: "NOT_IMPLEMENTED"
+      launcher_tests: "NOT_IMPLEMENTED"
+      full_runtime_static_scan: "OPEN; bounded module scans are not complete runtime proof"
+      user_instructions: "OPEN"
+      local_visual_review: "NOT_RUN"
+      parent_poc: "NOT_COMPLETE"
+    claims:
+      - id: "PS1-CLAIM-009"
+        class: "OBSERVATION"
+        status: "VERIFIED_BY_STATIC_SOURCE_REVIEW; UI exporter/reader integration OPEN"
+      - id: "PS1-CLAIM-010"
+        class: "OBSERVATION"
+        status: "VERIFIED_FOR_CURRENT_BRANCH_AUDIT; parent POC IN_PROGRESS"
+    changed_artifacts:
+      - "poc/ow2-lovense-ps1/STAGE9_RECURSIVE_ACCEPTANCE_AUDIT_2026-12-19.md"
+      - "poc/ow2-lovense-ps1/IMPLEMENTATION_CHECKLIST.md"
+      - "poc/ow2-lovense-ps1/TASK_HANDOFF.md"
+      - "docs/governance/OUTSTANDING_TASKS.md"
+      - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
+      - "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
+    fetchback:
+      audit_report: "FETCHBACK_PENDING_FINAL_CHECK"
+      checklist: "0410b091fa9c24ff227dfa7d9a43a47ef29690f5"
+      handoff: "b1f7a8f24dffb3f0e605124c4eb9299c55762c86"
+      queue: "fe3b8d25aa98169322ae54fb8eeef77032a89e85"
+      architecture_audit: "0fde57e8a89eee586af0aa77752048ad3f4b4dcd"
+      process_ledger: "13ad3a203974f45276df4f66a07285e01b0ce57f"
+      sign_in_register: "FETCHBACK_VERIFIED"
+    process_improvement:
+      disposition: "NO_NEW_PROCESS_ADAPTATION"
+      measured_efficiency_gain: "NOT_MEASURED"
+      architecture_runtime_overhead: "NOT_MEASURED"
+    blockers:
+      - "Parent POC remains incomplete: launcher, launcher tests, full-runtime static scan, user instructions, audit exporter/reader UI integration, fixture expansion, final acceptance."
+      - "OW2-BLK-006 ACTIVE; rights/real-media/training/empirical/production/live claims remain held."
+      - "TASK-CORE-002 and endpoint/authorization gates remain prerequisites for future bridge/device integration."
+    safety:
+      evidence_class: "STATIC_REPOSITORY_REVIEW / PRIOR OFFLINE CI OBSERVATION"
+      live_status: "DISABLED"
+      live_game_provider_network_bridge_device_dispatch: "NOT_RUN"
+      local_visual_review: "NOT_RUN"
+      production_merge: "NOT_PERFORMED"
+      pull_request: "NOT_CREATED"
+    next_turn:
+      action: "Add the relative-path, no-elevation Windows PowerShell 5.1 launcher and launcher-path tests only."
+      scope: "Offline/manual POC; no elevation or persistent execution-policy change; retain live game/provider/network/bridge/device/dispatch as NOT_RUN and DISABLED."
+    sign_in: "SIGNIN-2026-12-19-OW2-PS1-STAGE9-AUDIT-001"
+    sign_out: "SIGNOUT-2026-12-19-OW2-PS1-STAGE9-AUDIT-001"
+    sign_in_register_blob: "FETCHBACK_VERIFIED"
+    footer_addendum_end: true
