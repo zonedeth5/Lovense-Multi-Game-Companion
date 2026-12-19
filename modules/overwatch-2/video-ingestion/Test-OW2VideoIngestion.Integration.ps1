@@ -146,6 +146,8 @@ foreach ($labelFile in $labelFiles) {
     Assert-IT ($labelRecord.source_id -eq "OW2-IT-SYNTHETIC-001" -and $labelRecord.source_clock.boundary_alignment -eq "KEYFRAME_ALIGNED_APPROXIMATE") "label record carries source identity and honest boundary status"
 }
 Assert-IT ($summary.drive_backup_status -eq "CHUNKS_LABELS_AND_MANIFESTS_VERIFIED") "chunk, label, and manifest backup verified by rclone check"
+$finalWork = Get-Content -LiteralPath (Join-Path $batch "work_remaining_final.json") -Raw | ConvertFrom-Json
+Assert-IT ($finalWork.drive_backup_status -eq "CHUNKS_LABELS_AND_MANIFESTS_VERIFIED" -and $finalWork.frame_index -eq "NOT_BUILT") "final remaining-work report reflects verified backup and preserves frame-index blocker"
 
 $remoteBatch = Join-Path $backupRoot ([string]$batchManifest.batch_id)
 function Assert-TreeEqual([string]$LocalRoot,[string]$BackupRoot,[string]$Name) {
