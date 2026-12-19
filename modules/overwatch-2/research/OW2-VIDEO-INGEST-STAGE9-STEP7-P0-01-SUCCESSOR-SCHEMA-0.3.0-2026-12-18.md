@@ -63,7 +63,7 @@ Fresh compare calls used `community-development` as the base for candidate branc
 | `research/signal-fusion-pixel-mapping` | 71 | 2,513 | Synthetic/math claim ownership remains separate |
 | `ow2-src-005-stage9-review-2026-12-16` | 0 | 1,208 | Stale relative to current community base |
 
-The main/community comparison direction corrects the prior stale count: with main as base and community as head, community is 2,848 ahead and main 7 ahead. No branch merge or cherry-pick occurred. These branch deltas do not establish code/test acceptance.
+The main/community comparison direction corrects the prior stale count: with main as base and community as head, community is 2,851 ahead and main 7 ahead. No branch merge or cherry-pick occurred. These branch deltas do not establish code/test acceptance.
 
 ## 6. Remaining semantic-validator requirements
 
