@@ -2651,3 +2651,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence limits:** Synthetic JSON only; no UI, filesystem import/export, live source, game, network, bridge, device, or actuation.
 - **Task status:** Remains CLAIMED / IN_PROGRESS because the approved desktop POC acceptance still includes GUI, launcher, instructions, static scan, and final audit.
 - **Next bounded action:** Build the thin Windows Forms UI with manual Overwatch profile selection, synthetic event display, mock target selection, and explicit preview button; write UI-state tests first.
+
+
+### TASK-OW2-PS1-POC-001 progress — 2026-12-19 / offline Windows Forms UI slice
+
+- **Slice result:** UI_STATE_AND_FORM_IMPLEMENTED; WINDOWS_POWERSHELL_5_1_CI_GREEN; PARENT_POC_CLAIMED / IN_PROGRESS.
+- **Artifacts:** `src/powershell/Ow2LovenseUiState.psm1`; `tests/powershell/Test-Ow2LovenseUiState.ps1`; `src/powershell/Ow2LovenseUi.psm1`; `tests/powershell/Test-Ow2LovenseUi.ps1`; updated `.github/workflows/ow2-lovense-ps1-poc.yml`.
+- **TDD RED:** UI-state run 50469100002 / job 155725813532; expected missing UI-state module. UI-form run 50469250819 / job 155726270394; expected missing form module.
+- **TDD GREEN:** Actions run 50469463008 / job 155726946749; exact tested commit 1a8db7e96257e460c64b400f0dad15aabaad53d3; Windows PowerShell 5.1.0.26100.34029; core 39 + exporter 17 + reader 21 + UI-state 36 + UI-form 25 = 138 assertions PASS.
+- **Behavior:** manual OVERWATCH_2 selection; synthetic event display; explicit mock target selection; Preview button only; persistent SIMULATION ONLY label; read-only output. Passive transitions produce no preview; no dispatch/transport path exists in this UI layer.
+- **Evidence limits:** hosted CI only; local Windows run, visual/accessibility review, launcher, full-runtime static scan, user instructions, live game/provider/network/bridge/device and actuation NOT_RUN / NOT_AUTHORIZED.
+- **Task status:** remains CLAIMED / IN_PROGRESS; launcher, full static scan, user instructions and final recursive audit remain open.
+- **Next bounded action:** add the relative-path Windows PowerShell 5.1 launcher and launcher-path tests only; no elevation or persistent execution-policy change.
