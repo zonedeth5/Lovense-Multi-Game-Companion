@@ -2071,3 +2071,21 @@ Pair-level acceptance is conjunctive:
 - **Checklist state:** OW2-VIDEO-INGEST-001.a–.h remain unchecked/open. Global duplicate-ID audit remains FAIL/UNRESOLVED (prior report: 37 duplicates); no claim of global checklist PASS.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media bytes, playback, annotation, training, empirical transfer, production or live use.
 - **Next bounded action:** second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors; no implementation or media access.
+
+
+## Parallel POC checklist — TASK-OW2-PS1-POC-001
+
+- [x] OW2-PS1-POC-001.a — Register task and issue pointer; offline/mock-only boundary and dependencies recorded.
+- [x] OW2-PS1-POC-001.b — Create additive successor branch from current community-development; preserve original branch.
+- [x] OW2-PS1-POC-001.c — Carry forward legacy combined audit script unchanged.
+- [x] OW2-PS1-POC-001.d — Record POC design and implementation plan.
+- [x] OW2-PS1-POC-001.e — Author deterministic tests before core implementation.
+- [x] OW2-PS1-POC-001.f — Observe expected RED on Windows PowerShell 5.1 (Actions 50430576634, 50430665210).
+- [x] OW2-PS1-POC-001.g — Author pure mock-only session/preview core.
+- [ ] OW2-PS1-POC-001.h — Obtain GREEN Windows PowerShell 5.1 run and inspect raw logs.
+- [ ] OW2-PS1-POC-001.i — Build synthetic fixture schema and malformed/duplicate tests.
+- [ ] OW2-PS1-POC-001.j — Build WinForms UI with explicit preview action only.
+- [ ] OW2-PS1-POC-001.k — Add relative-path launcher and user instructions.
+- [ ] OW2-PS1-POC-001.l — Static safety scan, exact fetchback, and final acceptance audit.
+
+**Boundary:** This POC does not close TASK-APP-001, TASK-CORE-002, TASK-POC-TLS-001, any Overwatch live-source policy gate, or any physical-device acceptance criterion.
