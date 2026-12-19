@@ -2690,3 +2690,12 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Checklist:** scoped recursive audit PASS_WITH_OPEN_WORK; 9 video-ingestion task rows, all 9 open, 0 duplicate IDs. Global historical duplicate-ID finding remains unresolved.
 - **Next bounded action:** prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11, preserving schema 0.3.0, Candidates A/B and all P01 IDs. Do not modify schema files or implement a validator in that planning slice.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media, playback, annotation, training, empirical transfer, production or live activity.
+
+
+### Concurrent Stage 9 Step 7 review reconciliation — TASK-OW2-VIDEO-INGEST-001 (2026-12-19)
+
+- **Parent status:** CLAIMED / OPEN; bounded second-pass review slice complete. No child acceptance checkbox or P0 gate closed.
+- **Parallel reports:** second-pass report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7 (F-01..F-06 plus addendum); expanded report blob af9300b7c7b98794e805106f08540d8883579573 (F01–F11). Both target identical schema/registry/vector blobs.
+- **Canonical remediation scope:** Formal Definitions A9 F01–F11. Claim-ID reconciliation: OW2-KNOW-049/050 only; no additional claim IDs for signed-int64/publication/parser/vector findings.
+- **Disposition:** RECONCILIATION_REQUIRED before successor schema work. Do not select 0.3.1 or 0.4.0 from conflicting historical next-step notes; produce one F01–F11 matrix/delta proposal and recommend a version.
+- **Next bounded action:** consolidate each finding into one requirement with severity, responsible layer (JSON Schema / raw parser / semantic validator / publication protocol), exact conformance vector or new subcase, and acceptance/falsifier; preserve 0.3.0 and P01 IDs. No schema mutation, validator implementation, engine/vector execution or media access.
