@@ -734,9 +734,9 @@ P01-01 and P01-02 now specify independent expected frame count, presentation PTS
 - Candidate A schema/vector/report and Candidate B schema/vector/report remain preserved; see amendment A7.
 - Successor schema blob: `7cd561692356e630d0e6c8ac2abfa0049124a735`.
 - Metric registry blob: `36ace79207674f2161db775785b70068cc798e14`.
-- Successor vector packet blob: pending final exact fetchback.
+- Successor vector packet blob: `f228eced3680887ca715f88234c5d8697ce1f9d2`.
 - Successor report: `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-SUCCESSOR-SCHEMA-0.3.0-2026-12-18.md`.
-- JSON Schema engine, semantic validator, executable fixtures and 36 vectors: NOT_RUN.
+- Exact GitHub fetchback and JSON syntax parse: PASS for schema (`7cd561692356e630d0e6c8ac2abfa0049124a735`), metric registry (`36ace79207674f2161db775785b70068cc798e14`), and vectors (`f228eced3680887ca715f88234c5d8697ce1f9d2`). JSON Schema engine, semantic validator, executable fixtures and 36 vectors: NOT_RUN.
 - P0-04 remains OPEN; OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED.
 - No media bytes, playback, annotation, training, benchmark, compile, CI, production or live activity.
 - Evidence: STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION.
