@@ -1206,3 +1206,25 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Evidence inspected:** telemetry Stage 3 report blob de344e9a0fb49d9d84df4b2aac02ee009673ea0f; video candidate catalog blob e246e4aea8e3b41ba9741242b45ac0f674df992e; ingestion chunk-planning algorithm blob d1a6c85a32118ed3eaa45e28facc48fdd8aa0413; provenance/label contract blob dc83c3691a523df288eeb0353910f6ef64aa3e15; task handoff and checklist current branch revisions.
 - **Ownership boundary:** TASK-OW2-VIDEO-INGEST-001 remains sole owner of source eligibility, timestamp maps, frame indexing, chunk planning/ownership, decoding, storage and jobs. TASK-OW2-GAMEPLAY-TELEMETRY-001 consumes immutable references and owns semantic event labels, temporal uncertainty, event relationships, review selection and evaluation protocol.
 - **Reviewed before substantive work:** YES; no blocker closure, queue completion or permission expansion.
+
+
+## TASK-OW2-PS1-POC-001 — Offline Overwatch/Lovense PowerShell POC
+
+| Canonical issue ID | Pointer ID | Scope | Required blocker IDs | Read targets |
+|---|---|---|---|---|
+| TASK-OW2-PS1-POC-001 | OW2-PTR-TASK-OW2-PS1-POC-001 | Standalone Windows PowerShell 5.1 offline/mock GUI; manual Overwatch profile; synthetic event preview; mock Lovense target/state; command preview only. No live game/provider, network, bridge, device, or actuation. | OW2-BLK-001 through OW2-BLK-007 reviewed; no blocker presumed applicable | BLOCKER_REGISTER.md; STATE_CONSTITUTION.md §§2–4,12–14; docs/INTEGRATION_CONSOLIDATION_PLAN.md; current integration branch script; MODULE_PRIMARY_GOVERNANCE_v1.2.md; TASK_HANDOFF.md; WORK_CHECKLIST.md; exact POC design/plan/tests. |
+
+### Preflight receipt — TASK-OW2-PS1-POC-001 / Run 7 Global Cycle 190 Turn 2
+
+- **Pointer:** OW2-PTR-TASK-OW2-PS1-POC-001 (new stable mapping).
+- **Branch basis:** community-development HEAD 41d95d64f9e4812526661f70665fc2129efba2c6; reference branch integration/lovense-combined-powershell-audit retained; its source is one commit ahead / 226 behind the previously compared development base.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to offline/mock POC.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no benchmark/performance claim.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no user-run script result consumed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no matching-oracle execution.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; DOES NOT BLOCK offline synthetic GUI/model work; continues to HOLD media acquisition, rights-dependent annotation, training, empirical transfer, production and live use.
+- **OW2-BLK-007:** RESOLVED for its exact F7 source/test scope; NOT_RELEVANT.
+- **Task-local dependency:** offline/mock POC has no dependency on TASK-CORE-002. Any real Lovense bridge integration remains blocked on TASK-CORE-002 and the separate endpoint/authorization gates.
+- **Decision:** PROCEED_WITH_LIMITS for successor-branch registration, documentation, synthetic tests and mock-only implementation. HOLD live game/provider, arbitrary network, bridge, device discovery, actuation and production integration.
+- **Reviewed before implementation:** YES; this preflight does not close blockers or expand permissions.
