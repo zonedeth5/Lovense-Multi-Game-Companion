@@ -390,6 +390,13 @@ if ($Materialize) {
     $summary.drive_backup_status="CHUNKS_LABELS_AND_MANIFESTS_VERIFIED"
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary_final.json")
     Copy-Item -LiteralPath (Join-Path $batch "batch_summary_final.json") -Destination $manifestDir
+    $remainingFinal=[ordered]@{}
+    foreach ($key in $remaining.Keys) { $remainingFinal[$key]=$remaining[$key] }
+    $remainingFinal.drive_backup_status=$summary.drive_backup_status
+    $remainingFinal.drive_remote_batch=$remote
+    $remainingFinal.next_step="Review source authority/retention; build and validate source frame index and canonical half-open ordinal ownership; execute schema conformance vectors; adjudicate semantic labels; benchmark chunk durations and decoder candidates; measure peak storage/RAM/throughput."
+    Write-JsonAtomic $remainingFinal (Join-Path $batch "work_remaining_final.json")
+    Copy-Item -LiteralPath (Join-Path $batch "work_remaining_final.json") -Destination $manifestDir
     Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive final summary backup" | Out-Null
     Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive final summary verification" | Out-Null
     Write-Output ("COMPLETE: {0}; sources={1}; blocked={2}; chunks={3}; semantic labels pending={4}; Drive={5}" -f $batchId,$summary.sources_processed,$summary.sources_blocked,$summary.chunks_created,$summary.semantic_labels_pending,$remote)
