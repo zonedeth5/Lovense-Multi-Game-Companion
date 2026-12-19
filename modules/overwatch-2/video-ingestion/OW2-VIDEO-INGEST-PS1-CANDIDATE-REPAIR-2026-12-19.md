@@ -128,3 +128,12 @@ GitHub Actions run `50480979279` executed on Windows PowerShell `5.1.26100.34029
 - Raw workflow artifact was preserved: artifact ID `17307182121`, name `ow2-video-ingestion-synthetic-evidence`, SHA-256 `9ee5e2d98b7675a1702f147795f815d976aaa707c242dde1e3249218bad5804c`.
 
 The harness has since been changed to use a deterministic, precomputed synthetic download destination rather than parsing aria2 command-line switches in a CMD shim. The workflow path filter now also watches the integration harness. This repair is committed at `d28dadf223fb1ea568290735b655efa987808925` and `47c1cd0fa4f68c16a21196b09b817485a3242aea`. The follow-up workflow result is pending/not yet observed at report time.
+
+
+### Second Windows CI attempt
+
+GitHub Actions run `50481185357` on Windows PowerShell 5.1 again passed all 15 embedded assertions and the 112/17/50 catalog preflight. The deterministic aria2 shim-resolution assertion also passed. The integration then failed when native FFmpeg stderr was surfaced as a PowerShell `NativeCommandError` under `$ErrorActionPreference='Stop'`, despite the failure occurring at the native-command boundary rather than a pipeline assertion.
+
+The second synthetic evidence artifact was retained: artifact ID `17306968337`, SHA-256 `44429ed780e2b385fed97377de1422adbe913249b94c5383831109813dbb6859`.
+
+**Repair committed:** `b2d4d4d1c75ac1fdfb2ac76fb553c34947d3cd05`. Both FFprobe and general native-tool wrappers now temporarily use `$ErrorActionPreference='Continue'` while capturing native output and exit status, then restore the caller's preference before applying explicit exit-code checks. This specifically addresses PowerShell 5.1's native stderr promotion behavior. A third workflow run is pending; do not mark the integration harness green until that run completes.
