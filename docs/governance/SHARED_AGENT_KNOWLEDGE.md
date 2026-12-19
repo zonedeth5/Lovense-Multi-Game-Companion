@@ -272,3 +272,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** SUPPORTED DESIGN-GAP CLASSIFICATION; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. OW2-KNOW-049 and OW2-KNOW-050 hold the two specific new claims.
 - **Limitations:** Static review only. No schema engine, semantic validator, parser fixture, vector execution, tests, compile, CI, benchmark, media or runtime validation.
 - **Falsifier/review trigger:** A pinned Draft 2020-12 engine plus raw parser and semantic validator that pass deterministic positive/negative cases for these boundaries; any change to the schema/registry/vector packet requires re-review.
+
+
+### GK-021 — Superseding correction to GK-020: P0-01 registry dependencies and claim ownership
+
+- **Date/source:** 2026-12-19; TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7 A9 cross-review reconciliation.
+- **Supersedes:** GK-020 claim-ID references and its incomplete statement about metric dependency declarations; GK-020 remains historical.
+- **Correction:** Metric registry v1.0.0 has a top-level derived_metric_dependencies map. The actual defect is that three derived metrics reference four dependency symbols absent from the 25 metric entries and no separate typed raw-input registry defines their type, units, producer, provenance and missingness. A generic metric instance still does not enforce registry-specific value_kind, unit and domain. Do not describe the registry as having no dependency declarations.
+- **Claim ownership:** OW2-KNOW-049 and OW2-KNOW-050 are already assigned by the A9 review to format-annotation behavior (OW2-SRC-102) and undefined derived-metric dependency inputs, respectively. Duplicate same-ID claims from a parallel continuation are superseded; the two canonical entries are the only new claims counted for this turn.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. Registry blob 36ace79207674f2161db775785b70068cc798e14; A9 report blob af9300b7c7b98794e805106f08540d8883579573; A9 formal definitions blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9.
+- **Status:** SUPPORTED DESIGN-GAP CORRECTION; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+- **Limitations/falsifier:** No schema engine, semantic validator, parser fixture, vector execution or media validation. Re-review if registry inputs are formally typed or schema/registry versions change.
