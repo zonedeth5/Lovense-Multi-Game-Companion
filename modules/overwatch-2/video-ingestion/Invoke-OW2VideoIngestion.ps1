@@ -152,6 +152,8 @@ if ($CatalogPath) {
     if (-not (Test-Path -LiteralPath $out)) { New-Item -ItemType Directory -Path $out -Force | Out-Null }
     $target=Join-Path $out ("acquisition_intake_template_"+[DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ")+".json")
     Write-JsonAtomic ([ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";rights_state="UNKNOWN_DEFERRED";generated_at_utc=[DateTime]::UtcNow.ToString("o");source_count=$rows.Count;sources=$rows}) $target
+    $remaining=[ordered]@{report_version="0.1.0-candidate";catalog_sources=$rows.Count;authority_unknown=$rows.Count;eligible_media_sources=0;media_bytes_acquired=0;chunking="NOT_STARTED";event_annotation="NOT_STARTED";rights_review="REQUIRED_PER_SOURCE";schema="P0-01_0.3.0_DRAFT_NONCANONICAL_F01_F11_REMEDIATION_REQUIRED";next_blockers=@("Source-specific owner permission and purpose evidence","Creator/owner-exported local media or permitted direct-file delivery","Retention policy and review","FFmpeg/ffprobe/aria2c/rclone installation and Drive remote/folder configuration","Windows PowerShell 5.1 test evidence","Frame-index/PTS-boundary validation","Human semantic annotation and adjudication","Chunk-duration and decoder benchmarking")}
+    Write-JsonAtomic $remaining (Join-Path $out ("pipeline_work_remaining_"+[DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ")+".json"))
     Write-Output ("Catalog rows: {0}; reference-only template: {1}" -f $rows.Count,$target)
     Write-Output "No media bytes accessed. Every catalog item remains blocked until source-specific authority evidence is supplied."
     return
@@ -169,7 +171,10 @@ New-Item -ItemType Directory -Path $batch | Out-Null
 $srcDir=Join-Path $batch "sources"; $chunkDir=Join-Path $batch "chunks"; $labelDir=Join-Path $batch "labels"; $manifestDir=Join-Path $batch "manifests"
 $resumeDir=Join-Path $outRoot "download-cache"
 New-Item -ItemType Directory -Path $srcDir,$chunkDir,$labelDir,$manifestDir,$resumeDir -Force | Out-Null
-$summary=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;created_at_utc=[DateTime]::UtcNow.ToString("o");chunk_seconds_experimental=$ChunkSeconds;chunk_seconds_status="EXPERIMENTAL_BASELINE_NOT_WINNER";candidate_duration_sweep_seconds=$script:Sweep;max_working_bytes=([long]$MaxWorkingGB*1GB);sources_declared=$m.sources.Count;sources_blocked=0;sources_processed=0;chunks_created=0;semantic_labels_pending=0;media_bytes_downloaded=0;source_bytes_read=0;chunk_bytes_written=0;drive_backup_status="NOT_RUN";issues=(New-Object System.Collections.Generic.List[object])}
+$metadataFields=@("upload_date","patch","map","mode","rank","composition","role","hero","creator_group_id","match_group_id")
+$metadataGaps=[ordered]@{}
+foreach ($field in $metadataFields) { $metadataGaps[$field]=@($m.sources | Where-Object {[string]::IsNullOrWhiteSpace([string]$_.$field)}).Count }
+$summary=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;created_at_utc=[DateTime]::UtcNow.ToString("o");chunk_seconds_experimental=$ChunkSeconds;chunk_seconds_status="EXPERIMENTAL_BASELINE_NOT_WINNER";candidate_duration_sweep_seconds=$script:Sweep;metadata_gaps=$metadataGaps;max_working_bytes=([long]$MaxWorkingGB*1GB);sources_declared=$m.sources.Count;sources_blocked=0;sources_processed=0;chunks_created=0;semantic_labels_pending=0;media_bytes_downloaded=0;source_bytes_read=0;chunk_bytes_written=0;drive_backup_status="NOT_RUN";issues=(New-Object System.Collections.Generic.List[object])}
 $sourceRecords=New-Object System.Collections.Generic.List[object]; $chunkRecords=New-Object System.Collections.Generic.List[object]; $probeRecords=New-Object System.Collections.Generic.List[object]; $clockMaps=New-Object System.Collections.Generic.List[object]; $chunkCandidates=New-Object System.Collections.Generic.List[object]
 $eligibleBytes=[long]0
 foreach ($s in $m.sources) {
@@ -278,8 +283,10 @@ if ($Materialize) {
     Write-JsonAtomic $storage (Join-Path $batch "storage_ledger.json")
     $batchManifest=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;source_count=$m.sources.Count;processed_sources=$summary.sources_processed;blocked_sources=$summary.sources_blocked;chunk_seconds_materialized=$ChunkSeconds;duration_sweep_seconds=$script:Sweep;chunking_status="EXPERIMENTAL; NO_WINNER_ESTABLISHED";rights_gate="SOURCE_SPECIFIC_AUTHORITY_REQUIRED";created_at_utc=$summary.created_at_utc}
     Write-JsonAtomic $batchManifest (Join-Path $batch "batch_manifest.json")
+    $remaining=[ordered]@{report_version="0.1.0-candidate";batch_id=$batchId;source_count=$m.sources.Count;processed_sources=$summary.sources_processed;blocked_sources=$summary.sources_blocked;metadata_gaps=$metadataGaps;chunks_created=$summary.chunks_created;event_chunk_references_pending_review=$summary.semantic_labels_pending;frame_index="NOT_BUILT";frame_count="UNKNOWN";frame_level_labels="NOT_CREATED";human_semantic_adjudication="REQUIRED";event_truth="NOT_ESTABLISHED";chunk_duration_winner="NOT_ESTABLISHED";decoder_benchmark="NOT_RUN";p0_01_schema="0.3.0_DRAFT_NONCANONICAL; F01_F11_REMEDIATION_REQUIRED";rights="USER_ATTESTATION_AND_HASHED_EVIDENCE_CAPTURED; INDEPENDENT_AUTHORITY_NOT_VERIFIED";retention="REFERENCE_REQUIRED; AUTOMATED_DELETION_NOT_IMPLEMENTED";drive_backup="RCLONE_COPY_AND_CHECK_REQUIRED";next_work=@("Review authority and retention evidence per source","Validate source PTS mapping against a frame index and independent PyAV reference","Execute Stage-4 synthetic conformance vectors","Adjudicate event labels and uncertainty intervals","Benchmark 5/10/20/40/80 second virtual candidates and physical chunk boundaries","Resolve P0-01 F01-F11 and implement structural/raw-parser/semantic validation","Measure storage, throughput, RAM and boundary drift")}
+    Write-JsonAtomic $remaining (Join-Path $batch "work_remaining.json")
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
-    foreach ($name in @("batch_manifest.json","batch_summary.json","source_records.json","chunk_manifest.jsonl","chunk_candidates.jsonl","clock_maps.jsonl","probe_records.jsonl","storage_ledger.json")) { Copy-Item -LiteralPath (Join-Path $batch $name) -Destination $manifestDir }
+    foreach ($name in @("batch_manifest.json","batch_summary.json","source_records.json","chunk_manifest.jsonl","chunk_candidates.jsonl","clock_maps.jsonl","probe_records.jsonl","storage_ledger.json","work_remaining.json")) { Copy-Item -LiteralPath (Join-Path $batch $name) -Destination $manifestDir }
 
     $remote=$DriveRemotePath.TrimEnd("/")+"/"+$batchId
     foreach ($pair in @(@($chunkDir,"chunks"),@($labelDir,"labels"))) {
@@ -303,5 +310,7 @@ if ($Materialize) {
 } else {
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
     Write-JsonAtomic @($sourceRecords.ToArray()) (Join-Path $batch "source_records.json")
+    $remaining=[ordered]@{report_version="0.1.0-candidate";batch_id=$batchId;source_count=$m.sources.Count;blocked_sources=$summary.sources_blocked;eligible_sources=($m.sources.Count-$summary.sources_blocked);media_bytes_acquired=0;chunking="NOT_STARTED";event_annotation="NOT_STARTED";metadata_gaps=$metadataGaps;rights="USER_ATTESTED_EVIDENCE_REQUIRED";frame_index="NOT_BUILT";chunk_duration_winner="NOT_ESTABLISHED";schema="P0-01_0.3.0_DRAFT_NONCANONICAL_F01_F11_REMEDIATION_REQUIRED";drive_backup="NOT_RUN";next_step="Complete source-specific authority/retention fields; configure tools and Drive remote; run -Materialize only for approved inputs."}
+    Write-JsonAtomic $remaining (Join-Path $batch "work_remaining.json")
     Write-Output ("PREFLIGHT ONLY: eligible={0}; blocked={1}; media bytes untouched; estimated working bytes={2:N0}" -f ($m.sources.Count-$summary.sources_blocked),$summary.sources_blocked,$estimate)
 }
