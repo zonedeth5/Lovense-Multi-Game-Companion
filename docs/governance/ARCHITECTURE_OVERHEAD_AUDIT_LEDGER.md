@@ -2416,3 +2416,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Optimization/safety guard:** Keep mock target IDs synthetic; keep preview object non-dispatchable; do not add an adapter/transport or live event source in this POC. Any later production path requires TASK-CORE-002 and separate authorization/endpoint gates.
 - **Disposition:** OFFLINE_CORE_AUTHORED; TESTS_RED_CONFIRMED; GREEN_PENDING; GUI_NOT_STARTED; NO_LIVE_ACCESS; NO_CANONICAL_PRODUCT_CHANGE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION from Actions logs; no simulation beyond test fixtures, no empirical gameplay/device behavior.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-PASS
+
+- **Scope:** Static adversarial review of P0-01 schema 0.3.0, metric registry v1.0.0 and 36 conformance vector descriptors.
+- **Architecture path:** Source reference → media revision → timestamp-map/frame table → chunk plan/ownership → job/attempt/worker observations → validation result → publication revision; annotation sidecar remains a separately versioned evidence layer. No runtime path was executed or changed.
+- **Findings:** F-01 exact signed-int64 bounds wrong by 192/193; F-02 registry-to-metric value/unit/domain/dependency binding absent; F-03 COMMITTED publication may carry null commit-marker/durability reference; F-04 duplicate serialized keys require raw parser rejection before materialization; F-05 date-time format is not guaranteed assertion by default; F-06 vectors remain descriptors without complete executable inputs/mutations/checkers.
+- **Static integrity:** 11 record branches; 25 metric names; 36 unique vector IDs; P01-26 has two subcases; P01-01/02 have independent oracle descriptors. All vector/oracle execution remains NOT_RUN.
+- **Runtime architecture delta:** None. No worker, queue, decoder, storage, parser, validator, media copy, publication service, annotation path, or pipeline hop added.
+- **Measured overhead:** CPU, memory, latency, parser cost, schema-validation cost, vector execution cost, throughput and storage overhead NOT_MEASURED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. Exact report blob 7d19506b237b13aa6c40e24c87462d51c3805dfc.
+- **Disposition:** DESIGN_GAPS_IDENTIFIED; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. No canonical pipeline change.
