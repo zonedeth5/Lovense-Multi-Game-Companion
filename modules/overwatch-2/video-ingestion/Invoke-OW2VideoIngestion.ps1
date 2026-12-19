@@ -313,12 +313,12 @@ if ($Materialize) {
     }
     $summary.drive_backup_status="CHUNKS_AND_LABELS_VERIFIED; MANIFESTS_PENDING"
     $summary.drive_remote_batch=$remote
-    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
-    Copy-Item -LiteralPath (Join-Path $batch "batch_summary.json") -Destination $manifestDir -Force
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary_after_chunk_backup.json")
+    Copy-Item -LiteralPath (Join-Path $batch "batch_summary_after_chunk_backup.json") -Destination $manifestDir
     $manifestRemote=$remote+"/manifests"
     Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive manifest backup" | Out-Null
     Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive manifest verification" | Out-Null
-    $summary.drive_backup_status="CHUNKS_AND_LABELS_VERIFIED; MANIFESTS_CHECKED_AFTER_UPLOAD"
+    $summary.drive_backup_status="CHUNKS_LABELS_AND_MANIFESTS_VERIFIED"
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary_final.json")
     Copy-Item -LiteralPath (Join-Path $batch "batch_summary_final.json") -Destination $manifestDir
     Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive final summary backup" | Out-Null
