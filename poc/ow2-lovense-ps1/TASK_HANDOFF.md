@@ -106,3 +106,39 @@ Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core
 - **Alternative explanation:** The workflow may not yet exercise future GUI/launcher code because those artifacts do not exist.
 - **Falsifier:** Re-run of the same commit shows a missing test invocation or a non-passing script.
 - **Status:** VERIFIED_FOR_THIS_EXACT_CI_RUN.
+
+
+## Add-on feature — offline/manual Windows Forms UI — 2026-12-19
+
+- **UI-state controller:** `src/powershell/Ow2LovenseUiState.psm1`; blob `c0025d85b68874767dee7b5c829f7698d818b0c9`. It exposes only STARTUP, REFRESH, SELECT_PROFILE, INGEST_EVENT, SELECT_TARGET, and PREVIEW_CLICK transitions. There is no dispatch action.
+- **UI-state tests:** `tests/powershell/Test-Ow2LovenseUiState.ps1`; blob `f421204721da4a53316af64e0bc8c4b2b2ba8cae`; 36 assertions.
+- **Windows Forms UI:** `src/powershell/Ow2LovenseUi.psm1`; blob `7fe29b8de7e685fc9866821ee04c12b0321e99e6`. One offline/manual form provides an unselected Overwatch 2 profile dropdown, synthetic event list and one-shot fixture button, mock toy selector, explicit Preview only button, persistent SIMULATION ONLY label, and read-only preview output.
+- **UI interaction tests:** `tests/powershell/Test-Ow2LovenseUi.ps1`; blob `be484943e823f4653c45a7b2f507ab4dec429e68`; 25 assertions. Tests instantiate and show the form on an STA PowerShell 5.1 thread, exercise the actual control events, and close/dispose the form.
+- **TDD RED:** UI-state RED run `50469100002`, job `155725813532`, expected missing `Ow2LovenseUiState.psm1`; UI-form RED run `50469250819`, job `155726270394`, expected missing `Ow2LovenseUi.psm1`.
+- **TDD GREEN:** Actions run `50469463008`, job `155726946749`, exact tested commit `1a8db7e96257e460c64b400f0dad15aabaad53d3`; Windows PowerShell 5.1.0.26100.34029 on Windows Server 2025; core 39 + exporter 17 + reader 21 + UI-state 36 + UI-form 25 = **138 assertions PASS**.
+- **Debugging correction:** CI first exposed event-handler scope loss (`$profileSelector` unavailable when the control event fired). Event handlers now use `.GetNewClosure()`; the exact final commit passes the full workflow.
+- **Workflow:** `.github/workflows/ow2-lovense-ps1-poc.yml`; blob `6ce242c9d67dcda0a2133613f43093f5aaef5eea`.
+- **Limits:** This proves synthetic UI behavior on one hosted Windows PowerShell 5.1 runner only. Local PC execution and visual/manual usability review NOT_RUN. No launcher, user instructions, full-runtime static scan, live game/provider/network/bridge/device, or actuation.
+- **Safety:** Profile, event, and target transitions do not preview; only the explicit Preview button creates a SIMULATION preview. Output is read-only; Dispatch remains false and Transport remains NONE. No dispatch or transport function is provided by this UI layer.
+
+**PS1-CLAIM-007 — UI-state controller transition boundary**
+- **Classification:** OBSERVATION.
+- **Statement:** The UI-state controller and its tests constrain the supported action set to passive state transitions plus one explicit preview action; startup, refresh, profile selection, event ingestion, and target selection preserve zero previews/dispatches in the tested scenarios.
+- **Provenance:** Controller blob `c0025d85b68874767dee7b5c829f7698d818b0c9`; test blob `f421204721da4a53316af64e0bc8c4b2b2ba8cae`; Windows PowerShell 5.1 Actions run `50469463008`, job `155726946749`.
+- **Assumptions/limits:** 36 deterministic synthetic assertions; not exhaustive state-space proof, live integration, or device evidence.
+- **Alternative explanation:** Untested callers or future modules could bypass the controller; the current form's use of the controller is separately covered by the UI test.
+- **Falsifier:** A tested passive action increments PreviewCount/DispatchCount, or the supported action set gains a dispatch/transport action.
+- **Status:** VERIFIED_FOR_36_SYNTHETIC_ASSERTIONS.
+
+**PS1-CLAIM-008 — Windows Forms manual-preview interaction**
+- **Classification:** OBSERVATION.
+- **Statement:** On the tested Windows PowerShell 5.1 STA runner, the form's actual control events preserve manual profile/event/target workflow and create a preview only after the Preview button is clicked; the status label remains SIMULATION ONLY and preview output is read-only.
+- **Provenance:** UI blob `7fe29b8de7e685fc9866821ee04c12b0321e99e6`; UI test blob `be484943e823f4653c45a7b2f507ab4dec429e68`; Actions run `50469463008`, job `155726946749`.
+- **Assumptions/limits:** 25 assertions on one hosted Windows Server 2025 runner; no local-machine or human usability claim.
+- **Alternative explanation:** Automated control-event invocation does not establish accessibility, layout quality, or real-world operator comprehension.
+- **Falsifier:** Any passive UI event creates a preview/dispatch, the status banner disappears, or the preview output becomes editable.
+- **Status:** VERIFIED_FOR_25_SYNTHETIC_UI_ASSERTIONS.
+
+## Next bounded action
+
+Add the relative-path, no-elevation Windows PowerShell 5.1 launcher and launcher-path tests only. Keep the full-runtime prohibited-API scan, user instructions, recursive checklist audit, and joint live verification open.
