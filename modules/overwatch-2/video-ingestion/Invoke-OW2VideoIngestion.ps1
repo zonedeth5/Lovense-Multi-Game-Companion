@@ -179,9 +179,17 @@ function Invoke-SelfTest {
         Assert-True (-not $g.Eligible -and $g.Reasons -contains "PLATFORM_MEDIA_URL_NOT_SUPPORTED") "YouTube reference is not a direct file download"
         $ok=[pscustomobject]($base + @{acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
         Assert-True ((Test-AuthorizedSource $ok).Eligible) "owner-supplied direct file with hashed evidence and human review can pass preflight"
-        $badHash=[pscustomobject]($base + @{authority_evidence_sha256=("0"*64);acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        $badHash=[pscustomobject]($base.Clone())
+        $badHash.authority_evidence_sha256=("0"*64)
+        $badHash.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"
+        $badHash.direct_file_url="https://media.example.org/owner.mp4"
+        $badHash.expected_bytes=100
         Assert-True ((Test-AuthorizedSource $badHash).Reasons -contains "AUTHORITY_EVIDENCE_HASH_MISMATCH") "authority evidence hash mismatch blocks source"
-        $noRetention=[pscustomobject]($base + @{retention_policy_ref=$null;acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        $noRetention=[pscustomobject]($base.Clone())
+        $noRetention.retention_policy_ref=$null
+        $noRetention.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"
+        $noRetention.direct_file_url="https://media.example.org/owner.mp4"
+        $noRetention.expected_bytes=100
         Assert-True ((Test-AuthorizedSource $noRetention).Reasons -contains "RETENTION_POLICY_MISSING") "missing retention policy blocks source"
     } finally { [IO.File]::Delete($evidence) }
     Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
