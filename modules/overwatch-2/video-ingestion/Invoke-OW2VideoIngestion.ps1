@@ -248,13 +248,17 @@ foreach ($s in $m.sources) {
     else { $eligibleBytes+=[long]$s.expected_bytes }
 }
 $existingCache=Get-ChildItem -LiteralPath $resumeDir -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
+$needsAria=(@($m.sources | Where-Object {$_.acquisition_method -eq "OWNER_SUPPLIED_DIRECT_FILE_URL" -and (Test-AuthorizedSource $_).Eligible}).Count -gt 0)
 $estimate=[decimal]$eligibleBytes*2+[decimal]$existingCache.Sum+512MB
 if ($estimate -gt ([decimal]$MaxWorkingGB*1GB)) { throw "Estimated source+chunk working set exceeds configured 50-GB ceiling." }
 if ($Materialize) {
     if ([string]::IsNullOrWhiteSpace($DriveRemotePath)) { throw "-DriveRemotePath is mandatory; chunk backup is required." }
-    foreach ($t in @("ffmpeg","ffprobe","aria2c","rclone")) { if (-not (Get-Command $t -ErrorAction SilentlyContinue)) { throw "Missing required executable: $t" } }
+    $requiredTools=@("ffmpeg","ffprobe","rclone")
+    if ($needsAria) { $requiredTools+=@("aria2c") }
+    foreach ($t in $requiredTools) { if (-not (Get-Command $t -ErrorAction SilentlyContinue)) { throw "Missing required executable: $t" } }
     if ((Get-DiskFreeBytes $outRoot) -lt $estimate) { throw "Insufficient local free space for estimated working set." }
-    $ffmpeg=(Get-Command ffmpeg).Source; $ffprobe=(Get-Command ffprobe).Source; $aria2=(Get-Command aria2c).Source; $rclone=(Get-Command rclone).Source
+    $ffmpeg=(Get-Command ffmpeg).Source; $ffprobe=(Get-Command ffprobe).Source; $rclone=(Get-Command rclone).Source
+    $aria2=if($needsAria){(Get-Command aria2c).Source}else{$null}
 
     foreach ($s in $m.sources) {
         if (-not (Test-AuthorizedSource $s).Eligible) { continue }
