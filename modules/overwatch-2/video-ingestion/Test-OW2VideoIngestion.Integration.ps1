@@ -52,27 +52,22 @@ $sourceHash = Get-Sha256 $sourceVideo
 $shim = @'
 @echo off
 setlocal
-set "DESTDIR="
-set "OUTFILE="
-:next
-if "%~1"=="" goto copyfile
-set "ARG=%~1"
-if /I "%ARG:~0,6%"=="--dir=" set "DESTDIR=%ARG:~6%"
-if /I "%ARG:~0,6%"=="--out=" set "OUTFILE=%ARG:~6%"
-shift
-goto next
-:copyfile
-if not defined DESTDIR exit /b 2
-if not defined OUTFILE exit /b 3
 if not defined OW2_TEST_DOWNLOAD_SOURCE exit /b 4
-if not exist "%DESTDIR%" mkdir "%DESTDIR%"
-copy /b /y "%OW2_TEST_DOWNLOAD_SOURCE%" "%DESTDIR%\%OUTFILE%" >nul
+if not defined OW2_TEST_DOWNLOAD_DEST exit /b 2
+if not exist "%OW2_TEST_DOWNLOAD_DEST%" copy /b /y "%OW2_TEST_DOWNLOAD_SOURCE%" "%OW2_TEST_DOWNLOAD_DEST%" >nul
 if errorlevel 1 exit /b 5
 exit /b 0
 '@
 [IO.File]::WriteAllText($downloadShim,$shim,(New-Object System.Text.UTF8Encoding($false)))
 
+$downloadUrl = "https://media.example.org/synthetic-source.mp4"
+$sha = [Security.Cryptography.SHA256]::Create()
+try {
+    $urlHash = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($downloadUrl)))).Replace("-","").ToLowerInvariant().Substring(0,12)
+} finally { $sha.Dispose() }
+$cacheDir = Join-Path (Join-Path $testRoot "pipeline-output") "download-cache"
 $env:OW2_TEST_DOWNLOAD_SOURCE = $sourceVideo
+$env:OW2_TEST_DOWNLOAD_DEST = Join-Path $cacheDir ("OW2-IT-SYNTHETIC-001-" + $urlHash + ".mp4")
 $env:PATH = $shimDir + [IO.Path]::PathSeparator + $env:PATH
 
 # The URL is deliberately a reserved example domain; the shim intercepts aria2c.
