@@ -1261,3 +1261,19 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for repository inspection and offline/synthetic audit-tool work only. HOLD real image/annotation inspection, duplicate-rate/class-balance claims, real source-group independence, training, and production transfer pending authorized assets and BLK-006 evidence.
 - **Current dependency observation:** .a is PARTIALLY_COMPLETE; .b READY; .c/.d/.e have synthetic prototype/CI evidence in the historical register but their canonical checklist items remain open. These are not promoted to complete by this preflight.
 - **Next action:** inspect the existing `tools/dataset-audit/audit_dataset.py` and focused tests before deciding whether a new manifest parser is needed; avoid duplicating the existing YOLO/COCO audit implementation.
+
+
+### Preflight receipt — TASK-OW2-VIDEO-INGEST-001.i / single-file PowerShell candidate / 2026-12-19
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **User instruction:** consolidate acquisition, chunking, labels, storage, manifests and Drive backup into one deployable PS1 candidate to measure remaining work.
+- **Candidate isolation:** candidate/ow2-single-ps1-video-ingestion; HEAD 9a37591722cff35adc27b34d0c1b197b9d2e531f. No merge/PR/canonical schema mutation.
+- **Decision:** PROCEED_WITH_LIMITS for metadata-only catalog parsing, synthetic PowerShell self-tests, and isolated candidate code. HOLD media-byte acquisition, actual platform downloads, rights-dependent processing, semantic truth, training, production and live use until source-specific gates pass.
+- **OW2-BLK-006:** ACTIVE — rights/authority/real-media truth external gate. No rights status changed. All 112 catalog source references remain UNKNOWN; zero media sources authorized.
+- **OW2-BLK-002/004/005:** EVIDENCE_PENDING or NOT_RUN as previously recorded; not dependencies of this metadata-only candidate implementation. No benchmark or gameplay oracle claim.
+- **Platform policy:** YouTube/youtu.be/googlevideo direct URLs are denied by candidate script. A local owner export or owner-supplied direct media file still requires hashed source-specific evidence, named reviewer, purpose and retention reference. The evidence hash binds a file but does not prove legal authority.
+- **Retention:** required as a source field; no automatic deletion/cleanup implemented. Download cache and outputs are append-only; user-managed retention review remains required.
+- **Drive:** script requires explicit rclone remote path and copy/check; no Google Drive folder or rclone remote was verified/configured in this turn. No upload was performed.
+- **Candidate CI:** Windows PowerShell 5.1.26100.34029; run 50476723737 / job 155749684392; 15 synthetic assertions PASS; actual catalog parse 112 rows and rights UNKNOWN. No media bytes accessed.
+- **End-to-end:** NOT_RUN. FFmpeg/ffprobe media segmentation, PyAV comparison, local rclone remote, Google Drive backup, 50 GB real workload and human label review remain open.
+- **No blocker closure, rights determination, permission expansion, or promotion vote inferred.**
