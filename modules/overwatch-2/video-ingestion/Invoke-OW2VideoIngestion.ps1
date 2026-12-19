@@ -256,7 +256,8 @@ if ($Materialize) {
     $requiredTools=@("ffmpeg","ffprobe","rclone")
     if ($needsAria) { $requiredTools+=@("aria2c") }
     foreach ($t in $requiredTools) { if (-not (Get-Command $t -ErrorAction SilentlyContinue)) { throw "Missing required executable: $t" } }
-    if ((Get-DiskFreeBytes $outRoot) -lt $estimate) { throw "Insufficient local free space for estimated working set." }
+    $free=Get-DiskFreeBytes $outRoot
+    if ($free -lt $estimate) { throw "Insufficient local free space for estimated working set." }
     $ffmpeg=(Get-Command ffmpeg).Source; $ffprobe=(Get-Command ffprobe).Source; $rclone=(Get-Command rclone).Source
     $aria2=if($needsAria){(Get-Command aria2c).Source}else{$null}
 
