@@ -1251,3 +1251,13 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for documentation-only state reconciliation. No rights, media, test, implementation, or live-use permission inferred.
 - **Reviewed before this turn's state writes:** YES.
 
+## Preflight receipt — OW2-EXP-001.f3 / manual turn 1
+
+- **Worker/task claim:** ChatGPT / Manual Integrated Research Agent (MOD-OW2); bounded task OW2-EXP-001.f3 under TASK-OW2-POC-001; sign-in SIGNIN-2026-12-19-OW2-EXP001-F3-MANUAL-TURN1-001; starting branch head `bda878815199fc18e9de921ff142f1535f1d5395`; sign-in commit `2a9de3e6b30bf1d2223c8f3ec9e1f6c409cc0a9d`.
+- **Canonical pointer:** OW2-PTR-EXP-001-F3. Deprecated alias OW2-PTR-PAIR-001-F3 not used.
+- **Blockers checked against current branch register:** OW2-BLK-003 = RESOLVED for prerequisite traceability only; its closure does not close .a–.e or f3. OW2-BLK-006 = ACTIVE EXTERNAL_EVIDENCE_GATE; blocks real-data annotation truth, real-data transfer, training, production and promotion.
+- **Relevance:** BLK-003 = RELATED_NOT_BLOCKING for this Stage 1 repository/synthetic orientation; BLK-006 = CONSTRAINS, but does not block a synthetic-only audit-tool review.
+- **Evidence freshness:** blocker register blob `09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5`; checklist blob `85d3757276cd28aa795180389afe9355ea17e441`; pointer registry prior blob `e172e197c2143b799d7a37e8905d5e5039bbe662`.
+- **Decision:** PROCEED_WITH_LIMITS for repository inspection and offline/synthetic audit-tool work only. HOLD real image/annotation inspection, duplicate-rate/class-balance claims, real source-group independence, training, and production transfer pending authorized assets and BLK-006 evidence.
+- **Current dependency observation:** .a is PARTIALLY_COMPLETE; .b READY; .c/.d/.e have synthetic prototype/CI evidence in the historical register but their canonical checklist items remain open. These are not promoted to complete by this preflight.
+- **Next action:** inspect the existing `tools/dataset-audit/audit_dataset.py` and focused tests before deciding whether a new manifest parser is needed; avoid duplicating the existing YOLO/COCO audit implementation.
