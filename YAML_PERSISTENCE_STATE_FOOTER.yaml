@@ -12077,7 +12077,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       module_cycle: 189
       turn: "1"
       root_turn_counter: "1"
-      manual_continuation_sequence: "2"
+      manual_continuation_sequence: "3"
       stage: "9 of 9"
       task_stage_step: "7 follow-up — successor schema 0.3.0"
       task_stage_title: "P0-01 reconciled successor schema 0.3.0, typed metric registry v1.0.0, and independent-oracle conformance packet"
@@ -12163,7 +12163,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
             disposition: "DEPENDENCY_CANDIDATE_A; RUNTIME_ACCEPTANCE_OPEN"
           - name: "feature/encoding-dependency-manager"
             ahead: 5
-            behind: 144
+            behind: 182
             disposition: "DEPENDENCY_CANDIDATE_B; OVERLAPS_CANDIDATE_A"
           - name: "work/ow2-offline-replay-event-id-boundary"
             ahead: 5
@@ -12671,7 +12671,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
           vector_count: 36
           status: "SUPPLEMENTAL_DRAFT_NOT_CANONICAL_NOT_TESTED"
         canonical_selection: "NONE"
-        next_action: "CREATE_VERSIONED_SUCCESSOR_RESOLVING_A_01_THROUGH_A_10; PRESERVE_BOTH_CANDIDATES_AND_P01_IDENTIFIERS"
+        next_action: "SECOND_ADVERSARIAL_STATIC_PASS_OVER_SUCCESSOR_0_3_0_METRIC_REGISTRY_V1_0_0_AND_36_VECTORS; NO_IMPLEMENTATION_OR_MEDIA"
       p0_01_successor:
         schema_version: "0.3.0"
         schema_path: "modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json"
@@ -12735,7 +12735,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       hidden_or_restricted_tactical_fields: "EXCLUDED_OR_QUARANTINED; VARIABLE_REGISTRY_IS_NOT_PERMISSION"
     checklist_audit:
       checklist_path: "modules/overwatch-2/WORK_CHECKLIST.md"
-      checklist_blob: "68191c34944d64a7a2c74d7e793ffc2994c51e8b"
+      checklist_blob: "03e2bf3f2c1e4efc237605d9a7d40668d6e4ccb3"
       active_task_parent_and_children: 9
       active_task_unique_ids: 9
       active_task_checked: 0
