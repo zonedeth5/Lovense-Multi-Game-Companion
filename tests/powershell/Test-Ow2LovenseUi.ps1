@@ -23,6 +23,7 @@ if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Import-Module (Join-Path $repoRoot 'src\powershell\Ow2LovenseCore.psm1') -Force
 Import-Module (Join-Path $repoRoot 'src\powershell\Ow2LovenseUiState.psm1') -Force
+Import-Module (Join-Path $repoRoot 'src\powershell\Ow2LovenseUiState.psm1') -Force
 $uiPath = Join-Path $repoRoot 'src\powershell\Ow2LovenseUi.psm1'
 if (-not (Test-Path -LiteralPath $uiPath -PathType Leaf)) {
     throw 'RED EXPECTED: Ow2LovenseUi.psm1 is not implemented yet.'
