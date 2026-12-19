@@ -55,7 +55,7 @@ $event = @{
     EvidenceClass = 'SIMULATION'
 }
 $session = Add-Ow2SyntheticEvent -Session $session -Event $event
-Assert-Equal 1 @($session.Events).Count 'synthetic event recorded'
+Assert-Equal 1 (@($session.Events).Count) 'synthetic event recorded'
 Assert-Equal 'SIMULATION' $session.Events[0].EvidenceClass 'event evidence class'
 Assert-Equal $null $session.LastPreview 'event ingestion does not preview'
 Assert-Equal 0 $session.DispatchCount 'event ingestion does not dispatch'
@@ -95,7 +95,6 @@ Assert-Throws { New-Ow2CommandPreview -Session $session -Action 'ROTATE' } 'unsu
 $noTarget = New-Ow2LovenseSession
 Assert-Throws { New-Ow2CommandPreview -Session $noTarget -Action 'VIBRATE' } 'missing target rejected'
 
-$unknownTarget = Set-Ow2MockToyTarget -Session (New-Ow2LovenseSession) -ToyId 'REAL-DEVICE-ID'
-Assert-Throws { New-Ow2CommandPreview -Session $unknownTarget -Action 'VIBRATE' } 'unknown target rejected'
+Assert-Throws { Set-Ow2MockToyTarget -Session (New-Ow2LovenseSession) -ToyId 'REAL-DEVICE-ID' } 'unknown target rejected at selection'
 
 Write-Output ("PASS: {0} assertions" -f $script:Assertions)
