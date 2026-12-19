@@ -2679,3 +2679,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Claims:** OW2-KNOW-049/050; adaptations ADAPT-OW2-048/049 proposed/unpromoted.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; media and live operations NOT_RUN.
 - **Next:** prepare versioned 0.3.1 remediation matrix/delta proposal, preserving 0.3.0 and P01 IDs; no schema mutation or validator implementation in that slice.
+
+ 
+### Superseding handoff correction — Stage 9 Step 7 A9 cross-review and claim-ID reconciliation
+
+- **Supersedes prior continuation wording:** The metric registry does contain top-level derived_metric_dependencies. The unresolved gap is three derived metrics referencing four dependency symbols absent from the 25 metric entries and absent from any typed raw-input registry in the reviewed packet. The generic metric schema still lacks metric-specific unit/value_kind/domain binding.
+- **A9 consolidated review:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573. Eleven findings F01–F11 are now the authoritative consolidated remediation set.
+- **Continuation report:** second-pass report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7, with Addendum A correcting dependency wording and claim-ID collisions.
+- **Claims:** OW2-KNOW-049 and OW2-KNOW-050 are already assigned canonically by A9 to format-annotation behavior (OW2-SRC-102) and unresolved derived-metric dependency inputs. The earlier duplicate entries from this continuation are superseded; no extra claims or claim IDs are counted. Two claim slots total.
+- **Checklist:** scoped recursive audit PASS_WITH_OPEN_WORK; 9 video-ingestion task rows, all 9 open, 0 duplicate IDs. Global historical duplicate-ID finding remains unresolved.
+- **Next bounded action:** prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11, preserving schema 0.3.0, Candidates A/B and all P01 IDs. Do not modify schema files or implement a validator in that planning slice.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media, playback, annotation, training, empirical transfer, production or live activity.
