@@ -3,9 +3,9 @@ yaml_persistence_state_footer:
   schema_version: "1.3"
   run: 7
   cycle: 190
-  turn: "1"
-  current_step: "Stage 1 of 9 — state extraction and governance initialization for the user-directed OW2-EXP-001.f3 task switch; sign-in, canonical issue preflight, queue claim, handoff and architecture audit persisted; exact fetchbacks verified; no source-code changes or tests."
-  status: "STAGE1_ORIENTATION_COMPLETE; USER_TASK_SWITCH_TO_OW2_EXP_001_F3; TASK_OW2_POC_001_IN_PROGRESS; F3_PARTIALLY_COMPLETE; SYNTHETIC_ONLY_NEXT; OW2_BLK_006_ACTIVE_FOR_REAL_DATA_TRUTH_TRAINING_AND_PROMOTION; NO_SOURCE_CODE_CHANGES; NO_TESTS; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  turn: "2"
+  current_step: "Stage 1 of 9 — user-directed single-file video-ingestion candidate implemented on an isolated branch; 15 Windows PowerShell 5.1 synthetic assertions and 112-row catalog parse PASS; no media bytes or Drive upload."
+  status: "VIDEO_INGESTION_CANDIDATE_STAGE1_COMPLETE; TASK_OW2_VIDEO_INGEST_001_OPEN; CANDIDATE_BRANCH_ONLY; WINDOWS_PS51_PURE_AND_CATALOG_CI_PASS; END_TO_END_NOT_RUN; OW2_BLK_006_ACTIVE; RIGHTS_UNKNOWN; NO_MEDIA_ACQUIRED; NO_DRIVE_UPLOAD; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -29,18 +29,18 @@ yaml_persistence_state_footer:
     version: "1.0"
     sequence_length: 9
     current_stage: 1
-    current_stage_title: "Stage 1 — state extraction and governance initialization for OW2-EXP-001.f3"
-    stage_status: "COMPLETE; TASK_SWITCH_USER_DIRECTED; SYNTHETIC_AND_REPOSITORY_ONLY"
+    current_stage_title: "Stage 1 — consolidated PowerShell video-ingestion candidate and metadata-only CI"
+    stage_status: "COMPLETE_FOR_CANDIDATE_CODE_AND_PURE_TESTS; END_TO_END_NOT_RUN; RIGHTS_UNKNOWN"
     stage_position: "1 of 9"
     one_numbered_stage_per_turn: true
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 2
-    next_stage_title: "Stage 2 — orthogonal concept research for the OW2-EXP-001.f3 dataset-family audit"
-    stage_state_scope: "module-local; prior video-ingestion Stage 9 handoff preserved; active task switch recorded in TASK_HANDOFF.md"
-    current_task_claim: "CLAIM-2026-12-19-OW2-EXP001-F3-MANUAL-TURN1; TASK-OW2-POC-001 / OW2-EXP-001.f3; parent remains IN_PROGRESS; Stage 1 complete"
-    claim_status: "NO_NEW_CLAIMS_IN_STAGE1_ORIENTATION; two claim slots deferred because no source research or derivation was performed; prior OW2-KNOW-049/050 remain historical and unpromoted"
-    claim_record: "Prior A9 claims OW2-KNOW-049/050 remain preserved in their canonical ledgers; current OW2-EXP-001.f3 Stage 1 adds no scientific claim"
+    next_stage_title: "Stage 2 — synthetic-media end-to-end Windows PowerShell 5.1 harness with disposable local rclone remote"
+    stage_state_scope: "module-local video-ingestion candidate branch; canonical schema and pipeline unchanged; media acquisition remains blocked by source-specific rights and retention gates"
+    current_task_claim: "TASK-OW2-VIDEO-INGEST-001.i; user-directed single-file PowerShell candidate; candidate branch only; parent TASK-OW2-VIDEO-INGEST-001 remains CLAIMED/OPEN; Stage 1 candidate implementation complete"
+    claim_status: "TWO_CLAIMS_APPENDED: OW2-KNOW-051 (YouTube acquisition policy boundary) and OW2-KNOW-052 (FFmpeg keyframe-aligned segmentation); external/documentary and derivation only; no empirical media claim"
+    claim_record: "OW2-KNOW-051/052 appended with source IDs OW2-SRC-103–105; GK-023/024 shared knowledge; ADAPT-OW2-051/052 proposed and unpromoted"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -91,7 +91,7 @@ yaml_persistence_state_footer:
     research_ingestion: "FTNZB-KNOW-001; Overeem et al., arXiv:2104.01146v1 / Journal of Systems and Software 178 (2021), DOI 10.1016/j.jss.2021.110970; one EXTERNAL claim ingested; adaptation FTNZB-ADAPT-2026-12-14-006 PROPOSED; no promotion."
     provenance_candidate: "PI-2026-12-10-006; APDR registry initialized and first Merkle variant registered; root commits to defined inputs, not truth; proof inclusion/append-only consistency and executable tooling remain deferred"
     prior_current_task: "Superseded active pointer by explicit user task switch: TASK-OW2-VIDEO-INGEST-001 / Stage 9 A9 F01-F11 remediation matrix remains preserved in TASK_HANDOFF.md and historical footer records. Earlier prior pointer: Run 2 / Global Cycle 93 focus-pair method setup."
-    current_task: "Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root Turn 1 preserved; user-directed active task OW2-EXP-001.f3 under TASK-OW2-POC-001; Stage 1 orientation complete; existing audit utility found; next Stage 2 orthogonal research; no real-data or training claims"
+    current_task: "Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2; user-directed TASK-OW2-VIDEO-INGEST-001.i candidate implementation; isolated candidate branch; pure/catalog CI pass; no media or Drive upload"
     stage1_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_V1.0_CHECKED; SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_REVALIDATED; BLK001_RESOLVED_NOT_RELEVANT; BLK002_USER_DECISION_PENDING_NOT_RELEVANT; BLK003_RESOLVED_NOT_RELEVANT; BLK004_EVIDENCE_PENDING_NOT_RELEVANT; BLK005_NOT_RUN_NOT_RECORDED_NOT_RELEVANT; BLK006_EXTERNAL_GATE_NOT_RELEVANT_TO_SYNTHETIC_SCOPE; QUEUE_CLAIMED; CHECKLIST_CHILD_ADDED; RECURSIVE_AUDIT_PASS_WITH_OPEN_WORK; NO_CODE_OR_TEST_CHANGES"
     stage2_compliance: "CONSTITUTION_V1.3_PASS; MODULE_GOVERNANCE_CHECKED; TASK_AND_DEPENDENCIES_CHECKED; SAFETY_GATES_CHECKED; FULL_TEXT_PUBLISHER_SOURCE_REVIEWED; EXACT_TITLE_ARXIV_SEARCH_NO_MATCH_FOUND; ONE_EXTERNAL_CLAIM_APPENDED; NO_IMPLEMENTATION_OR_TESTS"
     stage3_compliance: "CONSTITUTION_V1.3_PASS; OW2_PTR_CANONICAL_FEATURE_IO_001_PREFLIGHT_REVIEWED; BLK_001_002_004_005_NOT_RELEVANT; BLK_003_RESOLVED_TRACEABILITY; BLK_006_REAL_DATA_TRAINING_TRANSFER_PRODUCTION_GATE_RETAINED; OFFICIAL_SCIKIT_LEARN_FULL_DOC_REVIEWED; FOUR_TYPED_CONTRACTS_FORMALIZED; TARGET_NONINTERFERENCE_AND_DEPENDENCY_COMPONENT_SPLIT_CLOSURE_DERIVED; ONE_CLAIM_OW2_KNOW_020; ADAPT_OW2_025_PROPOSED; CHECKLIST_75_ROWS_23_CHECKED_52_OPEN_0_DUPLICATE_ROW_IDS; ALL_CHANGED_ARTIFACTS_FETCHBACK_VERIFIED; NO_IMPLEMENTATION_OR_TESTS"
@@ -111,10 +111,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-POC-001 / OW2-EXP-001.f3; Run 7 / Global Cycle 190 / Module Cycle 189 / root Turn 1 preserved; Stage 1 orientation complete; synthetic/repository-only work; no real dataset assets or annotations"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001.i; Run 7 / Global Cycle 190 / Module Cycle 189 / Turn 2; candidate PS1 orchestrator implemented and pure/catalog CI tested; no real media or annotations"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Stage 2 only: inspect one full-text orthogonal research source on dataset manifest/provenance integrity or visual near-duplicate discovery; derive one bounded, falsifiable adaptation to the existing OW2 dataset-audit utility; no code changes or real-data use"
+    module_next_task: "Stage 2 only: synthetic-media end-to-end Windows PowerShell 5.1 harness using generated local fixture media and disposable local rclone remote; verify actual chunks, PTS, labels, storage guard, append-only manifests and copy/check; no catalog media or real Drive"
     run6_stage7_compliance: "CONSTITUTION_V1_3_PASS; SIGN_IN_SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; OW2_KNOW_032_CERTIFIED_WITH_LIMITS; ADAPT_OW2_035_LINEAGE_CERTIFIED; PROMOTION_DEFERRED_WITH_GAPS; NO_NEW_CLAIM; NO_NEW_PROCESS_ADAPTATION; ARCHITECTURE_NO_CHANGE; NO_TESTS_COMPILE_CLI_CI_MUTATION_PROBES_OR_BENCHMARK; NO_SOURCE_OR_TEST_CHANGES; SIGN_OUT_VERIFIED"
     run6_stage7_artifacts: "STAGE7_REPORT_BLOB_5cc579291693be965d7cd1e04d82fd024a793e9e; KNOWLEDGE_LEDGER_BLOB_e1acf84d7d89fff1f7cb6a16d9062c21301747f3; ADAPTATION_LEDGER_BLOB_b8a8f7109081c48777e8af8d8aff01e82caf7b15; PROCESS_LEDGER_BLOB_9e05c7ddef9eea6f2faabf7ae7f3952989d82e8e; ARCH_AUDIT_BLOB_3274785c3cb19e0cd72991523c80b5a4158a9758; QUEUE_BLOB_1dc2954fd3e1fd0974ed2b169b5d60ac437da897; HANDOFF_BLOB_371a9ac9164d300a835a1e655fec446ab4485a9f; POINTER_BLOB_9b6cc49fcec699789ffdbe0857593bf962cf0714; CHECKLIST_AUDIT_ID_CHK_AUDIT_2026_12_16_OW2_RUN6_C171_STAGE7_001; CHECKLIST_BLOB_4cec89ff9456f8ed349fcdafc0a40fa1dd65eae7; SIGNIN_REGISTER_BLOB_ab07cd32c8c7a24b74fe8f28a63d6820aa5283d9"
     run6_stage7_evidence: "DEFINITION_DERIVATION_STATIC_REVIEW_ONLY; EXTERNAL_SOURCE_OW2_SRC_080_SCOPED_TO_STUDIED_SYSTEMS; DYNAMIC_EXECUTION_NOT_RUN; INCREMENTAL_FAULT_DETECTION_NOT_ESTABLISHED; RUNTIME_OVERHEAD_NOT_MEASURED"
@@ -12885,3 +12885,94 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       process_improvement: "NO_NEW_PROCESS_ADAPTATION"
       architecture_overhead: "NOT_MEASURED"
       next_bounded_objective: "Prepare one consolidated A9 F01-F11 remediation matrix and delta proposal; map severity, requirement, responsible layer, exact vector or new subcase, parser-level duplicate-key gate, executable fixture, acceptance criterion and falsifier; recommend successor version only after compatibility/breaking-change analysis; preserve 0.3.0, Candidates A/B and all P01 IDs; no schema edits or validator implementation."
+
+
+  video_ingestion_ps1_candidate_2026_12_19:
+    task: "TASK-OW2-VIDEO-INGEST-001.i"
+    parent_task: "TASK-OW2-VIDEO-INGEST-001"
+    task_status: "CANDIDATE_IMPLEMENTED; PURE_AND_CATALOG_CI_PASS; END_TO_END_NOT_RUN; PARENT_OPEN"
+    user_objective: "Consolidate authorized media intake/acquisition, chunk planning, physical segmentation, source/event labels, storage accounting, manifests and Google Drive backup into one PowerShell 5.1 orchestrator."
+    candidate_branch: "candidate/ow2-single-ps1-video-ingestion"
+    candidate_head: "9a37591722cff35adc27b34d0c1b197b9d2e531f"
+    candidate_script: "modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1"
+    candidate_script_blob: "b92fa2f31253b52b6f9343b95652669ee4c74890"
+    candidate_workflow: ".github/workflows/ow2-video-ingestion-ps1-candidate.yml"
+    candidate_workflow_blob: "77bd508f194827f08c3dfd343b294119a0c1f756"
+    merge: "NOT_PERFORMED"
+    pull_request: "NOT_CREATED"
+    canonical_pipeline_or_schema_changed: false
+    implemented:
+      - "Catalog-only Markdown parser with conservative header mapping and raw-field preservation."
+      - "Reference-only intake template; no public URL treated as permission."
+      - "Source-specific authority gate: owner, basis, reviewer/time, evidence path/SHA-256, purpose, retention reference."
+      - "Local owner-export or owner-supplied HTTPS direct-file acquisition; named platform URLs, stream manifests and redirects denied."
+      - "aria2c continuation cache for eligible direct-file URLs."
+      - "ffprobe source PTS and rational time_base."
+      - "Virtual half-open PTS plans for 5/10/20/40/80 seconds."
+      - "FFmpeg stream-copy physical segmentation with keyframe-approximate boundary status."
+      - "Source metadata and supplied event-reference labels; no semantic inference."
+      - "50 GB conservative working-set estimate/cap."
+      - "Append-only manifests, probe hashes, clock maps, storage ledger and work-remaining report."
+      - "rclone copy/check path for chunk, label and manifest backup."
+    ci:
+      actions_run: "50476723737"
+      job: "155749684392"
+      tested_commit: "9a37591722cff35adc27b34d0c1b197b9d2e531f"
+      runtime: "Windows PowerShell 5.1.26100.34029; Windows Server 2025"
+      synthetic_assertions: 15
+      synthetic_result: "PASS"
+      actual_catalog_parse: "112 unique IDs; 17 metadata VERIFIED; 95 STATUS_NOT_EXPLICIT; 50 ISO 2026 upload dates; 23 unknown/unparsed dates"
+      catalog_platform_hosts: "102 www.youtube.com; 6 youtu.be; 4 OWReplays"
+      rights_state: "112 UNKNOWN; 0 authorized"
+      media_bytes_accessed: 0
+    rights_policy:
+      youtube_policy: "YouTube/youtu.be/googlevideo direct media URLs denied; platform references metadata-only"
+      owner_export: "Local owner-export accepted only with source-specific evidence and human review"
+      evidence_status: "USER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED; hash binds artifact but does not prove legal sufficiency"
+      retention: "Reference required; no automated deletion; cache/output retention requires review"
+    chunking:
+      physical_method: "FFmpeg segment muxer, stream copy, reset_timestamps=0"
+      physical_boundary_status: "KEYFRAME_ALIGNED_APPROXIMATE"
+      virtual_duration_sweep_seconds: [5, 10, 20, 40, 80]
+      physical_default_seconds: 20
+      selected_optimum: "NOT_ESTABLISHED"
+      pts_mapping: "Timebase and segment-start check within 1.5 source ticks; end boundary not independently verified"
+      frame_index: "NOT_BUILT"
+      semantic_ground_truth: "NOT_ESTABLISHED"
+    storage_and_backup:
+      working_set_limit_gb: 50
+      estimate: "Conservative estimate only; peak working set not measured"
+      rclone_remote: "NOT_CONFIGURED_OR_VERIFIED"
+      drive_folder: "NOT_CREATED_OR_VERIFIED"
+      backup_run: "NOT_RUN"
+      backup_check: "NOT_RUN"
+    untested:
+      - "FFmpeg physical segmentation on generated fixture or authorized media"
+      - "PyAV independent timestamp comparison"
+      - "Decord reader benchmark and DALI"
+      - "Frame index and independently validated chunk-end PTS"
+      - "Human semantic annotation/adjudication"
+      - "50 GB real workload, throughput, RAM, boundary drift"
+      - "Google Drive upload and remote copy/check"
+      - "Local Windows execution"
+      - "Canonical P0-01 schema 0.3.0 validator and F01-F11 remediation"
+    claims:
+      - "OW2-KNOW-051: YouTube acquisition policy boundary; external + derivation; no rights determination."
+      - "OW2-KNOW-052: FFmpeg segment_time keyframe caveat; external + derivation; physical media run not performed."
+    blockers:
+      - "OW2-BLK-006 ACTIVE; all 112 catalog rights states UNKNOWN."
+      - "Source-specific permission and retention evidence required before any media bytes."
+      - "Real Drive remote/folder must be configured and verified by user."
+      - "P0-01 schema 0.3.0 remains noncanonical; F01-F11 remediation and validator remain open."
+    next_handoff:
+      stage: 2
+      objective: "Build and run a synthetic-media end-to-end Windows PowerShell 5.1 harness with generated local fixture media and disposable local rclone remote."
+      acceptance:
+        - "Actual FFmpeg chunk files are created in append-only batch paths."
+        - "ffprobe source/chunk PTS/time_base and segment-list correspondence are recorded."
+        - "Event IDs crossing chunk boundaries retain stable identity and explicit review status."
+        - "Unknown metadata remains UNKNOWN; no inferred semantic ground truth."
+        - "50 GB estimate/cap and storage ledger are exercised."
+        - "rclone local remote copy/check verifies chunks, labels and manifests."
+        - "No catalog media or real Drive used; no rights gate bypass."
+        - "Fetchback exact script/workflow/artifact identities and update ledgers."
