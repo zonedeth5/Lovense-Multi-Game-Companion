@@ -1,0 +1,28 @@
+name: OW2 Lovense PowerShell 5.1 POC
+
+on:
+  push:
+    branches:
+      - integration/ow2-lovense-ps1-successor
+    paths:
+      - 'src/powershell/**'
+      - 'tests/powershell/**'
+      - '.github/workflows/ow2-lovense-ps1-poc.yml'
+  pull_request:
+    branches:
+      - community-development
+    paths:
+      - 'src/powershell/**'
+      - 'tests/powershell/**'
+      - '.github/workflows/ow2-lovense-ps1-poc.yml'
+
+jobs:
+  offline-powershell-51:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline tests with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion
+          .\tests\powershell\Test-Ow2LovenseCore.ps1
