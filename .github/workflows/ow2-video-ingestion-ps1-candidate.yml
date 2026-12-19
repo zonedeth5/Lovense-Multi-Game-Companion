@@ -1,0 +1,82 @@
+name: OW2 video ingestion candidate checks
+
+on:
+  push:
+    branches:
+      - candidate/ow2-single-ps1-video-ingestion
+    paths:
+      - 'modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1'
+      - 'modules/overwatch-2/video-ingestion/Test-OW2VideoIngestion.Integration.ps1'
+      - 'modules/overwatch-2/tools/audit_video_catalog.py'
+      - 'modules/overwatch-2/tools/test_audit_video_catalog.py'
+      - 'modules/overwatch-2/research/OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md'
+      - '.github/workflows/ow2-video-ingestion-ps1-candidate.yml'
+  pull_request:
+    branches:
+      - community-development
+      - candidate/ow2-single-ps1-video-ingestion
+    paths:
+      - 'modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1'
+      - 'modules/overwatch-2/video-ingestion/Test-OW2VideoIngestion.Integration.ps1'
+      - 'modules/overwatch-2/tools/audit_video_catalog.py'
+      - 'modules/overwatch-2/tools/test_audit_video_catalog.py'
+      - 'modules/overwatch-2/research/OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md'
+      - '.github/workflows/ow2-video-ingestion-ps1-candidate.yml'
+  workflow_dispatch:
+
+jobs:
+  powershell-51-synthetic:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test read-only video catalog identity audit
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run audit tests and pinned-catalog audit
+        shell: pwsh
+        run: |
+          python -m unittest -v test_audit_video_catalog
+          python audit_video_catalog.py --catalog ../research/OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md --expect-sha256 1428f5c08d71c3c4a32da77ee666fb4e3eac559b5f56e211c981eeb09844b36c
+        working-directory: modules/overwatch-2/tools
+      - name: Install media test dependencies
+        shell: powershell
+        run: |
+          choco install ffmpeg rclone -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "FFmpeg/rclone installation failed." }
+          Add-Content -Path $env:GITHUB_PATH -Value "C:\ProgramData\chocolatey\bin"
+      - name: Run embedded synthetic self-tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Write-Host ("Windows PowerShell version: " + $PSVersionTable.PSVersion.ToString())
+          & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -SelfTest
+          if (-not $?) { throw "Embedded self-tests did not complete successfully." }
+          $testOutput = Join-Path $env:TEMP ("ow2-ingest-catalog-" + [guid]::NewGuid().ToString("N"))
+          & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -CatalogPath .\modules\overwatch-2\research\OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md -OutputRoot $testOutput
+          if (-not $?) { throw "Real-catalog preflight did not complete successfully." }
+          $workFile = Get-ChildItem -LiteralPath $testOutput -Filter 'pipeline_work_remaining_*.json' | Select-Object -First 1
+          if (-not $workFile) { throw "Catalog work-remaining report missing." }
+          $work = Get-Content -LiteralPath $workFile.FullName -Raw | ConvertFrom-Json
+          if ($work.catalog_sources -ne 112) { throw "Expected 112 catalog candidates; got $($work.catalog_sources)." }
+          if ($work.metadata_verified -ne 17) { throw "Expected 17 metadata-verified candidates; got $($work.metadata_verified)." }
+          if ($work.authority_unknown -ne 112) { throw "Rights gate must remain UNKNOWN for all 112 catalog entries." }
+          if ($work.upload_year_2026_candidates -ne 50) { throw "Expected 50 2026 upload-date candidates; got $($work.upload_year_2026_candidates)." }
+          Write-Host "PASS: real catalog 112 candidates; 17 metadata verified; 50 dated 2026; all 112 rights unknown."
+
+      - name: Run full synthetic integration pipeline
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $testOutput = Join-Path $env:RUNNER_TEMP "ow2-video-ingest-integration"
+          & .\modules\overwatch-2\video-ingestion\Test-OW2VideoIngestion.Integration.ps1 -OutputRoot $testOutput -KeepArtifacts
+          if (-not $?) { throw "Full synthetic integration pipeline failed." }
+
+      - name: Preserve synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ow2-video-ingestion-synthetic-evidence
+          path: ${{ runner.temp }}/ow2-video-ingest-integration
+          if-no-files-found: warn
