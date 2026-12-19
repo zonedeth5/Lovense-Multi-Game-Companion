@@ -61,3 +61,17 @@ Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core
 - **Exact files:** core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; test blob 4441c5542569f5926b0365ea0be3774868e0250a; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941.
 - **Interpretation:** the pure session/profile/synthetic-event/mock-target/command-preview model passes its 39 offline assertions on the target PowerShell runtime. This is SIMULATION/TEST evidence only; it does not validate the WinForms UI, real Lovense endpoint, bridge, physical device, Overwatch source, publisher policy, or production integration.
 - **Next bounded action:** add adversarial fixture tests for malformed, duplicate, unknown, and disconnected states, then proceed to the UI only after those remain GREEN.
+
+
+## Add-on feature — offline session audit export — 2026-12-19
+
+- **Feature module:** `src/powershell/Ow2LovenseAudit.psm1`; blob `63cf0106a086763f341127a7f07ee4c158c41875`.
+- **Public functions:** `New-Ow2SessionAuditRecord` builds a versioned read-only snapshot; `ConvertTo-Ow2LovenseAuditJson` serializes only the declared audit record.
+- **Input contract:** existing `Ow2LovenseCore.psm1` session object. Caller supplies `RecordedAt`; module does not generate timestamps or mutate the session.
+- **Output:** schema `1.0.0`, record type `OW2_LOVENSE_SESSION_AUDIT`, explicit `SIMULATION` evidence class, profile, event list/count, mock toy states, selected mock target, last preview, preview/dispatch counters, and transport marker.
+- **Safety boundary:** no file writes, network, game-process access, bridge, device, or dispatch code. Only SIMULATION sessions are accepted; malformed session/event/toy/preview shapes fail closed.
+- **Test-first evidence:** test blob `76f6072864b80271a00528e43e131b5f6ba6a598`; RED run `50451726947` failed exactly because the feature module was absent after the existing core test passed (39 assertions).
+- **GREEN evidence:** Actions run `50451750934`, job `155671267357`, exact tested commit `b5922839312defdad0a56ce51c2b1e9dc8b8eb4a`; Windows PowerShell 5.1; core `PASS: 39 assertions`, audit feature `PASS: 17 assertions`.
+- **Workflow:** `.github/workflows/ow2-lovense-ps1-poc.yml`; blob `347bef39811128474ec831fe260186b03b84149e`.
+- **Interpretation:** one independently testable feature has been attached without modifying the successful core module. This is offline test evidence only; no GUI, live game, network, Lovense bridge, physical device, or actuation is established.
+- **Next bounded action:** extend the same plug-in pattern with one separately tested feature; do not merge into `community-development` or enable live transport as part of this task.
