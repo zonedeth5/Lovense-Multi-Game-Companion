@@ -250,3 +250,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** USER_DECISION (request to unify) + OBSERVATION (GitHub branch/contents comparisons and exact fetchbacks) + DERIVATION (merge-risk and process mapping). No new external-paper claim, media playback, acquisition, annotation adjudication, test, benchmark, or empirical validation occurred in this turn.
 - **Status/limits:** Process v0.1 is additive and does not amend protected foundations. No branch merge, cherry-pick, dependency install, media-byte acquisition, rights determination, training, production, or live operation was performed. Process-efficiency improvement remains UNMEASURED.
 - **Falsifier/review trigger:** Re-fetch all branch heads before any adoption. A changed head, exact-file equivalence, passing exact-revision tests, a changed governance decision, or measured evidence that this reconciliation process reduces errors/rework should trigger a versioned review; do not infer those outcomes from this entry.
+
+
+### GK-019 — Windows PowerShell 5.1 GitHub Actions provides exact-target offline test execution when local runtime is unavailable
+
+- **Date/source task:** 2026-12-18; TASK-OW2-PS1-POC-001.
+- **Scope:** PowerShell 5.1 offline/synthetic test workflows for repository-owned scripts; not live endpoint, game, bridge, or device verification.
+- **Reusable method:** Use a path-filtered GitHub Actions workflow on `windows-latest` with `shell: powershell` to invoke Windows PowerShell 5.1; print `$PSVersionTable.PSVersion`; run the exact dependency-free test file; inspect job logs; bind the result to the exact tested commit and file blobs. Keep the test process offline.
+- **Observed evidence:** Actions run 50430754847 completed SUCCESS for commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9; runner reported Windows PowerShell 5.1.0.26100.34029 and `PASS: 39 assertions`. Prior RED runs 50430576634 and 50430665210 established the expected missing-core failure before implementation.
+- **Status:** VERIFIED for this repository workflow and test set; reusable method candidate, not a guarantee for other runners/repositories. Related process candidate PI-2026-12-18-OW2-011 remains PROPOSED / NOT_PROMOTED.
+- **Limitations:** Does not prove full GUI behavior, other Windows versions, endpoint interoperability, TLS identity, device actuation, live-game permission, or production readiness. CI run cost and user-effort savings are NOT_MEASURED.
+- **Falsifier/review trigger:** Workflow no longer runs Windows PowerShell 5.1, logs cannot establish exact runtime/commit, or repeated runs become non-deterministic; revalidate before reuse.
