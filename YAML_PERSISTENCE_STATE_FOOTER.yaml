@@ -11375,6 +11375,53 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         stage: 4
         stage_title: "Technical verification"
         action: "Specify deterministic synthetic conformance cases for point-label typing, uncertainty intervals, overlap identity and budget selection without accessing real media."
+    overwatch_lovense_ps1_poc:
+      task: "TASK-OW2-PS1-POC-001"
+      pointer: "OW2-PTR-TASK-OW2-PS1-POC-001"
+      status: "TASK1_GREEN; POC_IN_PROGRESS; GUI_NOT_STARTED; NO_LIVE_ACCESS"
+      branch: "integration/ow2-lovense-ps1-successor"
+      base_branch: "community-development"
+      base_commit: "689c2b4b2cf0d7e0722931f7f4237d17de499bd0"
+      branch_head: "b23804d3dd2cabce2ddf5d76bf47d70f0a4bd832"
+      community_development_head_at_signout: "f83653ce59ce5f7ad38f53903c6236a37ca6d860"
+      local_turn: 2
+      bounded_slice: "Pure offline session/profile/synthetic-event/mock-target/command-preview core; no UI yet"
+      artifacts:
+        legacy_audit_script_blob: "e2e8de17729175f25626ed4c2b0908ccc8fd1b24"
+        design_blob: "659d35fd761bc8ddbe8323f01c025e8aef6adefb"
+        plan_blob: "729a750874647ba9814e145d1f6b370b2fa6029b"
+        core_blob: "0bc91b1691ca8019b0348fad8baa8e4e91f29555"
+        tests_blob: "4441c5542569f5926b0365ea0be3774868e0250a"
+        workflow_blob: "d4a7143b8eea669acbac81461219a5141fb7d941"
+        task_handoff_blob: "e14e963465268ed94eee7400ce880e5e3253f4ef"
+        task_checklist_blob: "4d36d395285e9c359999977fa9bff5dbbcff96e8"
+      test_first:
+        red_runs: [50430576634, 50430665210]
+        green_run: 50430754847
+        green_job_id: 155603344129
+        green_commit: "449eb7b2cc0acbd174add0409911e4377cf4d0c9"
+        powershell_version: "5.1.0.26100.34029"
+        assertions: 39
+        status: "SUCCESS; RAW_JOB_LOG_INSPECTED"
+      claims: ["PS1-CLAIM-001", "PS1-CLAIM-002"]
+      process_improvement:
+        candidate: "PI-2026-12-18-OW2-011"
+        status: "PROPOSED_NOT_PROMOTED"
+        shared_memory: "GK-019_APPENDED"
+        plugin_creator: "SKILL_REVIEWED; DEFERRED_NOT_APPLICABLE_TO_REPOSITORY_POC"
+      safety:
+        events_and_toys: "SYNTHETIC_ONLY"
+        network: "NONE"
+        game_or_provider: "NONE"
+        bridge: "NONE"
+        device_discovery: "NONE"
+        actuation: "NONE"
+        live_use: "NOT_AUTHORIZED"
+      integration:
+        pull_request: "NONE"
+        merge_to_community_development: "NONE"
+        production_bridge: "BLOCKED_ON_TASK-CORE-002_AND_SEPARATE_GATES"
+      next_bounded_action: "Add adversarial synthetic tests for malformed/duplicate events, disconnected targets, and invalid event state; do not start the GUI until that slice is GREEN."
     shared_constraints:
       - "No media acquisition or private asset processing until rights and authority gates pass."
       - "No model training until data eligibility and a leakage-safe backtest protocol pass, with explicit user approval and verified runtime."
