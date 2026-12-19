@@ -3239,3 +3239,62 @@ Both are preserved. The second report and Formal Definitions amendment A9 supply
 ### Next bounded action
 
 Stage 2 — investigate one orthogonal, full-text research source on dataset manifest/provenance integrity or visual near-duplicate discovery; map only its testable principle to the existing OW2 audit tool. No code changes or real-data use in that stage.
+
+
+## User-directed implementation slice — consolidated PowerShell video-ingestion candidate — 2026-12-19
+
+**Task:** TASK-OW2-VIDEO-INGEST-001  
+**Scope switch:** User explicitly requested the disparate video acquisition, chunking, labeling, storage, manifest and backup elements be consolidated into one deployable PowerShell script. The immutable pipeline-change charter requires candidate work on a fork; therefore no canonical ingestion schema, charter, or pipeline code was changed.
+
+### Candidate branch and artifact
+
+- **Candidate branch:** candidate/ow2-single-ps1-video-ingestion
+- **Candidate HEAD:** 9a37591722cff35adc27b34d0c1b197b9d2e531f
+- **Single-file orchestrator:** modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1
+- **Script blob:** b92fa2f31253b52b6f9343b95652669ee4c74890
+- **Candidate workflow:** .github/workflows/ow2-video-ingestion-ps1-candidate.yml
+- **Workflow blob:** 77bd508f194827f08c3dfd343b294119a0c1f756
+- **No PR, merge, or promotion created.**
+
+### Implemented candidate behavior
+
+1. **Catalog inventory:** parses heterogeneous Markdown table headers/rows, preserves raw row fields, and emits a reference-only intake JSON template plus a work-remaining report.
+2. **Source-specific rights gate:** requires authority status, source owner, basis, named reviewer/time, evidence file and SHA-256, permitted purpose, retention-policy reference, and an allowed acquisition method. Evidence hashing binds the reviewed artifact but does not independently establish legal authority.
+3. **Acquisition boundary:** accepts a local owner-exported file or an owner-supplied HTTPS direct media file with expected byte count. Denies YouTube/youtu.be/googlevideo and other named platform hosts, streaming manifests, non-HTTPS URLs, redirects, and missing source evidence. No cookies, browser sessions, platform scraping, or API extraction.
+4. **Resumable transfer:** aria2c continuation cache for authorized direct-file URLs; existing partial files without a resume-control file fail closed.
+5. **Timestamp/chunk planning:** ffprobe source PTS and rational time_base; virtual half-open candidate plans for 5/10/20/40/80 seconds; one selected physical duration per run (default 20 seconds, explicitly experimental/not a winner).
+6. **Physical segmentation:** FFmpeg segment muxer with stream copy and reset_timestamps=0; physical boundaries are marked KEYFRAME_ALIGNED_APPROXIMATE. Candidate mapping checks time_base and segment-start correspondence, but does not independently validate chunk-end PTS or build a frame index.
+7. **Labels:** copies explicit source metadata (upload date/year, patch, map, mode, rank, composition, role, hero, creator/match grouping); carries supplied event IDs across overlapping chunks where clock mapping permits. It does not infer gameplay events or claim semantic ground truth. Missing values remain UNKNOWN.
+8. **Audit outputs:** batch/source/chunk manifests; virtual chunk candidates; probe hashes; source clock map; storage ledger; work-remaining report; event-label review status.
+9. **Storage and backup:** conservative 50 GB working-set estimate/cap; append-only batch paths; persistent download cache; rclone copy/check for chunks, labels and manifests. Materialization requires an explicit configured remote path; no Drive folder or credentials are presumed.
+
+### Test evidence
+
+- **Windows PowerShell runtime:** 5.1.26100.34029 on Windows Server 2025.
+- **Actions run:** 50476723737.
+- **Job:** 155749684392.
+- **Exact tested commit:** 9a37591722cff35adc27b34d0c1b197b9d2e531f.
+- **Result:** 15 synthetic assertions PASS.
+- **Actual repository catalog parse:** 112 unique candidate IDs; 17 explicitly metadata-verified; 95 status-not-explicit; 50 with ISO 2026 upload dates; 23 upload dates unknown/unparsed. The candidate catalog contains 102 www.youtube.com, 6 youtu.be and 4 OWReplays host references. All 112 rights states remain UNKNOWN; 0 authorized media sources.
+- **No media bytes were accessed in CI.** The CI workflow only runs embedded pure-function tests and metadata-only catalog parsing.
+
+### Explicitly not tested or not complete
+
+- No authorized media file, direct-file download, or platform media download.
+- No FFmpeg physical segmentation, ffprobe real-media PTS mapping, PyAV comparison, Decord frame-reader benchmark, or DALI integration.
+- No Google Drive/rclone remote configuration or upload/check against an actual Drive folder.
+- No 50 GB real workload, peak storage, throughput, RAM, or chunk-boundary drift measurement.
+- No semantic event annotation, human adjudication, or ground-truth claim.
+- No canonical P0-01 schema/validator conformance; schema 0.3.0 and F01–F11 remediation remain open.
+- No retention/deletion automation; the script does not delete source or output artifacts.
+- No local Windows execution or visual/operator review.
+- The script is a **tested orchestration candidate**, not yet an end-to-end deployable/production pipeline.
+
+### Two claims recorded
+
+- OW2-KNOW-051: YouTube platform acquisition policy and owner-export boundary; source-specific rights remain unknown.
+- OW2-KNOW-052: FFmpeg stream-copy segment boundaries are keyframe-dependent; physical boundary precision remains unverified.
+
+### Next bounded action
+
+Build and run a synthetic-media end-to-end Windows PowerShell 5.1 harness for the candidate script using a generated local fixture and a disposable local rclone remote. Verify actual chunk files, PTS metadata, labels, 50 GB guard, append-only outputs and backup/check behavior. Do not use catalog media or a real Drive folder until the user supplies source-specific authorization and the actual Drive destination/configuration.
