@@ -294,3 +294,22 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** STATIC_REPOSITORY_REVIEW; exact schema/registry/vector blobs unchanged; report blobs above; Formal Definitions A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; claim reconciliation in KNOWLEDGE_APPLICATION_LEDGER.md.
 - **Status/limits:** RECONCILIATION_REQUIRED; no schema engine, semantic validator, parser fixture, vector execution, media or runtime validation. OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN.
 - **Falsifier/review trigger:** A versioned consolidated matrix that maps every finding to a single requirement, severity, structural/semantic/parser layer, exact vector/test and acceptance criterion closes this coordination gap. Any new review or changed artifact revision requires another crosswalk.
+
+
+### GK-023 — Public YouTube references are not acquisition authorization
+
+- **Date/task:** 2026-12-19; TASK-OW2-VIDEO-INGEST-001; user-directed single-file PowerShell candidate.
+- **Finding:** YouTube API Services Developer Policies prohibit API clients from downloading/importing/backing up/caching/storing YouTube audiovisual content without YouTube prior written approval and prohibit scraping/non-API retrieval of API data/content. The official Data Portability schema lists uploaded video media for the authenticated account owner's export; it does not authorize downloads of other creators' videos.
+- **Implementation caution:** Treat the 112-entry video catalog as metadata/reference-only. Keep authority UNKNOWN until source-specific permission and purpose are reviewed. Candidate PS1 denies YouTube/youtu.be/googlevideo direct-file URLs and accepts only a local owner export or an owner-supplied direct media file with a hashed evidence artifact, reviewer, purpose and retention reference.
+- **Evidence:** OW2-SRC-103, OW2-SRC-106; candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890; Windows PowerShell 5.1 candidate CI run 50476723737 / job 155749684392 tests the authority gate synthetically only.
+- **Limitations:** Evidence-file hashing does not authenticate the truth or legal sufficiency of the permission. The script's USER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED status must remain explicit. No source media downloaded.
+- **Status:** VERIFIED_FOR_POLICY_TEXT_AND_SYNTHETIC_GATE; no legal determination or rights clearance.
+
+### GK-024 — FFmpeg segment_time is a target, not an exact temporal guarantee
+
+- **Date/task:** 2026-12-19; TASK-OW2-VIDEO-INGEST-001; candidate chunk/label orchestrator.
+- **Finding:** FFmpeg documents that segment_time splitting may be inaccurate unless the reference stream has keyframes at the target times; stream-copy segmentation follows keyframe/GOP availability. Preserve rational time_base and presentation PTS; nominal FPS is descriptive, not a substitute for source clock.
+- **Implementation caution:** Keep virtual half-open PTS ownership intervals separate from physical FFmpeg chunks. Mark physical chunks KEYFRAME_ALIGNED_APPROXIMATE. Candidate script checks time_base and segment-start correspondence within 1.5 source ticks, but explicitly leaves end-boundary verification and full frame-index construction open.
+- **Evidence:** OW2-SRC-104, OW2-SRC-105; candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890; 15 synthetic assertions passed on Windows PowerShell 5.1, but none exercise FFmpeg media segmentation.
+- **Limitations:** No synthetic video file or authorized media was segmented; no PyAV/Decord comparison, boundary-drift measurement, throughput or storage benchmark.
+- **Status:** VERIFIED_FOR_OFFICIAL_DOCS_AND_STATIC_DESIGN; PHYSICAL_RUNTIME_NOT_RUN.
