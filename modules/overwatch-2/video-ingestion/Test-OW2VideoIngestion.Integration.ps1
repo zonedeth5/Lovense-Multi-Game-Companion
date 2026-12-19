@@ -137,6 +137,9 @@ Assert-IT ($summary.media_bytes_downloaded -eq $sourceBytes) "downloader transfe
 Assert-IT ($summary.chunks_created -ge 2 -and $chunkRows.Count -eq $summary.chunks_created) "physical chunk outputs and chunk manifest agree"
 Assert-IT (@(Get-ChildItem -LiteralPath (Join-Path $batch "chunks") -Recurse -File).Count -ge 2) "physical chunk files exist"
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "probe_records.jsonl")) "ffprobe provenance record emitted"
+$storageLedger = Get-Content -LiteralPath (Join-Path $batch "storage_ledger.json") -Raw | ConvertFrom-Json
+Assert-IT ($storageLedger.free_bytes_before -is [long] -or $storageLedger.free_bytes_before -is [int] -or $storageLedger.free_bytes_before -is [decimal]) "storage ledger records numeric preflight free bytes"
+Assert-IT ($storageLedger.free_bytes_after -gt 0 -and $storageLedger.working_set_cap_bytes -gt 0) "storage ledger records post-run free space and configured cap"
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "clock_maps.jsonl")) "source clock map emitted"
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "chunk_candidates.jsonl")) "5/10/20/40/80 virtual duration candidates emitted"
 $labelFiles = @(Get-ChildItem -LiteralPath (Join-Path $batch "labels") -Filter "*.json" -File)
