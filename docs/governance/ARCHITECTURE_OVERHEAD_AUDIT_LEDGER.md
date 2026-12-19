@@ -2399,3 +2399,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Optimization guard:** retain schema/evidence/target/dispatch checks; if larger inputs become relevant, benchmark before replacing duplicate scans with a different data structure.
 - **Disposition:** ADDITIVE_OFFLINE_MODULE; WINDOWS_POWERSHELL_5_1_CI_GREEN; NO_LIVE_OR_PRODUCTION_CHANGE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION of Actions run 50452905630; no runtime profile or empirical workload.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation Turn 3 — Stage 8 UI architecture-overhead audit
+
+- **Scope:** `Ow2LovenseUiState.psm1` controller and `Ow2LovenseUi.psm1` Windows Forms shell; offline/mock-only PowerShell 5.1 POC.
+- **Static architecture:** One Windows Forms instance with 12 controls, four deferred UI event handlers, one pure state-controller module, and the existing core session/preview model. Event handling is synchronous. No background worker, timer, child process, network client, filesystem I/O, bridge adapter, device adapter, game/provider client, or dispatch path was added.
+- **Measured evidence:** Actions run `50469463008`, job `155726946749`, exact commit `1a8db7e96257e460c64b400f0dad15aabaad53d3`; Windows PowerShell 5.1; 138 deterministic assertions passed across five scripts. Assertion counts are correctness-test volume, not runtime or resource measurements.
+- **Potential overhead (static inference):** Form/control construction, event-handler closure allocation, and JSON text formatting on explicit preview. No evidence indicates these are material bottlenecks at current fixture scale.
+- **Measured overhead:** Form startup latency, memory allocation, UI event latency, responsiveness under repeated events, and preview serialization time NOT_MEASURED. No benchmark or profiler run.
+- **Safety/quality boundary:** UI tests prove selected passive transitions do not preview and only explicit Preview click creates a simulation preview. They do not prove human usability, accessibility, local-machine compatibility, or live integration.
+- **Disposition:** ADDITIVE_OFFLINE_UI; WINDOWS_POWERSHELL_5_1_CI_GREEN; LIVE_DISABLED; NO_PERFORMANCE_CLAIM.
