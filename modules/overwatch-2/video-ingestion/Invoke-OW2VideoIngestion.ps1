@@ -217,7 +217,7 @@ if ($Materialize) {
             $startDeltaTicks=[Math]::Abs(($ptsStartSeconds-$csvStart)*[decimal]$probe.Den/[decimal]$probe.Num)
             $same=($timebaseSame -and $startDeltaTicks -le 1.5)
             $sp=if ($same) {$cp.Start} else {$null}; $ep=if ($same) {$cp.End} else {$null}
-            $chunkId=Get-TextSha256 ("$hash|$($probe.Stream.index)|$($probe.Num)/$($probe.Den)|$sp|$ep|$ChunkSeconds|$script:Version")
+            $chunkId=Get-TextSha256 ("$hash|$($probe.Stream.index)|$($probe.Num)/$($probe.Den)|$sp|$ep|$($row.start_seconds)|$($row.end_seconds)|$ChunkSeconds|$script:Version")
             $events=New-Object System.Collections.Generic.List[object]
             foreach ($e in @($s.events)) {
                 if ($null -eq $e -or $null -eq $sp -or $null -eq $ep -or $null -eq $e.start_pts -or $null -eq $e.end_pts) { continue }
@@ -243,24 +243,44 @@ if ($Materialize) {
             $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
         }
         $summary.sources_processed++
-        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
+        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe_raw_sha256=$probe.RawSha256;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
     }
     $jsonl=($chunkRecords | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 30 -Compress}) -join [Environment]::NewLine
-    [IO.File]::WriteAllText((Join-Path $batch "chunk_manifest.jsonl"),$jsonl,(New-Object Text.UTF8Encoding($false)))
+    [IO.File]::WriteAllText((Join-Path $batch "chunk_manifest.jsonl"),$jsonl,(New-Object System.Text.UTF8Encoding($false)))
+    $probeJsonl=($probeRecords | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 20 -Compress}) -join [Environment]::NewLine
+    [IO.File]::WriteAllText((Join-Path $batch "probe_records.jsonl"),$probeJsonl,(New-Object System.Text.UTF8Encoding($false)))
+    $clockJsonl=($clockMaps | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 20 -Compress}) -join [Environment]::NewLine
+    [IO.File]::WriteAllText((Join-Path $batch "clock_maps.jsonl"),$clockJsonl,(New-Object System.Text.UTF8Encoding($false)))
+    $candidateJsonl=($chunkCandidates | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 20 -Compress}) -join [Environment]::NewLine
+    [IO.File]::WriteAllText((Join-Path $batch "chunk_candidates.jsonl"),$candidateJsonl,(New-Object System.Text.UTF8Encoding($false)))
     Write-JsonAtomic @($sourceRecords.ToArray()) (Join-Path $batch "source_records.json")
-    $summary.sources_blocked=$summary.sources_blocked
+    $diskAfter=Get-DiskFreeBytes $outRoot
+    $cacheMeasure=Get-ChildItem -LiteralPath $resumeDir -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
+    $storage=[ordered]@{free_bytes_before=$free;free_bytes_after=$diskAfter;source_bytes=$summary.source_bytes_read;downloaded_bytes=$summary.media_bytes_downloaded;chunk_bytes=$summary.chunk_bytes_written;resume_cache_bytes=[long]$cacheMeasure.Sum;working_set_cap_bytes=([long]$MaxWorkingGB*1GB);peak_working_bytes="NOT_MEASURED"}
+    Write-JsonAtomic $storage (Join-Path $batch "storage_ledger.json")
+    $batchManifest=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;source_count=$m.sources.Count;processed_sources=$summary.sources_processed;blocked_sources=$summary.sources_blocked;chunk_seconds_materialized=$ChunkSeconds;duration_sweep_seconds=$script:Sweep;chunking_status="EXPERIMENTAL; NO_WINNER_ESTABLISHED";rights_gate="SOURCE_SPECIFIC_AUTHORITY_REQUIRED";created_at_utc=$summary.created_at_utc}
+    Write-JsonAtomic $batchManifest (Join-Path $batch "batch_manifest.json")
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    foreach ($name in @("batch_manifest.json","batch_summary.json","source_records.json","chunk_manifest.jsonl","chunk_candidates.jsonl","clock_maps.jsonl","probe_records.jsonl","storage_ledger.json")) { Copy-Item -LiteralPath (Join-Path $batch $name) -Destination $manifestDir }
+
     $remote=$DriveRemotePath.TrimEnd("/")+"/"+$batchId
     foreach ($pair in @(@($chunkDir,"chunks"),@($labelDir,"labels"))) {
         $dest=$remote+"/"+$pair[1]
         Invoke-External $rclone @("copy",$pair[0],$dest,"--checksum","--transfers=1") "Google Drive backup" | Out-Null
         Invoke-External $rclone @("check",$pair[0],$dest,"--one-way") "Google Drive backup verification" | Out-Null
     }
-    $manifestRemote=$remote+"/manifests"
-    Invoke-External $rclone @("copy",$batch,$manifestRemote,"--include","*.json","--include","*.jsonl","--checksum","--transfers=1") "Google Drive manifest backup" | Out-Null
-    $summary.drive_backup_status="CHUNKS_LABELS_COPIED_AND_CHECKED; MANIFESTS_COPIED"
+    $summary.drive_backup_status="CHUNKS_AND_LABELS_VERIFIED; MANIFESTS_PENDING"
     $summary.drive_remote_batch=$remote
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    Copy-Item -LiteralPath (Join-Path $batch "batch_summary.json") -Destination $manifestDir -Force
+    $manifestRemote=$remote+"/manifests"
+    Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive manifest backup" | Out-Null
+    Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive manifest verification" | Out-Null
+    $summary.drive_backup_status="CHUNKS_LABELS_AND_MANIFESTS_VERIFIED"
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    Copy-Item -LiteralPath (Join-Path $batch "batch_summary.json") -Destination $manifestDir -Force
+    Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive final summary backup" | Out-Null
+    Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive final summary verification" | Out-Null
     Write-Output ("COMPLETE: {0}; sources={1}; blocked={2}; chunks={3}; semantic labels pending={4}; Drive={5}" -f $batchId,$summary.sources_processed,$summary.sources_blocked,$summary.chunks_created,$summary.semantic_labels_pending,$remote)
 } else {
     Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
