@@ -40,6 +40,7 @@ def key_for(raw):
 
 
 def audit(text, candidate_replay_ids=(), reported_uncounted_source_count=None):
+    normalized_text = text.replace('\r\n', '\n').replace('\r', '\n')
     by_key = collections.defaultdict(list)
     by_id = collections.defaultdict(list)
     errors = []
@@ -77,7 +78,7 @@ def audit(text, candidate_replay_ids=(), reported_uncounted_source_count=None):
             'present_in_numbered_catalog': ('owreplays:' + replay_id) in by_key,
         })
     return {
-        'catalog_text_sha256': hashlib.sha256(text.encode('utf-8')).hexdigest(),
+        'catalog_text_sha256': hashlib.sha256(normalized_text.encode('utf-8')).hexdigest(),
         'numbered_source_rows': len(records),
         'distinct_source_keys': len(by_key),
         'duplicate_source_keys': [{'source_key': k, 'candidate_ids': v} for k, v in sorted(by_key.items()) if len(v) > 1],
@@ -98,7 +99,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', required=True, type=Path)
     parser.add_argument('--output', type=Path, help='Optional report JSON file, never modifies catalog')
-    parser.add_argument('--expect-sha256', help='Optional pinned input file SHA256')
+    parser.add_argument('--expect-sha256',
+                        help='Optional SHA-256 pin for UTF-8 text with normalized line endings')
     parser.add_argument('--candidate-replay-id', action='append', default=[],
                         help='Replay ID to check; may be supplied more than once')
     parser.add_argument('--reported-uncounted-source-count', type=int,
@@ -112,6 +114,9 @@ def main():
     text = source_bytes.decode('utf-8-sig')
     report = audit(text, args.candidate_replay_id, args.reported_uncounted_source_count)
     report['source_file_sha256'] = source_sha256
+    if args.expect_sha256 and report['catalog_text_sha256'].lower() != args.expect_sha256.lower():
+        print('CATALOG_DIGEST_MISMATCH', file=sys.stderr)
+        return 2
     print(json.dumps(report, indent=2, sort_keys=True))
     if args.output:
         args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n', encoding='utf-8')

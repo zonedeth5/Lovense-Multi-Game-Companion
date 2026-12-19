@@ -62,6 +62,12 @@ class VideoCatalogAuditTests(unittest.TestCase):
         ])
         self.assertEqual(supplied['reported_uncounted_source_count'], 8)
 
+    def test_catalog_text_hash_is_stable_across_line_endings(self):
+        lf = audit('| OWV-001 | One | https://youtu.be/abcdefghijk |\n')
+        crlf = audit('| OWV-001 | One | https://youtu.be/abcdefghijk |\r\n')
+
+        self.assertEqual(lf['catalog_text_sha256'], crlf['catalog_text_sha256'])
+
 
 if __name__ == '__main__':
     unittest.main()
