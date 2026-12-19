@@ -69,11 +69,17 @@ function Get-CatalogRows([string]$Path) {
     $rows=New-Object System.Collections.Generic.List[object]
     foreach ($line in [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $Path).Path)) {
         if ($line -notmatch '^\|\s*(OWV-\d+)\s*\|') { continue }
-        $p=$line.Trim().Trim("|").Split("|")
-        if ($p.Count -lt 6 -or $p[4].Trim() -notmatch '^https?://') { continue }
+        $p=@($line.Trim().Trim("|").Split("|") | ForEach-Object {$_.Trim()})
+        if ($p.Count -lt 3) { continue }
+        $url=$null
+        foreach ($field in $p) { if ($field -match '^https?://') { $url=$field; break } }
+        if (-not $url) { continue }
+        $verification="STATUS_NOT_EXPLICIT"
+        foreach ($field in $p) { if ($field -in @("VERIFIED","NEEDS_RECHECK","PENDING_VERIFICATION")) { $verification=$field; break } }
         $rows.Add([ordered]@{
-            source_id=$p[0].Trim(); title=$p[1].Trim(); creator_or_source=$p[2].Trim()
-            signal=$p[3].Trim(); reference_url=$p[4].Trim(); catalog_verification=$p[5].Trim()
+            source_id=$p[0]; title=$p[1]; creator_or_source=$p[2]
+            signal=if($p.Count -gt 3){$p[3]}else{$null}; reference_url=$url; catalog_verification=$verification
+            catalog_row_fields=$p
             authority_status="UNKNOWN"; authority_evidence_ref=$null; authority_evidence_path=$null; authority_evidence_sha256=$null
             source_owner=$null; authority_basis=$null; authority_reviewed_by=$null; authority_reviewed_at_utc=$null
             permitted_purpose=$null; retention_policy_ref=$null; acquisition_method=$null; local_file=$null
