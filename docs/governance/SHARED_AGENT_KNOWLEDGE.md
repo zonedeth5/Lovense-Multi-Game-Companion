@@ -283,3 +283,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. Registry blob 36ace79207674f2161db775785b70068cc798e14; A9 report blob af9300b7c7b98794e805106f08540d8883579573; A9 formal definitions blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9.
 - **Status:** SUPPORTED DESIGN-GAP CORRECTION; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
 - **Limitations/falsifier:** No schema engine, semantic validator, parser fixture, vector execution or media validation. Re-review if registry inputs are formally typed or schema/registry versions change.
+
+
+### GK-022 — Concurrent Stage 9 Step 7 adversarial reviews require one consolidated remediation handoff
+
+- **Date/task:** 2026-12-19; TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7 second adversarial static review.
+- **Scope:** P0-01 schema 0.3.0, metric registry v1.0.0 and P01-01..P01-36.
+- **Finding:** Two same-scope static review reports were appended concurrently against the same exact input blobs: the six-finding follow-up report `OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md` (blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7) and the expanded F01–F11 report `OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md` (blob af9300b7c7b98794e805106f08540d8883579573). The reports overlap but do not have identical finding granularity. Formal Definitions A9 and the claim-ID reconciliation identify F01–F11 as the consolidated remediation set and OW2-KNOW-049/050 as the only two claims for the turn.
+- **Decision:** Preserve both reports and their history. Do not choose between schema 0.3.1 and 0.4.0 by inference or edit the schema. Next turn first creates one consolidated F01–F11 remediation matrix/delta proposal, including the parser-level duplicate-key gate and executable fixture requirements, then recommends a versioned successor while preserving 0.3.0 and all P01 IDs.
+- **Evidence:** STATIC_REPOSITORY_REVIEW; exact schema/registry/vector blobs unchanged; report blobs above; Formal Definitions A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; claim reconciliation in KNOWLEDGE_APPLICATION_LEDGER.md.
+- **Status/limits:** RECONCILIATION_REQUIRED; no schema engine, semantic validator, parser fixture, vector execution, media or runtime validation. OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN.
+- **Falsifier/review trigger:** A versioned consolidated matrix that maps every finding to a single requirement, severity, structural/semantic/parser layer, exact vector/test and acceptance criterion closes this coordination gap. Any new review or changed artifact revision requires another crosswalk.
