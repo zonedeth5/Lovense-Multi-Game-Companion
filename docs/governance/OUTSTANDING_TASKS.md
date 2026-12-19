@@ -2641,3 +2641,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Branch/start revision:** `integration/ow2-lovense-ps1-successor`; `fc53123758ec1a0a73d830fa1b1fb51cf1ea1217`.
 - **Acceptance:** observed RED for absent reader module; Windows PowerShell 5.1 GREEN for existing core, audit exporter, and new reader tests; exact fetchback; handoff/checklist update.
 - **Safety:** Offline synthetic JSON strings only. Live game/provider/network/bridge/device/actuation remain disabled.
+
+
+### TASK-OW2-PS1-POC-001 progress — 2026-12-19 / offline audit-reader slice
+
+- **Slice result:** COMPLETE_FOR_OFFLINE_FEATURE_TESTS.
+- **Artifacts:** `src/powershell/Ow2LovenseAuditReader.psm1`; `tests/powershell/Test-Ow2LovenseAuditReader.ps1`; updated `.github/workflows/ow2-lovense-ps1-poc.yml`.
+- **TDD:** RED run 50452835481 / job 155674668146; expected missing-reader-module failure after the prior core/exporter tests passed. GREEN run 50452905630 / job 155674892522; Windows PowerShell 5.1; core 39 + exporter 17 + reader 21 assertions PASS.
+- **Evidence limits:** Synthetic JSON only; no UI, filesystem import/export, live source, game, network, bridge, device, or actuation.
+- **Task status:** Remains CLAIMED / IN_PROGRESS because the approved desktop POC acceptance still includes GUI, launcher, instructions, static scan, and final audit.
+- **Next bounded action:** Build the thin Windows Forms UI with manual Overwatch profile selection, synthetic event display, mock target selection, and explicit preview button; write UI-state tests first.
