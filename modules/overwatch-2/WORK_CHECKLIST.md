@@ -2082,10 +2082,16 @@ Pair-level acceptance is conjunctive:
 - [x] OW2-PS1-POC-001.e — Author deterministic tests before core implementation.
 - [x] OW2-PS1-POC-001.f — Observe expected RED on Windows PowerShell 5.1 (Actions 50430576634, 50430665210).
 - [x] OW2-PS1-POC-001.g — Author pure mock-only session/preview core.
-- [ ] OW2-PS1-POC-001.h — Obtain GREEN Windows PowerShell 5.1 run and inspect raw logs.
+- [x] OW2-PS1-POC-001.h — Obtain GREEN Windows PowerShell 5.1 run and inspect raw logs (Actions 50430754847; 39 assertions).
 - [ ] OW2-PS1-POC-001.i — Build synthetic fixture schema and malformed/duplicate tests.
 - [ ] OW2-PS1-POC-001.j — Build WinForms UI with explicit preview action only.
 - [ ] OW2-PS1-POC-001.k — Add relative-path launcher and user instructions.
 - [ ] OW2-PS1-POC-001.l — Static safety scan, exact fetchback, and final acceptance audit.
 
 **Boundary:** This POC does not close TASK-APP-001, TASK-CORE-002, TASK-POC-TLS-001, any Overwatch live-source policy gate, or any physical-device acceptance criterion.
+
+
+### OW2-PS1-POC-001.h verification addendum
+
+- Actions 50430754847 SUCCESS; job 155603344129; exact commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9; Windows PowerShell 5.1.0.26100.34029; 39 assertions.
+- Task 1 core tests closed only; UI, fixture expansion, launcher, and live integration remain open or prohibited.
