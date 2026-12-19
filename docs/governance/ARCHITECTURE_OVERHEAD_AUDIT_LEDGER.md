@@ -2410,3 +2410,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured overhead:** Form startup latency, memory allocation, UI event latency, responsiveness under repeated events, and preview serialization time NOT_MEASURED. No benchmark or profiler run.
 - **Safety/quality boundary:** UI tests prove selected passive transitions do not preview and only explicit Preview click creates a simulation preview. They do not prove human usability, accessibility, local-machine compatibility, or live integration.
 - **Disposition:** ADDITIVE_OFFLINE_UI; WINDOWS_POWERSHELL_5_1_CI_GREEN; LIVE_DISABLED; NO_PERFORMANCE_CLAIM.
+
+
+## ARCH-AUDIT-2026-12-19-OW2-PS1-STAGE9-RECURSIVE-ACCEPTANCE
+
+- **Scope:** Static recursive review of the offline PowerShell POC modules, UI, test files, workflow, handoff, checklist, queue, and root state pointer.
+- **Pipeline reviewed:** Core session → audit snapshot/exporter → JSON reader (separate modules); core session → UI-state controller → Windows Forms UI. The current UI calls the controller/core path and renders preview state; it does not call the audit exporter or reader.
+- **Finding:** No new runtime hop or service was added by this audit. The existing exporter/reader remain separately tested but are not yet consumed by the UI. Launcher, complete runtime-reachable static scan, user instructions and final acceptance package remain open.
+- **Measured overhead:** No benchmark, profiler, UI timing, memory, import, serialization, or file I/O measurements were made. NOT_MEASURED.
+- **Static inference:** The UI currently holds session/event/preview state in memory. An audit round-trip integration would add JSON serialization/parsing and object allocation; do not add redundant file persistence or a second event store without a requirement. Preserve the existing audit contract and simulation boundary.
+- **Quality risk:** Duplicate imports of the UI-state module appear in the Windows Forms test script; harmless-looking but redundant and should be considered during a future test-maintenance pass, not changed during this audit-only task.
+- **Disposition:** ACCEPTANCE_AUDIT_COMPLETE; PARENT_POC_NOT_COMPLETE; NO_RUNTIME_CHANGE; NO_PERFORMANCE_CLAIM; LIVE_DISABLED.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION of previously recorded CI metadata; tests not rerun.
