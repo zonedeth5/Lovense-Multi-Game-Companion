@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:lovense:ow2:video-ingest:manifest:0.3.0",
   "title": "OW2 Video Ingestion Manifest — Reconciled Successor Draft 0.3.0",
-  "description": "Noncanonical successor design draft reconciling preserved Candidates A and B. Structural JSON Schema only; semantic validation and independent fixture oracles remain separate. OW2-CID-CBOR-1 computed IDs remain gated on cross-language conformance. Version convention: semantic string 0.3.0. Candidate B's integer version 2 remains preserved only in the source candidate.",
+  "description": "Noncanonical successor design draft reconciling preserved Candidates A and B. Structural JSON Schema only; semantic validation and independent fixture oracles remain separate. OW2-CID-CBOR-1 computed IDs remain gated on cross-language conformance. Version convention: semantic string 0.3.0. Candidate B's integer version 2 remains preserved only in the source candidate. The versioned metric registry is OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json; check-level dispositions preserve Candidate A's non-binary outcomes.",
   "$defs": {
     "identity": {
       "oneOf": [
@@ -1685,7 +1685,12 @@
                           "PASS",
                           "FAIL",
                           "DEFERRED",
-                          "NOT_RUN"
+                          "NOT_RUN",
+                          "ACCEPT_AS_UNDEFINED",
+                          "ACCEPT_AS_ORDER_UNRESOLVED",
+                          "DEFER_PUBLICATION",
+                          "ACCEPT_AS_UNAVAILABLE",
+                          "ACCEPT_DEDUPLICATED"
                         ]
                       },
                       "error_refs": {
