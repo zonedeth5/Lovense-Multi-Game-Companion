@@ -49,3 +49,14 @@
 - [x] AUDIT-005 GREEN observed on Actions run 50451750934: core 39 assertions + audit feature 17 assertions.
 - [x] AUDIT-006 Fetch back module, test, and workflow; record exact blob SHAs.
 - [ ] AUDIT-007 Add a consumer/UI integration point; remains offline-only until separately scoped and tested.
+
+
+## Add-on feature — offline audit JSON reader/validator — 2026-12-19
+
+- [x] AUDIT-READER-001 Define the JSON consumer contract separately from the exporter.
+- [x] AUDIT-READER-002 Write reader tests first; expected RED observed on Actions run 50452835481.
+- [x] AUDIT-READER-003 Implement `src/powershell/Ow2LovenseAuditReader.psm1` (blob 35d8e9ea42898280e61c33317b9a92aac4b49948).
+- [x] AUDIT-READER-004 Add reader test to the Windows PowerShell 5.1 workflow (blob 2243f381f50a3861440df50be1a7950e7b8fe608).
+- [x] AUDIT-READER-005 GREEN observed on Actions run 50452905630: core 39 + exporter 17 + reader 21 assertions.
+- [x] AUDIT-READER-006 Fetch back module, tests, workflow; run bounded prohibited-API signature scan.
+- [ ] AUDIT-READER-007 Connect reader to a Windows Forms UI; UI remains unimplemented and untested.
