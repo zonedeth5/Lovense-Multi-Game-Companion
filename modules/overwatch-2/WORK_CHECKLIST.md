@@ -2060,3 +2060,14 @@ Pair-level acceptance is conjunctive:
 - **Global checklist scan:** 138 checkbox rows beginning with OW2 stable IDs; 138 ID occurrences; 95 distinct IDs; 43 repeated occurrences across 20 repeated ID values. These may include historical/summary repeats; no canonical-vs-historical reconciliation was performed, so global duplicate-free status is NOT_CHECKED (not PASS).
 - **Scope limitation:** this was a lightweight static scan, not a full recursive hierarchy/orphan audit. Prior audit results remain historical and were not overwritten.
 - **Result:** PASS for exact fetchback and preservation of the nine open video-ingestion rows; NOT_CHECKED for global duplicate/orphan certification.
+
+
+### CHK-AUDIT-2026-12-18-OW2-P0-01-SUCCESSOR-0.3.0 — successor draft audit
+
+- **Scope:** Record creation and static crosswalk of schema 0.3.0, metric registry v1.0.0 and vector packet 0.3.0. This does not close any ingestion acceptance row.
+- **Candidate preservation:** A and B source artifacts remain unchanged; successor is additive and noncanonical.
+- **P01 integrity:** successor retains P01-01..P01-36 exactly once; P01-26 has two subcases; P01-01/P01-02 carry independent oracle specifications.
+- **Schema status:** JSON syntax/readback verification is required; JSON Schema engine and semantic validator remain NOT_RUN.
+- **Checklist state:** OW2-VIDEO-INGEST-001.a–.h remain unchecked/open. Global duplicate-ID audit remains FAIL/UNRESOLVED (prior report: 37 duplicates); no claim of global checklist PASS.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN; no media bytes, playback, annotation, training, empirical transfer, production or live use.
+- **Next bounded action:** second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors; no implementation or media access.
