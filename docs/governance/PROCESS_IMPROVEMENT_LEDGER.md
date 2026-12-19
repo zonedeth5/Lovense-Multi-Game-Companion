@@ -826,3 +826,11 @@ Every candidate receives a stable ID and records:
 - **Potential reusable lesson:** Stable artifact identity should be derived from a closed typed projection and explicit serialization profile; mutable operational metadata remains outside the identity preimage. This is recorded in GK-016 as a design rule, not an adopted process optimization.
 - **Measurements:** Encoding CPU, serialized bytes, manifest growth, hash throughput, cross-language defect rate, rework, review latency and process-quality delta NOT_MEASURED.
 - **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted. Existing PI-2026-12-16-OW2-010 remains unchanged.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation Turn 3 — process-improvement screen
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The UI slice reused the existing tests-first RED/GREEN sequence and a modular controller-to-form boundary. The PowerShell `.GetNewClosure()` correction is a task-specific implementation lesson recorded as GK-020; one observed failure/fix does not yet establish a broader process-quality or efficiency gain.
+- **Evidence:** UI-state test blob `f421204721da4a53316af64e0bc8c4b2b2ba8cae`; UI source blob `7fe29b8de7e685fc9866821ee04c12b0321e99e6`; UI test blob `be484943e823f4653c45a7b2f507ab4dec429e68`; Actions GREEN `50469463008`.
+- **Measurements:** implementation time, debugging/rework time, review effort, defect-prevention rate, process-quality delta, and measured compute allocation NOT_MEASURED. No process-efficiency improvement claimed.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no new PI candidate created or promoted. Existing process entries remain unchanged.
