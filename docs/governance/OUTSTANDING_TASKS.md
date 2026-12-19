@@ -2709,3 +2709,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Bounded slice:** Stage 1 state extraction and governance initialization for the canonical dataset-family audit `OW2-EXP-001.f3`, under parent `TASK-OW2-POC-001`.
 - **Expected output:** canonical pointer/blocker preflight, reconciliation of existing .a–.e dependencies and current audit utility, and one next bounded action. No source-code implementation in this Stage 1 slice.
 - **Limits:** synthetic/repository-only; no media acquisition, private assets, annotation adjudication, training, live game/provider/account/network, bridge, device, or actuation. Parent `TASK-OW2-POC-001` remains IN_PROGRESS.
+
+
+### TASK-OW2-VIDEO-INGEST-001 — candidate PS1 implementation progress (2026-12-19)
+
+- **Candidate branch:** `candidate/ow2-single-ps1-video-ingestion`; no change to `community-development` or `main`.
+- **Runner:** `modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1`; Windows PowerShell 5.1 candidate.
+- **Synthetic verification:** GitHub Actions run `50481571970` SUCCESS; 15/15 embedded assertions; full synthetic downloader→FFprobe→FFmpeg chunk→per-chunk label→manifest→local rclone backup integration PASS.
+- **Catalog preflight:** 112 rows parsed; 112 unique IDs; 17 metadata VERIFIED; 50 2026-dated; all 112 authority states UNKNOWN; zero catalog media bytes acquired.
+- **Final report:** `modules/overwatch-2/video-ingestion/OW2-VIDEO-INGEST-PS1-CANDIDATE-REPAIR-2026-12-19.md`; includes run IDs, artifacts, fixes, claims and remaining gates.
+- **Acceptance disposition:** Parent TASK-OW2-VIDEO-INGEST-001 remains CLAIMED / OPEN. OW2-VIDEO-INGEST-001.a–.h remain unchecked; this candidate test does not close the full multi-loop pipeline acceptance criteria.
+- **Still NOT_RUN / BLOCKED:** actual authorized media acquisition; Google Drive remote; frame index and canonical half-open ordinal ownership; schema 0.3.0/F01–F11 validation; semantic adjudication; 5/10/20/40/80 comparative benchmark; Decord/PyAV/DALI evaluation; peak storage/RAM/throughput measurement; real-media verification.
+- **Next bounded action:** implement and synthetically validate a source frame index and timestamp-map crosswalk (FFprobe primary output, PyAV independent timestamp reference); keep physical stream-copy segments distinct from canonical ownership intervals.
