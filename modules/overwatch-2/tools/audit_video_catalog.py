@@ -115,7 +115,10 @@ def main():
     report = audit(text, args.candidate_replay_id, args.reported_uncounted_source_count)
     report['source_file_sha256'] = source_sha256
     if args.expect_sha256 and report['catalog_text_sha256'].lower() != args.expect_sha256.lower():
-        print('CATALOG_DIGEST_MISMATCH', file=sys.stderr)
+        print(
+            'CATALOG_DIGEST_MISMATCH expected={} actual={}'.format(
+                args.expect_sha256, report['catalog_text_sha256']),
+            file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
     if args.output:
