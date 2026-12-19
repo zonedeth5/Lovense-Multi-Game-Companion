@@ -1,0 +1,25 @@
+name: OW2 single-file video ingestion candidate
+
+on:
+  push:
+    branches:
+      - candidate/ow2-single-ps1-video-ingestion
+    paths:
+      - 'modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1'
+      - '.github/workflows/ow2-video-ingestion-ps1-candidate.yml'
+  pull_request:
+    branches:
+      - candidate/ow2-single-ps1-video-ingestion
+  workflow_dispatch:
+
+jobs:
+  powershell-51-synthetic:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run embedded synthetic self-tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -SelfTest
+          if ($LASTEXITCODE -ne 0) { throw "Self-test exit code: $LASTEXITCODE" }
