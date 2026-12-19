@@ -136,9 +136,20 @@ Assert-IT (Test-Path -LiteralPath (Join-Path $batch "chunk_candidates.jsonl")) "
 Assert-IT ($summary.drive_backup_status -eq "CHUNKS_LABELS_AND_MANIFESTS_VERIFIED") "chunk, label, and manifest backup verified by rclone check"
 
 $remoteBatch = Join-Path $backupRoot ([string]$batchManifest.batch_id)
-Assert-IT (Test-Path -LiteralPath (Join-Path $remoteBatch "chunks")) "local Drive-backup emulator contains chunks"
-Assert-IT (Test-Path -LiteralPath (Join-Path $remoteBatch "labels")) "local Drive-backup emulator contains labels"
-Assert-IT (Test-Path -LiteralPath (Join-Path $remoteBatch "manifests")) "local Drive-backup emulator contains manifests"
+function Assert-TreeEqual([string]$LocalRoot,[string]$BackupRoot,[string]$Name) {
+    $localFiles = @(Get-ChildItem -LiteralPath $LocalRoot -Recurse -File)
+    $backupFiles = @(Get-ChildItem -LiteralPath $BackupRoot -Recurse -File)
+    Assert-IT ($localFiles.Count -gt 0 -and $localFiles.Count -eq $backupFiles.Count) "$Name backup file count matches"
+    foreach ($localFile in $localFiles) {
+        $relative = $localFile.FullName.Substring($LocalRoot.TrimEnd([IO.Path]::DirectorySeparatorChar).Length).TrimStart([IO.Path]::DirectorySeparatorChar)
+        $backupFile = Join-Path $BackupRoot $relative
+        Assert-IT (Test-Path -LiteralPath $backupFile -PathType Leaf) "$Name backup contains $relative"
+        Assert-IT ((Get-Sha256 $localFile.FullName) -eq (Get-Sha256 $backupFile)) "$Name backup SHA-256 matches for $relative"
+    }
+}
+Assert-TreeEqual (Join-Path $batch "chunks") (Join-Path $remoteBatch "chunks") "chunks"
+Assert-TreeEqual (Join-Path $batch "labels") (Join-Path $remoteBatch "labels") "labels"
+Assert-TreeEqual (Join-Path $batch "manifests") (Join-Path $remoteBatch "manifests") "manifests"
 
 $cached = @(Get-ChildItem -LiteralPath (Join-Path $pipelineRoot "download-cache") -File)
 Assert-IT ($cached.Count -eq 1 -and (Get-Sha256 $cached[0].FullName) -eq $sourceHash) "download cache content SHA-256 matches synthetic source"
