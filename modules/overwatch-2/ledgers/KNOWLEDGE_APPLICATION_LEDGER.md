@@ -1268,3 +1268,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Alternative:** If registry is informational only, remove claims that it normatively constrains metric instances and document that weaker contract.
 - **Falsifier:** A pinned semantic validator or revised schema rejecting mismatched unit/value-kind/domain/dependency cases with deterministic errors.
 - **Status:** SUPPORTED_DESIGN_GAP; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
+
+
+## OW2-KNOW-049 — Draft 2020-12 format is annotation by default, not guaranteed assertion
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 second adversarial review.
+- **Claim:** Under the default JSON Schema Draft 2020-12 dialect, the `format` keyword is handled by the format-annotation vocabulary; date-time format values are not guaranteed to fail validation when malformed. Format assertion is a separate vocabulary/dialect choice.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Provenance:** OW2-SRC-102; official JSON Schema 2020-12 release notes and Core/Validation specification, inspected 2026-12-19; project schema blob `7cd561692356e630d0e6c8ac2abfa0049124a735`.
+- **Scope/method:** Five `format: date-time` fields inspected: envelope created_at_utc, optional_datetime.value, Attempt started_at_utc/ended_at_utc, WorkerObservation observed_at_utc. The schema declares the default 2020-12 meta-schema and no custom format-assertion vocabulary.
+- **Assumptions/uncertainty:** A particular validator may offer an opt-in format checker; that configuration must be explicitly recorded and tested. The source specification defines default semantics, not behavior of a particular unrun engine.
+- **Alternative/counterevidence:** A future validator may assert date-time through configuration or a custom dialect; the current schema alone does not prove it.
+- **Falsifier:** A pinned validator/dialect configuration demonstrably rejects malformed date-time instances and the exact version/configuration is made part of the acceptance contract.
+- **Project implication:** Use a documented format-assertion dialect/configuration or an explicit semantic RFC 3339/UTC parser; add malformed and offset conformance cases.
+- **Verification:** Specification inspected; project schema static inspection VERIFIED; schema engine NOT_RUN; not promoted.
