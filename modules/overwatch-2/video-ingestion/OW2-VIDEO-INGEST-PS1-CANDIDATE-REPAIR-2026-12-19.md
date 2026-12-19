@@ -166,3 +166,28 @@ The complete run log records `INTEGRATION_TEST_PASS` and explicitly states that 
 Inspection of the retained run-33 artifact found that the initial `work_remaining.json` is created before the backup phase and therefore still said backup verification was required, even though the final batch summary recorded successful local-emulator verification.
 
 An additive `work_remaining_final.json` is now emitted after chunk/label/manifest backup checks, with `drive_backup_status` and the remote batch reference updated. The integration harness now asserts that this final report records verified backup while keeping `frame_index=NOT_BUILT`. This change is committed at `4dfa445fc16b64e6c7ffa68d83aca3593c52cf0f` and `859de27dea80ff126f93d6a9a95f4f8417aeea9c`. The follow-up CI run remains pending.
+
+
+## 13. Final-work-report integration gate — PASS
+
+GitHub Actions run `50481571970` on Windows PowerShell 5.1 completed **SUCCESS** at runner commit `859de27dea80ff126f93d6a9a95f4f8417aeea9c`.
+
+- Embedded runner self-tests: **15/15 PASS**.
+- Real-catalog preflight: **112/112 parsed**, **17 VERIFIED metadata**, **50 dated 2026**, **112/112 rights UNKNOWN**; no catalog media downloaded.
+- Synthetic integration pipeline: **PASS**.
+- Synthetic source: one 21-second test video; one source processed; zero blocked; five physical chunks; five per-chunk label JSON records.
+- Download cache SHA-256 matched the synthetic source.
+- rclone local-emulator backup: chunk, label, manifest and final-work-report files passed count and SHA-256 parity checks.
+- `work_remaining_final.json` was present in the local output, manifest bundle, and backup emulator. It reports `drive_backup_status=CHUNKS_LABELS_AND_MANIFESTS_VERIFIED` while retaining `frame_index=NOT_BUILT` and `frame_count=UNKNOWN`.
+- The configured 50 GiB cap is recorded; peak working bytes remain NOT_MEASURED.
+- Raw evidence artifact ID `17306399012`; SHA-256 `d03ffbea8e67b05e3be3b5f5fa0b5f29d4271f57ac106aaf89678b7eca164cd5`; 1,912,573 bytes.
+
+This establishes a successful synthetic Windows PowerShell 5.1 end-to-end test of the candidate script and its local backup emulator. It does **not** establish Google Drive connectivity, permission to acquire the 112 catalog videos, real-media timestamp correctness, frame-ordinal ownership, semantic annotation truth, throughput, or 50 GB peak capacity.
+
+## 14. Current candidate disposition
+
+**SYNTHETICALLY_CHECKED for the tested POC scope; NOT_CANONICAL; NOT_MERGED.**
+
+The candidate runner can now parse the 112-row catalog into a rights-blocked intake template and can process an authorized synthetic direct-file source through download shim, probing, physical chunking, per-chunk metadata labels, manifests, storage reporting, and hash-verified local backup.
+
+The next implementation slice is source-frame indexing and canonical ownership mapping (including PTS/DTS/timebase and discontinuity handling), followed by schema/semantic validation and chunk-duration/decoder benchmarking. Do not run real catalog acquisition until source-specific authority and retention evidence is supplied and Google Drive has been configured and verified.
