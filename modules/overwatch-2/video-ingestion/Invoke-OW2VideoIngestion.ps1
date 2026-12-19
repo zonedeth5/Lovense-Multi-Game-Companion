@@ -23,7 +23,7 @@ function Assert-True([bool]$Condition,[string]$Message) {
 }
 function Get-TextSha256([string]$Text) {
     $sha=[Security.Cryptography.SHA256]::Create()
-    try { return ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($Text)))).Replace("-","").ToLowerInvariant() }
+    try { return ([BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($Text)))).Replace("-","").ToLowerInvariant() }
     finally { $sha.Dispose() }
 }
 function Get-FileSha256([string]$Path) { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
@@ -80,7 +80,7 @@ function Get-SourceProbe([string]$Ffprobe,[string]$Path) {
     if (-not $j.streams -or $null -eq $j.streams[0].start_pts -or $null -eq $j.streams[0].duration_ts) { throw "Missing video stream/start_pts/duration_ts; refusing to invent clock data." }
     $tb=([string]$j.streams[0].time_base).Split("/")
     if ($tb.Count -ne 2 -or [long]$tb[0] -le 0 -or [long]$tb[1] -le 0) { throw "Invalid source rational time_base." }
-    return [pscustomobject]@{Json=$j;Stream=$j.streams[0];Start=[long]$j.streams[0].start_pts;Duration=[long]$j.streams[0].duration_ts;End=([long]$j.streams[0].start_pts+[long]$j.streams[0].duration_ts);Num=[long]$tb[0];Den=[long]$tb[1]}
+    return [pscustomobject]@{Json=$j;RawSha256=(Get-TextSha256 ($raw -join [Environment]::NewLine));Stream=$j.streams[0];Start=[long]$j.streams[0].start_pts;Duration=[long]$j.streams[0].duration_ts;End=([long]$j.streams[0].start_pts+[long]$j.streams[0].duration_ts);Num=[long]$tb[0];Den=[long]$tb[1]}
 }
 function New-VirtualChunkPlan([long]$StartPts,[long]$EndPts,[long]$Num,[long]$Den,[int]$Seconds) {
     if ($EndPts -le $StartPts -or $Num -le 0 -or $Den -le 0) { throw "Invalid PTS range/timebase." }
@@ -103,7 +103,7 @@ function Invoke-External([string]$Exe,[string[]]$Args,[string]$Purpose) {
 }
 function Write-JsonAtomic($Object,[string]$Path) {
     $tmp=$Path+".tmp-"+[Guid]::NewGuid().ToString("N")
-    [IO.File]::WriteAllText($tmp,(ConvertTo-Json -InputObject $Object -Depth 60),(New-Object Text.UTF8Encoding($false)))
+    [IO.File]::WriteAllText($tmp,(ConvertTo-Json -InputObject $Object -Depth 60),(New-Object System.Text.UTF8Encoding($false)))
     Move-Item -LiteralPath $tmp -Destination $Path
 }
 function Get-DiskFreeBytes([string]$Path) {
@@ -151,10 +151,11 @@ $batchId="OW2B-"+$batchHash.Substring(0,16)
 $batch=Join-Path $outRoot ($batchId+"-"+[DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ"))
 if (Test-Path -LiteralPath $batch) { throw "Append-only batch path already exists: $batch" }
 New-Item -ItemType Directory -Path $batch | Out-Null
-$srcDir=Join-Path $batch "sources"; $chunkDir=Join-Path $batch "chunks"; $labelDir=Join-Path $batch "labels"
-New-Item -ItemType Directory -Path $srcDir,$chunkDir,$labelDir | Out-Null
+$srcDir=Join-Path $batch "sources"; $chunkDir=Join-Path $batch "chunks"; $labelDir=Join-Path $batch "labels"; $manifestDir=Join-Path $batch "manifests"
+$resumeDir=Join-Path $outRoot "download-cache"
+New-Item -ItemType Directory -Path $srcDir,$chunkDir,$labelDir,$manifestDir,$resumeDir -Force | Out-Null
 $summary=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;created_at_utc=[DateTime]::UtcNow.ToString("o");chunk_seconds_experimental=$ChunkSeconds;chunk_seconds_status="EXPERIMENTAL_BASELINE_NOT_WINNER";candidate_duration_sweep_seconds=$script:Sweep;max_working_bytes=([long]$MaxWorkingGB*1GB);sources_declared=$m.sources.Count;sources_blocked=0;sources_processed=0;chunks_created=0;semantic_labels_pending=0;media_bytes_downloaded=0;source_bytes_read=0;chunk_bytes_written=0;drive_backup_status="NOT_RUN";issues=(New-Object System.Collections.Generic.List[object])}
-$sourceRecords=New-Object System.Collections.Generic.List[object]; $chunkRecords=New-Object System.Collections.Generic.List[object]
+$sourceRecords=New-Object System.Collections.Generic.List[object]; $chunkRecords=New-Object System.Collections.Generic.List[object]; $probeRecords=New-Object System.Collections.Generic.List[object]; $clockMaps=New-Object System.Collections.Generic.List[object]; $chunkCandidates=New-Object System.Collections.Generic.List[object]
 $eligibleBytes=[long]0
 foreach ($s in $m.sources) {
     $g=Test-AuthorizedSource $s
@@ -179,11 +180,14 @@ if ($Materialize) {
         if ($s.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") { $media=(Resolve-Path -LiteralPath $s.local_file).Path }
         else {
             $ext=[IO.Path]::GetExtension(([Uri]$s.direct_file_url).AbsolutePath)
-            $media=Join-Path $srcDir ($id+$ext)
+            $urlKey=(Get-TextSha256 ([string]$s.direct_file_url)).Substring(0,12)
+            $media=Join-Path $resumeDir ($id+"-"+$urlKey+$ext)
             if (-not (Test-Path -LiteralPath $media -PathType Leaf)) {
                 Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--dir=$srcDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
             }
-            $summary.media_bytes_downloaded+=(Get-Item -LiteralPath $media).Length
+            $downloadedSize=(Get-Item -LiteralPath $media).Length
+            if ($downloadedSize -ne [long]$s.expected_bytes) { throw "Downloaded byte count differs from expected_bytes for $id; partial object retained in resume cache." }
+            $summary.media_bytes_downloaded+=$downloadedSize
         }
         $size=(Get-Item -LiteralPath $media).Length
         if (([decimal]$summary.source_bytes_read+[decimal]$size)*2+512MB -gt ([decimal]$MaxWorkingGB*1GB)) { throw "Actual downloaded bytes exceed the working-set estimate/cap; stopping before probe/chunk." }
@@ -191,8 +195,13 @@ if ($Materialize) {
         if ($s.expected_sha256 -and $hash -ne ([string]$s.expected_sha256).ToLowerInvariant()) { throw "SHA-256 mismatch: $id" }
         $summary.source_bytes_read+=$size
         $probe=Get-SourceProbe $ffprobe $media
+        $probeRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;probe_tool="ffprobe";probe_raw_sha256=$probe.RawSha256;stream_index=[int]$probe.Stream.index;codec=$probe.Stream.codec_name;container=$probe.Json.format.format_name})
+        $clockMaps.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;stream_index=[int]$probe.Stream.index;start_pts=$probe.Start;end_pts_exclusive=$probe.End;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_status="SOURCE_PTS_AND_RATIONAL_TIMEBASE_CAPTURED";frame_index_status="NOT_BUILT";frame_count="UNKNOWN"})
         $plans=[ordered]@{}
-        foreach ($d in $script:Sweep) { $plans[[string]$d]=@(New-VirtualChunkPlan $probe.Start $probe.End $probe.Num $probe.Den $d) }
+        foreach ($d in $script:Sweep) {
+            $plans[[string]$d]=@(New-VirtualChunkPlan $probe.Start $probe.End $probe.Num $probe.Den $d)
+            foreach ($candidate in $plans[[string]$d]) { $chunkCandidates.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;target_duration_seconds=$d;chunk_id=$candidate.chunk_id;ownership_start_pts=$candidate.ownership_start_pts;ownership_end_pts_exclusive=$candidate.ownership_end_pts_exclusive;timebase_num=$probe.Num;timebase_den=$probe.Den;boundary_status=$candidate.boundary_status}) }
+        }
         $oneDir=Join-Path $chunkDir $id; New-Item -ItemType Directory -Path $oneDir | Out-Null
         $csv=Join-Path $oneDir "segments.csv"; $pattern=Join-Path $oneDir "chunk_%06d.mkv"
         Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0","-segment_format","matroska",$pattern) "FFmpeg segmentation" | Out-Null
@@ -202,7 +211,11 @@ if ($Materialize) {
             $clip=Join-Path $oneDir ([string]$row.file_name)
             if (-not (Test-Path -LiteralPath $clip -PathType Leaf)) { throw "Chunk file missing: $clip" }
             $cp=Get-SourceProbe $ffprobe $clip
-            $same=($cp.Num -eq $probe.Num -and $cp.Den -eq $probe.Den)
+            $timebaseSame=($cp.Num -eq $probe.Num -and $cp.Den -eq $probe.Den)
+            $csvStart=[decimal]::Parse([string]$row.start_seconds,[Globalization.CultureInfo]::InvariantCulture)
+            $ptsStartSeconds=([decimal]$cp.Start*[decimal]$cp.Num/[decimal]$cp.Den)
+            $startDeltaTicks=[Math]::Abs(($ptsStartSeconds-$csvStart)*[decimal]$probe.Den/[decimal]$probe.Num)
+            $same=($timebaseSame -and $startDeltaTicks -le 1.5)
             $sp=if ($same) {$cp.Start} else {$null}; $ep=if ($same) {$cp.End} else {$null}
             $chunkId=Get-TextSha256 ("$hash|$($probe.Stream.index)|$($probe.Num)/$($probe.Den)|$sp|$ep|$ChunkSeconds|$script:Version")
             $events=New-Object System.Collections.Generic.List[object]
@@ -210,7 +223,7 @@ if ($Materialize) {
                 if ($null -eq $e -or $null -eq $sp -or $null -eq $ep -or $null -eq $e.start_pts -or $null -eq $e.end_pts) { continue }
                 if ([long]$e.timebase_num -ne $probe.Num -or [long]$e.timebase_den -ne $probe.Den) { continue }
                 if ([long]$e.start_pts -lt $ep -and [long]$e.end_pts -gt $sp) {
-                    $events.Add([pscustomobject]@{event_id=[string]$e.event_id;label=[string]$e.label;start_pts=[long]$e.start_pts;end_pts_exclusive=[long]$e.end_pts;review_status=if($e.review_status){[string]$e.review_status}else{"UNREVIEWED"};semantic_ground_truth=$false})
+                    $events.Add([pscustomobject]@{event_id=[string]$e.event_id;label=[string]$e.label;start_pts=[long]$e.start_pts;end_pts_exclusive=[long]$e.end_pts;review_status=if($e.review_status){[string]$e.review_status}else{"UNREVIEWED"};event_reference_role=if([long]$e.start_pts -ge [long]$sp -and [long]$e.start_pts -lt [long]$ep){"PRIMARY_OWNER_BY_EVENT_ONSET"}else{"CROSS_CHUNK_REFERENCE"};semantic_ground_truth=$false})
                 }
             }
             $label=[ordered]@{
@@ -221,12 +234,12 @@ if ($Materialize) {
                     composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
                     creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"}
                 }
-                source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_MATCH_VERIFY"}else{"UNKNOWN"};ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
+                source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_AND_SEGMENT_START_MATCH"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
                 event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
             }
             $labelPath=Join-Path $labelDir ($chunkId+".json")
             Write-JsonAtomic $label $labelPath
-            $rec=[pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;chunk_path=$clip;chunk_bytes=(Get-Item -LiteralPath $clip).Length;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_mapping_status=if($same){"PTS_PRESERVED_TIMEBASE_MATCH"}else{"UNKNOWN"};event_ids=@($events | ForEach-Object {$_.event_id});label_path=$labelPath;candidate_chunk_counts=[ordered]@{"5"=$plans["5"].Count;"10"=$plans["10"].Count;"20"=$plans["20"].Count;"40"=$plans["40"].Count;"80"=$plans["80"].Count}}
+            $rec=[pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;job_id=(Get-TextSha256 ($chunkId+"|OW2_VIDEO_INGEST|worker-contract-0.1|ffmpeg-copy-segment"));chunk_path=$clip;chunk_bytes=(Get-Item -LiteralPath $clip).Length;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_mapping_status=if($same){"PTS_PRESERVED_TIMEBASE_MATCH"}else{"UNKNOWN"};event_ids=@($events | ForEach-Object {$_.event_id});label_path=$labelPath;candidate_chunk_counts=[ordered]@{"5"=$plans["5"].Count;"10"=$plans["10"].Count;"20"=$plans["20"].Count;"40"=$plans["40"].Count;"80"=$plans["80"].Count}}
             $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
         }
         $summary.sources_processed++
