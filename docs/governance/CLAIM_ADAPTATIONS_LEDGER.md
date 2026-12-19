@@ -1007,3 +1007,24 @@ All denominators must be measured with a declared timing method. If not measured
 - **Risks/limits:** current records do not establish whether these are intended as metrics or raw inputs. No measurements or derived values were computed.
 - **Acceptance/falsifier:** every dependency symbol resolves exactly once to a typed metric/input contract; unit and missingness tests pass. A pre-existing referenced contract would falsify the claim that the input definitions are absent from the complete project.
 - **Status:** PROPOSED / UNPROMOTED / NOT_IMPLEMENTED.
+
+
+### ADAPT-OW2-051 — Source-specific authority envelope before media acquisition
+
+- **Origin:** OW2-KNOW-051; TASK-OW2-VIDEO-INGEST-001; user-directed single-file PS1 candidate.
+- **Source:** OW2-SRC-103 and OW2-SRC-106.
+- **Adaptation (PROPOSED / PARTIALLY PROTOTYPED):** Separate reference metadata from media acquisition. Require authority status, source owner, basis, named reviewer/time, evidence file path + SHA-256, permitted purpose, retention reference, and a permitted acquisition method before any byte acquisition. Deny platform-stream URLs and accept only owner-exported local media or owner-supplied direct files. Record the gate as user-attested, not independently verified.
+- **Expected benefit:** Prevent public discoverability or metadata verification from being mistaken for media rights; make blocked sources and missing authority evidence measurable.
+- **Risks/limits:** A hash proves artifact identity, not the truth or legal sufficiency of permission. Manual review and source-specific legal/contractual gates remain necessary.
+- **Acceptance/falsifier:** Every source is either BLOCKED with explicit reasons or carries a reviewable source-specific evidence artifact; unauthorized/unknown sources cause zero media requests. A policy-compliant acquisition route that does not fit the two current methods requires a new reviewed adapter.
+- **Status:** PROTOTYPED_ON_CANDIDATE_BRANCH; 15 synthetic assertions and catalog-only CI pass; no media download; NOT_PROMOTED.
+
+### ADAPT-OW2-052 — Separate virtual PTS ownership from physical keyframe chunks
+
+- **Origin:** OW2-KNOW-052; TASK-OW2-VIDEO-INGEST-001; first-batch chunking mathematics.
+- **Source:** OW2-SRC-104 and OW2-SRC-105.
+- **Adaptation (PROPOSED / PARTIALLY PROTOTYPED):** Emit exact rational-timebase virtual half-open ownership plans for 5/10/20/40/80-second candidates, while treating FFmpeg stream-copy physical chunks as keyframe-aligned approximate outputs. Preserve source hash, stream index, time_base, PTS, FFmpeg segment-list times and explicit mapping status; keep frame-index and end-boundary validation open.
+- **Expected benefit:** Avoid treating nominal duration as a precise event boundary; preserve an auditable distinction between mathematical ownership intervals and physical container segmentation.
+- **Risks/limits:** Current candidate does not build a full frame index, independently verify chunk end PTS, or execute PyAV/Decord cross-reader checks. No physical media segmentation has been run.
+- **Acceptance/falsifier:** Synthetic VFR/CFR fixtures and authorized-media samples prove monotonic PTS, frame ownership, event cross-chunk identity, boundary completeness, and independent FFmpeg/PyAV timestamp agreement for supported containers.
+- **Status:** PROTOTYPED_ON_CANDIDATE_BRANCH; synthetic PTS arithmetic tests pass; physical segment behavior NOT_RUN; NOT_PROMOTED.

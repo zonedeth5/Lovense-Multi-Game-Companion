@@ -856,3 +856,12 @@ Every candidate receives a stable ID and records:
 - **Evidence:** `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`; exact schema/registry/vector blobs cited therein.
 - **Measurements:** review minutes, defect detection rate, false-positive rate, downstream rework prevented, validator effort, and accepted knowledge bytes per review minute NOT_MEASURED.
 - **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted.
+
+
+### Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2 — single-file video-ingestion candidate process review
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. The candidate reused the existing PowerShell 5.1 and synthetic-first test workflow. The actual catalog parsing step was added to CI and exposed catalog row/header inconsistency; the parser was revised to preserve raw fields, use header mapping only when the URL column aligns, and recover URLs/dates conservatively.
+- **Evidence:** candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890; workflow blob 77bd508f194827f08c3dfd343b294119a0c1f756; Actions run 50476723737 / job 155749684392; 15 synthetic assertions PASS; actual catalog 112 IDs parsed.
+- **Observed process value:** CI catches PowerShell runtime-specific behavior (hashtable duplicate-key mutation and reserved automatic variable Host) and the actual catalog integration catches malformed assumptions that fixture-only tests miss. These are task-local defect discoveries, not a measured process-quality delta.
+- **Measurements:** implementation time, rework time, review effort, defect-prevention rate, CI duration improvement, compute allocation and process-efficiency gain NOT_MEASURED.
+- **Status:** NO_NEW_PROCESS_ADAPTATION; no process improvement promoted; 10% process-improvement budget remains a target, not a measured result.

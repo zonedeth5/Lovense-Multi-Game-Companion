@@ -95,6 +95,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
   - [ ] OW2-VIDEO-INGEST-001.f Define cross-loop aggregation, disagreement retention, event identity, deduplication, and human adjudication without treating model agreement as ground truth.
   - [ ] OW2-VIDEO-INGEST-001.g Build deterministic offline synthetic acceptance and resource/quality evaluation; record exact revisions, raw results, rights/policy gates, and no-regression evidence before any fork candidate can enter promotion review.
   - [ ] OW2-VIDEO-INGEST-001.h Apply immutable change-control charter: isolate candidate in fork/branch, certify evidence through prior-turn ledgers, pin registered loop electorate/quorum, require strict majority before reviewed merge, and preserve rejected candidates.
+  - [ ] OW2-VIDEO-INGEST-001.i Build and validate a single-file PowerShell 5.1 orchestration candidate for authorized intake, resumable direct-file acquisition, PTS/timebase chunk planning, FFmpeg physical chunking, source/event labels, 50 GB storage guard, append-only manifests, and verified Google Drive backup. Candidate code and pure/catalog CI are not sufficient: require synthetic-media end-to-end execution, local rclone backup/check, frame-boundary validation, and source-rights gates before acceptance or promotion.
 
 ### H. Independent gameplay telemetry research (separate from video ingestion)
 
