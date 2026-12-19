@@ -1238,3 +1238,20 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Task dependency:** no TASK-CORE-002 dependency for this offline-only feature. Any bridge/device implementation remains blocked by shared-core and separate endpoint/authorization gates.
 - **Decision:** PROCEED_WITH_LIMITS for a pure offline JSON parser/validator and synthetic tests; HOLD all live game/provider/network/bridge/device/actuation.
 - **Scope constraint:** reader accepts only the exact audit schema version and SIMULATION evidence; validates internal count/identity/target/dispatch invariants; does not write files or create commands.
+
+
+### Preflight receipt — TASK-OW2-PS1-POC-001 / Windows Forms UI-state and manual preview slice / 2026-12-19
+
+- **Pointer:** OW2-PTR-TASK-OW2-PS1-POC-001.
+- **Starting code revision:** `1a8db7e96257e460c64b400f0dad15aabaad53d3`; branch `integration/ow2-lovense-ps1-successor`.
+- **OW2-BLK-001:** RESOLVED — USER_APPROVAL_RECEIVED; NOT_RELEVANT to offline synthetic UI.
+- **OW2-BLK-002:** EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; NOT_RELEVANT; no matching-graph benchmark or performance claim.
+- **OW2-BLK-003:** RESOLVED — TRACEABILITY_RECONCILED; NOT_RELEVANT.
+- **OW2-BLK-004:** EVIDENCE_PENDING; NOT_RELEVANT; no user-run diagnostic result consumed.
+- **OW2-BLK-005:** NOT_RUN_OR_NOT_RECORDED; NOT_RELEVANT; no matching-oracle execution.
+- **OW2-BLK-006:** ACTIVE — EXTERNAL_EVIDENCE_GATE; DOES NOT BLOCK synthetic/offline UI work; continues to HOLD rights-dependent media, real-data annotation/training, empirical transfer, production, and live-use claims.
+- **OW2-BLK-007:** RESOLVED for exact F7 source/test scope; NOT_RELEVANT.
+- **Dependency:** no TASK-CORE-002 dependency for offline UI/controller work. Any bridge/device integration remains dependent on TASK-CORE-002 and separate endpoint/authorization gates.
+- **Decision:** PROCEED_WITH_LIMITS for synthetic-only Windows Forms controls and controller transitions; HOLD game/provider/account/network/bridge/device/actuation and production integration.
+- **Acceptance:** explicit manual profile, synthetic event and mock target; passive UI transitions do not preview; only Preview click creates a SIMULATION preview; output read-only; no transport/dispatch.
+- **Reviewed before implementation:** YES. No blocker closure, rights determination, permission expansion, or live-use approval inferred.
