@@ -116,3 +116,15 @@ This smoke experiment validates only the installed FFmpeg command path and obser
 ## 9. Change-control disposition
 
 This is an isolated candidate branch. No changes were made to `community-development` or `main`. No merge, vote, canonical adoption, real media acquisition, account access, live game activity, device interaction, or actuation occurred.
+
+
+## 10. First Windows CI result and remediation
+
+GitHub Actions run `50480979279` executed on Windows PowerShell `5.1.26100.34029` at commit `4842e8658d6156c8ce6d56d666718c516896b73b`.
+
+- Embedded self-tests: **PASS, 15 synthetic assertions**.
+- Real catalog preflight: **PASS**, 112 candidates / 17 metadata VERIFIED / 50 2026-dated / all 112 rights UNKNOWN; no media bytes accessed.
+- Full integration pipeline: **FAIL** at the mocked aria2 downloader invocation. The test shim exited with code 2 before copying the synthetic fixture. This is a test-harness defect, not evidence of a production download failure.
+- Raw workflow artifact was preserved: artifact ID `17307182121`, name `ow2-video-ingestion-synthetic-evidence`, SHA-256 `9ee5e2d98b7675a1702f147795f815d976aaa707c242dde1e3249218bad5804c`.
+
+The harness has since been changed to use a deterministic, precomputed synthetic download destination rather than parsing aria2 command-line switches in a CMD shim. The workflow path filter now also watches the integration harness. This repair is committed at `d28dadf223fb1ea568290735b655efa987808925` and `47c1cd0fa4f68c16a21196b09b817485a3242aea`. The follow-up workflow result is pending/not yet observed at report time.
