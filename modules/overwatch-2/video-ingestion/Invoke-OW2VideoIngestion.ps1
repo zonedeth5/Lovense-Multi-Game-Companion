@@ -1,0 +1,256 @@
+[CmdletBinding()]
+param(
+    [string]$CatalogPath,
+    [string]$InputManifest,
+    [string]$OutputRoot = ".\ow2-video-ingestion-output",
+    [string]$DriveRemotePath,
+    [ValidateSet(5,10,20,40,80)][int]$ChunkSeconds = 20,
+    [ValidateRange(1,50)][int]$MaxWorkingGB = 50,
+    [switch]$Materialize,
+    [switch]$SelfTest
+)
+# PowerShell 5.1 single-file candidate orchestrator. NONCANONICAL.
+# Public URLs are references, not rights. No scraping, cookies, browser sessions, or stream extraction.
+$ErrorActionPreference = "Stop"
+$script:Version = "0.1.0-candidate"
+$script:Sweep = @(5,10,20,40,80)
+$script:DeniedHosts = @("youtube.com","youtu.be","googlevideo.com","youtube-nocookie.com","twitch.tv","ttvnw.net","vimeo.com","player.vimeo.com","tiktok.com","facebook.com","fb.watch","instagram.com")
+$script:Assertions = 0
+
+function Assert-True([bool]$Condition,[string]$Message) {
+    $script:Assertions++
+    if (-not $Condition) { throw "SELFTEST_FAIL: $Message" }
+}
+function Get-TextSha256([string]$Text) {
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($Text)))).Replace("-","").ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+function Get-FileSha256([string]$Path) { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-SafeToken([string]$Value) {
+    $v=[regex]::Replace([string]$Value,"[^A-Za-z0-9._-]","_")
+    if ([string]::IsNullOrWhiteSpace($v)) { throw "Stable non-empty source_id required." }
+    return $v
+}
+function Test-AuthorizedSource($Source) {
+    $why=New-Object System.Collections.Generic.List[string]
+    if ([string]$Source.authority_status -ne "AUTHORIZED") { $why.Add("AUTHORITY_NOT_AUTHORIZED") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.authority_evidence_ref)) { $why.Add("AUTHORITY_EVIDENCE_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.permitted_purpose)) { $why.Add("PERMITTED_PURPOSE_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.retention_policy_ref)) { $why.Add("RETENTION_POLICY_MISSING") }
+    if ([string]$Source.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") {
+        if ([string]::IsNullOrWhiteSpace([string]$Source.local_file)) { $why.Add("LOCAL_FILE_MISSING") }
+        elseif (-not (Test-Path -LiteralPath ([string]$Source.local_file) -PathType Leaf)) { $why.Add("LOCAL_FILE_NOT_FOUND") }
+    } elseif ([string]$Source.acquisition_method -eq "OWNER_SUPPLIED_DIRECT_FILE_URL") {
+        try {
+            $u=[Uri]([string]$Source.direct_file_url)
+            if ($u.Scheme -ne "https") { $why.Add("HTTPS_REQUIRED") }
+            foreach ($h in $script:DeniedHosts) {
+                if ($u.Host -eq $h -or $u.Host.EndsWith("."+$h,[StringComparison]::OrdinalIgnoreCase)) { $why.Add("PLATFORM_MEDIA_URL_NOT_SUPPORTED"); break }
+            }
+            if ($u.AbsolutePath -match '(?i)\.(m3u8|mpd)$') { $why.Add("STREAM_MANIFEST_NOT_SUPPORTED") }
+            if ([long]$Source.expected_bytes -le 0) { $why.Add("EXPECTED_BYTES_REQUIRED_FOR_REMOTE_FILE") }
+            if ($u.AbsolutePath -notmatch '(?i)\.(mp4|mkv|mov|webm|avi)$') { $why.Add("DIRECT_MEDIA_FILE_EXTENSION_REQUIRED") }
+        } catch { $why.Add("DIRECT_FILE_URL_INVALID") }
+    } else { $why.Add("ACQUISITION_METHOD_NOT_SUPPORTED") }
+    return [pscustomobject]@{Eligible=($why.Count -eq 0);Reasons=@($why.ToArray())}
+}
+function Get-CatalogRows([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Catalog not found: $Path" }
+    $rows=New-Object System.Collections.Generic.List[object]
+    foreach ($line in [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $Path).Path)) {
+        if ($line -notmatch '^\|\s*(OWV-\d+)\s*\|') { continue }
+        $p=$line.Trim().Trim("|").Split("|")
+        if ($p.Count -lt 6 -or $p[4].Trim() -notmatch '^https?://') { continue }
+        $rows.Add([ordered]@{
+            source_id=$p[0].Trim(); title=$p[1].Trim(); creator_or_source=$p[2].Trim()
+            signal=$p[3].Trim(); reference_url=$p[4].Trim(); catalog_verification=$p[5].Trim()
+            authority_status="UNKNOWN"; authority_evidence_ref=$null; permitted_purpose=$null
+            retention_policy_ref=$null; acquisition_method=$null; local_file=$null
+            direct_file_url=$null; expected_bytes=$null
+            note="REFERENCE_ONLY; PUBLIC_VISIBILITY_IS_NOT_ACQUISITION_PERMISSION"
+        })
+    }
+    return @($rows.ToArray())
+}
+function Get-SourceProbe([string]$Ffprobe,[string]$Path) {
+    $raw=& $Ffprobe @("-v","error","-select_streams","v:0","-show_streams","-show_format","-of","json",$Path) 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "ffprobe failed: $($raw -join ' ')" }
+    $j=($raw -join [Environment]::NewLine) | ConvertFrom-Json
+    if (-not $j.streams -or $null -eq $j.streams[0].start_pts -or $null -eq $j.streams[0].duration_ts) { throw "Missing video stream/start_pts/duration_ts; refusing to invent clock data." }
+    $tb=([string]$j.streams[0].time_base).Split("/")
+    if ($tb.Count -ne 2 -or [long]$tb[0] -le 0 -or [long]$tb[1] -le 0) { throw "Invalid source rational time_base." }
+    return [pscustomobject]@{Json=$j;Stream=$j.streams[0];Start=[long]$j.streams[0].start_pts;Duration=[long]$j.streams[0].duration_ts;End=([long]$j.streams[0].start_pts+[long]$j.streams[0].duration_ts);Num=[long]$tb[0];Den=[long]$tb[1]}
+}
+function New-VirtualChunkPlan([long]$StartPts,[long]$EndPts,[long]$Num,[long]$Den,[int]$Seconds) {
+    if ($EndPts -le $StartPts -or $Num -le 0 -or $Den -le 0) { throw "Invalid PTS range/timebase." }
+    $ticks=[long][Math]::Floor(([decimal]$Seconds*[decimal]$Den)/[decimal]$Num)
+    if ($ticks -lt 1) { throw "Chunk duration below one source tick." }
+    $out=New-Object System.Collections.Generic.List[object]; $i=0; $cur=$StartPts
+    while ($cur -lt $EndPts) {
+        $n=[long][Math]::Min([decimal]$EndPts,([decimal]$cur+[decimal]$ticks))
+        if ($n -le $cur) { throw "Non-advancing PTS boundary." }
+        $key="$StartPts|$EndPts|$Num/$Den|$Seconds|$cur|$n"
+        $out.Add([pscustomobject]@{chunk_index=$i;chunk_id=(Get-TextSha256 $key);ownership_start_pts=$cur;ownership_end_pts_exclusive=$n;ownership_interval="[$cur,$n)";duration_seconds_exact=([decimal]($n-$cur)*$Num/$Den).ToString([Globalization.CultureInfo]::InvariantCulture);boundary_status="PLANNED_ONLY_FRAME_SNAP_NOT_ESTABLISHED";overlap_owner=$false})
+        $cur=$n; $i++
+    }
+    return @($out.ToArray())
+}
+function Invoke-External([string]$Exe,[string[]]$Args,[string]$Purpose) {
+    $o=& $Exe @Args 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "$Purpose failed (exit $LASTEXITCODE): $($o -join ' ')" }
+    return @($o)
+}
+function Write-JsonAtomic($Object,[string]$Path) {
+    $tmp=$Path+".tmp-"+[Guid]::NewGuid().ToString("N")
+    [IO.File]::WriteAllText($tmp,(ConvertTo-Json -InputObject $Object -Depth 60),(New-Object Text.UTF8Encoding($false)))
+    Move-Item -LiteralPath $tmp -Destination $Path
+}
+function Get-DiskFreeBytes([string]$Path) {
+    $root=[IO.Path]::GetPathRoot([IO.Path]::GetFullPath($Path))
+    return [long](Get-PSDrive -Name $root.Substring(0,1)).Free
+}
+function Invoke-SelfTest {
+    $script:Assertions=0
+    $p=@(New-VirtualChunkPlan 0 20000 1 1000 5)
+    Assert-True ($p.Count -eq 4) "20 seconds at 5-second intervals produces four chunks"
+    Assert-True ($p[0].ownership_interval -eq "[0,5000)") "half-open first range"
+    Assert-True ($p[3].ownership_interval -eq "[15000,20000)") "terminal range"
+    $e=[pscustomobject]@{start_pts=4700;end_pts=5600}
+    $cross=@($p | Where-Object {$e.start_pts -lt $_.ownership_end_pts_exclusive -and $e.end_pts -gt $_.ownership_start_pts})
+    Assert-True ($cross.Count -eq 2) "one event may reference both chunks it overlaps"
+    $unknown=[pscustomobject]@{authority_status="UNKNOWN";acquisition_method=$null}
+    Assert-True (-not (Test-AuthorizedSource $unknown).Eligible) "unknown rights fail closed"
+    $yt=[pscustomobject]@{authority_status="AUTHORIZED";authority_evidence_ref="ref";permitted_purpose="offline";retention_policy_ref="retention";acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://www.youtube.com/watch?v=x";expected_bytes=100}
+    $g=Test-AuthorizedSource $yt
+    Assert-True (-not $g.Eligible -and $g.Reasons -contains "PLATFORM_MEDIA_URL_NOT_SUPPORTED") "YouTube reference is not a direct file download"
+    $ok=[pscustomobject]@{authority_status="AUTHORIZED";authority_evidence_ref="ref";permitted_purpose="offline";retention_policy_ref="retention";acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100}
+    Assert-True ((Test-AuthorizedSource $ok).Eligible) "authorized owner-supplied direct file can pass preflight"
+    Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
+    Write-Output ("PASS: {0} synthetic assertions" -f $script:Assertions)
+}
+if ($SelfTest) { Invoke-SelfTest; return }
+
+if ($CatalogPath) {
+    $rows=Get-CatalogRows $CatalogPath
+    $out=[IO.Path]::GetFullPath($OutputRoot)
+    if (-not (Test-Path -LiteralPath $out)) { New-Item -ItemType Directory -Path $out -Force | Out-Null }
+    $target=Join-Path $out "acquisition_intake_template.json"
+    Write-JsonAtomic ([ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";rights_state="UNKNOWN_DEFERRED";generated_at_utc=[DateTime]::UtcNow.ToString("o");source_count=$rows.Count;sources=$rows}) $target
+    Write-Output ("Catalog rows: {0}; reference-only template: {1}" -f $rows.Count,$target)
+    Write-Output "No media bytes accessed. Every catalog item remains blocked until source-specific authority evidence is supplied."
+    return
+}
+if (-not $InputManifest -or -not (Test-Path -LiteralPath $InputManifest -PathType Leaf)) { throw "Provide -CatalogPath or a valid -InputManifest." }
+$m=Get-Content -LiteralPath $InputManifest -Raw | ConvertFrom-Json
+if (-not $m.sources -or $m.sources.Count -lt 1) { throw "Input manifest requires a non-empty sources array." }
+$outRoot=[IO.Path]::GetFullPath($OutputRoot)
+if (-not (Test-Path -LiteralPath $outRoot)) { New-Item -ItemType Directory -Path $outRoot -Force | Out-Null }
+$batchHash=Get-TextSha256 ((Get-FileSha256 $InputManifest)+"|"+$ChunkSeconds+"|"+$script:Version)
+$batchId="OW2B-"+$batchHash.Substring(0,16)
+$batch=Join-Path $outRoot ($batchId+"-"+[DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ"))
+if (Test-Path -LiteralPath $batch) { throw "Append-only batch path already exists: $batch" }
+New-Item -ItemType Directory -Path $batch | Out-Null
+$srcDir=Join-Path $batch "sources"; $chunkDir=Join-Path $batch "chunks"; $labelDir=Join-Path $batch "labels"
+New-Item -ItemType Directory -Path $srcDir,$chunkDir,$labelDir | Out-Null
+$summary=[ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";batch_id=$batchId;created_at_utc=[DateTime]::UtcNow.ToString("o");chunk_seconds_experimental=$ChunkSeconds;chunk_seconds_status="EXPERIMENTAL_BASELINE_NOT_WINNER";candidate_duration_sweep_seconds=$script:Sweep;max_working_bytes=([long]$MaxWorkingGB*1GB);sources_declared=$m.sources.Count;sources_blocked=0;sources_processed=0;chunks_created=0;semantic_labels_pending=0;media_bytes_downloaded=0;source_bytes_read=0;chunk_bytes_written=0;drive_backup_status="NOT_RUN";issues=(New-Object System.Collections.Generic.List[object])}
+$sourceRecords=New-Object System.Collections.Generic.List[object]; $chunkRecords=New-Object System.Collections.Generic.List[object]
+$eligibleBytes=[long]0
+foreach ($s in $m.sources) {
+    $g=Test-AuthorizedSource $s
+    if (-not $g.Eligible) {
+        $summary.sources_blocked++
+        $summary.issues.Add([pscustomobject]@{source_id=$s.source_id;status="BLOCKED";reasons=$g.Reasons})
+        $sourceRecords.Add([pscustomobject]@{source_id=$s.source_id;reference_url=$s.reference_url;authority_status=$s.authority_status;media_probe_status="NOT_ELIGIBLE";block_reasons=$g.Reasons})
+    } elseif ($s.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") { $eligibleBytes+=(Get-Item -LiteralPath $s.local_file).Length }
+    else { $eligibleBytes+=[long]$s.expected_bytes }
+}
+$estimate=[decimal]$eligibleBytes*2+512MB
+if ($estimate -gt ([decimal]$MaxWorkingGB*1GB)) { throw "Estimated source+chunk working set exceeds configured 50-GB ceiling." }
+if ($Materialize) {
+    if ([string]::IsNullOrWhiteSpace($DriveRemotePath)) { throw "-DriveRemotePath is mandatory; chunk backup is required." }
+    foreach ($t in @("ffmpeg","ffprobe","aria2c","rclone")) { if (-not (Get-Command $t -ErrorAction SilentlyContinue)) { throw "Missing required executable: $t" } }
+    if ((Get-DiskFreeBytes $outRoot) -lt $estimate) { throw "Insufficient local free space for estimated working set." }
+    $ffmpeg=(Get-Command ffmpeg).Source; $ffprobe=(Get-Command ffprobe).Source; $aria2=(Get-Command aria2c).Source; $rclone=(Get-Command rclone).Source
+
+    foreach ($s in $m.sources) {
+        if (-not (Test-AuthorizedSource $s).Eligible) { continue }
+        $id=Get-SafeToken ([string]$s.source_id)
+        if ($s.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") { $media=(Resolve-Path -LiteralPath $s.local_file).Path }
+        else {
+            $ext=[IO.Path]::GetExtension(([Uri]$s.direct_file_url).AbsolutePath)
+            $media=Join-Path $srcDir ($id+$ext)
+            if (-not (Test-Path -LiteralPath $media -PathType Leaf)) {
+                Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--dir=$srcDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
+            }
+            $summary.media_bytes_downloaded+=(Get-Item -LiteralPath $media).Length
+        }
+        $size=(Get-Item -LiteralPath $media).Length
+        if (([decimal]$summary.source_bytes_read+[decimal]$size)*2+512MB -gt ([decimal]$MaxWorkingGB*1GB)) { throw "Actual downloaded bytes exceed the working-set estimate/cap; stopping before probe/chunk." }
+        $hash=Get-FileSha256 $media
+        if ($s.expected_sha256 -and $hash -ne ([string]$s.expected_sha256).ToLowerInvariant()) { throw "SHA-256 mismatch: $id" }
+        $summary.source_bytes_read+=$size
+        $probe=Get-SourceProbe $ffprobe $media
+        $plans=[ordered]@{}
+        foreach ($d in $script:Sweep) { $plans[[string]$d]=@(New-VirtualChunkPlan $probe.Start $probe.End $probe.Num $probe.Den $d) }
+        $oneDir=Join-Path $chunkDir $id; New-Item -ItemType Directory -Path $oneDir | Out-Null
+        $csv=Join-Path $oneDir "segments.csv"; $pattern=Join-Path $oneDir "chunk_%06d.mkv"
+        Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0","-segment_format","matroska",$pattern) "FFmpeg segmentation" | Out-Null
+        if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "FFmpeg segment list missing: $id" }
+        $rows=@([IO.File]::ReadAllLines($csv) | Where-Object {-not [string]::IsNullOrWhiteSpace($_)} | ConvertFrom-Csv -Header @("start_seconds","end_seconds","file_name"))
+        foreach ($row in $rows) {
+            $clip=Join-Path $oneDir ([string]$row.file_name)
+            if (-not (Test-Path -LiteralPath $clip -PathType Leaf)) { throw "Chunk file missing: $clip" }
+            $cp=Get-SourceProbe $ffprobe $clip
+            $same=($cp.Num -eq $probe.Num -and $cp.Den -eq $probe.Den)
+            $sp=if ($same) {$cp.Start} else {$null}; $ep=if ($same) {$cp.End} else {$null}
+            $chunkId=Get-TextSha256 ("$hash|$($probe.Stream.index)|$($probe.Num)/$($probe.Den)|$sp|$ep|$ChunkSeconds|$script:Version")
+            $events=New-Object System.Collections.Generic.List[object]
+            foreach ($e in @($s.events)) {
+                if ($null -eq $e -or $null -eq $sp -or $null -eq $ep -or $null -eq $e.start_pts -or $null -eq $e.end_pts) { continue }
+                if ([long]$e.timebase_num -ne $probe.Num -or [long]$e.timebase_den -ne $probe.Den) { continue }
+                if ([long]$e.start_pts -lt $ep -and [long]$e.end_pts -gt $sp) {
+                    $events.Add([pscustomobject]@{event_id=[string]$e.event_id;label=[string]$e.label;start_pts=[long]$e.start_pts;end_pts_exclusive=[long]$e.end_pts;review_status=if($e.review_status){[string]$e.review_status}else{"UNREVIEWED"};semantic_ground_truth=$false})
+                }
+            }
+            $label=[ordered]@{
+                label_record_version="0.1.0-candidate";source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;chunk_file=[IO.Path]::GetFileName($clip)
+                source_metadata=[ordered]@{
+                    game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;patch=if($s.patch){$s.patch}else{"UNKNOWN"}
+                    map=if($s.map){$s.map}else{"UNKNOWN"};mode=if($s.mode){$s.mode}else{"UNKNOWN"};rank=if($s.rank){$s.rank}else{"UNKNOWN"}
+                    composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
+                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"}
+                }
+                source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_MATCH_VERIFY"}else{"UNKNOWN"};ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
+                event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
+            }
+            $labelPath=Join-Path $labelDir ($chunkId+".json")
+            Write-JsonAtomic $label $labelPath
+            $rec=[pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;chunk_path=$clip;chunk_bytes=(Get-Item -LiteralPath $clip).Length;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_mapping_status=if($same){"PTS_PRESERVED_TIMEBASE_MATCH"}else{"UNKNOWN"};event_ids=@($events | ForEach-Object {$_.event_id});label_path=$labelPath;candidate_chunk_counts=[ordered]@{"5"=$plans["5"].Count;"10"=$plans["10"].Count;"20"=$plans["20"].Count;"40"=$plans["40"].Count;"80"=$plans["80"].Count}}
+            $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
+        }
+        $summary.sources_processed++
+        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
+    }
+    $jsonl=($chunkRecords | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 30 -Compress}) -join [Environment]::NewLine
+    [IO.File]::WriteAllText((Join-Path $batch "chunk_manifest.jsonl"),$jsonl,(New-Object Text.UTF8Encoding($false)))
+    Write-JsonAtomic @($sourceRecords.ToArray()) (Join-Path $batch "source_records.json")
+    $summary.sources_blocked=$summary.sources_blocked
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    $remote=$DriveRemotePath.TrimEnd("/")+"/"+$batchId
+    foreach ($pair in @(@($chunkDir,"chunks"),@($labelDir,"labels"))) {
+        $dest=$remote+"/"+$pair[1]
+        Invoke-External $rclone @("copy",$pair[0],$dest,"--checksum","--transfers=1") "Google Drive backup" | Out-Null
+        Invoke-External $rclone @("check",$pair[0],$dest,"--one-way") "Google Drive backup verification" | Out-Null
+    }
+    $manifestRemote=$remote+"/manifests"
+    Invoke-External $rclone @("copy",$batch,$manifestRemote,"--include","*.json","--include","*.jsonl","--checksum","--transfers=1") "Google Drive manifest backup" | Out-Null
+    $summary.drive_backup_status="CHUNKS_LABELS_COPIED_AND_CHECKED; MANIFESTS_COPIED"
+    $summary.drive_remote_batch=$remote
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    Write-Output ("COMPLETE: {0}; sources={1}; blocked={2}; chunks={3}; semantic labels pending={4}; Drive={5}" -f $batchId,$summary.sources_processed,$summary.sources_blocked,$summary.chunks_created,$summary.semantic_labels_pending,$remote)
+} else {
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
+    Write-JsonAtomic @($sourceRecords.ToArray()) (Join-Path $batch "source_records.json")
+    Write-Output ("PREFLIGHT ONLY: eligible={0}; blocked={1}; media bytes untouched; estimated working bytes={2:N0}" -f ($m.sources.Count-$summary.sources_blocked),$summary.sources_blocked,$estimate)
+}
