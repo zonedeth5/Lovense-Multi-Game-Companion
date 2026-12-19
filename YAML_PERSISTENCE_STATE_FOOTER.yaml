@@ -4,8 +4,8 @@ yaml_persistence_state_footer:
   run: 7
   cycle: 190
   turn: "1"
-  current_step: "TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root counters preserved at Turn 1; manual continuation sequence 3; Stage 9 Step 7 P0-01 successor schema 0.3.0, typed metric registry v1.0.0 and 36-vector packet recorded; JSON syntax/fetchback PASS; schema engine and vectors NOT_RUN; no implementation/media."
-  status: "OW2_VIDEO_INGEST_STAGE9_STEP7_P0_01_SUCCESSOR_0_3_0_DRAFT_RECORDED; NOT_CANONICAL; JSON_PARSE_PASS; SCHEMA_ENGINE_NOT_RUN; 36_VECTORS_NOT_EXECUTED; TWO_NO_NEW_CLAIM_SLOTS; NO_IMPLEMENTATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+  current_step: "TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root Turn 1 preserved; manual continuation sequence 4; Stage 9 Step 7 second adversarial review of schema 0.3.0, metric registry v1.0.0 and 36 P01 descriptors complete; A9 F01-F11 consolidated; two canonical claims OW2-KNOW-049/050; no implementation/tests/media."
+  status: "OW2_VIDEO_INGEST_STAGE9_STEP7_SECOND_ADVERSARIAL_REVIEW_COMPLETE_WITH_DESIGN_GAPS; SCHEMA_0_3_0_NOT_CANONICAL; A9_F01_F11_REMEDIATION_REQUIRED; TWO_CANONICAL_CLAIMS_OW2_KNOW_049_050; SCHEMA_ENGINE_NOT_RUN; VECTORS_NOT_RUN; NO_IMPLEMENTATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
   branch: "community-development"
   global_work_priority:
     lovense_multi_game_companion_target: "35 percent of available assistant work effort; user-directed priority target"
@@ -36,11 +36,11 @@ yaml_persistence_state_footer:
     complete_yaml_footer_every_turn: true
     complete_yaml_footer_every_scheduled_run: true
     next_stage: 9
-    next_stage_title: "Stage 9 Step 7 follow-up — second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vectors; focus Draft 2020-12 correctness and schema/semantic-validator boundaries"
+    next_stage_title: "Stage 9 Step 7 follow-up — prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 findings F01–F11; preserve schema 0.3.0, Candidates A/B and all P01 IDs"
     stage_state_scope: "module-local; carried in module handoff and root footer"
-    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 7 successor schema 0.3.0 drafted; static second-pass review remains open"
-    claim_status: "NO_NEW_CLAIM; TWO_SLOTS_UNFILLED; BOUNDED_REPOSITORY_SPECIFICATION_ONLY; EXISTING_OW2_KNOW_047_048_RETAINED_UNPROMOTED"
-    claim_record: "No new scientific claims; two NO_NEW_CLAIM slots; no external literature search/experiment; prior OW2-SRC-100/101, OW2-KNOW-047/048 and ADAPT-OW2-041/042 preserved unchanged; P0-01 schema design is DEFINITION/DERIVATION, not scientific empirical evidence"
+    current_task_claim: "TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001; Stage 9 Step 7 second adversarial static review complete with design gaps; A9 F01–F11 consolidated; next prepare 0.3.1 remediation matrix"
+    claim_status: "TWO_CANONICAL_NEW_CLAIMS_RECORDED; OW2-KNOW-049_AND_050; EXTERNAL_STANDARD_PLUS_DERIVATION; UNPROMOTED; NO_ARXIV_SEARCH_IN_BOUNDED_STATIC_REVIEW"
+    claim_record: "OW2-KNOW-049 = Draft 2020-12 default format-annotation semantics (OW2-SRC-102); OW2-KNOW-050 = four undefined derived-metric dependency input symbols; both unpromoted; no arXiv search or project empirical validation"
   governance:
     constitution: "STATE_CONSTITUTION.md v1.3"
     foundational_instructions: "docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md v1.1 plus 2026-12-11 claim-ownership/audit amendment"
@@ -111,10 +111,10 @@ yaml_persistence_state_footer:
     current_knowledge_claim: "OW2-KNOW-025; DERIVATION; CERTIFIED_FOR_SYNTHETIC_LOGIC_SCOPE_ONLY; UNPROMOTED; NO_EMPIRICAL_VALIDATION"
     research_ingestion: "Mounir et al., International Journal of Computer Vision 131 (2023), DOI 10.1007/s11263-023-01781-2; one-to-one Hungarian event matching and separate boundary matching; external source review only; transfer unverified; no promotion"
     research_artifacts: "KNOWLEDGE_APPLICATION_LEDGER.md commit cb580f53a861fc2e3abd9b6bdbe1bd71a8cda073 blob 1202b6b1640e974c674982bc812709cf597bbabe; TASK_HANDOFF.md commit 1ed2ca8a8b07f401536adaf4b1685e0cfff6103a blob b3c58ca5dd406252a5163f7d3dd4af28e2c7fbef; ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md commit e9e0eeb428306826c61b728f90edad41ec27d1e2 blob ddfe6cfb2cfa4a5367321a41865c881e3b28ed20; all exact suffix readbacks verified"
-    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Module Cycle 189 / root Turn 1 preserved; manual continuation sequence Turn 2; Stage 9 Step 7 P0-01 draft specification recorded; no implementation/test changes"
+    module_current_task: "MOD-OW2 manual integrated agent: TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Module Cycle 189 / root Turn 1 preserved; manual continuation sequence 4; Stage 9 Step 7 second adversarial review complete; A9 F01–F11 consolidated; no implementation/test changes"
     fortnite_next_task: "FTNZB-FEAT-002.e / FTNZB-PAIR-001.a — runtime-safe lifecycle/context composition and adversarial synchronization tests; no live collection or output."
     next_queue_task: "Worker01 active TASK-CORE-001-D-SESSION-SNAPSHOT-A — diagnose/correct positive-fixture session binding and rerun exact-commit CI; child B remains blocked pending A."
-    module_next_task: "Adversarially crosswalk schema 0.2.0 and P01-01..P01-36; amend missing conditionals/required fields only; no implementation or test execution; retain P0-04 and OW2-BLK-006 gates"
+    module_next_task: "Prepare versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11; preserve 0.3.0, Candidates A/B and P01-01..P01-36; no schema modification, validator implementation, engine/vector execution or media access"
     run6_stage7_compliance: "CONSTITUTION_V1_3_PASS; SIGN_IN_SHARED_KNOWLEDGE_AND_ATOMIC_READ_MAP_READ; ISSUE_POINTER_PREFLIGHT_PROCEED_WITH_LIMITS; OW2_KNOW_032_CERTIFIED_WITH_LIMITS; ADAPT_OW2_035_LINEAGE_CERTIFIED; PROMOTION_DEFERRED_WITH_GAPS; NO_NEW_CLAIM; NO_NEW_PROCESS_ADAPTATION; ARCHITECTURE_NO_CHANGE; NO_TESTS_COMPILE_CLI_CI_MUTATION_PROBES_OR_BENCHMARK; NO_SOURCE_OR_TEST_CHANGES; SIGN_OUT_VERIFIED"
     run6_stage7_artifacts: "STAGE7_REPORT_BLOB_5cc579291693be965d7cd1e04d82fd024a793e9e; KNOWLEDGE_LEDGER_BLOB_e1acf84d7d89fff1f7cb6a16d9062c21301747f3; ADAPTATION_LEDGER_BLOB_b8a8f7109081c48777e8af8d8aff01e82caf7b15; PROCESS_LEDGER_BLOB_9e05c7ddef9eea6f2faabf7ae7f3952989d82e8e; ARCH_AUDIT_BLOB_3274785c3cb19e0cd72991523c80b5a4158a9758; QUEUE_BLOB_1dc2954fd3e1fd0974ed2b169b5d60ac437da897; HANDOFF_BLOB_371a9ac9164d300a835a1e655fec446ab4485a9f; POINTER_BLOB_9b6cc49fcec699789ffdbe0857593bf962cf0714; CHECKLIST_AUDIT_ID_CHK_AUDIT_2026_12_16_OW2_RUN6_C171_STAGE7_001; CHECKLIST_BLOB_4cec89ff9456f8ed349fcdafc0a40fa1dd65eae7; SIGNIN_REGISTER_BLOB_ab07cd32c8c7a24b74fe8f28a63d6820aa5283d9"
     run6_stage7_evidence: "DEFINITION_DERIVATION_STATIC_REVIEW_ONLY; EXTERNAL_SOURCE_OW2_SRC_080_SCOPED_TO_STUDIED_SYSTEMS; DYNAMIC_EXECUTION_NOT_RUN; INCREMENTAL_FAULT_DETECTION_NOT_ESTABLISHED; RUNTIME_OVERHEAD_NOT_MEASURED"
@@ -11901,10 +11901,13 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       global_cycle: 190
       module_cycle: 189
       turn: "1"
-      manual_continuation_sequence: "3"
+      manual_continuation_sequence: "4"
       task: "TASK-OW2-VIDEO-INGEST-001"
-      stage: "9 of 9 — Step 7 P0-01 normative schema, semantic-validator contract and conformance-vector specification"
-      report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-NORMATIVE-SCHEMA-VALIDATOR-VECTORS-2026-12-18.md"
+      stage: "9 of 9 — Step 7 second adversarial static review of schema 0.3.0, registry v1.0.0 and 36 vector descriptors; A9 F01–F11 consolidated"
+      report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md"
+      report_blob_sha: "f198efb8eaffb8f1ac73b9d23a640279dab5cdf7"
+      consolidated_a9_report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md"
+      consolidated_a9_report_blob_sha: "af9300b7c7b98794e805106f08540d8883579573"
       report_blob_sha: "83658025f952526a245f1b59b95e0c6c02169417"
       schema_path: "modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json"
       schema_blob_sha: "e7c1b61705f60ffdcb3a3aa52e114cdbb46f8fe5"
@@ -11920,9 +11923,9 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       pre_footer_head: "87a924fcf9be8210ab329cbd36f3f7f2e79a43f4"
       schema:
         dialect: "JSON Schema 2020-12"
-        version: "0.2.0"
-        record_types: 9
-        status: "DRAFT_NOT_CANONICAL_NOT_ENGINE_VALIDATED"
+        version: "0.3.0"
+        record_types: 11
+        status: "DRAFT_NOT_CANONICAL_REMEDIATION_REQUIRED_NOT_ENGINE_VALIDATED"
       conformance_vectors:
         set_id: "OW2-P0-01-CONFORMANCE-0.2.0"
         count: 36
@@ -11948,8 +11951,8 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         tests_compile_ci_benchmark: "NOT_RUN"
         training: "NOT_STARTED"
         live_game_provider_bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
-      next_bounded_action: "Adversarially crosswalk schema 0.2.0 and P01-01..P01-36; identify missing conditionals/required fields and amend only the draft."
-      status: "P0_01_DRAFT_SPECIFICATION_RECORDED; DESIGN_INCOMPLETE; SCHEMA_ENGINE_NOT_RUN; VECTORS_NOT_EXECUTED; NO_IMPLEMENTATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
+      next_bounded_action: "Prepare versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11; preserve schema 0.3.0, Candidates A/B and P01-01..P01-36; no schema edit or validator implementation."
+      status: "P0_01_SCHEMA_0_3_0_SECOND_ADVERSARIAL_REVIEW_COMPLETE_WITH_A9_F01_F11_DESIGN_GAPS; NOT_CANONICAL; SCHEMA_ENGINE_NOT_RUN; VECTORS_NOT_RUN; NO_IMPLEMENTATION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
 
   parallel_p0_01_candidate_reconciliation:
     task_id: "TASK-OW2-VIDEO-INGEST-001"
@@ -12087,17 +12090,17 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       module_cycle: 189
       turn: "1"
       root_turn_counter: "1"
-      manual_continuation_sequence: "3"
+      manual_continuation_sequence: "4"
       stage: "9 of 9"
-      task_stage_step: "7 follow-up — successor schema 0.3.0"
-      task_stage_title: "P0-01 reconciled successor schema 0.3.0, typed metric registry v1.0.0, and independent-oracle conformance packet"
+      task_stage_step: "7 follow-up — second adversarial static review and A9 F01–F11 reconciliation"
+      task_stage_title: "P0-01 schema 0.3.0 second adversarial review; A9 F01–F11 consolidated; remediation required"
       current_phase: "COMPILE_STATE"
       worker: "ChatGPT / Manual Integrated Research Agent"
       branch: "community-development"
-      branch_head_before_footer_update: "e35849ad4c01d2803aa54beb3e6bd82d758f8e36"
-      sign_in_id: "SIGNIN-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-CROSSWALK-003"
-      sign_out_id: "SIGNOUT-2026-12-18-OW2-VIDEO-INGEST-STAGE9-STEP7-CROSSWALK-003"
-      status: "SUCCESSOR_SCHEMA_0_3_0_DRAFT_RECORDED; METRIC_REGISTRY_V1_0_0; 36_VECTOR_PACKET; CANDIDATES_A_B_PRESERVED; FETCHBACK_JSON_PARSE_PASS; SCHEMA_ENGINE_NOT_RUN; NO_BRANCH_MERGE; NO_MEDIA; NO_TESTS; NO_TRAINING; NO_LIVE_ACTIVITY"
+      branch_head_before_footer_update: "46117dfb5f4048ca843e9425b855e6f51305af37"
+      sign_in_id: "SIGNIN-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001"
+      sign_out_id: "SIGNOUT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001"
+      status: "SECOND_ADVERSARIAL_STATIC_REVIEW_COMPLETE_WITH_DESIGN_GAPS; A9_F01_F11_CONSOLIDATED; TWO_CANONICAL_CLAIMS_OW2_KNOW_049_050; CANDIDATES_A_B_AND_P01_IDS_PRESERVED; NO_SCHEMA_ENGINE; NO_VECTOR_EXECUTION; NO_MEDIA; NO_TRAINING; NO_LIVE_ACTIVITY"
     governance:
       constitution_read: "PASS"
       atomic_read_map_read: "PASS"
@@ -12681,7 +12684,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
           vector_count: 36
           status: "SUPPLEMENTAL_DRAFT_NOT_CANONICAL_NOT_TESTED"
         canonical_selection: "NONE"
-        next_action: "SECOND_ADVERSARIAL_STATIC_PASS_OVER_SUCCESSOR_0_3_0_METRIC_REGISTRY_V1_0_0_AND_36_VECTORS; NO_IMPLEMENTATION_OR_MEDIA"
+        next_action: "PREPARE_VERSIONED_0_3_1_REMEDIATION_MATRIX_FOR_A9_F01_F11; PRESERVE_0_3_0_CANDIDATES_A_B_AND_P01_IDS; NO_SCHEMA_EDIT_OR_VALIDATOR"
       p0_01_successor:
         schema_version: "0.3.0"
         schema_path: "modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json"
@@ -12701,7 +12704,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         report_blob: "27c3e7166a5cd111bc28cad77a4d3fd6d3f6561f"
         formal_definitions_blob: "faaafca4bb9ea6ae6d7c497554a95538a64bb448"
         task_handoff_blob: "ad09fde3ab6d8f04b86c94b361892ab42dbcc1ab"
-        status: "DRAFT_NOT_CANONICAL; FETCHBACK_AND_JSON_PARSE_PASS; SCHEMA_ENGINE_NOT_RUN; SEMANTIC_VALIDATOR_NOT_IMPLEMENTED; VECTORS_NOT_EXECUTED; NO_PROMOTION"
+        status: "DRAFT_NOT_CANONICAL; SECOND_ADVERSARIAL_REVIEW_COMPLETE; A9_F01_F11_REMEDIATION_REQUIRED; SCHEMA_ENGINE_NOT_RUN; SEMANTIC_VALIDATOR_NOT_IMPLEMENTED; VECTORS_NOT_EXECUTED; NO_PROMOTION"
       p0_02_ordinal_ownership: "DESIGN_ONLY; SYNTHETIC_CONFORMANCE_OPEN"
       p0_03_typed_nullable_measurements: "DESIGN_ONLY; SYNTHETIC_CONFORMANCE_OPEN"
       p0_04_publication_durability: "OPEN; NO_TARGET_PLATFORM_SELECTED"
@@ -12745,12 +12748,14 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       hidden_or_restricted_tactical_fields: "EXCLUDED_OR_QUARANTINED; VARIABLE_REGISTRY_IS_NOT_PERMISSION"
     checklist_audit:
       checklist_path: "modules/overwatch-2/WORK_CHECKLIST.md"
-      checklist_blob: "03e2bf3f2c1e4efc237605d9a7d40668d6e4ccb3"
+      checklist_blob: "03b86cf7fd4c1f22a9ab356eb1b02abe7271f270"
       active_task_parent_and_children: 9
       active_task_unique_ids: 9
       active_task_checked: 0
       active_task_open: 9
       active_task_duplicate_ids: 0
+      latest_audit_id: "CHK-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-A9-RECONCILIATION-001"
+      latest_audit_result: "PASS_WITH_OPEN_WORK; SCOPED_9_ROWS_0_CHECKED_9_OPEN_0_DUPLICATES"
       active_task_orphan_children: 0
       global_duplicate_id_audit: "FAIL_RETAINED; prior checklist audit records 37 duplicate IDs across historical/summary rows"
       global_orphan_audit: "NOT_RECHECKED"
@@ -12837,3 +12842,46 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         - "Preserve all P01-01..P01-36 IDs and verify schema/vector cross-references."
         - "Keep P0-04 platform durability and OW2-BLK-006 rights gate open."
         - "Do not implement the validator or access media; schema engine and vector execution remain a later separately bounded step."
+
+
+    review_reconciliation_2026_12_19:
+      continuation_sequence: 4
+      current_stage: "Stage 9 Step 7 second adversarial review complete; A9 cross-review reconciled"
+      continuation_report_path: "modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md"
+      continuation_report_blob: "f198efb8eaffb8f1ac73b9d23a640279dab5cdf7"
+      consolidated_a9_report_blob: "af9300b7c7b98794e805106f08540d8883579573"
+      formal_definitions_a9_blob: "5d4b23d685fe36715844ef52bd4b6e12cc1768f9"
+      schema_blob: "7cd561692356e630d0e6c8ac2abfa0049124a735"
+      metric_registry_blob: "36ace79207674f2161db775785b70068cc798e14"
+      vector_packet_blob: "f228eced3680887ca715f88234c5d8697ce1f9d2"
+      findings: ["A9-F01", "A9-F02", "A9-F03", "A9-F04", "A9-F05", "A9-F06", "A9-F07", "A9-F08", "A9-F09", "A9-F10", "A9-F11"]
+      additional_review_findings: ["INT64_BOUND_MISMATCH", "DUPLICATE_SERIALIZED_KEY_REQUIRES_RAW_PARSER_GATE", "PUBLICATION_COMMITTED_MARKER_CONDITION", "METRIC_UNIT_VALUE_KIND_DOMAIN_SCHEMA_BINDING", "VECTOR_FIXTURE_EXECUTABILITY"]
+      canonical_new_claims: ["OW2-KNOW-049", "OW2-KNOW-050"]
+      claim_049: "EXTERNAL + DERIVATION; Draft 2020-12 format-annotation behavior; OW2-SRC-102"
+      claim_050: "OBSERVATION + DERIVATION; four undefined derived-metric dependency input symbols"
+      duplicate_claim_id_reconciliation: "Earlier duplicate local entries under 049/050 marked superseded; A9 entries are canonical; exactly two claims counted"
+      knowledge_ledger_blob: "02512908977826cec94ae64252c1834fac8661d5"
+      shared_knowledge_blob: "963d73ca7a79acb96f96e38b395a6d2c2f863e17"
+      architecture_audit_blob: "3fbb0fbeb4047bc224c4fefb8ffbac4d710a3aed"
+      queue_blob: "648a73052ead8c51efce84f904eb4c431c046ffd"
+      handoff_blob: "54a2c9e0855d36185d313376206e46c56611a6d5"
+      sign_in_register_blob: "aa7aafd1ea6a1585046d0230a264e4d1c359055f"
+      checklist_blob: "03b86cf7fd4c1f22a9ab356eb1b02abe7271f270"
+      checklist_audit: "PASS_WITH_OPEN_WORK; 9 rows; 0 checked; 9 open; 0 duplicates; global 37-duplicate historical finding remains unresolved"
+      evidence_class: "DEFINITION + DERIVATION + STATIC_REPOSITORY_REVIEW + EXTERNAL_STANDARD"
+      json_syntax: "PASS previously on exact schema/registry/vector blobs"
+      schema_engine: "NOT_RUN"
+      semantic_validator: "NOT_IMPLEMENTED"
+      raw_duplicate_key_parser_fixture: "NOT_RUN"
+      vectors: "36 DESCRIPTORS; NOT_EXECUTED"
+      tests_compile_ci_benchmark: "NOT_RUN"
+      media_bytes: "NONE_ACQUIRED"
+      playback: "NOT_CHECKED"
+      annotation: "NOT_STARTED"
+      training_empirical_transfer: "NOT_RUN"
+      rights: "UNKNOWN_DEFERRED"
+      ow2_blk_006: "ACTIVE"
+      p0_04: "OPEN"
+      process_improvement: "NO_NEW_PROCESS_ADAPTATION"
+      architecture_overhead: "NOT_MEASURED"
+      next_bounded_objective: "Prepare versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11; preserve 0.3.0, Candidates A/B and all P01 IDs; no schema edits or validator implementation."
