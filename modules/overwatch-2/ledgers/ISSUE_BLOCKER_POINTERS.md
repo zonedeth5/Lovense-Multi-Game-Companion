@@ -1228,3 +1228,14 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Task-local dependency:** offline/mock POC has no dependency on TASK-CORE-002. Any real Lovense bridge integration remains blocked on TASK-CORE-002 and the separate endpoint/authorization gates.
 - **Decision:** PROCEED_WITH_LIMITS for successor-branch registration, documentation, synthetic tests and mock-only implementation. HOLD live game/provider, arbitrary network, bridge, device discovery, actuation and production integration.
 - **Reviewed before implementation:** YES; this preflight does not close blockers or expand permissions.
+
+
+## Preflight receipt — SIGNIN-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001
+
+- **Issue:** TASK-OW2-VIDEO-INGEST-001 / Stage 9 Step 7 second adversarial static review of schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors.
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; exact existing mapping resolved.
+- **Branch revision:** sign-in commit 78bcea0fbc24f5f560ae36f06d86daf4789df7a9; current branch content re-fetched after sign-in. Opening branch HEAD was 758f8fcc7613a0c3fa89c67989aa2504fd77f192.
+- **Blockers reviewed:** OW2-BLK-001 RESOLVED — NOT_RELEVANT (unrelated matching-boundary approval); OW2-BLK-002 EVIDENCE_PENDING — NOT_RELEVANT (unrelated matching-search performance); OW2-BLK-003 RESOLVED — NOT_RELEVANT (unrelated dataset prerequisite traceability); OW2-BLK-004 EVIDENCE_PENDING — NOT_RELEVANT (unrelated user script result); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED — NOT_RELEVANT (matching-oracle execution); OW2-BLK-006 ACTIVE EXTERNAL_EVIDENCE_GATE — CONSTRAINS media-byte acquisition, rights-dependent processing, annotation truth, training, empirical transfer, production and live use, but does not block static schema/registry/vector review; OW2-BLK-007 RESOLVED for its exact F7 source/test scope — NOT_RELEVANT.
+- **Evidence checked:** current BLOCKER_REGISTER.md rows and closure addenda; exact OW2-PTR-TASK-OW2-VIDEO-INGEST-001 row; current task queue; current module handoff; Stage 9 Step 7 successor report; formal definitions A6–A8; schema/registry/vector fetchback identities. Rights remain UNKNOWN / DEFERRED.
+- **Decision:** PROCEED_WITH_LIMITS for static Draft 2020-12 schema review, metric registry consistency review and vector-descriptor coverage review only. HOLD executable validator, schema-engine execution, vector execution, media acquisition/playback, annotation, training, empirical transfer, P0-04 platform durability, production and live use.
+- **Reviewed before work:** YES.
