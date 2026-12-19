@@ -1282,3 +1282,17 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier:** A pinned validator/dialect configuration demonstrably rejects malformed date-time instances and the exact version/configuration is made part of the acceptance contract.
 - **Project implication:** Use a documented format-assertion dialect/configuration or an explicit semantic RFC 3339/UTC parser; add malformed and offset conformance cases.
 - **Verification:** Specification inspected; project schema static inspection VERIFIED; schema engine NOT_RUN; not promoted.
+
+
+## OW2-KNOW-050 — Derived metric dependency graph is not closed over defined inputs
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 second adversarial review.
+- **Claim:** Metric registry v1.0.0 declares three derived metrics whose dependency graph references four symbols absent from its 25-entry metric registry: `shard_wall_time_samples`, `required_event_intervals`, `eligible_frame_evidence`, and `accepted_annotation_count`. The current artifacts do not define whether these are non-metric inputs or omitted metrics, nor their units, producers, provenance and missingness.
+- **Evidence class:** OBSERVATION + DERIVATION.
+- **Provenance:** Exact schema blob `7cd561692356e630d0e6c8ac2abfa0049124a735`; exact registry blob `36ace79207674f2161db775785b70068cc798e14`; review report `OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`.
+- **Scope/method:** Compared every `derived_metric_dependencies` symbol against all registry entry names; exact metric-name enum and unavailable-reason crosswalks otherwise match.
+- **Assumptions/uncertainty:** These names may intentionally denote raw inputs outside the metric namespace; the current registry does not specify such an input namespace.
+- **Alternative/counterevidence:** A separate authoritative input schema may exist outside the reviewed packet; none is referenced by registry v1.0.0.
+- **Falsifier:** A versioned dependency-input contract is produced with types, units, producer, lineage, completeness and unavailable semantics for all four symbols, and every dependency resolves against it.
+- **Project implication:** Define a closed typed input registry or add the missing dependencies as metric entries before semantic dependency propagation can be accepted.
+- **Verification:** Exact repository files fetched and cross-compared; no validator or metric computation executed; not promoted.
