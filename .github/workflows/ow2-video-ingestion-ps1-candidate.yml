@@ -17,6 +17,12 @@ jobs:
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
+      - name: Install media test dependencies
+        shell: powershell
+        run: |
+          choco install ffmpeg rclone -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "FFmpeg/rclone installation failed." }
+          Add-Content -Path $env:GITHUB_PATH -Value "C:\ProgramData\chocolatey\bin"
       - name: Run embedded synthetic self-tests
         shell: powershell
         run: |
@@ -35,3 +41,19 @@ jobs:
           if ($work.authority_unknown -ne 112) { throw "Rights gate must remain UNKNOWN for all 112 catalog entries." }
           if ($work.upload_year_2026_candidates -ne 50) { throw "Expected 50 2026 upload-date candidates; got $($work.upload_year_2026_candidates)." }
           Write-Host "PASS: real catalog 112 candidates; 17 metadata verified; 50 dated 2026; all 112 rights unknown."
+
+      - name: Run full synthetic integration pipeline
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $testOutput = Join-Path $env:RUNNER_TEMP "ow2-video-ingest-integration"
+          & .\modules\overwatch-2\video-ingestion\Test-OW2VideoIngestion.Integration.ps1 -OutputRoot $testOutput -KeepArtifacts
+          if (-not $?) { throw "Full synthetic integration pipeline failed." }
+
+      - name: Preserve synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ow2-video-ingestion-synthetic-evidence
+          path: ${{ runner.temp }}/ow2-video-ingest-integration
+          if-no-files-found: warn
