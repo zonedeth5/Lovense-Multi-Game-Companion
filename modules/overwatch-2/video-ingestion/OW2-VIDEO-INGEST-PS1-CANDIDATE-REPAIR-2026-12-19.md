@@ -137,3 +137,32 @@ GitHub Actions run `50481185357` on Windows PowerShell 5.1 again passed all 15 e
 The second synthetic evidence artifact was retained: artifact ID `17306968337`, SHA-256 `44429ed780e2b385fed97377de1422adbe913249b94c5383831109813dbb6859`.
 
 **Repair committed:** `b2d4d4d1c75ac1fdfb2ac76fb553c34947d3cd05`. Both FFprobe and general native-tool wrappers now temporarily use `$ErrorActionPreference='Continue'` while capturing native output and exit status, then restore the caller's preference before applying explicit exit-code checks. This specifically addresses PowerShell 5.1's native stderr promotion behavior. A third workflow run is pending; do not mark the integration harness green until that run completes.
+
+
+## 11. Windows PowerShell 5.1 synthetic integration — first complete pass
+
+GitHub Actions run `50481440105` on Windows PowerShell 5.1 completed **SUCCESS** at runner commit `cee806ac1c2ed5686cd91c03d729c0434c269f6b`.
+
+Observed results:
+
+- Embedded self-tests: **15/15 PASS**.
+- Catalog preflight: **112 source rows**, **112 unique IDs**, **17 VERIFIED metadata rows**, **50 rows dated 2026**; all 112 remain rights UNKNOWN and no catalog media bytes were accessed.
+- Full synthetic integration: **PASS**.
+- Synthetic direct-file downloader shim: PASS; no external network request.
+- FFprobe provenance and source clock-map artifacts: emitted.
+- Physical chunks: **5** for one 21-second synthetic video at a 5-second target.
+- Per-chunk JSON labels: emitted.
+- Chunk, label, and manifest local-backup trees: file counts and SHA-256 parity verified by rclone check.
+- Storage ledger: pre-run free bytes `157841350656`; post-run free bytes `157840109568`; configured cap `53687091200`; peak working bytes remains NOT_MEASURED.
+- Final batch ID: `OW2B-bd73afdaffcfdeae`.
+- Synthetic source bytes: `580959`; chunk bytes written: `586815`.
+- Backup disposition: `CHUNKS_LABELS_AND_MANIFESTS_VERIFIED` against a local rclone emulator, not Google Drive.
+- Raw CI artifact: ID `17306767903`; SHA-256 `<artifact digest recorded in Actions>`; 1,908,676 bytes.
+
+The complete run log records `INTEGRATION_TEST_PASS` and explicitly states that all media and authority data were synthetic and no network request was made.
+
+## 12. Final remaining-work report correction
+
+Inspection of the retained run-33 artifact found that the initial `work_remaining.json` is created before the backup phase and therefore still said backup verification was required, even though the final batch summary recorded successful local-emulator verification.
+
+An additive `work_remaining_final.json` is now emitted after chunk/label/manifest backup checks, with `drive_backup_status` and the remote batch reference updated. The integration harness now asserts that this final report records verified backup while keeping `frame_index=NOT_BUILT`. This change is committed at `4dfa445fc16b64e6c7ffa68d83aca3593c52cf0f` and `859de27dea80ff126f93d6a9a95f4f8417aeea9c`. The follow-up CI run remains pending.
