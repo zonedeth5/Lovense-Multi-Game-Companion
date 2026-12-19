@@ -420,8 +420,8 @@
       "seed": 0,
       "expected": {
         "disposition": "REJECT",
-        "stable_error_code": "ENVELOPE_SCHEMA_OR_DUPLICATE_KEY",
-        "semantic_outcome": "ENVELOPE_SCHEMA_OR_DUPLICATE_KEY"
+        "stable_error_code": null,
+        "semantic_outcome": "TWO_INDEPENDENT_SUBCASES"
       },
       "evidence_class": "DEFINITION",
       "execution_status": "NOT_RUN",
