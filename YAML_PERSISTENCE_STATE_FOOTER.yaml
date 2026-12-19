@@ -12861,7 +12861,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       process_improvement_ledger_blob: "3d6d9c3a93a65e05919601501909da5d795bb16a"
       architecture_overhead_audit_blob: "538e82c2e26f283b76c756c220e8491874d0fde0"
       read_receipt: "PASS_WITH_LIMITS"
-      issue_preflight: "PROCEED_WITH_LIMITS; offline JSON validator only"
+      issue_preflight: "PROCEED_WITH_LIMITS; offline UI-state controller and Windows Forms only"
     changed_artifacts:
       - "src/powershell/Ow2LovenseAuditReader.psm1"
       - "tests/powershell/Test-Ow2LovenseAuditReader.ps1"
@@ -12876,6 +12876,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - "modules/overwatch-2/ledgers/ISSUE_BLOCKER_POINTERS.md"
       - "docs/governance/SHARED_AGENT_KNOWLEDGE.md"
       - "docs/governance/ARCHITECTURE_OVERHEAD_AUDIT_LEDGER.md"
+      - "docs/governance/PROCESS_IMPROVEMENT_LEDGER.md"
       - "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
     process_improvement:
       tdd_red_green_reused: true
