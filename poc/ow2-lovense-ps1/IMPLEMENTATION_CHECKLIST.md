@@ -1,0 +1,33 @@
+# TASK-OW2-PS1-POC-001 — Implementation Checklist
+
+**Scope:** Offline/mock Windows PowerShell 5.1 Overwatch/Lovense desktop POC.  
+**Live status:** DISABLED; no live game, provider, network, bridge, device, or actuation.
+
+- [x] PS1-POC-001 Task registered in queue and pointer registry.
+- [x] PS1-POC-002 Successor branch created from current community-development.
+- [x] PS1-POC-003 Legacy combined audit script copied unchanged and preserved.
+- [x] PS1-POC-004 Design and implementation plan recorded.
+- [x] PS1-POC-005 Offline core tests authored first.
+- [x] PS1-POC-006 Windows PowerShell 5.1 RED observed on missing core module (Actions runs 50430576634 and 50430665210).
+- [x] PS1-POC-007 Pure offline core module authored.
+- [ ] PS1-POC-008 Windows PowerShell 5.1 GREEN test run and raw-log inspection.
+- [ ] PS1-POC-009 Expand synthetic fixture schema and malformed/duplicate/unknown cases.
+- [ ] PS1-POC-010 Build Windows Forms UI with manual profile selection and explicit preview button.
+- [ ] PS1-POC-011 Add one-click relative-path launcher.
+- [ ] PS1-POC-012 Static scan all runtime files for network/game/device/dispatch calls.
+- [ ] PS1-POC-013 Add user instructions and POC limitations.
+- [ ] PS1-POC-014 Exact fetchback, final recursive checklist audit, and handoff.
+
+## Evidence ledger
+
+| Item | Status | Evidence |
+|---|---|---|
+| Legacy script preservation | FETCHBACK_VERIFIED | blob e2e8de17729175f25626ed4c2b0908ccc8fd1b24 |
+| Design | FETCHBACK_VERIFIED | blob 659d35fd761bc8ddbe8323f01c025e8aef6adefb |
+| Plan | FETCHBACK_VERIFIED | blob 729a750874647ba9814e145d1f6b370b2fa6029b |
+| Test-first RED | VERIFIED | Actions 50430576634 and 50430665210; PowerShell 5.1 |
+| Core source | FETCHBACK_VERIFIED; TEST_PENDING | blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555 |
+| Expanded test file | FETCHBACK_VERIFIED; RUN_PENDING | blob 4441c5542569f5926b0365ea0be3774868e0250a |
+| Workflow | FETCHBACK_VERIFIED | blob d4a7143b8eea669acbac81461219a5141fb7d941 |
+| GUI | NOT_STARTED | NOT_RUN |
+| Live endpoint/device | NOT_AUTHORIZED / NOT_RUN | no access |
