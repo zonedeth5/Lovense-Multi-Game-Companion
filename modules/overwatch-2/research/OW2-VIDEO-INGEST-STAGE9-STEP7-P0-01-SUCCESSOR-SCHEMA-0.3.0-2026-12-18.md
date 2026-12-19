@@ -21,9 +21,9 @@ Neither original candidate was overwritten, deleted, merged in place, or promote
 
 | Artifact | Path | Status |
 |---|---|---|
-| Reconciled schema 0.3.0 | `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json` | DRAFT; JSON syntax readback only |
-| Metric registry v1.0.0 | `modules/overwatch-2/video-ingestion/OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json` | DRAFT; 25 named metrics |
-| Conformance packet 0.3.0 | `modules/overwatch-2/video-ingestion/OW2_P0_01_CONFORMANCE_VECTORS_0.3.0.json` | DRAFT; 36 original IDs preserved exactly once |
+| Reconciled schema 0.3.0 | `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json` | DRAFT; blob `7cd561692356e630d0e6c8ac2abfa0049124a735`; JSON parse PASS |
+| Metric registry v1.0.0 | `modules/overwatch-2/video-ingestion/OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json` | DRAFT; blob `36ace79207674f2161db775785b70068cc798e14`; 25 named metrics; JSON parse PASS |
+| Conformance packet 0.3.0 | `modules/overwatch-2/video-ingestion/OW2_P0_01_CONFORMANCE_VECTORS_0.3.0.json` | DRAFT; blob `f228eced3680887ca715f88234c5d8697ce1f9d2`; 36 original IDs preserved exactly once; JSON parse PASS |
 
 Version convention: semantic string `0.3.0` for the manifest schema; the Candidate B integer `2` is retained only in the preserved source candidate. Metric registry revision is `OW2-VIDEO-METRIC-REGISTRY-v1.0.0`.
 
@@ -78,8 +78,8 @@ The main/community comparison direction corrects the prior stale count: with mai
 
 ## 7. Verification and evidence boundary
 
-- Exact GitHub fetchback: required for all three successor artifacts.
-- JSON syntax parsing: checked through successful JSON parse of the in-memory design objects before write; this is not JSON Schema validation.
+- Exact GitHub fetchback: PASS for all three successor artifacts.
+- JSON syntax parsing: PASS on exact fetched-back contents; this is not JSON Schema validation.
 - JSON Schema engine: NOT_RUN.
 - Semantic validator: NOT_IMPLEMENTED / NOT_RUN.
 - 36 conformance vectors: NOT_EXECUTED.
