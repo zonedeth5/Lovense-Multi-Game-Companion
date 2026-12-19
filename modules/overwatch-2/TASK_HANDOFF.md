@@ -3182,3 +3182,12 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Architecture:** no runtime stage, worker, queue, service, decoder, storage system, media copy or pipeline hop added; measured overhead NOT_MEASURED.
 - **Acceptance:** Stage 9 Step 7 second review complete with remediation required. Schema 0.3.0 remains DRAFT / NOT_CANONICAL. OW2-VIDEO-INGEST-001.a–.h remain unchecked; parent task remains OPEN.
 - **Next bounded action:** prepare a versioned 0.3.1 remediation matrix/delta proposal for F01–F11; preserve 0.3.0 and P01 IDs, with no schema edits or validator implementation in that slice.
+
+ 
+### Superseding A9 cross-review reconciliation
+
+- The later A9 review is authoritative for the consolidated F01–F11 remediation set. Report: modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md; blob af9300b7c7b98794e805106f08540d8883579573. Formal definitions A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9.
+- The continuation report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7 includes Addendum A: registry dependency declarations exist at top level; four dependency symbols lack typed definitions; the earlier duplicate claim IDs 049/050 are superseded by the canonical A9 claim entries.
+- Canonical new claims this turn: OW2-KNOW-049 (format annotation, EXTERNAL + DERIVATION; OW2-SRC-102) and OW2-KNOW-050 (undefined derived-metric dependency symbols, OBSERVATION + DERIVATION). Exactly two claims; no additional claim IDs created.
+- Scoped checklist audit: 9 rows, 0 checked, 9 open, 0 duplicate IDs; PASS_WITH_OPEN_WORK. Wider global duplicate-ID finding remains FAIL_RETAINED.
+- **Next bounded objective:** prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11; preserve 0.3.0, Candidates A/B and P01-01..P01-36. No schema file changes, validator implementation, engine/vector execution or media access.
