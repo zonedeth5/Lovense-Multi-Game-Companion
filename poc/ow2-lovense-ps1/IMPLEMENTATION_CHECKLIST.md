@@ -12,7 +12,7 @@
 - [x] PS1-POC-007 Pure offline core module authored.
 - [x] PS1-POC-008 Windows PowerShell 5.1 GREEN test run and raw-log inspection (Actions 50430754847; 39 assertions).
 - [ ] PS1-POC-009 Expand synthetic fixture schema and malformed/duplicate/unknown cases.
-- [ ] PS1-POC-010 Build Windows Forms UI with manual profile selection and explicit preview button.
+- [x] PS1-POC-010 Build Windows Forms UI with manual profile selection and explicit preview button (UI-state and form interaction tests GREEN; 2026-12-19).
 - [ ] PS1-POC-011 Add one-click relative-path launcher.
 - [ ] PS1-POC-012 Static scan all runtime files for network/game/device/dispatch calls.
 - [ ] PS1-POC-013 Add user instructions and POC limitations.
@@ -48,7 +48,7 @@
 - [x] AUDIT-004 Add the feature test to the existing Windows PowerShell 5.1 workflow.
 - [x] AUDIT-005 GREEN observed on Actions run 50451750934: core 39 assertions + audit feature 17 assertions.
 - [x] AUDIT-006 Fetch back module, test, and workflow; record exact blob SHAs.
-- [ ] AUDIT-007 Add a consumer/UI integration point; remains offline-only until separately scoped and tested.
+- [x] AUDIT-007 Add the offline Windows Forms consumer; no transport or dispatch integration.
 
 
 ## Add-on feature — offline audit JSON reader/validator — 2026-12-19
@@ -60,3 +60,30 @@
 - [x] AUDIT-READER-005 GREEN observed on Actions run 50452905630: core 39 + exporter 17 + reader 21 assertions.
 - [x] AUDIT-READER-006 Fetch back module, tests, workflow; run bounded prohibited-API signature scan.
 - [ ] AUDIT-READER-007 Connect reader to a Windows Forms UI; UI remains unimplemented and untested.
+
+
+## Add-on feature — offline/manual Windows Forms UI — 2026-12-19
+
+- [x] UI-001 Write UI-state controller tests first; RED run 50469100002 failed for the expected missing state module.
+- [x] UI-002 Implement `src/powershell/Ow2LovenseUiState.psm1` (blob c0025d85b68874767dee7b5c829f7698d818b0c9); UI-state tests GREEN with 36 assertions.
+- [x] UI-003 Write actual Windows Forms interaction tests first; RED run 50469250819 failed for the expected missing form module.
+- [x] UI-004 Implement `src/powershell/Ow2LovenseUi.psm1` (blob 7fe29b8de7e685fc9866821ee04c12b0321e99e6); actual form controls and event handlers exercised in STA tests.
+- [x] UI-005 Keep profile and mock target unselected at startup; keep Add Event and Preview disabled until their prerequisites; keep preview output read-only and SIMULATION ONLY banner persistent.
+- [x] UI-006 Correct PowerShell event-handler closure capture using `.GetNewClosure()`; final CI run passed.
+- [x] UI-007 Add both UI test scripts to Windows PowerShell 5.1 workflow (blob 6ce242c9d67dcda0a2133613f43093f5aaef5eea).
+- [x] UI-008 GREEN: Actions run 50469463008 / job 155726946749; core 39 + exporter 17 + reader 21 + UI-state 36 + UI-form 25 = 138 assertions PASS.
+- [ ] UI-009 Add a one-click relative-path launcher; no elevation or persistent execution-policy change.
+- [ ] UI-010 Full-runtime static scan, user instructions, final recursive audit, and handoff.
+
+## Evidence ledger — UI slice
+
+| Item | Status | Evidence |
+|---|---|---|
+| UI-state controller | FETCHBACK_VERIFIED; GREEN | blob c0025d85b68874767dee7b5c829f7698d818b0c9 |
+| UI-state tests | FETCHBACK_VERIFIED; 36 assertions | blob f421204721da4a53316af64e0bc8c4b2b2ba8cae |
+| Windows Forms UI | FETCHBACK_VERIFIED; GREEN | blob 7fe29b8de7e685fc9866821ee04c12b0321e99e6 |
+| Windows Forms interaction tests | FETCHBACK_VERIFIED; 25 assertions | blob be484943e823f4653c45a7b2f507ab4dec429e68 |
+| Workflow | FETCHBACK_VERIFIED; 138 total assertions | blob 6ce242c9d67dcda0a2133613f43093f5aaef5eea; run 50469463008 |
+| Local Windows execution | NOT_RUN | No local computer session used |
+| Launcher / user instructions | NOT_STARTED | NOT_RUN |
+| Live game / provider / network / bridge / device | NOT_AUTHORIZED / NOT_RUN | no access or actuation |
