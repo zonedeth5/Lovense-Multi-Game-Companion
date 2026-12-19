@@ -11384,6 +11384,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       base_commit: "689c2b4b2cf0d7e0722931f7f4237d17de499bd0"
       branch_head: "b23804d3dd2cabce2ddf5d76bf47d70f0a4bd832"
       community_development_head_at_signout: "f83653ce59ce5f7ad38f53903c6236a37ca6d860"
+      community_development_head_before_footer_reconciliation: "80563efa99be379f25949f7b0a0c195942e51c51"
       local_turn: 2
       bounded_slice: "Pure offline session/profile/synthetic-event/mock-target/command-preview core; no UI yet"
       artifacts:
@@ -11395,6 +11396,15 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         workflow_blob: "d4a7143b8eea669acbac81461219a5141fb7d941"
         task_handoff_blob: "e14e963465268ed94eee7400ce880e5e3253f4ef"
         task_checklist_blob: "4d36d395285e9c359999977fa9bff5dbbcff96e8"
+        module_handoff_blob_current: "ad09fde3ab6d8f04b86c94b361892ab42dbcc1ab"
+        module_checklist_blob_current: "ef015dbbb43e83b5acb56e98811082aa3d9290e2"
+        sign_in_register_blob_current: "680c4ac5af61d9cc50874c39ffe1e47434593d76"
+      checklist_audit:
+        p0_parent_count: 1
+        p0_child_count: 12
+        unique_child_ids: 12
+        duplicate_child_ids: 0
+        status: "PASS_AFTER_APPEND_ONLY_HEADING_CORRECTION"
       test_first:
         red_runs: [50430576634, 50430665210]
         green_run: 50430754847
