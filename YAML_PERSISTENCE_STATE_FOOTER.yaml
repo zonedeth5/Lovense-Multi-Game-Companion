@@ -12024,9 +12024,11 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       project: "Lovense Multi-Game Companion — Overwatch 2 Video Research"
       task_id: "TASK-OW2-VIDEO-INGEST-001"
       pointer_id: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+      run_id: "NOT_CHECKED"
       run: 7
       global_cycle: 190
       module_cycle: 189
+      turn: "1"
       root_turn_counter: "1"
       manual_continuation_sequence: "2"
       stage: "9 of 9"
@@ -12039,6 +12041,19 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       sign_in_id: "SIGNIN-2026-12-18-OW2-VIDEO-UNIFIED-PROCESS-RUN7-CYCLE190-TURN2-001"
       sign_out_id: "SIGNOUT-2026-12-18-OW2-VIDEO-UNIFIED-PROCESS-RUN7-CYCLE190-TURN2-001"
       status: "UNIFIED_PROCESS_V0_1_RECORDED; FOOTER_SCHEMA_1_3_ADDITIVE; P0_01_CANDIDATES_PRESERVED; NO_BRANCH_MERGE; NO_MEDIA; NO_TESTS; NO_TRAINING; NO_LIVE_ACTIVITY"
+    governance:
+      constitution_read: "PASS"
+      atomic_read_map_read: "PASS"
+      shared_agent_knowledge_read: "PASS"
+      foundational_instructions_read: "PASS"
+      module_governance_read: "PASS"
+      module_instructions_read: "PASS"
+      task_queue_and_pointer_read: "PASS"
+      checklist_read: "PASS"
+      formal_definitions_read: "PASS"
+      catalog_read: "PASS"
+      prior_artifacts_preserved: "PASS"
+      global_checklist_duplicate_audit: "FAIL_RETAINED; 37 duplicate IDs in prior audit; not repaired"
     operating_sequence:
       - "ORIENT"
       - "DECOMPOSE"
