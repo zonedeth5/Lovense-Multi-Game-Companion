@@ -117,8 +117,13 @@ function Get-CatalogRows([string]$Path) {
     return @($rows.ToArray())
 }
 function Get-SourceProbe([string]$Ffprobe,[string]$Path) {
-    $raw=& $Ffprobe @("-v","error","-select_streams","v:0","-show_streams","-show_format","-of","json",$Path) 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "ffprobe failed: $($raw -join ' ')" }
+    $priorErrorActionPreference=$ErrorActionPreference
+    try {
+        $ErrorActionPreference="Continue"
+        $raw=& $Ffprobe @("-v","error","-select_streams","v:0","-show_streams","-show_format","-of","json",$Path) 2>&1
+        $probeExitCode=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$priorErrorActionPreference }
+    if ($probeExitCode -ne 0) { throw "ffprobe failed (exit $probeExitCode): $($raw -join ' ')" }
     $j=($raw -join [Environment]::NewLine) | ConvertFrom-Json
     if (-not $j.streams -or $null -eq $j.streams[0].start_pts -or $null -eq $j.streams[0].duration_ts) { throw "Missing video stream/start_pts/duration_ts; refusing to invent clock data." }
     $tb=([string]$j.streams[0].time_base).Split("/")
@@ -140,8 +145,15 @@ function New-VirtualChunkPlan([long]$StartPts,[long]$EndPts,[long]$Num,[long]$De
     return @($out.ToArray())
 }
 function Invoke-External([string]$Exe,[string[]]$Args,[string]$Purpose) {
-    $o=& $Exe @Args 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "$Purpose failed (exit $LASTEXITCODE): $($o -join ' ')" }
+    $priorErrorActionPreference=$ErrorActionPreference
+    try {
+        # PowerShell 5.1 can promote native stderr records to terminating errors
+        # under Stop, even when the native executable exits successfully.
+        $ErrorActionPreference="Continue"
+        $o=& $Exe @Args 2>&1
+        $nativeExitCode=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$priorErrorActionPreference }
+    if ($nativeExitCode -ne 0) { throw "$Purpose failed (exit $nativeExitCode): $($o -join ' ')" }
     return @($o)
 }
 function Write-JsonAtomic($Object,[string]$Path) {
