@@ -5,6 +5,10 @@ param(
     [switch]$KeepArtifacts
 )
 $ErrorActionPreference = "Stop"
+# Run the target script in a separate Windows PowerShell process so native/script
+# exit codes are observed reliably and the integration test exercises PS 5.1.
+$WindowsPowerShell = Join-Path $env:WINDIR "System32\WindowsPowerShell\v1.0\powershell.exe"
+if (-not (Test-Path -LiteralPath $WindowsPowerShell -PathType Leaf)) { throw "Windows PowerShell 5.1 executable not found: $WindowsPowerShell" }
 
 function Assert-IT([bool]$Condition,[string]$Message) {
     if (-not $Condition) { throw "INTEGRATION_TEST_FAIL: $Message" }
@@ -110,13 +114,15 @@ $manifest = [ordered]@{
 [IO.File]::WriteAllText($manifestPath,(ConvertTo-Json -InputObject $manifest -Depth 20),(New-Object System.Text.UTF8Encoding($false)))
 
 # First run the pipeline's existing unit/self-test suite.
-$selfOutput = & $PipelineScript -SelfTest 2>&1
-if ($LASTEXITCODE -ne 0) { throw "Pipeline -SelfTest failed: $($selfOutput -join ' ')" }
+$selfOutput = & $WindowsPowerShell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $PipelineScript -SelfTest 2>&1
+$selfExitCode = $LASTEXITCODE
+if ($selfExitCode -ne 0) { throw "Pipeline -SelfTest failed (exit $selfExitCode): $($selfOutput -join ' ')" }
 Assert-IT (($selfOutput -join " ") -match "PASS: \d+ synthetic assertions") "pipeline built-in synthetic self-tests"
 
 # Run downloader -> probe -> physical chunker -> manifests -> local Drive-backup emulator.
-$runOutput = & $PipelineScript -InputManifest $manifestPath -OutputRoot (Join-Path $testRoot "pipeline-output") -ChunkSeconds 5 -Materialize -DriveRemotePath (":local:" + $backupRoot) 2>&1
-if ($LASTEXITCODE -ne 0) { throw "Integrated pipeline execution failed: $($runOutput -join ' ')" }
+$runOutput = & $WindowsPowerShell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $PipelineScript -InputManifest $manifestPath -OutputRoot (Join-Path $testRoot "pipeline-output") -ChunkSeconds 5 -Materialize -DriveRemotePath (":local:" + $backupRoot) 2>&1
+$runExitCode = $LASTEXITCODE
+if ($runExitCode -ne 0) { throw "Integrated pipeline execution failed (exit $runExitCode): $($runOutput -join ' ')" }
 Assert-IT (($runOutput -join " ") -match "COMPLETE:") "integrated downloader/chunker pipeline completed"
 
 $pipelineRoot = Join-Path $testRoot "pipeline-output"
@@ -133,6 +139,12 @@ Assert-IT (@(Get-ChildItem -LiteralPath (Join-Path $batch "chunks") -Recurse -Fi
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "probe_records.jsonl")) "ffprobe provenance record emitted"
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "clock_maps.jsonl")) "source clock map emitted"
 Assert-IT (Test-Path -LiteralPath (Join-Path $batch "chunk_candidates.jsonl")) "5/10/20/40/80 virtual duration candidates emitted"
+$labelFiles = @(Get-ChildItem -LiteralPath (Join-Path $batch "labels") -Filter "*.json" -File)
+Assert-IT ($labelFiles.Count -eq $summary.chunks_created) "one provenance/label JSON record emitted per physical chunk"
+foreach ($labelFile in $labelFiles) {
+    $labelRecord = Get-Content -LiteralPath $labelFile.FullName -Raw | ConvertFrom-Json
+    Assert-IT ($labelRecord.source_id -eq "OW2-IT-SYNTHETIC-001" -and $labelRecord.source_clock.boundary_alignment -eq "KEYFRAME_ALIGNED_APPROXIMATE") "label record carries source identity and honest boundary status"
+}
 Assert-IT ($summary.drive_backup_status -eq "CHUNKS_LABELS_AND_MANIFESTS_VERIFIED") "chunk, label, and manifest backup verified by rclone check"
 
 $remoteBatch = Join-Path $backupRoot ([string]$batchManifest.batch_id)
