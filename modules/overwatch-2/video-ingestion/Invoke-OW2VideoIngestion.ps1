@@ -144,13 +144,13 @@ function New-VirtualChunkPlan([long]$StartPts,[long]$EndPts,[long]$Num,[long]$De
     }
     return @($out.ToArray())
 }
-function Invoke-External([string]$Exe,[string[]]$Args,[string]$Purpose) {
+function Invoke-External([string]$Exe,[string[]]$Arguments,[string]$Purpose) {
     $priorErrorActionPreference=$ErrorActionPreference
     try {
         # PowerShell 5.1 can promote native stderr records to terminating errors
         # under Stop, even when the native executable exits successfully.
         $ErrorActionPreference="Continue"
-        $o=& $Exe @Args 2>&1
+        $o=& $Exe @Arguments 2>&1
         $nativeExitCode=$LASTEXITCODE
     } finally { $ErrorActionPreference=$priorErrorActionPreference }
     if ($nativeExitCode -ne 0) { throw "$Purpose failed (exit $nativeExitCode): $($o -join ' ')" }
@@ -311,7 +311,7 @@ if ($Materialize) {
         $csv=Join-Path $oneDir "segments.csv"; $sourceExtension=[IO.Path]::GetExtension($media)
         if ([string]::IsNullOrWhiteSpace($sourceExtension)) { throw "Source extension is required for container-preserving segmentation." }
         $pattern=Join-Path $oneDir ("chunk_%06d"+$sourceExtension)
-        Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0",$pattern) "FFmpeg segmentation" | Out-Null
+        Invoke-External $ffmpeg @("-hide_banner","-loglevel","error","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0",$pattern) "FFmpeg segmentation" | Out-Null
         if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "FFmpeg segment list missing: $id" }
         # FFmpeg segment CSV column order is: filename,start_time,end_time (not start,end,filename).
         $rows=@([IO.File]::ReadAllLines($csv) | Where-Object {-not [string]::IsNullOrWhiteSpace($_)} | ConvertFrom-Csv -Header @("file_name","start_seconds","end_seconds"))
