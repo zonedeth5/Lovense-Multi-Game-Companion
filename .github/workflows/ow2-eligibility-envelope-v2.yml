@@ -1,4 +1,4 @@
-name: OW2 eligibility envelope v2 contract tests
+name: OW2 Eligibility Oracle Targeted Tests
 
 on:
   push:
@@ -10,13 +10,15 @@ on:
     paths:
       - "modules/overwatch-2/research/eligibility-oracle/**"
       - ".github/workflows/ow2-eligibility-envelope-v2.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  synthetic-eligibility-compatibility:
+  targeted-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout triggering commit
         uses: actions/checkout@v4
@@ -24,12 +26,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run v1 primitive and typed-envelope compatibility tests
+      - name: Run v1 compatibility and v2 contract tests
         working-directory: modules/overwatch-2/research/eligibility-oracle
-        run: python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope
-      - name: Run v2 synthetic contract tests
-        working-directory: modules/overwatch-2/research/eligibility-oracle
-        run: python -S -m unittest -v test_eligibility_envelope_v2
+        run: python -S -m unittest -v test_eligibility_oracle test_eligibility_envelope test_eligibility_envelope_v2
       - name: Compile v1 and v2 sources and tests
         working-directory: modules/overwatch-2/research/eligibility-oracle
         run: python -S -m py_compile eligibility_oracle.py test_eligibility_oracle.py eligibility_envelope.py test_eligibility_envelope.py eligibility_envelope_v2.py test_eligibility_envelope_v2.py
