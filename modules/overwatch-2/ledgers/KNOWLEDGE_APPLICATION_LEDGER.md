@@ -1304,3 +1304,28 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Disposition:** The earlier entries titled “Signed-int64 schema limits must use exact decimal bounds” and “A metric registry requires semantic binding beyond a name allowlist” are superseded as claim records and retained only as static findings in report F-01/F-02. The canonical OW2-KNOW-049/050 entries from A9 control the IDs.
 - **Quota:** Two claims total for the turn, OW2-KNOW-049 and OW2-KNOW-050. No OW2-KNOW-051/052 created. The signed-int64, publication-state, duplicate-key parser, and other findings remain review findings, not separately counted claims.
 - **Source of reconciliation:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573; corrected continuation report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
+
+
+## OW2-KNOW-051 — YouTube audiovisual acquisition requires a separate authority route
+
+- **Classification:** EXTERNAL + DERIVATION.
+- **Statement:** A public YouTube reference or API metadata lookup does not grant a video-ingestion pipeline permission to download/store the audiovisual media. YouTube API Services Developer Policies prohibit API clients from downloading/importing/backing up/caching/storing YouTube audiovisual content without YouTube prior written approval and prohibit scraping/non-API retrieval of API data/content. The Data Portability schema separately documents export of the authenticated account owner's uploaded video media; it is not an authorization route for other creators' uploads.
+- **Provenance:** OW2-SRC-103 (official YouTube API Services Developer Policies, Sections E.1/E.6/I.14); OW2-SRC-106 (official YouTube Data Portability YouTube schema); candidate script modules/overwatch-2/video-ingestion/Invoke-OW2VideoIngestion.ps1, blob b92fa2f31253b52b6f9343b95652669ee4c74890.
+- **Assumptions:** The policy is applied conservatively to the proposed API-client/video-ingestion workflow. A source-specific creator agreement, YouTube written approval, or the account owner's official portability export may establish a different authorized path; each must be reviewed independently.
+- **Uncertainty/limits:** This is a reading of platform developer policy, not legal advice or a determination of copyright ownership. No source-specific permission evidence has been supplied for the 112 catalog entries.
+- **Alternative explanation:** A creator may separately provide an authorized downloadable original file or documented license, or the user may export their own uploaded videos using an official account portability route.
+- **Falsifier/review trigger:** Source-specific written permission/YouTube approval and an applicable documented acquisition route are produced and reviewed, or the official policy changes.
+- **Project consequence:** Keep all catalog references metadata-only; deny YouTube/youtu.be/googlevideo direct media URLs; permit only a locally supplied owner export or an owner-supplied direct file URL with a hashed authority evidence artifact, named reviewer, purpose and retention reference. The script records user attestation and does not independently authenticate legal authority.
+- **Verification:** OFFICIAL_POLICY_REVIEWED; CANDIDATE_GATE_SYNTHETICALLY_TESTED; RIGHTS_FOR_CATALOG_UNKNOWN; NO_MEDIA_ACQUIRED.
+
+## OW2-KNOW-052 — FFmpeg stream-copy segment boundaries are keyframe-dependent
+
+- **Classification:** EXTERNAL + DERIVATION.
+- **Statement:** FFmpeg's segment_time is a target, and segmentation may be inaccurate unless the reference stream has keyframes at the requested boundaries; stream-copy segmentation follows available keyframe/GOP boundaries. Therefore a nominal 5/10/20/40/80-second target is not proof of exact fixed-duration or frame-exact chunks.
+- **Provenance:** OW2-SRC-104 (official FFmpeg Formats Documentation, segment muxer); OW2-SRC-105 (PyAV stream time_base and frame PTS definitions); candidate script blob b92fa2f31253b52b6f9343b95652669ee4c74890.
+- **Assumptions:** The candidate uses FFmpeg segment muxer with codec stream copy, a single target duration per physical pass, and timestamp preservation requested via reset_timestamps=0.
+- **Uncertainty/limits:** No media file has been segmented. The script's current mapping checks chunk stream time_base and start PTS against FFmpeg's CSV segment start within 1.5 source ticks; it explicitly does not independently verify the chunk end boundary or build a frame index.
+- **Alternative explanation:** Re-encoding with forced keyframes or frame-index-based extraction could produce different boundary precision at higher compute/storage cost and may alter the source encoding.
+- **Falsifier/review trigger:** A synthetic and then authorized-media conformance run shows exact frame/PTS boundaries across supported containers, including independent first/last-frame and source-to-chunk clock reconciliation.
+- **Project consequence:** Treat physical chunk edges as KEYFRAME_ALIGNED_APPROXIMATE; keep exact rational PTS ownership plans separate; preserve source time_base and frame PTS; use PyAV as an independent timestamp reference and Decord only after a separate reader benchmark.
+- **Verification:** OFFICIAL_DOC_REVIEWED; MATHEMATICAL/ARCHITECTURAL_DERIVATION; SCRIPT_SELFTEST_DOES_NOT_EXERCISE_PHYSICAL_SEGMENTATION; NO_MEDIA_RUN.
