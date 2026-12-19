@@ -741,3 +741,19 @@ P01-01 and P01-02 now specify independent expected frame count, presentation PTS
 - No media bytes, playback, annotation, training, benchmark, compile, CI, production or live activity.
 - Evidence: STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION.
 - **Falsifier/review trigger:** Any Draft 2020-12 engine rejection, missing/duplicate P01 identifier, schema/registry disagreement, unrepresented Step 4 invariant, or disagreement between independent validators requires another versioned amendment.
+
+
+## 18. Additive amendment A9 — Stage 9 Step 7 second adversarial review of schema 0.3.0 — 2026-12-19
+
+**Scope:** Static review of the reconciled P0-01 schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors. No schema, registry or vector artifact was changed or promoted.
+
+### Review status
+
+- **Schema dialect:** Draft 2020-12 declared; 11 closed record branches. `prefixItems` and `unevaluatedProperties` are appropriate Draft 2020-12 constructs. Engine/metaschema validation NOT_RUN.
+- **Cross-artifact integrity:** 25 metric names and unavailable reasons match exactly; metric-registry revision matches; all 36 P01 IDs are unique; P01-26a/b are distinct subcases; P01-01/P01-02 have independent oracle specifications.
+- **Findings:** F01 default `format` is annotation, not guaranteed assertion; F02 signed-int64 numeric bounds are outside exact int64 limits; F03 four derived-metric dependency symbols lack typed definitions; F04 authority status and allowed operations are not coupled; F05 uncertainty kinds are incomplete; F06 frame quarantine reason can contradict PTS state; F07 frame-row schema resource ID is not declared by the reviewed resource; F08 TimestampMapRevision can omit its decoded media-object reference; F09 publication state is not coupled to marker/durability fields; F10 semantic-validator rules need explicit contracts and stable codes; F11 MISSING/UNDEFINED annotation evidence minima require semantic clarification.
+- **Report:** `research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`; report blob `af9300b7c7b98794e805106f08540d8883579573`.
+- **Disposition:** DRAFT_0.3.0_REMEDIATION_REQUIRED; NOT_CANONICAL; JSON_SCHEMA_ENGINE_NOT_RUN; SEMANTIC_VALIDATOR_NOT_IMPLEMENTED; VECTORS_NOT_EXECUTED. P0-01 is not closed.
+- **Claims:** OW2-KNOW-049 (EXTERNAL + DERIVATION) and OW2-KNOW-050 (OBSERVATION + DERIVATION); both unpromoted. Proposed adaptations ADAPT-OW2-048/049.
+- **Safety:** OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, production or live operation.
+- **Falsifier/review trigger:** A pinned Draft 2020-12 engine/metaschema run, exact semantic validator, executable vectors, or a new versioned schema that resolves the listed findings requires a fresh exact-revision review.
