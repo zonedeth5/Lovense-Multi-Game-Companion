@@ -102,6 +102,7 @@ function Invoke-External([string]$Exe,[string[]]$Args,[string]$Purpose) {
     return @($o)
 }
 function Write-JsonAtomic($Object,[string]$Path) {
+    if (Test-Path -LiteralPath $Path) { throw "Refusing to overwrite existing artifact: $Path" }
     $tmp=$Path+".tmp-"+[Guid]::NewGuid().ToString("N")
     [IO.File]::WriteAllText($tmp,(ConvertTo-Json -InputObject $Object -Depth 60),(New-Object System.Text.UTF8Encoding($false)))
     Move-Item -LiteralPath $tmp -Destination $Path
@@ -135,7 +136,7 @@ if ($CatalogPath) {
     $rows=Get-CatalogRows $CatalogPath
     $out=[IO.Path]::GetFullPath($OutputRoot)
     if (-not (Test-Path -LiteralPath $out)) { New-Item -ItemType Directory -Path $out -Force | Out-Null }
-    $target=Join-Path $out "acquisition_intake_template.json"
+    $target=Join-Path $out ("acquisition_intake_template_"+[DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ")+".json")
     Write-JsonAtomic ([ordered]@{manifest_version=$script:Version;canonical_status="NONCANONICAL_CANDIDATE";rights_state="UNKNOWN_DEFERRED";generated_at_utc=[DateTime]::UtcNow.ToString("o");source_count=$rows.Count;sources=$rows}) $target
     Write-Output ("Catalog rows: {0}; reference-only template: {1}" -f $rows.Count,$target)
     Write-Output "No media bytes accessed. Every catalog item remains blocked until source-specific authority evidence is supplied."
@@ -232,10 +233,10 @@ if ($Materialize) {
             $label=[ordered]@{
                 label_record_version="0.1.0-candidate";source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;chunk_file=[IO.Path]::GetFileName($clip)
                 source_metadata=[ordered]@{
-                    game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;upload_year=if($s.upload_date -and ([DateTime]::TryParse([string]$s.upload_date,[ref]([DateTime]$null)))){([DateTime]$s.upload_date).Year}else{"UNKNOWN"};patch=if($s.patch){$s.patch}else{"UNKNOWN"}
+                    game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;upload_year=if([string]$s.upload_date -match "^(?<year>\d{4})-\d{2}-\d{2}"){[int]$Matches.year}else{"UNKNOWN"};patch=if($s.patch){$s.patch}else{"UNKNOWN"}
                     map=if($s.map){$s.map}else{"UNKNOWN"};mode=if($s.mode){$s.mode}else{"UNKNOWN"};rank=if($s.rank){$s.rank}else{"UNKNOWN"}
                     composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
-                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role -eq "SUPPORT") -and ([string]$s.hero -in @("MOIRA","KIRIKO")) ){"SUPPORT_MOIRA_KIRIKO"}elseif([string]$s.role -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if($s.upload_date -and ([DateTime]$s.upload_date).Year -eq 2026){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif($s.upload_date){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
+                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role -eq "SUPPORT") -and ([string]$s.hero -in @("MOIRA","KIRIKO")) ){"SUPPORT_MOIRA_KIRIKO"}elseif([string]$s.role -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if([string]$s.upload_date -match "^2026-\d{2}-\d{2}"){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif([string]$s.upload_date -match "^\d{4}-\d{2}-\d{2}"){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
                 }
                 source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_AND_SEGMENT_START_MATCH"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
                 event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
@@ -279,9 +280,9 @@ if ($Materialize) {
     $manifestRemote=$remote+"/manifests"
     Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive manifest backup" | Out-Null
     Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive manifest verification" | Out-Null
-    $summary.drive_backup_status="CHUNKS_LABELS_AND_MANIFESTS_VERIFIED"
-    Write-JsonAtomic $summary (Join-Path $batch "batch_summary.json")
-    Copy-Item -LiteralPath (Join-Path $batch "batch_summary.json") -Destination $manifestDir -Force
+    $summary.drive_backup_status="CHUNKS_AND_LABELS_VERIFIED; MANIFESTS_CHECKED_AFTER_UPLOAD"
+    Write-JsonAtomic $summary (Join-Path $batch "batch_summary_final.json")
+    Copy-Item -LiteralPath (Join-Path $batch "batch_summary_final.json") -Destination $manifestDir
     Invoke-External $rclone @("copy",$manifestDir,$manifestRemote,"--checksum","--transfers=1") "Google Drive final summary backup" | Out-Null
     Invoke-External $rclone @("check",$manifestDir,$manifestRemote,"--one-way") "Google Drive final summary verification" | Out-Null
     Write-Output ("COMPLETE: {0}; sources={1}; blocked={2}; chunks={3}; semantic labels pending={4}; Drive={5}" -f $batchId,$summary.sources_processed,$summary.sources_blocked,$summary.chunks_created,$summary.semantic_labels_pending,$remote)
