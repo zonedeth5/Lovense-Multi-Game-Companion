@@ -1,0 +1,52 @@
+# TASK-OW2-PS1-POC-001 — Task Handoff
+
+**Branch:** integration/ow2-lovense-ps1-successor  
+**Base:** community-development at 689c2b4b2cf0d7e0722931f7f4237d17de499bd0  
+**Status:** IMPLEMENTATION_IN_PROGRESS; offline core authored; Windows PowerShell 5.1 GREEN verification pending  
+**Scope:** Standalone Windows PowerShell 5.1 offline/mock Overwatch/Lovense POC only.
+
+## Current state
+
+- Task registered in the shared queue and pointer registry on community-development.
+- The stale `integration/lovense-combined-powershell-audit` branch was preserved. Its audit script was copied unchanged to `tools/powershell/Invoke-LovenseCombinedAudit.ps1` (source blob e2e8de17729175f25626ed4c2b0908ccc8fd1b24; successor blob e2e8de17729175f25626ed4c2b0908ccc8fd1b24).
+- Design: `docs/superpowers/specs/2026-12-18-ow2-lovense-ps1-poc-design.md`.
+- Plan: `docs/superpowers/plans/2026-12-18-ow2-lovense-ps1-poc-plan.md`.
+- Tests: `tests/powershell/Test-Ow2LovenseCore.ps1`.
+- Workflow: `.github/workflows/ow2-lovense-ps1-poc.yml`; shell is explicitly Windows PowerShell 5.1 on windows-latest.
+- Core: `src/powershell/Ow2LovenseCore.psm1`; pure session/profile/synthetic-event/mock-target/preview functions only.
+- Core does not include a network client, bridge adapter, game process access, device discovery, or dispatch function.
+
+## Test-first evidence
+
+- RED run 50430576634, commit cbfeb2469e9652e708635611ebe9d2e33b9aecae: Windows PowerShell 5.1.0.26100.34029; failed as expected because the core module was absent.
+- Test correction commit 0c213cc35daa835a4ac86afbafbe17ebca17737a.
+- RED run 50430665210, commit 0c213cc35daa835a4ac86afbafbe17ebca17737a: failed with the same expected missing-core message.
+- Core implementation commit d069a9f8ac06e22fd8adc9434b8f22fc95c0ed8d.
+- Expanded test commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9.
+- GREEN verification: PENDING. Run 50430722786 was observed IN_PROGRESS against core commit d069a9f8ac06e22fd8adc9434b8f22fc95c0ed8d. Do not claim GREEN until completed logs are inspected. A separate run for the expanded test commit may also be pending.
+
+## Two bounded repository observations
+
+**PS1-CLAIM-001 — Legacy branch is an audit harness, not a desktop app.**
+- Evidence: STATIC_REPOSITORY_REVIEW; source branch integration/lovense-combined-powershell-audit, script blob e2e8de17729175f25626ed4c2b0908ccc8fd1b24.
+- Statement: the preserved script performs synthetic GetToys parsing and lifecycle assertions; its lifecycle checks mutate a local model and do not exercise a production lifecycle implementation.
+- Limitation: no script execution or physical-device behavior is established.
+- Falsifier: a pinned implementation and executable tests that establish real lifecycle semantics.
+
+**PS1-CLAIM-002 — Successor core has a strict mock-only boundary.**
+- Evidence: STATIC_REPOSITORY_REVIEW; core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; tests blob 4441c5542569f5926b0365ea0be3774868e0250a.
+- Statement: the current core exposes only session/profile/event/mock-target/preview functions and has no transport or dispatch function; previews are marked SIMULATION, PreviewOnly=true, Dispatch=false, Transport=NONE.
+- Limitation: static review plus pending Windows GREEN run; not a proof of UI behavior or production safety.
+- Falsifier: a new code path that can reach network, bridge, device, or dispatch APIs, or a passing test contradicting these invariants.
+
+## Safety and limits
+
+- All events and toy IDs are synthetic.
+- No game/provider/network/bridge/device interaction, no HTTP/HTTPS, no process inspection, no actuation.
+- Preview defaults: intensity 3, duration 2 seconds; intensity 1–5, duration 2–3 seconds; explicit mock target required.
+- Production bridge integration remains dependent on TASK-CORE-002 and separate Lovense endpoint/authorization gates.
+- No merge or PR created. The old integration branch remains untouched.
+
+## Next bounded action
+
+Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core/test revisions, fix only observed failures, and fetch back the exact test/core/workflow blobs. Do not start the GUI until the core tests are GREEN.
