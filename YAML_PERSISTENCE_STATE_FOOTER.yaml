@@ -12763,12 +12763,12 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
     run: 7
     global_cycle: 190
     module_cycle: 189
-    manual_continuation_turn: "2"
-    stage: "Stage 8 — architecture adaptation; one bounded offline audit-reader feature slice"
+    manual_continuation_turn: "3"
+    stage: "Stage 8 — architecture adaptation; one bounded offline/manual Windows Forms UI slice"
     status: "FEATURE_SLICE_COMPLETE; PARENT_POC_IN_PROGRESS; LIVE_DISABLED"
     branch: "integration/ow2-lovense-ps1-successor"
-    branch_head_before_footer: "afb91653730982dd49dd423a69dd807b2e5e7f15"
-    current_step: "Added separate in-memory JSON audit reader/validator; exact RED/GREEN CI evidence recorded; handoff/checklist/queue/process memory/architecture audit updated."
+    branch_head_before_footer: "cf80141a258554ec930625952845b8ab5aca3e71"
+    current_step: "Added offline UI-state controller and manual Windows Forms shell; UI-state and actual form-event tests passed on Windows PowerShell 5.1; handoff/checklist/queue/blocker pointer/process memory/architecture audit/sign-in register updated."
     feature:
       module: "src/powershell/Ow2LovenseAuditReader.psm1"
       module_blob: "35d8e9ea42898280e61c33317b9a92aac4b49948"
@@ -12778,6 +12778,15 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       workflow_blob: "2243f381f50a3861440df50be1a7950e7b8fe608"
       behavior: "Parse schema 1.0.0 SIMULATION JSON and validate session/event/toy/target/preview/dispatch invariants before returning the record."
       capabilities: "IN_MEMORY_JSON_ONLY; NO_FILESYSTEM; NO_NETWORK; NO_GAME; NO_BRIDGE; NO_DEVICE; NO_DISPATCH"
+      ui_state_controller: "src/powershell/Ow2LovenseUiState.psm1"
+      ui_state_controller_blob: "c0025d85b68874767dee7b5c829f7698d818b0c9"
+      ui_state_test: "tests/powershell/Test-Ow2LovenseUiState.ps1"
+      ui_state_test_blob: "f421204721da4a53316af64e0bc8c4b2b2ba8cae"
+      windows_forms_ui: "src/powershell/Ow2LovenseUi.psm1"
+      windows_forms_ui_blob: "7fe29b8de7e685fc9866821ee04c12b0321e99e6"
+      windows_forms_test: "tests/powershell/Test-Ow2LovenseUi.ps1"
+      windows_forms_test_blob: "be484943e823f4653c45a7b2f507ab4dec429e68"
+      ui_behavior: "Manual OVERWATCH_2 profile; synthetic event list; explicit mock target; persistent SIMULATION ONLY label; read-only preview output; only Preview button creates a simulation preview; no dispatch or transport."
     verification:
       tdd_red:
         actions_run: "50452835481"
@@ -12793,9 +12802,29 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
         reader_assertions: 21
         total_assertions: 77
         result: "PASS"
-      static_signature_scan: "ZERO_MATCHES_FOR_SELECTED_NETWORK_PROCESS_FILESYSTEM_WRITE_ADAPTER_AND_DISPATCH_API_PATTERNS_IN_BOTH_AUDIT_MODULES; BOUNDED_TEXT_SCAN_ONLY"
+      ui_tdd_red:
+        actions_run: "50469100002"
+        job: "155725813532"
+        result: "EXPECTED_FAILURE_UI_STATE_MODULE_ABSENT"
+      ui_form_tdd_red:
+        actions_run: "50469250819"
+        job: "155726270394"
+        result: "EXPECTED_FAILURE_WINDOWS_FORMS_MODULE_ABSENT"
+      ui_tdd_green:
+        actions_run: "50469463008"
+        job: "155726946749"
+        tested_commit: "1a8db7e96257e460c64b400f0dad15aabaad53d3"
+        runtime: "Windows PowerShell 5.1.0.26100.34029; Windows Server 2025"
+        core_assertions: 39
+        exporter_assertions: 17
+        reader_assertions: 21
+        ui_state_assertions: 36
+        ui_form_assertions: 25
+        total_assertions: 138
+        result: "PASS"
+      static_signature_scan: "ZERO_MATCHES_ACROSS_25_SELECTED_NETWORK_PROCESS_FILESYSTEM_WRITE_BRIDGE_AND_DISPATCH_SIGNATURES_IN_BOTH_NEW_UI_MODULES; BOUNDED_TEXT_SCAN_ONLY"
       local_execution: "NOT_RUN"
-      gui: "NOT_IMPLEMENTED"
+      gui: "IMPLEMENTED; HOSTED_STA_CI_TESTED; LOCAL_VISUAL_REVIEW_NOT_RUN"
       live_game: "NOT_RUN"
       network_bridge_device_actuation: "NOT_RUN"
     claims:
@@ -12808,18 +12837,38 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - id: "GK-019"
         class: "OBSERVATION"
         status: "APPENDED_TO_SHARED_AGENT_KNOWLEDGE"
+      - id: "PS1-CLAIM-007"
+        class: "OBSERVATION"
+        status: "VERIFIED_FOR_36_SYNTHETIC_ASSERTIONS"
+      - id: "PS1-CLAIM-008"
+        class: "OBSERVATION"
+        status: "VERIFIED_FOR_25_SYNTHETIC_UI_ASSERTIONS"
+      - id: "GK-020"
+        class: "OBSERVATION"
+        status: "APPENDED_TO_SHARED_AGENT_KNOWLEDGE"
     governance:
       constitution: "v1.3; blob 30997c74d967e44928452b6bff6d5010cd786617"
       atomic_read_map: "blob 8280562c112a334d11b6c8851144dc39125581b1"
-      shared_agent_knowledge: "blob 4d617ca833cebda4afa9efe30448bfa8067ad7e0"
+      shared_agent_knowledge: "blob 9f5ffdae6dcee382adf2d4b9181ac7a3dda449ff"
       module_governance: "v1.2; blob 3984cc159aaea8a3ab611ddd9430af71b95c8cf2"
-      sign_in: "SIGNIN-2026-12-19-OW2-PS1-ADDON-CONTINUATION-001"
-      sign_out: "SIGNOUT-2026-12-19-OW2-PS1-ADDON-CONTINUATION-001"
+      sign_in: "SIGNIN-2026-12-19-OW2-PS1-UI-TESTS-001"
+      sign_out: "SIGNOUT-2026-12-19-OW2-PS1-UI-TESTS-001"
+      sign_in_register_blob: "ecbabd965f72d01f2d855161220148a65bafd0ed"
+      task_handoff_blob: "6de3b91c2cc2ca6fc2aff78b62989ca0375a70db"
+      implementation_checklist_blob: "9ef7ea33c3241f830613c54bfa548ea5ebbc6445"
+      task_queue_blob: "3664edab22898c374e2ae2e43bcfff8114550ee4"
+      issue_pointer_blob: "520e7a452273eb684a9e806fe90c8b79b0fd4e01"
+      process_improvement_ledger_blob: "3d6d9c3a93a65e05919601501909da5d795bb16a"
+      architecture_overhead_audit_blob: "538e82c2e26f283b76c756c220e8491874d0fde0"
       read_receipt: "PASS_WITH_LIMITS"
       issue_preflight: "PROCEED_WITH_LIMITS; offline JSON validator only"
     changed_artifacts:
       - "src/powershell/Ow2LovenseAuditReader.psm1"
       - "tests/powershell/Test-Ow2LovenseAuditReader.ps1"
+      - "src/powershell/Ow2LovenseUiState.psm1"
+      - "tests/powershell/Test-Ow2LovenseUiState.ps1"
+      - "src/powershell/Ow2LovenseUi.psm1"
+      - "tests/powershell/Test-Ow2LovenseUi.ps1"
       - ".github/workflows/ow2-lovense-ps1-poc.yml"
       - "poc/ow2-lovense-ps1/TASK_HANDOFF.md"
       - "poc/ow2-lovense-ps1/IMPLEMENTATION_CHECKLIST.md"
@@ -12830,11 +12879,11 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       - "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
     process_improvement:
       tdd_red_green_reused: true
-      modular_extension_pattern: "Core session -> exporter -> reader; independent test scripts in shared Windows PowerShell 5.1 CI"
+      modular_extension_pattern: "Core session -> exporter -> reader -> UI-state controller -> thin Windows Forms shell; five independent test scripts in shared Windows PowerShell 5.1 CI"
       measured_efficiency_gain: "NOT_MEASURED"
       architecture_runtime_overhead: "NOT_MEASURED"
     blockers:
-      - "Parent POC remains incomplete: Windows Forms UI, launcher, instructions, static full-runtime scan, final recursive audit."
+      - "Parent POC remains incomplete: relative-path launcher, user instructions, full-runtime static scan, final recursive checklist audit."
       - "OW2-BLK-006 remains active for rights, real-media truth, training, production, and live-use claims; does not block this offline synthetic feature."
       - "TASK-CORE-002 and separate endpoint/authorization gates remain prerequisites for any future bridge/device integration."
     safety:
@@ -12844,6 +12893,6 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       production_merge: "NOT_PERFORMED"
       pull_request: "NOT_CREATED"
     next_turn:
-      action: "Write Windows Forms UI-state tests first, then implement the thin offline/manual POC UI only."
-      scope: "Manual OVERWATCH_2 profile; synthetic event list; mock toy inventory/explicit target; explicit Preview button; persistent SIMULATION ONLY state; no transport or dispatch."
+      action: "Add the relative-path Windows PowerShell 5.1 launcher and launcher-path tests only."
+      scope: "No elevation, no persistent execution-policy change, offline/manual UI only; retain SIMULATION ONLY, no game/provider/network/bridge/device/dispatch path."
     footer_addendum_end: true
