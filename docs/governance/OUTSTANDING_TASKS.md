@@ -2699,3 +2699,13 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Canonical remediation scope:** Formal Definitions A9 F01–F11. Claim-ID reconciliation: OW2-KNOW-049/050 only; no additional claim IDs for signed-int64/publication/parser/vector findings.
 - **Disposition:** RECONCILIATION_REQUIRED before successor schema work. Do not select 0.3.1 or 0.4.0 from conflicting historical next-step notes; produce one F01–F11 matrix/delta proposal and recommend a version.
 - **Next bounded action:** consolidate each finding into one requirement with severity, responsible layer (JSON Schema / raw parser / semantic validator / publication protocol), exact conformance vector or new subcase, and acceptance/falsifier; preserve 0.3.0 and P01 IDs. No schema mutation, validator implementation, engine/vector execution or media access.
+
+### Manual claim — OW2-EXP-001.f3 / Run 7 Global Cycle 190 Turn 1
+
+- **Claim ID:** CLAIM-2026-12-19-OW2-EXP001-F3-MANUAL-TURN1.
+- **Claimant:** ChatGPT / Manual Integrated Research Agent (MOD-OW2).
+- **Claim time:** 2026-12-19T10:17:34.592Z.
+- **Starting branch head:** `bda878815199fc18e9de921ff142f1535f1d5395`; sign-in commit `2a9de3e6b30bf1d2223c8f3ec9e1f6c409cc0a9d`.
+- **Bounded slice:** Stage 1 state extraction and governance initialization for the canonical dataset-family audit `OW2-EXP-001.f3`, under parent `TASK-OW2-POC-001`.
+- **Expected output:** canonical pointer/blocker preflight, reconciliation of existing .a–.e dependencies and current audit utility, and one next bounded action. No source-code implementation in this Stage 1 slice.
+- **Limits:** synthetic/repository-only; no media acquisition, private assets, annotation adjudication, training, live game/provider/account/network, bridge, device, or actuation. Parent `TASK-OW2-POC-001` remains IN_PROGRESS.
