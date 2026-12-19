@@ -173,23 +173,19 @@ function Invoke-SelfTest {
     try {
         [IO.File]::WriteAllText($evidence,"SYNTHETIC AUTHORITY EVIDENCE")
         $evidenceHash=Get-FileSha256 $evidence
-        $base=@{authority_status="AUTHORIZED";authority_evidence_ref="SYNTHETIC-REF";authority_evidence_path=$evidence;authority_evidence_sha256=$evidenceHash;source_owner="SYNTHETIC_OWNER";authority_basis="SYNTHETIC_TEST_ONLY";authority_reviewed_by="SYNTHETIC_REVIEWER";authority_reviewed_at_utc="2026-01-01T00:00:00Z";permitted_purpose="offline synthetic test";retention_policy_ref="synthetic-retention"}
-        $yt=[pscustomobject]($base + @{acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://www.youtube.com/watch?v=x";expected_bytes=100})
+        $base=@{authority_status="AUTHORIZED";authority_evidence_ref="SYNTHETIC-REF";authority_evidence_path=$evidence;authority_evidence_sha256=$evidenceHash;source_owner="SYNTHETIC_OWNER";authority_basis="SYNTHETIC_TEST_ONLY";authority_reviewed_by="SYNTHETIC_REVIEWER";authority_reviewed_at_utc="2026-01-01T00:00:00Z";permitted_purpose="offline synthetic test";retention_policy_ref="synthetic-retention";acquisition_method=$null;direct_file_url=$null;expected_bytes=$null}
+        $yt=[pscustomobject]($base.Clone())
+        $yt.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"; $yt.direct_file_url="https://www.youtube.com/watch?v=x"; $yt.expected_bytes=100
         $g=Test-AuthorizedSource $yt
         Assert-True (-not $g.Eligible -and $g.Reasons -contains "PLATFORM_MEDIA_URL_NOT_SUPPORTED") "YouTube reference is not a direct file download"
-        $ok=[pscustomobject]($base + @{acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        $ok=[pscustomobject]($base.Clone())
+        $ok.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"; $ok.direct_file_url="https://media.example.org/owner.mp4"; $ok.expected_bytes=100
         Assert-True ((Test-AuthorizedSource $ok).Eligible) "owner-supplied direct file with hashed evidence and human review can pass preflight"
         $badHash=[pscustomobject]($base.Clone())
-        $badHash.authority_evidence_sha256=("0"*64)
-        $badHash.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"
-        $badHash.direct_file_url="https://media.example.org/owner.mp4"
-        $badHash.expected_bytes=100
+        $badHash.authority_evidence_sha256=("0"*64); $badHash.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"; $badHash.direct_file_url="https://media.example.org/owner.mp4"; $badHash.expected_bytes=100
         Assert-True ((Test-AuthorizedSource $badHash).Reasons -contains "AUTHORITY_EVIDENCE_HASH_MISMATCH") "authority evidence hash mismatch blocks source"
         $noRetention=[pscustomobject]($base.Clone())
-        $noRetention.retention_policy_ref=$null
-        $noRetention.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"
-        $noRetention.direct_file_url="https://media.example.org/owner.mp4"
-        $noRetention.expected_bytes=100
+        $noRetention.retention_policy_ref=$null; $noRetention.acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL"; $noRetention.direct_file_url="https://media.example.org/owner.mp4"; $noRetention.expected_bytes=100
         Assert-True ((Test-AuthorizedSource $noRetention).Reasons -contains "RETENTION_POLICY_MISSING") "missing retention policy blocks source"
     } finally { [IO.File]::Delete($evidence) }
     Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
