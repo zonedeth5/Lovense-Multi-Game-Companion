@@ -67,23 +67,50 @@ function Test-AuthorizedSource($Source) {
 function Get-CatalogRows([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Catalog not found: $Path" }
     $rows=New-Object System.Collections.Generic.List[object]
+    $headers=@()
     foreach ($line in [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $Path).Path)) {
+        if ($line -match '^\|\s*ID\s*\|') {
+            $headers=@($line.Trim().Trim("|").Split("|") | ForEach-Object {$_.Trim()})
+            continue
+        }
         if ($line -notmatch '^\|\s*(OWV-\d+)\s*\|') { continue }
         $p=@($line.Trim().Trim("|").Split("|") | ForEach-Object {$_.Trim()})
         if ($p.Count -lt 3) { continue }
+        $fields=@{}
+        for ($i=0; $i -lt [Math]::Min($headers.Count,$p.Count); $i++) { $fields[$headers[$i].ToLowerInvariant()]=$p[$i] }
         $url=$null
-        foreach ($field in $p) { if ($field -match '^https?://') { $url=$field; break } }
-        if (-not $url) { continue }
-        $verification="STATUS_NOT_EXPLICIT"
-        foreach ($field in $p) { if ($field -in @("VERIFIED","NEEDS_RECHECK","PENDING_VERIFICATION")) { $verification=$field; break } }
+        $headerAligned=$true
+        if ($fields.ContainsKey("url") -and $fields["url"] -match '^https?://') { $url=$fields["url"] }
+        else {
+            $headerAligned=$false
+            foreach ($field in $p) { if ($field -match '^https?://') { $url=$field; break } }
+        }
+        if (-not $url -or $url -notmatch '^https?://') { continue }
+        $title=if($fields.ContainsKey("title")){$fields["title"]}elseif($fields.ContainsKey("video")){$fields["video"]}else{$p[1]}
+        $creator=if($headerAligned -and $fields.ContainsKey("creator/source")){$fields["creator/source"]}elseif($headerAligned -and $fields.ContainsKey("creator / player")){$fields["creator / player"]}elseif($headerAligned -and $fields.ContainsKey("creator")){$fields["creator"]}else{$null}
+        $signal=if($headerAligned -and $fields.ContainsKey("signal")){$fields["signal"]}elseif($headerAligned -and $fields.ContainsKey("research tags")){$fields["research tags"]}else{$null}
+        $uploadDate=if($headerAligned -and $fields.ContainsKey("published")){$fields["published"]}elseif($headerAligned -and $fields.ContainsKey("published / linked")){$fields["published / linked"]}elseif($headerAligned -and $fields.ContainsKey("uploaded")){$fields["uploaded"]}else{$null}
+        if (-not $uploadDate -or $uploadDate -notmatch '^\d{4}-\d{2}-\d{2}$') {
+            $uploadDate=$null
+            foreach ($field in $p) { if ($field -match '^\d{4}-\d{2}-\d{2}$') { $uploadDate=$field; break } }
+        }
+        $verification=if($headerAligned -and $fields.ContainsKey("verification")){$fields["verification"]}else{"STATUS_NOT_EXPLICIT"}
+        if ($verification -eq "STATUS_NOT_EXPLICIT") {
+            foreach ($field in $p) { if ($field -in @("VERIFIED","NEEDS_RECHECK","PENDING_VERIFICATION")) { $verification=$field; break } }
+        }
+        $catalogEvidence=if($headerAligned -and $fields.ContainsKey("evidence")){$fields["evidence"]}else{$null}
+        $host=([Uri]$url).Host
         $rows.Add([ordered]@{
-            source_id=$p[0]; title=$p[1]; creator_or_source=$p[2]
-            signal=if($p.Count -gt 3){$p[3]}else{$null}; reference_url=$url; catalog_verification=$verification
-            catalog_row_fields=$p
+            source_id=$p[0]; title=$title; creator_or_source=$creator; signal=$signal
+            reference_url=$url; platform_host=$host; catalog_verification=$verification
+            catalog_evidence=$catalogEvidence; catalog_headers=$headers; catalog_row_fields=$p; catalog_header_alignment=$headerAligned
+            submitted_at_utc=[DateTime]::UtcNow.ToString("o")
+            upload_date=$uploadDate; patch=$null; map=$null; mode=$null; rank=$null; composition=$null; role=$null; hero=$null
+            creator_group_id=$null; match_group_id=$null; events=@()
             authority_status="UNKNOWN"; authority_evidence_ref=$null; authority_evidence_path=$null; authority_evidence_sha256=$null
             source_owner=$null; authority_basis=$null; authority_reviewed_by=$null; authority_reviewed_at_utc=$null
             permitted_purpose=$null; retention_policy_ref=$null; acquisition_method=$null; local_file=$null
-            direct_file_url=$null; expected_bytes=$null
+            direct_file_url=$null; expected_bytes=$null; expected_sha256=$null
             note="REFERENCE_ONLY; PUBLIC_VISIBILITY_IS_NOT_ACQUISITION_PERMISSION"
         })
     }
