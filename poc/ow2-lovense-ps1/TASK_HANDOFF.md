@@ -75,3 +75,15 @@ Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core
 - **Workflow:** `.github/workflows/ow2-lovense-ps1-poc.yml`; blob `347bef39811128474ec831fe260186b03b84149e`.
 - **Interpretation:** one independently testable feature has been attached without modifying the successful core module. This is offline test evidence only; no GUI, live game, network, Lovense bridge, physical device, or actuation is established.
 - **Next bounded action:** extend the same plug-in pattern with one separately tested feature; do not merge into `community-development` or enable live transport as part of this task.
+
+
+## Add-on feature — offline audit JSON reader/validator — 2026-12-19
+
+- **Feature module:** `src/powershell/Ow2LovenseAuditReader.psm1`; blob `35d8e9ea42898280e61c33317b9a92aac4b49948`.
+- **Test file:** `tests/powershell/Test-Ow2LovenseAuditReader.ps1`; blob `fdbdc81198e14c80c05b093ff3c2577ccbd13426`.
+- **Public function:** `Read-Ow2LovenseAuditRecord -Json <string>`; parses in-memory JSON and returns the record only after validating the exact record type/schema/evidence class, session fields, counters, event count and uniqueness, mock toy uniqueness and state, selected target, preview/target consistency, and non-dispatch invariants.
+- **TDD evidence:** RED run `50452835481`, job `155674668146`, failed with the expected missing-reader-module message after core (39) and audit-export (17) assertions passed. GREEN run `50452905630`, job `155674892522`, exact tested commit `1d183e3f7e217117d43632f1032d42d322516e98`; Windows PowerShell 5.1; core `PASS: 39 assertions`, exporter `PASS: 17 assertions`, reader `PASS: 21 assertions`.
+- **Workflow:** `.github/workflows/ow2-lovense-ps1-poc.yml`; blob `2243f381f50a3861440df50be1a7950e7b8fe608`.
+- **Static safety scan:** no matches for the selected network, process, filesystem-write, Lovense adapter, or dispatch API signatures in either audit module. This is a bounded textual scan, not a formal proof.
+- **Limits:** reader consumes only JSON strings supplied in memory; no filesystem import/export UI, GUI, game, network, bridge, device, or actuation is implemented or tested. The parser's validation is not cryptographic authenticity, source authorization, or proof of truth.
+- **Next bounded action:** implement the thin Windows Forms consumer using the core, audit exporter, and reader; retain manual profile selection and explicit preview only; add UI-state tests before implementation.
