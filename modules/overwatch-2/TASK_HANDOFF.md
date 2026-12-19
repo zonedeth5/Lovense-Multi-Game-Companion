@@ -3139,3 +3139,13 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Claims:** PS1-CLAIM-001 and PS1-CLAIM-002 recorded in the branch handoff; static repository observations only. No external literature claim added.
 - **Process improvement:** NO_NEW_PROCESS_ADAPTATION. Plugin Creator skill was reviewed and deferred because this task is a repository PowerShell application, not a ChatGPT plugin; no measurable workflow bottleneck justifies a plugin artifact.
 - **Next bounded action:** inspect completed Windows PowerShell 5.1 run(s), fix only observed failures, and fetch back exact core/test/workflow files before beginning the UI.
+
+
+### TASK-OW2-PS1-POC-001 — Task 1 GREEN addendum / Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2
+
+- **Superseding verification status:** Task 1 core tests PASS; earlier in-progress wording in the preceding parallel-workstream note is preserved as a contemporaneous snapshot, not current status.
+- **Actions run:** 50430722786 (base test set, 34 assertions) and 50430754847 (expanded test set, 39 assertions), both SUCCESS. Latest run job 155603344129 completed SUCCESS.
+- **Runtime:** Windows PowerShell 5.1.0.26100.34029; Microsoft Windows Server 2025.
+- **Exact tested revision:** 449eb7b2cc0acbd174add0409911e4377cf4d0c9; core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; test blob 4441c5542569f5926b0365ea0be3774868e0250a; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941.
+- **Interpretation:** The pure offline session/profile/synthetic-event/mock-target/preview contract passed 39 assertions. This does not verify the WinForms UI, real device, Lovense endpoint, bridge, live game, source policy, or production integration.
+- **Next bounded action:** adversarially expand synthetic tests for malformed/duplicate events, disconnected mock target and state mutation; keep GUI work deferred until the next task slice is authorized by this task's plan.
