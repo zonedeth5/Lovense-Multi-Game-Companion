@@ -826,3 +826,17 @@ Every candidate receives a stable ID and records:
 - **Potential reusable lesson:** Stable artifact identity should be derived from a closed typed projection and explicit serialization profile; mutable operational metadata remains outside the identity preimage. This is recorded in GK-016 as a design rule, not an adopted process optimization.
 - **Measurements:** Encoding CPU, serialized bytes, manifest growth, hash throughput, cross-language defect rate, rework, review latency and process-quality delta NOT_MEASURED.
 - **Status:** NO_NEW_PROCESS_ADAPTATION; no process candidate created or promoted. Existing PI-2026-12-16-OW2-010 remains unchanged.
+
+
+### PI-2026-12-18-OW2-011 — Use pinned Windows PowerShell 5.1 CI for offline PS1 test-first verification
+
+- **Category:** AGENT_METHOD; TEST_AUTOMATION; WINDOWS_COMPATIBILITY.
+- **Origin:** TASK-OW2-PS1-POC-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / Turn 2.
+- **Problem:** The connected authoring environment does not provide an observed Windows PowerShell 5.1 runtime, so exact target-runtime RED/GREEN evidence cannot be produced locally.
+- **Method:** Add a path-filtered GitHub Actions workflow on windows-latest using `shell: powershell` (not `pwsh`); print `$PSVersionTable.PSVersion`; execute the exact dependency-free test script; fetch run/job logs and bind results to the exact commit SHA. Keep the test harness offline and do not use Actions to probe live endpoints or devices.
+- **Observed evidence:** Windows PowerShell 5.1.0.26100.34029 was reported by runner logs. Two expected RED runs (50430576634, 50430665210) failed specifically because the core module was absent. Core implementation was subsequently authored; GREEN remains pending at run 50430722786.
+- **Expected benefit:** Reproducible target-runtime verification without requiring the user to run local commands; earlier syntax/compatibility feedback and exact-commit evidence.
+- **Guardrails:** CI is not a substitute for the user's Windows endpoint acceptance. Do not claim live TLS, bridge, game, or device behavior from this workflow. Preserve raw logs and exact commit/test blobs.
+- **Evaluation:** Measure workflow queue time, run duration, repeatability, failure-localization time, local/user effort avoided, and RED-to-GREEN rework across multiple completed slices. Current baseline and process-efficiency delta NOT_MEASURED.
+- **Falsifier/review trigger:** Runner no longer supplies Windows PowerShell 5.1, the workflow silently executes pwsh, or results cannot be tied to the exact tested commit; then suspend or revise this method.
+- **Status:** PROPOSED / MODULE_LOCAL / NOT_ADOPTED_AS_GLOBAL_STANDARD / NOT_PROMOTED. GREEN NOT_YET_OBSERVED.
