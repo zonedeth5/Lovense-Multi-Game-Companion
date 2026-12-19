@@ -23,3 +23,14 @@ jobs:
           $ErrorActionPreference = 'Stop'
           & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -SelfTest
           if (-not $?) { throw "Embedded self-tests did not complete successfully." }
+          $testOutput = Join-Path $env:TEMP ("ow2-ingest-catalog-" + [guid]::NewGuid().ToString("N"))
+          & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -CatalogPath .\modules\overwatch-2\research\OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md -OutputRoot $testOutput
+          if (-not $?) { throw "Real-catalog preflight did not complete successfully." }
+          $workFile = Get-ChildItem -LiteralPath $testOutput -Filter 'pipeline_work_remaining_*.json' | Select-Object -First 1
+          if (-not $workFile) { throw "Catalog work-remaining report missing." }
+          $work = Get-Content -LiteralPath $workFile.FullName -Raw | ConvertFrom-Json
+          if ($work.catalog_sources -ne 112) { throw "Expected 112 catalog candidates; got $($work.catalog_sources)." }
+          if ($work.metadata_verified -ne 17) { throw "Expected 17 metadata-verified candidates; got $($work.metadata_verified)." }
+          if ($work.authority_unknown -ne 112) { throw "Rights gate must remain UNKNOWN for all 112 catalog entries." }
+          if ($work.upload_year_2026_candidates -ne 50) { throw "Expected 50 2026 upload-date candidates; got $($work.upload_year_2026_candidates)." }
+          Write-Host "PASS: real catalog 112 candidates; 17 metadata verified; 50 dated 2026; all 112 rights unknown."
