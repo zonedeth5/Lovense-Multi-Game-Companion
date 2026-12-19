@@ -38,3 +38,14 @@
 - Run 50430754847 completed SUCCESS; job 155603344129; PowerShell 5.1.0.26100.34029; `PASS: 39 assertions`.
 - Exact core/test/workflow blobs: `0bc91b1691ca8019b0348fad8baa8e4e91f29555` / `4441c5542569f5926b0365ea0be3774868e0250a` / `d4a7143b8eea669acbac81461219a5141fb7d941`.
 - This closes only Task 1's offline model tests. UI, fixture expansion, launcher, real endpoint, live game, bridge, and device remain open or prohibited.
+
+
+## Add-on feature — offline session audit export — 2026-12-19
+
+- [x] AUDIT-001 Define feature contract in a separate module without changing the core.
+- [x] AUDIT-002 Write PowerShell 5.1 tests first; expected RED observed on Actions run 50451726947.
+- [x] AUDIT-003 Implement `src/powershell/Ow2LovenseAudit.psm1` (blob 63cf0106a086763f341127a7f07ee4c158c41875).
+- [x] AUDIT-004 Add the feature test to the existing Windows PowerShell 5.1 workflow.
+- [x] AUDIT-005 GREEN observed on Actions run 50451750934: core 39 assertions + audit feature 17 assertions.
+- [x] AUDIT-006 Fetch back module, test, and workflow; record exact blob SHAs.
+- [ ] AUDIT-007 Add a consumer/UI integration point; remains offline-only until separately scoped and tested.
