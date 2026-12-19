@@ -2630,3 +2630,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Branch basis:** current community-development HEAD after sign-in 41d95d64f9e4812526661f70665fc2129efba2c6; stale integration source branch retained as reference only.
 - **Acceptance for this slice:** task/pointer registered, branch created from current development, legacy audit script carried forward unchanged, design and plan written, exact fetchback. No production integration acceptance implied.
 - **Safety:** offline/synthetic only. Real bridge/device commands are out of scope; production adapter remains dependent on TASK-CORE-002.
+
+
+### Progress — 2026-12-18 — TASK-OW2-PS1-POC-001 Task 1 Windows PowerShell 5.1 GREEN
+
+- **Status:** Parent remains CLAIMED / OPEN. Task 1 pure offline core and tests are GREEN; the desktop POC is not complete.
+- **Branch:** integration/ow2-lovense-ps1-successor; exact tested commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9.
+- **Test evidence:** GitHub Actions 50430754847 / job 155603344129 completed SUCCESS; Windows PowerShell 5.1.0.26100.34029; PASS: 39 assertions. Raw job log inspected.
+- **Artifacts:** core blob 0bc91b1691ca8019b0348fad8baa8e4e91f29555; test blob 4441c5542569f5926b0365ea0be3774868e0250a; workflow blob d4a7143b8eea669acbac81461219a5141fb7d941; task handoff blob e14e963465268ed94eee7400ce880e5e3253f4ef.
+- **Evidence class:** SIMULATION + OBSERVATION of exact Windows CI run. No live game, provider, network, bridge, endpoint, or physical device.
+- **Next bounded action:** add adversarial synthetic fixture cases for malformed/duplicate events, disconnected target, and invalid event state; keep the WinForms UI and launcher as later checklist items.
+- **Process:** PI-2026-12-18-OW2-011 proposed; GK-019 appended; plugin creator deferred because no plugin requirement or measured process bottleneck.
