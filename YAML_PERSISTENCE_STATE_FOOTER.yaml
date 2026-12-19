@@ -1,6 +1,6 @@
 yaml_persistence_state_footer:
   protocol: "Local Multi-Game Lovense Companion / queue-driven generic loop"
-  schema_version: "1.2"
+  schema_version: "1.3"
   run: 7
   cycle: 190
   turn: "1"
@@ -11992,3 +11992,751 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
     next_bounded_action: "Create a versioned successor schema draft resolving A-01..A-10 while preserving both original candidates and all P01 identifiers; no implementation or media access."
     status: "PARALLEL_CANDIDATES_PRESERVED; SUCCESSOR_REQUIRED; P0_01_DESIGN_INCOMPLETE; P0_04_OPEN; OW2_BLK_006_ACTIVE"
+
+
+  schema_migration_1_3:
+    from_version: "1.2"
+    to_version: "1.3"
+    migration_type: "ADDITIVE_ONLY"
+    prior_state_preserved: true
+    preserved_existing_sections: "All pre-existing root footer keys, historical execution records, ledgers, and prior values are retained byte-for-byte except the root schema_version value."
+    added_subtree: "video_research"
+    field_sources:
+      - "Current user operating prompt dated 2026-12-18"
+      - "modules/overwatch-2/MODULE_PRIMARY_GOVERNANCE_v1.2.md sections A-G"
+      - "modules/overwatch-2/video-ingestion/FORMAL_DEFINITIONS_REGISTER_v0.1.md"
+      - "modules/overwatch-2/video-ingestion/UNIFIED_VIDEO_RESEARCH_INGESTION_PROCESS_v0.1.md"
+    migration_limits:
+      - "No prior value is reinterpreted as a measurement."
+      - "Unknown, unavailable, and unmeasured values remain explicit."
+      - "This footer migration does not amend protected governance or grant media rights."
+      - "Existing root run/cycle/turn counters are preserved; manual continuation sequence remains separate."
+
+  video_research:
+    schema_version: "1.0"
+    process_document:
+      path: "modules/overwatch-2/video-ingestion/UNIFIED_VIDEO_RESEARCH_INGESTION_PROCESS_v0.1.md"
+      version: "0.1"
+      blob_sha: "73b4f1a549c24b0c648f68057ba26fc12b663995"
+      status: "USER_DIRECTED_ADDITIVE_PROCESS; FETCHBACK_VERIFIED; NOT_A_PROTECTED_FOUNDATION_AMENDMENT"
+      shared_knowledge_entry: "GK-018"
+    execution_identity:
+      project: "Lovense Multi-Game Companion — Overwatch 2 Video Research"
+      task_id: "TASK-OW2-VIDEO-INGEST-001"
+      pointer_id: "OW2-PTR-TASK-OW2-VIDEO-INGEST-001"
+      run: 7
+      global_cycle: 190
+      module_cycle: 189
+      root_turn_counter: "1"
+      manual_continuation_sequence: "2"
+      stage: "9 of 9"
+      task_stage_step: "7 follow-up"
+      task_stage_title: "P0-01 normative schema, semantic-validator contract, conformance vectors, and cross-branch process reconciliation"
+      current_phase: "COMPILE_STATE"
+      worker: "ChatGPT / Manual Integrated Research Agent"
+      branch: "community-development"
+      branch_head_before_footer_update: "19ce3d3c0d502ed3009fe0fdc55f24a2148e47c5"
+      sign_in_id: "SIGNIN-2026-12-18-OW2-VIDEO-UNIFIED-PROCESS-RUN7-CYCLE190-TURN2-001"
+      sign_out_id: "SIGNOUT-2026-12-18-OW2-VIDEO-UNIFIED-PROCESS-RUN7-CYCLE190-TURN2-001"
+      status: "UNIFIED_PROCESS_V0_1_RECORDED; FOOTER_SCHEMA_1_3_ADDITIVE; P0_01_CANDIDATES_PRESERVED; NO_BRANCH_MERGE; NO_MEDIA; NO_TESTS; NO_TRAINING; NO_LIVE_ACTIVITY"
+    operating_sequence:
+      - "ORIENT"
+      - "DECOMPOSE"
+      - "INVESTIGATE"
+      - "CHALLENGE"
+      - "VERIFY"
+      - "SYNTHESIZE"
+      - "COMPILE_STATE"
+    governance_overlay:
+      protocol: "Existing nine-stage module protocol remains binding"
+      one_stage_per_turn: true
+      one_bounded_objective_per_turn: true
+      current_stage: "9 of 9"
+      current_task_step: "Stage 9 Step 7 follow-up"
+      claims_target_per_turn: 2
+      claims_max_per_turn: 2
+      no_padding: true
+    repository:
+      full_name: "zonedeth5/Lovense-Multi-Game-Companion"
+      working_branch: "community-development"
+      working_head_at_turn_open: "c081b3efad47815897fe5486a1e1d6bf494402a5"
+      working_head_after_sign_in: "8f91b7876f17cfee01ba37e8a61095e8ae14a278"
+      working_head_after_process_and_shared_knowledge: "bab13a3716a7d9abd54c0969120a150445550c89"
+      working_head_before_footer_update: "19ce3d3c0d502ed3009fe0fdc55f24a2148e47c5"
+      main_head: "758f8fcc7613a0c3fa89c67989aa2504fd77f192"
+      default_branch: "main"
+      branch_inventory_count: 27
+      comparison_baseline_for_fork_stats: "c081b3efad47815897fe5486a1e1d6bf494402a5"
+      community_vs_main:
+        status: "DIVERGED"
+        community_ahead_by: 2819
+        main_ahead_by: 7
+        merge_decision: "NO_WHOLESALE_MERGE"
+      main_comparison:
+        stage3_repository_inspection:
+          main_blob: "e3ea0a5f34370b9af7639e66abe6d676df6dc718"
+          community_blob: "e3ea0a5f34370b9af7639e66abe6d676df6dc718"
+          result: "IDENTICAL_CONTENT_NO_TRANSFER_NEEDED"
+        f7_claim_certification:
+          main_blob: "646cdd8209af276b9f5880e9c8afc36951733ebf"
+          community_blob: "9df5c1c5041803cfe534a8de99efddf58f0997b0"
+          result: "DIFFERENT; COMMUNITY_VERSION_CONTAINS_CORRECTED_SCOPE_TEXT; DO_NOT_IMPORT_OLDER_MAIN_COPY"
+        root_footer:
+          main_blob: "c168a672e65ff112e7fc4431b009fe16871427cd"
+          community_blob_before_update: "d7d44f7a8b17450e863018b01bc5d519970f3904"
+          result: "MAIN_COUNTERS_OLDER; COMMUNITY_STATE_AUTHORITATIVE_FOR_THIS_TASK"
+      branch_reconciliation:
+        policy: "FETCH_CURRENT_HEAD; COMPARE_GRAPH; INSPECT_EXACT_FILES; CLASSIFY_DELTA; TEST; FETCHBACK; PROMOTE_ONLY_THROUGH_EXISTING_CHANGE_CONTROL"
+        automatic_merge: false
+        cherry_pick_performed: false
+        branch_audit_status: "SELECTED_BRANCHES_COMPARED; REMAINING_BRANCHES_INVENTORIED_BY_NAME_ONLY"
+        branches:
+          - name: "main"
+            ahead: 7
+            behind: 2819
+            disposition: "DIVERGED_BASELINE_NO_WHOLESALE_MERGE"
+          - name: "feature/shared-media-toolchain"
+            ahead: 27
+            behind: 144
+            disposition: "DEPENDENCY_CANDIDATE_A; RUNTIME_ACCEPTANCE_OPEN"
+          - name: "feature/encoding-dependency-manager"
+            ahead: 5
+            behind: 144
+            disposition: "DEPENDENCY_CANDIDATE_B; OVERLAPS_CANDIDATE_A"
+          - name: "work/ow2-offline-replay-event-id-boundary"
+            ahead: 5
+            behind: 602
+            disposition: "DOWNSTREAM_SYNTHETIC_EVENT_ID_AND_REPLAY_COMPARATOR_CANDIDATE; NOT_MERGED"
+          - name: "research/signal-fusion-pixel-mapping"
+            ahead: 71
+            behind: 2502
+            disposition: "SEPARATE_SYNTHETIC_MATH_CLAIM_LEDGER_OWNER"
+          - name: "ow2-matching-graph-input-boundary"
+            ahead: 37
+            behind: 825
+            disposition: "NO_VIDEO_INGEST_SOURCE_DELTA_IDENTIFIED_IN_INSPECTED_COMPARISON"
+          - name: "ow2/map-mode-context"
+            ahead: 32
+            behind: 1275
+            disposition: "SEPARATE_GAME_CONTEXT_WORK; NO_VIDEO_INGEST_SOURCE_DELTA_IDENTIFIED"
+          - name: "ow2/match-session-lifecycle"
+            ahead: 94
+            behind: 1275
+            disposition: "SEPARATE_LIFECYCLE_WORK; NO_VIDEO_INGEST_SOURCE_DELTA_IDENTIFIED"
+          - name: "ow2/roster-privacy-minimization"
+            ahead: 119
+            behind: 1275
+            disposition: "SEPARATE_PRIVACY_WORK; NO_VIDEO_INGEST_SOURCE_DELTA_IDENTIFIED"
+          - name: "ow2-src-005-remediation-run3-2026-12-16"
+            ahead: 6
+            behind: 1176
+            disposition: "SEPARATE_SOURCE_REMEDIATION; NO_VIDEO_PIPELINE_MERGE"
+          - name: "core/immutable-standards"
+            ahead: 1
+            behind: 2792
+            disposition: "PROTECTED_CORE_REFERENCE; NO_AUTONOMOUS_MERGE"
+          - name: "exp/multimodal-conformal-fusion"
+            ahead: 3
+            behind: 538
+            disposition: "ISOLATED_EXPERIMENT"
+          - name: "exp/ow2-wasapi-audio-cues"
+            ahead: 2
+            behind: 538
+            disposition: "ISOLATED_EXPERIMENT"
+          - name: "exp/ow2-workshop-log-tailer"
+            ahead: 3
+            behind: 538
+            disposition: "ISOLATED_EXPERIMENT"
+          - name: "exp/windows-graphics-capture-roi"
+            ahead: 2
+            behind: 538
+            disposition: "ISOLATED_EXPERIMENT"
+          - name: "work/game-overwatch2"
+            ahead: 0
+            behind: 2794
+            disposition: "STALE_WORK_BRANCH"
+        inventoried_not_fully_compared:
+          - "community-development"
+          - "feature/standalone-powershell-deployment"
+          - "integration/lovense-combined-powershell-audit"
+          - "ow2-src-005-stage9-review-2026-12-16"
+          - "prototype/v0.1-desktop-bridge"
+          - "scope-fortnite-zero-build"
+          - "work/experimental-integrations"
+          - "work/game-deadlock"
+          - "work/game-fortnite"
+          - "work/game-league-of-legends"
+          - "work/shared-lovense-lan"
+        branch_count_note: "27 branches listed; current working branch and main have direct heads; selected fork comparisons are against the stated baseline; not every branch head/content was fully inspected."
+      dependency_candidates:
+        - branch: "feature/shared-media-toolchain"
+          package_id: "Gyan.FFmpeg"
+          optional_adapters: ["av", "imageio", "imageio-ffmpeg", "opencv-python-headless", "decord"]
+          status: "STATIC_REVIEW_ONLY; PS5_1_RUNTIME_TESTS_NOT_RUN; INSTALL_NOT_ATTEMPTED"
+        - branch: "feature/encoding-dependency-manager"
+          package_id: "Gyan.FFmpeg.Shared"
+          optional_adapters: ["av", "decord", "imageio", "imageio-ffmpeg", "opencv-python-headless"]
+          status: "READ_ONLY_DEFAULT; OPT_IN_INSTALL; PS5_1_RUNTIME_TESTS_NOT_RUN; INSTALL_NOT_ATTEMPTED"
+        conflict: "Different WinGet package IDs and overlapping dependency-management scope; do not install both or select either without exact package/source and runtime review."
+      current_branch_changes:
+        - path: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
+          commit: "8f91b7876f17cfee01ba37e8a61095e8ae14a278"
+          status: "SIGN_IN_ROW_APPENDED"
+        - path: "modules/overwatch-2/video-ingestion/UNIFIED_VIDEO_RESEARCH_INGESTION_PROCESS_v0.1.md"
+          blob: "73b4f1a549c24b0c648f68057ba26fc12b663995"
+          commit: "067b45c4d057580ada70ca6ebf5703856d1d9580"
+          status: "CREATED_AND_FETCHBACK_VERIFIED"
+        - path: "docs/governance/SHARED_AGENT_KNOWLEDGE.md"
+          blob: "1ea051d250d67815a7341266428155df325e02b1"
+          commit: "bab13a3716a7d9abd54c0969120a150445550c89"
+          status: "GK-018_APPENDED_AND_FETCHBACK_PENDING_IN_FINAL_FOOTER_READBACK"
+        - path: "docs/governance/LLM_AGENT_SIGN_IN_REGISTER.md"
+          commit: "19ce3d3c0d502ed3009fe0fdc55f24a2148e47c5"
+          status: "SIGN_OUT_ROW_APPENDED_AND_FETCHBACK_VERIFIED"
+    catalog:
+      path: "modules/overwatch-2/research/OVERWATCH_VIDEO_INGESTION_CANDIDATES_2026-12-18.md"
+      blob_sha: "e246e4aea8e3b41ba9741242b45ac0f674df992e"
+      table_rows: 112
+      highest_listed_candidate_id: "OWV-114"
+      next_sequential_candidate_id: "OWV-115"
+      next_id_requires_final_duplicate_check: true
+      rows_with_explicit_verified_marker: 17
+      other_rows: "Heterogeneous provenance/metadata descriptions; do not count as verified playback."
+      playback_review: "NOT_CHECKED"
+      annotation: "NOT_STARTED"
+      acquisition_authority: "UNKNOWN_DEFERRED"
+      duplicate_policy: ["canonical_youtube_video_id", "canonical_replay_page_identity", "replay_code_plus_source_context", "content_hash_only_if_authorized_local_copy_exists"]
+      coverage:
+        hero_representation: "NOT_CHECKED"
+        moira_representation: "NOT_CHECKED"
+        kiriko_representation: "NOT_CHECKED"
+        rank_distribution: "NOT_CHECKED"
+        role_distribution: "NOT_CHECKED"
+        match_format_5v5_6v6: "NOT_CHECKED"
+        map_distribution: "NOT_CHECKED"
+        mode_distribution: "NOT_CHECKED"
+        patch_distribution: "NOT_CHECKED"
+        upload_year_distribution: "NOT_CHECKED"
+        missing_metadata_audit: "NOT_CHECKED"
+    candidate_record_variables:
+      - "candidate_id"
+      - "direct_url"
+      - "source_platform"
+      - "source_artifact_type"
+      - "video_or_replay_identity"
+      - "exact_title"
+      - "creator_or_uploader"
+      - "publication_date"
+      - "heroes"
+      - "competitive_rank"
+      - "role"
+      - "match_format"
+      - "mode"
+      - "map"
+      - "patch_version"
+      - "duration"
+      - "win_loss"
+      - "metadata_provenance"
+      - "metadata_observed_at"
+      - "metadata_verification_status"
+      - "playback_status"
+      - "annotation_status"
+      - "acquisition_authorization_status"
+      - "rights_state"
+      - "duplicate_key"
+      - "confidence"
+      - "unresolved_fields"
+      - "relevance_score"
+      - "score_components"
+    candidate_scoring:
+      scale: "0-100"
+      maximum: 100
+      dimensions:
+        hero_relevance: 20
+        gameplay_event_usefulness: 20
+        metadata_completeness: 15
+        rank_skill_coverage_value: 10
+        source_traceability: 10
+        temporal_gameplay_continuity: 10
+        novelty: 10
+        research_annotation_usefulness: 5
+    source_identity_and_eligibility_variables:
+      - "source_id"
+      - "source_revision_id"
+      - "source_url"
+      - "canonical_video_id"
+      - "catalog_record_id"
+      - "title"
+      - "creator_id"
+      - "creator_name"
+      - "publication_date"
+      - "upload_year"
+      - "duration_seconds"
+      - "view_count"
+      - "like_count"
+      - "description"
+      - "language"
+      - "game"
+      - "game_version"
+      - "patch_id"
+      - "role"
+      - "hero"
+      - "map"
+      - "mode"
+      - "category"
+      - "chapter_timestamps"
+      - "discovery_query"
+      - "metadata_observed_at"
+      - "metadata_completeness"
+      - "duplicate_key"
+      - "last_checked_at"
+      - "eligibility_state"
+      - "rights_state"
+      - "acquisition_authorization"
+      - "ingestion_state"
+      - "retry_count"
+      - "last_error"
+      - "error_history"
+    stream_and_media_variables:
+      - "container_format"
+      - "video_stream_count"
+      - "audio_stream_count"
+      - "video_codec"
+      - "audio_codec"
+      - "pixel_format"
+      - "width"
+      - "height"
+      - "nominal_frame_rate"
+      - "average_frame_rate"
+      - "variable_frame_rate_indicator"
+      - "duration"
+      - "frame_count"
+      - "stream_timebase"
+      - "audio_sample_rate"
+      - "channel_layout"
+      - "keyframe_index"
+      - "stream_metadata"
+      - "probe_tool_version"
+      - "probe_status"
+    timestamp_frame_chunk_variables:
+      - "timestamp_map_revision_id"
+      - "frame_index"
+      - "source_pts"
+      - "source_dts"
+      - "timebase_num"
+      - "timebase_den"
+      - "presentation_timestamp_seconds"
+      - "decode_timestamp_seconds"
+      - "timestamp_uncertainty_lower"
+      - "timestamp_uncertainty_upper"
+      - "timestamp_monotonicity"
+      - "equal_pts_group_id"
+      - "segment_id"
+      - "chunk_id"
+      - "chunk_start_ordinal"
+      - "chunk_end_ordinal"
+      - "chunk_start_pts"
+      - "chunk_end_pts"
+      - "decode_start_keyframe"
+      - "primary_owner_id"
+      - "context_overlap_refs"
+      - "boundary_kind"
+      - "chunk_plan_revision"
+      - "decode_status"
+      - "quarantined_frame_state"
+    worker_and_resource_variables:
+      - "worker_id"
+      - "worker_revision"
+      - "decoder_name"
+      - "decoder_version"
+      - "encoder_name"
+      - "encoder_version"
+      - "hardware_acceleration_mode"
+      - "device_id"
+      - "job_id"
+      - "attempt_id"
+      - "lease_state"
+      - "retry_reason"
+      - "queue_wait_seconds"
+      - "decode_seconds"
+      - "transfer_seconds"
+      - "processing_seconds"
+      - "wall_clock_seconds"
+      - "frames_decoded"
+      - "frames_emitted"
+      - "frames_dropped"
+      - "duplicate_frames_processed"
+      - "throughput_fps"
+      - "video_minutes_per_wall_minute"
+      - "peak_memory_bytes"
+      - "cpu_time_seconds"
+      - "gpu_utilization"
+      - "gpu_memory_bytes"
+      - "input_bytes"
+      - "output_bytes"
+      - "allocated_storage_bytes"
+      - "cache_bytes"
+      - "quota_bytes"
+      - "free_space_bytes"
+      - "resource_sample_interval"
+      - "resource_measurement_status"
+    processing_quality_and_sampling_variables:
+      - "sampling_tier"
+      - "sampling_rate_fps"
+      - "sampling_interval_seconds"
+      - "native_frame_rate"
+      - "coarse_candidate_interval"
+      - "focused_interval"
+      - "dense_refinement_interval"
+      - "scene_change_score"
+      - "audio_change_score"
+      - "ocr_candidate_score"
+      - "visual_candidate_score"
+      - "event_candidate_recall"
+      - "frame_timestamp_error_seconds"
+      - "mean_timestamp_error_seconds"
+      - "max_timestamp_error_seconds"
+      - "timestamp_agreement_status"
+      - "decode_completeness"
+      - "processing_status"
+    gameplay_lineage_variables:
+      - "source_revision_id"
+      - "timestamp_map_revision_id"
+      - "frame_index"
+      - "source_pts"
+      - "timebase"
+      - "chunk_id"
+      - "evidence_frame_refs"
+      - "evidence_audio_refs"
+    event_identity_and_context_variables:
+      - "match_id"
+      - "engagement_id"
+      - "event_id"
+      - "event_type"
+      - "event_family"
+      - "actor"
+      - "actor_hero"
+      - "target"
+      - "target_hero"
+      - "team"
+      - "role"
+      - "map"
+      - "mode"
+      - "composition"
+      - "patch_id"
+      - "match_phase"
+      - "fight_context"
+      - "event_start_time"
+      - "event_end_time"
+      - "start_time_interval"
+      - "end_time_interval"
+    player_ally_enemy_state_variables:
+      - "player_state"
+      - "player_health"
+      - "player_alive_state"
+      - "player_position"
+      - "ally_state"
+      - "ally_health"
+      - "ally_damage_exposure"
+      - "ally_proximity"
+      - "enemy_state"
+      - "enemy_identity"
+      - "enemy_proximity"
+      - "threat_level"
+      - "line_of_sight_state"
+      - "cover_state"
+      - "position_ready_state"
+      - "exit_route_state"
+      - "objective_state"
+      - "round_state"
+    ability_and_support_response_variables:
+      - "ability_name"
+      - "ability_state"
+      - "ability_ready_state"
+      - "ability_used_state"
+      - "cooldown_state"
+      - "ultimate_available_state"
+      - "ultimate_used_state"
+      - "support_response_type"
+      - "healing_action"
+      - "damage_action"
+      - "defensive_action"
+      - "reposition_action"
+      - "escape_action"
+      - "response_target"
+      - "response_relevance"
+    outcome_and_annotation_quality_variables:
+      - "outcome"
+      - "target_survival"
+      - "elimination_state"
+      - "engagement_outcome"
+      - "space_change"
+      - "advantage_conversion"
+      - "annotation_state"
+      - "event_confidence"
+      - "actor_identity_confidence"
+      - "target_identity_confidence"
+      - "timestamp_uncertainty"
+      - "model_revision"
+      - "review_state"
+      - "reviewer_decision"
+      - "adjudication_state"
+      - "abstention_reason"
+    temporal_envelope_variables:
+      anchors:
+        - "t_position_ready"
+        - "t_tank_commit"
+        - "t_support_response"
+        - "t_enemy_response"
+        - "t_space_change"
+        - "t_conversion"
+      derived_deltas:
+        - "delta_t_position_commit = t_tank_commit - t_position_ready"
+        - "delta_t_support = t_support_response - t_tank_commit"
+        - "delta_t_enemy = t_enemy_response - t_tank_commit"
+        - "delta_t_space = t_space_change - t_tank_commit"
+        - "delta_t_conversion = t_conversion - t_tank_commit"
+      additional:
+        - "engagement_anchor_id"
+        - "engagement_anchor_time"
+        - "event_set_id"
+        - "clock_mapping_revision"
+        - "clock_mapping_uncertainty"
+        - "clip_left_censored"
+        - "clip_right_censored"
+        - "fight_boundary_state"
+        - "interval_defined_state"
+        - "interval_order_state"
+        - "sample_size"
+        - "missingness_rate"
+        - "annotation_agreement"
+      event_tuple: "E_i = (t_i, [l_i,u_i], q_i, s_i, b_i)"
+      common_clock_delta_interval: "Delta(A→B) = [l_B-u_A, u_B-l_A]"
+      envelope: "Env(S|t0) = [min_i(l_i-u0), max_i(u_i-l0)]"
+      ordering_rule: "If an interval straddles zero, preserve ORDER_UNRESOLVED; preserve negative intervals; never subtract incompatible clocks."
+    evaluation_and_backtest_variables:
+      - "creator_group_id"
+      - "video_group_id"
+      - "match_group_id"
+      - "train_split"
+      - "validation_split"
+      - "test_split"
+      - "chronological_holdout"
+      - "hero_stratum"
+      - "role_stratum"
+      - "map_stratum"
+      - "mode_stratum"
+      - "patch_stratum"
+      - "composition_stratum"
+      - "event_precision"
+      - "event_recall"
+      - "event_f1"
+      - "boundary_onset_error"
+      - "boundary_offset_error"
+      - "temporal_iou"
+      - "interval_coverage"
+      - "timing_error"
+      - "relationship_accuracy"
+      - "outcome_calibration"
+      - "brier_score"
+      - "abstention_rate"
+      - "abstention_quality"
+      - "false_events_per_minute"
+      - "duplicate_event_rate"
+      - "review_time_per_video_minute"
+      - "held_out_creator_performance"
+      - "held_out_match_performance"
+      - "rank_stratum_performance"
+      - "hero_stratum_performance"
+      - "confidence_calibration_error"
+      - "baseline_revision"
+      - "evaluation_protocol_revision"
+    required_pipeline_measurements:
+      source_duration_seconds: "NOT_MEASURED"
+      eligible_frame_count: "NOT_MEASURED"
+      quarantined_frame_count: "NOT_MEASURED"
+      unique_timestamp_count: "NOT_MEASURED"
+      equal_pts_group_count: "NOT_MEASURED"
+      timestamp_discontinuity_count: "NOT_MEASURED"
+      chunk_count: "NOT_MEASURED"
+      chunk_duration_distribution: "NOT_MEASURED"
+      target_duration_overrun: "NOT_MEASURED"
+      decode_wall_time_seconds: "NOT_MEASURED"
+      processing_wall_time_seconds: "NOT_MEASURED"
+      processed_media_seconds: "NOT_MEASURED"
+      throughput: "NOT_MEASURED"
+      peak_memory_bytes: "NOT_MEASURED"
+      queue_occupancy: "NOT_MEASURED"
+      producer_idle_time: "NOT_MEASURED"
+      consumer_idle_time: "NOT_MEASURED"
+      load_imbalance: "NOT_MEASURED"
+      required_event_interval_coverage: "NOT_MEASURED"
+      frames_per_required_interval: "NOT_MEASURED"
+      annotation_yield_per_processed_minute: "NOT_MEASURED"
+      timestamp_uncertainty: "NOT_MEASURED"
+      semantic_boundary_uncertainty: "NOT_MEASURED"
+      denominator_policy: "NO_EPSILON_SUBSTITUTION; ZERO_DENOMINATOR_REMAINS_EXPLICIT"
+      missingness_policy: "UNAVAILABLE_IS_NOT_ZERO; DEPENDENCIES_PROPAGATE_UNAVAILABLE"
+    pipeline_layers:
+      timestamp_map:
+        status: "DESIGN_ONLY; NO_AUTHORIZED_MEDIA_PROBED"
+        variables: ["source_pts", "source_dts", "rational_timebase", "stream_identity", "decoder_output_identity", "timestamp_map_revision", "eligibility", "quarantine"]
+      primary_ownership_chunks:
+        status: "DESIGN_ONLY; OWNERSHIP_CONFORMANCE_NOT_RUN"
+        interval_convention: "[start_ordinal, end_ordinal)"
+        invariants: ["EXACT_NON_OVERLAPPING_OWNERSHIP", "EVERY_ELIGIBLE_FRAME_EXACTLY_ONE_OWNER", "CONTEXT_OVERLAP_DOES_NOT_CREATE_OWNERSHIP"]
+      semantic_intervals:
+        status: "ANNOTATION_NOT_STARTED"
+        invariants: ["MAY_OVERLAP", "RETAIN_CLOCK_AND_UNCERTAINTY", "DO_NOT_MUTATE_PRIMARY_OWNERSHIP"]
+      execution_microchunks:
+        status: "NO_RUNTIME_EXECUTION"
+        invariants: ["TEMPORARY_EXECUTION_UNITS_ONLY", "DO_NOT_REDEFINE_SOURCE_OR_SEMANTIC_IDENTITY"]
+    decoder_candidates:
+      decord: "PRIMARY_FRAME_READER_BENCHMARK_CANDIDATE; NOT_BENCHMARKED"
+      pyav: "TIMESTAMP_CORRECTNESS_REFERENCE; NOT_BENCHMARKED"
+      nvidia_dali: "CONDITIONAL_ON_GPU_COMPATIBILITY; NOT_CHECKED"
+      superiority_claim: "NONE"
+    schema_and_validation:
+      p0_01:
+        candidate_a:
+          schema_version: "0.2.0"
+          record_types: 9
+          vector_count: 36
+          status: "DRAFT_NOT_CANONICAL_NOT_TESTED"
+        candidate_b:
+          schema_version: "INTEGER_2_CANDIDATE"
+          record_types: 11
+          vector_count: 36
+          status: "SUPPLEMENTAL_DRAFT_NOT_CANONICAL_NOT_TESTED"
+        canonical_selection: "NONE"
+        next_action: "CREATE_VERSIONED_SUCCESSOR_RESOLVING_A_01_THROUGH_A_10; PRESERVE_BOTH_CANDIDATES_AND_P01_IDENTIFIERS"
+      p0_02_ordinal_ownership: "DESIGN_ONLY; SYNTHETIC_CONFORMANCE_OPEN"
+      p0_03_typed_nullable_measurements: "DESIGN_ONLY; SYNTHETIC_CONFORMANCE_OPEN"
+      p0_04_publication_durability: "OPEN; NO_TARGET_PLATFORM_SELECTED"
+      ow2_cid_cbor_1: "DESIGN_ONLY; CROSS_LANGUAGE_CONFORMANCE_NOT_RUN; HASH_IDS_NOT_COMPUTED"
+    research_claims:
+      target_arxiv_claims_per_execution: 2
+      verified_new_claims_this_turn: []
+      unfilled_slots: 2
+      shortfall_reason: "NO_ARXIV_SEARCH_PERFORMED; BOUNDED_SCOPE_WAS_REPOSITORY_BRANCH_AND_PROCESS_RECONCILIATION; NO_CLAIMS_PADDED"
+      claim_fields: ["claim_id", "paper_title", "authors", "arxiv_id", "version", "direct_url", "research_question", "method", "reported_result_context", "mathematical_formulation", "assumptions", "limitations", "confounders", "project_relevance", "adaptation", "required_telemetry", "test_design", "falsifier", "evidence_class", "verification_status"]
+      ledger_separation: "EXTERNAL_SOURCE_CLAIMS; PROJECT_ADAPTATIONS; SYNTHETIC_MATH_CLAIMS; PROMOTED_CLAIMS_REMAIN_SEPARATE"
+      new_claims: []
+    pts:
+      status: "NO_NEW_PTS_EXPERIMENT"
+      execution_claim: "PTS_NOT_RUN_ON_CHATGPT_OR_OTHER_HOSTED_MODEL"
+      download_authorization: "NOT_GRANTED"
+      required_fields: ["model_identity", "dataset_revision", "task_prompt", "input_context", "expected_answer", "deterministic_checker", "success_failure_definition", "intervention", "baseline_condition", "altered_event_condition", "sample_count", "sampling_settings", "random_seed", "compute_budget", "time_budget", "output_fields", "confounders", "replication_requirement"]
+      score_separation: ["OBSERVED_TOKEN_PROBABILITY", "SENTENCE_LEVEL_PROBABILITY", "LATENT_READOUT", "HEURISTIC_EVENT_LINK", "CAUSAL_INTERVENTION_EVIDENCE"]
+    coverage_and_sampling:
+      priority_heroes: ["Moira", "Kiriko"]
+      deliberate_oversampling: true
+      2026_upload_preference: "PRIORITIZE_WHEN_QUALITY_AND_RELEVANCE_ARE_COMPARABLE"
+      historical_examples: "RETAIN_WHEN_COVERAGE_VALUE_IS_HIGH; KEEP_TRAINING_BACKTEST_COHORT_SEPARATE_AND_STRATIFIED"
+      competitive_rank: "UNKNOWN_UNLESS_SOURCE_VERIFIED"
+      match_formats: ["5v5", "6v6", "OTHER", "UNKNOWN"]
+      underrepresented_strata: "NOT_CHECKED"
+      current_hero_rank_map_mode_upload_year_counts: "NOT_CHECKED"
+      governance_conflict: "MODULE_GOVERNANCE_V1_2_PREVIOUSLY_STATED_2026_ONLY_SELECTION; CURRENT_USER_PROMPT ALLOWS VALUABLE HISTORICAL DISCOVERY. THIS PROCESS RETAINS HISTORICAL REFERENCE MATERIAL BUT DOES NOT CHANGE PROTECTED TRAINING/BACKTEST COHORT RULES WITHOUT SUCCESSOR GOVERNANCE REVIEW."
+    acquisition_and_safety:
+      ow2_blk_006: "ACTIVE"
+      rights_state: "UNKNOWN_DEFERRED"
+      media_bytes_acquired: 0
+      media_bytes_zero_semantics: "OBSERVED_NONE_ACQUIRED_THIS_TASK_STATE; NOT_A_STORAGE_CAPACITY_MEASUREMENT"
+      playback: "NOT_CHECKED"
+      annotation_adjudication: "NOT_STARTED"
+      training: "NOT_RUN"
+      empirical_transfer: "NOT_RUN"
+      production: "NOT_AUTHORIZED"
+      live_game_provider_account_network: "NOT_RUN_NOT_AUTHORIZED"
+      bridge_device_actuation: "NOT_RUN_NOT_AUTHORIZED"
+      hidden_or_restricted_tactical_fields: "EXCLUDED_OR_QUARANTINED; VARIABLE_REGISTRY_IS_NOT_PERMISSION"
+    checklist_audit:
+      checklist_path: "modules/overwatch-2/WORK_CHECKLIST.md"
+      checklist_blob: "68191c34944d64a7a2c74d7e793ffc2994c51e8b"
+      active_task_parent_and_children: 9
+      active_task_unique_ids: 9
+      active_task_checked: 0
+      active_task_open: 9
+      active_task_duplicate_ids: 0
+      active_task_orphan_children: 0
+      global_duplicate_id_audit: "FAIL_RETAINED; prior checklist audit records 37 duplicate IDs across historical/summary rows"
+      global_orphan_audit: "NOT_RECHECKED"
+      checklist_mutation: "NONE"
+    automation:
+      requested_cadence: "HOURLY"
+      hourly_automation_status: "NOT_CREATED"
+      scheduler_limitation: "automation_schedule_not_available; shared knowledge GK-017 records supported cadence as once/daily/weekly/monthly/yearly"
+      daily_substitution: "NOT_AUTHORIZED"
+    evidence:
+      video_playback: "NOT_CHECKED"
+      metadata_verification: "CATALOG_METADATA_ONLY; ROW_LEVEL_VERIFICATION_STATES_ARE_HETEROGENEOUS"
+      acquisition_authority: "UNKNOWN_DEFERRED"
+      synthetic_tests: "NOT_RUN"
+      empirical_validation: "NOT_RUN"
+      repository_readback: "PASS_FOR_PROCESS_DOC_SHARED_KNOWLEDGE_SIGN_IN_AND_SIGN_OUT; FOOTER_READBACK_PENDING"
+      branch_merge: "NONE"
+      tests_compile_ci_benchmark: "NOT_RUN"
+      media_bytes: "NONE_ACQUIRED"
+      training: "NOT_RUN"
+      live_activity: "NOT_RUN_NOT_AUTHORIZED"
+    claim_ledger:
+      new_claims: []
+      arxiv_claims:
+        target_per_execution: 2
+        verified_new_claims: []
+        shortfall_reason: "NO_ARXIV_SEARCH_IN_THIS_BOUNDED_RECONCILIATION_TURN"
+    decision_ledger:
+      - "Use community-development as the active task branch; do not wholesale merge main."
+      - "Preserve all branch candidates; require exact-file review and change-control gate before cherry-pick/merge."
+      - "Keep the two dependency-manager branches as competing candidates; do not install both."
+      - "Keep offline replay/event-ID work downstream and separate from source-video ingestion."
+      - "Keep synthetic/math research branch ledgers separate from external arXiv source claims."
+      - "Preserve P0-01 schema candidates A and B; no canonical selection."
+    verification_ledger:
+      - "PASS: current constitution, Atomic Read Map, module governance, shared knowledge, queue, checklist, formal definitions, catalog and relevant P0-01 reports fetched."
+      - "PASS: process document created and exact fetchback verified."
+      - "PASS: shared knowledge GK-018 appended and exact fetchback verified."
+      - "PASS: sign-in and sign-out rows appended and sign-out fetchback verified."
+      - "PASS: active video-ingestion checklist subtree has 9 unique rows, all open."
+      - "FAIL_RETAINED: prior global checklist audit reports 37 duplicate IDs; not repaired in this turn."
+      - "NOT_CHECKED: all 27 branch heads and file trees were not exhaustively audited."
+      - "NOT_RUN: tests, benchmarks, playback, annotation, acquisition, training and live operations."
+    improvement_ledger:
+      mathematical_transforms: []
+      skills_and_methods:
+        - "Unified seven-phase operating lifecycle with existing nine-stage governance overlay."
+        - "Added explicit branch reconciliation gate and separate source/metadata/playback/annotation/rights states."
+      domain_knowledge:
+        - "Main and community histories diverge; exact branch comparison is required before any integration."
+        - "Two competing PowerShell media dependency managers have different WinGet package IDs and remain untested."
+      governance_process:
+        - "Added additive unified process document and shared knowledge GK-018."
+        - "No measured process-efficiency improvement claimed."
+    process_efficiency:
+      accepted_new_candidates_per_review_minute: "NOT_MEASURED"
+      verified_metadata_fields_per_review_minute: "NOT_MEASURED"
+      duplicate_rejection_rate: "NOT_MEASURED"
+      accepted_claims_per_paper_review_minute: "NOT_MEASURED"
+      accepted_evidence_bytes_per_review_minute: "NOT_MEASURED"
+      decode_throughput: "NOT_MEASURED"
+      annotation_yield_per_processed_minute: "NOT_MEASURED"
+      branch_integration_conflict_rate: "NOT_MEASURED"
+      process_improvement_claim: "NONE"
+    blockers:
+      - "OW2-BLK-006 ACTIVE: rights, authority, media bytes, annotation truth, training, empirical transfer, production and live-use gates."
+      - "P0-01 successor schema required; Candidate A/B reconciliation incomplete."
+      - "P0-04 publication durability open; no platform selected."
+      - "Dependency-manager branches overlap and are not runtime-verified."
+      - "Offline replay comparator branch differs from community implementation; exact tests and adoption review pending."
+      - "Global checklist audit has retained duplicate-ID failures; not repaired."
+    next_handoff:
+      objective: "Adversarially review P0-01 Candidate A/B and branch mappings, then prepare a versioned successor schema preserving both candidates and all P01 identifiers."
+      completion_criteria:
+        - "Resolve Candidate A/B schema version convention."
+        - "Specify MediaObjectRevision and WorkerObservation lineage."
+        - "Add closed metric registry and typed unavailable reasons."
+        - "Add frame-row eligibility conditionals and independent expected-frame oracle fixtures."
+        - "Preserve all P01-01..P01-36 IDs."
+        - "Keep P0-04 platform durability and OW2-BLK-006 rights gate open."
+        - "No implementation or media access in the specification-only step."
