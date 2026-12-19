@@ -36,6 +36,11 @@ function Test-AuthorizedSource($Source) {
     $why=New-Object System.Collections.Generic.List[string]
     if ([string]$Source.authority_status -ne "AUTHORIZED") { $why.Add("AUTHORITY_NOT_AUTHORIZED") }
     if ([string]::IsNullOrWhiteSpace([string]$Source.authority_evidence_ref)) { $why.Add("AUTHORITY_EVIDENCE_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.source_owner)) { $why.Add("SOURCE_OWNER_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.authority_basis)) { $why.Add("AUTHORITY_BASIS_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.authority_reviewed_by) -or [string]::IsNullOrWhiteSpace([string]$Source.authority_reviewed_at_utc)) { $why.Add("HUMAN_AUTHORITY_REVIEW_MISSING") }
+    if ([string]::IsNullOrWhiteSpace([string]$Source.authority_evidence_path) -or -not (Test-Path -LiteralPath ([string]$Source.authority_evidence_path) -PathType Leaf)) { $why.Add("AUTHORITY_EVIDENCE_FILE_MISSING") }
+    elseif ((Get-FileSha256 ([string]$Source.authority_evidence_path)) -ne ([string]$Source.authority_evidence_sha256).ToLowerInvariant()) { $why.Add("AUTHORITY_EVIDENCE_HASH_MISMATCH") }
     if ([string]::IsNullOrWhiteSpace([string]$Source.permitted_purpose)) { $why.Add("PERMITTED_PURPOSE_MISSING") }
     if ([string]::IsNullOrWhiteSpace([string]$Source.retention_policy_ref)) { $why.Add("RETENTION_POLICY_MISSING") }
     if ([string]$Source.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") {
@@ -65,8 +70,9 @@ function Get-CatalogRows([string]$Path) {
         $rows.Add([ordered]@{
             source_id=$p[0].Trim(); title=$p[1].Trim(); creator_or_source=$p[2].Trim()
             signal=$p[3].Trim(); reference_url=$p[4].Trim(); catalog_verification=$p[5].Trim()
-            authority_status="UNKNOWN"; authority_evidence_ref=$null; permitted_purpose=$null
-            retention_policy_ref=$null; acquisition_method=$null; local_file=$null
+            authority_status="UNKNOWN"; authority_evidence_ref=$null; authority_evidence_path=$null; authority_evidence_sha256=$null
+            source_owner=$null; authority_basis=$null; authority_reviewed_by=$null; authority_reviewed_at_utc=$null
+            permitted_purpose=$null; retention_policy_ref=$null; acquisition_method=$null; local_file=$null
             direct_file_url=$null; expected_bytes=$null
             note="REFERENCE_ONLY; PUBLIC_VISIBILITY_IS_NOT_ACQUISITION_PERMISSION"
         })
@@ -122,11 +128,19 @@ function Invoke-SelfTest {
     Assert-True ($cross.Count -eq 2) "one event may reference both chunks it overlaps"
     $unknown=[pscustomobject]@{authority_status="UNKNOWN";acquisition_method=$null}
     Assert-True (-not (Test-AuthorizedSource $unknown).Eligible) "unknown rights fail closed"
-    $yt=[pscustomobject]@{authority_status="AUTHORIZED";authority_evidence_ref="ref";permitted_purpose="offline";retention_policy_ref="retention";acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://www.youtube.com/watch?v=x";expected_bytes=100}
-    $g=Test-AuthorizedSource $yt
-    Assert-True (-not $g.Eligible -and $g.Reasons -contains "PLATFORM_MEDIA_URL_NOT_SUPPORTED") "YouTube reference is not a direct file download"
-    $ok=[pscustomobject]@{authority_status="AUTHORIZED";authority_evidence_ref="ref";permitted_purpose="offline";retention_policy_ref="retention";acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100}
-    Assert-True ((Test-AuthorizedSource $ok).Eligible) "authorized owner-supplied direct file can pass preflight"
+    $evidence=[IO.Path]::GetTempFileName()
+    try {
+        [IO.File]::WriteAllText($evidence,"SYNTHETIC AUTHORITY EVIDENCE")
+        $evidenceHash=Get-FileSha256 $evidence
+        $base=@{authority_status="AUTHORIZED";authority_evidence_ref="SYNTHETIC-REF";authority_evidence_path=$evidence;authority_evidence_sha256=$evidenceHash;source_owner="SYNTHETIC_OWNER";authority_basis="SYNTHETIC_TEST_ONLY";authority_reviewed_by="SYNTHETIC_REVIEWER";authority_reviewed_at_utc="2026-01-01T00:00:00Z";permitted_purpose="offline synthetic test";retention_policy_ref="synthetic-retention"}
+        $yt=[pscustomobject]($base + @{acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://www.youtube.com/watch?v=x";expected_bytes=100})
+        $g=Test-AuthorizedSource $yt
+        Assert-True (-not $g.Eligible -and $g.Reasons -contains "PLATFORM_MEDIA_URL_NOT_SUPPORTED") "YouTube reference is not a direct file download"
+        $ok=[pscustomobject]($base + @{acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        Assert-True ((Test-AuthorizedSource $ok).Eligible) "owner-supplied direct file with hashed evidence and human review can pass preflight"
+        $badHash=[pscustomobject]($base + @{authority_evidence_sha256=("0"*64);acquisition_method="OWNER_SUPPLIED_DIRECT_FILE_URL";direct_file_url="https://media.example.org/owner.mp4";expected_bytes=100})
+        Assert-True ((Test-AuthorizedSource $badHash).Reasons -contains "AUTHORITY_EVIDENCE_HASH_MISMATCH") "authority evidence hash mismatch blocks source"
+    } finally { [IO.File]::Delete($evidence) }
     Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
     Write-Output ("PASS: {0} synthetic assertions" -f $script:Assertions)
 }
@@ -247,7 +261,7 @@ if ($Materialize) {
             $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
         }
         $summary.sources_processed++
-        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;title=[string]$s.title;reference_url=[string]$s.reference_url;creator_or_source=[string]$s.creator_or_source;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe_raw_sha256=$probe.RawSha256;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
+        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;title=[string]$s.title;reference_url=[string]$s.reference_url;creator_or_source=[string]$s.creator_or_source;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;authority_evidence_sha256=(Get-FileSha256 ([string]$s.authority_evidence_path));authority_review_status="USER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED";source_owner=[string]$s.source_owner;authority_basis=[string]$s.authority_basis;authority_reviewed_by=[string]$s.authority_reviewed_by;authority_reviewed_at_utc=[string]$s.authority_reviewed_at_utc;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe_raw_sha256=$probe.RawSha256;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
     }
     $jsonl=($chunkRecords | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 30 -Compress}) -join [Environment]::NewLine
     [IO.File]::WriteAllText((Join-Path $batch "chunk_manifest.jsonl"),$jsonl,(New-Object System.Text.UTF8Encoding($false)))
