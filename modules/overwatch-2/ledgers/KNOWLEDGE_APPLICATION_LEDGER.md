@@ -1296,3 +1296,11 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier:** A versioned dependency-input contract is produced with types, units, producer, lineage, completeness and unavailable semantics for all four symbols, and every dependency resolves against it.
 - **Project implication:** Define a closed typed input registry or add the missing dependencies as metric entries before semantic dependency propagation can be accepted.
 - **Verification:** Exact repository files fetched and cross-compared; no validator or metric computation executed; not promoted.
+
+
+## Claim-ID collision reconciliation — Stage 9 Step 7 second adversarial review (2026-12-19)
+
+- **Correction:** This continuation initially appended two draft entries under OW2-KNOW-049 and OW2-KNOW-050. A concurrent same-scope A9 review subsequently registered those same IDs with distinct canonical statements and provenance: OW2-KNOW-049 = EXTERNAL + DERIVATION format-annotation behavior, source OW2-SRC-102; OW2-KNOW-050 = OBSERVATION + DERIVATION for the four undefined dependency symbols. Duplicate IDs are not valid additional claims.
+- **Disposition:** The earlier entries titled “Signed-int64 schema limits must use exact decimal bounds” and “A metric registry requires semantic binding beyond a name allowlist” are superseded as claim records and retained only as static findings in report F-01/F-02. The canonical OW2-KNOW-049/050 entries from A9 control the IDs.
+- **Quota:** Two claims total for the turn, OW2-KNOW-049 and OW2-KNOW-050. No OW2-KNOW-051/052 created. The signed-int64, publication-state, duplicate-key parser, and other findings remain review findings, not separately counted claims.
+- **Source of reconciliation:** Formal Definitions amendment A9 blob 5d4b23d685fe36715844ef52bd4b6e12cc1768f9; A9 report blob af9300b7c7b98794e805106f08540d8883579573; corrected continuation report blob f198efb8eaffb8f1ac73b9d23a640279dab5cdf7.
