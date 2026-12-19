@@ -3219,3 +3219,23 @@ Both are preserved. The second report and Formal Definitions amendment A9 supply
 - **Acceptance:** no schema/registry/vector change; no validator implementation; no schema-engine or vector execution; no media access; no checklist closure.
 - **Next bounded objective:** create one consolidated F01–F11 remediation matrix/delta proposal, including severity, requirement, responsible layer, exact P01 vector or new subcase, parser-level duplicate-key gate, executable fixtures, acceptance criterion and falsifier; recommend successor version based on compatibility analysis. Preserve schema 0.3.0, Candidates A/B and P01-01..P01-36. No schema edits, validator implementation, engine/vector execution or media access in that slice.
 
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / root Turn 1 — OW2-EXP-001.f3 task-switch orientation
+
+### Stage 1 — state extraction and governance initialization
+
+- **User direction:** work on `zonedeth5/Lovense-Multi-Game-Companion`, branch `community-development`, Overwatch 2 module.
+- **Turn-open compliance:** Constitution v1.3 blob `30997c74d967e44928452b6bff6d5010cd786617`; Foundational Instructions v1.1 blob `5717a88e13def88ae8267c54ddc81fc9c8e9ed00`; Atomic Read Map blob `8280562c112a334d11b6c8851144dc39125581b1`; complete Shared Agent Knowledge blob `82a1054f50dd2a54864cd42b959fffc04441b140`; Module Primary Governance v1.2 blob `3984cc159aaea8a3ab611ddd9430af71b95c8cf2`; module instructions blob `24218f9f9e9aa035570f85b484af996f7ca9caed`.
+- **Repository state:** starting branch head `bda878815199fc18e9de921ff142f1535f1d5395`; sign-in commit `2a9de3e6b30bf1d2223c8f3ec9e1f6c409cc0a9d`. Parent `TASK-OW2-POC-001` remains IN_PROGRESS. Canonical checklist row `OW2-EXP-001.f3` remains unchecked/PARTIALLY_COMPLETE; public metadata slice is complete, binary/annotation audit remains unavailable.
+- **Pointer/preflight:** `OW2-PTR-EXP-001-F3`; BLK-003 RESOLVED for traceability only; BLK-006 ACTIVE. Receipt appended to `ledgers/ISSUE_BLOCKER_POINTERS.md`. PROCEED_WITH_LIMITS for synthetic/repository-only work; HOLD real-data truth, class-balance, duplicate-rate, source-independence, training, and production claims.
+- **Existing implementation discovered:** `tools/dataset-audit/audit_dataset.py` blob `a5b4775a0dab855c029c8ebc29996b74eb1c0f65`; focused tests blob `ce5848a7391d06abf0de405946d37d81f2f41a9b`. The existing utility already supports single-export YOLO/COCO parsing, per-class image/object counts, SHA-256, dHash candidate generation, split counts, optional source-group manifest metadata, annotation geometry checks, and source-read-only tests. It must be inspected fully before adding another parser.
+- **Related synthetic pipeline:** .a provenance envelope, .b source-group/exact-hash audit, .c semantic/lineage gate, .d TEMP-A grouping, and .e composed synthetic tests are separate from the original Roboflow binary audit. Their historical CI evidence is synthetic only; canonical .a–.e checklist statuses remain open as recorded.
+- **No data claims:** No 47/48-class image files, annotations, or manifests were present in the inspected branch records. Exact/perceptual duplicates, class counts from binaries, annotation semantics/geometry, and source/match/session grouping remain NOT_COMPUTED/UNKNOWN.
+- **Claims:** no new scientific claim in this governance/orientation stage; two claim slots remain NO_NEW_CLAIM because no new source review or derivation was performed.
+- **Architecture audit:** static review only; no runtime layer or pipeline hop added; performance/latency/resource overhead NOT_MEASURED. Audit entry appended to the shared architecture ledger.
+- **Process improvement:** NO_NEW_PROCESS_ADAPTATION; preserve the existing read-only audit tool rather than creating a duplicate before inspecting its full contract.
+- **Tests/builds:** NOT_RUN in this turn. No source code changed.
+- **Safety:** no dataset download, media bytes, annotation adjudication, model training, game/account/provider/network, bridge, device, or actuation operation.
+
+### Next bounded action
+
+Stage 2 — investigate one orthogonal, full-text research source on dataset manifest/provenance integrity or visual near-duplicate discovery; map only its testable principle to the existing OW2 audit tool. No code changes or real-data use in that stage.
