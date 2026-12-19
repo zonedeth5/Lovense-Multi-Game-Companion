@@ -142,3 +142,18 @@ Inspect the completed Windows PowerShell 5.1 Actions run(s) for the current core
 ## Next bounded action
 
 Add the relative-path, no-elevation Windows PowerShell 5.1 launcher and launcher-path tests only. Keep the full-runtime prohibited-API scan, user instructions, recursive checklist audit, and joint live verification open.
+
+
+## Stage 9 recursive acceptance audit — 2026-12-19
+
+- **Audit report:** `poc/ow2-lovense-ps1/STAGE9_RECURSIVE_ACCEPTANCE_AUDIT_2026-12-19.md`; created in commit `bc4244a002cac2ec6c08935e97d8374c59bae6ba`.
+- **Audit disposition:** PARENT POC NOT COMPLETE. The UI slice is implemented and its exact hosted CI run passed 138 assertions, but launcher, full-runtime static scan, user instructions, and final acceptance package remain open.
+- **State conflict reconciled:** prior root footer selected Stage 9 recursive audit while this handoff and queue still named launcher as next. Stage 9 audit is now recorded complete; launcher is again the next bounded implementation action.
+- **Integration gap:** the form currently consumes the UI-state controller and renders preview state. It does not invoke the audit exporter or JSON reader. AUDIT-READER-007 remains OPEN; do not describe the UI as an audit-record round-trip consumer.
+- **Historical inconsistency:** checklist's old evidence table still says GUI NOT_STARTED; the later UI addendum supersedes that status without deleting history. Checklist now carries an explicit reconciliation note.
+- **Tests:** no tests rerun during this audit. Prior run `50469463008`, job `155726946749`, exact tested commit `1a8db7e96257e460c64b400f0dad15aabaad53d3`, 138 assertions PASS remains the latest verified test evidence.
+- **Safety:** offline/mock-only; local visual review NOT_RUN; live game/provider/network/bridge/device/actuation DISABLED / NOT_RUN; no PR or merge.
+
+## Next bounded action
+
+Add the relative-path, no-elevation Windows PowerShell 5.1 launcher and launcher-path tests only. Keep audit-reader UI integration, full-runtime static scan, user instructions, and final acceptance as separate open checklist items.
