@@ -203,12 +203,15 @@ if ($Materialize) {
             foreach ($candidate in $plans[[string]$d]) { $chunkCandidates.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;target_duration_seconds=$d;chunk_id=$candidate.chunk_id;ownership_start_pts=$candidate.ownership_start_pts;ownership_end_pts_exclusive=$candidate.ownership_end_pts_exclusive;timebase_num=$probe.Num;timebase_den=$probe.Den;boundary_status=$candidate.boundary_status}) }
         }
         $oneDir=Join-Path $chunkDir $id; New-Item -ItemType Directory -Path $oneDir | Out-Null
-        $csv=Join-Path $oneDir "segments.csv"; $pattern=Join-Path $oneDir "chunk_%06d.mkv"
-        Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0","-segment_format","matroska",$pattern) "FFmpeg segmentation" | Out-Null
+        $csv=Join-Path $oneDir "segments.csv"; $sourceExtension=[IO.Path]::GetExtension($media)
+        if ([string]::IsNullOrWhiteSpace($sourceExtension)) { throw "Source extension is required for container-preserving segmentation." }
+        $pattern=Join-Path $oneDir ("chunk_%06d"+$sourceExtension)
+        Invoke-External $ffmpeg @("-hide_banner","-y","-i",$media,"-map","0:v:0","-map","0:a?","-c","copy","-f","segment","-segment_time","$ChunkSeconds","-segment_list",$csv,"-segment_list_type","csv","-reset_timestamps","0",$pattern) "FFmpeg segmentation" | Out-Null
         if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "FFmpeg segment list missing: $id" }
         $rows=@([IO.File]::ReadAllLines($csv) | Where-Object {-not [string]::IsNullOrWhiteSpace($_)} | ConvertFrom-Csv -Header @("start_seconds","end_seconds","file_name"))
         foreach ($row in $rows) {
-            $clip=Join-Path $oneDir ([string]$row.file_name)
+            $clip=[string]$row.file_name
+            if (-not [IO.Path]::IsPathRooted($clip)) { $clip=Join-Path $oneDir $clip }
             if (-not (Test-Path -LiteralPath $clip -PathType Leaf)) { throw "Chunk file missing: $clip" }
             $cp=Get-SourceProbe $ffprobe $clip
             $timebaseSame=($cp.Num -eq $probe.Num -and $cp.Den -eq $probe.Den)
@@ -229,10 +232,10 @@ if ($Materialize) {
             $label=[ordered]@{
                 label_record_version="0.1.0-candidate";source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;chunk_file=[IO.Path]::GetFileName($clip)
                 source_metadata=[ordered]@{
-                    game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;patch=if($s.patch){$s.patch}else{"UNKNOWN"}
+                    game=if($s.game){$s.game}else{"Overwatch 2"};upload_date=$s.upload_date;upload_year=if($s.upload_date -and ([DateTime]::TryParse([string]$s.upload_date,[ref]([DateTime]$null)))){([DateTime]$s.upload_date).Year}else{"UNKNOWN"};patch=if($s.patch){$s.patch}else{"UNKNOWN"}
                     map=if($s.map){$s.map}else{"UNKNOWN"};mode=if($s.mode){$s.mode}else{"UNKNOWN"};rank=if($s.rank){$s.rank}else{"UNKNOWN"}
                     composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
-                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"}
+                    creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role -eq "SUPPORT") -and ([string]$s.hero -in @("MOIRA","KIRIKO")) ){"SUPPORT_MOIRA_KIRIKO"}elseif([string]$s.role -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if($s.upload_date -and ([DateTime]$s.upload_date).Year -eq 2026){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif($s.upload_date){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
                 }
                 source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_AND_SEGMENT_START_MATCH"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
                 event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
@@ -243,7 +246,7 @@ if ($Materialize) {
             $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
         }
         $summary.sources_processed++
-        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe_raw_sha256=$probe.RawSha256;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
+        $sourceRecords.Add([pscustomobject]@{source_id=[string]$s.source_id;title=[string]$s.title;reference_url=[string]$s.reference_url;creator_or_source=[string]$s.creator_or_source;source_sha256=$hash;source_bytes=$size;authority_evidence_ref=[string]$s.authority_evidence_ref;permitted_purpose=[string]$s.permitted_purpose;retention_policy_ref=[string]$s.retention_policy_ref;probe_raw_sha256=$probe.RawSha256;probe=[ordered]@{container=$probe.Json.format.format_name;duration_seconds=$probe.Json.format.duration;codec=$probe.Stream.codec_name;width=$probe.Stream.width;height=$probe.Stream.height;timebase_num=$probe.Num;timebase_den=$probe.Den;start_pts=$probe.Start;duration_ts=$probe.Duration;end_pts_exclusive=$probe.End;avg_frame_rate=$probe.Stream.avg_frame_rate;r_frame_rate=$probe.Stream.r_frame_rate;frame_rate_semantics="DESCRIPTIVE_ONLY"};virtual_candidate_plans=$plans})
     }
     $jsonl=($chunkRecords | ForEach-Object {ConvertTo-Json -InputObject $_ -Depth 30 -Compress}) -join [Environment]::NewLine
     [IO.File]::WriteAllText((Join-Path $batch "chunk_manifest.jsonl"),$jsonl,(New-Object System.Text.UTF8Encoding($false)))
