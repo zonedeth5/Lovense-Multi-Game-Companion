@@ -3191,3 +3191,15 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - Canonical new claims this turn: OW2-KNOW-049 (format annotation, EXTERNAL + DERIVATION; OW2-SRC-102) and OW2-KNOW-050 (undefined derived-metric dependency symbols, OBSERVATION + DERIVATION). Exactly two claims; no additional claim IDs created.
 - Scoped checklist audit: 9 rows, 0 checked, 9 open, 0 duplicate IDs; PASS_WITH_OPEN_WORK. Wider global duplicate-ID finding remains FAIL_RETAINED.
 - **Next bounded objective:** prepare a versioned 0.3.1 remediation matrix/delta proposal for A9 F01–F11; preserve 0.3.0, Candidates A/B and P01-01..P01-36. No schema file changes, validator implementation, engine/vector execution or media access.
+
+
+## Concurrent Stage 9 Step 7 review reconciliation — 2026-12-19
+
+Two same-scope second-pass reports were produced against the same exact 0.3.0/schema, registry and vector blobs:
+
+1. `research/OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md`, blob `f198efb8eaffb8f1ac73b9d23a640279dab5cdf7`, initially F-01..F-06 and then an additive claim-collision correction.
+2. `research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md`, blob `af9300b7c7b98794e805106f08540d8883579573`, expanded F01–F11.
+
+Both are preserved. The second report and Formal Definitions amendment A9 supply the broader F01–F11 remediation set. The claim ledger's collision reconciliation makes OW2-KNOW-049 (format-annotation behavior) and OW2-KNOW-050 (four undefined metric dependency inputs) the only two claims counted for this turn. GK-021 corrects the registry dependency description; GK-022 records the concurrent-report coordination issue.
+
+**Disposition:** REVIEW_COMPLETE / CONSOLIDATED_REMEDIATION_HANDOFF_REQUIRED. No schema/registry/vector artifact changed; no canonical selection; no acceptance checkbox closed. Do not independently choose 0.3.1 versus 0.4.0 from the conflicting historical recommendations. The next bounded slice is a consolidated F01–F11 remediation matrix/delta proposal, including duplicate-key parser-boundary and executable fixture requirements, with an explicit successor-version recommendation. Preserve 0.3.0, Candidates A/B and P01-01..P01-36. No schema edits, validator implementation, engine/vector execution or media access in that slice.
