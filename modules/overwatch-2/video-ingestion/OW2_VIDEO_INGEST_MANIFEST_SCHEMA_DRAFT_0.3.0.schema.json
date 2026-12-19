@@ -750,7 +750,7 @@
       ]
     },
     "metric_registry_revision": {
-      "const": "OW2-VIDEO-METRIC-REGISTRY-v1"
+      "const": "OW2-VIDEO-METRIC-REGISTRY-v1.0.0"
     },
     "metric_name": {
       "enum": [
@@ -1998,7 +1998,6 @@
                       "event_type",
                       "nominal_interval",
                       "uncertainty_interval",
-                      "abstention_reason",
                       "adjudication_ref"
                     ],
                     "additionalProperties": false,
