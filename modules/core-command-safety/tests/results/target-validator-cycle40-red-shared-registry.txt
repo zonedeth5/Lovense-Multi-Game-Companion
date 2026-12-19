@@ -1,0 +1,13 @@
+TDD RED — shared replay registry requirement before implementation
+Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; Linux x86_64
+Command: javac -Xlint:all -Werror -d out <authorization grant tests>
+Exit status: 1
+Observed: 5 compiler errors because AuthorizationGrantValidator.ReplayRegistry and the three-argument constructor did not yet exist.
+Representative stderr:
+AuthorizationGrantValidatorTest.java:87: error: cannot find symbol
+    illegal(() -> new AuthorizationGrantValidator(Duration.ZERO, () -> 1L,
+        new AuthorizationGrantValidator.ReplayRegistry()));
+  symbol:   class ReplayRegistry
+  location: class AuthorizationGrantValidator
+...
+5 errors

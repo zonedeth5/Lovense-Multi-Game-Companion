@@ -1,0 +1,84 @@
+protocol: "Local Multi-Game Lovense Companion / three-worker focus-pair loop"
+state_schema: "yaml_state_persistence_footer"
+schema_version: "1.2"
+run: 2
+cycle: 94
+turn: 1
+module: "fortnite-zero-build"
+task_id: "FTNZB-PAIR-001.a"
+current_step: "Implement and synthetically verify a pure binding gate between the lifecycle's current provider generation/match epoch and the mode/context projection."
+status: "DONE_LOCALLY; SYNTHETICALLY_CHECKED; PAIR_INTEGRATION_OPEN"
+branch: "community-development"
+worker_assignments:
+  worker_01:
+    module: "core-command-safety"
+    pair: "admission snapshot binding + dispatch revalidation"
+    status: "Existing child A CI diagnosis remains active; child B follows accepted A."
+  worker_02:
+    module: "fortnite-zero-build"
+    pair: "session/match lifecycle + mode/playlist/context projection"
+    status: "Current turn completed; next turn FTNZB-PAIR-001.b."
+  worker_03:
+    module: "overwatch-2"
+    pair: "dataset/annotation source-group integrity + temporal event grouping/evaluation"
+    status: "Assignment retained; next canonical provenance/label contract slice."
+focus_pair:
+  feature_a: "Session/match lifecycle"
+  feature_b: "Mode/playlist/context projection"
+  relationship: "Context is returned only when lifecycle eligibility is true and observation provider generation and match epoch exactly equal the current lifecycle generation and active epoch."
+  next: "Wire the pure gate into the projection call path, then add end/ambiguity/gap/restart adversarial cases."
+knowledge_claim:
+  id: "FTNZB-KNOW-002"
+  class: "DEFINITION + DERIVATION"
+  claim: "A context observation is bound to the current match only when both provider generation and local match epoch match; matching either identifier alone is insufficient."
+  source: "SESSION_MATCH_LIFECYCLE_CONTRACT_v0.1.0 sections 2-3; lifecycle_model.py active_epoch_id/provider_generation/observation_eligible"
+  status: "RECORDED; adaptation proposed; not promoted"
+verification:
+  unit_tests: "9/9 passed"
+  lifecycle_integration_tests: "3/3 passed against exact repository lifecycle model"
+  total: "12/12 passed"
+  py_compile: "PASS"
+  lifecycle_dependency_blob_match: "PASS; local Git blob SHA-1 fe1069478b8b6390baaecafbb26a4a37e5a63e4e equals repository blob"
+  evidence_class: "SIMULATION/SYNTHETIC; not empirical/live"
+  live_provider_game_account_bridge_device: "NOT_RUN"
+  performance_overhead: "NOT_MEASURED"
+  independent_yaml_parser: "NOT_RUN"
+rights: "UNKNOWN / DEFERRED; no clearance or live-use permission inferred"
+user_acceptance: "USER_ONLY"
+checklist:
+  focus_pair_checklist: "modules/fortnite-zero-build/FOCUS_PAIR_CHECKLIST.md"
+  primary_module_checklist: "Unchanged; focus-pair supplement is additive; parent tasks remain open."
+  recursive_audit:
+    id: "CHK-AUDIT-2026-12-14-FTNZB-PAIR-001-CYCLE94-TURN1"
+    result: "PASS_WITH_OPEN_WORK"
+    rows: 12
+    checked: 5
+    unchecked: 7
+    duplicate_ids: 0
+    orphan_children: 0
+    checked_parents_with_open_descendants: 0
+repository:
+  result_commit: "8ca97a90abb2e7372543695beebde84aadb71c9f"
+  result_blob: "51a58b636d3774926092661d7a8e754872e35b78"
+  handoff_commit: "03aaf22d74ccf30e070c2266ee860938802d19d2"
+  handoff_blob: "806e01ec0e8b3fcabc81d104e0ce1f9b2db13ae1"
+  README_blob: "1a901050a6ea4b806e5a28755e9cd3609c5392ba"
+  knowledge_ledger_blob: "86d880784eb745dc371fe70e43e60ef226cc9aae"
+  focus_pair_checklist_blob: "d5d69abe397b1d19858bdb5f52260e7eed391a48"
+  source_blob: "4b72382b31d6b80fe930fdbe61a0afff766add2a"
+  unit_test_blob: "74b4df2edf5e60b4c3dabc0e1652c787358b003d"
+  integration_test_blob: "d958e539e20b5d5086ef8addf807dd9229a7bc0f"
+  final_fetchback: "PASS for source, both tests, result artifact, README, focus-pair checklist, knowledge ledger, handoff, and turn YAML."
+architecture_overhead:
+  review: "STATIC_REVIEW"
+  new_runtime_stages: 0
+  new_provider_calls: 0
+  new_queues_or_polling: 0
+  new_bridge_or_device_paths: 0
+  measured_latency_cpu_memory_storage: "NOT_MEASURED"
+next_turn:
+  run: 2
+  cycle: 94
+  turn: 2
+  task_id: "FTNZB-PAIR-001.b"
+  title: "Wire lifecycle epoch binding into the mode/context projection path and test match-end/ambiguity/gap/restart rejection."

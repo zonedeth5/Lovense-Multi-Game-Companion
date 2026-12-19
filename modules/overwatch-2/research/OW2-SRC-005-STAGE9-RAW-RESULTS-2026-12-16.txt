@@ -1,0 +1,54 @@
+TASK-OW2-SRC-005 — Stage 9 canonical typed-envelope adversarial results
+Run 2 / Global Cycle 115 / Overwatch Module Cycle 114 / Turn 1
+Branch: community-development
+Environment: isolated local container, Python 3.13.5; synthetic fixtures only.
+
+Canonical files tested:
+- modules/overwatch-2/research/eligibility-oracle/eligibility_envelope.py
+  final blob: ad9c5583e9271ec6beb15ad5a02b279a2d253017
+- modules/overwatch-2/research/eligibility-oracle/test_eligibility_envelope.py
+  final blob: 9615c34e30a5384f88ad08e41ac8657f1c302e61
+- modules/overwatch-2/research/eligibility-oracle/eligibility_oracle.py
+  blob: 10ec495200a62c0a2fb7357b008810ecfceb5ed3
+- modules/overwatch-2/research/eligibility-oracle/test_eligibility_oracle.py
+  blob: bb00d58a22de9966c27b2c98e14bf3401fc25165
+
+RED:
+- Before hardening, seven added adversarial regression cases failed with assertion failures (not import/runtime errors): missing explicit evidence status, naive timestamp accepted, future evidence accepted, extra component accepted, no result digest, and revoked evidence accepted. A separate malformed UNKNOWN evidence-reference test also failed before its guard was added.
+- A preliminary local test harness attempt had a fixture argument error (duplicate CURRENT argument); it was corrected before the valid RED run and is not counted as test evidence.
+
+GREEN:
+Command: python -m unittest discover -v
+Exit: 0
+Summary: Ran 38 tests in 0.013s — OK.
+Breakdown: 26 typed-envelope tests; 12 primitive tests, including exhaustive 3^7 = 2,187 T/F/U combinations.
+Command: python -m py_compile eligibility_oracle.py eligibility_envelope.py test_eligibility_oracle.py test_eligibility_envelope.py
+Exit: 0
+Python: 3.13.5
+
+Targeted mutation checks (each run against a temporary mutated copy; the canonical source was restored afterward):
+1. Replaced exact component-set equality with subset-only acceptance.
+   Target test: test_component_inventory_rejects_unlisted_extra_component
+   Expected detection: ValueError not raised; test exit 1. DETECTED.
+2. Disabled future-evidence timestamp comparison.
+   Target test: test_evidence_observed_after_evaluation_is_rejected
+   Expected detection: ValueError not raised; test exit 1. DETECTED.
+3. Removed asset_revision from the digest payload.
+   Target test: test_binding_digest_changes_for_revision_purpose_component_and_evidence_revision
+   Expected detection: digest collision for changed revision; test exit 1. DETECTED.
+4. Removed malformed evidence-reference validation from UNKNOWN applicability.
+   Target test: test_unknown_applicability_rejects_malformed_evidence_reference
+   Expected detection: ValueError not raised; test exit 1. DETECTED.
+5. Disabled CURRENT-status enforcement for T/F.
+   Target test: test_revoked_evidence_cannot_support_true_or_false
+   Expected detection: ValueError not raised; test exit 1. DETECTED.
+Mutation score: 5/5 targeted mutations detected. This is a narrow mutation check, not a general mutation-coverage score.
+
+Not run:
+- Full repository test suite
+- GitHub Actions / CI
+- Windows, Colab, GPU, or live-game execution
+- Asset download/inspection, annotation review, inference, training, or external data access
+- Runtime, memory, latency, storage, or developer-time benchmarks
+
+All test fixtures were synthetic. Results establish only local structural behavior of the research adapter; they do not establish evidence truth, rights, source-owner authority, freshness, legal permission, production readiness, or authorization.

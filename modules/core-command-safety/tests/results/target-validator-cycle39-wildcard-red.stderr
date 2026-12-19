@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.AssertionError: expected rejection TARGET_WILDCARD_FORBIDDEN
+	at domain.command.StopTargetValidatorTest.check(StopTargetValidatorTest.java:136)
+	at domain.command.StopTargetValidatorTest.expect(StopTargetValidatorTest.java:120)
+	at domain.command.StopTargetValidatorTest.rejectsWildcardTargets(StopTargetValidatorTest.java:51)
+	at domain.command.StopTargetValidatorTest.main(StopTargetValidatorTest.java:14)

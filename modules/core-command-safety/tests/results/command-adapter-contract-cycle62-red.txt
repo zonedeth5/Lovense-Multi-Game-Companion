@@ -1,0 +1,3 @@
+javac -Xlint:all -Werror -d /tmp/core-cycle62/out /tmp/core-cycle62/src/domain/command/CommandAdmissionQueue.java /tmp/core-cycle62/src/domain/adapter/CommandAdapterContractTest.java
+exit: 1
+Expected RED: CommandAdapter symbol unavailable before production interface creation; 20 compiler errors, all unresolved CommandAdapter symbols/types.

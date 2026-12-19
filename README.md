@@ -1,8 +1,8 @@
 # Lovense Multi-Game Companion
 
-A local-first desktop companion for manually selected game sessions in **Overwatch 2**, **Deadlock**, and **Fortnite**, using the documented Lovense Remote LAN interface.
+A local-first desktop companion for manually selected game sessions in **Overwatch 2** and **Fortnite Battle Royale — Zero Build**, using the documented Lovense Remote LAN interface.
 
-> **Status: documentation scaffold.** This repository currently contains project scope, safety requirements, and contribution guidance. It does not yet contain a working application or a verified device integration.
+> **Status: early scaffold.** The repository contains requirements, architecture boundaries, and a Windows diagnostic proof of concept. It does not yet contain a working game companion or verified device integration.
 
 ## Project boundaries
 
@@ -13,6 +13,10 @@ A local-first desktop companion for manually selected game sessions in **Overwat
 - Fail closed when configuration, connection freshness, or command state is uncertain.
 - An HTTP acknowledgement is transport-level evidence, not proof of physical device behavior.
 
+## Modular development rule
+
+Build small, independently testable modules behind explicit interfaces. If a task is blocked by an unresolved dependency, missing evidence, or unsafe coupling, do not force the implementation or silently weaken constraints. Document the blocker and acceptance criteria, then add a separate module or adapter with a mock/test boundary so other work can continue. See docs/MODULE_DEVELOPMENT.md.
+
 ## Initial safety baseline
 
 - Default intensity: 3; hard maximum: 5.
@@ -22,24 +26,44 @@ A local-first desktop companion for manually selected game sessions in **Overwat
 - Emergency Stop has priority over ordinary commands.
 - No broad LAN scans, remote command server, disabled TLS verification, or plaintext secrets.
 
-These are requirements, not claims of implementation or validation. See [docs/SAFETY.md](docs/SAFETY.md).
+These are requirements, not claims of implementation or validation. See docs/SAFETY.md.
+
+## Local diagnostic proof of concept
+
+Windows users can double-click poc/Run-Diagnostics.cmd. It asks for consent, collects a bounded hardware/OS/runtime summary, and writes a JSON report locally. It does not upload anything, inspect game processes, read personal files, collect credentials, or send device commands. Review the report before sharing it. See poc/README.md.
+
+## Governance and execution
+
+All manual and scheduled loops use a generic queue-driven process. Each run claims one bounded task from docs/governance/OUTSTANDING_TASKS.md, advances its implementation checklist, updates the process-improvement ledger, and leaves a handoff. The three scheduled automations share this process; none is permanently limited to a research, engineering, or verification stage.
+
+- docs/governance/FOUNDATIONAL_AGENT_INSTRUCTIONS.md — protected operating foundation.
+- docs/governance/OUTSTANDING_TASKS.md — shared task queue.
+- docs/governance/MODULE_WORK_CHECKLIST.md — three-tier implementation checklist.
+- docs/governance/PROCESS_IMPROVEMENT_LEDGER.md — 10% process-improvement allocation and reusable learning.
+- docs/governance/MODULE_WORKSPACE_TEMPLATE.md — cloneable structure for each module.
+- STATE_CONSTITUTION.md — protected project constitution.
+- YAML_PERSISTENCE_STATE_FOOTER.yaml — current state pointer.
+- docs/verification/ — deferred joint verification records.
 
 ## Repository layout
 
-- `docs/ARCHITECTURE.md` — component boundaries and architecture.
-- `docs/SAFETY.md` — safety invariants and failure behavior.
-- `docs/LOVENSE_INTEGRATION.md` — evidence gates for LAN integration.
-- `CONTRIBUTING.md` — pull-request workflow.
-- `SECURITY.md` — vulnerability reporting.
+- docs/ARCHITECTURE.md — component boundaries.
+- docs/MODULE_DEVELOPMENT.md — modularization and blocker-handling rules.
+- docs/SAFETY.md — safety invariants.
+- docs/LOVENSE_INTEGRATION.md — bridge/API contract and evidence gates.
+- docs/governance/ — queue, foundations, checklists, and improvement ledger.
+- poc/ — opt-in local diagnostic POC.
+- CONTRIBUTING.md — pull-request workflow.
+- SECURITY.md — vulnerability reporting.
 
 ## Development
 
-The community contribution branch is `community-development`. Please target pull requests to that branch unless a maintainer specifies otherwise.
+The default and integration branch is `main`. Work in `community-development` and target pull requests to `main` unless a maintainer specifies otherwise.
 
-No runtime, build system, or test command is defined yet. Do not infer that a feature is implemented merely because it appears in design documentation.
+No runtime, build system, or test command is defined yet for the companion application. Do not infer that a feature is implemented merely because it appears in design documentation. The diagnostics POC is a separate utility and does not establish application or device-integration readiness.
 
 ## License and trademarks
 
-Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+Licensed under the Apache License 2.0; see LICENSE.
 
 Lovense and the named games are trademarks of their respective owners. This independent project is not endorsed by Lovense or the game publishers.

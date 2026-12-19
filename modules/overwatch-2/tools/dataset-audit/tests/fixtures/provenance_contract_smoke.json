@@ -1,0 +1,73 @@
+{
+  "records": [
+    {
+      "schema_version": "0.1.0",
+      "record_id": "SYN-REC-001",
+      "provenance": {
+        "dataset_id": "synthetic-dataset",
+        "dataset_version": "1",
+        "export_id": "synthetic-export-001",
+        "asset_id": "SYN-ASSET-001",
+        "asset_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_group_id": "SYN-GROUP-001",
+        "split_assignment": "train",
+        "split_evidence": [
+          "synthetic-fixture"
+        ],
+        "verification_status": "VERIFIED"
+      },
+      "annotation": {
+        "annotation_id": "SYN-ANN-001",
+        "original_label": "synthetic_event_candidate",
+        "normalized_label": "synthetic_event_candidate",
+        "semantic_review_status": "REVIEWED_CONFIRMED",
+        "spatial_bounds": {
+          "x": 0.1,
+          "y": 0.2,
+          "width": 0.3,
+          "height": 0.4
+        },
+        "temporal_reference": {
+          "timebase": "synthetic-frame-clock",
+          "source_clock": "fixture-clock-001",
+          "frame_index": 12,
+          "validity_state": "VALID",
+          "uncertainty_ms": 0
+        }
+      },
+      "lineage": {
+        "parent_record_ids": [],
+        "transformation_id": "fixture-authoring",
+        "transformation_version": "1",
+        "evidence_refs": [
+          "fixture:record-001"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "record_id": "SYN-REC-002",
+      "provenance": {
+        "dataset_id": "synthetic-dataset",
+        "dataset_version": "1",
+        "export_id": "synthetic-export-001",
+        "asset_id": "SYN-ASSET-002",
+        "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_group_id": null,
+        "split_assignment": null,
+        "split_evidence": [],
+        "verification_status": "UNKNOWN"
+      },
+      "annotation": {
+        "annotation_id": "SYN-ANN-002",
+        "original_label": "unreviewed_detection",
+        "semantic_review_status": "UNREVIEWED",
+        "temporal_reference": null
+      },
+      "lineage": {
+        "parent_record_ids": [],
+        "evidence_refs": []
+      }
+    }
+  ]
+}

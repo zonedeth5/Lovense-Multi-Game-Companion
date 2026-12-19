@@ -1,0 +1,2126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lovense:ow2:video-ingest:manifest:0.3.0",
+  "title": "OW2 Video Ingestion Manifest — Reconciled Successor Draft 0.3.0",
+  "description": "Noncanonical successor design draft reconciling preserved Candidates A and B. Structural JSON Schema only; semantic validation and independent fixture oracles remain separate. OW2-CID-CBOR-1 computed IDs remain gated on cross-language conformance. Version convention: semantic string 0.3.0. Candidate B's integer version 2 remains preserved only in the source candidate. The versioned metric registry is OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json; check-level dispositions preserve Candidate A's non-binary outcomes.",
+  "$defs": {
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "COMPUTED"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "NOT_COMPUTED"
+            },
+            "reason_code": {
+              "enum": [
+                "IDENTITY_INPUT_UNKNOWN",
+                "IDENTITY_INPUT_AMBIGUOUS",
+                "PROFILE_NOT_CONFORMANT",
+                "PARENT_ID_UNAVAILABLE",
+                "UNSUPPORTED_SOURCE_ADAPTER"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason_code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "revision_ref": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "enum": [
+            "SOURCE",
+            "MEDIA_OBJECT",
+            "TIMESTAMP_MAP",
+            "CHUNK_PLAN",
+            "CHUNK_OWNERSHIP",
+            "JOB",
+            "ATTEMPT",
+            "WORKER_OBSERVATION",
+            "VALIDATION_RESULT",
+            "PUBLICATION_RESULT",
+            "ANNOTATION_SIDE_CAR"
+          ]
+        },
+        "record_type": {
+          "enum": [
+            "SourceReference",
+            "MediaObjectRevision",
+            "TimestampMapRevision",
+            "ChunkPlanRevision",
+            "ChunkOwnership",
+            "Job",
+            "Attempt",
+            "WorkerObservation",
+            "ValidationResult",
+            "PublicationRevision",
+            "AnnotationSidecarRevision"
+          ]
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        }
+      },
+      "required": [
+        "relation",
+        "record_type",
+        "identity"
+      ],
+      "additionalProperties": false
+    },
+    "rational": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": -9223372036854776000,
+          "maximum": 9223372036854776000
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854776000
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "metric": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "VALUE"
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/$defs/rational"
+                }
+              ]
+            },
+            "origin": {
+              "enum": [
+                "SOURCE_REPORTED",
+                "MEASURED",
+                "DERIVED",
+                "ESTIMATED"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "method_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimator_revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uncertainty": {
+              "$ref": "#/$defs/uncertainty"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "origin",
+            "unit",
+            "evidence_ref",
+            "method_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "UNAVAILABLE"
+            },
+            "reason": {
+              "enum": [
+                "NOT_REQUESTED",
+                "NOT_ATTEMPTED",
+                "NOT_REPORTED_BY_SOURCE",
+                "SOURCE_EXPLICIT_UNKNOWN",
+                "NOT_APPLICABLE",
+                "UNSUPPORTED",
+                "REDACTED",
+                "MEASUREMENT_FAILED",
+                "INVALID_SOURCE_VALUE",
+                "INCOMPLETE_COVERAGE",
+                "ZERO_DENOMINATOR",
+                "INSUFFICIENT_SAMPLES",
+                "DEPENDENCY_UNAVAILABLE"
+              ]
+            },
+            "detail_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "ESTIMATED"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "estimator_revision",
+              "uncertainty"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "estimator_revision"
+                  ]
+                },
+                {
+                  "required": [
+                    "uncertainty"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "timestamp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "PRESENT"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -9223372036854776000,
+              "maximum": 9223372036854776000
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "MISSING"
+            },
+            "reason": {
+              "enum": [
+                "NOT_REPORTED_BY_SOURCE",
+                "SOURCE_EXPLICIT_UNKNOWN",
+                "INVALID_SOURCE_VALUE"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "AUTHORIZED",
+            "UNKNOWN",
+            "NOT_EVALUATED",
+            "EXPIRED",
+            "REVOKED",
+            "OUT_OF_SCOPE",
+            "DENIED"
+          ]
+        },
+        "authority_basis": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "METADATA_READ",
+              "MEDIA_READ",
+              "HASH",
+              "PROBE",
+              "DECODE",
+              "CHUNK",
+              "ANNOTATE",
+              "TRAIN"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "valid_until_utc": {
+          "$ref": "#/$defs/optional_datetime"
+        },
+        "retention_policy_ref": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/optional_text"
+        }
+      },
+      "required": [
+        "status",
+        "authority_basis",
+        "purpose",
+        "allowed_operations",
+        "valid_until_utc",
+        "retention_policy_ref",
+        "evidence_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "AUTHORIZED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "authority_basis": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "purpose": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "valid_until_utc": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "retention_policy_ref": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              "evidence_ref": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "const": "org.lovense.ow2.video-ingest"
+        },
+        "schema_version": {
+          "const": "0.3.0"
+        },
+        "record_type": {
+          "enum": [
+            "SourceReference",
+            "MediaObjectRevision",
+            "TimestampMapRevision",
+            "ChunkPlanRevision",
+            "ChunkOwnership",
+            "Job",
+            "Attempt",
+            "WorkerObservation",
+            "ValidationResult",
+            "PublicationRevision",
+            "AnnotationSidecarRevision"
+          ]
+        },
+        "record_revision_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "parent_revision_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revision_ref"
+          }
+        },
+        "created_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "const": "TASK-OW2-VIDEO-INGEST-001"
+            },
+            "run": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "global_cycle": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "worker_alias": {
+              "type": "string"
+            },
+            "toolchain_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "config_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "task_id",
+            "worker_alias"
+          ],
+          "additionalProperties": false
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "record_type",
+        "record_revision_id",
+        "parent_revision_refs",
+        "created_at_utc",
+        "provenance",
+        "payload"
+      ]
+    },
+    "frameRow": {
+      "type": "object",
+      "properties": {
+        "decoder_output_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packet_index": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "UNAVAILABLE"
+                },
+                "reason": {
+                  "enum": [
+                    "NOT_REPORTED",
+                    "NOT_APPLICABLE",
+                    "DECODER_INTERFACE_LIMITATION"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "dts": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "pts": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "keyframe": {
+          "type": "boolean"
+        },
+        "presentation_segment_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "equal_pts_group_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligibility": {
+          "enum": [
+            "ELIGIBLE",
+            "QUARANTINED"
+          ]
+        },
+        "frame_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantine_reason": {
+          "enum": [
+            "MISSING_PTS",
+            "AMBIGUOUS_PRESENTATION_ORDER",
+            "INVALID_TIMESTAMP",
+            "DECODER_DISCONTINUITY",
+            "SOURCE_CORRUPTION"
+          ]
+        }
+      },
+      "required": [
+        "decoder_output_index",
+        "packet_index",
+        "dts",
+        "pts",
+        "keyframe",
+        "presentation_segment_ordinal",
+        "equal_pts_group_ordinal",
+        "eligibility"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "eligibility": {
+                "const": "ELIGIBLE"
+              }
+            },
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "properties": {
+              "pts": {
+                "properties": {
+                  "state": {
+                    "const": "PRESENT"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              }
+            },
+            "required": [
+              "frame_ordinal"
+            ],
+            "not": {
+              "required": [
+                "quarantine_reason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "eligibility": {
+                "const": "QUARANTINED"
+              }
+            },
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "quarantine_reason"
+            ],
+            "not": {
+              "required": [
+                "frame_ordinal"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pts": {
+                "properties": {
+                  "state": {
+                    "const": "MISSING"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              }
+            },
+            "required": [
+              "pts"
+            ]
+          },
+          "then": {
+            "properties": {
+              "eligibility": {
+                "const": "QUARANTINED"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "optional_text": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "PRESENT"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "UNAVAILABLE"
+            },
+            "reason": {
+              "enum": [
+                "NOT_PROVIDED",
+                "NOT_APPLICABLE",
+                "REDACTED",
+                "UNKNOWN",
+                "NOT_EVALUATED"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "optional_datetime": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "PRESENT"
+            },
+            "value": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "UNAVAILABLE"
+            },
+            "reason": {
+              "enum": [
+                "NOT_PROVIDED",
+                "NOT_APPLICABLE",
+                "REDACTED",
+                "UNKNOWN",
+                "NOT_EVALUATED"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "metric_registry_revision": {
+      "const": "OW2-VIDEO-METRIC-REGISTRY-v1.0.0"
+    },
+    "metric_name": {
+      "enum": [
+        "source_duration_ns",
+        "decoded_frame_count",
+        "eligible_frame_count",
+        "quarantined_frame_count",
+        "unique_pts_count",
+        "equal_pts_group_count",
+        "timestamp_discontinuity_count",
+        "chunk_count",
+        "chunk_duration_ns",
+        "chunk_overrun_ns",
+        "decode_wall_time_ns",
+        "processing_wall_time_ns",
+        "processed_media_duration_ns",
+        "decode_throughput_fps",
+        "media_seconds_per_wall_second",
+        "peak_memory_bytes",
+        "queue_occupancy",
+        "producer_idle_ns",
+        "consumer_idle_ns",
+        "load_imbalance_ratio",
+        "event_interval_coverage",
+        "frames_per_required_interval",
+        "annotation_yield_per_processed_minute",
+        "timestamp_uncertainty_ns",
+        "semantic_boundary_uncertainty_ns"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "ABSOLUTE_BOUNDS",
+            "CONFIDENCE_INTERVAL",
+            "STANDARD_ERROR",
+            "EMPIRICAL_QUANTILES"
+          ]
+        },
+        "lower": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ]
+        },
+        "upper": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ]
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/rational"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "method_ref",
+        "evidence_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ABSOLUTE_BOUNDS",
+                  "CONFIDENCE_INTERVAL",
+                  "EMPIRICAL_QUANTILES"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "lower",
+              "upper"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CONFIDENCE_INTERVAL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "confidence_level"
+            ]
+          }
+        }
+      ]
+    },
+    "interval": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "PRESENT"
+            },
+            "start": {
+              "$ref": "#/$defs/rational"
+            },
+            "end": {
+              "$ref": "#/$defs/rational"
+            },
+            "clock_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "state",
+            "start",
+            "end",
+            "clock_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "UNAVAILABLE"
+            },
+            "reason": {
+              "enum": [
+                "NOT_OBSERVED",
+                "INSUFFICIENT_EVIDENCE",
+                "CLOCK_INCOMPATIBLE",
+                "REDACTED",
+                "NOT_APPLICABLE",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "SourceReference"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "URL_REFERENCE",
+                    "LOCAL_FIXTURE"
+                  ]
+                },
+                "source_namespace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "artifact_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "canonicalization_profile": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "canonical_source_identity": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "metadata_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "authority": {
+                  "$ref": "#/$defs/authority"
+                }
+              },
+              "required": [
+                "source_kind",
+                "source_namespace",
+                "artifact_type",
+                "canonicalization_profile",
+                "canonical_source_identity",
+                "metadata_revision",
+                "authority"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "MediaObjectRevision"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "source_reference_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "content_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "byte_length": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "immutable_object_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "acquisition_record_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "authority_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                }
+              },
+              "required": [
+                "source_reference_ref",
+                "content_sha256",
+                "byte_length",
+                "immutable_object_ref",
+                "acquisition_record_ref",
+                "authority_ref"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "TimestampMapRevision"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "source_reference_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "media_object_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "stream_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "decoder_fingerprint": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "presentation_order_policy": {
+                  "const": "PINNED_DECODER_PRESENTATION_OUTPUT"
+                },
+                "timebase": {
+                  "$ref": "#/$defs/rational"
+                },
+                "frame_table": {
+                  "type": "object",
+                  "properties": {
+                    "artifact_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "record_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "encoding": {
+                      "enum": [
+                        "JSONL",
+                        "CBOR",
+                        "PARQUET"
+                      ]
+                    },
+                    "row_schema_id": {
+                      "const": "org.lovense.ow2.video-ingest.frame-row.v3"
+                    },
+                    "ordering": {
+                      "const": "DECODER_OUTPUT_INDEX_ASCENDING"
+                    },
+                    "oracle_profile_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "artifact_ref",
+                    "sha256",
+                    "record_count",
+                    "encoding",
+                    "row_schema_id",
+                    "ordering",
+                    "oracle_profile_ref"
+                  ],
+                  "additionalProperties": false
+                },
+                "segments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "segment_ordinal": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "start_output_index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "end_output_index_exclusive": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "reason": {
+                        "enum": [
+                          "STREAM_START",
+                          "PTS_DECREASE",
+                          "SOURCE_DISCONTINUITY",
+                          "DECODER_DISCONTINUITY"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "segment_ordinal",
+                      "start_output_index",
+                      "end_output_index_exclusive",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "map_status": {
+                  "enum": [
+                    "COMPLETE",
+                    "PARTIAL",
+                    "FAILED",
+                    "QUARANTINED"
+                  ]
+                },
+                "counts": {
+                  "type": "object",
+                  "properties": {
+                    "decoded": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "eligible": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "quarantined": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "missing_pts": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "repeated_pts_groups": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "discontinuities": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "non_monotonic": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "decoded",
+                    "eligible",
+                    "quarantined",
+                    "missing_pts",
+                    "repeated_pts_groups",
+                    "discontinuities",
+                    "non_monotonic"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "source_reference_ref",
+                "stream_index",
+                "decoder_fingerprint",
+                "presentation_order_policy",
+                "timebase",
+                "frame_table",
+                "segments",
+                "map_status",
+                "counts"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "ChunkPlanRevision"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "timestamp_map_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "algorithm_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "algorithm_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target_duration_ns": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "boundary_policy": {
+                  "const": "HALF_OPEN_ELIGIBLE_ORDINALS"
+                },
+                "equal_pts_policy": {
+                  "const": "GROUP_INTACT"
+                },
+                "context_policy": {
+                  "enum": [
+                    "NONE",
+                    "NON_OWNING_REFERENCES"
+                  ]
+                },
+                "ordered_ownership_refs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/revision_ref"
+                  }
+                }
+              },
+              "required": [
+                "timestamp_map_ref",
+                "algorithm_id",
+                "algorithm_version",
+                "boundary_policy",
+                "equal_pts_policy",
+                "context_policy",
+                "ordered_ownership_refs"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "ChunkOwnership"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "timestamp_map_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "chunk_plan_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "segment_ordinal": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "start_frame_ordinal": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_frame_ordinal_exclusive": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "terminal_boundary_kind": {
+                  "enum": [
+                    "ORDINAL_BOUNDARY",
+                    "SEGMENT_END",
+                    "DOMAIN_END"
+                  ]
+                },
+                "context_frame_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "timestamp_map_ref",
+                "chunk_plan_ref",
+                "segment_ordinal",
+                "start_frame_ordinal",
+                "end_frame_ordinal_exclusive",
+                "terminal_boundary_kind",
+                "context_frame_refs"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "Job"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "chunk_ownership_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "operation": {
+                  "enum": [
+                    "PROBE",
+                    "DECODE",
+                    "EXTRACT",
+                    "VALIDATE",
+                    "AGGREGATE"
+                  ]
+                },
+                "processor_build_fingerprint": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "config_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "expected_output_schema": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "idempotency_key": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "chunk_ownership_ref",
+                "operation",
+                "processor_build_fingerprint",
+                "config_digest",
+                "expected_output_schema",
+                "idempotency_key"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "Attempt"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "job_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "attempt_ordinal": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "enum": [
+                    "QUEUED",
+                    "RUNNING",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "CANCELLED",
+                    "DEFERRED"
+                  ]
+                },
+                "retry_of_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "execution_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "started_at_utc": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "ended_at_utc": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "failure_class": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "job_ref",
+                "attempt_ordinal",
+                "status",
+                "execution_id"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "WorkerObservation"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "attempt_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "observation_sequence": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "observed_at_utc": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "source_time_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "metrics": {
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "#/$defs/metric_name"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "raw_samples_ref": {
+                  "$ref": "#/$defs/optional_text"
+                },
+                "metric_registry_revision": {
+                  "$ref": "#/$defs/metric_registry_revision"
+                },
+                "sample_interval_ns": {
+                  "$ref": "#/$defs/rational"
+                },
+                "sample_provider": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "attempt_ref",
+                "observation_sequence",
+                "observed_at_utc",
+                "metrics",
+                "metric_registry_revision",
+                "sample_interval_ns",
+                "sample_provider"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "ValidationResult"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "validator_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input_revision_refs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/revision_ref"
+                  },
+                  "minItems": 1
+                },
+                "vector_packet_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "disposition": {
+                  "enum": [
+                    "PASS",
+                    "FAIL",
+                    "DEFERRED",
+                    "NOT_RUN"
+                  ]
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "check_id": {
+                        "type": "string"
+                      },
+                      "disposition": {
+                        "enum": [
+                          "PASS",
+                          "FAIL",
+                          "DEFERRED",
+                          "NOT_RUN",
+                          "ACCEPT_AS_UNDEFINED",
+                          "ACCEPT_AS_ORDER_UNRESOLVED",
+                          "DEFER_PUBLICATION",
+                          "ACCEPT_AS_UNAVAILABLE",
+                          "ACCEPT_DEDUPLICATED"
+                        ]
+                      },
+                      "error_refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "check_id",
+                      "disposition",
+                      "error_refs"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "record_type": {
+                        "type": "string"
+                      },
+                      "record_revision_id": {
+                        "$ref": "#/$defs/identity"
+                      },
+                      "expected_constraint": {
+                        "type": "string"
+                      },
+                      "observed_class": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "path",
+                      "record_type",
+                      "record_revision_id",
+                      "expected_constraint",
+                      "observed_class"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "validator_revision",
+                "input_revision_refs",
+                "vector_packet_revision",
+                "disposition",
+                "checks",
+                "errors"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "PublicationRevision"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "result_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "publication_state": {
+                  "enum": [
+                    "STAGED",
+                    "VALIDATED_UNCOMMITTED",
+                    "COMMITTED",
+                    "ABORTED"
+                  ]
+                },
+                "manifest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "output_digests": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "minItems": 1
+                },
+                "commit_marker_sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "durability_profile_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "result_ref",
+                "publication_state",
+                "manifest_sha256",
+                "output_digests",
+                "commit_marker_sha256",
+                "durability_profile_ref"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "AnnotationSidecarRevision"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "source_reference_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "timestamp_map_ref": {
+                  "$ref": "#/$defs/revision_ref"
+                },
+                "annotation_schema_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "adjudication_revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event_identity": {
+                        "$ref": "#/$defs/identity"
+                      },
+                      "event_family": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label_state": {
+                        "enum": [
+                          "OBSERVED",
+                          "INFERRED",
+                          "AMBIGUOUS",
+                          "MISSING",
+                          "UNDEFINED",
+                          "ORDER_UNRESOLVED"
+                        ]
+                      },
+                      "evidence_frame_refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1
+                      },
+                      "evidence_spans": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "chunk_ref": {
+                              "type": "string"
+                            },
+                            "start_frame_ordinal": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "end_frame_ordinal_exclusive": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "chunk_ref",
+                            "start_frame_ordinal",
+                            "end_frame_ordinal_exclusive"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1
+                      },
+                      "clock_ref": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "nominal_interval": {
+                        "$ref": "#/$defs/interval"
+                      },
+                      "uncertainty_interval": {
+                        "$ref": "#/$defs/interval"
+                      },
+                      "evidence_origin": {
+                        "enum": [
+                          "DIRECT_FRAME",
+                          "MODEL",
+                          "HUMAN_REVIEW",
+                          "METADATA"
+                        ]
+                      },
+                      "review_state": {
+                        "enum": [
+                          "UNREVIEWED",
+                          "IN_REVIEW",
+                          "ADJUDICATED",
+                          "DISPUTED"
+                        ]
+                      },
+                      "confidence": {
+                        "$ref": "#/$defs/metric"
+                      },
+                      "method_ref": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "reviewer_ref": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "event_type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "abstention_reason": {
+                        "enum": [
+                          "LOW_CONFIDENCE",
+                          "INSUFFICIENT_FRAMES",
+                          "OCCLUSION",
+                          "AMBIGUOUS_EVENT",
+                          "CLOCK_UNRESOLVED",
+                          "SOURCE_UNAVAILABLE",
+                          "OTHER"
+                        ]
+                      },
+                      "adjudication_ref": {
+                        "$ref": "#/$defs/optional_text"
+                      }
+                    },
+                    "required": [
+                      "event_identity",
+                      "event_family",
+                      "label_state",
+                      "evidence_frame_refs",
+                      "evidence_spans",
+                      "clock_ref",
+                      "evidence_origin",
+                      "review_state",
+                      "confidence",
+                      "method_ref",
+                      "reviewer_ref",
+                      "event_type",
+                      "nominal_interval",
+                      "uncertainty_interval",
+                      "adjudication_ref"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "label_state": {
+                              "const": "OBSERVED"
+                            }
+                          },
+                          "required": [
+                            "label_state"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "evidence_origin": {
+                              "enum": [
+                                "DIRECT_FRAME",
+                                "HUMAN_REVIEW"
+                              ]
+                            },
+                            "evidence_frame_refs": {
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "evidence_frame_refs"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "label_state": {
+                              "const": "INFERRED"
+                            }
+                          },
+                          "required": [
+                            "label_state"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "evidence_origin": {
+                              "const": "MODEL"
+                            },
+                            "method_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uncertainty_interval": {
+                              "properties": {
+                                "state": {
+                                  "const": "PRESENT"
+                                }
+                              },
+                              "required": [
+                                "state"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "method_ref"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "label_state": {
+                              "enum": [
+                                "AMBIGUOUS",
+                                "MISSING",
+                                "UNDEFINED",
+                                "ORDER_UNRESOLVED"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "label_state"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "abstention_reason"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "source_reference_ref",
+                "timestamp_map_ref",
+                "annotation_schema_revision",
+                "adjudication_revision",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "parent_revision_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/revision_ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "payload",
+            "parent_revision_refs"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  ]
+}

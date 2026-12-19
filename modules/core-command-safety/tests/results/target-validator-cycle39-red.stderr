@@ -1,0 +1,97 @@
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:107: error: cannot find symbol
+    private static StopTargetValidator validator(AtomicLong clock) {
+                   ^
+  symbol:   class StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:111: error: package StopTargetValidator does not exist
+    private static StopTargetValidator.TargetRef target(String id, String snapshot, long generation) {
+                                      ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:115: error: package StopTargetValidator does not exist
+    private static StopTargetValidator.DiscoverySnapshot snapshot(String id, long generation, long captured, String... toys) {
+                                      ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:119: error: package StopTargetValidator does not exist
+    private static void expect(StopTargetValidator.Rejection expected, StopTargetValidator.ValidationResult actual) {
+                                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:119: error: package StopTargetValidator does not exist
+    private static void expect(StopTargetValidator.Rejection expected, StopTargetValidator.ValidationResult actual) {
+                                                                                          ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:26: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_MISSING,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:32: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_EMPTY,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:34: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_EMPTY,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:40: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_NON_CANONICAL,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:42: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_NON_CANONICAL,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:44: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_NON_CANONICAL,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:51: error: package StopTargetValidator does not exist
+            expect(StopTargetValidator.Rejection.TARGET_WILDCARD_FORBIDDEN,
+                                      ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:58: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_SNAPSHOT_UNAVAILABLE,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:60: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_SNAPSHOT_MISMATCH,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:62: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_SNAPSHOT_MISMATCH,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:68: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_UNKNOWN,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:70: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_DUPLICATE_IN_SNAPSHOT,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:76: error: package StopTargetValidator does not exist
+        long maxAge = StopTargetValidator.DEFAULT_TARGET_SNAPSHOT_MAX_AGE.toNanos();
+                                         ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:78: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_SNAPSHOT_STALE,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:81: error: package StopTargetValidator does not exist
+        expect(StopTargetValidator.Rejection.TARGET_SNAPSHOT_STALE,
+                                  ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:87: error: package StopTargetValidator does not exist
+        long maxAge = StopTargetValidator.DEFAULT_TARGET_SNAPSHOT_MAX_AGE.toNanos();
+                                         ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:94: error: cannot find symbol
+        expectIllegalArgument(() -> new StopTargetValidator(Duration.ZERO, () -> 1L));
+                                        ^
+  symbol:   class StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:95: error: cannot find symbol
+        expectIllegalArgument(() -> new StopTargetValidator(Duration.ofSeconds(-1), () -> 1L));
+                                        ^
+  symbol:   class StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:96: error: cannot find symbol
+        expectIllegalArgument(() -> new StopTargetValidator(Duration.ofSeconds(Long.MAX_VALUE), () -> 1L));
+                                        ^
+  symbol:   class StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:108: error: cannot find symbol
+        return new StopTargetValidator(StopTargetValidator.DEFAULT_TARGET_SNAPSHOT_MAX_AGE, clock::get);
+                   ^
+  symbol:   class StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:108: error: cannot find symbol
+        return new StopTargetValidator(StopTargetValidator.DEFAULT_TARGET_SNAPSHOT_MAX_AGE, clock::get);
+                                       ^
+  symbol:   variable StopTargetValidator
+  location: class StopTargetValidatorTest
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:112: error: package StopTargetValidator does not exist
+        return new StopTargetValidator.TargetRef(id, snapshot, generation);
+                                      ^
+/tmp/core-command-safety-cycle39/src/test/java/domain/command/StopTargetValidatorTest.java:116: error: package StopTargetValidator does not exist
+        return new StopTargetValidator.DiscoverySnapshot(id, generation, captured, List.of(toys));
+                                      ^
+28 errors

@@ -1,0 +1,20 @@
+test_P01_complete_record_accepted (test_provenance_validator.ProvenanceValidatorTests.test_P01_complete_record_accepted) ... ok
+test_P02_provider_unknown_is_not_adapter_version (test_provenance_validator.ProvenanceValidatorTests.test_P02_provider_unknown_is_not_adapter_version) ... ok
+test_P03_unknown_source_time_stays_unknown (test_provenance_validator.ProvenanceValidatorTests.test_P03_unknown_source_time_stays_unknown) ... ok
+test_P04_uncertainty_is_preserved (test_provenance_validator.ProvenanceValidatorTests.test_P04_uncertainty_is_preserved) ... ok
+test_P05_generation_mismatch_rejected (test_provenance_validator.ProvenanceValidatorTests.test_P05_generation_mismatch_rejected) ... ok
+test_P06_clock_domains_are_incomparable (test_provenance_validator.ProvenanceValidatorTests.test_P06_clock_domains_are_incomparable) ... ok
+test_P07_unknown_evidence_does_not_authorize_interpretation (test_provenance_validator.ProvenanceValidatorTests.test_P07_unknown_evidence_does_not_authorize_interpretation) ... ok
+test_P08_unknown_policy_fails_closed (test_provenance_validator.ProvenanceValidatorTests.test_P08_unknown_policy_fails_closed) ... ok
+test_P09_unsupported_major_preserved_opaque (test_provenance_validator.ProvenanceValidatorTests.test_P09_unsupported_major_preserved_opaque) ... ok
+test_P10_sensitive_fields_rejected (test_provenance_validator.ProvenanceValidatorTests.test_P10_sensitive_fields_rejected) ... ok
+test_P11_correction_is_new_linked_record_and_inputs_unchanged (test_provenance_validator.ProvenanceValidatorTests.test_P11_correction_is_new_linked_record_and_inputs_unchanged) ... ok
+test_P12_unknown_policy_is_not_retention_permission (test_provenance_validator.ProvenanceValidatorTests.test_P12_unknown_policy_is_not_retention_permission) ... ok
+test_P13_event_may_be_null (test_provenance_validator.ProvenanceValidatorTests.test_P13_event_may_be_null) ... ok
+test_P14_duplicate_id_rejected (test_provenance_validator.ProvenanceValidatorTests.test_P14_duplicate_id_rejected) ... ok
+test_P15_invalid_monotonic_or_generation_rejected (test_provenance_validator.ProvenanceValidatorTests.test_P15_invalid_monotonic_or_generation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

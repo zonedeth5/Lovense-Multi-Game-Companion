@@ -1,0 +1,33 @@
+Run 1 / Cycle 48 — exact committed-byte verification
+
+Environment:
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+javac 21.0.12.1
+Linux 0088634bbd56 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+
+Git blob identity:
+CommandAdmissionQueue.java 51b6a5036d9d73c34b19565954250f197821b62d
+CommandAdmissionQueueTest.java 4ead0d04d4832e69ba72008e15f50f97d35a2669
+
+Expected repository blobs:
+CommandAdmissionQueue.java 51b6a5036d9d73c34b19565954250f197821b62d
+CommandAdmissionQueueTest.java 4ead0d04d4832e69ba72008e15f50f97d35a2669
+
+Compile:
+javac -Xlint:all -Werror -d /tmp/core-cycle48/out /tmp/core-cycle48/src/main/java/domain/command/CommandAdmissionQueue.java /tmp/core-cycle48/src/test/java/domain/command/CommandAdmissionQueueTest.java
+Compile exit: 0
+
+Execute:
+java -ea -cp /tmp/core-cycle48/out domain.command.CommandAdmissionQueueTest
+stdout:
+PASS: 5 scheduler admission queue scenarios
+Test exit: 0
+stderr: empty
+
+Interpretation:
+The exact committed source and test bytes were staged in the isolated container. Their Git blob hashes exactly match the branch-fetched GitHub blob IDs. The focused test suite therefore passed against the exact committed pair, not a reconstruction.
+
+Limit:
+The full repository script scripts/test-core-command-safety.sh was NOT_RUN. A shallow clone attempt failed because the container could not resolve github.com; the complete set of repository Java source/test files was not present in the container. This does not invalidate the focused exact-byte run. No live bridge, device, game, or account operation occurred.

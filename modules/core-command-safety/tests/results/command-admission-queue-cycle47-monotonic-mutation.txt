@@ -1,0 +1,7 @@
+Run 1 / Cycle 47 — mutation check
+Mutation: reject any admission receipt whose monotonic expiry value is <= 0.
+Expected: signed monotonic timestamp regression test fails because monotonic instants are opaque signed values and policy validation owns expiry.
+Observed:
+java.lang.AssertionError: monotonic clock instants may be negative; admission policy owns expiry validation
+Exit: 1
+Mutation removed; focused suite then passed 5 scenarios.

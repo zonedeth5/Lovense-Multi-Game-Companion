@@ -1,0 +1,28 @@
+TDD RED — Run 1 / Global Cycle 67 / Turn 1
+Workflow: Core Command Safety
+GitHub Actions run: 48821519020
+Commit: 4cb39328806db034b8eb09e29db84b386821a599
+Result: expected compilation failure before CommandAdmissionService implementation.
+Observed compiler diagnostic: cannot find symbol: class CommandAdmissionService in src/test/java/domain/command/CommandAdmissionServiceTest.java.
+The failure was caused by the intentionally absent implementation, not by a test syntax error. Workflow exact-blob verification passed before compilation. This is the recorded RED gate.
+
+Intervening CI infrastructure result:
+Run 48822128050 on commit aa409079e9f27e379be02a7e3ca81365d716db77 failed at exact Git blob verification because a concurrent update changed scripts/test-core-command-safety.sh while the workflow still pinned the prior blob. No Java compilation or test execution occurred in that run. The workflow pin was refreshed to the current runner blob.
+
+TDD GREEN — exact committed source/test revision
+Workflow: Core Command Safety
+GitHub Actions run: 48822727277
+Commit: 7341b88850c4e6d8f4e7ba37d29ec5f0d4278d3e
+Conclusion: SUCCESS
+Environment: GitHub-hosted Ubuntu 26.04; Eclipse Temurin Java 21.0.13+2
+Compile flags: javac -Xlint:all -Werror
+Runtime flags: java -ea
+Exact Git blob checks: PASS
+Raw test stdout lines:
+PASS: 44 assertions across 10 target-validation scenarios
+PASS: 1088 assertions across 16 authorization-grant scenarios
+PASS: 5 scheduler admission queue scenarios
+PASS: 5 typed adapter contract scenarios
+PASS: 62 assertions across 7 typed admission scenarios
+Workflow exit: 0
+No live bridge, network, game/account, or device operation.

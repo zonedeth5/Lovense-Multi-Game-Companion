@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "vector_set_id": "OW2-P0-01-CONFORMANCE-0.2.0",
+  "status": "SPECIFICATION_ONLY_NOT_EXECUTED",
+  "schema_path": "modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.2.0.schema.json",
+  "schema_version": "0.2.0",
+  "execution_policy": "Each vector must run against a pinned validator revision. Fixture generators must produce deterministic inputs from seed 0; no media bytes required. Expected result codes are normative targets, not observed outcomes.",
+  "vectors": [
+    {
+      "id": "P01-01",
+      "scenario": "CFR PyAV/Decord frame count and timestamp agreement",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "TIMESTAMP_MAP_EQUIVALENT_FOR_FIXTURE_ONLY"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-02",
+      "scenario": "B-frame packet order differs from presentation order",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "PRESENTATION_ORDER_PRESERVED_DTS_DIAGNOSTIC_ONLY"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-03",
+      "scenario": "Equal-PTS group split across ownership chunks",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "CHUNK_EQUAL_PTS_GROUP_SPLIT",
+        "semantic_outcome": "CHUNK_EQUAL_PTS_GROUP_SPLIT"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-04",
+      "scenario": "Negative signed PTS with positive timebase",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "PTS_SIGNED_INTEGER_VALID"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-05",
+      "scenario": "Missing PTS frame assigned an eligible ordinal",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "FRAME_MISSING_PTS_MUST_QUARANTINE",
+        "semantic_outcome": "FRAME_MISSING_PTS_MUST_QUARANTINE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-06",
+      "scenario": "PTS decrease without new segment boundary",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "TIMESTAMP_DECREASE_REQUIRES_SEGMENT",
+        "semantic_outcome": "TIMESTAMP_DECREASE_REQUIRES_SEGMENT"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-07",
+      "scenario": "Large positive PTS gap without discontinuity signal",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "PTS_GAP_RETAINED_WITHIN_SEGMENT"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-08",
+      "scenario": "Same PTS value occurs in two distinct segments",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "EQUAL_PTS_GROUP_SEGMENT_SCOPED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-09",
+      "scenario": "Two chunks own the same eligible ordinal",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "OWNERSHIP_DUPLICATE_PRIMARY_OWNER",
+        "semantic_outcome": "OWNERSHIP_DUPLICATE_PRIMARY_OWNER"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-10",
+      "scenario": "Complete map has an unowned eligible ordinal",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "OWNERSHIP_COVERAGE_GAP",
+        "semantic_outcome": "OWNERSHIP_COVERAGE_GAP"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-11",
+      "scenario": "One chunk spans two presentation segments",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "CHUNK_CROSSES_SEGMENT",
+        "semantic_outcome": "CHUNK_CROSSES_SEGMENT"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-12",
+      "scenario": "DOMAIN_END encoded as max_pts plus one",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "TERMINAL_BOUNDARY_NOT_ORDINAL",
+        "semantic_outcome": "TERMINAL_BOUNDARY_NOT_ORDINAL"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-13",
+      "scenario": "Context-only frame counted as primary ownership",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "CONTEXT_REFERENCE_COUNTS_AS_OWNER",
+        "semantic_outcome": "CONTEXT_REFERENCE_COUNTS_AS_OWNER"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-14",
+      "scenario": "PARTIAL timestamp map claims complete ownership",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "INCOMPLETE_MAP_CANNOT_PASS_COMPLETE",
+        "semantic_outcome": "INCOMPLETE_MAP_CANNOT_PASS_COMPLETE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-15",
+      "scenario": "Measured zero with evidence and method references",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "METRIC_ZERO_IS_VALUE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-16",
+      "scenario": "Null metric lacks metric-local unavailable reason",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_NULL_WITHOUT_STATE",
+        "semantic_outcome": "METRIC_NULL_WITHOUT_STATE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-17",
+      "scenario": "VALUE metric also supplies unavailable reason",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_VALUE_HAS_UNAVAILABLE_REASON",
+        "semantic_outcome": "METRIC_VALUE_HAS_UNAVAILABLE_REASON"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-18",
+      "scenario": "UNAVAILABLE metric also supplies value",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_UNAVAILABLE_HAS_VALUE",
+        "semantic_outcome": "METRIC_UNAVAILABLE_HAS_VALUE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-19",
+      "scenario": "Unavailable reason is outside closed vocabulary",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_REASON_UNKNOWN",
+        "semantic_outcome": "METRIC_REASON_UNKNOWN"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-20",
+      "scenario": "Rational denominator zero or absent",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "RATIONAL_DENOMINATOR_INVALID",
+        "semantic_outcome": "RATIONAL_DENOMINATOR_INVALID"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-21",
+      "scenario": "Derived ratio denominator is zero",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT_AS_UNAVAILABLE",
+        "stable_error_code": null,
+        "semantic_outcome": "METRIC_ZERO_DENOMINATOR"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-22",
+      "scenario": "Derived metric input is unavailable",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT_AS_UNAVAILABLE",
+        "stable_error_code": null,
+        "semantic_outcome": "METRIC_DEPENDENCY_UNAVAILABLE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-23",
+      "scenario": "ESTIMATED metric omits estimator revision or uncertainty",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_ESTIMATE_MISSING_UNCERTAINTY",
+        "semantic_outcome": "METRIC_ESTIMATE_MISSING_UNCERTAINTY"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-24",
+      "scenario": "Incompatible units aggregated without conversion lineage",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "METRIC_UNIT_CONVERSION_LINEAGE_MISSING",
+        "semantic_outcome": "METRIC_UNIT_CONVERSION_LINEAGE_MISSING"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-25",
+      "scenario": "Hash ID emitted before cross-language profile conformance",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ID_PROFILE_NOT_CONFORMANCE_CERTIFIED",
+        "semantic_outcome": "ID_PROFILE_NOT_CONFORMANCE_CERTIFIED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-26",
+      "scenario": "Unknown schema version or duplicate map key",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ENVELOPE_SCHEMA_OR_DUPLICATE_KEY",
+        "semantic_outcome": "ENVELOPE_SCHEMA_OR_DUPLICATE_KEY"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-27",
+      "scenario": "Retry overwrites prior attempt output",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ATTEMPT_MUTATION_OR_OVERWRITE",
+        "semantic_outcome": "ATTEMPT_MUTATION_OR_OVERWRITE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-28",
+      "scenario": "Annotation references different source/timestamp-map revision",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ANNOTATION_LINEAGE_MISMATCH",
+        "semantic_outcome": "ANNOTATION_LINEAGE_MISMATCH"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-29",
+      "scenario": "One event spans chunks with multiple evidence refs",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "ANNOTATION_EVENT_IDENTITY_PRESERVED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-30",
+      "scenario": "AMBIGUOUS or MISSING label becomes positive truth",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ANNOTATION_STATE_PROMOTION_FORBIDDEN",
+        "semantic_outcome": "ANNOTATION_STATE_PROMOTION_FORBIDDEN"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-31",
+      "scenario": "Title/chapter metadata is treated as observed frame label",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ANNOTATION_METADATA_NOT_FRAME_EVIDENCE",
+        "semantic_outcome": "ANNOTATION_METADATA_NOT_FRAME_EVIDENCE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-32",
+      "scenario": "OBSERVED annotation has no evidence frame refs",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "REJECT",
+        "stable_error_code": "ANNOTATION_OBSERVED_EVIDENCE_REQUIRED",
+        "semantic_outcome": "ANNOTATION_OBSERVED_EVIDENCE_REQUIRED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-33",
+      "scenario": "Interval endpoints use incompatible clocks",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT_AS_UNDEFINED",
+        "stable_error_code": null,
+        "semantic_outcome": "TIMEBASE_CLOCK_INCOMPATIBLE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-34",
+      "scenario": "Ordering uncertainty interval straddles zero",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT_AS_ORDER_UNRESOLVED",
+        "stable_error_code": null,
+        "semantic_outcome": "EVENT_ORDER_UNRESOLVED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-35",
+      "scenario": "Event spans adjacent chunks with duplicate context refs",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "ACCEPT",
+        "stable_error_code": null,
+        "semantic_outcome": "EVENT_DEDUP_BY_ID_AND_EVIDENCE_LINEAGE"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01-36",
+      "scenario": "Publication lacks verified commit marker",
+      "fixture_kind": "SYNTHETIC_MINIMAL_RECORD_MUTATION",
+      "seed": 0,
+      "expected": {
+        "disposition": "DEFER_PUBLICATION",
+        "stable_error_code": null,
+        "semantic_outcome": "PUBLICATION_COMMIT_MARKER_UNVERIFIED"
+      },
+      "evidence_class": "DEFINITION",
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

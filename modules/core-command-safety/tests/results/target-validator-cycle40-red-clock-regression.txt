@@ -1,0 +1,10 @@
+TDD RED — cross-validator monotonic clock regression
+Environment: OpenJDK 21.0.12.1 / javac 21.0.12.1; Linux x86_64
+Command: java -ea -cp out domain.command.AuthorizationGrantValidatorTest
+Exit status: 1
+Exact stderr:
+Exception in thread "main" java.lang.AssertionError: expected rejection CLOCK_REGRESSION
+    at domain.command.AuthorizationGrantValidatorTest.check(AuthorizationGrantValidatorTest.java:135)
+    at domain.command.AuthorizationGrantValidatorTest.expect(AuthorizationGrantValidatorTest.java:133)
+    at domain.command.AuthorizationGrantValidatorTest.rejectsMonotonicClockRegression(AuthorizationGrantValidatorTest.java:109)
+    at domain.command.AuthorizationGrantValidatorTest.main(AuthorizationGrantValidatorTest.java:15)

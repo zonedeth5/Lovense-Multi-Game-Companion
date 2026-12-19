@@ -1,0 +1,63 @@
+name: Core Command Safety
+
+on:
+  push:
+    branches: [community-development]
+    paths:
+      - "src/**"
+      - "scripts/test-core-command-safety.sh"
+      - ".github/workflows/core-command-safety.yml"
+  pull_request:
+    branches: [community-development]
+    paths:
+      - "src/**"
+      - "scripts/test-core-command-safety.sh"
+      - ".github/workflows/core-command-safety.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact triggering commit
+        uses: actions/checkout@v4
+      - name: Verify committed Git blob identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r expected file; do
+            actual="$(git hash-object "$file")"
+            printf '%s  %s\\n' "$actual" "$file"
+            test "$actual" = "$expected"
+          done <<'EOF'
+          4f414f9fbffe3d8c0bfda7da0d28ef17cea25e07 src/main/java/domain/command/StopTargetValidator.java
+          699fb249ec88a418703e90a287973276590f8d31 src/main/java/domain/command/AuthorizationGrantValidator.java
+          6189e6eee4bfa35115f2a64e18e17f47055cc66d src/main/java/domain/command/CommandAdmissionQueue.java
+          3ec1ae5f073c9b7160ba7e074b6af0892a7f5d7f src/main/java/domain/command/CommandAdmissionService.java
+          6882b903fbc52c067f6185027d15fb5899e54a9f src/main/java/domain/command/ValidatedAdmissionPolicy.java
+          da79a2d1e4623639f09b54d1bf78c07501c2babd src/main/java/domain/command/CommandDispatchGate.java
+          18d6b00274cc461d6d3b4877269ae3bbb4770c53 src/main/java/domain/command/SessionUncertaintyLatch.java
+          066407aa574c4d2a238e95001f15348ebec47a57 src/main/java/domain/command/SessionRecoveryCoordinator.java
+          86a0a567f60002a191c2f4d4ac40541860d04987 src/main/java/domain/adapter/CommandAdapter.java
+          8c7c4720a53abdacc20612dad6ed92388a86937c src/test/java/domain/command/StopTargetValidatorTest.java
+          b0fa075ed1252be39e50c60a4364a2801d648f07 src/test/java/domain/command/AuthorizationGrantValidatorTest.java
+          ae696fb304464277361f0b04fa08fee204101226 src/test/java/domain/command/CommandAdmissionQueueTest.java
+          ae4b3439fe0cd9adb0c7e68d3dad98b66c2287c6 src/test/java/domain/command/CommandAdmissionServiceTest.java
+          07599dcf315896c55d2631c486231151bdd79e5b src/test/java/domain/command/CommandDispatchGateTest.java
+          f0c3065d7461c8f93fd9c3e48f52acb079895536 src/test/java/domain/command/SessionRecoveryCoordinatorTest.java
+          7c8f0c28ef1c0ee6f4cb1a3186a0eca26c7991d4 src/test/java/domain/command/SessionUncertaintyLatchTest.java
+          9a82e8d8461ecb4692ae2c696947361baa6f86dc src/test/java/domain/adapter/CommandAdapterContractTest.java
+          fd5ec7ecdbb4d11719ffdf6a3b638252a569fbb5 scripts/test-core-command-safety.sh
+          EOF
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run complete core safety suite
+        run: bash scripts/test-core-command-safety.sh
+
+# Cycle 71: session uncertainty latch exact-commit validation.

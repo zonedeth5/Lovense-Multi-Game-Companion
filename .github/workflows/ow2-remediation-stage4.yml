@@ -1,0 +1,30 @@
+name: OW2 remediation Stage 4 synthetic reference-model tests
+
+on:
+  push:
+    branches: [community-development]
+    paths:
+      - "modules/overwatch-2/research/test_remediation_stage4_reference_model.py"
+      - ".github/workflows/ow2-remediation-stage4.yml"
+  pull_request:
+    paths:
+      - "modules/overwatch-2/research/test_remediation_stage4_reference_model.py"
+      - ".github/workflows/ow2-remediation-stage4.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-reference-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout triggering commit
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile reference model
+        run: python -m py_compile modules/overwatch-2/research/test_remediation_stage4_reference_model.py
+      - name: Run synthetic contract tests
+        run: python -m unittest discover -s modules/overwatch-2/research -p 'test_remediation_stage4_reference_model.py' -v
