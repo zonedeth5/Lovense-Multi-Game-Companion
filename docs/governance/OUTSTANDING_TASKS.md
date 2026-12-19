@@ -2663,3 +2663,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Evidence limits:** hosted CI only; local Windows run, visual/accessibility review, launcher, full-runtime static scan, user instructions, live game/provider/network/bridge/device and actuation NOT_RUN / NOT_AUTHORIZED.
 - **Task status:** remains CLAIMED / IN_PROGRESS; launcher, full static scan, user instructions and final recursive audit remain open.
 - **Next bounded action:** add the relative-path Windows PowerShell 5.1 launcher and launcher-path tests only; no elevation or persistent execution-policy change.
+
+
+### Progress — 2026-12-19 — TASK-OW2-PS1-POC-001 Stage 9 recursive acceptance audit
+
+- **Status:** Audit complete; parent POC remains CLAIMED / IN_PROGRESS / NOT_COMPLETE.
+- **Report:** `poc/ow2-lovense-ps1/STAGE9_RECURSIVE_ACCEPTANCE_AUDIT_2026-12-19.md`; created in commit `bc4244a002cac2ec6c08935e97d8374c59bae6ba`.
+- **Verified current UI scope:** UI-state controller and Windows Forms shell exist; prior Windows PowerShell 5.1 Actions run `50469463008` / job `155726946749` passed 138 assertions on exact tested commit `1a8db7e96257e460c64b400f0dad15aabaad53d3`. This audit did not rerun the tests.
+- **Acceptance gaps:** relative-path launcher; launcher-path tests; full-runtime-reachable prohibited-API scan; user instructions; audit exporter/reader integration into UI (AUDIT-READER-007 OPEN); fixture expansion; final acceptance package. Local visual review NOT_RUN.
+- **State reconciliation:** root footer had Stage 9 audit as next while handoff/queue still said launcher. Audit is now complete and this queue entry aligns next action to launcher. Old checklist GUI NOT_STARTED text is preserved as historical and superseded by the later UI evidence addendum plus audit note.
+- **Claims:** PS1-CLAIM-009 (UI does not invoke exporter/reader) and PS1-CLAIM-010 (parent POC incomplete) documented in the audit report; no claim promoted to empirical or production status.
+- **Process:** NO_NEW_PROCESS_ADAPTATION; existing TDD/modular pattern reused, no measured efficiency gain.
+- **Safety:** OW2-BLK-006 remains ACTIVE and does not block offline POC work; it continues to hold rights-dependent media, training, empirical transfer, production and live-use claims. No live access, actuation, PR, or merge.
+- **Next bounded action:** add the relative-path, no-elevation Windows PowerShell 5.1 launcher and launcher-path tests only.
