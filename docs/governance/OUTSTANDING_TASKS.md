@@ -2653,3 +2653,18 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Acceptance:** inspect all 11 record branches and reusable definitions; check closed object boundaries, references, required/conditional fields, dialect-sensitive behavior, metric registry name/unit/value/domain/dependency alignment, vector coverage/status and independent oracle; report exact path-level findings, severity, structural versus semantic disposition, acceptance tests/falsifiers, and no canonical promotion. Fetch back report and all changed governance paths.
 - **Starting revision:** community-development HEAD 758f8fcc7613a0c3fa89c67989aa2504fd77f192; sign-in commit 78bcea0fbc24f5f560ae36f06d86daf4789df7a9; preflight pointer receipt commit 43d2c3bdce952374580f626fd63da1e1578359c8.
 - **Status at claim:** CLAIMED; no review findings or tests claimed yet.
+
+
+### Progress — 2026-12-19 — TASK-OW2-VIDEO-INGEST-001 Stage 9 Step 7 second adversarial static review
+
+- **Status:** Second adversarial static review completed with design gaps. Successor schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. No schema/registry/vector artifact was modified.
+- **Report:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-ADVERSARIAL-STATIC-REVIEW-2026-12-19.md; blob 7d19506b237b13aa6c40e24c87462d51c3805dfc.
+- **Inputs:** schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; registry blob 36ace79207674f2161db775785b70068cc798e14; vector packet blob f228eced3680887ca715f88234c5d8697ce1f9d2; formal definitions blob faaafca4bb9ea6ae6d7c497554a95538a64bb448.
+- **Findings:** F-01 signed-int64 limits are too wide by 192 below / 193 above; F-02 25-name registry has no dependency/formula declarations and generic metric schema does not bind unit/value_kind/domain; F-03 COMMITTED publication permits null commit marker/durability profile; F-04 duplicate serialized keys need pre-materialization parser rejection; F-05 format: date-time is annotation by default, not guaranteed assertion; F-06 36 vectors remain descriptors without complete executable fixture inputs/mutations/checkers.
+- **Integrity:** 11 record branches; 25 metric entries with no duplicate names; 36 unique IDs P01-01..P01-36 with no gaps; P01-26a/b present; two independent oracle descriptors; all 36 vectors and both oracle descriptors NOT_RUN.
+- **Claims:** OW2-KNOW-049 and OW2-KNOW-050 appended to KNOWLEDGE_APPLICATION_LEDGER.md; blob 967d0631cf438047889799bd9dc8ebac0c0db152. GK-020 appended to Shared Agent Knowledge; blob 82496dee3ae65e3caec08e8822baf0b691fbd601. Both claims are DERIVATION / STATIC_REPOSITORY_REVIEW, not empirical and not promoted.
+- **Standards:** Official JSON Schema Draft 2020-12 Core §§4.2.1, 6.3, 11.3 and Validation §§7.2.1–7.2.2 reviewed. No arXiv search in this bounded review; no arXiv claims invented.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION + EXTERNAL_STANDARD. JSON Schema engine, semantic validator, raw parser fixture, executable vectors, tests, compile, CI and benchmark NOT_RUN.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; P0-04 OPEN. No media bytes, playback, acquisition, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation.
+- **Architecture:** no runtime hop added; overhead NOT_MEASURED. NO_NEW_PROCESS_ADAPTATION.
+- **Next:** prepare an additive schema 0.4.0 amendment plan addressing F-01..F-06, preserving schema 0.3.0, Candidates A/B and P01-01..P01-36; no implementation, engine execution, vector execution or media access.
