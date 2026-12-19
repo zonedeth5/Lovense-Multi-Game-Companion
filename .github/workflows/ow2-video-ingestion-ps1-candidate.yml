@@ -21,6 +21,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
+          Write-Host ("Windows PowerShell version: " + $PSVersionTable.PSVersion.ToString())
           & .\modules\overwatch-2\video-ingestion\Invoke-OW2VideoIngestion.ps1 -SelfTest
           if (-not $?) { throw "Embedded self-tests did not complete successfully." }
           $testOutput = Join-Path $env:TEMP ("ow2-ingest-catalog-" + [guid]::NewGuid().ToString("N"))
