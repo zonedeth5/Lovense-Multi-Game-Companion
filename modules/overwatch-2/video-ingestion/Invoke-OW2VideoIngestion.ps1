@@ -191,7 +191,7 @@ function Invoke-SelfTest {
     Assert-True ((Get-TextSha256 "abc").Length -eq 64) "SHA-256 output length"
     $catalogTemp=[IO.Path]::GetTempFileName()
     try {
-        [IO.File]::WriteAllLines($catalogTemp,@("| OWV-T1 | First title | Creator A | Coaching | https://media.example.org/a.mp4 | VERIFIED |","| OWV-T2 | Second title | Creator B | 2026-01-02 | https://media.example.org/b.mp4 | Signal text | Source note |"))
+        [IO.File]::WriteAllLines($catalogTemp,@("| OWV-901 | First title | Creator A | Coaching | https://media.example.org/a.mp4 | VERIFIED |","| OWV-902 | Second title | Creator B | 2026-01-02 | https://media.example.org/b.mp4 | Signal text | Source note |"))
         $catalogRows=@(Get-CatalogRows $catalogTemp)
         Assert-True ($catalogRows.Count -eq 2) "catalog parser must accept multiple table layouts"
         Assert-True ($catalogRows[1].reference_url -eq "https://media.example.org/b.mp4") "catalog parser locates URL regardless of column position"
