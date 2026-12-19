@@ -12767,7 +12767,7 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
     stage: "Stage 8 — architecture adaptation; one bounded offline/manual Windows Forms UI slice"
     status: "FEATURE_SLICE_COMPLETE; PARENT_POC_IN_PROGRESS; LIVE_DISABLED"
     branch: "integration/ow2-lovense-ps1-successor"
-    branch_head_before_footer: "cf80141a258554ec930625952845b8ab5aca3e71"
+    branch_head_before_footer: "1e4a7c5476430ad7d0fd5437ced0c325749719b0"
     current_step: "Added offline UI-state controller and manual Windows Forms shell; UI-state and actual form-event tests passed on Windows PowerShell 5.1; handoff/checklist/queue/blocker pointer/process memory/architecture audit/sign-in register updated."
     feature:
       module: "src/powershell/Ow2LovenseAuditReader.psm1"
@@ -12894,6 +12894,6 @@ manual_turn_run7_global_cycle185_ow2_video_ingest_stage9_step3:
       production_merge: "NOT_PERFORMED"
       pull_request: "NOT_CREATED"
     next_turn:
-      action: "Add the relative-path Windows PowerShell 5.1 launcher and launcher-path tests only."
-      scope: "No elevation, no persistent execution-policy change, offline/manual UI only; retain SIMULATION ONLY, no game/provider/network/bridge/device/dispatch path."
+      action: "Stage 9 — perform the recursive POC checklist/acceptance audit, reconcile queue and handoff, and verify every changed artifact; root footer remains the final repository write."
+      scope: "Audit only; do not implement launcher or expand scope in Stage 9. Preserve live game/provider/network/bridge/device/dispatch as NOT_RUN and DISABLED."
     footer_addendum_end: true
