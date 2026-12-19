@@ -261,3 +261,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Status:** VERIFIED for this repository workflow and test set; reusable method candidate, not a guarantee for other runners/repositories. Related process candidate PI-2026-12-18-OW2-011 remains PROPOSED / NOT_PROMOTED.
 - **Limitations:** Does not prove full GUI behavior, other Windows versions, endpoint interoperability, TLS identity, device actuation, live-game permission, or production readiness. CI run cost and user-effort savings are NOT_MEASURED.
 - **Falsifier/review trigger:** Workflow no longer runs Windows PowerShell 5.1, logs cannot establish exact runtime/commit, or repeated runs become non-deterministic; revalidate before reuse.
+
+
+### GK-020 — P0-01 schema structural validation must be separated from metric, parser and publication semantics
+
+- **Date/source:** 2026-12-19; TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7 second adversarial static review.
+- **Scope:** OW2 video-ingestion manifest schema 0.3.0, metric registry v1.0.0 and P01-01..P01-36 conformance descriptors.
+- **Finding:** A JSON Schema can enforce record shape and local conditional fields, but cannot by itself prove metric-name-to-registry unit/value-kind/domain/dependency consistency, reject duplicate serialized object keys after object materialization, or establish durable publication. Date-time format annotation is also not a guaranteed assertion under the default Draft 2020-12 vocabulary. Keep these as distinct semantic-validator, raw-parser and publication-commit gates.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW + EXTERNAL_STANDARD. Exact schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; registry blob 36ace79207674f2161db775785b70068cc798e14; vector blob f228eced3680887ca715f88234c5d8697ce1f9d2; official JSON Schema Core §§4.2.1, 6.3 and 11.3, and Validation §§7.2.1–7.2.2.
+- **Status:** SUPPORTED DESIGN-GAP CLASSIFICATION; schema 0.3.0 remains DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED. OW2-KNOW-049 and OW2-KNOW-050 hold the two specific new claims.
+- **Limitations:** Static review only. No schema engine, semantic validator, parser fixture, vector execution, tests, compile, CI, benchmark, media or runtime validation.
+- **Falsifier/review trigger:** A pinned Draft 2020-12 engine plus raw parser and semantic validator that pass deterministic positive/negative cases for these boundaries; any change to the schema/registry/vector packet requires re-review.
