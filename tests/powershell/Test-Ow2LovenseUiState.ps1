@@ -89,4 +89,10 @@ Assert-Equal 'SIMULATION' $ui.PreviewOutput.EvidenceClass 'preview output remain
 Assert-Equal 'MOCK-TOY-001' $ui.PreviewOutput.ToyId 'preview output targets the selected mock toy'
 Assert-Equal 'SIMULATION ONLY' $ui.StatusBanner 'simulation banner persists after preview'
 
+Assert-Throws {
+    Invoke-Ow2LovenseUiAction -UiState $ui -Action 'SELECT_PROFILE' -Profile 'FORTNITE'
+} 'unsupported game profile is rejected'
+Assert-Equal 'OVERWATCH_2' $ui.Profile 'rejected profile selection preserves current profile'
+Assert-Equal 1 $ui.PreviewCount 'rejected profile selection does not create another preview'
+
 Write-Output ("PASS: {0} assertions" -f $script:Assertions)
