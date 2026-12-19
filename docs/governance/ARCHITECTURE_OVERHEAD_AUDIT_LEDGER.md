@@ -2401,3 +2401,18 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Disposition:** DRAFT_0.3.0_CREATED; NOT_CANONICAL; NOT_ENGINE_VALIDATED; VECTORS_NOT_EXECUTED; NO_RUNTIME_CHANGE; P0-04 OPEN; OW2-BLK-006 ACTIVE.
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION; no simulation or empirical result.
 - **Next measurement:** first complete Draft 2020-12 structural validation and semantic test harness against synthetic fixture oracles; no media benchmark before separate rights gate.
+
+
+## ARCH-AUDIT-2026-12-18-OW2-PS1-POC-001
+
+- **Scope:** Successor-branch preflight and Task 1 pure offline PowerShell session/preview model; static architecture review plus Windows PowerShell 5.1 test-first execution.
+- **Architecture path:** Manual UI action (UI NOT YET IMPLEMENTED) → pure PowerShell session model → synthetic event/mock-target state → command-preview record. No bridge, transport, network, game/provider, or device path exists in the POC core.
+- **Legacy artifact:** The old combined audit script was carried forward unchanged as a separate audit harness; it is not imported by the POC core and is not the desktop application.
+- **Runtime architecture delta:** One pure core module and one test workflow added; no product runtime hop, worker, queue, service, network request, bridge adapter, device transport, polling, background task, or persistent data store added.
+- **CI process observation:** GitHub Actions Windows runner executed the test script using Windows PowerShell 5.1.0.26100.34029. Two RED runs confirmed the expected missing-core failure before source creation. Core GREEN run 50430722786 was still IN_PROGRESS at audit time; no GREEN claim.
+- **Potential process gain:** The Windows runner supplies the target PowerShell 5.1 runtime when the connected development environment cannot execute it locally. This is a reusable candidate method, but end-to-end efficiency and rework reduction are NOT_MEASURED; no promotion.
+- **Measured overhead:** Product runtime CPU/memory/latency = NOT_MEASURED (no app/UI runtime). CI runner duration/cost = NOT_RECONCILED. No performance claim.
+- **Static risk review:** Core source contains no Invoke-WebRequest, Invoke-RestMethod, TcpClient, HttpClient, Start-Process, Get-Process, Get-CimInstance, or WebSocket use. Documentation mentions WebSocket only in an explicit prohibition/non-goal.
+- **Optimization/safety guard:** Keep mock target IDs synthetic; keep preview object non-dispatchable; do not add an adapter/transport or live event source in this POC. Any later production path requires TASK-CORE-002 and separate authorization/endpoint gates.
+- **Disposition:** OFFLINE_CORE_AUTHORED; TESTS_RED_CONFIRMED; GREEN_PENDING; GUI_NOT_STARTED; NO_LIVE_ACCESS; NO_CANONICAL_PRODUCT_CHANGE.
+- **Evidence:** STATIC_REPOSITORY_REVIEW + OBSERVATION from Actions logs; no simulation beyond test fixtures, no empirical gameplay/device behavior.
