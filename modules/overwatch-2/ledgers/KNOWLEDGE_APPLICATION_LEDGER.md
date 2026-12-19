@@ -1245,3 +1245,26 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Project implication:** Treat EFS only as a downstream frame-selection candidate. Do not use its visual segments as semantic event truth, primary chunks, or timestamp-map boundaries. Compare at fixed frame budget against uniform/random sampling with independently adjudicated OW2 event intervals.
 - **Falsifier:** EFS-style selection reduces required-event interval recall, misses brief support actions, or fails to improve downstream event/QA quality enough to offset preprocessing cost at matched resources.
 - **Verification:** Full-text inspected; project transfer NOT_TESTED; not promoted.
+
+
+## OW2-KNOW-049 — Signed-int64 schema limits must use exact decimal bounds
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 adversarial static review.
+- **Claim:** The 0.3.0 schema's declared signed-int64 limits are wider than the intended domain by 192 below and 193 above.
+- **Provenance:** Exact schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; $defs.rational.prefixItems[0] and $defs.timestamp.properties.value; mathematical comparison with [-9223372036854775808, 9223372036854775807].
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW; official JSON Schema Core §§4.2.1 and 6.3.
+- **Assumptions/uncertainty:** Intended domain is signed 64-bit integer as stated by the field design and prior definitions; no engine behavior is asserted.
+- **Alternative:** Larger bounds may have been intended as a decimal-safe approximation; that conflicts with an exact int64 contract unless explicitly changed.
+- **Falsifier:** A superseding formal definition specifying a wider domain and corrected boundary vectors.
+- **Status:** SUPPORTED_STATIC_FINDING; NOT_ENGINE_VALIDATED; NOT_TESTED; NOT_PROMOTED.
+
+## OW2-KNOW-050 — A metric registry requires semantic binding beyond a name allowlist
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 7 / Global Cycle 190 / Overwatch Module Cycle 189; Stage 9 Step 7 adversarial static review.
+- **Claim:** A closed metric-name allowlist plus generic metric value schema does not enforce per-metric unit, value kind, domain or dependency semantics; these require an explicit semantic validator or a more expressive contract.
+- **Provenance:** Schema blob 7cd561692356e630d0e6c8ac2abfa0049124a735; registry blob 36ace79207674f2161db775785b70068cc798e14; Formal Definitions A8 blob faaafca4bb9ea6ae6d7c497554a95538a64bb448.
+- **Evidence:** DERIVATION + STATIC_REPOSITORY_REVIEW.
+- **Assumptions/uncertainty:** Registry entries are intended to be normative, not descriptive only; semantic validator is not implemented.
+- **Alternative:** If registry is informational only, remove claims that it normatively constrains metric instances and document that weaker contract.
+- **Falsifier:** A pinned semantic validator or revised schema rejecting mismatched unit/value-kind/domain/dependency cases with deterministic errors.
+- **Status:** SUPPORTED_DESIGN_GAP; NOT_IMPLEMENTED; NOT_TESTED; NOT_PROMOTED.
