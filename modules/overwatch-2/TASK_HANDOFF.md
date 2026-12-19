@@ -3166,3 +3166,19 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Safety:** no media bytes, playback, acquisition, annotation, training, empirical transfer, live game/provider/account/network, bridge, device or actuation. Rights UNKNOWN/DEFERRED. No canonical pipeline change.
 - **Process:** NO_NEW_PROCESS_ADAPTATION.
 - **Next bounded objective:** prepare additive schema 0.4.0 amendment plan for F-01..F-06; preserve 0.3.0, Candidates A/B and all P01 IDs; no implementation, engine execution, vector execution or media access.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 / manual continuation sequence 4 — Stage 9 Step 7 second adversarial review
+
+- **Sign-in:** SIGNIN-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-001; exact readback verified. Shared Agent Knowledge opening blob 8f20178a19827332e0c896b7a474b696b600d669; constitution v1.3 and atomic read map consulted.
+- **Pointer/preflight:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; receipt appended to ISSUE_BLOCKER_POINTERS.md; decision PROCEED_WITH_LIMITS for static review only. BLK-001/003 resolved and unrelated; BLK-002/004/005 unrelated to this slice; BLK-006 ACTIVE and constrains all media/rights/annotation/training/empirical/live scope; BLK-007 resolved for its separate exact F7 scope.
+- **Claim:** queue claim for TASK-OW2-VIDEO-INGEST-001 renewed by ChatGPT / Manual Integrated Research Agent at 2026-12-19T01:11:00-05:00. Bounded slice: second adversarial static review only.
+- **Artifacts reviewed:** schema 0.3.0 blob 7cd561692356e630d0e6c8ac2abfa0049124a735; metric registry v1.0.0 blob 36ace79207674f2161db775785b70068cc798e14; vector packet 0.3.0 blob f228eced3680887ca715f88234c5d8697ce1f9d2; successor report blob 27c3e7166a5cd111bc28cad77a4d3fd6d3f6561f; Formal Definitions A8/A9.
+- **Review report:** research/OW2-VIDEO-INGEST-STAGE9-STEP7-ADVERSARIAL-REVIEW-0.3.0-2026-12-19.md; blob af9300b7c7b98794e805106f08540d8883579573.
+- **Findings:** F01 default format is annotation; F02 signed-int64 bounds exceed signed-int64; F03 four derived metric dependency symbols lack typed definitions; F04 authority status/allowed operations are uncoupled; F05 uncertainty kind shapes incomplete; F06 frame quarantine reason may contradict PTS; F07 frame-row resource ID is not declared by reviewed schema resource; F08 timestamp map can omit decoded media object; F09 publication state/commit marker/durability fields lack conditionals; F10 semantic validator obligations require explicit rules/codes; F11 MISSING/UNDEFINED evidence minima need semantic clarification.
+- **Surviving checks:** 11 record branches; closed payloads and branch-level unevaluatedProperties; 25 metric names and unavailable reasons exact-match; registry revision exact; 36 unique P01 IDs; P01-26a/b separate; independent P01-01/P01-02 oracle descriptors.
+- **Verification:** exact source blobs re-fetched; JSON.parse PASS. JSON Schema engine/metaschema NOT_RUN; semantic validator NOT_IMPLEMENTED; 36 vectors NOT_EXECUTED; tests/compile/CI/benchmark NOT_RUN. No media or live operation.
+- **Claims:** OW2-KNOW-049 (EXTERNAL + DERIVATION) and OW2-KNOW-050 (OBSERVATION + DERIVATION); both unpromoted. Proposed adaptations ADAPT-OW2-048/049. Source OW2-SRC-102 added. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE; process NO_NEW_PROCESS_ADAPTATION.
+- **Architecture:** no runtime stage, worker, queue, service, decoder, storage system, media copy or pipeline hop added; measured overhead NOT_MEASURED.
+- **Acceptance:** Stage 9 Step 7 second review complete with remediation required. Schema 0.3.0 remains DRAFT / NOT_CANONICAL. OW2-VIDEO-INGEST-001.a–.h remain unchecked; parent task remains OPEN.
+- **Next bounded action:** prepare a versioned 0.3.1 remediation matrix/delta proposal for F01–F11; preserve 0.3.0 and P01 IDs, with no schema edits or validator implementation in that slice.
