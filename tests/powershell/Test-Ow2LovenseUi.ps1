@@ -54,6 +54,7 @@ try {
     [void]([Windows.Forms.Application]::DoEvents())
     Assert-Equal 1 @($state.Events).Count 'synthetic event button adds one fixture'
     Assert-Equal 0 $state.PreviewCount 'event ingestion creates no preview'
+    Assert-Equal $false $view.AddEventButton.Enabled 'synthetic fixture button cannot duplicate the same event'
 
     $view.MockToySelector.SelectedIndex = 0
     [void]([Windows.Forms.Application]::DoEvents())
