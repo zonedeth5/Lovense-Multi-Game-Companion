@@ -196,7 +196,8 @@ foreach ($s in $m.sources) {
     } elseif ($s.acquisition_method -eq "OWNER_EXPORT_LOCAL_FILE") { $eligibleBytes+=(Get-Item -LiteralPath $s.local_file).Length }
     else { $eligibleBytes+=[long]$s.expected_bytes }
 }
-$estimate=[decimal]$eligibleBytes*2+512MB
+$existingCache=Get-ChildItem -LiteralPath $resumeDir -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum
+$estimate=[decimal]$eligibleBytes*2+[decimal]$existingCache.Sum+512MB
 if ($estimate -gt ([decimal]$MaxWorkingGB*1GB)) { throw "Estimated source+chunk working set exceeds configured 50-GB ceiling." }
 if ($Materialize) {
     if ([string]::IsNullOrWhiteSpace($DriveRemotePath)) { throw "-DriveRemotePath is mandatory; chunk backup is required." }
@@ -212,8 +213,14 @@ if ($Materialize) {
             $ext=[IO.Path]::GetExtension(([Uri]$s.direct_file_url).AbsolutePath)
             $urlKey=(Get-TextSha256 ([string]$s.direct_file_url)).Substring(0,12)
             $media=Join-Path $resumeDir ($id+"-"+$urlKey+$ext)
-            if (-not (Test-Path -LiteralPath $media -PathType Leaf)) {
-                Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--dir=$srcDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
+            $needsDownload=(-not (Test-Path -LiteralPath $media -PathType Leaf))
+            if (Test-Path -LiteralPath $media -PathType Leaf) {
+                if ((Get-Item -LiteralPath $media).Length -eq [long]$s.expected_bytes) { $needsDownload=$false }
+                elseif (Test-Path -LiteralPath ($media+".aria2") -PathType Leaf) { $needsDownload=$true }
+                else { throw "Existing partial cache file has no aria2 resume control file; manual review required: $id" }
+            }
+            if ($needsDownload) {
+                Invoke-External $aria2 @("--continue=true","--max-connection-per-server=1","--split=1","--max-tries=5","--retry-wait=5","--file-allocation=none","--allow-overwrite=false","--auto-file-renaming=false","--dir=$resumeDir","--out=$([IO.Path]::GetFileName($media))",[string]$s.direct_file_url) "Authorized direct-file download" | Out-Null
             }
             $downloadedSize=(Get-Item -LiteralPath $media).Length
             if ($downloadedSize -ne [long]$s.expected_bytes) { throw "Downloaded byte count differs from expected_bytes for $id; partial object retained in resume cache." }
@@ -267,12 +274,12 @@ if ($Materialize) {
                     composition=if($s.composition){$s.composition}else{"UNKNOWN"};role=if($s.role){$s.role}else{"UNKNOWN"};hero=if($s.hero){$s.hero}else{"UNKNOWN"}
                     creator_group_id=if($s.creator_group_id){$s.creator_group_id}else{"UNKNOWN"};match_group_id=if($s.match_group_id){$s.match_group_id}else{"UNKNOWN"};review_sampling_priority=if(([string]$s.role -eq "SUPPORT") -and ([string]$s.hero -in @("MOIRA","KIRIKO")) ){"SUPPORT_MOIRA_KIRIKO"}elseif([string]$s.role -eq "SUPPORT"){"SUPPORT"}else{"STANDARD"};telemetry_2026_eligibility=if([string]$s.upload_date -match "^2026-\d{2}-\d{2}"){"ELIGIBLE_BY_UPLOAD_YEAR_ONLY"}elseif([string]$s.upload_date -match "^\d{4}-\d{2}-\d{2}"){"OUT_OF_2026_SCOPE"}else{"UNKNOWN_UPLOAD_DATE"}
                 }
-                source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_PRESERVED_TIMEBASE_AND_SEGMENT_START_MATCH"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
+                source_clock=[ordered]@{stream_index=[int]$probe.Stream.index;timebase_num=$probe.Num;timebase_den=$probe.Den;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;clock_mapping=if($same){"PTS_TIMEBASE_AND_SEGMENT_START_MATCH; END_BOUNDARY_NOT_INDEPENDENTLY_VERIFIED"}else{"UNKNOWN"};start_delta_ticks=$startDeltaTicks;frame_index_status="NOT_BUILT";expected_frame_count="UNKNOWN";ffmpeg_start_seconds=[string]$row.start_seconds;ffmpeg_end_seconds=[string]$row.end_seconds;boundary_alignment="KEYFRAME_ALIGNED_APPROXIMATE"}
                 event_labels=@($events.ToArray());semantic_label_status=if($events.Count){"ANNOTATION_REVIEW_REQUIRED"}else{"NO_EVENT_ANNOTATIONS_HUMAN_REVIEW_REQUIRED"}
             }
             $labelPath=Join-Path $labelDir ($chunkId+".json")
             Write-JsonAtomic $label $labelPath
-            $rec=[pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;job_id=(Get-TextSha256 ($chunkId+"|OW2_VIDEO_INGEST|worker-contract-0.1|ffmpeg-copy-segment"));chunk_path=$clip;chunk_bytes=(Get-Item -LiteralPath $clip).Length;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_mapping_status=if($same){"PTS_PRESERVED_TIMEBASE_MATCH"}else{"UNKNOWN"};event_ids=@($events | ForEach-Object {$_.event_id});label_path=$labelPath;candidate_chunk_counts=[ordered]@{"5"=$plans["5"].Count;"10"=$plans["10"].Count;"20"=$plans["20"].Count;"40"=$plans["40"].Count;"80"=$plans["80"].Count}}
+            $rec=[pscustomobject]@{source_id=[string]$s.source_id;source_sha256=$hash;chunk_id=$chunkId;job_id=(Get-TextSha256 ($chunkId+"|OW2_VIDEO_INGEST|worker-contract-0.1|ffmpeg-copy-segment"));chunk_relative_path=(Join-Path $id ([IO.Path]::GetFileName($clip)));chunk_bytes=(Get-Item -LiteralPath $clip).Length;chunk_start_pts=$sp;chunk_end_pts_exclusive=$ep;timebase_num=$probe.Num;timebase_den=$probe.Den;clock_mapping_status=if($same){"PTS_START_AND_TIMEBASE_MATCH_ONLY; END_BOUNDARY_NOT_INDEPENDENTLY_VERIFIED"}else{"UNKNOWN"};event_ids=@($events | ForEach-Object {$_.event_id});label_relative_path=(Join-Path "labels" ($chunkId+".json"));candidate_chunk_counts=[ordered]@{"5"=$plans["5"].Count;"10"=$plans["10"].Count;"20"=$plans["20"].Count;"40"=$plans["40"].Count;"80"=$plans["80"].Count}}
             $chunkRecords.Add($rec); $summary.chunks_created++; $summary.chunk_bytes_written+=$rec.chunk_bytes; $summary.semantic_labels_pending+=$events.Count
         }
         $summary.sources_processed++
