@@ -2120,3 +2120,17 @@ Pair-level acceptance is conjunctive:
 - **Claims:** OW2-KNOW-049 and OW2-KNOW-050 appended; ADAPT-OW2-048/049 proposed and unpromoted. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE; process ledger NO_NEW_PROCESS_ADAPTATION.
 - **Acceptance state:** no checkbox changed. OW2-VIDEO-INGEST-001 parent and children .a–.h remain unchecked/open. P0-01 remains design-only and not closed.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, playback, annotation, training, empirical transfer, production or live operation.
+
+ 
+## CHK-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-A9-RECONCILIATION-001 — final scoped recursive checklist audit
+
+- **Pre-audit checklist blob:** 2fef7ef7a49ccdaa738750e1edd3dd102fe53243.
+- **Scope:** H. Automated video ingestion and multi-loop processing pipeline; lines 87–98.
+- **Rows:** 9; checked 0; open 9.
+- **IDs:** OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001.a, OW2-VIDEO-INGEST-001.b, OW2-VIDEO-INGEST-001.c, OW2-VIDEO-INGEST-001.d, OW2-VIDEO-INGEST-001.e, OW2-VIDEO-INGEST-001.f, OW2-VIDEO-INGEST-001.g, OW2-VIDEO-INGEST-001.h.
+- **Duplicate scoped IDs:** 0.
+- **Result:** PASS_WITH_OPEN_WORK.
+- **No acceptance mutation:** no checklist item was marked complete; OW2-VIDEO-INGEST-001 and children .a–.h remain open.
+- **Global audit limitation:** prior global checklist audit FAIL_RETAINED (37 historical duplicate IDs) remains unresolved; this scoped check does not clear it.
+- **Reconciliation:** A9 formal definitions/report findings F01–F11 supersede the earlier six-finding summary; schema 0.3.0 remains draft and noncanonical.
+- **Evidence:** STATIC_REPOSITORY_REVIEW only; no tests, schema engine, vectors, media or runtime.
