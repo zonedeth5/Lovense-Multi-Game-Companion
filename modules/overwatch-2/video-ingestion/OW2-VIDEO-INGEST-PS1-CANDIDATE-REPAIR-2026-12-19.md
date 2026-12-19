@@ -157,7 +157,7 @@ Observed results:
 - Final batch ID: `OW2B-bd73afdaffcfdeae`.
 - Synthetic source bytes: `580959`; chunk bytes written: `586815`.
 - Backup disposition: `CHUNKS_LABELS_AND_MANIFESTS_VERIFIED` against a local rclone emulator, not Google Drive.
-- Raw CI artifact: ID `17306767903`; SHA-256 `<artifact digest recorded in Actions>`; 1,908,676 bytes.
+- Raw CI artifact: ID `17306767903`; SHA-256 `9e929eb4ccbafb907dbbff1537590201573fba821e9008904930436d0cc1679e`; 1,908,676 bytes.
 
 The complete run log records `INTEGRATION_TEST_PASS` and explicitly states that all media and authority data were synthetic and no network request was made.
 
