@@ -698,3 +698,46 @@ Canonical pipeline changes require isolated candidate development, reproducible 
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. No tests, schema engine, compile, CI, benchmark, media, playback, annotation, training or external literature.
 - **Status:** PARALLEL_DRAFTS_PRESERVED; CANONICAL_SELECTION_DEFERRED; P0-04 OPEN; OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED.
 - **Falsifier/review trigger:** A successor schema that still omits a Step 4 record/field or accepts one of the 36 prohibited cases requires further amendment. Independent validators disagreeing on a vector blocks promotion.
+
+
+## 17. Additive amendment A8 — P0-01 reconciled successor schema 0.3.0 — 2026-12-18
+
+**Scope:** Static reconciliation of the preserved Candidate A and Candidate B schema/vector packets. Neither source candidate is changed or promoted. The successor remains DRAFT / NOT_CANONICAL / NOT_TESTED.
+
+### DEF-SCHEMA-002 — Reconciled successor manifest profile
+- **Statement:** The successor structural profile is `org.lovense.ow2.video-ingest / 0.3.0`, represented by `modules/overwatch-2/video-ingestion/OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json`.
+- **Version convention:** semantic string `0.3.0`; Candidate B's integer `2` remains confined to its preserved input.
+- **Record types:** SourceReference, MediaObjectRevision, TimestampMapRevision, ChunkPlanRevision, ChunkOwnership, Job, Attempt, WorkerObservation, ValidationResult, PublicationRevision, AnnotationSidecarRevision.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_ENGINE_VALIDATED.
+
+### DEF-SCHEMA-003 — Versioned typed metric registry
+- **Statement:** Worker metric names are closed by `OW2-VIDEO-METRIC-REGISTRY-v1.0.0`, represented by `OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json`.
+- **Coverage:** 25 metric names, units, value kinds, domains, definitions, origin classes, unavailable-reason vocabulary and derived dependency declarations.
+- **Missingness:** VALUE(0) is a measured/derived zero; UNAVAILABLE carries a closed reason. ZERO_DENOMINATOR and DEPENDENCY_UNAVAILABLE remain explicit; no epsilon substitution.
+- **Status:** DRAFT / NOT_CANONICAL / NOT_TESTED.
+
+### INV-SCHEMA-003 — Typed parent and identity lineage
+- Parent references are typed by relation, record type and identity state; exact immutable resolution and type/relation compatibility remain semantic checks.
+- SourceReference is the only root record with zero parents. Other record types require at least one parent.
+- NOT_COMPUTED identity requires a reason code. Computed OW2-CID-CBOR-1 IDs remain gated on cross-language conformance.
+
+### INV-SCHEMA-004 — Frame, metric and annotation conditional state
+- Frame rows distinguish decoder output index, packet index, DTS, PTS, keyframe, presentation segment, equal-PTS group, eligibility, eligible ordinal and quarantine reason. Structural conditionals enforce ELIGIBLE/QUARANTINED combinations; ordering, uniqueness, contiguous ordinals and equal-PTS integrity remain semantic.
+- ESTIMATED metrics require estimator revision and typed uncertainty; non-estimated metrics reject estimate-only fields.
+- Annotation nominal/uncertainty intervals use PRESENT/UNAVAILABLE unions. OBSERVED and INFERRED labels have separate evidence/method requirements; ambiguous/missing/undefined/unresolved states retain abstention reasons.
+- P01-26 is retained with two independent subcases: unknown schema version and duplicate serialized map key.
+
+### INV-SCHEMA-005 — Independent decoder oracle
+P01-01 and P01-02 now specify independent expected frame count, presentation PTS sequence and (for B-frame ordering) packet-index sequence. These are fixture specifications, not generated media or decoder test results. Color range, pixel format, crop and rotation remain separate comparison dimensions.
+
+### References and status
+- Candidate A schema/vector/report and Candidate B schema/vector/report remain preserved; see amendment A7.
+- Successor schema blob: `7cd561692356e630d0e6c8ac2abfa0049124a735`.
+- Metric registry blob: `36ace79207674f2161db775785b70068cc798e14`.
+- Successor vector packet blob: pending final exact fetchback.
+- Successor report: `modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-SUCCESSOR-SCHEMA-0.3.0-2026-12-18.md`.
+- JSON Schema engine, semantic validator, executable fixtures and 36 vectors: NOT_RUN.
+- P0-04 remains OPEN; OW2-BLK-006 remains ACTIVE; rights UNKNOWN/DEFERRED.
+- No media bytes, playback, annotation, training, benchmark, compile, CI, production or live activity.
+- Evidence: STATIC_REPOSITORY_REVIEW + DEFINITION + DERIVATION.
+- **Falsifier/review trigger:** Any Draft 2020-12 engine rejection, missing/duplicate P01 identifier, schema/registry disagreement, unrepresented Step 4 invariant, or disagreement between independent validators requires another versioned amendment.
