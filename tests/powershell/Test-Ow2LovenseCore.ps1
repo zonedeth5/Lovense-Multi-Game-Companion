@@ -76,6 +76,9 @@ Assert-Equal $true $preview.PreviewOnly 'preview-only marker'
 Assert-Equal $false $preview.Dispatch 'dispatch disabled'
 Assert-Equal 'NONE' $preview.Transport 'transport absent'
 Assert-Equal 0 $session.DispatchCount 'preview never dispatches'
+Assert-Equal 1 $session.PreviewCount 'preview counter increments once'
+Assert-Equal $preview.PreviewId $session.LastPreview.PreviewId 'last preview retained in session'
+Assert-Equal 'SIMULATION' $preview.EvidenceClass 'preview evidence class'
 
 # Valid range boundaries.
 $low = New-Ow2CommandPreview -Session $session -Action 'VIBRATE' -Intensity 1 -DurationSec 2
@@ -96,5 +99,7 @@ $noTarget = New-Ow2LovenseSession
 Assert-Throws { New-Ow2CommandPreview -Session $noTarget -Action 'VIBRATE' } 'missing target rejected'
 
 Assert-Throws { Set-Ow2MockToyTarget -Session (New-Ow2LovenseSession) -ToyId 'REAL-DEVICE-ID' } 'unknown target rejected at selection'
+Assert-Throws { Set-Ow2MockToyTarget -Session (New-Ow2LovenseSession) -ToyId 'MOCK-TOY-002' } 'disconnected mock target rejected'
+Assert-Throws { Set-Ow2LovenseProfile -Session (New-Ow2LovenseSession) -Profile 'FORTNITE' } 'unsupported profile rejected'
 
 Write-Output ("PASS: {0} assertions" -f $script:Assertions)
