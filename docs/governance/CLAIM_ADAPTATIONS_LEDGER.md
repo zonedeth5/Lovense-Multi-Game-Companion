@@ -985,3 +985,14 @@ All denominators must be measured with a declared timing method. If not measured
 - Useful claims/hour and accepted bytes/review minute: NOT_MEASURED.
 - Duplicate candidates: no deliberate duplicate record added; corpus-wide deduplication audit NOT_RUN.
 - Promotion: none; all five adaptations remain proposed/unpromoted.
+
+
+### ADAPT-OW2-048 — Make date-time assertion policy explicit in P0-01
+
+- **Origin:** OW2-KNOW-049; TASK-OW2-VIDEO-INGEST-001, Stage 9 Step 7 second adversarial review.
+- **Source:** OW2-SRC-102, official JSON Schema Draft 2020-12 release notes/Core/Validation specification.
+- **Adaptation (PROPOSED):** Preserve Draft 2020-12 schema structure but explicitly pin either a custom format-assertion dialect/validator configuration or a semantic RFC 3339 parser. Enforce the project's UTC policy for fields suffixed `_utc`; do not infer assertion from `format: date-time` under the default dialect.
+- **Expected benefit:** malformed timestamps and non-UTC offsets cannot silently pass because a validator treats format as annotation.
+- **Risks/limits:** validator implementation and configuration are not selected; format libraries differ on leap seconds and edge cases. The source establishes standard semantics, not project runtime behavior.
+- **Acceptance/falsifier:** pinned exact validator/dialect/config plus valid/invalid timestamp vectors; if malformed strings are rejected and UTC semantics enforced, the proposed gap is closed.
+- **Status:** PROPOSED / UNPROMOTED / NOT_IMPLEMENTED.
