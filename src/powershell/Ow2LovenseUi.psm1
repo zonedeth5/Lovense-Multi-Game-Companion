@@ -119,7 +119,7 @@ function New-Ow2LovensePocForm {
             $UiState.Profile -eq 'OVERWATCH_2' -and
             -not [string]::IsNullOrWhiteSpace([string]$UiState.SelectedToyId)
         )
-    }
+    }.GetNewClosure()
 
     $profileSelector.add_SelectedIndexChanged({
         if ($profileSelector.SelectedIndex -ge 0) {
@@ -132,7 +132,7 @@ function New-Ow2LovensePocForm {
                 $previewOutput.Text = ('Profile selection rejected: {0}' -f $_.Exception.Message)
             }
         }
-    })
+    }.GetNewClosure())
 
     $addEventButton.add_Click({
         try {
@@ -150,7 +150,7 @@ function New-Ow2LovensePocForm {
         catch {
             $previewOutput.Text = ('Event rejected: {0}' -f $_.Exception.Message)
         }
-    })
+    }.GetNewClosure())
 
     $toySelector.add_SelectedIndexChanged({
         if ($toySelector.SelectedIndex -ge 0) {
@@ -166,7 +166,7 @@ function New-Ow2LovensePocForm {
                 & $refreshPreviewAvailability
             }
         }
-    })
+    }.GetNewClosure())
 
     $previewButton.add_Click({
         try {
@@ -176,7 +176,7 @@ function New-Ow2LovensePocForm {
         catch {
             $previewOutput.Text = ('Preview rejected: {0}' -f $_.Exception.Message)
         }
-    })
+    }.GetNewClosure())
 
     return [pscustomobject]@{
         Form = $form
