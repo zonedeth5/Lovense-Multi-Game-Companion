@@ -250,3 +250,14 @@ Append new `GK-NNN` entries only for durable group knowledge. Use `supersedes: G
 - **Evidence:** USER_DECISION (request to unify) + OBSERVATION (GitHub branch/contents comparisons and exact fetchbacks) + DERIVATION (merge-risk and process mapping). No new external-paper claim, media playback, acquisition, annotation adjudication, test, benchmark, or empirical validation occurred in this turn.
 - **Status/limits:** Process v0.1 is additive and does not amend protected foundations. No branch merge, cherry-pick, dependency install, media-byte acquisition, rights determination, training, production, or live operation was performed. Process-efficiency improvement remains UNMEASURED.
 - **Falsifier/review trigger:** Re-fetch all branch heads before any adoption. A changed head, exact-file equivalence, passing exact-revision tests, a changed governance decision, or measured evidence that this reconciliation process reduces errors/rework should trigger a versioned review; do not infer those outcomes from this entry.
+
+
+### GK-019 — Offline audit export and reader form a separately tested, fail-closed JSON boundary
+
+- **Date/task:** 2026-12-19; TASK-OW2-PS1-POC-001 continuation, offline audit-reader feature.
+- **Scope:** PowerShell 5.1 synthetic session audit serialization and in-memory consumption on `integration/ow2-lovense-ps1-successor`.
+- **Claim:** A separate reader module can parse the exporter's versioned JSON record and reject inconsistent event counts/duplicate identities, non-simulation evidence, unknown/disconnected selected targets, mismatched preview targets, nonzero dispatch counters, and preview transport/dispatch violations before returning the record.
+- **Evidence:** OBSERVATION from Windows PowerShell 5.1 GitHub Actions run `50452905630`, job `155674892522`, exact tested commit `1d183e3f7e217117d43632f1032d42d322516e98`; core 39, exporter 17, reader 21 assertions passed. RED run `50452835481` failed because the reader module was absent. Reader source blob `35d8e9ea42898280e61c33317b9a92aac4b49948`; tests blob `fdbdc81198e14c80c05b093ff3c2577ccbd13426`.
+- **Status:** VERIFIED_FOR_SYNTHETIC_SCHEMA_AND_INVARIANT_TESTS; not cryptographic authenticity, evidence truth, authorization, GUI, live integration, or device safety evidence.
+- **Limitations:** JSON is supplied as an in-memory string. No file import/export, user interface, network, bridge, device, live game, real event source, or production integration is implemented or validated.
+- **Falsifier/review trigger:** A conforming malformed record passes the validator; a valid exporter record is rejected; or a new schema revision changes required invariants without corresponding versioned tests.
