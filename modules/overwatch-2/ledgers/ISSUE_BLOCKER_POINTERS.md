@@ -1228,3 +1228,13 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Task-local dependency:** offline/mock POC has no dependency on TASK-CORE-002. Any real Lovense bridge integration remains blocked on TASK-CORE-002 and the separate endpoint/authorization gates.
 - **Decision:** PROCEED_WITH_LIMITS for successor-branch registration, documentation, synthetic tests and mock-only implementation. HOLD live game/provider, arbitrary network, bridge, device discovery, actuation and production integration.
 - **Reviewed before implementation:** YES; this preflight does not close blockers or expand permissions.
+
+
+### Preflight receipt — TASK-OW2-PS1-POC-001 / audit-reader extension / current successor head
+
+- **Pointer:** OW2-PTR-TASK-OW2-PS1-POC-001.
+- **Starting branch head:** `fc53123758ec1a0a73d830fa1b1fb51cf1ea1217`; branch `integration/ow2-lovense-ps1-successor`.
+- **Blocker review:** OW2-BLK-001 RESOLVED; OW2-BLK-002 EVIDENCE_PENDING but unrelated (no matching-graph benchmark); OW2-BLK-003 RESOLVED and unrelated; OW2-BLK-004 EVIDENCE_PENDING and unrelated (no user-run diagnostic result consumed); OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED and unrelated (no matching-oracle execution); OW2-BLK-006 ACTIVE external evidence gate and unrelated to synthetic JSON validation but continues to prohibit rights/real-media/production/live-use conclusions; OW2-BLK-007 RESOLVED for its exact F7 scope and unrelated.
+- **Task dependency:** no TASK-CORE-002 dependency for this offline-only feature. Any bridge/device implementation remains blocked by shared-core and separate endpoint/authorization gates.
+- **Decision:** PROCEED_WITH_LIMITS for a pure offline JSON parser/validator and synthetic tests; HOLD all live game/provider/network/bridge/device/actuation.
+- **Scope constraint:** reader accepts only the exact audit schema version and SIMULATION evidence; validates internal count/identity/target/dispatch invariants; does not write files or create commands.
