@@ -3109,3 +3109,19 @@ The earlier F7 report `research/OW2-SRC-005-REMEDIATION-STAGE8-F7-RED-TEST-2026-
 - **Evidence:** STATIC_REPOSITORY_REVIEW + DERIVATION. Schema engine, tests, compile, CI, benchmark, simulation, media, playback, annotation and training NOT_RUN.
 - **Claims:** two NO_NEW_CLAIM slots; existing OW2-KNOW-047/048 unchanged. Shared Agent Knowledge NO_NEW_MEMORY_CHANGE; process improvement NO_NEW_PROCESS_ADAPTATION.
 - **Next bounded action:** create a versioned successor schema draft addressing A-01..A-10, preserve both original candidates and P01-01..P01-36 identifiers; do not implement or access media.
+
+
+## Run 7 / Global Cycle 190 / Overwatch Module Cycle 189 — Stage 9 Step 7 successor schema 0.3.0
+
+- **Task:** TASK-OW2-VIDEO-INGEST-001 / OW2-PTR-TASK-OW2-VIDEO-INGEST-001.
+- **Bounded action:** Reconcile preserved P0-01 Candidate A and Candidate B into a new versioned successor schema/metric registry/vector packet; preserve both original candidates and all P01 identifiers.
+- **Preflight:** Constitution v1.3, Atomic Read Map, Shared Agent Knowledge, MOD-OW2 governance v1.2, module instructions, queue, checklist, handoff, formal definitions and root footer consulted; SIGN_IN appended before substantive work. Static repository scope only. OW2-BLK-006 ACTIVE; P0-04 OPEN; rights UNKNOWN/DEFERRED.
+- **Artifacts created:** `OW2_VIDEO_INGEST_MANIFEST_SCHEMA_DRAFT_0.3.0.schema.json`; `OW2_VIDEO_METRIC_REGISTRY_v1.0.0.json`; `OW2_P0_01_CONFORMANCE_VECTORS_0.3.0.json`; report `OW2-VIDEO-INGEST-STAGE9-STEP7-P0-01-SUCCESSOR-SCHEMA-0.3.0-2026-12-18.md`.
+- **Design changes:** semantic version string 0.3.0; typed parent references; required created_at_utc; 11 record types including MediaObjectRevision and WorkerObservation; required Job idempotency key; conditional frame-row state; DTS/PTS/packet/keyframe/segment/tie fields; closed nested structures; 25-name metric registry and unavailable reasons; estimated uncertainty; typed annotation intervals/evidence/adjudication/abstention; P01-26a/b subcases; independent P01-01/P01-02 expected frame oracle specifications.
+- **Preservation:** Candidate A and B schemas, vectors, reports and reconciliation report unchanged. All P01-01..P01-36 IDs remain once each in the successor vector packet.
+- **Verification:** GitHub create/write responses observed. Final exact fetchback and JSON syntax parse pending this handoff append; JSON Schema engine NOT_RUN; semantic validator NOT_IMPLEMENTED; vectors NOT_EXECUTED; no tests/compile/CI/benchmark.
+- **Branch audit:** Fresh compare snapshot: community-development is 2,835 commits ahead of main; main is 7 ahead. Shared media toolchain 27/155, encoding dependency manager 5/155, offline replay boundary 5/613, signal-fusion research 71/2,513, Stage 9 review branch 0/1,208 (candidate ahead / behind community). No merge/cherry-pick; all deltas must be recomputed before adoption.
+- **Claims:** NO_NEW_CLAIM / NO_NEW_CLAIM; repository design task only, no external paper or experiment. Shared Agent Knowledge: NO_NEW_MEMORY_CHANGE. Process adaptation: NO_NEW_PROCESS_ADAPTATION.
+- **Architecture:** no runtime hop, worker, queue, service, decoder, storage system or media copy added; overhead NOT_MEASURED.
+- **Safety:** no media bytes, playback, annotation, training, live game/provider/account/network, bridge, device or actuation.
+- **Next bounded action:** second adversarial static pass over schema 0.3.0, metric registry v1.0.0 and all 36 vector descriptors, focusing on Draft 2020-12 correctness and schema-versus-semantic responsibility; no validator implementation or media access.
