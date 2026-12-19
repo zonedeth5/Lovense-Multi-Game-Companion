@@ -2095,3 +2095,16 @@ Pair-level acceptance is conjunctive:
 
 - Actions 50430754847 SUCCESS; job 155603344129; exact commit 449eb7b2cc0acbd174add0409911e4377cf4d0c9; Windows PowerShell 5.1.0.26100.34029; 39 assertions.
 - Task 1 core tests closed only; UI, fixture expansion, launcher, and live integration remain open or prohibited.
+
+ 
+## CHK-AUDIT-2026-12-19-OW2-VIDEO-INGEST-STAGE9-STEP7-SECOND-PASS-001 — scoped recursive checklist audit
+
+- **Pre-audit checklist blob:** ef015dbbb43e83b5acb56e98811082aa3d9290e2.
+- **Scope:** H. Automated video ingestion and multi-loop processing pipeline; lines 87–98.
+- **Matching task rows:** 9; checked 0; open 9.
+- **Stable IDs:** OW2-VIDEO-INGEST-001, OW2-VIDEO-INGEST-001.a, OW2-VIDEO-INGEST-001.b, OW2-VIDEO-INGEST-001.c, OW2-VIDEO-INGEST-001.d, OW2-VIDEO-INGEST-001.e, OW2-VIDEO-INGEST-001.f, OW2-VIDEO-INGEST-001.g, OW2-VIDEO-INGEST-001.h.
+- **Duplicate IDs in scoped rows:** 0.
+- **Result:** PASS_WITH_OPEN_WORK; no task row changed or marked complete by this audit.
+- **Task disposition:** Stage 9 Step 7 second adversarial static review is complete with design gaps; task acceptance remains open. OW2-VIDEO-INGEST-001.a–.h remain open/unchecked.
+- **Known wider audit limitation:** Historical global checklist duplicate-ID audit remains FAIL_RETAINED (37 duplicates previously recorded); this scoped audit does not clear or re-run that global finding.
+- **Evidence:** STATIC_REPOSITORY_REVIEW. No tests, schema engine, vector execution, media or runtime work.
