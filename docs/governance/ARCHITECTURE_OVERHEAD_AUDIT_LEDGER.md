@@ -2486,3 +2486,15 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Measured performance/resource overhead:** NOT_MEASURED. The 50 GB gate is a conservative estimate, not measured peak storage; storage ledger captures free space and byte totals during a real run but has not yet been exercised. Throughput, RAM, CPU, boundary drift, Drive upload time and peak working set NOT_RUN.
 - **Correctness limitation:** FFmpeg segment_time is a target; stream-copy physical cuts are keyframe/GOP aligned approximate. Candidate currently checks time_base and segment start correspondence within 1.5 source ticks; end boundary and full frame index remain unverified. PyAV/Decord/DALI not executed.
 - **Disposition:** CANDIDATE_CODE_AND_METADATA_CI_PASS; END_TO_END_NOT_RUN; NOT_PROMOTED; NO_PERFORMANCE_CLAIM; NO_MEDIA_ACQUIRED.
+
+
+### Run 11 / Unified Project Loop — Afternoon / 2026-12-26 — synthetic E2E artifact audit
+
+- **Scope:** candidate PowerShell 5.1 video-ingestion path; candidate run 50481571970 / job 155764575747 / tested commit 859de27dea80ff126f93d6a9a95f4f8417aeea9c. Exact pipeline script blob cb247f1bef7771f0fa337bc691cdf4a620329995 and integration-test blob f9801821f643211601cd2a817c307e67a0d45288 match community-development.
+- **Observed execution:** Windows 2025 Actions job completed the full synthetic integration step and uploaded artifact 17306399012. Artifact SHA-256 d03ffbea8e67b05e3be3b5f5fa0b5f29d4271f57ac106aaf89678b7eca164cd5.
+- **Static architecture:** sequential PS1 orchestrator; test-only local aria2c shim; FFmpeg segmenter; ffprobe metadata; rclone local emulator. No new runtime worker, service, persistent queue, bridge hop, game/provider client, or device path introduced by the harness.
+- **Measured synthetic results:** one 21-second generated source; five chunks; 580,959 source bytes; 586,815 chunk bytes; local backup trees SHA-256-identical for chunks (6 files including segments.csv), labels (5), and manifests (12). These are synthetic fixture results, not production throughput or media quality measurements.
+- **Correctness gaps observed in retained output:** first chunk has null start/end PTS and UNKNOWN clock mapping; chunks 1–4 report start/timebase match only and explicitly leave end boundaries unverified; frame index NOT_BUILT; event_labels empty; 50 GiB peak working set NOT_MEASURED; Drive not configured or tested.
+- **Static inference:** per-source FFmpeg and ffprobe work remains sequential; per-chunk label/manifest outputs scale with chunk count. The local backup emulator adds test-only I/O, not a production service. No evidence justifies adding worker concurrency or another runtime hop.
+- **Measured overhead:** CPU, RAM, throughput, p50/p95 latency, peak storage and boundary drift NOT_MEASURED. The free-space before/after values are a one-run synthetic ledger observation, not a peak-working-set measurement.
+- **Disposition:** SYNTHETIC_E2E_HISTORICALLY_VERIFIED_ON_CANDIDATE; FRAME_BOUNDARY_VALIDATION_OPEN; NO_RUNTIME_ARCHITECTURE_CHANGE; NO_PERFORMANCE_CLAIM; NOT_PROMOTED; RIGHTS_UNKNOWN/DEFERRED.
