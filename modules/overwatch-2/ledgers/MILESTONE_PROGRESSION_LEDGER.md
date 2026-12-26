@@ -1,0 +1,48 @@
+# OW2 Milestone Progression Ledger
+
+**Purpose:** Preserve milestone identity, completion, evidence, dependencies, acceptance criteria and next action across context resets. Missing evidence is NOT_RECOVERED, not automatically NOT_DONE.
+
+## M-OW2-VI-001 — Candidate PowerShell 5.1 orchestrator
+
+- **Objective:** Build an isolated offline-first candidate for authorized intake, PTS/timebase planning, physical chunking, labels, 50 GiB storage guard, append-only manifests and backup.
+- **Status:** HISTORICALLY_VERIFIED_FOR_CANDIDATE_CODE_AND_PURE_TESTS.
+- **Completed evidence:** candidate commit 859de27dea80ff126f93d6a9a95f4f8417aeea9c; Actions 50476723737 pure assertions and catalog audit; exact script blob cb247f1bef7771f0fa337bc691cdf4a620329995.
+- **Remaining:** no canonical promotion; real media and Drive remain outside scope; rights gates remain active.
+- **Acceptance:** exact candidate code readback, deterministic tests, static safety review, no unauthorized acquisition, no bridge/device authority.
+- **Dependencies:** TASK-CORE-002 and OW2-BLK-006 for any live/production use.
+- **Next:** preserve candidate status; do not merge/promote.
+
+## M-OW2-VI-002 — Synthetic media end-to-end pipeline
+
+- **Objective:** Exercise generated media through the PowerShell pipeline and local backup emulator.
+- **Status:** PARTIALLY_VERIFIED_ON_CANDIDATE_BRANCH.
+- **Completed evidence:** Actions 50481571970 / job 155764575747; artifact 17306399012; five synthetic chunks; five labels; local backup SHA-256 equality for chunks, labels and manifests; 50 GiB cap ledger recorded.
+- **Remaining:** first-chunk PTS mapping, independently verified exclusive end PTS, frame index, event-boundary identity, UNKNOWN metadata cases, measured peak storage, 50 GiB workload, real Drive.
+- **Acceptance:** deterministic synthetic fixture; no missing/overlapping frame ownership; every chunk has explicit source PTS/frame mapping; event IDs preserve identity across boundaries; UNKNOWN stays UNKNOWN; local backup copy/check hash equality; no real media/Drive.
+- **Dependencies:** M-OW2-VI-001.
+- **Next:** M-OW2-VI-003.
+
+## M-OW2-VI-003 — Independent synthetic frame-boundary oracle
+
+- **Objective:** Independently verify source-frame ordinal/PTS ownership for every physical chunk, including first chunk and exclusive end boundaries.
+- **Status:** OPEN.
+- **Evidence:** current artifact exposes chunk 0 mapping UNKNOWN and chunks 1–4 end boundaries not independently verified.
+- **Acceptance:** independent frame enumeration; rational timebase preserved; exact source-to-chunk ownership; no unreported gaps/overlaps; deterministic tests cover first/last chunk, keyframe drift, non-zero PTS and malformed/missing timestamps.
+- **Dependencies:** M-OW2-VI-001 and M-OW2-VI-002.
+- **Next:** implement one synthetic oracle/test slice only.
+
+## M-OW2-VI-004 — Authorized real-media validation
+
+- **Objective:** Validate source-specific authorized media, annotation truth and downstream transfer.
+- **Status:** BLOCKED / NOT_AUTHORIZED.
+- **Evidence:** no user recording recovered; all 112 catalog rights states UNKNOWN; OW2-BLK-006 ACTIVE.
+- **Acceptance:** source-specific rights/purpose/retention review, explicit user authorization, verified artifact identity, human annotation adjudication, independent media tests, and separate training/transfer gates.
+- **Dependencies:** all prior milestones and rights/policy gates.
+- **Next:** no action until authorization and artifact evidence exist.
+
+## Run 11 progression
+
+- **Complete:** candidate code and pure/catalog CI historically verified.
+- **Active:** synthetic E2E partially verified on candidate branch.
+- **Blocked:** real-media, Drive, training, transfer and production.
+- **Next:** M-OW2-VI-003 independent synthetic frame-boundary oracle.
