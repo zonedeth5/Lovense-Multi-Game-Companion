@@ -3319,3 +3319,13 @@ Build and run a synthetic-media end-to-end Windows PowerShell 5.1 harness for th
 - **Architecture:** static inference only; no runtime hop/worker/service/bridge path added; measured overhead NOT_MEASURED.
 - **Checklist/queue:** parent status PARTIALLY_COMPLETE; child acceptance remains unchecked. No promotion or merge.
 - **Next bounded action:** build an independent synthetic frame-boundary oracle for the candidate, covering first-chunk PTS and exclusive chunk ends; do not use user recordings, catalog media, real Drive, or live paths.
+
+
+### Run 11 continuity-ledger initialization addendum — 2026-12-26
+
+- **Reconstruction ledger:** modules/overwatch-2/ledgers/RECONSTRUCTION_LEDGER.md; blob c50b15ac9e11b10e06c8bb56a89b3492a0e3004b. Records repository/candidate identities, artifact provenance, historical results, unknowns, contradictions and completed work not to repeat.
+- **Milestone progression ledger:** modules/overwatch-2/ledgers/MILESTONE_PROGRESSION_LEDGER.md; blob 70d4dd6076ba061b6c6a3f342da38854cafd9d1f. M-OW2-VI-001 candidate code historically verified; M-OW2-VI-002 synthetic E2E partially verified; M-OW2-VI-003 frame-boundary oracle open; M-OW2-VI-004 real-media/rights validation blocked.
+- **Process improvement ledger:** docs/governance/PROCESS_IMPROVEMENT_LEDGER.md; blob 1d4d6de0eb7f7c16c81d2d6533132e6cedd9d9e0. Run 11 disposition NO_NEW_PROCESS_ADAPTATION; no measured efficiency gain claimed.
+- **Harness upgrade ledger:** modules/overwatch-2/ledgers/HARNESS_UPGRADE_LEDGER.md; blob ab358e38e65154078213b16edfc3f565a8c33dc9. HUP-OW2-001 DISCOVERED for an independent frame-boundary oracle; duplicate search for HUP-OW2 returned no results; no implementation/verification/adoption claimed.
+- **Current public patch-note check:** Blizzard's official patch-notes page was searched on 2026-12-26. Latest visible update is the December 23, 2026 addendum to the December 8 patch; December 18 6v6 balance changes and December 17 replay-code reset remain the latest prior entries. No newer official patch entry was found. Source: https://overwatch.blizzard.com/en-us/news/patch-notes/.
+- **Ledger separation:** reconstruction, milestone progression, process improvement and harness upgrade are now distinct files/records. All remain append-only; historical evidence and UNKNOWN/DEFERRED rights status preserved.
