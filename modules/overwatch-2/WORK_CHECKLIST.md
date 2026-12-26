@@ -127,7 +127,7 @@ Evidence labels: VERIFIED, USER_REPORTED, INFERRED, NOT_RUN, BLOCKED. Claim clas
 ## Per-item record
 | Item ID | Status | Evidence | Claim class | Output / limitation | Next |
 |---|---|---|---|---|---|
-| OW2-VIDEO-INGEST-001 | CLAIMED / STAGE1_COMPLETE | USER_DECISION + STATIC_REPOSITORY_REVIEW | DEFINITION | Immutable-by-default video pipeline charter v0.1; 50 GB planning target; new task/pointer and stage1 report. No media, fork, code or runtime changes. | Stage 2 orthogonal research |
+| OW2-VIDEO-INGEST-001 | CLAIMED / STAGE2_SYNTHETIC_E2E_PARTIAL | HISTORICAL_WINDOWS_CI + ARTIFACT_READBACK | SIMULATION + OBSERVATION | Candidate run 50481571970; five synthetic chunks; local rclone emulator copy/check SHA-256 equality; first-chunk PTS UNKNOWN and end boundaries unverified; event labels empty; real Drive/media NOT_RUN. | Independent synthetic frame-boundary oracle |
 | OW2-GT-001 | CLAIMED / STAGE1_REGISTRATION | USER_DIRECTION + STATIC_REPOSITORY_REVIEW | DEFINITION | Independent gameplay-telemetry task/pointer registered; no literature full-text intake, schema, tests, media, training or live work yet. | Stage 2 orthogonal concept research; review up to two full-text papers. |
 | OW2-BOOT-001..007 | DONE_LOCALLY | VERIFIED | DEFINITION / EXTERNAL | Governance, instructions, brief, foundation, source register, architecture draft, threat model, policy assessment, test plan, process map, and queue children created; GEP status query, synthetic fixture execution, footer/readback remain open | Complete final readback and footer |
 | TASK-OW2-SRC-005-REMEDIATION-001 | STAGE_4_COMPLETE_WITH_ACCEPTANCE_GAPS | VERIFIED_LOCAL_SYNTHETIC | DERIVATION / OBSERVATION | Stage 3 decomposition complete; Stage 4 contract suite committed; 13 tests: 8 pass, 5 expected RED failures for absent global predicates, atomic result mapping, and trust-gate fields; py_compile exit 0; no adapter implementation | Stage 5 adversarial review of Stage 4 contract and unresolved F1–F6 |
@@ -2145,3 +2145,15 @@ Pair-level acceptance is conjunctive:
 - **Video-ingestion subtree:** parent and children .a–.h remain unchecked/open; no Stage 9 review changed any acceptance checkbox.
 - **Result:** PASS_WITH_OPEN_WORK for the active structural region. This does not erase the separate historical global audit warning about duplicate IDs in the execution-log/history region, which was outside this audit scope.
 - **Governance reconciliation:** two concurrent Stage 9 Step 7 review reports remain preserved; F01–F11 are the consolidated Formal Definitions A9 findings. Next task is one remediation matrix/delta proposal before schema changes.
+
+
+## OW2-VIDEO-INGEST-001.i — synthetic E2E artifact reconciliation — 2026-12-26
+
+- **Result:** PARTIALLY_VERIFIED on isolated candidate branch; no acceptance checkbox closed.
+- **Report:** research/OW2-VIDEO-INGEST-SYNTHETIC-E2E-ARTIFACT-RECONCILIATION-2026-12-26.md; artifact report blob 5d0ccd3f12f194d4606ff3ea981b6bbe35d0ffad.
+- **Run:** GitHub Actions 50481571970; job 155764575747; exact tested commit 859de27dea80ff126f93d6a9a95f4f8417aeea9c; SUCCESS.
+- **Code identity:** pipeline script blob cb247f1bef7771f0fa337bc691cdf4a620329995 and integration test blob f9801821f643211601cd2a817c307e67a0d45288 match current community-development; candidate workflow blob c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509 differs from current community workflow blob 0926c420e3b34d507da93e3c8f8cf18d97911e84.
+- **Artifact:** ID 17306399012; SHA-256 d03ffbea8e67b05e3be3b5f5fa0b5f29d4271f57ac106aaf89678b7eca164cd5. Five synthetic chunks, five labels, local backup chunks/labels/manifests SHA-256 maps identical.
+- **Open acceptance:** first chunk PTS mapping UNKNOWN; chunk end PTS not independently verified; frame index not built; event_labels empty; UNKNOWN metadata cases not exercised; 50 GB peak not measured; Google Drive NOT_RUN; no user media.
+- **Rights/safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no game/account/provider/network/bridge/device/live operation.
+- **Next:** independent synthetic frame-boundary oracle; keep OW2-VIDEO-INGEST-001.i unchecked until all stated acceptance criteria pass.
