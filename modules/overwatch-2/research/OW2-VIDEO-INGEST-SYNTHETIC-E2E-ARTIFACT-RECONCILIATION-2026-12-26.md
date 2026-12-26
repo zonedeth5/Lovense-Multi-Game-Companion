@@ -82,8 +82,8 @@ All catalog source rights remain UNKNOWN/DEFERRED. The synthetic authority fixtu
 - NO_NEW_PROCESS_ADAPTATION. The run demonstrates that retaining downloadable CI artifacts permits independent post-run verification; no measured process-efficiency gain is claimed.
 
 ### Harness upgrade ledger delta
-- No dedicated harness-upgrade ledger file exists in the current repository tree. No HUP ID assigned because duplicate-ID search and ledger initialization are not part of this bounded task.
-- Candidate weakness identified for later triage: no independent frame-level oracle for the first chunk and chunk-end PTS. Proposed acceptance: source-frame ordinals/PTS are mapped to every chunk; gaps/overlaps are explicit; first and last chunk boundaries are covered; deterministic fixture tests fail on missing or inconsistent mapping. Status: DISCOVERED / NOT_REGISTERED.
+- Dedicated continuity ledgers initialized as separate append-only files: `modules/overwatch-2/ledgers/RECONSTRUCTION_LEDGER.md` blob `c50b15ac9e11b10e06c8bb56a89b3492a0e3004b`; `MILESTONE_PROGRESSION_LEDGER.md` blob `70d4dd6076ba061b6c6a3f342da38854cafd9d1f`; `HARNESS_UPGRADE_LEDGER.md` blob `ab358e38e65154078213b16edfc3f565a8c33dc9`. Existing process ledger `docs/governance/PROCESS_IMPROVEMENT_LEDGER.md` appended Run 11 no-new-adaptation disposition; blob `1d4d6de0eb7f7c16c81d2d6533132e6cedd9d9e0`.
+- HUP duplicate search: GitHub repository search for `HUP-OW2` returned no results. HUP-OW2-001 registered as DISCOVERED for the independent first-chunk/exclusive-end frame-boundary oracle. No implementation or verification claimed.
 
 ## 6. Architecture overhead review
 
