@@ -2498,3 +2498,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Static inference:** per-source FFmpeg and ffprobe work remains sequential; per-chunk label/manifest outputs scale with chunk count. The local backup emulator adds test-only I/O, not a production service. No evidence justifies adding worker concurrency or another runtime hop.
 - **Measured overhead:** CPU, RAM, throughput, p50/p95 latency, peak storage and boundary drift NOT_MEASURED. The free-space before/after values are a one-run synthetic ledger observation, not a peak-working-set measurement.
 - **Disposition:** SYNTHETIC_E2E_HISTORICALLY_VERIFIED_ON_CANDIDATE; FRAME_BOUNDARY_VALIDATION_OPEN; NO_RUNTIME_ARCHITECTURE_CHANGE; NO_PERFORMANCE_CLAIM; NOT_PROMOTED; RIGHTS_UNKNOWN/DEFERRED.
+
+
+## ARCH-AUDIT-2026-12-27-OW2-UNIFIED-MORNING-RUN9 — bounded state/ingestion architecture review
+
+- **Run / scope:** Automation turn 9; TASK-OW2-VIDEO-INGEST-001; community-development; observed preceding commit 7da6b438a564e1dee4322621e09aefc04b7e8881.
+- **Pipeline inspected:** candidate PS1 orchestrator → synthetic E2E artifact → local rclone emulator verification → reconstruction/milestone/HUP ledgers → task queue/checklist/handoff → root YAML footer.
+- **Evidence:** STATIC_REVIEW only. Current artifacts: candidate script blob cb247f1bef7771f0fa337bc691cdf4a620329995; synthetic E2E artifact 17306399012; reconstruction ledger c50b15ac9e11b10e06c8bb56a89b3492a0e3004b; milestone ledger 70d4dd6076ba061b6c6a3f342da38854cafd9d1f; HUP ledger ab358e38e65154078213b16edfc3f565a8c33dc9; queue 9edfaf305d8df3ec050085c0273f22170b5bd38a; handoff 218245c1ef34adc14e5375c7de988fba07eefd3a; footer before this audit pointer update 5266fb6719283fb37cf9d2d56ccf5392c65ede15.
+- **Findings:** (1) Separating physical chunks, virtual PTS ownership and semantic labels is necessary; the current synthetic artifact still lacks independent first-chunk and exclusive-end ownership evidence. (2) The root footer is a large historical aggregate (752,870 characters before this run's update) and repeats state represented in handoff and separate ledgers; this creates static navigation/reconciliation overhead, but no measured cost or demonstrated correctness defect is established. (3) The separate HUP ledger already captures the frame-boundary oracle gap; assigning a second HUP would duplicate it. (4) Stage numbering is ambiguous between the Atomic Read Map's nine-stage Stage 2 and the footer's candidate-specific frame-boundary Stage 2; no implementation or stage advancement is justified until the namespace mapping is explicit.
+- **Measured overhead:** NOT_MEASURED. No CPU, memory, latency, token, throughput, or storage benchmark executed.
+- **Risk / counterexample:** Consolidating or deleting historical pointers could erase provenance or collapse independent stage namespaces. Keep all source ledgers and evidence append-only.
+- **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; no duplicate HUP assigned.
+- **Next bounded action:** resolve stage namespace and claim-expiry state before taking the independent frame-boundary oracle task.
+- **Disposition:** STATIC_REVIEW_COMPLETE; NO_RUNTIME_CHANGE; NO_TESTS_RUN.
