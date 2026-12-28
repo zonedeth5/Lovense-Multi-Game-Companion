@@ -1329,3 +1329,31 @@ No claim ingested in this initialization turn. First claim is due on the next co
 - **Falsifier/review trigger:** A synthetic and then authorized-media conformance run shows exact frame/PTS boundaries across supported containers, including independent first/last-frame and source-to-chunk clock reconciliation.
 - **Project consequence:** Treat physical chunk edges as KEYFRAME_ALIGNED_APPROXIMATE; keep exact rational PTS ownership plans separate; preserve source time_base and frame PTS; use PyAV as an independent timestamp reference and Decord only after a separate reader benchmark.
 - **Verification:** OFFICIAL_DOC_REVIEWED; MATHEMATICAL/ARCHITECTURAL_DERIVATION; SCRIPT_SELFTEST_DOES_NOT_EXERCISE_PHYSICAL_SEGMENTATION; NO_MEDIA_RUN.
+
+## OW2-KNOW-053 — Reference-normalized synthetic timing checks can expose multiplicative frame-clock errors
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 10; Atomic Read Map Stage 2 orthogonal concept research for synthetic frame/timestamp validation.
+- **Claim:** In video temporal-grounding systems that derive frame times from sampling metadata, a synthetic visual event at a known time can expose a multiplicative clock-scale error by comparing the median predicted/true event-midpoint ratio against a correct-library reference for the same model and frames, with a tolerance band calibrated from repeated correct runs.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Provenance:** OW2-SRC-108; Jin et al., arXiv:2612.34834v1, submitted 2026-12-21; full text §§4 and Appendix C.3–C.4, retrieved 2026-12-28.
+- **Method/scope:** Paper constructs 12 synthetic videos at each of 20, 40, 80 and 160 seconds, inserts a known red interval, estimates the median predicted/true midpoint ratio, normalizes against a correct-library reference, and uses bootstrap intervals plus a tolerance band. Its study concerns video temporal-grounding models and library frame-time handling.
+- **Assumptions:** A deterministic synthetic marker has a known presentation-time location; the reference reader/library is independently established as correct for the tested fixture; test and reference use the same model and frame set.
+- **Uncertainty/confounders:** Sparse sampling, duration-dependent truncation, model-specific timestamp interpretation and reference-run misses can affect the ratio. The paper's numerical tolerance band and model behavior are not transferable to the OW2 PowerShell/FFmpeg pipeline.
+- **Alternative/counterevidence:** Exact source-frame enumeration with rational PTS and independent ordinal ownership may detect errors that a model-output clock sentinel misses; a correct midpoint ratio does not prove every frame is owned exactly once.
+- **Falsifier/review trigger:** A controlled synthetic fixture with a known multiplicative timestamp fault that the proposed sentinel fails to detect, or a reference-normalized ratio that remains inside the predeclared band despite a known clock-scale defect.
+- **Project implication:** Consider a separate synthetic clock-scale sentinel as an auxiliary check for the future frame-boundary oracle; it must not replace independent frame enumeration, half-open ownership, or exact PTS/time-base comparisons.
+- **Verification:** FULL_TEXT_INSPECTED; EXTERNAL_METHOD_REPORTED; PROJECT_TRANSFER_NOT_TESTED; NO_MEDIA_OR_RUNTIME_EXECUTION; NOT_PROMOTED.
+
+## OW2-KNOW-054 — Syntactic output validity does not establish correct video clock mapping
+
+- **Task/stage:** TASK-OW2-VIDEO-INGEST-001; Run 10; Atomic Read Map Stage 2 orthogonal concept research.
+- **Claim:** In the studied video temporal-grounding systems, outputs can remain syntactically well-formed while the frame-time mapping is wrong; therefore response-format compliance or plausible aggregate scores alone cannot validate timestamp correctness.
+- **Evidence class:** EXTERNAL + DERIVATION.
+- **Provenance:** OW2-SRC-108; Jin et al., arXiv:2612.34834v1, submitted 2026-12-21; full text §§1 and 4, including the synthetic timing check, retrieved 2026-12-28.
+- **Method/scope:** The paper reports that several models retained high requested-format compliance while library clock errors reduced temporal grounding; a synthetic known-time event check exposed the timing mismatch. The finding is specific to the evaluated video-LLM/library protocols.
+- **Assumptions:** The pipeline's manifest/segment-list presence is analogous only as a structural-validity signal, not as the paper's model-output format metric.
+- **Uncertainty/confounders:** The paper does not test FFmpeg chunk manifests or source-frame ownership. The project implication is a design derivation, not a direct experimental result about this repository.
+- **Alternative/counterevidence:** Independent ffprobe/PyAV frame and PTS inspection may validate the pipeline even when a model-based timing sentinel is unnecessary; a valid manifest plus independently verified frame mapping would be sufficient evidence for the specific mapping contract.
+- **Falsifier/review trigger:** Exact synthetic frame-oracle tests establish that the candidate's structural outputs alone are sufficient to detect every injected clock and ownership defect within the declared supported input domain.
+- **Project implication:** Keep manifest/schema structural validation separate from timestamp/ordinal ownership validation; do not accept a generated segment list or parseable manifest as proof of frame-clock correctness.
+- **Verification:** FULL_TEXT_INSPECTED; EXTERNAL_FINDING_REPORTED; PROJECT_TRANSFER_DERIVED_ONLY; NO_MEDIA_OR_RUNTIME_EXECUTION; NOT_PROMOTED.
