@@ -15,3 +15,10 @@
 - **Status:** DISCOVERED.
 - **Related milestones/artifacts:** M-OW2-VI-003; Actions run 50481571970; artifact 17306399012.
 - **Policy/safety:** synthetic/offline only; no user recording, platform acquisition, real Drive, live game/provider/account, bridge or device actuation; rights UNKNOWN/DEFERRED.
+
+### Run 10 reconciliation — 2026-12-28
+
+- **Existing HUP:** HUP-OW2-001 remains DISCOVERED; no duplicate HUP assigned.
+- **New related evidence:** OW2-SRC-108 and OW2-KNOW-053/054 describe a model clock-scale sentinel using synthetic known-time visual markers and reference-normalized timing ratios. ADAPT-OW2-053 proposes this only as an auxiliary clock-scale check; exact source-frame ordinal ownership remains a separate oracle requirement.
+- **Status discipline:** no HUP implementation, verification, adoption, rejection or deferral claimed. No candidate source/test file changed; no tests executed.
+- **Related milestone/artifacts:** M-OW2-VI-003; candidate E2E Actions run 50481571970 / artifact 17306399012; OW2-SRC-108; ADAPT-OW2-053.
