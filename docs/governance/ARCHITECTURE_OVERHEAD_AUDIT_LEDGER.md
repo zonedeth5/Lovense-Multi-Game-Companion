@@ -2511,3 +2511,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; no duplicate HUP assigned.
 - **Next bounded action:** resolve stage namespace and claim-expiry state before taking the independent frame-boundary oracle task.
 - **Disposition:** STATIC_REVIEW_COMPLETE; NO_RUNTIME_CHANGE; NO_TESTS_RUN.
+
+## ARCH-AUDIT-2026-12-28-OW2-UNIFIED-MORNING-RUN10 — stage/clock-oracle review
+
+- **Scope:** TASK-OW2-VIDEO-INGEST-001; current candidate pipeline, synthetic E2E artifact, Atomic Read Map stage protocol, HUP-OW2-001 and new full-text timing-check research.
+- **Architecture path:** candidate PS1 → FFmpeg physical chunks/ffprobe segment metadata → virtual PTS/ordinal ownership contract → independent synthetic oracle → manifests/labels/storage ledger → local rclone emulator. No product runtime path or service was changed.
+- **Static findings:** physical keyframe-aligned segments, virtual half-open PTS ownership, and semantic labels remain separate layers. The paper's model-output timing sentinel may detect multiplicative clock-scale errors but cannot establish exact frame ownership; it is auxiliary to HUP-OW2-001, not a replacement. Manifest parse/format validity does not establish clock correctness.
+- **Stage state:** Atomic Read Map Stage 2 (orthogonal concept research) and candidate-specific M-OW2-VI-003 Stage 2 (frame-boundary oracle) are distinct scopes. Historical source packet OW2-SRC-081..087 records the former; the latter remains OPEN.
+- **Measured overhead:** CPU, RAM, latency, throughput, storage amplification, review time, and oracle runtime NOT_MEASURED. No worker, queue, decoder, parser, validator, bridge or device hop added.
+- **Risks/falsifiers:** if a reference reader shares the candidate's timestamp defect, a ratio sentinel can falsely pass; if all frame ownership is inferred from segment starts, end-boundary gaps can remain hidden. Require independent frame enumeration and injected clock/offset faults.
+- **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; ADAPT-OW2-053 PROPOSED / NOT_TESTED.
+- **Disposition:** STATIC_REVIEW + EXTERNAL_SOURCE_INTAKE; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
