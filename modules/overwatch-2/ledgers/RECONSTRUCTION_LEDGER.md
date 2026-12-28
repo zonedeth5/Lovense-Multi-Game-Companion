@@ -24,3 +24,16 @@
 - **Contradiction:** root footer's old END_TO_END_NOT_RUN statement was stale relative to run 50481571970. Updated footer now records partial synthetic E2E verification and remaining boundary gaps.
 - **Next evidence:** independent frame-level boundary oracle; no user media or real Drive.
 
+
+## RL-OW2-2026-12-28-001 — Run 10 stage/claim reconciliation and timing research
+
+- **Repository/branch:** zonedeth5/Lovense-Multi-Game-Companion / community-development.
+- **Run starting commit:** b266811d2c4c3718c84f309e2d449bfe7e265221 (Run 10 sign-in commit); latest non-footer commit at this addendum: e61bcae6e4e39d3fc510c0d05142f501f66baba7.
+- **Recovered current artifacts:** constitution blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map 8280562c112a334d11b6c8851144dc39125581b1; root footer before final Run 10 update 106f99a4322ca87c5cff0ca1ade141733be6aef0; queue before Run 10 claim update 9edfaf305d8df3ec050085c0273f22170b5bd38a; module handoff 218245c1ef34adc14e5375c7de988fba07eefd3a; checklist 87625c9539eed2eeece95499357e870c8f7b4d35; pointer registry before preflight 93f9f4fce6be26d1ce936f4fab4e1397364a9d23; blocker register 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5.
+- **Run 10 writes/readbacks:** pointer registry blob 51e9d8a6ca603489b4e45ba3be0e374461e5102d; queue blob 77b8df0c2e454e66560e196e6b5d1990bd0e4b21; source register blob 8b42c599f967e35d44eddff2f6865e24bc567105; knowledge ledger blob 5474f81b03d09dfe8e0f546b771a5625581d8114; adaptation ledger blob 319b7f8e0949f6500c25adf47b359bf5c6722b8d. Each was fetched back with matching blob SHA.
+- **Claim reconciliation:** prior Afternoon parent claim dated 2026-12-26T15:24:20-05:00 expired 2026-12-27T15:24:20-05:00 under the 24-hour rule; no refresh/active handoff found. Run 10 stale determination and new bounded parent claim appended; claim ID CLAIM-2026-12-28-OW2-VIDEO-INGEST-001-MORNING-RUN10-001.
+- **Stage namespace reconciliation:** Atomic Read Map Stage 2 is the nine-stage protocol's orthogonal concept-research step; the 2026-12-16 video-ingestion Stage 2 report and sources OW2-SRC-081..087 historically document that work. Candidate-specific M-OW2-VI-003 / candidate Stage 2 is the independent synthetic frame-boundary oracle. These are distinct scopes; candidate oracle remains OPEN and is the next implementation objective. No stage acceptance or checklist checkbox changed.
+- **New external source:** OW2-SRC-108, Jin et al., arXiv:2612.34834v1, submitted 2026-12-21; full text inspected 2026-12-28. Claims OW2-KNOW-053/054 and adaptation ADAPT-OW2-053 recorded. Evidence is EXTERNAL + DERIVATION; paper-domain findings do not validate OW2 pipeline behavior.
+- **Historical results not repeated:** candidate Actions run 50481571970 / artifact 17306399012 remain HISTORICALLY_VERIFIED; no test rerun. Possible user recording remains USER_REPORTED / NOT_RECOVERED. Rights remain UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
+- **Completed work not to repeat:** prior candidate pure CI and synthetic E2E artifact reconciliation absent changed code, new fixture, or falsifying evidence.
+- **Unknowns:** exact source-frame ownership, first-chunk PTS, exclusive end PTS, VFR/negative/missing/non-monotonic timestamp behavior, peak storage, Google Drive and any user recording remain NOT_VERIFIED/NOT_RECOVERED.
