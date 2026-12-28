@@ -2770,3 +2770,15 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Acceptance:** preserve top-level Atomic Read Map Stage 2 and candidate-specific M-OW2-VI-003 Stage 2 as distinct namespaces; keep candidate frame-boundary oracle OPEN; cite exact source revision and full-text inspection; preserve all prior claims and evidence; no media bytes or rights inference; exact fetchback for every changed path.
 - **Safety:** documentary/public-source and synthetic-only; no catalog media, user recording, Drive, game/account/provider/network/bridge/device operation, training, production, or rights clearance.
 - **Status at claim:** CLAIMED; no implementation or test authorized by this claim.
+
+
+### Progress — 2026-12-28 — TASK-OW2-VIDEO-INGEST-001 Atomic Stage 2 research/state reconciliation
+
+- **Claim:** CLAIM-2026-12-28-OW2-VIDEO-INGEST-001-MORNING-RUN10-001; bounded slice completed and released at sign-out. Prior Afternoon claim was stale by the 24-hour expiry rule; history preserved.
+- **Stage namespace:** Atomic Read Map Stage 2 orthogonal research and candidate-specific M-OW2-VI-003 Stage 2 frame-boundary oracle are distinct scopes. Atomic Stage 2 research slice complete; candidate oracle remains OPEN.
+- **Research:** OW2-SRC-108 full-text arXiv preprint inspected; OW2-KNOW-053/054 and ADAPT-OW2-053 appended. No project runtime transfer claim.
+- **Evidence:** source/knowledge/adaptation, pointer, queue, reconstruction, milestone, process, HUP, architecture and handoff records fetched back exactly.
+- **Tests:** NONE executed; prior candidate Actions 50481571970 / artifact 17306399012 not repeated.
+- **Checklist:** no acceptance checkbox closed; parent remains PARTIALLY_COMPLETE; M-OW2-VI-003 remains OPEN.
+- **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, user recording, Drive, game/account/provider/network/bridge/device, training or production.
+- **Next bounded action:** implement one independent synthetic frame-boundary oracle/test slice for M-OW2-VI-003 on the isolated candidate branch after fetching current candidate HEAD and exact script/test/workflow blobs.
