@@ -1277,3 +1277,16 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Candidate CI:** Windows PowerShell 5.1.26100.34029; run 50476723737 / job 155749684392; 15 synthetic assertions PASS; actual catalog parse 112 rows and rights UNKNOWN. No media bytes accessed.
 - **End-to-end:** NOT_RUN. FFmpeg/ffprobe media segmentation, PyAV comparison, local rclone remote, Google Drive backup, 50 GB real workload and human label review remain open.
 - **No blocker closure, rights determination, permission expansion, or promotion vote inferred.**
+
+
+### Run 10 preflight — TASK-OW2-VIDEO-INGEST-001 / candidate frame-boundary work
+
+- **Worker:** Unified Project Loop — Morning (MOD-OW2); automation identity verified from saved task record.
+- **Sign-in:** SIGNIN-2026-12-28-UNIFIED-MORNING-RUN10-001; sign-in commit b266811d2c4c3718c84f309e2d449bfe7e265221.
+- **Canonical pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing exact mapping retained; no new pointer ID.
+- **Current inputs:** constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map blob 8280562c112a334d11b6c8851144dc39125581b1; module governance v1.2 blob 3984cc159aaea8a3ab611ddd9430af71b95c8cf2; shared knowledge blob a39c9ac428de4786b64b5c7c1c5a864bcea350d5; queue blob 9edfaf305d8df3ec050085c0273f22170b5bd38a; checklist blob 87625c9539eed2eeece95499357e870c8f7b4d35; handoff blob 218245c1ef34adc14e5375c7de988fba07eefd3a; blocker register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; root footer blob 106f99a4322ca87c5cff0ca1ade141733be6aef0.
+- **Claim reconciliation:** prior parent claim by Unified Project Loop — Afternoon at 2026-12-26T15:24:20-05:00; no later queue refresh or owner handoff found. Queue's 24-hour expiry elapsed 2026-12-27T15:24:20-05:00. Mark stale with history preserved; no active claim remains.
+- **Blockers checked:** BLK-001 RESOLVED — NOT_RELEVANT; BLK-002 EVIDENCE_PENDING — NOT_RELEVANT to documentation-only stage reconciliation/research; BLK-003 RESOLVED — NOT_RELEVANT; BLK-004 EVIDENCE_PENDING — NOT_RELEVANT; BLK-005 NOT_RUN_OR_NOT_RECORDED for the separate matching-oracle scope — NOT_RELEVANT; BLK-006 ACTIVE EXTERNAL_EVIDENCE_GATE — CONSTRAINS media bytes, rights, annotation truth, training, empirical transfer, production and live use; does not block public full-text research or offline synthetic design.
+- **Decision:** PROCEED_WITH_LIMITS for state reconciliation, public full-text research, and offline/synthetic oracle design only. HOLD all media bytes, rights-dependent processing, real-data truth, training, production and live use.
+- **Stage namespace:** Atomic Read Map Stage 2 is orthogonal concept research; candidate-specific video-ingestion Stage 2 is the independent frame-boundary oracle. They are separate scopes. Atomic Stage 2 research is historically represented by the 2026-12-16 OW2-SRC-081..087 report; candidate Stage 2 remains OPEN under M-OW2-VI-003.
+- **Next action:** continue one bounded synthetic frame-boundary oracle task after this research/reconciliation slice; preserve HUP-OW2-001 and all safety gates.
