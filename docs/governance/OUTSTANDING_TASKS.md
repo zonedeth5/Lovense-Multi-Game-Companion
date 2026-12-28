@@ -2749,3 +2749,24 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Checklist:** no acceptance checkbox closed; OW2-VIDEO-INGEST-001.i remains unchecked.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no user media, platform, game, account, provider, network, bridge, device, training, or production activity.
 - **Next bounded action:** implement an independent synthetic frame-boundary oracle for first-chunk and exclusive-end PTS ownership.
+
+
+### Stale-claim determination — TASK-OW2-VIDEO-INGEST-001 — 2026-12-28
+
+- **Prior claim:** Unified Project Loop — Afternoon; claim time 2026-12-26T15:24:20-05:00; starting HEAD bdb9d0bdc0691383dba92d29f4f36abf846827f6.
+- **Expiry rule:** claims expire after 24 hours unless refreshed by a handoff.
+- **Reconciliation:** no later claim refresh or active owner handoff was found in the current queue or latest OW2 handoff. Expiry was 2026-12-27T15:24:20-05:00.
+- **Disposition:** STALE; prior claim/progress retained unchanged. This is not a finding that prior work was incomplete; synthetic E2E artifact reconciliation remains HISTORICALLY_VERIFIED / PARTIALLY_COMPLETE.
+
+### Claim — TASK-OW2-VIDEO-INGEST-001 / Run 10 / Unified Project Loop — Morning
+
+- **Claim ID:** CLAIM-2026-12-28-OW2-VIDEO-INGEST-001-MORNING-RUN10-001.
+- **Claimant:** Unified Project Loop — Morning (MOD-OW2; Automation_106fa334452c8191a6d7c5d8a0489521).
+- **Claim time:** 2026-12-28T08:23:33-05:00.
+- **Starting branch HEAD:** b266811d2c4c3718c84f309e2d449bfe7e265221 (sign-in commit).
+- **Bounded slice:** complete the Atomic Read Map Stage 2 orthogonal concept-research and stage-namespace reconciliation for TASK-OW2-VIDEO-INGEST-001, focused on synthetic timing/clock validation relevant to the independent frame-boundary oracle.
+- **Expected output:** one full-text source packet, at most two atomic claims, one or more bounded adaptations, stage namespace clarification in the handoff, and current ledger/state reconciliation. No source code, test, schema, media, or runtime change.
+- **Dependencies:** current constitution and module governance; exact task pointer/blocker preflight; current queue/checklist/handoff/footer; prior synthetic E2E evidence; no unexpired claim.
+- **Acceptance:** preserve top-level Atomic Read Map Stage 2 and candidate-specific M-OW2-VI-003 Stage 2 as distinct namespaces; keep candidate frame-boundary oracle OPEN; cite exact source revision and full-text inspection; preserve all prior claims and evidence; no media bytes or rights inference; exact fetchback for every changed path.
+- **Safety:** documentary/public-source and synthetic-only; no catalog media, user recording, Drive, game/account/provider/network/bridge/device operation, training, production, or rights clearance.
+- **Status at claim:** CLAIMED; no implementation or test authorized by this claim.
