@@ -1028,3 +1028,14 @@ All denominators must be measured with a declared timing method. If not measured
 - **Risks/limits:** Current candidate does not build a full frame index, independently verify chunk end PTS, or execute PyAV/Decord cross-reader checks. No physical media segmentation has been run.
 - **Acceptance/falsifier:** Synthetic VFR/CFR fixtures and authorized-media samples prove monotonic PTS, frame ownership, event cross-chunk identity, boundary completeness, and independent FFmpeg/PyAV timestamp agreement for supported containers.
 - **Status:** PROTOTYPED_ON_CANDIDATE_BRANCH; synthetic PTS arithmetic tests pass; physical segment behavior NOT_RUN; NOT_PROMOTED.
+
+### ADAPT-OW2-053 — Add a reference-normalized synthetic clock-scale sentinel as an auxiliary oracle check
+
+- **Origin:** OW2-KNOW-053 and OW2-KNOW-054; TASK-OW2-VIDEO-INGEST-001; Run 10 Atomic Read Map Stage 2 research.
+- **Source:** OW2-SRC-108, Jin et al., arXiv:2612.34834v1, full text §§4 and Appendix C.
+- **Adaptation (PROPOSED):** In the future independent synthetic frame-boundary oracle, add a separately reported clock-scale sentinel using a generated video with a known visual marker at a known rational presentation time. Run the same fixture through a pinned reference reader and the candidate reader, compute a robust predicted/true midpoint or marker-time ratio, normalize candidate against reference, and classify compatible/incompatible/inconclusive using a tolerance band predeclared from repeated reference runs. Include multiple durations so constant-factor and duration-dependent drift can be distinguished. This sentinel is auxiliary only; it does not replace exact source-frame ordinal enumeration, rational PTS/time_base checks, half-open ownership, or first/last/exclusive-end validation.
+- **Expected benefit:** Detect gross clock-scale or time-index errors that can coexist with syntactically valid manifests; expose inconclusive reference/fixture behavior instead of forcing a pass/fail.
+- **Risks/limits:** The paper's model-specific 0.93–1.08 band and model-output ratio cannot be copied into this pipeline. A reader/reference implementation may share defects; the reference must be independently specified and pinned. Visual-marker timing does not prove every frame is owned once.
+- **Dependencies:** M-OW2-VI-001 and M-OW2-VI-002; HUP-OW2-001; generated synthetic fixtures only.
+- **Acceptance/falsifier:** Predeclare fixture marker times and duration strata; inject known scale and offset faults; show correct reference runs fall within a calibrated band, known scale faults fall outside, and ambiguous cases are reported INCONCLUSIVE. Separately pass exact frame ordinal/PTS ownership tests. A failure to detect a known injected scale fault falsifies the adaptation.
+- **Status:** PROPOSED / UNPROMOTED / NOT_IMPLEMENTED / NOT_TESTED.
