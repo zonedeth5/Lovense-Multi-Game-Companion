@@ -46,3 +46,11 @@
 - **Active:** synthetic E2E partially verified on candidate branch.
 - **Blocked:** real-media, Drive, training, transfer and production.
 - **Next:** M-OW2-VI-003 independent synthetic frame-boundary oracle.
+
+## Run 10 progression — 2026-12-28
+
+- **Complete:** M-OW2-VI-001 candidate PowerShell 5.1 orchestrator remains HISTORICALLY_VERIFIED_FOR_CANDIDATE_CODE_AND_PURE_TESTS. M-OW2-VI-002 synthetic E2E remains PARTIALLY_VERIFIED_ON_CANDIDATE_BRANCH using Actions 50481571970 / artifact 17306399012; no repeat run.
+- **Active:** M-OW2-VI-003 independent synthetic frame-boundary oracle remains OPEN. New external timing-check research OW2-SRC-108 / OW2-KNOW-053/054 informs a proposed auxiliary clock-scale sentinel ADAPT-OW2-053; it does not satisfy frame ordinal/PTS ownership acceptance.
+- **Blocked:** M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
+- **Acceptance unchanged:** independent source-frame enumeration; rational timebase; exact half-open ownership; no gaps/overlaps; deterministic first/last/exclusive-end, keyframe drift, non-zero PTS and malformed/missing timestamp fixtures. No checklist acceptance checkbox closed.
+- **Next:** one synthetic M-OW2-VI-003 oracle implementation/test slice on the isolated candidate branch after current candidate head and exact files are fetched.
