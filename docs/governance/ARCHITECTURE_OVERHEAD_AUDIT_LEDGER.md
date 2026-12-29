@@ -2522,3 +2522,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/falsifiers:** if a reference reader shares the candidate's timestamp defect, a ratio sentinel can falsely pass; if all frame ownership is inferred from segment starts, end-boundary gaps can remain hidden. Require independent frame enumeration and injected clock/offset faults.
 - **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; ADAPT-OW2-053 PROPOSED / NOT_TESTED.
 - **Disposition:** STATIC_REVIEW + EXTERNAL_SOURCE_INTAKE; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
+
+
+## Run 11 — Unified Project Loop Morning — 2026-12-29
+
+- **Scope:** current source-capture/ingestion candidate, timestamp/ownership mapping, test harness, rights/policy boundary, and repository verification path.
+- **Static observations (INFERRED):** current orchestration candidate combines catalog preflight, authorization gating, source probing, virtual PTS plans, FFmpeg physical segmentation, storage accounting, append-only manifests and rclone copy/check. The current integration harness depends on FFmpeg/ffprobe/rclone and validates generated synthetic media; it is not an independent frame-ownership oracle. The candidate source currently exposes no frame-index artifact.
+- **Measured overhead:** NOT_MEASURED. No CPU/RAM/latency/throughput/I/O measurements were executed.
+- **Verification overhead:** connector can read exact blobs but not candidate branch HEAD; this creates a hard pre-mutation identity gap, not a measured runtime overhead.
+- **Safety/coupling:** no runtime/bridge/device path or permission change; rights and media truth remain outside the synthetic test boundary.
+- **Next:** add the independent oracle only after branch HEAD can be verified; no architecture rewrite proposed.
