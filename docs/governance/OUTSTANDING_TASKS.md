@@ -2782,3 +2782,10 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Checklist:** no acceptance checkbox closed; parent remains PARTIALLY_COMPLETE; M-OW2-VI-003 remains OPEN.
 - **Safety:** OW2-BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; no media bytes, user recording, Drive, game/account/provider/network/bridge/device, training or production.
 - **Next bounded action:** implement one independent synthetic frame-boundary oracle/test slice for M-OW2-VI-003 on the isolated candidate branch after fetching current candidate HEAD and exact script/test/workflow blobs.
+
+
+### Read-only progress — 2026-12-29 — TASK-OW2-VIDEO-INGEST-001
+
+- **Disposition:** no new claim; task remains PARTIALLY_COMPLETE. The previous Run 10 claim was completed/released; no active claim was found in the current queue.
+- **Bounded action:** candidate branch/file identity reconciliation for M-OW2-VI-003. Current candidate script/test/workflow blobs match the recorded revisions, but the authenticated connector did not return the candidate branch HEAD SHA. No implementation or test was run and no candidate branch mutation was made.
+- **Next:** obtain the candidate branch HEAD SHA from an authenticated ref endpoint before making any candidate branch change. Preserve all prior claim history and acceptance gaps.
