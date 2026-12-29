@@ -37,3 +37,14 @@
 - **Historical results not repeated:** candidate Actions run 50481571970 / artifact 17306399012 remain HISTORICALLY_VERIFIED; no test rerun. Possible user recording remains USER_REPORTED / NOT_RECOVERED. Rights remain UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
 - **Completed work not to repeat:** prior candidate pure CI and synthetic E2E artifact reconciliation absent changed code, new fixture, or falsifying evidence.
 - **Unknowns:** exact source-frame ownership, first-chunk PTS, exclusive end PTS, VFR/negative/missing/non-monotonic timestamp behavior, peak storage, Google Drive and any user recording remain NOT_VERIFIED/NOT_RECOVERED.
+
+
+## RL-OW2-2026-12-29-001 — Run 11 read-only candidate-state reconciliation
+
+- **Repository/branch:** zonedeth5/Lovense-Multi-Game-Companion / community-development. Constitution v1.3 blob `30997c74d967e44928452b6bff6d5010cd786617`; Run 11 sign-in commit `8a195b6b04ac79502cf1911c18e4b63d71a587d8`.
+- **Recovered current governance:** Atomic Read Map `8280562c112a334d11b6c8851144dc39125581b1`; shared knowledge `a39c9ac428de4786b64b5c7c1c5a864bcea350d5`; module governance v1.2 `3984cc159aaea8a3ab611ddd9430af71b95c8cf2`; instructions `24218f9f9e9aa035570f85b484af996f7ca9caed`; queue `235a8d42ada1bc382b4a738858a31f6d01184a4a`; checklist `87625c9539eed2eeece95499357e870c8f7b4d35`; handoff `81c744635401c907e98b152dea55f413828fe23b`; pointer registry `51e9d8a6ca603489b4e45ba3be0e374461e5102d`; blocker register `09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5`; root footer opening blob `9f159046be1288970bc4526ec230d692e4e69e1e` (752,992 characters).
+- **Candidate readback:** candidate branch exists. Script blob `cb247f1bef7771f0fa337bc691cdf4a620329995`; integration test blob `f9801821f643211601cd2a817c307e67a0d45288`; candidate workflow blob `c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509`. These match the previously recorded revisions.
+- **Important limitation:** the available authenticated GitHub connector exposes branch names and file contents but did not expose the candidate branch ref's current HEAD SHA. Therefore branch-head identity is NOT_VERIFIED, and no candidate mutation was made. Matching file blobs do not prove the branch head is unchanged.
+- **Historical work not repeated:** Actions run `50481571970`, artifact `17306399012`, digest `d03ffbea8e67b05e3be3b5f5fa0b5f29d4271f57ac106aaf89678b7eca164cd5` remain HISTORICALLY_VERIFIED; no rerun. Synthetic source remains SIMULATED. Possible user gameplay/Play-of-the-Game capture remains USER_REPORTED / NOT_RECOVERED.
+- **Contradiction/unknowns:** no contradictory candidate file blob found; branch HEAD unavailable through current connector. Rights UNKNOWN/DEFERRED; BLK-006 ACTIVE.
+- **Completed work not to repeat:** candidate pure/catalog CI and historical synthetic E2E artifact inspection absent changed blobs/new fixtures/falsifying evidence.
