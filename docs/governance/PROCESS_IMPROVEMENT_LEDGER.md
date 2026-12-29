@@ -885,3 +885,11 @@ Every candidate receives a stable ID and records:
 - **Risks/compatibility:** additional state pointers can increase reconciliation effort; preserve the existing schema and avoid adding redundant IDs or changing protected governance.
 - **Validation:** current queue, footer, pointer, handoff, checklist and ledgers fetched; new queue/pointer/source/knowledge/adaptation records fetched back exactly. No workflow-performance benchmark.
 - **Adoption status:** NO_NEW_PROCESS_ADAPTATION; actual compute/time and process-efficiency gain NOT_MEASURED.
+
+
+### Run 11 — 2026-12-29 — bounded connector-readback limitation
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. No reusable process change was implemented or adopted.
+- **Observation:** the authenticated GitHub connector returned branch names and exact file blobs but did not expose the selected candidate branch's current HEAD SHA. This prevents safe branch mutation even when individual file blobs match historical revisions.
+- **Potential improvement:** expose an authenticated branch-ref read action returning branch name, commit SHA and commit URL; this would close the pre-mutation identity check without relying on cached SHA values.
+- **Status:** DEFERRED / NOT_IMPLEMENTED / NOT_VALIDATED. No measurable benefit claimed. Risk: a branch lookup wrapper must be authenticated and must not silently substitute the default branch. Validation: compare returned SHA with GitHub's branch page/ref API and fetch commit metadata.
