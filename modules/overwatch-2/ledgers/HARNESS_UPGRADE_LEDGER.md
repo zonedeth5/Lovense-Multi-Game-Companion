@@ -22,3 +22,10 @@
 - **New related evidence:** OW2-SRC-108 and OW2-KNOW-053/054 describe a model clock-scale sentinel using synthetic known-time visual markers and reference-normalized timing ratios. ADAPT-OW2-053 proposes this only as an auxiliary clock-scale check; exact source-frame ordinal ownership remains a separate oracle requirement.
 - **Status discipline:** no HUP implementation, verification, adoption, rejection or deferral claimed. No candidate source/test file changed; no tests executed.
 - **Related milestone/artifacts:** M-OW2-VI-003; candidate E2E Actions run 50481571970 / artifact 17306399012; OW2-SRC-108; ADAPT-OW2-053.
+
+
+### Run 11 reconciliation — 2026-12-29
+
+- **HUP-OW2-001:** remains DISCOVERED; no duplicate assigned. Candidate script/test/workflow current blob fetches match the recorded revisions (`cb247f1...`, `f980182...`, `c3e3d6d...`).
+- **Disposition:** no implementation or tests performed because candidate branch HEAD SHA could not be obtained through the available GitHub connector. No HUP status transition. The independent oracle must avoid sharing the candidate's FFmpeg boundary assumptions; preserve rational PTS/timebase and half-open ownership.
+- **Next acceptance evidence:** verified candidate branch HEAD, isolated independent frame enumeration, deterministic first/last/exclusive-end, keyframe drift, non-zero/VFR/missing/malformed timestamp fixtures, exact fetchback and test results.
