@@ -54,3 +54,12 @@
 - **Blocked:** M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
 - **Acceptance unchanged:** independent source-frame enumeration; rational timebase; exact half-open ownership; no gaps/overlaps; deterministic first/last/exclusive-end, keyframe drift, non-zero PTS and malformed/missing timestamp fixtures. No checklist acceptance checkbox closed.
 - **Next:** one synthetic M-OW2-VI-003 oracle implementation/test slice on the isolated candidate branch after current candidate head and exact files are fetched.
+
+
+## Run 11 progression — 2026-12-29
+
+- **Complete:** M-OW2-VI-001 candidate script/pure-test evidence remains HISTORICALLY_VERIFIED; M-OW2-VI-002 remains PARTIALLY_VERIFIED by synthetic E2E Actions `50481571970` / artifact `17306399012`.
+- **Active:** M-OW2-VI-003 independent synthetic frame-boundary oracle remains OPEN. Current candidate script/test/workflow blobs were fetched and match the recorded revisions; current candidate branch HEAD itself could not be retrieved with the available connector.
+- **Blocked:** implementation on the candidate branch is BLOCKED for this run because current branch HEAD identity cannot be verified before mutation. M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
+- **Acceptance unchanged:** independent source-frame enumeration; rational timebase; exact half-open ownership; first/last/exclusive-end checks; keyframe/GOP drift; non-zero, VFR, missing and malformed timestamp cases; no hidden gaps/overlaps. No checklist checkbox closed.
+- **Next:** obtain current candidate branch HEAD through an authenticated GitHub ref/branch endpoint, then implement exactly one isolated synthetic oracle/test slice.
