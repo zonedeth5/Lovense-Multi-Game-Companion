@@ -29,3 +29,12 @@
 - **HUP-OW2-001:** remains DISCOVERED; no duplicate assigned. Candidate script/test/workflow current blob fetches match the recorded revisions (`cb247f1...`, `f980182...`, `c3e3d6d...`).
 - **Disposition:** no implementation or tests performed because candidate branch HEAD SHA could not be obtained through the available GitHub connector. No HUP status transition. The independent oracle must avoid sharing the candidate's FFmpeg boundary assumptions; preserve rational PTS/timebase and half-open ownership.
 - **Next acceptance evidence:** verified candidate branch HEAD, isolated independent frame enumeration, deterministic first/last/exclusive-end, keyframe drift, non-zero/VFR/missing/malformed timestamp fixtures, exact fetchback and test results.
+
+
+### Run 11 reconciliation — 2026-12-31 — candidate identity restored
+
+- **HUP-OW2-001:** remains DISCOVERED; no duplicate ID assigned.
+- **Evidence update:** exact candidate branch HEAD is now VERIFIED as 17447306f7fe703667bf4adb4aee7127429d4d50 through authenticated Git ref and commit metadata. Script/test/workflow blobs remain cb247f1bef7771f0fa337bc691cdf4a620329995, f9801821f643211601cd2a817c307e67a0d45288, and c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509 respectively.
+- **Weakness/opportunity and acceptance unchanged:** first chunk PTS mapping and exclusive chunk ends still lack independent verification; frame index NOT_BUILT. Require independent reader/manifest enumeration, rational PTS/timebase, half-open ownership and deterministic boundary/edge fixtures.
+- **Status:** DISCOVERED. No implementation, tests, verification, adoption, rejection or deferral transition claimed. No source/test/workflow changed.
+- **Related milestone/artifact:** M-OW2-VI-003; historical Actions 50481571970 / artifact 17306399012.
