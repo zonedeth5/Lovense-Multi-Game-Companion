@@ -893,3 +893,13 @@ Every candidate receives a stable ID and records:
 - **Observation:** the authenticated GitHub connector returned branch names and exact file blobs but did not expose the selected candidate branch's current HEAD SHA. This prevents safe branch mutation even when individual file blobs match historical revisions.
 - **Potential improvement:** expose an authenticated branch-ref read action returning branch name, commit SHA and commit URL; this would close the pre-mutation identity check without relying on cached SHA values.
 - **Status:** DEFERRED / NOT_IMPLEMENTED / NOT_VALIDATED. No measurable benefit claimed. Risk: a branch lookup wrapper must be authenticated and must not silently substitute the default branch. Validation: compare returned SHA with GitHub's branch page/ref API and fetch commit metadata.
+
+
+### Unified Project Loop — Afternoon / Run 11 / 2026-12-31 — bounded process review
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. No general workflow change was implemented or adopted.
+- **Rationale/provenance:** The 2026-12-29 connector-readback limitation was rechecked using the authenticated GitHub fetch action against the exact Git refs endpoint. It returned both branch refs and exact commit SHAs, resolving the branch-head visibility gap without a new connector or repository utility. The prior candidate process opportunity is therefore not evidence of a missing platform capability.
+- **Expected measurable benefit:** none claimed; time saved, error reduction, and reconciliation throughput NOT_MEASURED.
+- **Risks/compatibility:** continue to fetch exact refs and commit metadata before mutation; never infer HEAD from matching file blobs or silently fall back to default branch. Candidate remains isolated and diverged.
+- **Validation:** authenticated ref response and candidate commit metadata inspected; candidate branch HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; current comparison at opening community HEAD e29a15f0fe7d9eec6ca698c953483596c8a58d14 returned 50 ahead / 107 behind. No code, benchmark or process tool change.
+- **Adoption:** NO_NEW_PROCESS_ADAPTATION; no new ID; existing deferred opportunity preserved with this correction. Actual runtime/compute and process-efficiency gain NOT_MEASURED.
