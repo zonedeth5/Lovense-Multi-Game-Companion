@@ -63,3 +63,12 @@
 - **Blocked:** implementation on the candidate branch is BLOCKED for this run because current branch HEAD identity cannot be verified before mutation. M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
 - **Acceptance unchanged:** independent source-frame enumeration; rational timebase; exact half-open ownership; first/last/exclusive-end checks; keyframe/GOP drift; non-zero, VFR, missing and malformed timestamp cases; no hidden gaps/overlaps. No checklist checkbox closed.
 - **Next:** obtain current candidate branch HEAD through an authenticated GitHub ref/branch endpoint, then implement exactly one isolated synthetic oracle/test slice.
+
+
+## Run 11 progression — 2026-12-31 — Unified Project Loop Afternoon
+
+- **Complete:** M-OW2-VI-001 candidate code/pure-test evidence remains HISTORICALLY_VERIFIED; candidate HEAD 17447306f7fe703667bf4adb4aee7127429d4d50 and exact pipeline/test/workflow blobs were fetched. M-OW2-VI-002 remains PARTIALLY_VERIFIED by historical synthetic E2E Actions 50481571970 / artifact 17306399012; no repeat run.
+- **Active:** M-OW2-VI-003 independent synthetic frame-boundary oracle remains OPEN. Candidate HEAD identity blocker is RESOLVED by authenticated ref fetch; oracle acceptance is unchanged: independent frame enumeration, rational timebase, half-open ownership, no gaps/overlaps, first/last/exclusive-end, keyframe drift, non-zero/VFR/missing/malformed timestamp cases.
+- **Blocked:** M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE. Real media, Drive, annotation truth, training, empirical transfer, production and live use remain gated.
+- **Dependencies:** M-OW2-VI-003 depends on M-OW2-VI-001 and M-OW2-VI-002; both retain prior status. No acceptance checkbox changed.
+- **Next:** Atomic Read Map Stage 3 mathematical decomposition of source-frame ordinal/PTS ownership and half-open chunk-boundary invariants for M-OW2-VI-003; no implementation or test in the present Stage 1 run.
