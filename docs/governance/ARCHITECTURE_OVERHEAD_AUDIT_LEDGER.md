@@ -2532,3 +2532,14 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Verification overhead:** connector can read exact blobs but not candidate branch HEAD; this creates a hard pre-mutation identity gap, not a measured runtime overhead.
 - **Safety/coupling:** no runtime/bridge/device path or permission change; rights and media truth remain outside the synthetic test boundary.
 - **Next:** add the independent oracle only after branch HEAD can be verified; no architecture rewrite proposed.
+
+
+## ARCH-AUDIT-2026-12-31-OW2-UNIFIED-AFTERNOON-RUN11 — Stage 1 state/identity review
+
+- **Scope:** TASK-OW2-VIDEO-INGEST-001; current community branch, isolated candidate ref, existing PowerShell orchestrator/integration harness/workflow, frame-boundary oracle gap, queue and safety gates.
+- **Architecture path (static inference):** candidate PS1 orchestration → FFmpeg physical chunks/ffprobe metadata → independent source-frame/PTS oracle (not implemented) → manifests/labels/storage ledger → local backup emulator. No new runtime component, worker, service, bridge or device path was added.
+- **Static findings:** the exact candidate ref is now obtainable through the authenticated GitHub fetch endpoint; exact script/test/workflow blobs match historical revisions. Candidate is diverged from current community HEAD (50 ahead / 107 behind at comparison time), so isolation remains appropriate. Physical segment keyframe alignment must not be treated as proof of half-open source-frame ownership.
+- **Measured overhead:** NOT_MEASURED. No CPU, RAM, latency, throughput, storage amplification, token, review-time or oracle-runtime measurement executed.
+- **Risks/falsifiers:** a branch ref can move after read; re-fetch HEAD and exact files immediately before the next candidate mutation. An oracle sharing FFmpeg segmentation assumptions can share boundary defects; require independent enumeration and injected offset/keyframe cases.
+- **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; no duplicate HUP.
+- **Disposition:** STATIC_REVIEW_COMPLETE; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
