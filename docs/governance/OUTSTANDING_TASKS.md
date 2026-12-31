@@ -2789,3 +2789,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Disposition:** no new claim; task remains PARTIALLY_COMPLETE. The previous Run 10 claim was completed/released; no active claim was found in the current queue.
 - **Bounded action:** candidate branch/file identity reconciliation for M-OW2-VI-003. Current candidate script/test/workflow blobs match the recorded revisions, but the authenticated connector did not return the candidate branch HEAD SHA. No implementation or test was run and no candidate branch mutation was made.
 - **Next:** obtain the candidate branch HEAD SHA from an authenticated ref endpoint before making any candidate branch change. Preserve all prior claim history and acceptance gaps.
+
+
+### Claim — CLAIM-2026-12-31-OW2-VIDEO-INGEST-001-AFTERNOON-RUN11-001
+
+- **Claimant:** Unified Project Loop — Afternoon (Automation_a6d70bf1d90481918b88cba4fc2eac48; MOD-OW2).
+- **Claim time:** 2026-12-31T15:15:42-05:00.
+- **Starting community-development HEAD:** e29a15f0fe7d9eec6ca698c953483596c8a58d14 (sign-in commit).
+- **Bounded slice:** Atomic Read Map Stage 1 state extraction and governance initialization for TASK-OW2-VIDEO-INGEST-001; recover current queue/claim and blocker state, verify isolated candidate HEAD and exact candidate files, reconcile the four continuity ledgers and record one next action. No source implementation or test execution in this slice.
+- **Candidate baseline:** candidate/ow2-single-ps1-video-ingestion HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; script blob cb247f1bef7771f0fa337bc691cdf4a620329995; integration test blob f9801821f643211601cd2a817c307e67a0d45288; workflow blob c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509.
+- **Dependencies:** current constitution v1.3; sign-in and complete shared-knowledge read; Atomic Read Map; module governance/instructions; queue and checklist; canonical issue pointer/blocker preflight; latest handoff/footer; M-OW2-VI-003/HUP-OW2-001 evidence.
+- **Acceptance:** verify exact branch refs and file blobs; record blocker decision and claim expiry; preserve all existing evidence and worker duties; append run reconciliation to four ledgers/handoff and complete root footer; exact fetchback for all changed paths. No candidate code/test/workflow mutation.
+- **Safety:** repository/documentary/synthetic-only; no user/catalog media, real Drive, game/account/provider/network/bridge/device, training, production or rights clearance. OW2-BLK-006 remains active.
+- **Claim status:** CLAIMED for Stage 1 reconciliation only; expires 2027-01-01T15:15:42-05:00 unless refreshed by handoff.
