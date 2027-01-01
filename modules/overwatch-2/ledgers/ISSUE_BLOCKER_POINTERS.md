@@ -1315,3 +1315,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Relevance:** BLK-001/002/003/004/005 do not constrain this documentary mathematical decomposition. BLK-006 continues to prohibit unauthorized media-byte acquisition, rights-dependent processing, annotation-truth claims, training, empirical transfer, production and live use; it does not prohibit repository-only formalization.
 - **Decision:** PROCEED_WITH_LIMITS for one Stage 3 mathematical decomposition only. HOLD all media acquisition, real-media processing, training, production and live operations. No blocker is closed or approval inferred.
 - **Evidence freshness:** blocker register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; task queue opening blob dd641a1ddcec23aeb90a8d3fabba4b6865052fad; handoff opening blob f184ce9754cab3074472607acdf2cfee1383d1a9.
+
+
+
+### Preflight receipt — 2027-01-01 — Unified Project Loop Afternoon — Stage 4 / M-OW2-VI-003
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing pointer reused.
+- **Starting refs:** community-development HEAD 7c9f1ed2f70cc543c3b01ed4ea65baa0d10e6ae1 at preflight; candidate/ow2-single-ps1-video-ingestion HEAD f8964b55f86fe8b91a6f68ceb5f3bbe6e54e02c2, verified by exact-SHA compare.
+- **Candidate comparison:** diverged; candidate 57 ahead / 133 behind community-development at preflight. No merge/sync/cherry-pick.
+- **Blocker snapshot:** BLK-001 RESOLVED; BLK-002 EVIDENCE_PENDING / PERFORMANCE_EVIDENCE_ONLY; BLK-003 RESOLVED — TRACEABILITY_RECONCILED; BLK-004 EVIDENCE_PENDING; BLK-005 NOT_RUN_OR_NOT_RECORDED for its separately scoped matching-oracle evidence; BLK-006 ACTIVE — EXTERNAL_EVIDENCE_GATE.
+- **Relevance:** BLK-001/002/003/004/005 do not constrain this bounded in-memory Stage 4 oracle slice; BLK-005 remains open for its separate committed matching-oracle requirement. BLK-006 holds media-byte acquisition, rights-dependent processing, annotation truth, training, empirical transfer, production and live use; it does not prohibit repository-only synthetic fixtures.
+- **Decision:** PROCEED_WITH_LIMITS for in-memory synthetic oracle implementation/testing and candidate-only artifact persistence. HOLD all real/catalog media, Drive, live game/account/provider/network/bridge/device, training, production and rights claims. No blocker closed or approval inferred.
+- **Evidence freshness:** current blocker register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; current queue before claim 3d3a2a11a0cd3c383463c455d96fba5e4b8c0944; queue after claim 0a7c8ea05a7fb561271cdd8bff6bb122e4707597; Stage 3 derivation blob 0df8eff693a3d1159a155d9d10d2c99bfa68bc34; current candidate artifacts as listed in the Stage 4 report.
