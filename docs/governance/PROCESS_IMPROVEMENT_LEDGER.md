@@ -903,3 +903,13 @@ Every candidate receives a stable ID and records:
 - **Risks/compatibility:** continue to fetch exact refs and commit metadata before mutation; never infer HEAD from matching file blobs or silently fall back to default branch. Candidate remains isolated and diverged.
 - **Validation:** authenticated ref response and candidate commit metadata inspected; candidate branch HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; current comparison at opening community HEAD e29a15f0fe7d9eec6ca698c953483596c8a58d14 returned 50 ahead / 107 behind. No code, benchmark or process tool change.
 - **Adoption:** NO_NEW_PROCESS_ADAPTATION; no new ID; existing deferred opportunity preserved with this correction. Actual runtime/compute and process-efficiency gain NOT_MEASURED.
+
+
+
+### Unified Project Loop — Morning / 2027-01-01 — bounded process review
+
+- **Disposition:** NO_NEW_PROCESS_ADAPTATION. No reusable workflow change was implemented or adopted.
+- **Rationale/provenance:** Stage 3 formalization clarified the mathematical interface between source-frame ordinals, rational timestamps, primary chunk intervals, physical chunk correspondence and gap/overlap accounting. This is task-specific design work, not a general process/harness improvement. Existing sign-in, claim, pointer-preflight and exact-readback controls were applied.
+- **Expected measurable benefit:** no measured process-time, error-rate, throughput or reconciliation improvement claimed. A future oracle can report exact missing/duplicate primary ownership counts; that is a product acceptance metric, not a process-efficiency measurement.
+- **Risks/compatibility:** additional mapping metadata can increase storage and implementation complexity; do not add a generic runtime component or alter the protected governance schema. Candidate branch remains isolated and diverged.
+- **Validation/adoption:** repository definitions and candidate refs were inspected; the Stage 3 report was persisted. No tests, benchmark or runtime measurements. NO_NEW_PROCESS_ADAPTATION; NOT_IMPLEMENTED / NOT_ADOPTED.
