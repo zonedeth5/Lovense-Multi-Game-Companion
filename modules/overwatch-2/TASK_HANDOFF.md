@@ -3389,3 +3389,18 @@ Build and run a synthetic-media end-to-end Windows PowerShell 5.1 harness for th
 - **Continuity:** reconstruction, milestone, process, HUP and architecture ledgers appended; HUP-OW2-001 remains DISCOVERED; process ledger NO_NEW_PROCESS_ADAPTATION; measured overhead NOT_MEASURED. Historical Actions 50481571970 / artifact 17306399012 not rerun.
 - **Stage result:** Atomic Read Map Stage 3 mathematical decomposition COMPLETE. M-OW2-VI-003 remains OPEN pending independent Stage 4 synthetic verification. M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED.
 - **Next bounded action:** Atomic Read Map Stage 4 technical verification — create/run deterministic offline synthetic fixtures against the formalized ownership and rational-time invariants using an independent correspondence oracle; no real media or live operations.
+
+
+## Run 13 — Unified Project Loop — Afternoon — 2027-01-01 — Atomic Stage 4 technical verification
+
+- **Identity:** Unified Project Loop — Afternoon; Automation_a6d70bf1d90481918b88cba4fc2eac48; sign-in SIGNIN-2027-01-01-UNIFIED-AFTERNOON-AUTO-T11-001.
+- **Governance:** constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617; Atomic Read Map 8280562c112a334d11b6c8851144dc39125581b1; Shared Agent Knowledge a39c9ac428de4786b64b5c7c1c5a864bcea350d5; Foundational Instructions 5717a88e13def88ae8267c54ddc81fc9c8e9ed00; module governance v1.2 3984cc159aaea8a3ab611ddd9430af71b95c8cf2; module instructions 24218f9f9e9aa035570f85b484af996f7ca9caed.
+- **Claim/preflight:** CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-AFTERNOON-AUTO-T11-001; pointer OW2-PTR-TASK-OW2-VIDEO-INGEST-001; PROCEED_WITH_LIMITS for in-memory synthetic verification only. BLK-006 ACTIVE; rights UNKNOWN/DEFERRED; BLK-005 remains separately NOT_RUN_OR_NOT_RECORDED.
+- **Candidate branch:** candidate/ow2-single-ps1-video-ingestion HEAD f8964b55f86fe8b91a6f68ceb5f3bbe6e54e02c2; verified by compare-to-exact-SHA (IDENTICAL). At preflight candidate diverged 57 ahead / 133 behind community-development; no synchronization or promotion.
+- **Artifacts:** oracle 9d40c4b52115540694bcec44baf04c5a621be318; tests b54905a9ea86318e681613f3e0067ab3086809b8; results summary 54dc377fb0e9524bf8a1b9f9c69590864be2438d; raw output f6d71bcedbe8a6ca1545f0645070172dc77bb6e5. Existing PS1 script/integration test/workflow unchanged.
+- **Execution:** local Python 3.13.5 prototype: 19 tests passed, 0 failures, 0 errors, exit 0. Exact byte equivalence between local execution files and committed Git blobs NOT_VERIFIED; no Windows PowerShell run, no candidate CI, no FFmpeg/FFprobe physical chunk decoding.
+- **Evidence:** DEFINITION/DERIVATION for rational-time and half-open ownership predicates; SIMULATION for synthetic ordinal-marker fixtures; OBSERVATION for test run; VERIFIED for GitHub fetchbacks; HISTORICALLY_VERIFIED for prior candidate E2E; USER_REPORTED/NOT_RECOVERED for possible user recording; rights UNKNOWN/DEFERRED.
+- **Milestones:** M-OW2-VI-001 HISTORICALLY_VERIFIED; M-OW2-VI-002 PARTIALLY_VERIFIED; M-OW2-VI-003 remains OPEN; M-OW2-VI-004 BLOCKED / NOT_AUTHORIZED. HUP-OW2-001 advanced DISCOVERED → IMPLEMENTED on candidate only; not VERIFIED/ADOPTED. No canonical checklist acceptance checkbox changed.
+- **Process/architecture:** NO_NEW_PROCESS_ADAPTATION; static architecture review only; measured overhead NOT_MEASURED. No new source claim; NO_NEW_CLAIM record appended.
+- **Safety:** no user/catalog media, Drive, live game/account/provider/network/bridge/device, training, production, or rights action. No device commands.
+- **Next bounded action:** Atomic Read Map Stage 5 adversarial review of oracle assumptions/counterexamples using synthetic fixtures only.
