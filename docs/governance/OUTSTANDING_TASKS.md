@@ -2814,3 +2814,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Tests:** NONE executed. No source/test/workflow/checklist acceptance change. Historical Actions 50481571970 / artifact 17306399012 not repeated.
 - **Claim disposition:** RELEASED at sign-out; claim history preserved. Parent task remains PARTIALLY_COMPLETE; M-OW2-VI-003 remains OPEN.
 - **One next bounded action:** Atomic Read Map Stage 3 mathematical decomposition of source-frame ordinal/PTS ownership and half-open chunk-boundary invariants for M-OW2-VI-003; no implementation or tests in that next stage.
+
+
+### Claim — CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-MORNING-AUTO-T11-001
+
+- **Claimant:** Unified Project Loop — Morning (Automation_106fa334452c8191a6d7c5d8a0489521; MOD-OW2).
+- **Claim time:** 2027-01-01T08:46:09-05:00.
+- **Starting community-development HEAD:** sign-in commit c9d81e5e9cb9ea7aa920c72d3b6481addd5e853e.
+- **Candidate baseline:** candidate/ow2-single-ps1-video-ingestion HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; diverged 50 ahead / 119 behind current community-development; no synchronization authorized or performed.
+- **Bounded slice:** Atomic Read Map Stage 3 mathematical decomposition for M-OW2-VI-003. Formalize source-frame identity/ordinal, exact rational PTS coordinates, per-timestamp-map-segment ordinal domains, half-open primary chunk partition, physical-chunk-to-source-frame correspondence, gap/overlap conditions, uncertainty states, and complexity bounds. Documentation/derivation only; no code or tests.
+- **Dependencies:** constitution v1.3; Atomic Read Map Stage 3; complete shared knowledge; module governance v1.2 and instructions; current queue/checklist/handoff/footer; canonical issue pointer and blocker preflight; existing DEF-TIME-001, DEF-FRAME-001, DEF-MAP-001, DEF-CHUNK-001, INV-TIME-001, INV-CTX-001 and HUP-OW2-001.
+- **Acceptance:** one bounded mathematical decomposition with explicit variables, equations, invariants, uncertainty/abstention handling, assumptions, counterexamples/falsifiers, and non-measured complexity analysis; preserve existing provisional definitions and unresolved discontinuity rules; no checklist acceptance checkbox closed; update four ledgers/handoff and complete footer; exact readback for every changed path.
+- **Safety:** documentary/offline only; no media bytes, user recording, catalog acquisition, Drive, live game/account/provider/network/bridge/device, training, production, or rights clearance. OW2-BLK-006 remains ACTIVE.
+- **Claim status at opening:** CLAIMED; 24-hour expiry 2027-01-02T08:46:09-05:00 unless released at sign-out or superseded by a reasoned stale determination.
