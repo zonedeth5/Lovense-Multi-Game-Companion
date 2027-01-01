@@ -2827,3 +2827,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Acceptance:** one bounded mathematical decomposition with explicit variables, equations, invariants, uncertainty/abstention handling, assumptions, counterexamples/falsifiers, and non-measured complexity analysis; preserve existing provisional definitions and unresolved discontinuity rules; no checklist acceptance checkbox closed; update four ledgers/handoff and complete footer; exact readback for every changed path.
 - **Safety:** documentary/offline only; no media bytes, user recording, catalog acquisition, Drive, live game/account/provider/network/bridge/device, training, production, or rights clearance. OW2-BLK-006 remains ACTIVE.
 - **Claim status at opening:** CLAIMED; 24-hour expiry 2027-01-02T08:46:09-05:00 unless released at sign-out or superseded by a reasoned stale determination.
+
+
+### Progress — 2027-01-01 — TASK-OW2-VIDEO-INGEST-001 / Unified Project Loop Morning / Atomic Stage 3
+
+- **Claim:** CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-MORNING-AUTO-T11-001; bounded Stage 3 slice completed; sign-out event will release the claim. No other worker duty changed.
+- **Stage result:** mathematical decomposition persisted in modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-MATHEMATICAL-DECOMPOSITION-2027-01-01.md. Exact rational PTS, segment-scoped ordinal domain, half-open partition, physical correspondence multiplicity, gap/overlap counts, uncertainty and asymptotic bounds recorded as provisional design derivation.
+- **Milestones:** M-OW2-VI-001 HISTORICALLY_VERIFIED; M-OW2-VI-002 PARTIALLY_VERIFIED; M-OW2-VI-003 remains OPEN pending independent Stage 4 synthetic verification; M-OW2-VI-004 BLOCKED / NOT_AUTHORIZED. No acceptance checkbox changed.
+- **Candidate branch:** HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; candidate 50 ahead / 119 behind community-development at preflight; no merge/sync.
+- **Tests:** NONE executed. Historical synthetic Actions 50481571970 / artifact 17306399012 not rerun. No media, Drive, live game/account/provider/network/bridge/device, training, production or rights operation.
+- **Continuity:** reconstruction, milestone, process, HUP and architecture records appended. HUP-OW2-001 remains DISCOVERED; process ledger NO_NEW_PROCESS_ADAPTATION; measured overhead NOT_MEASURED. NO_NEW_CLAIM.
+- **Next bounded action:** Atomic Read Map Stage 4 technical verification — deterministic offline synthetic fixtures for the formalized frame-ownership and rational-time invariants using an independent correspondence oracle.
