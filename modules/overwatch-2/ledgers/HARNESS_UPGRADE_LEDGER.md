@@ -38,3 +38,14 @@
 - **Weakness/opportunity and acceptance unchanged:** first chunk PTS mapping and exclusive chunk ends still lack independent verification; frame index NOT_BUILT. Require independent reader/manifest enumeration, rational PTS/timebase, half-open ownership and deterministic boundary/edge fixtures.
 - **Status:** DISCOVERED. No implementation, tests, verification, adoption, rejection or deferral transition claimed. No source/test/workflow changed.
 - **Related milestone/artifact:** M-OW2-VI-003; historical Actions 50481571970 / artifact 17306399012.
+
+
+
+### Run 12 reconciliation — 2027-01-01 — Atomic Stage 3 mathematical decomposition
+
+- **HUP-OW2-001:** remains DISCOVERED; no duplicate HUP assigned and no lifecycle transition claimed.
+- **Stage 3 output:** report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-MATHEMATICAL-DECOMPOSITION-2027-01-01.md, blob 0df8eff693a3d1159a155d9d10d2c99bfa68bc34, formalizes the acceptance equations and separates interval-plan correctness from physical-chunk correspondence.
+- **Acceptance refinement:** for each map/stream/segment ordinal domain D_s, primary intervals must form a disjoint exact partition; independently matched physical primary multiplicity c_s(i) must equal one for every eligible ordinal. Missing count G_s=0 and excess duplicate count O_s=0. Context references do not increment primary multiplicity. Ambiguous correspondence cannot pass.
+- **Risks:** an oracle using the candidate's own FFmpeg boundary assumptions can share defects; PTS-only matching fails on collisions/resets/missing PTS; lossy transcoding requires a separately validated correspondence method.
+- **Status:** HUP-OW2-001 remains DISCOVERED. No implementation, tests, verification, adoption, rejection or deferral transition. No measurable benefit yet.
+- **Next acceptance evidence:** Stage 4 independent synthetic frame enumeration and deterministic boundary/edge fixtures, exact raw results, exact revision identity and fetchback.
