@@ -49,3 +49,17 @@
 - **Risks:** an oracle using the candidate's own FFmpeg boundary assumptions can share defects; PTS-only matching fails on collisions/resets/missing PTS; lossy transcoding requires a separately validated correspondence method.
 - **Status:** HUP-OW2-001 remains DISCOVERED. No implementation, tests, verification, adoption, rejection or deferral transition. No measurable benefit yet.
 - **Next acceptance evidence:** Stage 4 independent synthetic frame enumeration and deterministic boundary/edge fixtures, exact raw results, exact revision identity and fetchback.
+
+
+
+### Run 13 — 2027-01-01 — HUP-OW2-001 implementation update
+
+- **HUP ID:** HUP-OW2-001; duplicate search not needed because the existing record directly covers the independent frame-boundary oracle and no new HUP ID was created.
+- **Lifecycle transition:** DISCOVERED → IMPLEMENTED (candidate-only prototype). Not VERIFIED or ADOPTED.
+- **Harness/component:** candidate/ow2-single-ps1-video-ingestion; modules/overwatch-2/video-ingestion/ow2_frame_boundary_oracle.py and test_ow2_frame_boundary_oracle.py.
+- **Implemented slice:** exact Fraction-based rational PTS; separate decoder index and eligible ordinal; half-open interval partition checks; source ordinal-domain completeness; equal-PTS group indivisibility; primary physical multiplicity; gap/duplicate detection; context-only overlap separation; unresolved correspondence abstention.
+- **Evidence:** candidate HEAD f8964b55f86fe8b91a6f68ceb5f3bbe6e54e02c2; oracle blob 9d40c4b52115540694bcec44baf04c5a621be318; test blob b54905a9ea86318e681613f3e0067ab3086809b8; results summary blob 54dc377fb0e9524bf8a1b9f9c69590864be2438d; raw-output transcript blob f6d71bcedbe8a6ca1545f0645070172dc77bb6e5. Local prototype execution: 19/19 tests pass in Python 3.13.5. Exact local-to-committed file identity and CI execution remain NOT_VERIFIED.
+- **Expected measurable benefit:** expose synthetic source-ordinal gaps, excess primary ownership, partition defects and ambiguous correspondence rather than silently accepting them; measured benefit remains NOT_MEASURED outside the 19 test cases.
+- **Risks/compatibility:** Python harness is not integrated into the PowerShell 5.1 pipeline; unique ordinal markers do not solve correspondence for arbitrary lossy/transcoded media; decoder presentation order and real keyframe behavior remain untested.
+- **Dependencies:** M-OW2-VI-001 and M-OW2-VI-002; Stage 3 derivation; synthetic fixtures only.
+- **Acceptance criteria remaining:** exact committed-revision test execution, integration with independently decoded physical synthetic chunks, keyframe/GOP drift and physical first/end boundary checks, missing/ambiguous timestamp behavior across supported media, and full reproducible result readback. No live media or rights gate bypass.
