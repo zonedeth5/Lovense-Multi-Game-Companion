@@ -84,3 +84,15 @@
 - **Acceptance delta:** NONE. No checklist acceptance checkbox closed. Stage 3 is design/derivation only; no implementation, fixture execution, or empirical verification.
 - **Dependencies:** M-OW2-VI-003 retains dependencies on M-OW2-VI-001 and M-OW2-VI-002. Candidate branch HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; branch divergence 50 ahead / 119 behind at preflight; no sync.
 - **Next:** Atomic Read Map Stage 4 technical verification: create/run deterministic offline synthetic fixtures against the formalized invariants, with an independent correspondence oracle; no live/media activity.
+
+
+
+## Run 13 — 2027-01-01 — Unified Project Loop Afternoon — Atomic Stage 4
+
+- **M-OW2-VI-001:** HISTORICALLY_VERIFIED; candidate PowerShell runner and prior pure/catalog CI evidence retained.
+- **M-OW2-VI-002:** PARTIALLY_VERIFIED; historical synthetic E2E Actions 50481571970 / artifact 17306399012 retained; not rerun.
+- **M-OW2-VI-003:** OPEN / ACTIVE. Added an isolated candidate Python oracle and 19 deterministic in-memory tests. Local prototype suite: 19 passed, 0 failed, 0 errors. Committed candidate artifacts were fetched back, but byte-for-byte identity with the local execution files was not verified; no candidate CI or Windows PowerShell test was run. Physical media correspondence, first-chunk PTS and exclusive physical end boundaries remain unverified.
+- **M-OW2-VI-004:** BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED, rights UNKNOWN/DEFERRED, OW2-BLK-006 ACTIVE.
+- **Acceptance delta:** none; no canonical checklist checkbox closed. Stage 4 is limited synthetic prototype verification, not full M-OW2-VI-003 acceptance.
+- **Dependencies:** M-OW2-VI-003 retains M-OW2-VI-001 and M-OW2-VI-002 dependencies. Candidate branch remains isolated and diverged; no synchronization.
+- **Next:** Atomic Read Map Stage 5 adversarial review of the oracle assumptions and counterexamples using synthetic fixtures only.
