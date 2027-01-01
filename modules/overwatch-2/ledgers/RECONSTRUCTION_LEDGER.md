@@ -62,3 +62,17 @@
 - **Contradiction resolved:** prior Run 11 said candidate HEAD was not exposed; this run's authenticated Git ref endpoint returned exact candidate HEAD. Earlier ahead/behind counts used an older community HEAD; current comparison is 50 ahead / 107 behind against opening HEAD e29a15f0. No contradiction in candidate identity; comparison base advanced.
 - **Completed work not to repeat:** historical candidate pure/catalog CI and synthetic E2E artifact inspection, absent changed code/new fixture/falsifying evidence.
 - **Unknowns:** source-frame ownership, first-chunk PTS, exclusive end PTS, VFR/negative/missing/non-monotonic timestamp behavior, peak storage, Drive, and any user recording remain NOT_VERIFIED/NOT_RECOVERED.
+
+
+
+## RL-OW2-2027-01-01-001 — Unified Morning automation turn 11 / Atomic Stage 3
+
+- **Repository/branch:** zonedeth5/Lovense-Multi-Game-Companion; authoritative branch community-development. Constitution v1.3 blob 30997c74d967e44928452b6bff6d5010cd786617.
+- **Run identity:** Unified Project Loop — Morning; Automation_106fa334452c8191a6d7c5d8a0489521. Sign-in SIGNIN-2027-01-01-UNIFIED-MORNING-AUTO-T11-001; sign-in commit c9d81e5e9cb9ea7aa920c72d3b6481addd5e853e. Claim CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-MORNING-AUTO-T11-001.
+- **Branch refs:** candidate/ow2-single-ps1-video-ingestion HEAD 17447306f7fe703667bf4adb4aee7127429d4d50. At preflight, candidate was diverged 50 ahead / 119 behind community-development. No merge, sync, cherry-pick, or promotion.
+- **Candidate artifacts:** pipeline script cb247f1bef7771f0fa337bc691cdf4a620329995; integration test f9801821f643211601cd2a817c307e67a0d45288; workflow .github/workflows/ow2-video-ingestion-ps1-candidate.yml blob c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509. Exact branch fetches matched.
+- **Stage 3 artifact:** modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-MATHEMATICAL-DECOMPOSITION-2027-01-01.md; blob 0df8eff693a3d1159a155d9d10d2c99bfa68bc34. It formalizes map/stream/segment-scoped frame identity, exact rational PTS coordinates, ordinal partition, physical-chunk correspondence, gap/overlap counts, uncertainty, and asymptotic bounds using existing provisional definitions.
+- **Provenance/classification:** current Git ref/file reads OBSERVATION / VERIFIED; mathematical relations DERIVATION / PROVISIONAL; historical synthetic E2E HISTORICALLY_VERIFIED; generated media SIMULATED; possible user gameplay/Play-of-the-Game capture USER_REPORTED / NOT_RECOVERED.
+- **Contradictions/unknowns:** current candidate branch is independently verified but increasingly diverged from community-development; no synchronization performed. Exact physical frame correspondence method for transcoded/lossy outputs remains unresolved. Decoder presentation-order stability and discontinuity policy remain provisional. Rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
+- **Tests:** NONE executed. Historical Actions 50481571970 / artifact 17306399012 / SHA-256 d03ffbea8e67b05e3be3b5f5fa0b5f29d4271f57ac106aaf89678b7eca164cd5 not rerun.
+- **Completed work not to repeat:** prior Stage 2 orthogonal research; candidate pure/catalog CI; historical synthetic E2E inspection; Stage 9 Step 2 ordinal-ownership proposal, absent changed inputs or falsifying evidence.
