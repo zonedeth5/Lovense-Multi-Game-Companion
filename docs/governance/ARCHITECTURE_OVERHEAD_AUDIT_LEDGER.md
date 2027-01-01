@@ -2556,3 +2556,13 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Branch/isolation:** candidate HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; candidate diverged 50 ahead / 119 behind community-development at preflight. No merge/sync.
 - **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED.
 - **Disposition:** STATIC_REVIEW + DERIVATION; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
+
+
+
+### 2027-01-01 — Unified Project Loop Afternoon — Stage 4 architecture-overhead review
+
+- **Scope:** source/frame identity → timestamp-map segment → primary chunk intervals → physical observation correspondence → results. Reviewed the newly added candidate Python oracle alongside the existing PowerShell/FFmpeg candidate.
+- **Static inference:** the oracle is a separate Python helper and is not yet integrated with the PowerShell 5.1 orchestration or actual FFmpeg output. If integrated as a separate process, it may add a runtime/dependency hop; no such hop was exercised. The marker-based fixture correspondence is deliberately independent of PTS matching but does not establish arbitrary encoded-frame correspondence.
+- **Measured findings:** none. Runtime, CPU, memory, latency, throughput, I/O, storage amplification and process-hop costs NOT_MEASURED.
+- **Safety/reliability:** unresolved correspondence returns UNKNOWN; context overlap is kept separate from primary ownership. No device, provider, game, media acquisition or live path introduced.
+- **Disposition:** no architecture rewrite. Keep candidate isolated; Stage 5 adversarial review is next.
