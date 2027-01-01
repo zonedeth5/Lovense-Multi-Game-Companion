@@ -2543,3 +2543,16 @@ Evidence convention: MEASURED, STATIC_REVIEW, INFERRED, NOT_RUN, BLOCKED.
 - **Risks/falsifiers:** a branch ref can move after read; re-fetch HEAD and exact files immediately before the next candidate mutation. An oracle sharing FFmpeg segmentation assumptions can share boundary defects; require independent enumeration and injected offset/keyframe cases.
 - **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED; no duplicate HUP.
 - **Disposition:** STATIC_REVIEW_COMPLETE; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
+
+
+
+## ARCH-AUDIT-2027-01-01-OW2-UNIFIED-MORNING-T11-STAGE3 — mathematical decomposition review
+
+- **Scope:** TASK-OW2-VIDEO-INGEST-001 / M-OW2-VI-003; source-frame identity, rational timestamp coordinate, segment-local ordinal partition, physical chunk correspondence, and verification complexity.
+- **Architecture path (static inference):** pinned source/stream/map → decoder presentation-output sequence → eligible segment-local frame ordinals → virtual half-open primary ownership intervals → physical FFmpeg chunks → independent correspondence oracle → gap/overlap report. No runtime component was added.
+- **Static findings:** virtual ordinal partition validity and physical chunk correspondence are separate proof obligations. PTS/time_base is an exact rational coordinate, not a frame identity. Physical segment starts or parseable manifests cannot prove exclusive-end coverage. Context references must not inflate primary ownership. Unresolved correspondence remains UNKNOWN.
+- **Complexity (derived, not measured):** source enumeration Ω(N), physical observation enumeration Ω(M); straightforward materialized counter/bitset audit O(N+M+K) time and O(N+K) auxiliary storage after correspondence; sorting may add O(M log M). Matching cost depends on the independent identity method.
+- **Measured overhead:** CPU, RAM, latency, throughput, I/O, storage amplification and oracle runtime NOT_MEASURED.
+- **Branch/isolation:** candidate HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; candidate diverged 50 ahead / 119 behind community-development at preflight. No merge/sync.
+- **Process/HUP delta:** NO_NEW_PROCESS_ADAPTATION; HUP-OW2-001 remains DISCOVERED.
+- **Disposition:** STATIC_REVIEW + DERIVATION; NO_RUNTIME_CHANGE; NO_TESTS_RUN; NO_PERFORMANCE_CLAIM.
