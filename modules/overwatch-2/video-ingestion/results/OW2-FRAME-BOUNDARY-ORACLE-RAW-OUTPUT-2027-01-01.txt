@@ -1,0 +1,79 @@
+{
+  "task": "TASK-OW2-VIDEO-INGEST-001",
+  "milestone": "M-OW2-VI-003",
+  "stage": "Atomic Read Map Stage 4 — technical verification",
+  "command": "python -m unittest discover -s /mnt/data -p test_ow2_frame_boundary_oracle.py -v",
+  "python_version": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "exit_code": 0,
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "result": "PASS",
+  "oracle_sha256": "b15f274faaae7e6429bd9bc64a8b3c97385481af8bc434d8efd637732ecd95fe",
+  "test_sha256": "9183f1b2c140f9c4c8debc326c9b6769405295355de2113423325c9ff457a190",
+  "limitations": [
+    "Synthetic in-memory marker fixtures only; no FFmpeg/FFprobe media decoding.",
+    "No execution of the Windows PowerShell 5.1 candidate pipeline.",
+    "No user or catalog media, Drive, live game, provider, bridge, or device access.",
+    "No claim of real-media frame correspondence or empirical transfer.",
+    "Python runtime startup emitted an unrelated spreadsheet-runtime warmup warning before the unittest output."
+  ],
+  "test_names": [
+    "test_valid_half_open_partition",
+    "test_exact_rational_time",
+    "test_negative_pts_is_valid",
+    "test_vfr_does_not_assume_constant_delta",
+    "test_missing_pts_is_quarantined_without_ordinal",
+    "test_invalid_timebase_is_quarantined",
+    "test_equal_pts_group_kept_together",
+    "test_equal_pts_group_split_fails",
+    "test_partition_gap_fails",
+    "test_partition_overlap_fails",
+    "test_duplicate_primary_within_owner_fails",
+    "test_missing_primary_fails",
+    "test_context_overlap_does_not_count_as_primary",
+    "test_primary_outside_interval_fails",
+    "test_cross_segment_observation_fails",
+    "test_first_and_last_boundaries_required",
+    "test_source_enumeration_hole_fails",
+    "test_equal_time_across_timebases",
+    "test_unresolved_correspondence_is_unknown_not_pass"
+  ]
+}
+
+RAW UNITTEST OUTPUT (stderr):
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_context_overlap_does_not_count_as_primary (test_ow2_frame_boundary_oracle.OracleTests.test_context_overlap_does_not_count_as_primary) ... ok
+test_cross_segment_observation_fails (test_ow2_frame_boundary_oracle.OracleTests.test_cross_segment_observation_fails) ... ok
+test_duplicate_primary_within_owner_fails (test_ow2_frame_boundary_oracle.OracleTests.test_duplicate_primary_within_owner_fails) ... ok
+test_equal_pts_group_kept_together (test_ow2_frame_boundary_oracle.OracleTests.test_equal_pts_group_kept_together) ... ok
+test_equal_pts_group_split_fails (test_ow2_frame_boundary_oracle.OracleTests.test_equal_pts_group_split_fails) ... ok
+test_equal_time_across_timebases (test_ow2_frame_boundary_oracle.OracleTests.test_equal_time_across_timebases) ... ok
+test_exact_rational_time (test_ow2_frame_boundary_oracle.OracleTests.test_exact_rational_time) ... ok
+test_first_and_last_boundaries_required (test_ow2_frame_boundary_oracle.OracleTests.test_first_and_last_boundaries_required) ... ok
+test_invalid_timebase_is_quarantined (test_ow2_frame_boundary_oracle.OracleTests.test_invalid_timebase_is_quarantined) ... ok
+test_missing_primary_fails (test_ow2_frame_boundary_oracle.OracleTests.test_missing_primary_fails) ... ok
+test_missing_pts_is_quarantined_without_ordinal (test_ow2_frame_boundary_oracle.OracleTests.test_missing_pts_is_quarantined_without_ordinal) ... ok
+test_negative_pts_is_valid (test_ow2_frame_boundary_oracle.OracleTests.test_negative_pts_is_valid) ... ok
+test_partition_gap_fails (test_ow2_frame_boundary_oracle.OracleTests.test_partition_gap_fails) ... ok
+test_partition_overlap_fails (test_ow2_frame_boundary_oracle.OracleTests/test_partition_overlap_fails) ... ok
+test_primary_outside_interval_fails (test_ow2_frame_boundary_oracle.OracleTests.test_primary_outside_interval_fails) ... ok
+test_source_enumeration_hole_fails (test_ow2_frame_boundary_oracle.OracleTests.test_source_enumeration_hole_fails) ... ok
+test_unresolved_correspondence_is_unknown_not_pass (test_ow2_frame_boundary_oracle.OracleTests.test_unresolved_correspondence_is_unknown_not_pass) ... ok
+test_valid_half_open_partition (test_ow2_frame_boundary_oracle.OracleTests.test_valid_half_open_partition) ... ok
+test_vfr_does_not_assume_constant_delta (test_ow2_frame_boundary_oracle.OracleTests.test_vfr_does_not_assume_constant_delta) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK
