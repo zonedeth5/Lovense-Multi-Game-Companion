@@ -71,6 +71,9 @@ class OracleTests(unittest.TestCase):
     def test_source_enumeration_hole_fails(self):
         f,c,o,d=base(); f=[x for x in f if x.ordinal != 2]
         self.assertIn("source_ordinal_domain_mismatch:s0",verify(f,c,o,d).errors)
+    def test_source_enumeration_hole_fails(self):
+        f,c,o,d=base(); f=[x for x in f if x.ordinal != 2]
+        self.assertIn("source_ordinal_domain_mismatch:s0",verify(f,c,o,d).errors)
     def test_equal_time_across_timebases(self):
         self.assertEqual(Frame(0,0,3,1,10,"s0").exact_time,Frame(1,1,30,1,100,"s0").exact_time)
     def test_unresolved_correspondence_is_unknown_not_pass(self):
