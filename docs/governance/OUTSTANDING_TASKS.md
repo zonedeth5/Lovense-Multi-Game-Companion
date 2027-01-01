@@ -2851,3 +2851,14 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Acceptance:** deterministic fixture suite executes; independent marker mapping distinguishes logical ownership from timestamps; exact rational comparisons preserve signed PTS/time bases; valid partition and physical mapping pass; injected gap, duplicate/overlap, split equal-PTS group and cross-segment mapping fail closed; missing PTS/invalid timebase/ambiguous correspondence remain UNKNOWN or quarantined; raw outputs and exact revisions retained; no checklist acceptance checkbox closed.
 - **Safety:** synthetic fixtures only; no user/catalog media, Drive, live game/account/provider/network/bridge/device, training, production or rights determination. OW2-BLK-006 remains ACTIVE for real-data and live gates.
 - **Claim status at opening:** CLAIMED; 24-hour expiry 2027-01-02T15:15:00-05:00 unless released at sign-out or refreshed by a handoff.
+
+
+### Progress — 2027-01-01 — TASK-OW2-VIDEO-INGEST-001 / Unified Project Loop Afternoon / Atomic Stage 4
+
+- **Claim:** CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-AFTERNOON-AUTO-T11-001; bounded Stage 4 technical-verification slice completed; release recorded in the matching SIGN_OUT event. No other worker duty changed.
+- **Stage result:** independent ordinal-marker oracle and 19 deterministic in-memory synthetic tests added to the isolated candidate branch. Local Python 3.13.5 prototype run: 19 passed, 0 failed, 0 errors, exit 0. Exact local-to-committed file byte identity, Windows PowerShell execution, candidate CI and physical FFmpeg chunk correspondence remain NOT_VERIFIED.
+- **Candidate:** HEAD f8964b55f86fe8b91a6f68ceb5f3bbe6e54e02c2; oracle blob 9d40c4b52115540694bcec44baf04c5a621be318; test blob b54905a9ea86318e681613f3e0067ab3086809b8; result summary 54dc377fb0e9524bf8a1b9f9c69590864be2438d; raw output f6d71bcedbe8a6ca1545f0645070172dc77bb6e5. Candidate remains isolated; no merge/sync.
+- **Milestones:** M-OW2-VI-003 remains OPEN; Stage 4 limited synthetic prototype pass does not satisfy full physical correspondence acceptance. M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; BLK-006 ACTIVE; rights UNKNOWN/DEFERRED. No checklist acceptance checkbox closed.
+- **Continuity:** reconstruction, milestone, process, HUP, architecture, pointer preflight, knowledge ledger and handoff records appended. HUP-OW2-001 DISCOVERED → IMPLEMENTED (candidate-only); not VERIFIED/ADOPTED. Process NO_NEW_PROCESS_ADAPTATION; measured overhead NOT_MEASURED; NO_NEW_CLAIM.
+- **Safety:** no user/catalog media, Drive, live game/account/provider/network/bridge/device, training, production, or rights action.
+- **Next bounded action:** Atomic Read Map Stage 5 adversarial review of the oracle's assumptions/counterexamples using synthetic fixtures only.
