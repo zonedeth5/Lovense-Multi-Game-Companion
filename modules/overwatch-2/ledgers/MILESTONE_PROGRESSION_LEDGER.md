@@ -72,3 +72,15 @@
 - **Blocked:** M-OW2-VI-004 remains BLOCKED / NOT_AUTHORIZED; user media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE. Real media, Drive, annotation truth, training, empirical transfer, production and live use remain gated.
 - **Dependencies:** M-OW2-VI-003 depends on M-OW2-VI-001 and M-OW2-VI-002; both retain prior status. No acceptance checkbox changed.
 - **Next:** Atomic Read Map Stage 3 mathematical decomposition of source-frame ordinal/PTS ownership and half-open chunk-boundary invariants for M-OW2-VI-003; no implementation or test in the present Stage 1 run.
+
+
+
+## Run 12 — 2027-01-01 — Unified Project Loop Morning — Atomic Stage 3
+
+- **M-OW2-VI-001 — Candidate PowerShell orchestrator:** HISTORICALLY_VERIFIED; candidate script identity retained at blob cb247f1bef7771f0fa337bc691cdf4a620329995.
+- **M-OW2-VI-002 — Synthetic end-to-end pipeline:** PARTIALLY_VERIFIED; historical Actions 50481571970 / artifact 17306399012 remains the evidence; first-chunk PTS and exclusive-end ownership are not independently verified.
+- **M-OW2-VI-003 — Independent synthetic frame-boundary oracle:** OPEN / ACTIVE. Atomic Read Map Stage 3 mathematical decomposition completed in report modules/overwatch-2/research/OW2-VIDEO-INGEST-STAGE3-MATHEMATICAL-DECOMPOSITION-2027-01-01.md, blob 0df8eff693a3d1159a155d9d10d2c99bfa68bc34. Formalized rational time, segment-scoped ordinal domain, exact half-open partition, primary ownership multiplicity, gap/overlap counts, context-only references, uncertainty, and complexity bounds.
+- **M-OW2-VI-004 — Authorized real-media validation:** BLOCKED / NOT_AUTHORIZED. User media NOT_RECOVERED; rights UNKNOWN/DEFERRED; OW2-BLK-006 ACTIVE.
+- **Acceptance delta:** NONE. No checklist acceptance checkbox closed. Stage 3 is design/derivation only; no implementation, fixture execution, or empirical verification.
+- **Dependencies:** M-OW2-VI-003 retains dependencies on M-OW2-VI-001 and M-OW2-VI-002. Candidate branch HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; branch divergence 50 ahead / 119 behind at preflight; no sync.
+- **Next:** Atomic Read Map Stage 4 technical verification: create/run deterministic offline synthetic fixtures against the formalized invariants, with an independent correspondence oracle; no live/media activity.
