@@ -1303,3 +1303,15 @@ This entry supersedes the provisional USER_DECISION_PENDING receipt appended ear
 - **Decision:** PROCEED_WITH_LIMITS for state reconciliation and offline synthetic planning. HOLD media acquisition and all real-data/live/production activity. No blocker status changed.
 - **Claim state:** previous 2026-12-28 Run 10 claim was released at sign-out; no later active claim found. New claim CLAIM-2026-12-31-OW2-VIDEO-INGEST-001-AFTERNOON-RUN11-001 appended to queue; 24-hour expiry 2027-01-01T15:15:42-05:00.
 - **Reviewed before substantive work:** YES. No user media or local/Drive/Colab/GPU connection assumed.
+
+
+### Preflight receipt — 2027-01-01 — Unified Project Loop Morning automation turn 11 — TASK-OW2-VIDEO-INGEST-001 / M-OW2-VI-003
+
+- **Pointer:** OW2-PTR-TASK-OW2-VIDEO-INGEST-001; existing mapping reused, no new pointer ID.
+- **Starting refs:** community-development HEAD after sign-in c9d81e5e9cb9ea7aa920c72d3b6481addd5e853e; candidate HEAD 17447306f7fe703667bf4adb4aee7127429d4d50.
+- **Candidate comparison:** diverged; candidate 50 commits ahead and 119 behind community-development. No merge, sync, cherry-pick, or promotion.
+- **Candidate evidence:** pipeline script blob cb247f1bef7771f0fa337bc691cdf4a620329995; integration test blob f9801821f643211601cd2a817c307e67a0d45288; workflow path .github/workflows/ow2-video-ingestion-ps1-candidate.yml, blob c3e3d6db2ccb33eb7b13c53dd459d8d0a0e77509.
+- **Blocker snapshot:** OW2-BLK-001 RESOLVED — USER_APPROVAL_RECEIVED; OW2-BLK-002 EVIDENCE_PENDING — PERFORMANCE_EVIDENCE_ONLY; OW2-BLK-003 RESOLVED — TRACEABILITY_RECONCILED; OW2-BLK-004 EVIDENCE_PENDING; OW2-BLK-005 NOT_RUN_OR_NOT_RECORDED for its separate matching-oracle scope; OW2-BLK-006 ACTIVE — EXTERNAL_EVIDENCE_GATE.
+- **Relevance:** BLK-001/002/003/004/005 do not constrain this documentary mathematical decomposition. BLK-006 continues to prohibit unauthorized media-byte acquisition, rights-dependent processing, annotation-truth claims, training, empirical transfer, production and live use; it does not prohibit repository-only formalization.
+- **Decision:** PROCEED_WITH_LIMITS for one Stage 3 mathematical decomposition only. HOLD all media acquisition, real-media processing, training, production and live operations. No blocker is closed or approval inferred.
+- **Evidence freshness:** blocker register blob 09aca0f4fff1e8bf757bdbbcc3bb1b4706a249f5; task queue opening blob dd641a1ddcec23aeb90a8d3fabba4b6865052fad; handoff opening blob f184ce9754cab3074472607acdf2cfee1383d1a9.
