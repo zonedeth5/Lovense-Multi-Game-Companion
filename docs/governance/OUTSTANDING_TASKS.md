@@ -2838,3 +2838,16 @@ These assignments apply to the three existing Checklist Worker automations. They
 - **Tests:** NONE executed. Historical synthetic Actions 50481571970 / artifact 17306399012 not rerun. No media, Drive, live game/account/provider/network/bridge/device, training, production or rights operation.
 - **Continuity:** reconstruction, milestone, process, HUP and architecture records appended. HUP-OW2-001 remains DISCOVERED; process ledger NO_NEW_PROCESS_ADAPTATION; measured overhead NOT_MEASURED. NO_NEW_CLAIM.
 - **Next bounded action:** Atomic Read Map Stage 4 technical verification — deterministic offline synthetic fixtures for the formalized frame-ownership and rational-time invariants using an independent correspondence oracle.
+
+
+### Claim — CLAIM-2027-01-01-OW2-VIDEO-INGEST-001-AFTERNOON-AUTO-T11-001
+
+- **Claimant:** Unified Project Loop — Afternoon (Automation_a6d70bf1d90481918b88cba4fc2eac48; MOD-OW2).
+- **Claim time:** 2027-01-01T15:15:00-05:00.
+- **Starting community-development HEAD:** 6f81b7da7fadc020dcaea6128c29c0862b56ca71 (current compare base before claim).
+- **Candidate baseline:** candidate/ow2-single-ps1-video-ingestion HEAD 17447306f7fe703667bf4adb4aee7127429d4d50; diverged 50 ahead / 131 behind at preflight; no synchronization.
+- **Bounded slice:** Atomic Read Map Stage 4 technical verification for M-OW2-VI-003. Build and run deterministic offline synthetic fixtures with an independent ordinal-marker correspondence oracle for exact rational PTS, half-open partition, primary physical multiplicity, gaps/overlaps, equal-PTS grouping, negative PTS, VFR, missing/invalid timestamps, segment boundaries and context-only references. Persist the harness and raw test output on the isolated candidate branch; record the verification note and four-ledger/handoff updates on community-development.
+- **Dependencies:** constitution v1.3; Atomic Read Map Stage 4; Stage 3 derivation blob 0df8eff693a3d1159a155d9d10d2c99bfa68bc34; complete shared knowledge; module governance v1.2 and instructions; current queue/checklist/handoff/footer; pointer OW2-PTR-TASK-OW2-VIDEO-INGEST-001; blocker preflight; HUP-OW2-001.
+- **Acceptance:** deterministic fixture suite executes; independent marker mapping distinguishes logical ownership from timestamps; exact rational comparisons preserve signed PTS/time bases; valid partition and physical mapping pass; injected gap, duplicate/overlap, split equal-PTS group and cross-segment mapping fail closed; missing PTS/invalid timebase/ambiguous correspondence remain UNKNOWN or quarantined; raw outputs and exact revisions retained; no checklist acceptance checkbox closed.
+- **Safety:** synthetic fixtures only; no user/catalog media, Drive, live game/account/provider/network/bridge/device, training, production or rights determination. OW2-BLK-006 remains ACTIVE for real-data and live gates.
+- **Claim status at opening:** CLAIMED; 24-hour expiry 2027-01-02T15:15:00-05:00 unless released at sign-out or refreshed by a handoff.
